@@ -27,6 +27,8 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | What an agent may reach: a single-purpose identity with the least permissions; narrow reviewers | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:144-172` (line 171) | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129`; `:173-188` |
 | The one shared representation that decisions are made on | `docs/palantir/15-architecture-center-ontology-system.md:23-54` | `docs/palantir/15-architecture-center-ontology-system.md:69-80` |
 | A record of each decision: who submitted what, when, with which values | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
+| Instructions written for earlier models: delegation lines, cautions that piled up in memory, "never" rules | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:140-180` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:312-362` |
+| A long agent run that stops early; who owns the code; a report a reader understands alone | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:53-97` | `:181-195`; `:31-52` (effort) |
 
 ### The life cycle, stage by stage
 
@@ -40,7 +42,7 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Test: one check command, a verifier in a fresh context, a failing test first; verification as part of done | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:479-531` | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:124-160`; `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:105-111`; `docs/rust/05-cargo-mutants-and-verification-loop.md:22-84` |
 | The agent loop: gather context, act, verify, improve | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:52-171` | — |
 | Evals: cases, evaluators, several targets on one suite, pass rule | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:533-588` | `docs/palantir/extra/09-aip-evals-create-suite.md:30-133` |
-| Review: AI review of a pull request, what blocks, the cap on notes, what is not reported | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:596-649` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129` |
+| Review: AI review of a pull request, what blocks, the cap on notes, what is not reported | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:596-649` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129`; `docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:49-50` (`/code-review` from 2.1.328) |
 | Approval before a merge or release: a gate as a hook, who approves, managed settings | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:651-776` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:640-650` |
 | Deploy: CI and CD with agents; what an agent may reach there | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:777-824` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:74-142` |
 | Delivery and install: plan, constraints, rollback, what invalidates a plan | `docs/palantir/extra/10-apollo-plans-and-constraints.md:16-205` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:87-127` |
@@ -64,6 +66,10 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | The project constitution: fixed principles a spec must obey | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:284-423` | `docs/spec-driven-development/03-github-spec-kit-readme.md:1-278` |
 | Security of generated code (why a checked spec matters) | `docs/spec-driven-development/06-veracode-blog-genai-code-security-report.md:1-91` | — |
 | What the newest models can do over long autonomous runs | `docs/spec-driven-development/10-anthropic-claude-fable-and-mythos-5-2.md:1-474` (search it with `grep -n`) | — |
+| SDD as one project practises it: where a spec is used, where an issue is enough, human decisions between agent steps | `docs/spec-driven-development/11-github-spec-kit-agentic-sdlc-guide.md:65-234` | `:263-318` |
+| Review gates as a resumable workflow step: verdicts, pause, resume, repeat of side effects | `docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md:28-81` | `:103-115` |
+| A gated SDD workflow in Claude Code, measured: reviewer subagent, declared files, block check; where a self-checking orchestrator fails | `docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md:229-256` | `:469-600`; `:815-856` |
+| SDD in practice, independent evidence: what specs contain, stale specs, cost of planning and review | `docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md:568-924` | `:936-1061` |
 
 ### The Ontology in Palantir's sense
 
@@ -79,6 +85,9 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Query limits, paging, search around | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` | — |
 | Types generated from the schema; the schema as code in the repository | `docs/palantir/19-ontology-sdk-overview.md:23-40` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
 | Anything else of Palantir (search, never read whole) | `grep -n '<words>' /home/palantirkc/external/reference-docs/docs/palantir/00-official-docs-routing.md` | `docs/palantir/extra/00-foundry-platform-summary-llm.md:23-760` |
+| Querying the Ontology in SQL; a query published as a versioned function | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:12-49` | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` |
+| The schema in the repository checked against the live Ontology (schema mismatch refuses data) | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:50-82` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
+| Testing actions on a branch; branch edits are never merged into main | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:83-101` | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` |
 
 ### Rust
 
@@ -91,3 +100,13 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Mutation testing in the check | `docs/rust/05-cargo-mutants-and-verification-loop.md:22-130` | `:131-162` (a host with two CPUs) |
 | A checklist before, during and after a Rust change | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:153-175` | — |
 | Evidence against marketing in claims about Rust | `docs/rust/04-openai-godaddy-anthropic-agentic-rust.md:1-348` (search it with `grep -n`) | `docs/rust/03-google-android-rust-and-memory-safety.md:1-217` |
+| What changed from Rust 1.96 to 1.100, by release | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:30-45` | `:46-111` (1.100.0 in detail) |
+| Breaking change in 1.100: never-type fallback in editions before 2024 | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:48-63` | `docs/rust/07-rust-1-100-core-std-api-reference.md:47-122` |
+| New std APIs in 1.100: `!`, `Infallible`, `DropGuard`, `Allocator`, `conjure_zst`, `UnsafeCell` | `docs/rust/07-rust-1-100-core-std-api-reference.md:47-193` | `:194-335`; `:336-412` |
+| Cargo lints in the manifest (`[lints.cargo]`, `unused_dependencies`) | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:38-97` | `docs/rust/12-cargo-1-101-changelog-unreleased.md:85-119` (1.101 fixes) |
+| Cargo build directory layout v2 and what it breaks | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:98-148` | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:81-86` |
+| Dependency cooldowns (`global-min-publish-age`) and `build.warnings` | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:149-212` | — |
+| rustc and Clippy lint levels, `reason`, which lints to turn on | `docs/rust/09-rustc-and-clippy-lints-reference.md:32-124` | `:125-146` (`clippy.toml`) |
+| Production Rust migrations and what their numbers prove | `docs/rust/10-production-rust-migrations-and-systems.md:57-69` | `:70-181` |
+| Research on loops of an LLM with the Rust compiler; what `cargo check` catches and what it misses | `docs/rust/11-academic-llm-rust-verification-loops.md:43-104` | `:105-112` |
+| The next Cargo (1.101, not yet released): trim-paths, git fetch, fixes to 1.100 lints and build dir | `docs/rust/12-cargo-1-101-changelog-unreleased.md:12-119` | — |

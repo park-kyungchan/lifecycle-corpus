@@ -1,5 +1,5 @@
 eac34d6b6a9530b769b179f523c54a17f65b212288383b0cf946756804217691  README.md
-e5624862ffea2c51121e5d8b9a6caeb9709bff0662d88eabeac8f5e418e065cd  ROUTES.md
+0def95c2ca6b5b1255e91afd23e1e4610cce5db95d49f10c0fe5b2150a3d7d20  ROUTES.md
 9204e725f16293d0d57218d6ff22a34a651c59e93f78262902147b21f70b3892  check-routes.py
 e3a2ea475e9948c7baeda6c009a60a138b7e8f55405c92b29006486b862a5862  docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md
 0efd55cc5ae864e1a658390850c287298964a30d9ca829929c49b5ab9ba0a0a6  docs/anthropic/00-anthropic-index.md
@@ -13,6 +13,8 @@ e3a2ea475e9948c7baeda6c009a60a138b7e8f55405c92b29006486b862a5862  docs/00-LIFE-C
 45c9c2624c25ce919b9d08f0bf1489c83eeb6527a2199775b0e6b15c03c2ee0e  docs/anthropic/08-claude-com-resources-guides-2026-agentic-coding-trends-report-foundati.md
 f4f7bbc07c3860055a4f34feda949d8fee1d2cb858c53e907d2c5f570aac2d5b  docs/anthropic/09-academy-claude-com-courses-ai-native-sdlc-playbook.md
 7cbd14680c4ab54196bb3be79a64a55f315b59f363f3f3416a4c29456cc08678  docs/anthropic/10-academy-claude-com-courses-introduction-to-agent-skills.md
+d3525d5a7ffd25a298c0bf2d2e524528089ab5d86f559fcef5f4435d0d4371d6  docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md
+f5562bf768779a5078a638bd4323fa4151e723f68990c5f65d7d7329b176471a  docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md
 ae7cd09fc46e8442f6860489668cb31b8f67f9f1628c98cd366cf3fab0fe33d8  docs/anthropic/_citation_map.md
 05356d28f514037beecd88378b3715bdab50c636df5ea16e124c59197e2f0dc7  docs/anthropic/extra/additional-anthropic-resources.md
 6b4a5946720fcfffd2a9fe3f3f71ae093688f17c9fec381f389a0522a0526b3f  docs/anthropic/extra/skills-01-what-are-skills.md
@@ -35,6 +37,7 @@ de8344a9609e5c9751978cc9fced5218112dc4097fc02504642fd339fc2c302b  docs/palantir/
 2034d82eb8e1b9a3999ff6dc0640489bbc9211739d8eeec501bbfff7aacda954  docs/palantir/17-aip-overview.md
 88b89737d2118e26b439e719dc56b62bc14c744ee340bae412b7e013fea9c9c2  docs/palantir/18-aip-features.md
 bb8946becd766d86024bbb26a11258bdd1e9939508b34a081adb457aa16ef7bc  docs/palantir/19-ontology-sdk-overview.md
+6214b0636adb1eee5cc318964f2e3162cb6b59ecc1388c6f46749aeae64ad185  docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md
 8a8731e1c55d15cf434d6f5f12012fd2a923474853048a378c2a60ba6e4ae59c  docs/palantir/_citation_map.md
 9ab17d91f3a3cf4b8f51f958be7014d9bccda717a36cd482d4fb09b5c739e63b  docs/palantir/extra/00-foundry-platform-summary-llm.md
 e106e94d7b6f16f76b912090c52eacca82bf39814f5066ab4123f1c52b3588a9  docs/palantir/extra/01-ontology-core-concepts.md
@@ -59,6 +62,7 @@ cb2eaea5df04bf71b43fc07a3a45ff78f254df4b143efcdd782c6d5930261b1e  docs/rust/07-r
 fa7043cd47e7d704098da0ac57b89d84f52008cb743621e2144f7a569de45418  docs/rust/09-rustc-and-clippy-lints-reference.md
 33d16c51310456434384d4a189c58637aeb420cf431fcf86e3088b07bc044935  docs/rust/10-production-rust-migrations-and-systems.md
 b5434abb06ec97b98709312e857321c3a557cfd07301370ab3d65c88f5a9ed5d  docs/rust/11-academic-llm-rust-verification-loops.md
+e4d9235555f71d083bee6d4106cbb144431f0cdfe5dde1c678ba3ce5e1b96747  docs/rust/12-cargo-1-101-changelog-unreleased.md
 e6247f6f5776720a93080b2360ecbe0938d5048a09778b405bbfdde1c9d4df27  docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md
 d81d0832cdda2887383302f4d6959a3f915ae25dbcdba7e538611acf8bd9487b  docs/spec-driven-development/01-youtube-is-vibe-coding-dead-transcript.md
 faa2f700723696290c32596876246ae2ebaf3bad30c9f938689c20744d6b72bf  docs/spec-driven-development/02-kiro-dev-docs-specs.md
@@ -70,8 +74,12 @@ f77c0ef0f2d8a4a42e3f3066448f5097d68c1da315a42cb68402094455399279  docs/spec-driv
 b8166996e3ab5c9928c4387587fe6e219361f3580e938eb1b2ac8159b1bfbdc9  docs/spec-driven-development/08-metr-developer-productivity-experiment-redesign.md
 0f72714a0cb56e22da2ca8be1ef4e6d02b9c76baf3b7fc92c64665c198ffbb66  docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md
 1c63442c388b297f578ec50d133615768e3395f7c9c55807330482a98bd00556  docs/spec-driven-development/10-anthropic-claude-fable-and-mythos-5-2.md
+c0a6f808ba4f05d9c28cc91281c86953c1a62e48545ff6a4b663d83199636d19  docs/spec-driven-development/11-github-spec-kit-agentic-sdlc-guide.md
+1aba1af73a63c9944f6c39e4b0d4fdaf61ab7ad432cd90f65b16c4fcb261460b  docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md
+465d964b50a62032a2d2cb3bbf3bac2f3d5884c53c380f9c50a602255ea15a5f  docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md
+5af2b6ebfe937e4557da53826a49d61692ff6e7879c6c3524250e10f6de3bc6c  docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md
 f2dccfca2f290b818e673371fd931d40de89b2ac9622634e1ad39f7472c8ee6e  docs/spec-driven-development/_citation_map.md
-81af9fca81b012510da5530f4a4706d79d5f308ca19abf6811bd6e854166af3e  llms.txt
+039e881498fbcac3e551bc1740b5a14343f683234bc16a00bdd6e9462907e5f7  llms.txt
 c8a19313a0488e3e5d55da61d514b08a037eff99a153bbff591458fea7b20a86  sources/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.html
 7dc411bffd5cf7cda551284c9b51a46860d4fd3b1b473d644aeff163d015e1f3  sources/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.html
 cdc5e548f71dae6a8989118e64810684ee55b4031af290f7b9f00e5afbfa5571  sources/03-claude-com-resources-articles-introduction-to-agentic-coding.html
