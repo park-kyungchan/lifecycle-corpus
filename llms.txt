@@ -111,6 +111,16 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 | [docs/palantir/extra/08-superrepo-core-concepts-osdk.md](docs/palantir/extra/08-superrepo-core-concepts-osdk.md) | 138 | 10,470 | SuperRepo lifecycle: Ontology-as-code with local OSDK regeneration in one edit-and-preview loop. | `Development`, `Build`, `Deploy` |
 | [docs/palantir/extra/09-aip-evals-create-suite.md](docs/palantir/extra/09-aip-evals-create-suite.md) | 145 | 14,047 | AIP Evals: building evaluation suites with manual/object-set cases and deterministic/LLM-judge evaluators. | `Additional target functions`, `Add test cases`, `Evaluators` |
 | [docs/palantir/extra/10-apollo-plans-and-constraints.md](docs/palantir/extra/10-apollo-plans-and-constraints.md) | 218 | 20,123 | Apollo orchestration: Plans, Plan Lifecycle, Rollbacks, Suppressions, and Constraints. | `Plans`, `Plan Lifecycle`, `What causes Apollo to invalidate`, `Constraints` |
+| [docs/palantir/extra/11-ontology-mcp-overview.md](docs/palantir/extra/11-ontology-mcp-overview.md) | 40 | 3,082 | Ontology MCP (OMCP) (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md](docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md) | 243 | 12,013 | MCP tools and agent configuration (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md](docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md) | 31 | 3,761 | Authentication and authorization (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/14-ontology-mcp-sample-architecture.md](docs/palantir/extra/14-ontology-mcp-sample-architecture.md) | 45 | 5,005 | Sample architecture (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/15-functions-overview.md](docs/palantir/extra/15-functions-overview.md) | 37 | 2,987 | Functions (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/16-functions-on-objects.md](docs/palantir/extra/16-functions-on-objects.md) | 32 | 2,890 | Functions on objects (FOO) (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/17-agents-overview.md](docs/palantir/extra/17-agents-overview.md) | 39 | 4,233 | Pro-code agents (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/18-agents-scoped-permissions.md](docs/palantir/extra/18-agents-scoped-permissions.md) | 37 | 2,618 | Scoped permissions for pro-code agents (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/19-object-security-policies.md](docs/palantir/extra/19-object-security-policies.md) | 176 | 19,207 | Object and property security policies (added 2026-11-19, the Ontology as the base) |
+| [docs/palantir/extra/20-global-branching-core-concepts.md](docs/palantir/extra/20-global-branching-core-concepts.md) | 187 | 16,302 | Core concepts (added 2026-11-19, the Ontology as the base) |
 | [docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md](docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md) | 101 | 6,562 | Foundry announcements, November 2026 (excerpt: Ontology SQL GA; SuperRepo remote preview; media upload actions on global branches) (added 2026-11-19) |
 
 ### 3.3 Rust Migration Playbook & Primary Evidence (`docs/rust/`)

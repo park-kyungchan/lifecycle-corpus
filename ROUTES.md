@@ -92,6 +92,16 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Querying the Ontology in SQL; a query published as a versioned function | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:12-49` | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` |
 | The schema in the repository checked against the live Ontology (schema mismatch refuses data) | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:50-82` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
 | Testing actions on a branch; branch edits are never merged into main | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:83-101` | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` |
+| Agents of any tool working through the Ontology by MCP (Ontology MCP): what it exposes and to whom | `docs/palantir/extra/11-ontology-mcp-overview.md:9-40` | — |
+| The Ontology's actions as an agent's tools: the tool description, skills, which tools an agent gets | `docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md:9-243` | — |
+| An agent's identity against the Ontology by MCP: authentication and what it may read and write | `docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md:9-31` | — |
+| A sample architecture of agents, MCP and the Ontology | `docs/palantir/extra/14-ontology-mcp-sample-architecture.md:9-45` | — |
+| Functions: logic that reads objects and returns values or edits, versioned and published | `docs/palantir/extra/15-functions-overview.md:9-37` | — |
+| Functions on objects: the questions an application or agent asks, answered from objects and links | `docs/palantir/extra/16-functions-on-objects.md:9-32` | — |
+| Pro-code agents built on the Ontology | `docs/palantir/extra/17-agents-overview.md:9-39` | — |
+| Scoped permissions of an agent: what an agent may reach, inherited from a user or a project | `docs/palantir/extra/18-agents-scoped-permissions.md:9-37` | — |
+| Object and property security policies: who sees which object and which property | `docs/palantir/extra/19-object-security-policies.md:9-176` | — |
+| Global branching: changing the Ontology, its actions and functions on a branch before main | `docs/palantir/extra/20-global-branching-core-concepts.md:9-187` | — |
 
 ### Rust
 

@@ -1,5 +1,5 @@
 87914733886b5fd86223ef9ae8d04064f1afe7c3fd539bda2228ba40b0701a46  README.md
-3ac3789e2e296d2994d067d75f41ebdba5d3c3f76deaa13e2f8b7b27dad8db52  ROUTES.md
+222289c363b66d90f4af28a2687cf250f6e8dc9b81dd9372754e12de7241fc5e  ROUTES.md
 9204e725f16293d0d57218d6ff22a34a651c59e93f78262902147b21f70b3892  check-routes.py
 e3a2ea475e9948c7baeda6c009a60a138b7e8f55405c92b29006486b862a5862  docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md
 0efd55cc5ae864e1a658390850c287298964a30d9ca829929c49b5ab9ba0a0a6  docs/anthropic/00-anthropic-index.md
@@ -54,6 +54,16 @@ f0ddbd06e5020f92b9e4c3f5d3caebbe01232912990676a1ee5b4f38b12b83e7  docs/palantir/
 0bb12df592d0613943ee0cd278a7e891a20b6f8b0d7f3c51d161acf33979e96e  docs/palantir/extra/08-superrepo-core-concepts-osdk.md
 02c4a0214ae1f8f75183bdcb9cf0ecc092ff839526e5539853a9fe08a1e1cf78  docs/palantir/extra/09-aip-evals-create-suite.md
 f8a028a33c42ac7b4859e2008edbaff7f7320c6809959d53bd1288440af3df50  docs/palantir/extra/10-apollo-plans-and-constraints.md
+71357fc77bd40c99e98b394df5ea12cf8bc824303e88f22e739223b0282e4b31  docs/palantir/extra/11-ontology-mcp-overview.md
+3e1d6b1c755a46d6bdbc10bf7bfd4a072482ed1a8bc4ef7011d6194cec30b1d1  docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md
+fc02f9fad70d428d873b9e4c704272e0e305cdd24f4d10f82fd0f364a3e985c9  docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md
+c5fae011c17297b8082f3a2d145d83caae415c8d7485f8f579df470d66ddfc55  docs/palantir/extra/14-ontology-mcp-sample-architecture.md
+dc6a5ba1a7715c1cebbe4830017ebd293b4994eebe187971afdec9517ac1257e  docs/palantir/extra/15-functions-overview.md
+09fdedf59a2860e74f15c3505ddd05a470bb1e1b6017228067c24f7fbeac9dbc  docs/palantir/extra/16-functions-on-objects.md
+652692f18e53c6ea8e14fb3bb074a739fc488a1533f3f26f8082fc850ba617b9  docs/palantir/extra/17-agents-overview.md
+14e2d8d728bb3255018365f92144dad82118d4ddd484bdc4fdc31c8043919b93  docs/palantir/extra/18-agents-scoped-permissions.md
+5094395af014542c5a0ee019a1f6cd482779d77e0b08629bf650cb0c0bf1dba0  docs/palantir/extra/19-object-security-policies.md
+10540008232b0b14f1ed572e16b1505e9f7dd1a280213e274fc87014fe31aed7  docs/palantir/extra/20-global-branching-core-concepts.md
 b0a74125c8cde4c00f81b835ecf68bebb6d5a1295f28b791b7bf197035e7a087  docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md
 c1d0505aca861940a68fa35556ce96b105f421c5b4a11f95bef7f20fae894c06  docs/rust/01-bun-rewriting-bun-in-rust.md
 fdde6962198289c16c271064887c3158073e877888b2d7d797ea1f55c38ed2fc  docs/rust/02-github-copilot-runtime-to-rust.md
@@ -86,7 +96,7 @@ f2dccfca2f290b818e673371fd931d40de89b2ac9622634e1ad39f7472c8ee6e  docs/spec-driv
 163e3fd308dd24b26c4084bfbd4ab6257ff12bbe266b43a0e8542f26e68729e5  docs/tailscale/01-tailscale-com-tailscale-ssh.md
 75b699c930436f9390148a3f71764aff7b5498966d895984b5bf5ecd18f924c0  docs/tailscale/02-tailscale-com-tsidp.md
 6a10b4a5894d52d6c19ad8a9a73feabc5e88f1290c4c6082035d4e165bf6b5e4  docs/tailscale/03-tailscale-com-grants-vs-acls.md
-1276b0ec0c147853ded1fbd64b7db0d8dae675bebf339922860c85bc65f83740  llms.txt
+101446671672abce3efb435017d9ffd0fcb883e827729e619a35322f94cea938  llms.txt
 c8a19313a0488e3e5d55da61d514b08a037eff99a153bbff591458fea7b20a86  sources/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.html
 7dc411bffd5cf7cda551284c9b51a46860d4fd3b1b473d644aeff163d015e1f3  sources/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.html
 cdc5e548f71dae6a8989118e64810684ee55b4031af290f7b9f00e5afbfa5571  sources/03-claude-com-resources-articles-introduction-to-agentic-coding.html
