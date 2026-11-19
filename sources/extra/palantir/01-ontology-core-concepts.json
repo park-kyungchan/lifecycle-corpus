@@ -1,0 +1,96 @@
+{
+  "source_url": "https://www.palantir.com/docs/foundry/ontology/core-concepts/",
+  "productId": "foundry",
+  "categoryId": "ontology",
+  "sectionId": null,
+  "pageId": "core-concepts",
+  "metadata": {
+    "data": {
+      "pageTitle": "Documentation | Ontology building > Core concepts",
+      "slug": "/foundry/ontology/core-concepts/",
+      "noIndex": false,
+      "socialImageUrl": "https://palantir.com/docs/resources/homepage/iso-grid.png",
+      "seoDescription": "This page describes major concepts related to the Ontology in Foundry. An Ontology is a categorization of the world. In Foundry, the Ontology is...",
+      "socialImageAlt": "Documentation | Palantir",
+      "socialDescription": "This page describes major concepts related to the Ontology in Foundry. An Ontology is a categorization of the world. In Foundry, the Ontology is...",
+      "socialTitle": "Palantir",
+      "twitterHandle": "palantirtech"
+    }
+  },
+  "tableOfContentsItems": [
+    {
+      "type": "tocItem",
+      "href": "#core-concepts",
+      "title": "Core concepts",
+      "children": [
+        {
+          "type": "tocSubItem",
+          "href": "#ontology",
+          "title": "Ontology"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#object-type",
+          "title": "Object type"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#property",
+          "title": "Property"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#shared-property",
+          "title": "Shared property"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#link-type",
+          "title": "Link type"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#action-type",
+          "title": "Action type"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#roles",
+          "title": "Roles"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#functions",
+          "title": "Functions"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#interfaces",
+          "title": "Interfaces"
+        },
+        {
+          "type": "tocSubItem",
+          "href": "#object-views",
+          "title": "Object Views"
+        }
+      ]
+    }
+  ],
+  "pageNeighbours": {
+    "previousPage": {
+      "type": "urlBreadcrumbLink",
+      "breadcrumbs": [
+        "Models in the Ontology"
+      ],
+      "url": "/foundry/ontology/models/"
+    },
+    "nextPage": {
+      "type": "urlBreadcrumbLink",
+      "breadcrumbs": [
+        "Ontology-aware applications"
+      ],
+      "url": "/foundry/ontology/applications/"
+    }
+  },
+  "markdown": "# Core concepts\n\nThis page describes major concepts related to the Ontology in Foundry.\n\n## Ontology\n\nAn Ontology is a categorization of the world. In Foundry, the Ontology is the digital twin of an organization, integrating the organization's digital assets (datasets and models) into a coherent whole. The Foundry Ontology creates a complete picture of an organization\u00e2\u0080\u0099s world by mapping datasets and models to object types, properties, link types, and action types.\n\n* An [object type](#object-type) defines an entity or event in an organization.\n* A [property](#property) defines the object type\u00e2\u0080\u0099s characteristics.\n* A [link type](#link-type) defines the relationship between two object types.\n* An [action type](#action-type) defines how an object type can be modified.\n\nThe concepts that comprise the Ontology have parallels in the structure of a dataset. You can think of each object type as analogous to a dataset; an object is an instance of an object type, just as a row is one entry in a dataset. The columns in a dataset are analogous to properties of an object, as they provide additional information for a given row. The value in a dataset field (like a cell in a spreadsheet) is akin to the property value of an object. And just as datasets can be joined together in various ways, objects can have links between them based on property values. The table below summarizes this comparison:\n\n|Datasets |Ontology       |\n|---    |---            |\n|Dataset  |Object type    |\n|Row      |Object         |\n|Column   |Property       |\n|Field    |Property value |\n|Join     |Link type      |\n\nThe diagram below demonstrates how these concepts can come together to create an Ontology. The content below continues to define the different components of the Ontology in more depth.\n\n<img src=\"./media/airline-ontology.png\" alt=\"Aviation Ontology\" height=\"500\" />\n\n## Object type\n\nAn **object type** is the schema definition of a real-world entity or event. An **object** refers to a single instance of an object type; an object corresponds to a single real-world entity or event. An **object set** refers to a collection of multiple object instances; that is, an object set represents a group of real-world entities or events.\n\n[Learn more about object types.](/docs/foundry/object-link-types/object-types-overview/)\n\n## Property\n\nA **property** of an object type is the schema definition of a characteristic of a real-world entity or event. A **property value** refers to the value of a property on an object, or a single instance of that real world entity or event.\n\n[Learn more about properties.](/docs/foundry/object-link-types/properties-overview/)\n\n## Shared property\n\nA **shared property** is a property that can be used on multiple object types in your ontology. Shared properties allow for consistent data modeling across object types and centralized management of property metadata.\n\n[Learn more about shared properties.](/docs/foundry/object-link-types/shared-property-overview/)\n\n## Link type\n\nA **link type** is the schema definition of a relationship between two object types. A **link** refers to a single instance of that relationship between two objects.\n\n[Learn more about link types.](/docs/foundry/object-link-types/link-types-overview/)\n\n## Action type\n\nAn **action type** is the schema definition of a set of changes or edits to objects, property values, and links that a user can take at once. It also includes the side effect behaviors that occur with action submission. Once an action type is configured in the Ontology, end users can make changes to objects by applying actions.\n\n[Learn more about action types.](/docs/foundry/action-types/overview/)\n\n## Roles\n\n**Roles** are the central permissioning model in the Ontology. Similar to roles in the Foundry filesystem, Ontology roles grant access to ontological resources. Roles can be granted on the Ontology level or the individual resource level.\n\nLearn more about [Ontology roles](/docs/foundry/object-permissioning/ontology-permissions/) and how they are used for object types, link types, and action types.\n\n## Functions\n\nA **function** is a piece of code-based logic that takes in input parameters and returns an output. Functions are natively integrated with the Ontology: they can take objects and object sets as input, read property values of objects, and be used across action types and applications that build on the Ontology.\n\n[Learn more about Functions in general](/docs/foundry/functions/overview/), or [learn more about Ontology-based Functions](/docs/foundry/functions/functions-on-objects/).\n\n## Interfaces\n\nAn **interface** is an Ontology type that describes the shape of an object type and its capabilities. Interfaces provide object type polymorphism, allowing for consistent modeling of and interaction with object types that share a common shape.\n\nLearn more about [interfaces](/docs/foundry/interfaces/interface-overview/).\n\n## Object Views\n\n**Object Views** are a central hub for all information and workflows related to a particular object. This includes key information about an object, any linked objects, and related metrics, as well as analyses, dashboards, and applications related to the object.\n\n[Learn more about Object Views.](/docs/foundry/object-views/overview/)\n"
+}

@@ -1,0 +1,10 @@
+01 user-supplied transcript of https://youtu.be/4uPU1Q5hlFA (file copied from the user's notebook-tool export; not fetched)
+02 https://kiro.dev/docs/specs/
+03 https://raw.githubusercontent.com/github/spec-kit/main/README.md
+04 https://raw.githubusercontent.com/github/spec-kit/main/spec-driven.md
+05 https://www.veracode.com/resources/analyst-reports/2025-genai-code-security-report/
+06 https://www.veracode.com/blog/genai-code-security-report/
+07 https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+08 https://metr.org/blog/2026-02-24-uplift-update/
+09 https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
+10 https://www.anthropic.com/claude-fable-and-mythos-5-2

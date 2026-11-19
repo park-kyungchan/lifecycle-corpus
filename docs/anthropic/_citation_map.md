@@ -1,0 +1,16 @@
+# Citation Map: Legacy `T/01` & `01:` References to Updated Files
+
+This map translates legacy line-number citations in `REVIEW-INTEGRATION-2.md` and `NOTES.md` (which referenced the pre-cleanup `text/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.txt`) to their exact line numbers in the cleaned `text/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.txt` and `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md`.
+
+| Legacy Citation | Referenced In | Updated `text/01` Lines | Updated `docs/anthropic/01` Lines | Quoted / Summarized Content |
+| --- | --- | --- | --- | --- |
+| `T/01:396-406` | `REVIEW-INTEGRATION-2.md:129` | `text/01-...txt:236-241` | `docs/anthropic/01-...md:249-254` | The engineer starts the session in plan mode with Claude ... Accept the plan and let Claude implement. With a solid plan, the implementation is often a single pass. |
+| `01:398-430` | `NOTES.md:6` | `text/01-...txt:237-263` | `docs/anthropic/01-...md:250-276` | Plan mode workflow + `plan.md` worked example (Files that change, Order of work, Risks, Proof). |
+| `T/01:482 / 01:482` | `REVIEW-INTEGRATION-2.md:153, NOTES.md:6` | `text/01-...txt:314` | `docs/anthropic/01-...md:327` | Keep `CLAUDE.md` under a page, because Claude reads all of it at the start of a session and anything stale is taking up context for no benefit. |
+| `01:571` | `NOTES.md:6` | `text/01-...txt:394` | `docs/anthropic/01-...md:407` | A skill is advisory; a policy that must always hold needs something deterministic behind the skill, such as a hook or review pass. |
+| `T/01:622 / 01:622` | `REVIEW-INTEGRATION-2.md:38, NOTES.md:6` | `text/01-...txt:438` | `docs/anthropic/01-...md:451` | The practical ceiling for parallel sessions is how many streams one person can review properly. |
+| `T/01:661 / 01:661` | `REVIEW-INTEGRATION-2.md:131, NOTES.md:6` | `text/01-...txt:474` | `docs/anthropic/01-...md:487` | The verifier subagent packages the final check by running a fresh context window once the session believes the work is done. |
+| `T/01:675-685 / 01:675` | `REVIEW-INTEGRATION-2.md:130, NOTES.md:6` | `text/01-...txt:487-492` | `docs/anthropic/01-...md:500-505` | Single verification command (`make test` / `npm test`) exiting non-zero, CLAUDE.md Commands, quantifiable target, failing test first for bug fixes, visual check, verification part of done. |
+| `T/01:737-743 / 01:737-743` | `REVIEW-INTEGRATION-2.md:134, NOTES.md:6` | `text/01-...txt:535-538` | `docs/anthropic/01-...md:548-551` | Evals: 20 to 50 real tasks, prompt + checks, run non-interactively in CI on schedule and on changes to CLAUDE.md/skills/hooks, gate config changes. |
+| `T/01:831-839 / 01:831-839` | `REVIEW-INTEGRATION-2.md:132, NOTES.md:6, NOTES.md:12` | `text/01-...txt:616-624` | `docs/anthropic/01-...md:629-637` | REVIEW.md sections: Reserve Important for findings that would break behavior, leak data or breach a policy; Cap the nits (at most five); Do not report generated files or anything CI already enforces. |
+| `T/01:843` | `REVIEW-INTEGRATION-2.md:133` | `text/01-...txt:629` | `docs/anthropic/01-...md:642` | Separation of duties: findings, fixes, ratings and approvals are logged in the PR history, so the PR is the audit record. |
