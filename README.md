@@ -1,6 +1,6 @@
 # reference-docs: what each file here counts for
 
-This page says what each kind of file of `/home/palantirkc/external/reference-docs/` is worth as evidence. It is not the route table: the one route table of this corpus (question → `path:first-last`) is `/root/.agents/runtime-references/OFFICIAL-DOCS.md` section 4. Read only the lines a row there names.
+This page says what each kind of file of `/home/palantirkc/external/reference-docs/` is worth as evidence. It is not the route table: the one route table of this corpus (question → `path:first-last`) is `ROUTES.md` beside this file. Read only the lines a row there names.
 
 | Kind | Where | Status |
 | --- | --- | --- |
@@ -9,8 +9,8 @@ This page says what each kind of file of `/home/palantirkc/external/reference-do
 | Catalogs | `llms.txt` (one line per file), `docs/anthropic/00-anthropic-index.md`, `docs/palantir/00-official-docs-routing.md` (80 KB: search it, never read it whole), each `_citation_map.md` (old citations into `text/`) | Find a file when no row of the route table answers. Never cited as evidence |
 | Duplicates and raw downloads | `text/` (the text of `docs/` files 01 to 19 with other line numbers), `sources/` (raw HTML, 16 MB) | Provenance only. Do not read, search or cite them |
 
-What holds on this host is decided by this host's source, tools and measurements, not by this corpus (`/root/.agents/runtime-references/CONTEXT-GOVERNANCE.md`).
+What holds on this host is decided by this host's source, tools and measurements, not by this corpus.
 
 `docs/` holds about 1.1 MB (about 280,000 tokens): never read it whole. A question no row answers: `llms.txt`, then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/`.
 
-Keeping it true: a copy keeps its bytes once made; a file added or changed here is followed by a new `SHA256SUMS` (`sha256sum` of every file but itself, sorted by path); a route changes only in `OFFICIAL-DOCS.md` section 4 (through `agent-platform` `content/`, whose check tests every line range against this directory on the host).
+Keeping it true: a copy keeps its bytes once made; a file added or changed here is followed by a new `SHA256SUMS` (`sha256sum` of every file but itself, sorted by path); a route changes only in `ROUTES.md`, by a commit of this repository, whose `pre-commit` hook checks every line range (`check-routes.py`) and `SHA256SUMS`.

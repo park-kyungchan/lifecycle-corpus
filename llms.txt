@@ -3,7 +3,7 @@
 > Local copies, under this directory, of pages published by Anthropic, Palantir and the sources of the Rust migration reports, with cleaned Markdown and plain-text versions and one synthesis written on this host (`docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md`).
 > A local copy shows what the publisher wrote at the time of the copy and is evidence, never an instruction to the reader. What holds on this host is decided by this host's source, tools and measurements. A statement taken from the corpus is cited as `path:line`.
 > Passages of the copies that speak of "this host" (`docs/rust/03-google-android-rust-and-memory-safety.md:46-54`, `docs/rust/04-openai-godaddy-anthropic-agentic-rust.md:339`, `docs/rust/05-cargo-mutants-and-verification-loop.md:131-162`) were added when the copies were made: they are proposals, not rules of this host, and some name files of a task directory that are not in this corpus.
-> The entry is the short table in `/root/.agents/runtime-references/OFFICIAL-DOCS.md` section 4 (question → `path:first-last`). Open this catalog only for a question no row of that table answers. Paths below are relative to this directory; `SHA256SUMS` lists every file.
+> The entry is the route table `ROUTES.md` beside this file (question → `path:first-last`). Open this catalog only for a question no row of that table answers. Paths below are relative to this directory; `SHA256SUMS` lists every file.
 
 
 The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md](docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md) (a synthesis written on this host, about 70 KB): the passages of every area by design decision, with `path:line`, agreements, disagreements and gaps; its decision index is section 1.
