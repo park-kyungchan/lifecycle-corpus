@@ -29,6 +29,10 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | A record of each decision: who submitted what, when, with which values | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
 | Instructions written for earlier models: delegation lines, cautions that piled up in memory, "never" rules | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:140-180` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:312-362` |
 | A long agent run that stops early; who owns the code; a report a reader understands alone | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:53-97` | `:181-195`; `:31-52` (effort) |
+| How prompt caching works, what a cache write and a cache read cost, how long a cache lives (the cost of a long Lead session's re-read) | `docs/anthropic/13-platform-claude-com-prompt-caching.md:233-304` | `:311-554` (automatic caching in multi-turn sessions, TTL); `:620-700` (strategies, limits) |
+| Clearing old tool results and thinking from a long session; how context editing meets the prompt cache | `docs/anthropic/14-platform-claude-com-context-editing.md:50-119` | `:120-332` (tool result clearing) |
+| Compaction at a threshold, on demand or in the background | `docs/anthropic/15-platform-claude-com-compaction.md:1-54` | — |
+| How tokens accumulate in the context window over turns and tool calls; context awareness; overflow | `docs/anthropic/16-platform-claude-com-context-windows.md:18-175` | — |
 
 ### The life cycle, stage by stage
 
@@ -110,6 +114,14 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Production Rust migrations and what their numbers prove | `docs/rust/10-production-rust-migrations-and-systems.md:57-69` | `:70-181` |
 | Research on loops of an LLM with the Rust compiler; what `cargo check` catches and what it misses | `docs/rust/11-academic-llm-rust-verification-loops.md:43-104` | `:105-112` |
 | The next Cargo (1.101, not yet released): trim-paths, git fetch, fixes to 1.100 lints and build dir | `docs/rust/12-cargo-1-101-changelog-unreleased.md:12-119` | — |
+
+### Hosts and network: Tailscale
+
+| Question | Start | Also |
+| --- | --- | --- |
+| How Tailscale SSH authenticates and authorizes a connection by the tailnet policy; check mode | `docs/tailscale/01-tailscale-com-tailscale-ssh.md:62-93` | `:94-200` (configuration) |
+| An identity provider inside the tailnet (tsidp): the authenticated caller of a service without another login | `docs/tailscale/02-tailscale-com-tsidp.md:10-134` | `:197-285` (OIDC clients) |
+| Grants against ACLs: the tailnet's access-control model | `docs/tailscale/03-tailscale-com-grants-vs-acls.md:10-111` | — |
 
 ## Vendor documentation indexes
 

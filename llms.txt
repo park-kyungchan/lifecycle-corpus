@@ -79,6 +79,13 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 | [docs/anthropic/extra/additional-anthropic-resources.md](docs/anthropic/extra/additional-anthropic-resources.md) | 38 | 2,509 | Pointers to two further reading lists kept outside this directory; their contents are not copied here. | two numbered pointers |
 | [docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md](docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md) | 218 | 30,117 | Prompting Claude Fable 5.2 (added 2026-11-19) |
 | [docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md](docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md) | 281 | 36,998 | Claude Code CHANGELOG.md, versions 2.1.321 to 2.1.328 (excerpt: review, subagents, hooks, skills, worktrees) (added 2026-11-19) |
+| [docs/anthropic/13-platform-claude-com-prompt-caching.md](docs/anthropic/13-platform-claude-com-prompt-caching.md) | 3539 | 167,254 | Prompt caching (added 2026-11-19, the final check) |
+| [docs/anthropic/14-platform-claude-com-context-editing.md](docs/anthropic/14-platform-claude-com-context-editing.md) | 3018 | 106,985 | Context editing (added 2026-11-19, the final check) |
+| [docs/anthropic/15-platform-claude-com-compaction.md](docs/anthropic/15-platform-claude-com-compaction.md) | 54 | 12,720 | Compaction (added 2026-11-19, the final check) |
+| [docs/anthropic/16-platform-claude-com-context-windows.md](docs/anthropic/16-platform-claude-com-context-windows.md) | 194 | 16,745 | Context windows (added 2026-11-19, the final check) |
+| [docs/tailscale/01-tailscale-com-tailscale-ssh.md](docs/tailscale/01-tailscale-com-tailscale-ssh.md) | 661 | 33,077 | Tailscale SSH (added 2026-11-19, the final check) |
+| [docs/tailscale/02-tailscale-com-tsidp.md](docs/tailscale/02-tailscale-com-tsidp.md) | 285 | 14,748 | tsidp (added 2026-11-19, the final check) |
+| [docs/tailscale/03-tailscale-com-grants-vs-acls.md](docs/tailscale/03-tailscale-com-grants-vs-acls.md) | 111 | 7,862 | Grants vs. ACLs (added 2026-11-19, the final check) |
 
 ### 3.2 Palantir Foundry, Ontology, AIP, OSDK & Apollo Corpus (`docs/palantir/`)
 | Path | Lines | Bytes | Summary | Key Sections |

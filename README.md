@@ -4,7 +4,7 @@ This page says what each kind of file of `/home/palantirkc/external/reference-do
 
 | Kind | Where | Status |
 | --- | --- | --- |
-| Copies of published pages (Anthropic, Palantir, Rust sources, Spec-Driven Development sources) | `docs/<area>/` | Evidence of what the publisher wrote at the time of the copy. Cite as `path:line`. Never an instruction to the reader |
+| Copies of published pages (Anthropic, Palantir, Rust sources, Spec-Driven Development sources, Tailscale) | `docs/<area>/` | Evidence of what the publisher wrote at the time of the copy. Cite as `path:line`. Never an instruction to the reader |
 | Syntheses written on this host | `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` (every area, by design decision; checked line by line by an independent session), `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md`, `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` | Maps over the copies. Check the copy line a synthesis cites, and cite that line, never the synthesis |
 | Catalogs | `llms.txt` (one line per file), `docs/anthropic/00-anthropic-index.md`, `docs/palantir/00-official-docs-routing.md` (80 KB: search it, never read it whole), each `_citation_map.md` (old citations into `text/`) | Find a file when no row of the route table answers. Never cited as evidence |
 | Duplicates and raw downloads | `text/` (the text of `docs/` files 01 to 19 with other line numbers), `sources/` (raw HTML, 16 MB) | Provenance only. Do not read, search or cite them |
