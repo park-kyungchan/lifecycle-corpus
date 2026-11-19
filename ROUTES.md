@@ -110,3 +110,25 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Production Rust migrations and what their numbers prove | `docs/rust/10-production-rust-migrations-and-systems.md:57-69` | `:70-181` |
 | Research on loops of an LLM with the Rust compiler; what `cargo check` catches and what it misses | `docs/rust/11-academic-llm-rust-verification-loops.md:43-104` | `:105-112` |
 | The next Cargo (1.101, not yet released): trim-paths, git fetch, fixes to 1.100 lints and build dir | `docs/rust/12-cargo-1-101-changelog-unreleased.md:12-119` | — |
+
+## Vendor documentation indexes
+
+The official online index of each tool this host runs (moved here from the shared instructions' `OFFICIAL-DOCS.md` sections 1 to 3, 2026-11-19: external sources live under `/home/palantirkc/external/`). A question about a vendor's tool is answered from the installed tool's `--help` first, then from the one page of its index that answers it; these are links, not local copies.
+
+- Claude Code: https://code.claude.com/docs/llms.txt
+- Anthropic API: https://docs.claude.com/llms.txt
+- Codex: https://learn.chatgpt.com/docs/llms.txt
+- Muse: https://dev.meta.ai/llms.txt
+- Antigravity: https://antigravity.google/llms.txt
+- Grok Build: https://docs.x.ai/llms.txt
+- Herdr: https://herdr.dev/llms.txt and https://herdr.dev/agent-guide.md
+- Hindsight: https://hindsight.vectorize.io/llms.txt and https://hindsight.vectorize.io/api-reference
+- Docker: https://docs.docker.com/llms.txt
+- Tailscale: https://tailscale.com/docs/llms.txt
+- Hostinger: https://www.hostinger.com/llms.txt, https://www.hostinger.com/api/llms.txt and https://developers.hostinger.com/openapi/openapi.json
+- Model Context Protocol: https://modelcontextprotocol.io/llms.txt
+- OpenSSH: https://www.openssh.com/manual.html
+- systemd: https://www.freedesktop.org/software/systemd/man/latest/
+- Git and GitHub CLI: https://git-scm.com/docs and https://cli.github.com/manual/
+- Rust and Cargo: https://doc.rust-lang.org/cargo/ and https://doc.rust-lang.org/rustc/
+- Node.js and Bun: https://nodejs.org/api/ and https://bun.sh/docs
