@@ -186,3 +186,25 @@ The question these copies serve: what SDD is today, as against its legacy forms 
 | [docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md](docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md) | 132 | 5,851 | Spec Kit Workflows (overview) (added 2026-11-19) |
 | [docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md](docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md) | 1255 | 66,647 | A Gated Spec-Driven Workflow: An Audit-Trail Study of Coding-Agent Work (added 2026-11-19) |
 | [docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md](docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md) | 1199 | 75,477 | Spec-Driven Development as Prescribed and as Practiced (added 2026-11-19) |
+| [docs/palantir/extra/21-why-create-an-ontology.md](docs/palantir/extra/21-why-create-an-ontology.md) | Why create an Ontology? (added 2026-11-20) |
+| [docs/palantir/extra/22-derived-properties.md](docs/palantir/extra/22-derived-properties.md) | Derived properties (added 2026-11-20) |
+| [docs/palantir/extra/23-ontology-scenarios.md](docs/palantir/extra/23-ontology-scenarios.md) | Ontology scenarios (added 2026-11-20) |
+| [docs/palantir/extra/24-aip-logic-overview.md](docs/palantir/extra/24-aip-logic-overview.md) | AIP Logic overview (added 2026-11-20) |
+| [docs/palantir/extra/25-aip-logic-core-concepts.md](docs/palantir/extra/25-aip-logic-core-concepts.md) | AIP Logic core concepts (added 2026-11-20) |
+| [docs/palantir/extra/26-action-types-webhooks.md](docs/palantir/extra/26-action-types-webhooks.md) | Webhooks (action types) (added 2026-11-20) |
+| [docs/palantir/extra/27-ontology-design-best-practices.md](docs/palantir/extra/27-ontology-design-best-practices.md) | Ontology design: Best practices (added 2026-11-20) |
+| [docs/palantir/extra/28-blog-connecting-ai-to-decisions.md](docs/palantir/extra/28-blog-connecting-ai-to-decisions.md) | Connecting AI to Decisions with the Palantir Ontology (blog) (added 2026-11-20) |
+| [docs/spec-driven-development/15-thoughtworks-radar-spec-driven-development.md](docs/spec-driven-development/15-thoughtworks-radar-spec-driven-development.md) | Thoughtworks Technology Radar: Spec-driven development (added 2026-11-20) |
+| [docs/spec-driven-development/16-kiro-steering.md](docs/spec-driven-development/16-kiro-steering.md) | Kiro steering (added 2026-11-20) |
+| [docs/spec-driven-development/17-kiro-hooks.md](docs/spec-driven-development/17-kiro-hooks.md) | Kiro hooks (added 2026-11-20) |
+| [docs/spec-driven-development/18-kiro-feature-specs-ears.md](docs/spec-driven-development/18-kiro-feature-specs-ears.md) | Kiro Feature Specs, EARS notation (added 2026-11-20) |
+| [docs/spec-driven-development/19-agents-md.md](docs/spec-driven-development/19-agents-md.md) | AGENTS.md (added 2026-11-20) |
+| [docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md](docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md) | Why AI Infrastructure Is Being Rewritten in Rust (video transcript) (added 2026-11-20) |
+| [docs/rust/14-huggingface-tokenizers-readme.md](docs/rust/14-huggingface-tokenizers-readme.md) | Hugging Face tokenizers README (added 2026-11-20) |
+| [docs/rust/15-huggingface-candle-readme.md](docs/rust/15-huggingface-candle-readme.md) | Hugging Face candle README (added 2026-11-20) |
+| [docs/rust/16-sonos-tract-readme.md](docs/rust/16-sonos-tract-readme.md) | Sonos tract README (added 2026-11-20) |
+| [docs/rust/17-firecracker-readme.md](docs/rust/17-firecracker-readme.md) | Firecracker README (added 2026-11-20) |
+| [docs/rust/18-prime-intellect-prime-agent-rust.md](docs/rust/18-prime-intellect-prime-agent-rust.md) | Rewriting Prime Agent in Rust (added 2026-11-20) |
+| [docs/rust/19-openai-codex-readme.md](docs/rust/19-openai-codex-readme.md) | OpenAI Codex README (added 2026-11-20) |
+| [docs/rust/20-huggingface-tgi-router-readme.md](docs/rust/20-huggingface-tgi-router-readme.md) | Text Generation Inference router README (added 2026-11-20) |
+| [docs/rust/21-astral-uv.md](docs/rust/21-astral-uv.md) | Astral uv: Python packaging in Rust (added 2026-11-20) |

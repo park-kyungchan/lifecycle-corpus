@@ -74,6 +74,11 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Review gates as a resumable workflow step: verdicts, pause, resume, repeat of side effects | `docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md:28-81` | `:103-115` |
 | A gated SDD workflow in Claude Code, measured: reviewer subagent, declared files, block check; where a self-checking orchestrator fails | `docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md:229-256` | `:469-600`; `:815-856` |
 | SDD in practice, independent evidence: what specs contain, stale specs, cost of planning and review | `docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md:568-924` | `:936-1061` |
+| SDD in the Thoughtworks Technology Radar: Assess, definition still evolving, bitter-lesson caution | `docs/spec-driven-development/15-thoughtworks-radar-spec-driven-development.md:10-20` | `docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md:42-44` |
+| Kiro steering: persistent project knowledge, workspace/global/team scope, inclusion modes | `docs/spec-driven-development/16-kiro-steering.md:16-64` | — |
+| Kiro hooks: event-triggered shell or agent actions, confirmation prompts | `docs/spec-driven-development/17-kiro-hooks.md:13-62` | — |
+| Kiro requirements in EARS form (WHEN / THE SYSTEM SHALL), requirements-first against design-first | `docs/spec-driven-development/18-kiro-feature-specs-ears.md:94-120` | `:48-80` |
+| AGENTS.md: the open instruction-file format, what belongs in it against README | `docs/spec-driven-development/19-agents-md.md:10-41` | — |
 
 ### The Ontology in Palantir's sense
 
@@ -102,6 +107,13 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Scoped permissions of an agent: what an agent may reach, inherited from a user or a project | `docs/palantir/extra/18-agents-scoped-permissions.md:9-37` | — |
 | Object and property security policies: who sees which object and which property | `docs/palantir/extra/19-object-security-policies.md:9-176` | — |
 | Global branching: changing the Ontology, its actions and functions on a branch before main | `docs/palantir/extra/20-global-branching-core-concepts.md:9-187` | — |
+| Why an Ontology at all, in Palantir's own words: decisions as data + logic + action + security; decision lineage | `docs/palantir/extra/21-why-create-an-ontology.md:15-60` | `docs/palantir/extra/28-blog-connecting-ai-to-decisions.md:12-40` |
+| The Ontology as decision layer for humans and agents (blog form of the same argument) | `docs/palantir/extra/28-blog-connecting-ai-to-decisions.md:12-60` | `docs/palantir/extra/21-why-create-an-ontology.md:15-60` |
+| Derived properties: computed at query time, read-only, not stored; ontology- against runtime-defined | `docs/palantir/extra/22-derived-properties.md:13-60` | `:102-123` |
+| Scenarios: sandboxed what-if edits from actions, comparison, 31-day lifespan, auto-rebase | `docs/palantir/extra/23-ontology-scenarios.md:17-45` | — |
+| AIP Logic: LLM functions over the Ontology, automation, read-time-only enforcement warning | `docs/palantir/extra/24-aip-logic-overview.md:13-33` | `docs/palantir/extra/25-aip-logic-core-concepts.md:18-50` |
+| Webhooks on actions: writeback against side effect, writing decisions to source systems | `docs/palantir/extra/26-action-types-webhooks.md:15-60` | — |
+| How to design an Ontology well: model reality not systems, rule of three, validate on real questions | `docs/palantir/extra/27-ontology-design-best-practices.md:20-60` | — |
 
 ### Rust
 
@@ -124,6 +136,15 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Production Rust migrations and what their numbers prove | `docs/rust/10-production-rust-migrations-and-systems.md:57-69` | `:70-181` |
 | Research on loops of an LLM with the Rust compiler; what `cargo check` catches and what it misses | `docs/rust/11-academic-llm-rust-verification-loops.md:43-104` | `:105-112` |
 | The next Cargo (1.101, not yet released): trim-paths, git fetch, fixes to 1.100 lints and build dir | `docs/rust/12-cargo-1-101-changelog-unreleased.md:12-119` | — |
+| The user's Rust video, claim by claim (model against infrastructure, CPU-bound caveat, measure first) | `docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md:21-87` | — |
+| Hugging Face tokenizers: Rust core as reference implementation under Python bindings | `docs/rust/14-huggingface-tokenizers-readme.md:54-90` | — |
+| Candle: a minimal Rust ML framework with GPU support; what it is and is not | `docs/rust/15-huggingface-candle-readme.md:10-46` | — |
+| Sonos tract: Rust neural-network inference across hardware targets | `docs/rust/16-sonos-tract-readme.md:10-70` | — |
+| Firecracker: Rust microVM monitor behind Lambda; minimal device model, KVM isolation | `docs/rust/17-firecracker-readme.md:14-60` | `docs/rust/10-production-rust-migrations-and-systems.md:70-181` |
+| Prime Intellect's TypeScript-to-Rust agent rewrite: parity checks, own-harness benchmarks, hillclimb | `docs/rust/18-prime-intellect-prime-agent-rust.md:81-175` | — |
+| OpenAI Codex CLI: a local coding agent; what its README does and does not say about Rust | `docs/rust/19-openai-codex-readme.md:10-37` | — |
+| Text Generation Inference router in Rust: continuous batching, prefill/decode scheduling | `docs/rust/20-huggingface-tgi-router-readme.md:10-48` | — |
+| Astral uv: Rust Python packaging, measured 8-10x / 80-115x claims and their benchmark scope | `docs/rust/21-astral-uv.md:59-75` | — |
 
 ### Hosts and network: Tailscale
 
