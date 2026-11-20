@@ -11,6 +11,6 @@ This page says what each kind of file of `/home/palantirkc/external/reference-do
 
 What holds on this host is decided by this host's source, tools and measurements, not by this corpus.
 
-`docs/` holds about 1.1 MB (about 280,000 tokens): never read it whole. A question no row answers: `llms.txt`, then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/`.
+`docs/` holds about 3.7 MB (about 920,000 tokens): never read it whole. A question no row answers: `llms.txt`, then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/`.
 
 Keeping it true: a copy keeps its bytes once made; a file added or changed here is followed by a new `SHA256SUMS` (`sha256sum` of every file but itself, sorted by path); a route changes only in `ROUTES.md`, by a commit of this repository, whose `pre-commit` hook checks every line range (`check-routes.py`) and `SHA256SUMS`.

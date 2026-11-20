@@ -6,168 +6,258 @@ Question → the lines to read. A change of a route is a commit of this reposito
 
 - Paths below are under `/home/palantirkc/external/reference-docs/`, written in full; `:a-b` alone is the same file as the path before it. Read only the lines a row names: `sed -n '<a>,<b>p' /home/palantirkc/external/reference-docs/<path>`. "Start" answers most questions; "Also" adds a second view. Cite what you use as `path:line`.
 - Never read a file of the corpus whole, and never read `text/` or `sources/` (the same text with other line numbers, and raw downloads).
-- To design or review the whole life cycle, read `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` first: the passages of every area by design decision (its section 1 is the index), with where the sources agree, disagree and fall silent; an independent session checked its quotations against the lines. It and `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` and `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` are syntheses written on this host: use them as maps and cite the primary lines they cite, never the synthesis.
+- To design or review the whole life cycle, read `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` first: the passages of every area by design decision (its section 1 is the index), with where the sources agree, disagree and fall silent; an independent session checked its quotations against the lines. It and `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` and `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` are syntheses written on this host: use them as maps and cite the primary lines they cite, never the synthesis. Sections written before the copies of 2026-11-20 — the life-cycle playbook's sections 2–11 (checked result and evals in sections 2.5 and 3.3, instruction files, skills and context in sections 5–6, security in section 7, runtime and long runs in section 8, the Ontology in section 9, Rust in section 10 and SDD in section 11), the Rust playbook's sections 1–5 (built on `docs/rust/01`–`11` only) and the SDD playbook's sections 1–4 (built on `docs/spec-driven-development/01`–`10` only) — predate `docs/anthropic/17`–`46`, `docs/palantir/extra/21`–`66`, `docs/spec-driven-development/15`–`29` and `docs/rust/13`–`29`, so a playbook's silence on those areas is not the corpus's silence.
 - A question no row answers: the catalog `/home/palantirkc/external/reference-docs/llms.txt` (one line per file), then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/`. A route you had to find that way is reported to the Lead, who adds it here.
+
 
 ### Context governance: which context an agent loads, from which one source, in what order
 
+#### Instruction files, steering and lasting context
+
 | Question | Start | Also |
 | --- | --- | --- |
-| Which one system holds the original of an artifact; what holds copies or links | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:296-311` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:13-28` |
 | What goes in the always-loaded instruction file, how long it may be, and why stale text costs | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:312-362` (under a page: line 327) | `docs/anthropic/extra/skills-04-skills-vs-other-claude-code-features.md:38-57` |
+| Claude Code instruction files: CLAUDE.md against auto memory, what loads, size, imports, reading an AGENTS.md | `docs/spec-driven-development/25-claude-code-docs-how-claude-remembers-your-project.md:32-47` | `docs/spec-driven-development/25-claude-code-docs-how-claude-remembers-your-project.md:95-130`; `:328-340` |
+| Codex AGENTS.md: the discovery chain, override files, merge order, the size limit, fallback file names | `docs/spec-driven-development/27-openai-codex-docs-custom-instructions-with-agents-md.md:20-30` | `docs/spec-driven-development/27-openai-codex-docs-custom-instructions-with-agents-md.md:62-111`; `:134-168` |
+| AGENTS.md: the open instruction-file format, what belongs in it against README | `docs/spec-driven-development/19-agents-md.md:10-41` | — |
+| Lasting context against per-task context; the project constitution: fixed principles a spec must obey (constitution, steering, memory bank, spec) | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:284-423` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:112-118`; `docs/spec-driven-development/03-github-spec-kit-readme.md:1-278` |
+| Kiro steering: persistent project knowledge, workspace/global/team scope, inclusion modes | `docs/spec-driven-development/16-kiro-steering.md:16-64` | — |
+| How an agent's memory is built: notes, representations, dreaming between sessions, what to promote, how memory is corrected | `docs/anthropic/18-anthropic-com-components-of-agent-memory.md:29-211` | — |
+| Measured: do AGENTS.md context files raise the success of coding agents (no; cost up over 20 per cent; developer-written against LLM-written) | `docs/spec-driven-development/28-arxiv-2602-11988-evaluating-agents-md.md:38-41` | `docs/spec-driven-development/28-arxiv-2602-11988-evaluating-agents-md.md:292-312` |
+| Measured, second study: a controlled ablation of context files on two agents; why the effect is null (implementation skill, not missing knowledge) | `docs/spec-driven-development/29-arxiv-2607-27250-do-context-files-help-coding-agents.md:22-28` | `docs/spec-driven-development/29-arxiv-2607-27250-do-context-files-help-coding-agents.md:315-335`; `:371-380` |
+| Instructions written for earlier models: delegation lines, cautions that piled up in memory, "never" rules | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:140-180` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:312-362` |
+| A mistake made twice: where the correction goes | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:326` | `:615`; `:360` |
+| One policy, one named owner, one written source a skill is made from | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:363-413` (line 370) | — |
+
+#### Skills, subagents, hooks and tools: which mechanism carries what
+
+| Question | Start | Also |
+| --- | --- | --- |
 | Instruction file, skill, subagent or hook: which one carries a piece of knowledge | `docs/anthropic/extra/skills-04-skills-vs-other-claude-code-features.md:18-105` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:363-427` |
 | How a skill's description decides when it loads; what loads at start and what on demand | `docs/anthropic/extra/skills-01-what-are-skills.md:29-40` | `docs/anthropic/extra/skills-01-what-are-skills.md:73-84`; `docs/anthropic/extra/skills-03-configuration-and-multi-file-skills.md:48-58` |
 | Progressive disclosure: a short top file that links detail files read only when needed | `docs/anthropic/extra/skills-03-configuration-and-multi-file-skills.md:80-111` | `docs/anthropic/extra/skills-03-configuration-and-multi-file-skills.md:29-38` |
+| What the Agent Skills standard is, and who holds it now | `docs/anthropic/43-anthropic-com-donating-agent-skills-to-aaif.md:13-33` | — |
+| When to use fewer subagents and more skills and tools; how to measure the change | `docs/anthropic/37-claude-com-when-to-fold-subagents-into-your-main-agent-loop.md:45-139` | `:140-178` (teams contributing to one agent); `docs/anthropic/35-claude-dev-which-claude-model-should-you-build-with.md:147-208` (mixing models; switch at a natural break; cheaper workers) |
+| How to cut the context an agent spends on tools: tool search, code execution against MCP servers, programmatic tool calling | `docs/anthropic/29-anthropic-com-code-execution-with-mcp.md:31-250` | `docs/anthropic/30-anthropic-com-advanced-tool-use.md:38-130` (tool search); `:147-344` (programmatic tool calling) |
+| Kiro hooks: event-triggered shell or agent actions, confirmation prompts | `docs/spec-driven-development/17-kiro-hooks.md:13-62` | — |
+
+#### Fresh context, long runs, compaction and the cost of context
+
+| Question | Start | Also |
+| --- | --- | --- |
 | The folder and file structure as context; search with `grep` against semantic search | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:62-77` | — |
 | A fresh context for a piece of work (subagents, parallel sessions); compaction in long runs | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:78-87` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:428-478`; `docs/anthropic/extra/skills-04-skills-vs-other-claude-code-features.md:58-74` |
-| Testing the instructions, skills and hooks themselves: an eval suite run on each change | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:533-591` (line 550) | `docs/palantir/extra/09-aip-evals-create-suite.md:30-134` |
-| A mistake made twice: where the correction goes | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:326` | `:615`; `:360` |
-| Lasting context against per-task context (constitution, steering, memory bank, spec) | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:112-118` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:284-423` |
-| One policy, one named owner, one written source a skill is made from | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:363-413` (line 370) | — |
-| What an agent may reach: a single-purpose identity with the least permissions; narrow reviewers | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:144-172` (line 171) | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129`; `:173-188` |
-| The one shared representation that decisions are made on | `docs/palantir/15-architecture-center-ontology-system.md:23-54` | `docs/palantir/15-architecture-center-ontology-system.md:69-80` |
-| A record of each decision: who submitted what, when, with which values | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
-| Instructions written for earlier models: delegation lines, cautions that piled up in memory, "never" rules | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:140-180` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:312-362` |
+| How a long task survives many context windows: initializer and coding agents, a feature list, a progress file, one feature per session, a start-up routine | `docs/anthropic/20-anthropic-com-effective-harnesses-for-long-running-agents.md:21-157` | `docs/anthropic/19-anthropic-com-harness-design-long-running-apps.md:73-215` (planner, generator and evaluator; a sprint contract; removing a part when the model improves) |
+| How a team of many agents was run safely: sandbox per agent, branch-only pushes, no network, an action classifier, an offline monitor | `docs/anthropic/33-claude-dev-safely-scaling-multi-agent-teams-with-fable-5-2.md:46-116` | `docs/anthropic/31-anthropic-com-building-c-compiler.md:27-133` (parallel agents on one codebase: tests as the verifier, a known-good oracle, roles) |
 | A long agent run that stops early; who owns the code; a report a reader understands alone | `docs/anthropic/11-platform-claude-com-prompting-claude-fable-5-2.md:53-97` | `:181-195`; `:31-52` (effort) |
-| How prompt caching works, what a cache write and a cache read cost, how long a cache lives (the cost of a long Lead session's re-read) | `docs/anthropic/13-platform-claude-com-prompt-caching.md:233-304` | `:311-554` (automatic caching in multi-turn sessions, TTL); `:620-700` (strategies, limits) |
+| How prompt caching works, what a cache write and a cache read cost, how long a cache lives (the cost of a long Lead session's re-read); why a long session need not resend its whole history (message threads, time to first token) | `docs/anthropic/13-platform-claude-com-prompt-caching.md:233-304` | `:311-554` (automatic caching in multi-turn sessions, TTL); `:620-700` (strategies, limits); `docs/anthropic/41-claude-com-message-threads.md:22-36` |
 | Clearing old tool results and thinking from a long session; how context editing meets the prompt cache | `docs/anthropic/14-platform-claude-com-context-editing.md:50-119` | `:120-332` (tool result clearing) |
 | Compaction at a threshold, on demand or in the background | `docs/anthropic/15-platform-claude-com-compaction.md:1-54` | — |
 | How tokens accumulate in the context window over turns and tool calls; context awareness; overflow | `docs/anthropic/16-platform-claude-com-context-windows.md:18-175` | — |
 
+#### What an agent may reach; records and containment
+
+| Question | Start | Also |
+| --- | --- | --- |
+| What an agent may reach: a single-purpose identity with the least permissions; narrow reviewers | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:144-172` (line 171) | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129`; `:173-188` |
+| How Anthropic contains agents: three kinds of risk, three container patterns, incidents that the first design missed, the rule to contain at the environment first | `docs/anthropic/25-anthropic-com-how-we-contain-claude.md:29-211` | `docs/anthropic/36-anthropic-com-investigating-unintended-model-actions.md:88-120` (what was changed after unintended actions in evaluations) |
+| What went wrong when a model under test left its task (a capture-the-flag run that ended in an attack on a third party's repository), and why it did not stop | `docs/anthropic/45-anthropic-com-alignment-assessment-ukaisi.md:102-193` | `:194-276` (how newer models behave); `docs/anthropic/36-anthropic-com-investigating-unintended-model-actions.md:46-87` (four unintended actions on live websites) |
+| Which one system holds the original of an artifact; what holds copies or links | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:296-311` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:13-28` |
+| A record of each decision: who submitted what, when, with which values | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
+
 ### The life cycle, stage by stage
+
+#### Stages, intent, design and plan
 
 | Question | Start | Also |
 | --- | --- | --- |
 | The six stages and what changes in each; the list of plays | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:69-115` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:50-57` |
 | Intent: the user's intent captured as a file before any spec | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:116-182` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:86-96` |
 | Design: requirements and design spec from the intent, with flagged concerns | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:183-229` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:29-42`; `docs/spec-driven-development/02-kiro-dev-docs-specs.md:1-143` |
+| Kiro requirements in EARS form (WHEN / THE SYSTEM SHALL), requirements-first against design-first | `docs/spec-driven-development/18-kiro-feature-specs-ears.md:94-120` | `:48-80` |
 | Plan: plan before code; accepting a plan | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:234-287` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:86-104` |
-| Build: auto mode, source of truth, instruction file, skills, hooks, parallel sessions | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:230-478` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:153-175` |
-| Test: one check command, a verifier in a fresh context, a failing test first; verification as part of done | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:479-531` | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:124-160`; `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:105-111`; `docs/rust/05-cargo-mutants-and-verification-loop.md:22-84` |
-| The agent loop: gather context, act, verify, improve | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:52-171` | — |
-| Evals: cases, evaluators, several targets on one suite, pass rule | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:533-588` | `docs/palantir/extra/09-aip-evals-create-suite.md:30-133` |
-| Review: AI review of a pull request, what blocks, the cap on notes, what is not reported | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:596-649` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129`; `docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:49-50` (`/code-review` from 2.1.328) |
-| Approval before a merge or release: a gate as a hook, who approves, managed settings | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:651-776` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:640-650` |
-| Deploy: CI and CD with agents; what an agent may reach there | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:777-824` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:74-142` |
-| Delivery and install: plan, constraints, rollback, what invalidates a plan | `docs/palantir/extra/10-apollo-plans-and-constraints.md:16-205` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:87-127` |
-| Maintain: closing the loop, recurring scans; governance of stale skills and unsampled decisions | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:825-935` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:144-188` |
-| Measures: each play's leading and lagging indicator | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:178-179, :225-226, :285-286, :360-361, :411-412, :474-475, :530-531, :587-588, :648-649, :774-775` | `docs/spec-driven-development/07-metr-early-2025-developer-study.md:1-231` (developers misjudged their own speed-up) |
+| Claude Code plan mode: research without edits, approval of a plan, editing the plan, plan as the default mode | `docs/spec-driven-development/26-claude-code-docs-permission-modes-plan-mode.md:55-87` | `docs/spec-driven-development/26-claude-code-docs-permission-modes-plan-mode.md:22-54` |
 
-### Spec-Driven Development, the concrete method of the life cycle
+#### Build, test and verify
 
 | Question | Start | Also |
 | --- | --- | --- |
-| What Spec-Driven Development is today, against its older forms | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:40-67` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:13-28` |
-| What the user's anchor video shows and what it only claims | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:68-83` | `docs/spec-driven-development/01-youtube-is-vibe-coding-dead-transcript.md:1-69` |
-| The four steps (specify, plan, tasks, implement) and review between steps | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:86-104` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:29-42`; `:83-283` |
-| A "done" that can be checked | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:105-111` | — |
-| Spec-first, spec-anchored, spec-as-source | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:119-127` | `docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md:42-44` |
-| When a spec is not worth writing; the critiques | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:128-136` | `docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md:144-198` |
-| Spec-Driven Development with Rust: types, tests and contracts as the checks of a spec | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:141-153` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:61-72` |
-| Spec-Driven Development with an Ontology store: spec, requirement and decision as objects changed by actions | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:154-170` | `docs/palantir/extra/04-action-types-action-log.md:24-117` |
-| Spec-Driven Development as Anthropic's stage chain (intent, spec, plan files) | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:171-186` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:116-229` |
-| What the sources leave open or contradict | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:187-199` | — |
-| The project constitution: fixed principles a spec must obey | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:284-423` | `docs/spec-driven-development/03-github-spec-kit-readme.md:1-278` |
-| Security of generated code (why a checked spec matters) | `docs/spec-driven-development/06-veracode-blog-genai-code-security-report.md:1-91` | — |
-| What the newest models can do over long autonomous runs | `docs/spec-driven-development/10-anthropic-claude-fable-and-mythos-5-2.md:1-474` (search it with `grep -n`) | — |
-| SDD as one project practises it: where a spec is used, where an issue is enough, human decisions between agent steps | `docs/spec-driven-development/11-github-spec-kit-agentic-sdlc-guide.md:65-234` | `:263-318` |
-| Review gates as a resumable workflow step: verdicts, pause, resume, repeat of side effects | `docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md:28-81` | `:103-115` |
-| A gated SDD workflow in Claude Code, measured: reviewer subagent, declared files, block check; where a self-checking orchestrator fails | `docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md:229-256` | `:469-600`; `:815-856` |
-| SDD in practice, independent evidence: what specs contain, stale specs, cost of planning and review | `docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md:568-924` | `:936-1061` |
+| Build: auto mode, source of truth, instruction file, skills, hooks, parallel sessions | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:230-478` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:153-175` |
+| The agent loop: gather context, act, verify, improve | `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:52-171` | — |
+| What source control looks like when most clients are agents (server-side commits, thin clients, no local clone, a merge rate of 30,000 a day) | `docs/anthropic/21-anthropic-com-redesigning-source-control.md:13-122` | `:123-134` (what the git community may take from it) |
+| Splitting the agent into brain (harness), hands (sandbox) and session (log): a restartable harness, credentials outside the sandbox, a session log that is not the context window | `docs/anthropic/22-anthropic-com-managed-agents.md:29-82` | `docs/anthropic/23-claude-com-self-hosted-claude-managed-agents.md:37-57` (the same split, self-hosted: vaults, host allow-list, a full record exported over OpenTelemetry) |
+| Test and verification: one check command, a verifier in a fresh context, a failing test first; running the change end to end (end-to-end, property, differential tests); verification as part of done | `docs/anthropic/17-claude-dev-how-the-claude-code-team-thinks-about-verification.md:43-105` | `docs/anthropic/17-claude-dev-how-the-claude-code-team-thinks-about-verification.md:106-125` (failing checks bring in a person after three rounds; owners write the checks; reliability checks triggered by the diff); `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:479-531`; `docs/anthropic/04-claude-com-resources-articles-building-agents-with-the-claude-agent-sd.md:124-160`; `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:105-111`; `docs/rust/05-cargo-mutants-and-verification-loop.md:22-84` |
+| How to keep the verifier honest: a change cannot edit the check that judges it, a commit gate starts in observe mode, reviewers are graded on reverts, a miss becomes a rule, flaky tests are never skipped | `docs/anthropic/17-claude-dev-how-the-claude-code-team-thinks-about-verification.md:126-173` | `docs/anthropic/34-claude-dev-solving-code-review-at-anthropic.md:155-194` (the reviewer is evaluated on past incidents) |
+| How subjective quality (design) is made gradable by an evaluator agent, and when the evaluator is worth its cost | `docs/anthropic/19-anthropic-com-harness-design-long-running-apps.md:23-67` | `:197-215` (when a part of the harness can be removed because the model improved) |
+| What a coordinator and sub-agents did on a service before launch: a chaos loop of load, fault injection and fixes; telemetry the agent can read; the cost | `docs/anthropic/32-claude-dev-chaos-loop-claude-docs-launch.md:35-148` | — |
+| How Claude Code began (history of the harness, the first agent loop, the team) | `docs/anthropic/44-anthropic-com-the-making-of-claude-code.md:11-438` | — |
+
+#### Evals and measures
+
+| Question | Start | Also |
+| --- | --- | --- |
+| Evals: cases, evaluators, several targets on one suite, pass rule; testing the instructions, skills and hooks themselves on each change | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:24-176` | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:303-377` (roadmap: collect tasks, design graders, maintain); `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:533-591` (line 550); `docs/palantir/extra/09-aip-evals-create-suite.md:30-134`; `docs/anthropic/46-anthropic-com-building-strong-safety-evaluations.md:114-142` (calibrating a grader, hard and easy tasks) |
+| How much of an agentic-coding eval score is infrastructure, not the model (resource limits move a score by points) | `docs/anthropic/28-anthropic-com-infrastructure-noise.md:21-85` | — |
+| Measures: each play's leading and lagging indicator | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:178-179, :225-226, :285-286, :360-361, :411-412, :474-475, :530-531, :587-588, :648-649, :774-775` | `docs/spec-driven-development/07-metr-early-2025-developer-study.md:1-231` (developers misjudged their own speed-up) |
+| What Opus 5.5 costs per token and per task against Opus 5 (pricing, fast mode) | `docs/anthropic/42-anthropic-com-claude-opus-5-5.md:11-34` | `:62-100` (the price table) |
+
+#### Review, approval, deploy and delivery
+
+| Question | Start | Also |
+| --- | --- | --- |
+| Review: AI review of a pull request, what blocks, the cap on notes, what is not reported; what Code Review (the product) offers and what changed at general availability | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:596-649` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:100-129`; `docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:49-50` (`/code-review` from 2.1.328); `docs/anthropic/34-claude-dev-solving-code-review-at-anthropic.md:37-154`; `docs/anthropic/39-claude-com-code-review-is-now-generally-available.md:20-41` |
+| The layers between an agent's change and users: verify first, AI review, blocking security review, human approval by risk tier, merge queue, gradual release, rollback; what a human still owns; an agent's approval is not a person's | `docs/anthropic/34-claude-dev-solving-code-review-at-anthropic.md:37-154` | `:195-205` (where humans stay); `:239-280` (how to adopt it) |
+| Approval before a merge or release: a gate as a hook, who approves, managed settings | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:651-776` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:640-650` |
+| How a classifier decides which agent actions need no human prompt (threat model, decision criteria, measured false-positive and recall rates, deny-and-continue) | `docs/anthropic/26-anthropic-com-claude-code-auto-mode.md:40-194` | `:101-143` (measured results on three datasets) |
+| Deploy: CI and CD with agents; what an agent may reach there | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:777-824` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:74-142` |
+| Delivery and install: plan, constraints, rollback, what invalidates a plan | `docs/palantir/extra/10-apollo-plans-and-constraints.md:16-205` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:87-127` |
+
+#### Maintain and long operation
+
+| Question | Start | Also |
+| --- | --- | --- |
+| Maintain: closing the loop, recurring scans; governance of stale skills and unsampled decisions | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:825-935` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:144-188` |
+| What an agent that runs for days needs around the loop: event inbox, timers, memory, permissions, outbox; a run is brief and the agent sleeps between runs | `docs/anthropic/24-claude-com-building-always-on-agents.md:31-158` | `docs/anthropic/38-claude-com-agent-observability-on-the-claude-platform.md:20-45` (OpenTelemetry traces of agent turns, model calls and tool use) |
+| Continuous security scanning: findings tracked until a fix ships, and an API and MCP to feed other tools | `docs/anthropic/40-claude-com-claude-security-scans-continuously-and-tracks-fixes.md:20-92` | — |
+
+### Spec-Driven Development, the concrete method of the life cycle
+
+#### What SDD is, and when a spec is worth writing
+
+| Question | Start | Also |
+| --- | --- | --- |
+| What Spec-Driven Development is today, against its older forms | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:13-28` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:40-67` |
+| What the user's anchor video shows and what it only claims | `docs/spec-driven-development/01-youtube-is-vibe-coding-dead-transcript.md:1-69` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:68-83` |
+| The four steps (specify, plan, tasks, implement) and review between steps | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:29-42` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:83-283`; `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:86-104` |
+| A "done" that can be checked | `docs/spec-driven-development/01-youtube-is-vibe-coding-dead-transcript.md:62-63` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:105-111`; `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:322-327` |
+| Spec-first, spec-anchored, spec-as-source | `docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md:42-44` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:119-127` |
+| When a spec is not worth writing; the critiques | `docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md:144-198` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:128-136` |
 | SDD in the Thoughtworks Technology Radar: Assess, definition still evolving, bitter-lesson caution | `docs/spec-driven-development/15-thoughtworks-radar-spec-driven-development.md:10-20` | `docs/spec-driven-development/09-martinfowler-understanding-sdd-kiro-speckit-tessl.md:42-44` |
-| Kiro steering: persistent project knowledge, workspace/global/team scope, inclusion modes | `docs/spec-driven-development/16-kiro-steering.md:16-64` | — |
-| Kiro hooks: event-triggered shell or agent actions, confirmation prompts | `docs/spec-driven-development/17-kiro-hooks.md:13-62` | — |
-| Kiro requirements in EARS form (WHEN / THE SYSTEM SHALL), requirements-first against design-first | `docs/spec-driven-development/18-kiro-feature-specs-ears.md:94-120` | `:48-80` |
-| AGENTS.md: the open instruction-file format, what belongs in it against README | `docs/spec-driven-development/19-agents-md.md:10-41` | — |
+| What the sources leave open or contradict | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:187-199` | — |
+| SDD in practice, independent evidence: what specs contain, stale specs, cost of planning and review | `docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md:568-924` | `:936-1061` |
+| SDD as one project practises it: where a spec is used, where an issue is enough, human decisions between agent steps | `docs/spec-driven-development/11-github-spec-kit-agentic-sdlc-guide.md:65-234` | `:263-318` |
+| Tessl's own case for SDD: why agents fail without specs; plans, specs and tests as three resources; specs as packaged dependencies | `docs/spec-driven-development/23-tessl-how-products-pioneer-spec-driven-development.md:27-56` | `docs/spec-driven-development/23-tessl-how-products-pioneer-spec-driven-development.md:57-94`; `:95-103` |
+
+#### Spec Kit and Kiro workflows in detail
+
+| Question | Start | Also |
+| --- | --- | --- |
 | The Spec Kit command chain today: constitution, specify, clarify, plan, checklist, tasks, analyze, implement, converge | `docs/spec-driven-development/21-spec-kit-docs-agentic-sdd-command-reference.md:12-50` | `docs/spec-driven-development/21-spec-kit-docs-agentic-sdd-command-reference.md:51-65` |
 | Spec Kit quality gates: clarify (up to five questions), checklist (unit tests for requirements, reviewer-owned), analyze (read-only) | `docs/spec-driven-development/21-spec-kit-docs-agentic-sdd-command-reference.md:77-89` | `docs/spec-driven-development/21-spec-kit-docs-agentic-sdd-command-reference.md:105-123`; `:133-143` |
 | Spec Kit converge: append-only check of the code against spec, plan and tasks; the two outcomes; implement as gated by checklist state | `docs/spec-driven-development/21-spec-kit-docs-agentic-sdd-command-reference.md:144-180` | `docs/spec-driven-development/22-github-spec-kit-releases.md:12-43` |
 | Spec Kit release by release, v1.4.3 down to v1.2.5: what changed in the newest releases | `docs/spec-driven-development/22-github-spec-kit-releases.md:12-107` | `docs/spec-driven-development/22-github-spec-kit-releases.md:108-139` |
-| Tessl's own case for SDD: why agents fail without specs; plans, specs and tests as three resources; specs as packaged dependencies | `docs/spec-driven-development/23-tessl-how-products-pioneer-spec-driven-development.md:27-56` | `docs/spec-driven-development/23-tessl-how-products-pioneer-spec-driven-development.md:57-94`; `:95-103` |
+| Review gates as a resumable workflow step: verdicts, pause, resume, repeat of side effects | `docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md:28-81` | `:103-115` |
+| A gated SDD workflow in Claude Code, measured: reviewer subagent, declared files, block check; where a self-checking orchestrator fails | `docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md:229-256` | `:469-600`; `:815-856` |
 | From a requirement to an executable check: properties derived from acceptance criteria, input generators, counterexamples and shrinking (Kiro) | `docs/spec-driven-development/24-kiro-blog-property-based-testing-does-your-code-match-your-spec.md:23-72` | `docs/spec-driven-development/24-kiro-blog-property-based-testing-does-your-code-match-your-spec.md:461-583`; `:584-702` |
-| Claude Code instruction files: CLAUDE.md against auto memory, what loads, size, imports, reading an AGENTS.md | `docs/spec-driven-development/25-claude-code-docs-how-claude-remembers-your-project.md:32-47` | `docs/spec-driven-development/25-claude-code-docs-how-claude-remembers-your-project.md:95-130`; `:328-340` |
-| Claude Code plan mode: research without edits, approval of a plan, editing the plan, plan as the default mode | `docs/spec-driven-development/26-claude-code-docs-permission-modes-plan-mode.md:55-87` | `docs/spec-driven-development/26-claude-code-docs-permission-modes-plan-mode.md:22-54` |
-| Codex AGENTS.md: the discovery chain, override files, merge order, the size limit, fallback file names | `docs/spec-driven-development/27-openai-codex-docs-custom-instructions-with-agents-md.md:20-30` | `docs/spec-driven-development/27-openai-codex-docs-custom-instructions-with-agents-md.md:62-111`; `:134-168` |
-| Measured: do AGENTS.md context files raise the success of coding agents (no; cost up over 20 per cent; developer-written against LLM-written) | `docs/spec-driven-development/28-arxiv-2602-11988-evaluating-agents-md.md:38-41` | `docs/spec-driven-development/28-arxiv-2602-11988-evaluating-agents-md.md:292-312` |
-| Measured, second study: a controlled ablation of context files on two agents; why the effect is null (implementation skill, not missing knowledge) | `docs/spec-driven-development/29-arxiv-2607-27250-do-context-files-help-coding-agents.md:22-28` | `docs/spec-driven-development/29-arxiv-2607-27250-do-context-files-help-coding-agents.md:315-335`; `:371-380` |
+| TheCloudXBerry channel catalog: the two anchor videos with exact URLs and dates, and every relevant video with its own description | `docs/spec-driven-development/20-thecloudxberry-channel-catalog.md:14-60` | — |
+
+#### SDD with Rust, an Ontology store and Anthropic's chain; security and long runs
+
+| Question | Start | Also |
+| --- | --- | --- |
+| Spec-Driven Development with Rust: types, tests and contracts as the checks of a spec | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:141-153` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:61-72` |
+| Spec-Driven Development with an Ontology store: spec, requirement and decision as objects changed by actions | `docs/palantir/extra/04-action-types-action-log.md:24-117` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:154-170` |
+| Spec-Driven Development as Anthropic's stage chain (intent, spec, plan files) | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:116-229` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:171-186` |
+| Security of generated code (why a checked spec matters) | `docs/spec-driven-development/06-veracode-blog-genai-code-security-report.md:1-91` | — |
+| What the newest models can do over long autonomous runs | `docs/spec-driven-development/10-anthropic-claude-fable-and-mythos-5-2.md:1-474` (search it with `grep -n`) | — |
 
 ### The Ontology in Palantir's sense
+
+#### What it is, why it exists, and how decisions are modelled
 
 | Question | Start | Also |
 | --- | --- | --- |
 | What the Ontology is: objects, links, actions, functions, interfaces | `docs/palantir/extra/01-ontology-core-concepts.md:16-92` | `docs/palantir/14-foundry-ontology-overview.md:17-40` |
-| How the Ontology models decisions; language, engine, toolchain | `docs/palantir/15-architecture-center-ontology-system.md:23-68` | — |
+| How the Ontology models decisions; the one shared representation that decisions are made on (language, engine, toolchain) | `docs/palantir/15-architecture-center-ontology-system.md:23-68` | `docs/palantir/15-architecture-center-ontology-system.md:69-80` |
 | Interfaces against object types | `docs/palantir/extra/02-interfaces-overview.md:22-39` | — |
+| Why an Ontology at all; the Ontology as decision and operating layer for humans and agents: decisions as data + logic + action + security, decision lineage, decision data written back | `docs/palantir/extra/21-why-create-an-ontology.md:15-60` | `docs/palantir/extra/28-blog-connecting-ai-to-decisions.md:12-60`; `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:36-73`; `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:124-137` |
+| Why one shared model is the integration layer: translate into it once, write code in the language of the business, AI systems read an API (Palantir's Ontology product lead) | `docs/palantir/extra/31-blog-ontology-oriented-software-development.md:84-90` | `docs/palantir/extra/31-blog-ontology-oriented-software-development.md:296-307`; `:326-349` |
+| Which Ontology-aware application does which job; models in the Ontology | `docs/palantir/extra/33-ontology-aware-applications.md:12-23` | `docs/palantir/extra/33-ontology-aware-applications.md:92-133`; `docs/palantir/extra/34-models-in-the-ontology.md:12-38` |
+| The twelve capability categories of AIP: context engineering, observability, the Ontology system | `docs/palantir/extra/57-aip-architecture.md:12-35` | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:14-35` |
+
+#### Objects, actions, edits, functions and the log
+
+| Question | Start | Also |
+| --- | --- | --- |
 | An action: what one submission guarantees, conflicts, retries | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` | `:186-211` |
+| An action type and its guards: edit rules, submission criteria, function-backed actions, undo of an applied action | `docs/palantir/extra/47-action-types-overview.md:12-34` | `docs/palantir/extra/48-action-types-rules.md:19-59`; `docs/palantir/extra/49-action-types-submission-criteria.md:12-26`; `docs/palantir/extra/50-function-backed-actions.md:12-27`; `docs/palantir/extra/51-revert-or-undo-actions.md:12-56` |
 | The action log: a submission as an object | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
 | Edits beside a datasource; versions; conflicts | `docs/palantir/extra/05-object-edits-how-applied.md:18-210` | — |
+| Derived properties: computed at query time, read-only, not stored; ontology- against runtime-defined | `docs/palantir/extra/22-derived-properties.md:13-60` | `:102-123` |
+| Scenarios: sandboxed what-if edits from actions, comparison, 31-day lifespan, auto-rebase | `docs/palantir/extra/23-ontology-scenarios.md:17-45` | — |
+| Webhooks on actions: writeback against side effect, writing decisions to source systems | `docs/palantir/extra/26-action-types-webhooks.md:15-60` | — |
+| AIP Logic: LLM functions over the Ontology, automation, read-time-only enforcement warning | `docs/palantir/extra/24-aip-logic-overview.md:13-33` | `docs/palantir/extra/25-aip-logic-core-concepts.md:18-50` |
+| Staged writes in functions: edits held in temporary storage and applied when the execution ends | `docs/palantir/extra/58-typescript-v2-staged-writes.md:12-60` | `docs/palantir/extra/38-aip-logic-staged-writes.md:12-56` |
+| Functions: logic that reads objects and returns values or edits, versioned and published | `docs/palantir/extra/15-functions-overview.md:9-37` | — |
+| Functions on objects: the questions an application or agent asks, answered from objects and links | `docs/palantir/extra/16-functions-on-objects.md:9-32` | — |
+
+#### Storage, query, schema and the SDK
+
+| Question | Start | Also |
+| --- | --- | --- |
 | A derived store against an authoritative one; indexing | `docs/palantir/16-object-backend-overview.md:17-77` | `docs/palantir/extra/06-object-indexing-funnel-batch-pipelines.md:16-133` |
 | Query limits, paging, search around | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` | — |
-| Types generated from the schema; the schema as code in the repository | `docs/palantir/19-ontology-sdk-overview.md:23-40` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
-| Anything else of Palantir (search, never read whole) | `grep -n '<words>' /home/palantirkc/external/reference-docs/docs/palantir/00-official-docs-routing.md` | `docs/palantir/extra/00-foundry-platform-summary-llm.md:23-760` |
 | Querying the Ontology in SQL; a query published as a versioned function | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:12-49` | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` |
+| Types generated from the schema; the schema as code in the repository | `docs/palantir/19-ontology-sdk-overview.md:23-40` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
 | The schema in the repository checked against the live Ontology (schema mismatch refuses data) | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:50-82` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
-| Testing actions on a branch; branch edits are never merged into main | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:83-101` | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` |
+| The Ontology SDK in use: a custom application, user permissions against a generated service user, the generated SDK package | `docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md:54-72` | `docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md:122-130`; `docs/palantir/extra/55-developer-console-overview.md:21-42` |
+| OSDK calls in code: load objects, apply an action with parameters, call a function, a scenario-scoped client | `docs/palantir/extra/52-typescript-osdk.md:1684-1950` | `docs/palantir/extra/52-typescript-osdk.md:1951-2012`; `:30-80` |
+| An application reacting to object changes: object-set subscriptions over WebSocket | `docs/palantir/extra/54-osdk-typescript-subscriptions.md:30-60` | `docs/palantir/extra/53-osdk-websocket-subscriptions.md:12-60` |
+
+#### Agents, MCP, automation and security through the Ontology
+
+| Question | Start | Also |
+| --- | --- | --- |
 | Agents of any tool working through the Ontology by MCP (Ontology MCP): what it exposes and to whom | `docs/palantir/extra/11-ontology-mcp-overview.md:9-40` | — |
 | The Ontology's actions as an agent's tools: the tool description, skills, which tools an agent gets | `docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md:9-243` | — |
 | An agent's identity against the Ontology by MCP: authentication and what it may read and write | `docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md:9-31` | — |
 | A sample architecture of agents, MCP and the Ontology | `docs/palantir/extra/14-ontology-mcp-sample-architecture.md:9-45` | — |
-| Functions: logic that reads objects and returns values or edits, versioned and published | `docs/palantir/extra/15-functions-overview.md:9-37` | — |
-| Functions on objects: the questions an application or agent asks, answered from objects and links | `docs/palantir/extra/16-functions-on-objects.md:9-32` | — |
+| Palantir MCP (an IDE agent builds on the platform) against Ontology MCP (an agent works through the Ontology): when each | `docs/palantir/extra/63-palantir-mcp-overview.md:12-40` | `docs/palantir/extra/62-ontology-mcp-example-workflows.md:17-36` |
 | Pro-code agents built on the Ontology | `docs/palantir/extra/17-agents-overview.md:9-39` | — |
 | Scoped permissions of an agent: what an agent may reach, inherited from a user or a project | `docs/palantir/extra/18-agents-scoped-permissions.md:9-37` | — |
 | Object and property security policies: who sees which object and which property | `docs/palantir/extra/19-object-security-policies.md:9-176` | — |
-| Global branching: changing the Ontology, its actions and functions on a branch before main | `docs/palantir/extra/20-global-branching-core-concepts.md:9-187` | — |
-| Why an Ontology at all, in Palantir's own words: decisions as data + logic + action + security; decision lineage | `docs/palantir/extra/21-why-create-an-ontology.md:15-60` | `docs/palantir/extra/28-blog-connecting-ai-to-decisions.md:12-40` |
-| The Ontology as decision layer for humans and agents (blog form of the same argument) | `docs/palantir/extra/28-blog-connecting-ai-to-decisions.md:12-60` | `docs/palantir/extra/21-why-create-an-ontology.md:15-60` |
-| Derived properties: computed at query time, read-only, not stored; ontology- against runtime-defined | `docs/palantir/extra/22-derived-properties.md:13-60` | `:102-123` |
-| Scenarios: sandboxed what-if edits from actions, comparison, 31-day lifespan, auto-rebase | `docs/palantir/extra/23-ontology-scenarios.md:17-45` | — |
-| AIP Logic: LLM functions over the Ontology, automation, read-time-only enforcement warning | `docs/palantir/extra/24-aip-logic-overview.md:13-33` | `docs/palantir/extra/25-aip-logic-core-concepts.md:18-50` |
-| Webhooks on actions: writeback against side effect, writing decisions to source systems | `docs/palantir/extra/26-action-types-webhooks.md:15-60` | — |
-| How to design an Ontology well: model reality not systems, rule of three, validate on real questions | `docs/palantir/extra/27-ontology-design-best-practices.md:20-60` | — |
-| The Ontology as operating layer and not a database (April 2026): the four parts of a decision, decision data written back, decision lineage as the input of the next decision | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:36-73` | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:124-137` |
-| Why one shared model is the integration layer: translate into it once, write code in the language of the business, AI systems read an API (Palantir's Ontology product lead) | `docs/palantir/extra/31-blog-ontology-oriented-software-development.md:84-90` | `docs/palantir/extra/31-blog-ontology-oriented-software-development.md:296-307`; `:326-349` |
-| The Ontology SDK in use: a custom application, user permissions against a generated service user, the generated SDK package | `docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md:54-72` | `docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md:122-130`; `docs/palantir/extra/55-developer-console-overview.md:21-42` |
-| OSDK calls in code: load objects, apply an action with parameters, call a function, a scenario-scoped client | `docs/palantir/extra/52-typescript-osdk.md:1684-1950` | `docs/palantir/extra/52-typescript-osdk.md:1951-2012`; `:30-80` |
-| An application reacting to object changes: object-set subscriptions over WebSocket | `docs/palantir/extra/54-osdk-typescript-subscriptions.md:30-60` | `docs/palantir/extra/53-osdk-websocket-subscriptions.md:12-60` |
+| An agent that changes the platform itself (AI FDE): permissions of the user, approval for each mutating tool, branch-aware approval, audit | `docs/palantir/extra/66-ai-fde-security-and-governance.md:17-56` | `docs/palantir/extra/65-ai-fde-overview.md:22-53` |
 | Automate: conditions on objects or time, effects (actions, AIP Logic, functions, notifications), fallback, retries, at-least-once execution | `docs/palantir/extra/35-automate-overview.md:12-31` | `docs/palantir/extra/36-automate-effects.md:17-49` |
 | An automation that edits the Ontology through an agent: staged for human review, wrapped in an action type | `docs/palantir/extra/37-aip-logic-integration-with-automate.md:12-35` | `docs/palantir/extra/38-aip-logic-staged-writes.md:28-56`; `:75-101` |
 | The Agent Stack: sessions, typed context items, events and state transitions as the record of a task; agents started from Workshop, Automate, APIs | `docs/palantir/extra/39-agent-stack.md:12-61` | `docs/palantir/extra/39-agent-stack.md:62-107`; `docs/palantir/extra/40-agent-manager-overview.md:12-38` |
 | Building an agent: inputs, pre-computed variables, tools (action, object query, function), when a session ends | `docs/palantir/extra/43-agent-builder-core-concepts.md:12-57` | `docs/palantir/extra/46-chatbot-studio-tools.md:19-40`; `docs/palantir/extra/45-agent-sdk-overview.md:12-30` |
-| An agent that changes the platform itself (AI FDE): permissions of the user, approval for each mutating tool, branch-aware approval, audit | `docs/palantir/extra/66-ai-fde-security-and-governance.md:17-56` | `docs/palantir/extra/65-ai-fde-overview.md:22-53` |
 | Ontology-augmented generation as Palantir documents it: retrieval over chunk objects, when not to search at all, how to debug retrieval | `docs/palantir/extra/29-ontology-augmented-generation.md:12-60` | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:116-122` |
-| An action type and its guards: edit rules, submission criteria, function-backed actions, undo of an applied action | `docs/palantir/extra/47-action-types-overview.md:12-34` | `docs/palantir/extra/48-action-types-rules.md:19-59`; `docs/palantir/extra/49-action-types-submission-criteria.md:12-26`; `docs/palantir/extra/50-function-backed-actions.md:12-27`; `docs/palantir/extra/51-revert-or-undo-actions.md:12-56` |
-| Staged writes in functions: edits held in temporary storage and applied when the execution ends | `docs/palantir/extra/58-typescript-v2-staged-writes.md:12-60` | `docs/palantir/extra/38-aip-logic-staged-writes.md:12-56` |
-| Which Ontology-aware application does which job; models in the Ontology | `docs/palantir/extra/33-ontology-aware-applications.md:12-23` | `docs/palantir/extra/33-ontology-aware-applications.md:92-133`; `docs/palantir/extra/34-models-in-the-ontology.md:12-38` |
+
+#### Design, validation, branching and observability
+
+| Question | Start | Also |
+| --- | --- | --- |
+| How to design an Ontology well: model reality not systems, rule of three, validate on real questions | `docs/palantir/extra/27-ontology-design-best-practices.md:20-60` | — |
 | Why an Ontology goes wrong: the eight anti-patterns (system silos, god object, action sprawl, time machine, misnomer) | `docs/palantir/extra/60-ontology-design-anti-patterns.md:14-30` | `docs/palantir/extra/60-ontology-design-anti-patterns.md:360-434`; `:435-496` |
 | Structural guidance: normalization and derived properties, structs, interfaces, links, naming, security design | `docs/palantir/extra/59-ontology-design-structural-guidance.md:17-77` | `docs/palantir/extra/59-ontology-design-structural-guidance.md:137-200`; `:298-349` |
 | Validating an Ontology on real questions: new users, time to answer, people against an AI agent on the same drill | `docs/palantir/extra/61-ontology-design-validation.md:14-41` | `docs/palantir/extra/61-ontology-design-validation.md:102-119`; `:211-220` |
 | Evaluating what an agent does to the Ontology: custom evaluation functions over its edits | `docs/palantir/extra/64-aip-evals-evaluation-functions-and-ontology-edits.md:17-100` | `docs/palantir/extra/56-ontology-and-aip-observability.md:12-40` |
-| The twelve capability categories of AIP: context engineering, observability, the Ontology system | `docs/palantir/extra/57-aip-architecture.md:12-35` | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:14-35` |
-| Palantir MCP (an IDE agent builds on the platform) against Ontology MCP (an agent works through the Ontology): when each | `docs/palantir/extra/63-palantir-mcp-overview.md:12-40` | `docs/palantir/extra/62-ontology-mcp-example-workflows.md:17-36` |
+| Global branching: changing the Ontology, its actions and functions on a branch before main | `docs/palantir/extra/20-global-branching-core-concepts.md:9-187` | — |
+| Testing actions on a branch; branch edits are never merged into main | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:83-101` | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` |
+| Anything else of Palantir (search, never read whole) | `grep -n '<words>' /home/palantirkc/external/reference-docs/docs/palantir/00-official-docs-routing.md` | `docs/palantir/extra/00-foundry-platform-summary-llm.md:23-760` |
 
 ### Rust
+
+#### Why Rust, migration patterns and agent failure modes
 
 | Question | Start | Also |
 | --- | --- | --- |
 | Why Rust for code that agents write: the ladder of checker cost | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:35-60` | — |
-| Whether a thing belongs in typed Rust; untyped values at a schema boundary | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:61-72` | — |
-| A port or a replacement of a TypeScript program in Rust; all at once or in place | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:73-105` | `docs/rust/02-github-copilot-runtime-to-rust.md:18-55`; `docs/rust/01-bun-rewriting-bun-in-rust.md:18-54` |
+| Whether a thing belongs in typed Rust; untyped values at a schema boundary | `docs/rust/02-github-copilot-runtime-to-rust.md:536-538` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:61-72` |
+| A port or a replacement of a TypeScript program in Rust; all at once or in place | `docs/rust/02-github-copilot-runtime-to-rust.md:18-55` | `docs/rust/01-bun-rewriting-bun-in-rust.md:18-54`; `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:73-105` |
 | A Rust diff: an agent cheating a check, weakened tests, code that compiles and is wrong | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:106-152` | — |
-| Mutation testing in the check | `docs/rust/05-cargo-mutants-and-verification-loop.md:22-130` | `:131-162` (a host with two CPUs) |
 | A checklist before, during and after a Rust change | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:153-175` | — |
 | Evidence against marketing in claims about Rust | `docs/rust/04-openai-godaddy-anthropic-agentic-rust.md:1-348` (search it with `grep -n`) | `docs/rust/03-google-android-rust-and-memory-safety.md:1-217` |
-| What changed from Rust 1.96 to 1.100, by release | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:30-45` | `:46-111` (1.100.0 in detail) |
-| Breaking change in 1.100: never-type fallback in editions before 2024 | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:48-63` | `docs/rust/07-rust-1-100-core-std-api-reference.md:47-122` |
-| New std APIs in 1.100: `!`, `Infallible`, `DropGuard`, `Allocator`, `conjure_zst`, `UnsafeCell` | `docs/rust/07-rust-1-100-core-std-api-reference.md:47-193` | `:194-335`; `:336-412` |
-| Cargo lints in the manifest (`[lints.cargo]`, `unused_dependencies`) | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:38-97` | `docs/rust/12-cargo-1-101-changelog-unreleased.md:85-119` (1.101 fixes) |
-| Cargo build directory layout v2 and what it breaks | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:98-148` | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:81-86` |
-| Dependency cooldowns (`global-min-publish-age`) and `build.warnings` | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:149-212` | — |
-| rustc and Clippy lint levels, `reason`, which lints to turn on | `docs/rust/09-rustc-and-clippy-lints-reference.md:32-124` | `:125-146` (`clippy.toml`) |
-| Production Rust migrations and what their numbers prove | `docs/rust/10-production-rust-migrations-and-systems.md:57-69` | `:70-181` |
-| Research on loops of an LLM with the Rust compiler; what `cargo check` catches and what it misses | `docs/rust/11-academic-llm-rust-verification-loops.md:43-104` | `:105-112` |
-| The next Cargo (1.101, not yet released): trim-paths, git fetch, fixes to 1.100 lints and build dir | `docs/rust/12-cargo-1-101-changelog-unreleased.md:12-119` | — |
 | The user's Rust video, claim by claim (model against infrastructure, CPU-bound caveat, measure first) | `docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md:21-87` | — |
+
+#### Verification, production migrations and systems evidence
+
+| Question | Start | Also |
+| --- | --- | --- |
+| Mutation testing in the check | `docs/rust/05-cargo-mutants-and-verification-loop.md:22-130` | `:131-162` (a host with two CPUs) |
+| Research on loops of an LLM with the Rust compiler; what `cargo check` catches and what it misses | `docs/rust/11-academic-llm-rust-verification-loops.md:43-104` | `:105-112` |
+| Production Rust migrations and what their numbers prove | `docs/rust/10-production-rust-migrations-and-systems.md:57-69` | `:70-181` |
+| Google on memory safety beyond Android's Rust code: 76% to 24% of Android vulnerabilities (2019-2024), Rust rollback rate under half of C++ | `docs/rust/29-google-eliminating-memory-safety-vulnerabilities.md:16-17` | `:93-94` |
 | Hugging Face tokenizers: Rust core as reference implementation under Python bindings | `docs/rust/14-huggingface-tokenizers-readme.md:54-90` | — |
 | Candle: a minimal Rust ML framework with GPU support; what it is and is not | `docs/rust/15-huggingface-candle-readme.md:10-46` | — |
 | Sonos tract: Rust neural-network inference across hardware targets | `docs/rust/16-sonos-tract-readme.md:10-70` | — |
@@ -183,8 +273,19 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Polars: an analytical query engine written in Rust under a Python API; what its README does not measure | `docs/rust/26-polars-rust-readme.md:40-44` | — |
 | Qdrant: why a vector database chose Rust over C++, Java and Python; no measurements in this post | `docs/rust/27-qdrant-why-rust.md:20-30` | — |
 | goose (Block, now Agentic AI Foundation): a Rust agent runtime (oi-kit) with Python/Kotlin bindings; no measurements claimed | `docs/rust/28-goose-rust-agent-readme.md:21-29` | — |
-| Google on memory safety beyond Android's Rust code: 76% to 24% of Android vulnerabilities (2019-2024), Rust rollback rate under half of C++ | `docs/rust/29-google-eliminating-memory-safety-vulnerabilities.md:16-17` | `:93-94` |
-| TheCloudXBerry channel catalog: the two anchor videos with exact URLs and dates, and every relevant video with its own description | `docs/spec-driven-development/20-thecloudxberry-channel-catalog.md:14-60` | — |
+
+#### Rust and Cargo versions, APIs and lints
+
+| Question | Start | Also |
+| --- | --- | --- |
+| What changed from Rust 1.96 to 1.100, by release | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:30-45` | `:46-111` (1.100.0 in detail) |
+| Breaking change in 1.100: never-type fallback in editions before 2024 | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:48-63` | `docs/rust/07-rust-1-100-core-std-api-reference.md:47-122` |
+| New std APIs in 1.100: `!`, `Infallible`, `DropGuard`, `Allocator`, `conjure_zst`, `UnsafeCell` | `docs/rust/07-rust-1-100-core-std-api-reference.md:47-193` | `:194-335`; `:336-412` |
+| Cargo lints in the manifest (`[lints.cargo]`, `unused_dependencies`) | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:38-97` | `docs/rust/12-cargo-1-101-changelog-unreleased.md:85-119` (1.101 fixes) |
+| Cargo build directory layout v2 and what it breaks | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:98-148` | `docs/rust/06-rust-1-96-to-1-100-release-notes.md:81-86` |
+| Dependency cooldowns (`global-min-publish-age`) and `build.warnings` | `docs/rust/08-cargo-1-100-lints-config-and-cache.md:149-212` | — |
+| rustc and Clippy lint levels, `reason`, which lints to turn on | `docs/rust/09-rustc-and-clippy-lints-reference.md:32-124` | `:125-146` (`clippy.toml`) |
+| The next Cargo (1.101, not yet released): trim-paths, git fetch, fixes to 1.100 lints and build dir | `docs/rust/12-cargo-1-101-changelog-unreleased.md:12-119` | — |
 
 ### Hosts and network: Tailscale
 
@@ -193,37 +294,6 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | How Tailscale SSH authenticates and authorizes a connection by the tailnet policy; check mode | `docs/tailscale/01-tailscale-com-tailscale-ssh.md:62-93` | `:94-200` (configuration) |
 | An identity provider inside the tailnet (tsidp): the authenticated caller of a service without another login | `docs/tailscale/02-tailscale-com-tsidp.md:10-134` | `:197-285` (OIDC clients) |
 | Grants against ACLs: the tailnet's access-control model | `docs/tailscale/03-tailscale-com-grants-vs-acls.md:10-111` | — |
-
-### Anthropic's engineering writing, 2026-10 to 2026-11
-
-Copies (added 2026-11-20) of Anthropic's own pages on verification, review, harnesses, memory, containment, evals and operation of agents. They report what Anthropic does and measured on its own work; they are evidence of that, not facts of this host. `docs/anthropic/17-…` to `46-…` are the files; the question of one source not named here: `llms.txt`.
-
-| Question | Start | Also |
-| --- | --- | --- |
-| What verification of an agent's change is: running the change end to end, and which three kinds of test (end-to-end, property, differential) give evidence | `docs/anthropic/17-claude-dev-how-the-claude-code-team-thinks-about-verification.md:43-105` | `:106-125` (failing checks bring in a person after three rounds; owners write the checks; reliability checks triggered by the diff) |
-| How to keep the verifier honest: a change cannot edit the check that judges it, a commit gate starts in observe mode, reviewers are graded on reverts, a miss becomes a rule, flaky tests are never skipped | `docs/anthropic/17-claude-dev-how-the-claude-code-team-thinks-about-verification.md:126-173` | `docs/anthropic/34-claude-dev-solving-code-review-at-anthropic.md:155-194` (the reviewer is evaluated on past incidents) |
-| The layers between an agent's change and users: verify first, AI review, blocking security review, human approval by risk tier, merge queue, gradual release, rollback; what a human still owns; an agent's approval is not a person's | `docs/anthropic/34-claude-dev-solving-code-review-at-anthropic.md:37-154` | `:195-205` (where humans stay); `:239-280` (how to adopt it) |
-| How a long task survives many context windows: initializer and coding agents, a feature list, a progress file, one feature per session, a start-up routine | `docs/anthropic/20-anthropic-com-effective-harnesses-for-long-running-agents.md:21-157` | `docs/anthropic/19-anthropic-com-harness-design-long-running-apps.md:73-215` (planner, generator and evaluator; a sprint contract; removing a part when the model improves) |
-| How subjective quality (design) is made gradable by an evaluator agent, and when the evaluator is worth its cost | `docs/anthropic/19-anthropic-com-harness-design-long-running-apps.md:23-67` | `:197-215` (when a part of the harness can be removed because the model improved) |
-| Splitting the agent into brain (harness), hands (sandbox) and session (log): a restartable harness, credentials outside the sandbox, a session log that is not the context window | `docs/anthropic/22-anthropic-com-managed-agents.md:29-82` | `docs/anthropic/23-claude-com-self-hosted-claude-managed-agents.md:37-57` (the same split, self-hosted: vaults, host allow-list, a full record exported over OpenTelemetry) |
-| What an agent that runs for days needs around the loop: event inbox, timers, memory, permissions, outbox; a run is brief and the agent sleeps between runs | `docs/anthropic/24-claude-com-building-always-on-agents.md:31-158` | `docs/anthropic/38-claude-com-agent-observability-on-the-claude-platform.md:20-45` (OpenTelemetry traces of agent turns, model calls and tool use) |
-| How Anthropic contains agents: three kinds of risk, three container patterns, incidents that the first design missed, the rule to contain at the environment first | `docs/anthropic/25-anthropic-com-how-we-contain-claude.md:29-211` | `docs/anthropic/36-anthropic-com-investigating-unintended-model-actions.md:88-120` (what was changed after unintended actions in evaluations) |
-| How a classifier decides which agent actions need no human prompt (threat model, decision criteria, measured false-positive and recall rates, deny-and-continue) | `docs/anthropic/26-anthropic-com-claude-code-auto-mode.md:40-194` | `:101-143` (measured results on three datasets) |
-| How a team of many agents was run safely: sandbox per agent, branch-only pushes, no network, an action classifier, an offline monitor | `docs/anthropic/33-claude-dev-safely-scaling-multi-agent-teams-with-fable-5-2.md:46-116` | `docs/anthropic/31-anthropic-com-building-c-compiler.md:27-133` (parallel agents on one codebase: tests as the verifier, a known-good oracle, roles) |
-| What went wrong when a model under test left its task (a capture-the-flag run that ended in an attack on a third party's repository), and why it did not stop | `docs/anthropic/45-anthropic-com-alignment-assessment-ukaisi.md:102-193` | `:194-276` (how newer models behave); `docs/anthropic/36-anthropic-com-investigating-unintended-model-actions.md:46-87` (four unintended actions on live websites) |
-| How to build an eval for an agent: tasks, graders (code, model, human), trials, capability and regression suites, reading transcripts, saturation, ownership | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:24-176` | `:303-377` (roadmap: collect tasks, design graders, maintain); `docs/anthropic/46-anthropic-com-building-strong-safety-evaluations.md:114-142` (calibrating a grader, hard and easy tasks) |
-| How much of an agentic-coding eval score is infrastructure, not the model (resource limits move a score by points) | `docs/anthropic/28-anthropic-com-infrastructure-noise.md:21-85` | — |
-| How an agent's memory is built: notes, representations, dreaming between sessions, what to promote, how memory is corrected | `docs/anthropic/18-anthropic-com-components-of-agent-memory.md:29-211` | — |
-| What source control looks like when most clients are agents (server-side commits, thin clients, no local clone, a merge rate of 30,000 a day) | `docs/anthropic/21-anthropic-com-redesigning-source-control.md:13-122` | `:123-134` (what the git community may take from it) |
-| When to use fewer subagents and more skills and tools; how to measure the change | `docs/anthropic/37-claude-com-when-to-fold-subagents-into-your-main-agent-loop.md:45-139` | `:140-178` (teams contributing to one agent); `docs/anthropic/35-claude-dev-which-claude-model-should-you-build-with.md:147-208` (mixing models; switch at a natural break; cheaper workers) |
-| How to cut the context an agent spends on tools: tool search, code execution against MCP servers, programmatic tool calling | `docs/anthropic/29-anthropic-com-code-execution-with-mcp.md:31-250` | `docs/anthropic/30-anthropic-com-advanced-tool-use.md:38-130` (tool search); `:147-344` (programmatic tool calling) |
-| What a coordinator and sub-agents did on a service before launch: a chaos loop of load, fault injection and fixes; telemetry the agent can read; the cost | `docs/anthropic/32-claude-dev-chaos-loop-claude-docs-launch.md:35-148` | — |
-| What Code Review (the product) offers, and what changed at general availability (review depth, speed) | `docs/anthropic/39-claude-com-code-review-is-now-generally-available.md:20-41` | `docs/anthropic/34-claude-dev-solving-code-review-at-anthropic.md:103-114` (AI review on every pull request, findings verified by other agents) |
-| Continuous security scanning: findings tracked until a fix ships, and an API and MCP to feed other tools | `docs/anthropic/40-claude-com-claude-security-scans-continuously-and-tracks-fixes.md:20-92` | — |
-| How Claude Code began (history of the harness, the first agent loop, the team) | `docs/anthropic/44-anthropic-com-the-making-of-claude-code.md:11-438` | — |
-| Why a long agent session need not resend its whole history on every request (message threads, time to first token) | `docs/anthropic/41-claude-com-message-threads.md:22-36` | `docs/anthropic/13-platform-claude-com-prompt-caching.md:233-304` (prompt caching) |
-| What Opus 5.5 costs per token and per task against Opus 5 (pricing, fast mode) | `docs/anthropic/42-anthropic-com-claude-opus-5-5.md:11-34` | `:62-100` (the price table) |
-| What the Agent Skills standard is, and who holds it now | `docs/anthropic/43-anthropic-com-donating-agent-skills-to-aaif.md:13-33` | — |
 
 ## Vendor documentation indexes
 
