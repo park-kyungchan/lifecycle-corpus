@@ -1,8 +1,8 @@
 ---
 title: "Why AI Infrastructure Is Being Rewritten in Rust (Explained Clearly) (video transcript)"
-source_url: "https://www.youtube.com/@TheCloudXBerry (channel; video URL not shown in the supplied file)"
+source_url: "https://www.youtube.com/watch?v=TtNFPXRBSaw"
 publisher: "TheCloudXBerry (YouTube channel); transcript supplied by the user, prepared with a notebook tool"
-date_published: "not shown in the supplied file"
+date_published: "2026-11-19 (2026-11-19T14:04:36+00:00 in the channel RSS feed, fetched 2026-11-20)"
 date_copied: "2026-11-20"
 raw_source: "sources/rust/youtube-why-ai-infrastructure-rust-transcript.user.md"
 note: "Transcript as supplied, topic headings kept; removed: the notebook tool first lines (Korean introduction) and its last line (Korean offer to compare the two videos), as the note states. Raw file kept under sources/rust/. This is a user-supplied secondary record, not a publisher document; its claims are checked against primary sources in 14-21."

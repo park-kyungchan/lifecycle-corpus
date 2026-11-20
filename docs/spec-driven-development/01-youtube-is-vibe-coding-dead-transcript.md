@@ -1,9 +1,9 @@
 ---
-title: "Is vibe coding dead? (video transcript, twelve chapters)"
+title: "Spec-Driven Development (SDD) Explained: STOP Vibe Coding (video transcript, twelve chapters; supplied title: Is vibe coding dead?)"
 source_url: "https://youtu.be/4uPU1Q5hlFA"
-publisher: "the video's channel (not named in the supplied file); transcript supplied by the user, prepared with a notebook tool"
+publisher: "Cloud X Berry (YouTube channel TheCloudXBerry); transcript supplied by the user, prepared with a notebook tool"
 supplied_by: "the user"
-date_published: "not shown in the supplied file"
+date_published: "2026-11-16 (2026-11-16T12:45:14+00:00 in the channel RSS feed, fetched 2026-11-20)"
 date_copied: "2026-11-16"
 raw_source: "sources/spec-driven-development/01-youtube-4uPU1Q5hlFA-transcript.user.md"
 note: "The twelve chapters with their timestamps and text unchanged, from the raw file. Removed: the notebook tool's first line (a Korean sentence introducing the re-listing) and its last line (a Korean offer to write a translation or checklist), and the horizontal rules around them. The text is automatic speech recognition: where it misspelt a name, the right name follows in square brackets; no other word is changed, so lower-case 'ai', 'specdriven', 'cross-sight scripting' and 'pageionation' stand as recognised. This is a user-supplied secondary record of a video, not a publisher's document; the figures it quotes are checked against the publishers' pages in 02, 05, 06, 07 and 08."
