@@ -163,78 +163,8 @@ Question → the lines to read. A change of a route is a commit of this reposito
 
 ### The Ontology in Palantir's sense
 
-#### What it is, why it exists, and how decisions are modelled
-
-| Question | Start | Also |
-| --- | --- | --- |
-| What the Ontology is: objects, links, actions, functions, interfaces | `palantir/docs/foundry/ontology/core-concepts.md:16-92` | `palantir/docs/foundry/ontology/overview.md:17-40` |
-| How the Ontology models decisions; the one shared representation that decisions are made on (language, engine, toolchain) | `palantir/docs/foundry/architecture-center/ontology-system.md:23-68` | `palantir/docs/foundry/architecture-center/ontology-system.md:69-80` |
-| Interfaces against object types | `palantir/docs/foundry/interfaces/interface-overview.md:22-39` | — |
-| Why an Ontology at all; the Ontology as decision and operating layer for humans and agents: decisions as data + logic + action + security, decision lineage, decision data written back | `palantir/docs/foundry/ontology/why-ontology.md:15-60` | `palantir/writing/blog/connecting-ai-to-decisions-with-the-palantir-ontology-c73f7b0a1a72.md:12-60`; `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:36-73`; `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:124-137` |
-| Why one shared model is the integration layer: translate into it once, write code in the language of the business, AI systems read an API (Palantir's Ontology product lead) | `palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md:84-90` | `palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md:296-307`; `:326-349` |
-| Which Ontology-aware application does which job; models in the Ontology | `palantir/docs/foundry/ontology/applications.md:12-23` | `palantir/docs/foundry/ontology/applications.md:92-133`; `palantir/docs/foundry/ontology/models.md:12-38` |
-| The twelve capability categories of AIP: context engineering, observability, the Ontology system | `palantir/docs/foundry/architecture-center/aip-architecture.md:12-35` | `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:14-35` |
-
-#### Objects, actions, edits, functions and the log
-
-| Question | Start | Also |
-| --- | --- | --- |
-| An action: what one submission guarantees, conflicts, retries | `palantir/docs/foundry/action-types/consistency-guarantees.md:18-68` | `:186-211` |
-| An action type and its guards: edit rules, submission criteria, function-backed actions, undo of an applied action | `palantir/docs/foundry/action-types/overview.md:12-34` | `palantir/docs/foundry/action-types/rules.md:19-59`; `palantir/docs/foundry/action-types/submission-criteria.md:12-26`; `palantir/docs/foundry/action-types/function-actions-overview.md:12-27`; `palantir/docs/foundry/action-types/action-reverts.md:12-56` |
-| The action log: a submission as an object | `palantir/docs/foundry/action-types/action-log.md:24-117` | — |
-| Edits beside a datasource; versions; conflicts | `palantir/docs/foundry/object-edits/how-edits-applied.md:18-210` | — |
-| Derived properties: computed at query time, read-only, not stored; ontology- against runtime-defined | `palantir/docs/foundry/ontology/derived-properties.md:13-60` | `:102-123` |
-| Scenarios: sandboxed what-if edits from actions, comparison, 31-day lifespan, auto-rebase | `palantir/docs/foundry/ontology/overview-ontology-scenario.md:17-45` | — |
-| Webhooks on actions: writeback against side effect, writing decisions to source systems | `palantir/docs/foundry/action-types/webhooks.md:15-60` | — |
-| AIP Logic: LLM functions over the Ontology, automation, read-time-only enforcement warning | `palantir/docs/foundry/logic/overview.md:13-33` | `palantir/docs/foundry/logic/core-concepts.md:18-50` |
-| Staged writes in functions: edits held in temporary storage and applied when the execution ends | `palantir/docs/foundry/functions/typescript-v2-staged-writes.md:12-60` | `palantir/docs/foundry/logic/staged-writes.md:12-56` |
-| Functions: logic that reads objects and returns values or edits, versioned and published | `palantir/docs/foundry/functions/overview.md:9-37` | — |
-| Functions on objects: the questions an application or agent asks, answered from objects and links | `palantir/docs/foundry/functions/functions-on-objects.md:9-32` | — |
-
-#### Storage, query, schema and the SDK
-
-| Question | Start | Also |
-| --- | --- | --- |
-| A derived store against an authoritative one; indexing | `palantir/docs/foundry/object-backend/overview.md:17-77` | `palantir/docs/foundry/object-indexing/funnel-batch-pipelines.md:16-133` |
-| Query limits, paging, search around | `palantir/docs/foundry/ontologies/oss-limitations.md:18-118` | — |
-| Querying the Ontology in SQL; a query published as a versioned function | `palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md:12-49` | `palantir/docs/foundry/ontologies/oss-limitations.md:18-118` |
-| Types generated from the schema; the schema as code in the repository | `palantir/docs/foundry/ontology-sdk/overview.md:23-40` | `palantir/docs/foundry/superrepo/core-concepts.md:21-86` |
-| The schema in the repository checked against the live Ontology (schema mismatch refuses data) | `palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md:50-82` | `palantir/docs/foundry/superrepo/core-concepts.md:21-86` |
-| The Ontology SDK in use: a custom application, user permissions against a generated service user, the generated SDK package | `palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md:54-72` | `palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md:122-130`; `palantir/docs/foundry/developer-console/overview.md:21-42` |
-| OSDK calls in code: load objects, apply an action with parameters, call a function, a scenario-scoped client | `palantir/docs/foundry/ontology-sdk/typescript-osdk.md:1684-1950` | `palantir/docs/foundry/ontology-sdk/typescript-osdk.md:1951-2012`; `:30-80` |
-| An application reacting to object changes: object-set subscriptions over WebSocket | `palantir/docs/foundry/ontology-sdk/typescript-subscriptions.md:30-60` | `palantir/docs/foundry/ontology-sdk/websocket-subscriptions.md:12-60` |
-
-#### Agents, MCP, automation and security through the Ontology
-
-| Question | Start | Also |
-| --- | --- | --- |
-| Agents of any tool working through the Ontology by MCP (Ontology MCP): what it exposes and to whom | `palantir/docs/foundry/ontology-mcp/overview.md:9-40` | — |
-| The Ontology's actions as an agent's tools: the tool description, skills, which tools an agent gets | `palantir/docs/foundry/ontology-mcp/mcp-tools-and-agent-configuration.md:9-243` | — |
-| An agent's identity against the Ontology by MCP: authentication and what it may read and write | `palantir/docs/foundry/ontology-mcp/authentication-and-authorization.md:9-31` | — |
-| A sample architecture of agents, MCP and the Ontology | `palantir/docs/foundry/ontology-mcp/sample-architecture.md:9-45` | — |
-| Palantir MCP (an IDE agent builds on the platform) against Ontology MCP (an agent works through the Ontology): when each | `palantir/docs/foundry/palantir-mcp/overview.md:12-40` | `palantir/docs/foundry/ontology-mcp/example-mcp-workflows.md:17-36` |
-| Pro-code agents built on the Ontology | `palantir/docs/foundry/agents/overview.md:9-39` | — |
-| Scoped permissions of an agent: what an agent may reach, inherited from a user or a project | `palantir/docs/foundry/agents/scoped-permissions.md:9-37` | — |
-| Object and property security policies: who sees which object and which property | `palantir/docs/foundry/object-permissioning/object-security-policies.md:9-176` | — |
-| An agent that changes the platform itself (AI FDE): permissions of the user, approval for each mutating tool, branch-aware approval, audit | `palantir/docs/foundry/ai-fde/security-and-governance.md:17-56` | `palantir/docs/foundry/ai-fde/overview.md:22-53` |
-| Automate: conditions on objects or time, effects (actions, AIP Logic, functions, notifications), fallback, retries, at-least-once execution | `palantir/docs/foundry/automate/overview.md:12-31` | `palantir/docs/foundry/automate/effects.md:17-49` |
-| An automation that edits the Ontology through an agent: staged for human review, wrapped in an action type | `palantir/docs/foundry/logic/aip-logic-integration-automate.md:12-35` | `palantir/docs/foundry/logic/staged-writes.md:28-56`; `:75-101` |
-| The Agent Stack: sessions, typed context items, events and state transitions as the record of a task; agents started from Workshop, Automate, APIs | `palantir/docs/foundry/aip/agent-stack.md:12-61` | `palantir/docs/foundry/aip/agent-stack.md:62-107`; `palantir/docs/foundry/agent-manager/overview.md:12-38` |
-| Building an agent: inputs, pre-computed variables, tools (action, object query, function), when a session ends | `palantir/docs/foundry/agent-builder/core-concepts.md:12-57` | `palantir/docs/foundry/chatbot-studio/tools.md:19-40`; `palantir/docs/foundry/agent-sdk/overview.md:12-30` |
-| Ontology-augmented generation as Palantir documents it: retrieval over chunk objects, when not to search at all, how to debug retrieval | `palantir/docs/foundry/ontology/ontology-augmented-generation.md:12-60` | `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:116-122` |
-
-#### Design, validation, branching and observability
-
-| Question | Start | Also |
-| --- | --- | --- |
-| How to design an Ontology well: model reality not systems, rule of three, validate on real questions | `palantir/docs/foundry/ontology/ontology-best-practices.md:20-60` | — |
-| Why an Ontology goes wrong: the eight anti-patterns (system silos, god object, action sprawl, time machine, misnomer) | `palantir/docs/foundry/ontology/ontology-anti-patterns.md:14-30` | `palantir/docs/foundry/ontology/ontology-anti-patterns.md:360-434`; `:435-496` |
-| Structural guidance: normalization and derived properties, structs, interfaces, links, naming, security design | `palantir/docs/foundry/ontology/ontology-structural-guidance.md:17-77` | `palantir/docs/foundry/ontology/ontology-structural-guidance.md:137-200`; `:298-349` |
-| Validating an Ontology on real questions: new users, time to answer, people against an AI agent on the same drill | `palantir/docs/foundry/ontology/ontology-design-validation.md:14-41` | `palantir/docs/foundry/ontology/ontology-design-validation.md:102-119`; `:211-220` |
-| Evaluating what an agent does to the Ontology: custom evaluation functions over its edits | `palantir/docs/foundry/aip-evals/ontology-edits.md:17-100` | `palantir/docs/foundry/aip-observability/overview.md:12-40` |
-| Global branching: changing the Ontology, its actions and functions on a branch before main | `palantir/docs/foundry/global-branching/core-concepts.md:9-187` | — |
-| Testing actions on a branch; branch edits are never merged into main | `palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md:83-101` | `palantir/docs/foundry/action-types/consistency-guarantees.md:18-68` |
-| Anything else of Palantir (search, never read whole) | `grep -n '<words>' /home/palantirkc/external/reference-docs/palantir/raw/catalogs/00-official-docs-routing.md` | `palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md:23-760` |
+- Decisions: `palantir/INDEX.md`, by cell of the order of use, each engineering decision with the lines that decide it, the lines that add to it and what Palantir most recently said of it; read only the lines a row names.
+- What Palantir said most recently: `palantir/TRENDS.md`, by event from the newest, each talk's routes with the documentation that confirms them, or `not documented yet`.
 
 ### Rust
 
