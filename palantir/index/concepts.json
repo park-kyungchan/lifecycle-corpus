@@ -1,0 +1,17 @@
+[
+  {"id": "why", "title": "Why the Ontology", "definition": "What the Ontology is and why it exists: it represents the decisions of an enterprise as data, logic, action and security, it is a Language, an Engine and a Toolchain rather than a semantic layer, and it gives humans and agents one representation to work on in a closed loop that keeps the lineage of each decision."},
+  {"id": "language-data", "title": "Language: data", "definition": "How the Ontology names what exists: object types, their properties, the link types between them and the interfaces that several object types share."},
+  {"id": "language-logic", "title": "Language: logic", "definition": "How the Ontology states the reasoning behind a decision: functions, models bound to the Ontology, and scenarios that test a decision before it is made."},
+  {"id": "language-action", "title": "Language: action", "definition": "How the Ontology states what may change: action types with their rules and submission criteria, and automations that start them from conditions on objects or time."},
+  {"id": "language-security", "title": "Language: security", "definition": "How the Ontology states who may see and change what: permissions, markings and the security policies of objects and properties."},
+  {"id": "engine-data", "title": "Engine: data", "definition": "How the Engine holds and serves the objects: storage and indexing, query at scale, and subscriptions to changes in real time."},
+  {"id": "engine-logic", "title": "Engine: logic", "definition": "How the Engine runs the Language's logic: the execution of functions and models where the decision is made, embedded and at the edge included."},
+  {"id": "engine-action", "title": "Engine: action", "definition": "How the Engine applies a change: edits and their writeback beside the datasources, the execution of an action with its guarantees, and the action log that records each submission."},
+  {"id": "engine-security", "title": "Engine: security", "definition": "How the Engine enforces the Language's security on every read and every write, for users, services and agents alike."},
+  {"id": "toolchain-data", "title": "Toolchain: data", "definition": "How a developer reaches the objects from code: the Ontology SDK generated from the schema, and the Ontology kept as code in a repository."},
+  {"id": "toolchain-logic", "title": "Toolchain: logic", "definition": "How a developer knows that the logic works: testing and evaluation suites, and the observability of each execution."},
+  {"id": "toolchain-action", "title": "Toolchain: action", "definition": "How a change reaches the Ontology and its consumers: change management with branches and review, delivery of a release, and MCP through which agents call the Ontology's actions and functions."},
+  {"id": "toolchain-security", "title": "Toolchain: security", "definition": "Under which identity a tool works: the scoped tokens, service users, approvals and audit of the applications, SDKs and agents that reach the Ontology."},
+  {"id": "method", "title": "Method", "definition": "How to design an Ontology well: design principles, structural guidance, anti-patterns, validation on real questions, and field practice."},
+  {"id": "agents", "title": "Agents", "definition": "How agents work on the Ontology: the agent stack, the tools and context an agent gets, collaboration with humans, and agents that develop on the platform itself."}
+]
