@@ -1,0 +1,308 @@
+"""tools/pages.py on invented pages, with a fake program in place of Scrapling; no network."""
+import hashlib
+import json
+import pathlib
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TOOL = ROOT / "tools" / "pages.py"
+SITE = ROOT / "ci" / "fixtures" / "pages" / "site"
+BASE = "https://www.palantir.com/docs/"
+
+FAKE = """#!{python}
+import pathlib, sys
+site = pathlib.Path({site!r})
+log = pathlib.Path({log!r})
+args = sys.argv[1:]
+with log.open("a") as f:
+    f.write(" ".join(args) + "\\n")
+if len(args) != 6 or args[:2] != ["extract", "get"] or args[4:] != ["--timeout", "40"]:
+    sys.exit(64)
+url, out = args[2], args[3]
+prefix = {base!r}
+path = url[len(prefix):].rstrip("/")
+if path == "widgetry/ledger/crash":
+    pathlib.Path(out).write_text("partial")
+    sys.exit(3)
+if path == "widgetry/ledger/blank":
+    pathlib.Path(out).write_text("")
+    sys.exit(0)
+if path == "widgetry/ledger/nofile":
+    sys.exit(0)
+src = site / (path + ".html")
+if not src.is_file():
+    sys.exit(1)
+pathlib.Path(out).write_bytes(src.read_bytes())
+"""
+
+
+def pages(*args):
+    return subprocess.run([sys.executable, "-I", "-B", str(TOOL), *args],
+                          capture_output=True, text=True)
+
+
+def front(title, slug, date, note=None):
+    note = note or "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+    rows = [("title", title), ("source_url", "https://www.palantir.com/docs" + slug),
+            ("publisher", "Palantir (Foundry documentation)"),
+            ("date_published", "not shown on the page"), ("date_copied", date), ("note", note)]
+    return "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in rows) + "---\n"
+
+
+OVERVIEW_MD = ("# Ledger overview\n\nA widget ledger keeps <b>entries</b> & \"totals\".\n\n"
+               "Caf\u00e9 tally: 3 \u2713\r\nNo final newline")
+RULES_MD = "# Ledger rules\n\nEvery entry has an owner.\n"
+
+
+class Scratch(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = pathlib.Path(tmp.name)
+        self.fake = self.tmp / "tools" / "fake-scrapling"
+        self.log = self.tmp / "fake.log"
+        self.fake.parent.mkdir()
+        self.fake.write_text(FAKE.format(python=sys.executable, site=str(SITE), log=str(self.log),
+                                         base=BASE), encoding="utf-8")
+        self.fake.chmod(self.fake.stat().st_mode | stat.S_IXUSR)
+
+    def raw_from_site(self, *names):
+        raw = self.tmp / "raw"
+        for n in names:
+            dst = raw / "palantir" / "raw" / "pages" / "widgetry" / "ledger" / n
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(SITE / "widgetry" / "ledger" / n, dst)
+        return raw
+
+    def tree(self, root):
+        return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+class FetchTest(Scratch):
+    def test_fetch_records_each_url_and_goes_on_after_a_failure(self):
+        urls = self.tmp / "urls.txt"
+        names = ["overview", "crash", "missing", "blank", "nofile", "rules"]
+        urls.write_text("".join(f"{BASE}widgetry/ledger/{n}/\n\n" if n != "rules"
+                                else f"{BASE}widgetry/ledger/rules\n" for n in names), encoding="utf-8")
+        out = self.tmp / "out"
+        r = pages("fetch", "--urls", str(urls), "--out", str(out), "--scrapling", str(self.fake),
+                  "--pause", "0")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        records = [json.loads(line) for line in (out / "fetch.jsonl").read_text().splitlines()]
+        self.assertEqual([x["state"] for x in records],
+                         ["ok", "failed", "failed", "failed", "failed", "ok"])
+        for x in records:
+            self.assertEqual(set(x), {"url", "state", "bytes", "sha256", "fetched_at"})
+            self.assertRegex(x["fetched_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+        first = (SITE / "widgetry/ledger/overview.html").read_bytes()
+        self.assertEqual(records[0]["bytes"], len(first))
+        self.assertEqual(records[0]["sha256"], hashlib.sha256(first).hexdigest())
+        self.assertEqual(records[0]["url"], f"{BASE}widgetry/ledger/overview/")
+        self.assertEqual(records[5]["url"], f"{BASE}widgetry/ledger/rules")
+        self.assertEqual(records[2]["bytes"], None)
+        self.assertEqual(records[2]["sha256"], None)
+        self.assertEqual(records[4]["bytes"], None)
+        self.assertEqual(records[3]["state"], "failed")
+        pages_dir = out / "palantir" / "raw" / "pages" / "widgetry" / "ledger"
+        self.assertEqual((pages_dir / "overview.html").read_bytes(), first)
+        self.assertEqual((pages_dir / "rules.html").read_bytes(),
+                         (SITE / "widgetry/ledger/rules.html").read_bytes())
+        calls = self.log.read_text().splitlines()
+        self.assertEqual(calls[0], f"extract get {BASE}widgetry/ledger/overview/ "
+                                   f"{pages_dir / 'overview.html'} --timeout 40")
+        self.assertEqual(len(calls), 6)
+
+    def test_fetch_appends_and_refuses_urls_outside_the_docs(self):
+        urls = self.tmp / "urls.txt"
+        urls.write_text("https://www.palantir.com/docs/../x/\nhttps://example.test/other/\n"
+                        f"{BASE}widgetry/ledger/rules/\n", encoding="utf-8")
+        out = self.tmp / "out"
+        for _ in range(2):
+            r = pages("fetch", "--urls", str(urls), "--out", str(out), "--scrapling", str(self.fake),
+                      "--pause", "0")
+            self.assertEqual(r.returncode, 0, r.stderr)
+        states = [json.loads(x)["state"] for x in (out / "fetch.jsonl").read_text().splitlines()]
+        self.assertEqual(states, ["failed", "failed", "ok"] * 2)
+        self.assertEqual(len(self.log.read_text().splitlines()), 2)
+        self.assertFalse((self.tmp / "x.html").exists())
+
+    def test_fetch_with_a_program_that_does_not_exist_fails_each_url(self):
+        urls = self.tmp / "urls.txt"
+        urls.write_text(f"{BASE}widgetry/ledger/rules/\n", encoding="utf-8")
+        out = self.tmp / "out"
+        r = pages("fetch", "--urls", str(urls), "--out", str(out), "--scrapling",
+                  str(self.tmp / "absent"), "--pause", "0")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        record = json.loads((out / "fetch.jsonl").read_text())
+        self.assertEqual((record["state"], record["bytes"], record["sha256"]), ("failed", None, None))
+
+
+class ExtractTest(Scratch):
+    def test_extract_writes_the_copy_with_the_markdown_unchanged(self):
+        raw = self.raw_from_site("overview.html", "rules.html")
+        out = self.tmp / "out"
+        r = pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-11-27")
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+        docs = out / "palantir" / "docs" / "widgetry" / "ledger"
+        self.assertEqual((docs / "overview.md").read_bytes(),
+                         (front("Ledger overview", "/widgetry/ledger/overview/", "2026-11-27")
+                          + OVERVIEW_MD).encode("utf-8"))
+        self.assertEqual((docs / "rules.md").read_bytes(),
+                         (front('Ledger "rules"', "/widgetry/ledger/rules/", "2026-11-27")
+                          + RULES_MD).encode("utf-8"))
+
+    def test_extract_leaves_an_existing_copy_and_says_so(self):
+        raw = self.raw_from_site("overview.html", "rules.html")
+        out = self.tmp / "out"
+        existing = out / "palantir" / "docs" / "widgetry" / "ledger" / "rules.md"
+        existing.parent.mkdir(parents=True)
+        existing.write_bytes(b"made by hand\r\n")
+        r = pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-11-27")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout, "exists palantir/docs/widgetry/ledger/rules.md\n")
+        self.assertEqual(existing.read_bytes(), b"made by hand\r\n")
+        self.assertTrue((existing.parent / "overview.md").is_file())
+
+    def test_extract_twice_changes_nothing(self):
+        raw = self.raw_from_site("overview.html", "rules.html")
+        out = self.tmp / "out"
+        pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-11-27")
+        before = self.tree(out)
+        r = pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-12-01")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(r.stdout.splitlines()),
+                         ["exists palantir/docs/widgetry/ledger/overview.md",
+                          "exists palantir/docs/widgetry/ledger/rules.md"])
+        self.assertEqual(self.tree(out), before)
+
+    def test_extract_writes_at_the_slug_when_it_differs_from_the_page_path(self):
+        raw = self.raw_from_site("moved.html")
+        out = self.tmp / "out"
+        r = pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-11-27")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout, "slug_differs palantir/raw/pages/widgetry/ledger/moved.html "
+                                   "/widgetry/ledger/relocated/\n")
+        copy = out / "palantir" / "docs" / "widgetry" / "ledger" / "relocated.md"
+        self.assertEqual(copy.read_bytes(),
+                         (front("Moved page", "/widgetry/ledger/relocated/", "2026-11-27")
+                          + "# Moved page\n\nThis page now lives elsewhere.\n").encode("utf-8"))
+        self.assertEqual(self.tree(out).keys(), {"palantir/docs/widgetry/ledger/relocated.md"})
+
+    def test_extract_gives_no_copy_for_a_page_without_markdown(self):
+        raw = self.raw_from_site("empty.html", "plain.html", "rules.html")
+        bad = raw / "palantir" / "raw" / "pages" / "widgetry" / "ledger" / "bytes.html"
+        bad.write_bytes(b"\xff\xfe not utf-8")
+        out = self.tmp / "out"
+        r = pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-11-27")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(r.stdout.splitlines()),
+                         [f"no_markdown palantir/raw/pages/widgetry/ledger/{n}.html"
+                          for n in ("bytes", "empty", "plain")])
+        self.assertEqual(self.tree(out).keys(), {"palantir/docs/widgetry/ledger/rules.md"})
+
+    def test_extract_refuses_a_slug_that_leaves_the_tree(self):
+        raw = self.raw_from_site("rules.html")
+        page = raw / "palantir" / "raw" / "pages" / "widgetry" / "ledger" / "rules.html"
+        page.write_text(page.read_text().replace("/widgetry/ledger/rules/", "/../../escape/"))
+        out = self.tmp / "out"
+        r = pages("extract", "--raw", str(raw), "--out", str(out), "--date", "2026-11-27")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(r.stdout.startswith("no_markdown "))
+        self.assertEqual(self.tree(out), {})
+
+    def test_extract_needs_a_date(self):
+        raw = self.raw_from_site("rules.html")
+        self.assertNotEqual(pages("extract", "--raw", str(raw), "--out", str(self.tmp / "o"),
+                                  "--date", "yesterday").returncode, 0)
+
+
+class CompareTest(Scratch):
+    def manifest(self, root, records):
+        index = root / "palantir" / "index"
+        index.mkdir(parents=True, exist_ok=True)
+        path = index / "manifest.jsonl"
+        path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+        return path
+
+    def record(self, name, cls="documentation", source=True, path=None):
+        return {"path": path or f"palantir/docs/widgetry/ledger/{name}.md", "sha256": None, "class": cls,
+                "source": f"{BASE}widgetry/ledger/{name}/" if source else None, "copied": None,
+                "title": None, "former": []}
+
+    def put(self, root, name, text):
+        p = root / "palantir" / "docs" / "widgetry" / "ledger" / f"{name}.md"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(text.encode("utf-8"))
+
+    def test_compare_names_each_state_and_writes_nothing(self):
+        raw = self.raw_from_site("overview.html", "rules.html", "empty.html", "moved.html")
+        corpus = self.tmp / "corpus"
+        self.put(corpus, "overview", front("Ledger overview", "/widgetry/ledger/overview/", "2026-11-27")
+                 + OVERVIEW_MD)
+        self.put(corpus, "rules", front('Ledger "rules"', "/widgetry/ledger/rules/", "2026-11-27")
+                 + RULES_MD.replace("owner", "owners"))
+        self.put(corpus, "empty", front("No Markdown here", "/widgetry/ledger/empty/", "2026-11-27") + "x\n")
+        self.put(corpus, "moved", "# Moved page\n\nThis page now lives elsewhere.\n")
+        self.put(corpus, "absent", front("Absent", "/widgetry/ledger/absent/", "2026-11-27") + "x\n")
+        self.put(corpus, "talk", "not a page\n")
+        manifest = self.manifest(corpus, [
+            self.record("overview"), self.record("rules"), self.record("empty"), self.record("moved"),
+            self.record("absent"),
+            self.record("nosource", source=False),
+            self.record("talk", cls="writing"),
+            self.record("notcopied", path="palantir/docs/widgetry/ledger/notcopied.md"),
+        ])
+        before = (self.tree(corpus), self.tree(raw))
+        r = pages("compare", "--manifest", str(manifest), "--raw", str(raw))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        lines = [json.loads(x) for x in r.stdout.splitlines()]
+        self.assertEqual([(x["path"].rsplit("/", 1)[1], x["state"]) for x in lines], [
+            ("overview.md", "same"), ("rules.md", "differs"), ("empty.md", "gone"),
+            ("moved.md", "not_comparable"), ("absent.md", "not_fetched"),
+            ("notcopied.md", "not_fetched")])
+        for x in lines:
+            self.assertEqual(list(x), ["source", "path", "state", "detector"])
+            self.assertEqual(x["detector"], "corpus-pages-compare")
+        self.assertEqual(lines[0]["source"], f"{BASE}widgetry/ledger/overview/")
+        self.assertEqual((self.tree(corpus), self.tree(raw)), before)
+
+    def test_compare_reads_a_copy_with_another_note_as_not_comparable(self):
+        raw = self.raw_from_site("rules.html")
+        corpus = self.tmp / "corpus"
+        self.put(corpus, "rules", front('Ledger "rules"', "/widgetry/ledger/rules/", "2026-11-27", note="By hand.")
+                 + RULES_MD)
+        manifest = self.manifest(corpus, [self.record("rules")])
+        r = pages("compare", "--manifest", str(manifest), "--raw", str(raw))
+        self.assertEqual(json.loads(r.stdout)["state"], "not_comparable")
+
+    def test_fetch_extract_compare_end_to_end(self):
+        urls = self.tmp / "urls.txt"
+        urls.write_text(f"{BASE}widgetry/ledger/overview/\n{BASE}widgetry/ledger/rules/\n", encoding="utf-8")
+        run = self.tmp / "run"
+        self.assertEqual(pages("fetch", "--urls", str(urls), "--out", str(run), "--scrapling",
+                               str(self.fake), "--pause", "0").returncode, 0)
+        self.assertEqual(pages("extract", "--raw", str(run), "--out", str(run), "--date",
+                               "2026-11-27").returncode, 0)
+        manifest = self.manifest(run, [self.record("overview"), self.record("rules")])
+        r = pages("compare", "--manifest", str(manifest), "--raw", str(run))
+        self.assertEqual([json.loads(x)["state"] for x in r.stdout.splitlines()], ["same", "same"])
+
+
+class SourceTest(unittest.TestCase):
+    def test_the_tool_imports_only_the_standard_library_and_starts_nothing_else(self):
+        text = TOOL.read_text(encoding="utf-8")
+        modules = set(re.findall(r"^(?:import|from) (\w+)", text, re.M))
+        self.assertLessEqual(modules, set(sys.stdlib_module_names))
+        self.assertEqual(len(re.findall(r"subprocess\.run\(", text)), 1)
+        self.assertNotIn("shell=True", text)
+        self.assertNotRegex(text, r"urllib\.request|http\.client|socket")
+
+
+if __name__ == "__main__":
+    unittest.main()
