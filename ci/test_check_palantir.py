@@ -449,6 +449,15 @@ class Refusals(Base):
         lines = self.refused("index_directory", seal=False)
         self.assertEqual(lines, ["index_directory@palantir/index/more"])
 
+    def test_index_file_unknown(self):
+        for rel in ("palantir/index/more-routes.jsonl", "palantir/index/README.md"):
+            with self.subTest(rel):
+                self.fresh()
+                self.write(rel, self.path(cp.ROUTES).read_text(encoding="utf-8").splitlines()[0] + "\n")
+                self.add_record(rel, "index")
+                lines = self.refused("index_file_unknown")
+                self.assertEqual(lines, [f"index_file_unknown@{rel}"])
+
     def test_cell_unknown(self):
         self.put(cp.DECISIONS, [dict(d, cell="language-nothing") if d["id"] == "crate-key" else d
                                 for d in self.decisions()])

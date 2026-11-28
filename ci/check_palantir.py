@@ -27,6 +27,7 @@ INDEX = "palantir/INDEX.md"
 TRENDS = "palantir/TRENDS.md"
 RENDERED = (INDEX, TRENDS)
 REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, DECISIONS, ROUTES)
+INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, DECISIONS, ROUTES))
 
 CLASSES = ("documentation", "writing", "talk", "index", "raw")
 CELL_IDS = frozenset(["why", "method", "agents"] + [
@@ -233,6 +234,8 @@ def check(root, rendering=False):
 
 def check_places(s):
     for rel in s.files:
+        if rel.startswith("palantir/index/") and rel not in INDEX_FILES:
+            s.refuse("index_file_unknown", rel)
         cls = class_of(rel)
         if cls is None:
             s.refuse("place_unknown", rel)
