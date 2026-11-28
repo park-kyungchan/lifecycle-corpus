@@ -34,6 +34,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\n", encoding="utf-8")
         (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n", encoding="utf-8")
         (self.root / "ci").mkdir()
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.root / "ci" / "check_palantir.py")
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
             encoding="utf-8")
@@ -43,6 +44,7 @@ class CheckTest(unittest.TestCase):
         code, out = run(self.root)
         self.assertEqual(code, 0, out)
         self.assertEqual(out.strip().splitlines()[-1], "check: ok")
+        self.assertIn("palantir: no root", out)
 
     def test_wrong_checksum(self):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\nfour\n", encoding="utf-8")
@@ -57,6 +59,47 @@ class CheckTest(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertNotIn("check: ok", out)
         self.assertIn("route_out_of_range", out)
+
+    def test_route_into_palantir(self):
+        (self.root / "palantir").mkdir()
+        (self.root / "palantir" / "b.md").write_text("one\ntwo\n", encoding="utf-8")
+        (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n- R: palantir/b.md:1-2\n",
+                                             encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertEqual(code, 0, out)
+        self.assertIn("routes: 2 ranges, 0 errors", out)
+        (self.root / "ROUTES.md").write_text("- R: palantir/b.md:1-3\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("route_out_of_range@ROUTES.md:1 palantir/b.md:1-3", out)
+
+    def test_palantir_root_refused(self):
+        (self.root / "palantir" / "index").mkdir(parents=True)
+        (self.root / "palantir" / "index" / "manifest.jsonl").write_text("", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertNotIn("check: ok", out)
+        self.assertIn("index_file_missing@palantir/README.md", out)
+        self.assertRegex(out.strip().splitlines()[-1], r"^palantir: 1 files, 0 routes, [0-9]+ errors$")
+
+    def test_order_checksums_palantir_tests(self):
+        (self.root / "palantir" / "index").mkdir(parents=True)
+        (self.root / "palantir" / "index" / "manifest.jsonl").write_text("", encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("palantir:", out)
+        self.assertNotIn("test ran", out)
+        (self.root / "docs" / "a.md").write_text("changed\n", encoding="utf-8")
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertNotIn("palantir:", out)
 
     def test_failing_test(self):
         (self.root / "ci" / "test_bad.py").write_text(

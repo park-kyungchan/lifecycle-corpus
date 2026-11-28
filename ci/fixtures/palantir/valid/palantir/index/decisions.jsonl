@@ -1,0 +1,3 @@
+{"id": "crate-color", "cell": "why", "question": "Which color is a crate painted?", "silent": "searched 'color' and 'paint' in palantir/docs/widgetry: no page decides it"}
+{"id": "crate-key", "cell": "language-data", "question": "How is the key of a crate chosen, and may it be reused?", "silent": false}
+{"id": "rule-before-write", "cell": "engine-action", "question": "When is a rule of the ledger checked?", "silent": false}

@@ -14,7 +14,8 @@ Run `./check` until it prints `check: ok` as its last line. It runs, in order, a
 
 1. `python3 -I -B check-routes.py`: every `path:a-b` of `ROUTES.md` names an existing file and lines inside it.
 2. `sha256sum -c --quiet SHA256SUMS`: every file's bytes equal its line.
-3. every `ci/test_*.py` with `python3 -I -B -m unittest`.
+3. `python3 -I -B ci/check_palantir.py`: the root `palantir/` against `specs/palantir.md`; it prints `palantir: no root` while `palantir/index/manifest.jsonl` does not exist.
+4. every `ci/test_*.py` with `python3 -I -B -m unittest`.
 
 GitHub runs the same command as the required status `rust` (`.github/workflows/check.yml`). The Git `pre-commit` hook runs steps 1 and 2.
 
@@ -24,6 +25,7 @@ GitHub runs the same command as the required status `rust` (`.github/workflows/c
 - A route's range: after a copy or a route changes, every range must still name the lines its row says.
 - `SHA256SUMS`: `sha256sum` of every file but itself, sorted by path (`LC_ALL=C`); a file added or changed is followed by a new list.
 - The specification `specs/corpus.md`: its numbered requirements say what the check and a reviewer hold. Change it with the rule it states.
+- The specification `specs/palantir.md`: the tree, the records and the rendered indexes of the root `palantir/`. `palantir/INDEX.md` and `palantir/TRENDS.md` are rendered by `python3 -I -B ci/check_palantir.py --render`, never edited by hand; `--former <path>` gives the present path of a file that moved.
 
 The files whose names begin with `00-` under `docs/` are syntheses written on this host, not copies; they may be revised, and are cited by the primary lines they cite, never as the publisher's words.
 

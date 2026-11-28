@@ -16,3 +16,5 @@ What holds on this host is decided by this host's source, tools and measurements
 Keeping it true: a copy keeps its bytes once made; a file added or changed here is followed by a new `SHA256SUMS` (`sha256sum` of every file but itself, sorted by path); a route changes only in `ROUTES.md`, by a commit of this repository, whose `pre-commit` hook checks every line range (`check-routes.py`) and `SHA256SUMS`.
 
 The numbered requirements of this corpus, and which step of `./check` or which reviewer holds each, are in `specs/corpus.md`.
+
+The root `palantir/`, once it exists, holds everything of Palantir by evidence class: `palantir/docs/` (the publisher's documentation, at the path of its URL), `palantir/writing/` (the publisher's blog and site pages), `palantir/talks/` (conference talks made by speech recognition: what was said, not what is documented), `palantir/index/` and the rendered `palantir/INDEX.md` and `palantir/TRENDS.md` (catalogs: find a passage there, cite the passage), `palantir/raw/` (provenance: never read or cited). Its contract is `specs/palantir.md`; `python3 -I -B ci/check_palantir.py --former <old path>` gives a moved file's present path.

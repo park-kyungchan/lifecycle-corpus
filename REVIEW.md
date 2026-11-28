@@ -11,4 +11,7 @@ Block the pull request when:
 - A synthesis (`docs/**/00-*`) is described as a copy, or a copy as a synthesis.
 - `text/` or `sources/` is cited as evidence or routed to.
 - A credential, a token, a private datum or a path of a private account is in any file, commit message or description.
+- `palantir/INDEX.md` or `palantir/TRENDS.md` is edited by hand instead of rendered from `palantir/index/`, or a decision or a route is held anywhere but `palantir/index/decisions.jsonl` and `palantir/index/routes.jsonl`.
+- A route of `palantir/index/routes.jsonl` names lines that do not decide, add to or say what its decision asks; a talk is routed as `decides`; a decision is marked `silent` without the search that showed it.
+- A file of `ci/fixtures/` holds text of the corpus instead of invented text.
 - The check, the workflow or the job name `rust` is weakened or renamed.

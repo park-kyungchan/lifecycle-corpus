@@ -1,9 +1,10 @@
 #!/bin/sh
-# The one check of this repository: the routes, the checksums, the tests of ci/.
+# The one check of this repository: the routes, the checksums, the root palantir/, the tests of ci/.
 set -eu
 cd "$(dirname "$0")"
 python3 -I -B check-routes.py
 sha256sum -c --quiet SHA256SUMS
+python3 -I -B ci/check_palantir.py
 for t in ci/test_*.py; do
   [ -e "$t" ] || continue
   python3 -I -B -m unittest discover -s ci -p "$(basename "$t")"

@@ -1,0 +1,77 @@
+[
+ {
+  "id": "why",
+  "title": "Why",
+  "definition": "Why the shop keeps a ledger at all."
+ },
+ {
+  "id": "method",
+  "title": "Method",
+  "definition": "How a decision of the ledger is taken."
+ },
+ {
+  "id": "language-data",
+  "title": "Language: data",
+  "definition": "The data of the ledger, in its language."
+ },
+ {
+  "id": "language-logic",
+  "title": "Language: logic",
+  "definition": "The logic of the ledger, in its language."
+ },
+ {
+  "id": "language-action",
+  "title": "Language: action",
+  "definition": "The action of the ledger, in its language."
+ },
+ {
+  "id": "language-security",
+  "title": "Language: security",
+  "definition": "The security of the ledger, in its language."
+ },
+ {
+  "id": "engine-data",
+  "title": "Engine: data",
+  "definition": "The data of the ledger, in its engine."
+ },
+ {
+  "id": "engine-logic",
+  "title": "Engine: logic",
+  "definition": "The logic of the ledger, in its engine."
+ },
+ {
+  "id": "engine-action",
+  "title": "Engine: action",
+  "definition": "The action of the ledger, in its engine."
+ },
+ {
+  "id": "engine-security",
+  "title": "Engine: security",
+  "definition": "The security of the ledger, in its engine."
+ },
+ {
+  "id": "toolchain-data",
+  "title": "Toolchain: data",
+  "definition": "The data of the ledger, in its toolchain."
+ },
+ {
+  "id": "toolchain-logic",
+  "title": "Toolchain: logic",
+  "definition": "The logic of the ledger, in its toolchain."
+ },
+ {
+  "id": "toolchain-action",
+  "title": "Toolchain: action",
+  "definition": "The action of the ledger, in its toolchain."
+ },
+ {
+  "id": "toolchain-security",
+  "title": "Toolchain: security",
+  "definition": "The security of the ledger, in its toolchain."
+ },
+ {
+  "id": "agents",
+  "title": "Agents",
+  "definition": "What an agent of the yard may do."
+ }
+]

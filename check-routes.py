@@ -1,11 +1,12 @@
 """Check every `path:a-b` of ROUTES.md against the files of this repository.
 
-`:a-b` alone refers to the path before it. Prints one fault per line, exit 1 on any.
+A path begins with `docs/` or `palantir/`; `:a-b` alone refers to the path before it.
+Prints one fault per line, exit 1 on any.
 """
 import pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent
-ref = re.compile(r"(?:(docs/[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?")
+ref = re.compile(r"(?:((?:docs/|(?<![\w/.-])palantir/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?")
 faults, routes, last, lengths = [], 0, None, {}
 for n, line in enumerate((root / "ROUTES.md").read_text(encoding="utf-8").splitlines(), 1):
     for m in ref.finditer(line):

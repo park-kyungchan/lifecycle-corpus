@@ -1,0 +1,15 @@
+{"path": "palantir/INDEX.md", "sha256": null, "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/README.md", "sha256": "e4438f60ea86b2cb7df1ea32fa50d15a6d73d1c52407d36cc839f6788c33f39d", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/TRENDS.md", "sha256": null, "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/docs/widgetry/ledger/overview.md", "sha256": "bace97e69d988e0a4ed970cfcbe2745231dd26741118613cdb650495c62847c5", "class": "documentation", "source": "https://docs.example.org/widgetry/ledger/overview/", "copied": "2026-01-15", "title": "Ledger overview", "former": ["docs/widgetry/01-ledger-overview.md"]}
+{"path": "palantir/docs/widgetry/ledger/rules.md", "sha256": "5305d2c7589bd7383e91af27d1a583b855f589c32de7dc9493d1e5a6725f198a", "class": "documentation", "source": "https://docs.example.org/widgetry/ledger/rules/", "copied": "2026-01-15", "title": "Ledger rules", "former": []}
+{"path": "palantir/index/concepts.json", "sha256": "6af194269d2da6d81f0770a7c0ad9078f06f832451c5dcc3c1ba9c41bdc6e47a", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/index/decisions.jsonl", "sha256": "bdd4b9c94717d79a511b4122161ec3b16192133622be36750d139ce63174bfd0", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/index/pages.jsonl", "sha256": "d291ce4d9c378076c3ca9603926ce4a7efdf91f2c08c33b3ba7b2944d632bc0b", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/index/routes.jsonl", "sha256": "151c4beb65ac796915ef897699d806d0868f9cc9ca0e288b88d29f7a51884841", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/raw/notes.txt", "sha256": "2bc0a7ead91a6182dda339e32ed623f09e2d4be2bc78e920543f7a199a96b737", "class": "raw", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/talks/README.md", "sha256": "c9e48c2c43a62be9947d7a4aa07ac1131b2b233c90647538a6f1402798d56511", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/talks/fair1/README.md", "sha256": "e2ab7dbcdcdca7020787ee215770fe7704d0b8d9de6ec804be36b967b5384124", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/talks/fair1/fair1-01.md", "sha256": "a8d51c926b2e0817631f33cdc9dfb3a4391eb2245155ad26cf1abc24859d42c3", "class": "talk", "source": null, "copied": null, "title": "Keys | the first fair", "former": ["docs/widgetry/fair/fair1-01.md"]}
+{"path": "palantir/talks/fair2/fair2-01.md", "sha256": "d2857a6aadb908bf5996f73c1dcd3e4b8b7bfaf624f0dbbe5f188d0041d90416", "class": "talk", "source": null, "copied": null, "title": "Stamps and rules", "former": []}
+{"path": "palantir/writing/blog/crate-keys.md", "sha256": "f4c351647a0764e64d1600c4d8c0b107436fa9017f88b96af0d3916311dde3af", "class": "writing", "source": "https://www.example.org/blog/crate-keys/", "copied": "2026-02-01", "title": "Why our crates keep their keys", "former": []}
