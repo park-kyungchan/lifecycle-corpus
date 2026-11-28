@@ -1,0 +1,32 @@
+{
+  "start": null,
+  "end": null,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 16739,
+    "candidatesTokenCount": 1160,
+    "totalTokenCount": 17899,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4570
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 91
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 12078
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1160
+      }
+    ]
+  },
+  "text": "- **[00:05] Speaker 1**: We're here to talk about building agents that solve meaningful problems for your organization.\n- **[00:10] Speaker 1**: We're going to talk about a few new capabilities in AIFDE.\n- **[00:13] Speaker 2**: With the help of AIFDE, we're going to build up to a complex, compounding agentic system.\n- **[00:18] Speaker 1**: A process of going through and layering on these agents to bring automation to one of these workflows using the logic tools and evals to iterate in that loop.\n- **[00:29] Speaker 3**: AIFDE is going to help us build a really robust ontology on top of the agents that we want to create.\n- **[00:35] Speaker 4**: I'm so excited that AIFDE now creates and modifies AIP logic.\n- **[00:43] Speaker 5**: I use AIFDE everyday and I'm really excited to see it integrated into more of the tools so we can move as quick as possible.\n- **[00:50] Speaker 6**: We're very excited to announce a brand new product capability called Orchestrator.\n- **[00:54] Speaker 6**: Orchestrator enables long-running executions of functions.\n- **[00:58] Speaker 7**: We were going to build up like a containerization, parallelization process for how to spin up agents in a containerized, independent way.\n- **[01:05] Speaker 7**: And then you guys did it.\n- **[01:07] Speaker 8**: We can give this to our teams to just eviscerate like all the data munging, all like the work they have to do on a daily basis.\n- **[01:12] Speaker 7**: Which is amazing cuz I just got three months of my life back.\n- **[01:14] Speaker 9**: We're both really excited to announce some new foundational features coming to the ontology, specifically, that will better support and enable your agentic workflows.\n- **[01:23] Speaker 9**: We're able to perform what-if analysis and operations in that persistent sandbox we call Scenarios.\n- **[01:29] Speaker 10**: If you're thinking about building end-to-end agent systems, not only do you need the full platform to be AI legible, you should be able to define every part of your agent system in code.\n- **[01:42] Speaker 11**: I'm going to talk to you about the future of developer experience in Foundry.\n- **[01:45] Speaker 11**: I'm just going to run the Foundry CLI to create a new repo.\n- **[01:48] Speaker 11**: Good name is a super repo, and voil\u00e0, in 8 seconds, we have the same set of steps that I just described.\n- **[01:54] Speaker 11**: I already have, in code, in that same repo, ontology definitions, functions, and a full app in React and Vite.\n- **[02:02] Speaker 12**: I may be the most excited about the pro-code features that they announced and are just starting to roll out.\n- **[02:08] Speaker 13**: A lot of the pro-code development-like tools are actually going to be really, like, valuable for us.\n- **[02:13] Speaker 14**: We're working critically to maximize the bandwidth between humans and agents.\n- **[02:17] Speaker 15**: A lot of agents.\n- **[02:18] Speaker 3**: Yep. A lot of agents. That's, that's, that's the answer today.\n- **[02:20] Speaker 16**: I would say it's an army of agents.\n- **[02:22] Speaker 17**: We're going to have an endless stack of just agents.\n- **[02:25] Speaker 18**: We're deploying forward as fast as we can.\n- **[02:27] Speaker 19**: We took a news API and and had one of our agents ingest that and determine if it's going to impact our network based on our ontology.\n- **[02:36] Speaker 19**: From there, pass it along to our orchestration network. Uh, determine what parts of our ontology would actually be impacted.\n- **[02:43] Speaker 19**: Turn that then into a value and mitigation, uh, proposal.\n- **[02:47] Speaker 20**: That's super impressive. You built all this in two days?\n- **[02:49] Speaker 19**: Correct. All through AIFDE, uh, with none of us have ever touched any of the, uh, the agent functionality within the system."
+}

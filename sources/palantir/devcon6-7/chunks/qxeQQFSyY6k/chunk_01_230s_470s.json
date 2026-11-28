@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1174,
+    "totalTokenCount": 23097,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1174
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the provided video segment:\n\n[03:50] way to the storage level.  \n[03:52] So they can only be consumed by those who are  \n[03:55] authorized to actually look at that data.  \n[04:00] Cool. Next, we introduce the trace curation service.  \n[04:05] This service enables you to select traces from multiple entry points within AIP,  \n[04:09] and then you can filter them down to specific tool types, object edits,  \n[04:13] or models to export them into an in-platform asset,  \n[04:16] and you can then plug that asset into  \n[04:18] workflows that are pro-code, or you can directly integrate them into evaluation or training primitives.  \n[04:24] So now,  \n[04:26] now that we have a secure, scalable system to curate trace data,  \n[04:28] let's see how we can operationalize it with model training.  \n[04:35] Historically, the primitives for classical ML have been quite different from LLMs in AIP.  \n[04:41] This has mostly been a side effect of the fact that the workflows for LLMs have been quite different as well.  \n[04:46] But with the increase in demand for post-training over the past few months, the boundaries between the two different types of workflows are starting to blur.  \n[04:54] So we're bringing these primitives together today by launching support for post-training in Model Studio.  \n[05:00] With a few clicks now, you can select from a variety of open-weight base models,  \n[05:04] you can connect your training context, and then kick off a post-training run in AIP.  \n[05:09] You can select from a pre-built set of common training, training algorithms, and we will keep updating this list frequently.  \n[05:16] For each training run, Model Studio will stream training metrics so you can see how the training is going,  \n[05:22] and we'll also automatically checkpoint to resume from failures in case your build fails.  \n[05:29] And then security is always central to the features that we ship, so if you train on classified or marked data,  \n[05:35] then Model Studio will propagate those markings all the way to the output and ensure that the model that you generate cannot be used in unauthorized contexts. Like, that'll be enforced for you automatically.  \n[05:49] Then we're also adding first-class support for LoRA adapters. For those that are unfamiliar with LoRA, it stands for Low-Rank Adaptation,  \n[05:56] and it's an efficient training paradigm for LLMs, which allows you to modify a very small set of parameters instead of modifying the entire set of base weights for the model that you're training on.  \n[06:07] The result is that the training process is much faster, it's more efficient, and it's significantly cheaper.  \n[06:14] Now to show this infra in action, I'm going to hand it over to Alex.  \n[06:18] **Alex:** Thank you for the introduction, Gaurav,  \n[06:21] and why even fine-tune a model? Well, you might want to fine-tune a model for several reasons:  \n[06:28] to increase sovereignty, reduce cost, improve correctness.  \n[06:33] And now, how to achieve that?  \n[06:36] Well, just earlier, Ankit and Ash showed you how you can build a benchmark of your own of evals.  \n[06:42] And here, we are extending this idea into a full improvement loop.  \n[06:48] So first, you can establish the ground truth in the ontology.  \n[06:53] Then you can use production telemetry and the feedback captured in the ontology to curate a targeted training dataset.  \n[07:01] Then you can fine-tune a model in Model Studio,  \n[07:04] deploy it for use across the platform, and then evaluate it against your success criteria.  \n[07:11] And then the improved model generates new traces and new feedback, giving us better data for the next iteration.  \n[07:20] So we own the benchmark, we shaped the model with our operational data, and then we control how it improves.  \n[07:27] And this is sovereignty extended to the model layer.  \n[07:33] Okay, so now let's talk about how to fine-tune, because arguably, the hardest part about this process is not the training itself,  \n[07:42] it's curating good training data.  \n[07:46] And to do that, you need four things.  \n[07:48] Firstly, you need the inputs:"
+}

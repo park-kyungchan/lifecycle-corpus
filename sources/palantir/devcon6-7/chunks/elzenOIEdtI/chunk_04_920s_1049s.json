@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1049,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 11279,
+    "candidatesTokenCount": 718,
+    "totalTokenCount": 11997,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3078
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 8118
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 718
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcript of the spoken words in the specified video segment:\n\n[15:20] **Presenter:** ...is my ontology manually, and then define my function, and then define kind of like the front end for it. Um, [15:26] I can do this all within the super repo. If I noticed that there's a mistake, or I noticed there's a link missing, [15:31] um I'll go debug this in a second, but I can just do that quick development. Or I can ask my local um coding agents. [15:37] And what I like about this is, I get to spin up 20 worktrees for example, and explore different ideas in parallel, [15:43] and they don't conflict with each other because they're all running locally against a local embedded ontology. Um, and then I get to merge all this together. [15:49] Um, so if you go back to the slide, [15:56] all right, so [15:58] that whole application stack available to you in a super repo. Um, and you'll be able to get access to this at this DevCon. [16:05] Those are the concepts that are available today. Pipelines are not yet available, but they're coming in the future. [16:11] Um, and then most importantly, they get you get to leverage the entirety of the stack, rather than just one component of it. [16:17] Um, so, very quickly, [16:19] um agent definitions, um you can you get to do that today with third party harnesses, an agent SDK is coming soon. [16:25] Um, we've focused heavily on TypeScript function editing, but Python is also in the works, and it's coming very soon. [16:31] Um, then you'll be also able to define automates. And we think automates is particularly important for anyone here who's doing [16:37] um like automatic workflows within your enterprise. [16:40] Um, you'll be able to do that entirely um with agents and automates and objects together within your super repo. [16:46] And then longer term again, as I said earlier, you should be thinking about this as your as kind of like our devic strategy, so you'll get more [16:52] coverage over time. Um, and this is one of the This gets me to my last thing here, [16:57] um which is, we started this super repo idea and like built conviction for it by talking to developers [17:03] at a previous DevCon. Um, and so, [17:07] it's really important, when you come, grab grab us, talk to us. We have three canary sessions running. The entire super repo team [17:13] um is here at this DevCon, so just grab us, tell us what you like about it, what you hate about it. [17:17] Um, and hopefully we will work on fixing and adding those features. [17:21] Um, so, thank you everyone."
+}

@@ -1,0 +1,89 @@
+# Beating the Frontier with Sovereign AI | DevCon 7
+
+- **Event**: `devcon7` (#1)
+- **URL**: https://www.youtube.com/watch?v=rlfYLQzzrcQ
+- **Duration**: `4:29` (`269`s)
+- **Model**: `gemini-3.8-flash` (Vertex AI, `chunks=1`, `input_tokens=24492`, `output_tokens=2087`)
+
+---
+
+Here is the full transcript:
+
+- [00:09] Shyam Sankar: Retaining and amplifying an organization's sovereignty, we think of as an active modality,  
+- [00:14] Shyam Sankar: not just a passive preference. It requires, we believe,  
+- [00:18] Shyam Sankar: a modular architecture that is designed from the ground up to represent and harness  
+- [00:22] Shyam Sankar: your organization's particular knowledge as it exists today, and as you build it into the future.  
+- [00:27] Speaker 2: Sovereignty means ownership over the value that your organization creates. It's alpha.  
+- [00:33] Speaker 2: If the data, logic, and decisions that power that alpha  
+- [00:36] Speaker 2: are locked into an external system,  
+- [00:38] Speaker 2: then so is your advantage.  
+- [00:41] Speaker 3: Trust is often the biggest bottleneck,  
+- [00:43] Speaker 3: not intelligence.  
+- [00:45] Speaker 3: Trust comes from being able to verify the agents' work.  
+- [00:49] Speaker 3: Our rebooking agent runs in sessions that last forever.  
+- [00:52] Speaker 3: Orchestrator provides durable infrastructure that lets our agent recover from failures,  
+- [00:56] Speaker 3: so a failed call doesn't mean an abandoned task.  
+- [00:59] Speaker 3: The Agent SDK gives us the flexibility to build different kinds of agents.  
+- [01:03] Speaker 4: The best feature that I saw at the agent editor level  
+- [01:08] Speaker 4: is being able to add coded and restrictive  
+- [01:11] Speaker 4: ways of not having to rely so much on prompt beam,  
+- [01:15] Speaker 4: but being able to intricately say, agent, you have to do this first.  
+- [01:19] Speaker 4: You have to look through this documentation first  
+- [01:21] Speaker 4: before you even proceed with the action.  
+- [01:23] Speaker 5: With those persistent sessions, I can have it constantly running the background,  
+- [01:26] Speaker 5: responding to real world events as they're happening, not waiting on me.  
+- [01:29] Speaker 5: Certain things can just be taking place in an automated state,  
+- [01:32] Speaker 5: with high degrees of confidence.  
+- [01:34] Speaker 6: Nobody running an airline is thinking about the score on the eval for humanities last exam.  
+- [01:40] Speaker 6: They're thinking about how many passengers arrived on time  
+- [01:43] Speaker 6: and how fast the stranded ones got home.  
+- [01:45] Speaker 6: None of these benchmarks can tell you which model  
+- [01:49] Speaker 6: is going to get your passengers home.  
+- [01:50] Speaker 7: We own the benchmark, we shaped the model  
+- [01:53] Speaker 7: with our operational data, and then we control how it improves.  
+- [01:57] Speaker 7: And this is sovereignty extended to the model layer.  
+- [02:00] Speaker 8: After tuning a small four billion parameter model,  
+- [02:04] Speaker 8: it reached about a 73% balanced accuracy at a fraction of the cost.  
+- [02:07] Speaker 8: It also produced only 20% as many false alerts.  
+- [02:10] Speaker 8: Generic Frontier models could be beaten by using our unique construction Alpha.  
+- [02:14] Speaker 9: Today, we're launching something called regional GPU hubs for AIP.  
+- [02:17] Speaker 9: AIP will fetch the GPUs from the regional GPU pool,  
+- [02:20] Speaker 9: and it will launch your model to give you reliable and scalable inference for production workloads.  
+- [02:24] Speaker 9: We're also adding something that we call multi-adapter deployments,  
+- [02:27] Speaker 9: which means you can deploy hundreds of adapters without requiring  
+- [02:30] Speaker 9: hundreds of GPUs for inference.  
+- [02:32] Speaker 10: We also want to give you an exclusive view on the features  
+- [02:34] Speaker 10: that you've all been asking for.  
+- [02:37] Speaker 11: Streaming has been an enigma for way too long.  
+- [02:39] Speaker 11: Over the past couple of quarters, our team has rolled up our sleeves and gotten to work.  
+- [02:43] Speaker 12: And I'm excited to share how we've made branching even more global.  
+- [02:46] Speaker 13: I'm a dev on Pilot.  
+- [02:47] Speaker 13: Pilot now supports building in any existing OSDK app or widgets.  
+- [02:51] Speaker 14: Turn this visual finding into structured ontology data  
+- [02:54] Speaker 14: in just a few clicks.  
+- [02:56] Speaker 15: We'll have an experimental preview of headless AIDE,  
+- [02:58] Speaker 15: so you can have your session continue running,  
+- [03:00] Speaker 15: even when you're away from your laptop. Very excited for you to try it out. Thank you.  
+- [03:04] Speaker 16: AIDE has been the biggest consumer of tokens at every hackathon.  
+- [03:09] Speaker 16: No surprise. But this hackathon, that award goes to Agent Builder.  
+- [03:13] Speaker 17: The Model Studio capability,  
+- [03:15] Speaker 17: we fine tuned our own custom Gemma 4.  
+- [03:18] Speaker 17: We showed we can match performance for way less money  
+- [03:22] Speaker 17: and better latency.  
+- [03:24] Speaker 18: What does, uh, saving time on a report get you?  
+- [03:27] Speaker 19: Saving lives.  
+- [03:27] Speaker 19: Hey, if Claude goes down, then what do we do?  
+- [03:29] Speaker 19: Uh, but if we own the models, we own everything that we're doing, we can know it's going to be there for us.  
+- [03:33] Shyam Sankar: The spirit of DevCon is to build, to equip you to be able to control your destiny.  
+- [03:38] Speaker 16: 36 hours to move the needle, beat the frontier,  
+- [03:41] Speaker 16: building incredible, incredible sovereign AI workflows.  
+- [03:45] Speaker 20: Could you maybe highlight again, once more,  
+- [03:47] Speaker 20: uh, how the new toolkit that you've learned in the last two days actually made a difference for you?  
+- [03:52] Speaker 19: It's all of it. We worked with Agent Builder, we did AIP Logic,  
+- [03:56] Speaker 19: uh, AIFDE came in clutch, the Evaluation Studio,  
+- [03:59] Speaker 19: all that helped us to generate models, helped us fine-tune, helped us evaluate.  
+- [04:03] Speaker 21: Before, we were kind of dependent on where the Frontier moved,  
+- [04:07] Speaker 21: and now we have this entire new dimension to how we can tune our workflows  
+- [04:13] Speaker 21: and take ownership, take control all of it with just maximum ease.  
+- [04:18] Speaker 16: It's such a pleasure to get to watch what you build, how you use our platform,  
+- [04:22] Speaker 16: and what you take away from DevCon.

@@ -1,0 +1,112 @@
+[
+  {
+    "event": "devcon5",
+    "index": 1,
+    "video_id": "V_K0XM3_X94",
+    "url": "https://www.youtube.com/watch?v=V_K0XM3_X94",
+    "duration": "3:03",
+    "duration_sec": 183,
+    "category": "main",
+    "title": "Hype Reel | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 2,
+    "video_id": "4wJMa-wMBUA",
+    "url": "https://www.youtube.com/watch?v=4wJMa-wMBUA",
+    "duration": "6:50",
+    "duration_sec": 410,
+    "category": "main",
+    "title": "Akshay Krishnaswamy Opening Remarks | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 3,
+    "video_id": "pyudERNI1Qo",
+    "url": "https://www.youtube.com/watch?v=pyudERNI1Qo",
+    "duration": "15:57",
+    "duration_sec": 957,
+    "category": "main",
+    "title": "Product Launch: AI FDE | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 4,
+    "video_id": "JDtWhYXHj5k",
+    "url": "https://www.youtube.com/watch?v=JDtWhYXHj5k",
+    "duration": "16:49",
+    "duration_sec": 1009,
+    "category": "main",
+    "title": "Product Launch: Enterprise Automation | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 5,
+    "video_id": "dz20P3j3GMc",
+    "url": "https://www.youtube.com/watch?v=dz20P3j3GMc",
+    "duration": "16:54",
+    "duration_sec": 1014,
+    "category": "main",
+    "title": "Product Launch: Ontology Foundations | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 6,
+    "video_id": "vckWTAbGly4",
+    "url": "https://www.youtube.com/watch?v=vckWTAbGly4",
+    "duration": "8:18",
+    "duration_sec": 498,
+    "category": "main",
+    "title": "Product Launch: Developer Experience | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 7,
+    "video_id": "YLBnmtqeljw",
+    "url": "https://www.youtube.com/watch?v=YLBnmtqeljw",
+    "duration": "10:29",
+    "duration_sec": 629,
+    "category": "main",
+    "title": "Product Launch: Mindkit | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 8,
+    "video_id": "0tdfM8SIbz8",
+    "url": "https://www.youtube.com/watch?v=0tdfM8SIbz8",
+    "duration": "18:13",
+    "duration_sec": 1093,
+    "category": "deepdive",
+    "title": "Deep Dive: Interoperability at Scale with the Multimodal Data Plane | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 9,
+    "video_id": "_b2qsKz_Ifk",
+    "url": "https://www.youtube.com/watch?v=_b2qsKz_Ifk",
+    "duration": "24:39",
+    "duration_sec": 1479,
+    "category": "deepdive",
+    "title": "Deep Dive: Advanced Ontology | DevCon 5",
+    "channel": "@palantirdevelopers"
+  },
+  {
+    "event": "devcon5",
+    "index": 10,
+    "video_id": "Osa9yw_IFgc",
+    "url": "https://www.youtube.com/watch?v=Osa9yw_IFgc",
+    "duration": "25:01",
+    "duration_sec": 1501,
+    "category": "deepdive",
+    "title": "Deep Dive: Agentic Acceleration at Army Software Factory | DevCon 5",
+    "channel": "@palantirdevelopers"
+  }
+]

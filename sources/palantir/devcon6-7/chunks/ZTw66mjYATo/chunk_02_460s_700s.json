@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1267,
+    "totalTokenCount": 23190,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1267
+      }
+    ]
+  },
+  "text": "Below is a verbatim transcript of the speech in the designated video segment:\n\n[07:40] here, instead of re-executing the code directly. [07:43] And the doctor sign off, I'll talk about in a second, but that's now replaced with our orchestrator signal and I'll explain how that works in a couple slides. [07:50] So, [07:51] here, you can see an actually simplified view of the orchestrator ledger for a successful agent run. [07:57] You can see that the first ledger entry [07:59] uh has the value of day and it actually resolves to a specific date. The second and third show actual tool calls the agent made [08:06] uh, and then the fourth shows the actual result of the discharge plan from the agent loop itself. [08:11] The fifth and sixth, finally, show the side effects that the agent in took, in this case uh sending meds to the phar- pharmacy and billing the insurance. [08:19] So, [08:20] this ledger allows us to resume agents after failure or suspension by rehydrating the ex- agent's execution state from the ledger. [08:28] So, let's see what this looks like in practice. [08:30] Imagine that we have a similar failure as before. [08:33] The agent crashes. [08:34] Only this time it's backed by orchestrator. [08:37] On reinvocation, the function reruns top-to-bottom. [08:40] But every finished orchestrator.run call short circuits. [08:44] It returns the recorded result that we stored in the ledger and rehydrates the variable in code with that value. [08:50] So, the date replays to the exact same day that it ran the first time. [08:54] The agent loop has already completed before the crash, so we can actually skip computing that result entirely, saving us model tokens and time. [09:02] Um, and critically, the medication order does not fire a second time, regardless of when the crash occurred, because we're able to store the execution attempt, plus an idempotency key in the ledger to be able to ensure that we get exactly once execution. [09:15] And once you realize that restarting agents is safe, [09:18] you realize that you can build agents that can stop. [09:24] And so, the way that this works is that um, [09:28] the orchestrator.signal method allows these processes to check if a signal's been completed, [09:34] and if it hasn't, allows the agent to suspend. [09:37] And suspend here means that the process is entirely torn down. It has no memory, no CPU, no disk. It's- does not exist anywhere except for in the ledger, basically. [09:46] And uh, [09:47] it therefore costs nothing, which is great. [09:49] Uh, so when the doctor approves, whether that's minutes, [09:52] hours, or days later, uh the signal is written into the ledger, and orchestrator will spin up a new microVM, uh reinvoke the agent and rehydrate it with the existing state, plus the information completed from the signal. [10:05] Thus, resuming where it left off. [10:07] And this makes waiting essentially free. And so you can have thousands of agents suspended for basically an unbounded amount of time uh without incurring any costs, or having to manage their lifecycle, and don't have to deal with the like out of memory issues, node restarts, failures, et cetera, all the things I mentioned earlier. [10:23] So, to recap, [10:25] the four problems we introduced in our basic agent are all fixed, [10:28] but to be clear, those are not the only problems you'll face when running an agent in production. There's actually a lot more under the surface that I'm just going to mention briefly. Um, so isolation: [10:38] Agents executing code is inherently dangerous, [10:41] but also extremely powerful. [10:43] MicroVMs provide kernel-level isolation, [10:45] pre- preventing malicious code execution. So we run all of our agents in these microVMs. [10:50] Uh sub-agent orchestration: So all the problems I mentioned before get even more challenging when you have agents calling agents and essentially creating a large execution graph that can be tens or hundreds of agents deep. And so if you have things like failures, retries, cancellations, you need to be able to propagate that through the entire graph and manage these life cycles of these agents kind of together as a collective. [11:11] Security: So security is one of our uh principles at in Foundry and so we obviously have uh very sophisticated security controls for our agents, to gate what kind of resources they can have access to and permissioning models for restricting how and what agents can uh interact with in your pla- in your platform. [11:27] And then observability at scale: [11:28] So my colleague Jag- or Chris is going to talk about this later, so I'm not going to talk about it now. Uh but sufficed it to say, that observability's very important as well. [11:37] So, [11:38] I want to show a simplified diagram of how"
+}

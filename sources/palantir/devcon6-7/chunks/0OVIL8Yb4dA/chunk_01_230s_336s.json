@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 336,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 9190,
+    "candidatesTokenCount": 429,
+    "totalTokenCount": 9619,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 6600
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2508
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 429
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from the specified video segment:\n\n[03:50] **Speaker:** get uh a digest like this with a scoring breakdown of why the deal scored the way it did, key financial metrics,  \n[03:57] and a first pass of an IC memo accordingly, which this could be exported to Word, and the analyst could take it from there and start editing directly.  \n[04:07] And then this would be where they actually populate the financial model.  \n[04:12] And those inputs that are extracted from the deal are then actually populated into the inputs of the financial model on a first pass.  \n[04:21] So this would look something like this. The initial pass that we had where these were all zero inputs, these were pulled from that teaser and are now inputted directly. So we have a first pass of a model that we could then take to IC memo accordingly.  \n[04:36] And a quick glance, this is what our IC memo might look like. So five to 10 pages explaining everything from the business, the risks, why we should do this deal,  \n[04:47] as such.  \n[04:49] We'll return back to the slides, please.  \n[04:53] So all in all, why Foundry for Antonine? Well, the ontology is is the serious compounding effect and in and the real dealbreaker of why this is such a powerful tool.  \n[05:04] We're able to ship enterprise software with an agent orchestration layer and provide multi-tenant security accordingly.  \n[05:11] We went from idea to deployable production web app in just months.  \n[05:15] Foundry was able to help us accelerate execution and product development at an enterprise level.  \n[05:21] Thank you for your time. Really appreciate it."
+}

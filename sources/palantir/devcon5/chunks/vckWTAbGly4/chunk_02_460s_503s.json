@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 503,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 3532,
+    "candidatesTokenCount": 273,
+    "totalTokenCount": 3805,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 942
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2508
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 273
+      }
+    ]
+  },
+  "text": "Below is the full, verbatim transcript for the video segment:\n\n[07:40] as I continue to like build, uh, [07:43] all the workflows that I want [07:44] to capture in code. [07:45] With that, flip back the slides. [07:49] To wrap this up, [07:50] uh, we're building this with the developers front and center. [07:53] We're so excited to bring this to you, [07:55] from like the flexibility into hosting the code wherever you want to do so, [07:59] to those tight feedback loops, like [08:02] local first, [08:03] um, [08:04] we're so excited. Uh, I think this [08:06] like the developers and agents deserve [08:08] this first-class experience in Foundry, [08:10] and we're building this with one thing and one thing in mind, [08:12] and that's: developers, developers, developers, developers! [08:16] Thank you."
+}

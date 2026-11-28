@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21924,
+    "candidatesTokenCount": 1278,
+    "totalTokenCount": 23202,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1278
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[15:20] **Presenter 1 (Xin Yi):** directly from the ontology.\n\n[15:23] Code execution is widely used\n\n[15:25] in coding agents because it lets models work with data far more efficiently\n\n[15:29] and at a much higher scale. And we're really excited to bring it to operational workflows.\n\n[15:35] Now, if we switch back to slides,\n\n[15:38] in the last couple of minutes, we've taken an agent that works, but is inconsistent,\n\n[15:43] to one where we have much more control over the agent loop because you can configure\n\n[15:48] logic to run before and after the model.\n\n[15:52] We've eliminated a lot of flakiness with custom tools.\n\n[15:55] And the agent is able to run at a much higher scale, more reliably, with code execution.\n\n[16:01] Let's see what this actually looks like in a chart.\n\n[16:04] On this graph, on the y-axis, we have quality.\n\n[16:07] How good is the agent's proposed rebooking solution for Asian Air?\n\n[16:11] Did it cover all the bookings? Did it maximize cost\u2014minimize cost and did it maximize customer satisfaction?\n\n[16:17] And then on the x-axis, we have speed. How fast was the agent at coming up with a solution?\n\n[16:23] Now, this is the agent configuration that we started with,\n\n[16:26] just basic read and write tools.\n\n[16:29] And if we take three different models at three different weights and use them to power the exact same agent configuration,\n\n[16:35] they line up.\n\n[16:37] A heavyweight model like Astra is faster at coming up with a solution because it required fewer turns.\n\n[16:44] And a lighter weight model like Luna, even though it's faster at turning, took way more turns to solve the same problem. So it's slower,\n\n[16:51] and ultimately, also produced a lower quality solution.\n\n[16:56] But now what if we gave the agent more efficient tools\n\n[16:59] like the ones we just talked about: custom tools, running actions and variables, enabling bulk reads and writes?\n\n[17:04] You can see speed and quality improve for all agents.\n\n[17:08] This makes sense.\n\n[17:10] Now, what if we gave the agent an even more advanced tool like code execution?\n\n[17:15] Something interesting happens here.\n\n[17:18] The agents backed by Sol and Astra, both improved again as you would expect since the model is able to offload deterministic calculation to code.\n\n[17:27] But interestingly, the agent backed by the medium-weight model actually did slightly better and ran slightly faster than the agent backed by Astra, a heavyweight model.\n\n[17:37] The code execution sandbox normalized the amount of reasoning it takes to solve this particular problem,\n\n[17:44] and so you can see a medium-weight model, which runs faster, outperform a heavyweight model.\n\n[17:51] Now, I'm not going to claim that code execution is going to magically make all of your use cases better,\n\n[17:56] but in a lot of cases where there is a split between deterministic and non-deterministic components,\n\n[18:01] like rebooking,\n\n[18:03] the takeaway here is that tool adjustments can make these workflows run faster,\n\n[18:07] at higher quality,\n\n[18:09] on cheaper or more specialized models.\n\n[18:12] And this is even more prominent if you consider the cost differences between these models.\n\n[18:17] The size of the bubble here represents the cost of a single session.\n\n[18:21] An Astra session is about 10 times more expensive than Sol.\n\n[18:24] So just by configuring better tools, you'll get a faster and cheaper agent,\n\n[18:29] which really matters at scale when you're running a ton of these sessions a day.\n\n[18:34] So to recap,\n\n[18:36] you've seen how you can configure an agent in Agent Builder,\n\n[18:39] debug sessions in Agent Manager,\n\n[18:42] build custom UI on top of agent sessions in OSDK,\n\n[18:46] and understand how Agent Builder tools can help you run your agents faster,\n\n[18:50] cheaper, and more reliably.\n\n[18:52] With that, I'll hand you back to Natasha, who will show you more of Agent Manager and what you can do with your published agents.\n\n[19:00] **Presenter 2 (Natasha):** Xin Yi showed\n\n[19:01] us how to build an agent. I want to walk through the affordances you get once you have one.\n\n[19:08] We'll pop back over to the demo.\n\n[19:10] So, you get the same views and out-of-the-box uh debugging tools regardless of how you build.\n\n[19:16] So, Xin Yi showed a low-code agent, so I wanted to show um a"
+}

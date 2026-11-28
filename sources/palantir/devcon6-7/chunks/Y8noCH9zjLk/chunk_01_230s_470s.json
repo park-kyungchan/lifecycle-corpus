@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1229,
+    "totalTokenCount": 23152,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1229
+      }
+    ]
+  },
+  "text": "Here is a complete, verbatim transcript of the specified video segment:\n\n[03:50] **Speaker 1:** Every agent session runs against the ontology, which means telemetry captures everything that happened automatically, and importantly, with the same security standards as the rest of the platform.\n\n[04:01] **Speaker 1:** Every tool call, every edit, every event, including every time a human had to correct the agent. Your best test cases are already sitting in your production workflows.\n\n[04:13] **Speaker 1:** On top of that, scenarios let you freeze any moment and replay it. Or, you can stage a moment that hasn't happened yet, like an airport going dark for a full day, to make sure your agent does the right thing in these black swan events.\n\n[04:30] **Speaker 1:** Then, Evals lets you grade every run against your own definition of good, both whether the agent ended up in the right place, and whether it took the right path to get there.\n\n[04:43] **Speaker 1:** And because AIP lets you use any model, every benchmark you build works across all of them.\n\n[04:50] **Speaker 1:** These building blocks are particularly important in the context of sovereignty, because this extends into the loop you need to train your own model and improve it over time.\n\n[04:59] **Speaker 1:** We don't think of this as a single model artifact being produced, but a loop that includes everything from curating training data to the process of training, to the deployment for inference, evaluation, and identifying the data for the next iteration. All this powered by the ontology.\n\n[05:18] **Speaker 1:** And of course, because your operations run on the ontology as well, we also have that loop: getting the right context, making a decision, taking action, and then improving the next decision.\n\n[05:29] **Speaker 1:** These two loops are the flywheels for outcomes.\n\n[05:34] **Speaker 1:** But, in the world of agents, these aren't two separate loops. They are one single loop that is connected end-to-end.\n\n[05:43] **Speaker 1:** This is what enables you to build towards outcomes. Now, see it in action, Asbj\u00f8rn will walk us through a demo.\n\n[05:54] **Speaker 2 (Asbj\u00f8rn):** Okay, so let's have another look at this rebooking agent that we saw earlier. And we see here there's a ground stop in effect, and the agent is tasked with rebooking all these passengers and maybe booking a hotel for them.\n\n[06:04] **Speaker 2 (Asbj\u00f8rn):** So, the agent does a bunch of tool calls, looks at the data, and finally it submits this rebooking plan right here.\n\n[06:13] **Speaker 2 (Asbj\u00f8rn):** Um, and what's interesting about this particular case is that we see the human operator was not really satisfied with this, and they suggest instead rebooking this one passenger onto tonight's flight instead of overnighting them.\n\n[06:24] **Speaker 2 (Asbj\u00f8rn):** So, the agent reacts to that, and then finally submits a new rebooking plan, which takes this into account.\n\n[06:32] **Speaker 2 (Asbj\u00f8rn):** And this is not really what we would want, because ideally we would have the agent just solve this correctly in the first round. So, how can we improve on this?\n\n[06:40] **Speaker 2 (Asbj\u00f8rn):** Well, one good step is if we have some way of measuring whether the agent is actually able to achieve this outcome, and then later on we can go on optimizing and improving the agent until it's able to solve this.\n\n[06:51] **Speaker 2 (Asbj\u00f8rn):** So, let's look a li- a little bit under the hood at what's going on in Agent Manager. So, in here, we can see some more detailed information about exactly what the agent does.\n\n[06:59] **Speaker 2 (Asbj\u00f8rn):** We can enter the debug session view, where we get even more granular information about everything that happened. Essentially, we have here everything we need to figure out exactly what went wrong with this rebooking agent.\n\n[07:11] **Speaker 2 (Asbj\u00f8rn):** And crucially, we can also add this session directly as a test case.\n\n[07:15] **Speaker 2 (Asbj\u00f8rn):** So, let's add this here. And now what I'm showing you here is the most manual way we can do this. Later on, you're going to see how this can be automated in a different keynote.\n\n[07:25] **Speaker 2 (Asbj\u00f8rn):** But we see that the input args for the agent have been captured automatically, as well as the trace ID. And what we need to do as the human operator is essentially say, \"What does success look like to me? What did I want the agent to achieve?\"\n\n[07:37] **Speaker 2 (Asbj\u00f8rn):** And in this case, I can say that I wanted this passenger to be put on this flight ID in this cabin. Um, let's grab the passenger here, this one.\n\n[07:49] **Speaker 2 (Asbj\u00f8rn):** And we can save"
+}

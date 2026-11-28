@@ -1,0 +1,42 @@
+# Hype Reel | DevCon 5
+
+- **Event**: `devcon5` (#1)
+- **URL**: https://www.youtube.com/watch?v=V_K0XM3_X94
+- **Duration**: `3:03` (`183`s)
+- **Model**: `gemini-3.8-flash` (Vertex AI, `chunks=1`, `input_tokens=16739`, `output_tokens=1160`)
+
+---
+
+- **[00:05] Speaker 1**: We're here to talk about building agents that solve meaningful problems for your organization.
+- **[00:10] Speaker 1**: We're going to talk about a few new capabilities in AIFDE.
+- **[00:13] Speaker 2**: With the help of AIFDE, we're going to build up to a complex, compounding agentic system.
+- **[00:18] Speaker 1**: A process of going through and layering on these agents to bring automation to one of these workflows using the logic tools and evals to iterate in that loop.
+- **[00:29] Speaker 3**: AIFDE is going to help us build a really robust ontology on top of the agents that we want to create.
+- **[00:35] Speaker 4**: I'm so excited that AIFDE now creates and modifies AIP logic.
+- **[00:43] Speaker 5**: I use AIFDE everyday and I'm really excited to see it integrated into more of the tools so we can move as quick as possible.
+- **[00:50] Speaker 6**: We're very excited to announce a brand new product capability called Orchestrator.
+- **[00:54] Speaker 6**: Orchestrator enables long-running executions of functions.
+- **[00:58] Speaker 7**: We were going to build up like a containerization, parallelization process for how to spin up agents in a containerized, independent way.
+- **[01:05] Speaker 7**: And then you guys did it.
+- **[01:07] Speaker 8**: We can give this to our teams to just eviscerate like all the data munging, all like the work they have to do on a daily basis.
+- **[01:12] Speaker 7**: Which is amazing cuz I just got three months of my life back.
+- **[01:14] Speaker 9**: We're both really excited to announce some new foundational features coming to the ontology, specifically, that will better support and enable your agentic workflows.
+- **[01:23] Speaker 9**: We're able to perform what-if analysis and operations in that persistent sandbox we call Scenarios.
+- **[01:29] Speaker 10**: If you're thinking about building end-to-end agent systems, not only do you need the full platform to be AI legible, you should be able to define every part of your agent system in code.
+- **[01:42] Speaker 11**: I'm going to talk to you about the future of developer experience in Foundry.
+- **[01:45] Speaker 11**: I'm just going to run the Foundry CLI to create a new repo.
+- **[01:48] Speaker 11**: Good name is a super repo, and voilà, in 8 seconds, we have the same set of steps that I just described.
+- **[01:54] Speaker 11**: I already have, in code, in that same repo, ontology definitions, functions, and a full app in React and Vite.
+- **[02:02] Speaker 12**: I may be the most excited about the pro-code features that they announced and are just starting to roll out.
+- **[02:08] Speaker 13**: A lot of the pro-code development-like tools are actually going to be really, like, valuable for us.
+- **[02:13] Speaker 14**: We're working critically to maximize the bandwidth between humans and agents.
+- **[02:17] Speaker 15**: A lot of agents.
+- **[02:18] Speaker 3**: Yep. A lot of agents. That's, that's, that's the answer today.
+- **[02:20] Speaker 16**: I would say it's an army of agents.
+- **[02:22] Speaker 17**: We're going to have an endless stack of just agents.
+- **[02:25] Speaker 18**: We're deploying forward as fast as we can.
+- **[02:27] Speaker 19**: We took a news API and and had one of our agents ingest that and determine if it's going to impact our network based on our ontology.
+- **[02:36] Speaker 19**: From there, pass it along to our orchestration network. Uh, determine what parts of our ontology would actually be impacted.
+- **[02:43] Speaker 19**: Turn that then into a value and mitigation, uh, proposal.
+- **[02:47] Speaker 20**: That's super impressive. You built all this in two days?
+- **[02:49] Speaker 19**: Correct. All through AIFDE, uh, with none of us have ever touched any of the, uh, the agent functionality within the system.

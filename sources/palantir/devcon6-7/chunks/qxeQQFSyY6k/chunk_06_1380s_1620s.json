@@ -1,0 +1,32 @@
+{
+  "start": 1380,
+  "end": 1620,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21925,
+    "candidatesTokenCount": 1348,
+    "totalTokenCount": 23273,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1348
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken audio within the specified video segment:\n\n[23:00] these warm nodes to be ready for inference almost immediately.  \n[23:03] Since LoRA adapters are much smaller  \n[23:06] in size compared to the actual base weights,  \n[23:08] we're able to dynamically swap  \n[23:10] these adapters and contexts at inference time,  \n[23:13] which means you can deploy hundreds of adapters without requiring  \n[23:16] hundreds of GPUs for inference.  \n[23:19] This then significantly reduces the unit cost of running inference  \n[23:22] uh on post-trained models,  \n[23:24] which means you can deploy and experiment with multiple models on the hub infrastructure.  \n[23:29] Um and we will scale the inference for you.  \n[23:32] Let's now run through a very quick demo that shows how easy it is to deploy on the hub.  \n[23:42] Cool. So this is one of the outputs or artifacts from the earlier runs that Alex had done.  \n[23:48] Uh this is just a model pane. Um  \n[23:50] Over here in the version notes, you can see that the base model that this model was created on was Gemma 4 31B.  \n[23:55] I know that this is the model that we're running on the hub as well.  \n[23:58] So if you go to live deployment,  \n[24:02] right, and then to the configuration tab,  \n[24:04] you see the two options that I discussed. You can either choose to run this model as a as a dedicated  \n[24:09] uh resource and request dedicated GPUs for it,  \n[24:13] or you can run it on on the AIP Hub.  \n[24:16] I'm going to kick off a deployment  \n[24:20] and move back. So  \n[24:22] now we see the deployment status is upgrading. Um  \n[24:25] And while that's while this is happening, in the background AIP is extracting the LoRA adapter and the LoRA files that we saw earlier.  \n[24:31] It's packaging them and it's shipping them to the live model that's running on the AIP Hub.  \n[24:36] Um LoRA adapters can be like a bit finicky to manage and swap on your own.  \n[24:41] A lot of things need to match up like perfectly, like the the base model version, the tokenizer,  \n[24:46] the rank at which the model was trained,  \n[24:48] memory configuration, inference endpoints, like a lot of different things need to line up  \n[24:53] uh exactly right, and a mismatch can like silently degrade the inference output or like completely fail outright.  \n[24:59] So there's a lot of hidden plumbing that's going on behind the scenes. Um this takes about 30 to 45 seconds, and then we manage all that like plumbing for you.  \n[25:06] Now while this is upgrading, what we're going to do is we're going to configure  \n[25:09] this model in AIP  \n[25:11] to use um within downstream AIP apps.  \n[25:14] So if you have registered a model in AIP in the past, this is a very similar flow.  \n[25:19] We select the model.  \n[25:22] Here.  \n[25:25] And then because this was trained in Model Studio, AIP is able to detect the base model. It knows  \n[25:29] um what the configuration should be and offers to auto-fill.  \n[25:35] It has detected what kind of endpoints this model supports,  \n[25:38] um what capabilities this model supports, uh what kind of modalities it can run inference on, and what hyperparameters. All of this configuration is handled for you  \n[25:46] so you don't have to think about it.  \n[25:49] Click Next. Maybe give it a name.  \n[25:59] And that's it. Let me switch back to the model page. Cool.  \n[26:04] The model is now running, and we can query it  \n[26:08] to I don't know, like make an inference request.  \n[26:12] There you go. It's as simple as that.  \n[26:15] Cool. Let's switch back to the slides.  \n[26:21] To conclude, I think it's worth highlighting the broader intent behind the features we're launching today.  \n[26:27] Our goal is to give you the tools to simplify the training and operational loops  \n[26:30] for your workflows to the point that they can be completely automated.  \n[26:34] The features we showed you today, I believe, are a step in that direction.  \n[26:39] With trace curation, you can now extract meaningful context from your workflows.  \n[26:44] Model Studio will then allow you to post-train on that context, and en- and encode  \n[26:48] your business intelligence into a model that you own.  \n[26:52] Model hubs and GPU hubs then let you deploy those models at scale using dedicated or multi-adapter inference.  \n[26:59] Our"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 575,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 10094,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 10429,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 7260
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2752
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 335
+      }
+    ]
+  },
+  "text": "[07:40] [Speaker]: execution layer. Orchestrator provides this foundation with isolation, security, and observability out of the box, and it's built to efficiently manage these executions across long time scales. Once we have the infrastructure, we need an agent primitive that can represent the different shapes of agents that you want to build. And there's a lot of different ways you can construct these agents. Agent Engine provides this with an expressive API that makes common workflows easy, but allows you to express more complicated agents in production. We want both our pro code developers and low code builders to use this primitive in a first-class way. For pro code, Agent SDK exposes a strongly-typed API with a high-level API for common operations, and a low-level API for that fine-grain control. And for low-code builders, Agent Builder gives you the uninterpretable interface to the same building blocks. Once you build your agents, understanding how they are used in the field is critical to making sure they are working as intended and improving them. Agent Manager gives you the telemetry and observability to do this for all the agents you deploy on the platform. And just as important as v1, is vn+1. When you want to reduce cost or optimize for the right model for the task, AIP Evolve can automatically do that for you across your entire workflow, end to end. And of course, all of this is possible because it's built on that foundation of ontology, the substrate that rep that represents your organization and allows AIP to understand how your agents are deployed into your organization and how they should change over time."
+}

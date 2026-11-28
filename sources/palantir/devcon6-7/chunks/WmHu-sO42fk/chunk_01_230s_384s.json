@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 384,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 13642,
+    "candidatesTokenCount": 639,
+    "totalTokenCount": 14281,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 9834
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3726
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 639
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[03:50] **Abdu Kholmatov**: computer of the engine, made the decision, booked the appointment with the shop, and the- and got back, and it- got the truck back on the road as quickly as possible. In this case, it took us under 3 minutes.  \n[04:02] The same workflow would take a human coordinator to even get to the decision at least 30 minutes.  \n[04:09] Can we go back to the slides, please?  \n[04:13] And this is how Tony operates. Every single decision Tony makes is grounded in one ontology.  \n[04:19] We map every single truck, part, route, and breakdown as connected objects in one Foundry across the fleets that we work with.  \n[04:30] We cross-reference data across the tenants in an anonymized way so Tony gets smarter and smarter every single day with every decision it makes.  \n[04:42] So, before Tony, it would take a human maintenance coordinators 40 minute to just get to the decision going through 10 different systems like telematics, maintenance platforms, OEM platforms.  \n[04:54] Uh and um,  \n[04:58] every breakdown would st- uh start from the scratch.  \n[05:01] Uh a- when when a human b- uh when a human coordinator uh  \n[05:05] uh manages the workflow.  \n[05:07] Tony gets smarter with every single decision it- it makes.  \n[05:12] We're now live across 2,000 power units. We're ingesting 1.6 million data points every single month and making more than 2,000 actions  \n[05:22] every single week that have real outcomes in the real world.  \n[05:27] I'm building it with Jay. He's been in the space for more than 8 years. We've been in the space of trucking software specifically. Combined uh, we have uh experience of more than 15 years in the industry. And access to Palantir and Foundry really amplifies our experience and the speed at which we execute.  \n[05:44] And trucking is the first piece.  \n[05:47] Every single heavy asset that moves like municipal fleets, agriculture, construction equipment have the same maintenance issues and struggle with downtime every year and lose billions and billions of dollars.  \n[05:59] And we can apply the same ontology concept to expand to those industries in uh ev- very quickly.  \n[06:06] Palantir and Foundry uh and Elmeeda is how we go and take it. Thank you."
+}

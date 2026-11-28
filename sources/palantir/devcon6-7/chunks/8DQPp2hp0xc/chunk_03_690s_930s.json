@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1125,
+    "totalTokenCount": 23048,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1125
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[11:30] **Speaker 1:** And finally, it should be possible to run all of this on whatever hardware you want.\n\n[11:36] **Speaker 1:** Once again, very happy to say that Foundry ticks all the boxes. Um, on the language and tooling front, we of course have extensive pipelining tools in the platform, which cover no-code, Python, and SQL. And if your particular use case or or want doesn't fall within those, we also have compute modules, which allow you to run arbitrary images in Foundry.\n\n[11:58] **Speaker 1:** On portability, if you're staying in the platform, we have managed conversions that allow you to take the same logic definition layer and apply it across different execution backends.\n\n[12:09] **Speaker 1:** In the pro-code space, we also support open dialects that can be used against open-source technologies or even other platforms.\n\n[12:18] **Speaker 1:** On the runtime and execution optionality, we always allow you to pick the compute that suits your use case best, whether that's Spark, DataFusion, Polars, or Flink.\n\n[12:29] **Speaker 1:** And finally, on the hardware flexibility, we allow you to do CPU or GPU-based compute, and that can be in the cloud or on-premises.\n\n[12:41] **Speaker 2:** And it's worth taking a moment to talk about what happens when you invest in some of the fundamentals that we provide you on the platform, like Pipeline Builder.\n\n[12:49] **Speaker 2:** So for a very long time, we've allowed folks to define pipelines that actually execute against Spark. But they would execute against Spark at all scales.\n\n[12:58] **Speaker 2:** And in recent history, we've invested an awful lot of time and effort into DataFusion, which is a single-node compute engine written in Rust. And we found the performance to be absolutely staggering.\n\n[13:08] **Speaker 2:** And what we're able to provide for folks is a one-click experience to in order to actually transform their pipelines from Spark into DataFusion with as little friction as possible.\n\n[13:19] **Speaker 2:** What that means is that folks are able to get the the benefits that we provide by investing in the underlying infrastructure without users having to take on that operational burden of having to rewrite their code.\n\n[13:30] **Speaker 2:** And I think now, Ted's going to show us what that looks like.\n\n[13:39] **Speaker 2:** So, somewhere,\n\n[13:41] **Speaker 2:** Ted's been working on a a SQL query here, uh and he's trying to figure out the the sum of total orders every day. Uh and he's been able to iterate very quickly in this sort of SQL notebook environment. But actually he wants to turn this into a durable pipeline now that he can run on a schedule, uh maybe every day. And so, in one click he can click Export to Pipeline Builder.\n\n[14:03] **Speaker 2:** He can go and select a location for that pipeline to live. And then, hopefully what he'll show you in a brief second is that the logic has been transposed from the SQL dialect directly into the language that Pipeline Builder understands. And he's able to replicate that query uh with exact semantic match uh at zero cost.\n\n[14:22] **Speaker 2:** So you can see here that his query's been translated into Pipeline Builder. And now he can go ahead and add an Iceberg target. Uh and he can do things like configuring data expectations to make sure that the the data health that's coming through the pipeline on a daily basis matches exactly what his expectations are.\n\n[14:41] **Speaker 2:** He can go ahead and save and deploy that pipeline. And he can do that very, very quickly.\n\n[14:47] **Speaker 2:** But now imagine Ted's been running this pipeline for a few months, and the data scale has grown. And maybe DataFusion is no longer the appropriate choice of engine to use.\n\n[14:57] **Speaker 2:** With a single click, he goes in, he presses Convert,\n\n[15:01] **Speaker 2:** and he now has a Spark equivalent of the same pipeline, guaranteeing exactly the same semantics that he would have had before, but in the Spark world.\n\n[15:11] **Speaker 2:** He's able to then go and do all of the things that you used to be able to do, like configure things like native acceleration and advanced profiles, save and deploy that pipeline,\n\n[15:20] **Speaker 2:** along with all of the other benefits that you get from a production pipelining tool, like being able to unmark outputs, being able to branch and protect main, uh and and all of the"
+}

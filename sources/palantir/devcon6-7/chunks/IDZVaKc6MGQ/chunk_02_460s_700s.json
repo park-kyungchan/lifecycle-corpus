@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1261,
+    "totalTokenCount": 23184,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1261
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from 07:40 to 11:40 in the video:\n\n[07:40] **Tim**: letting your team get to an optimized model end point up and running faster.  \n[07:48] NIM optimizes your LLM inference stack on a given cluster.  \n[07:54] The next challenge though, is effectively managing upgrades and deployments across clusters as enterprises scale multiple LLMs across various nodes, and even to the edge,  \n[08:07] and how to deal with dozens or even hundreds of deployments effectively.  \n[08:12] By publishing your NVIDIA NIM to Palantir Apollo hub,  \n[08:17] partners can auto-deploy and upgrade LLMs across their environments through Palantir's hub-and-spoke architecture,  \n[08:24] combining the GPU optimization of a NIM with Apollo's seamless deployment management.  \n[08:31] I'll go ahead and turn it over to Vassil  \n[08:33] to go into a bit more detail on what Apollo is,  \n[08:36] and then we'll demo the integration we built of deploying Nemotron-3-Ultra NIM through Apollo.  \n[08:44] Thank you.  \n[08:48] **Vassil**: Thanks, Tim.  \n[08:49] So, Tim just showed how a NIM turns weeks of model development and tuning  \n[08:56] into hours  \n[08:58] on one cluster.  \n[08:59] But you don't run one cluster.  \n[09:01] You're on hundreds of clusters,  \n[09:03] no two alike: cloud, on-prem,  \n[09:06] the edge.  \n[09:08] And all of them are changing.  \n[09:09] Doing it once is a demo.  \n[09:12] Doing it everywhere is the second problem we outlined in the beginning of this presentation.  \n[09:17] That's Apollo, the operating system for software delivery.  \n[09:21] Apollo lets you declare what you need to run, where,  \n[09:26] and with versions, then it makes it true,  \n[09:28] then it keeps it true continuously across every environment, upgrading,  \n[09:33] patching,  \n[09:34] monitoring on its own, and while minimizing downtime.  \n[09:38] The result is sovereign infrastructure without the operational task\u2014uh, tax.  \n[09:47] Can we go back?  \n[09:53] Okay.  \n[09:55] So, everything I just described,  \n[09:57] Palantir runs on it.  \n[09:59] Our own software ships through Apollo.  \n[10:02] Apollo ships through Apollo as well.  \n[10:04] Um the order of upgrades we do in a week  \n[10:07] is hundreds of thousands  \n[10:10] automatically.  \n[10:12] When a vulnerability gets discovered,  \n[10:14] the affected versions  \n[10:16] get pulled from production.  \n[10:18] Apollo does it on its own.  \n[10:19] No need for a manual sweep, no need for a war room.  \n[10:24] And then new releases earn their way  \n[10:28] to production through promotion pipelines.  \n[10:30] They start on canary, and then they're make they way their way downstream based on risk  \n[10:35] and compliance requirements.  \n[10:38] One piece of architecture worth mentioning is that Apollo is hub-and-spoke.  \n[10:41] So, the spokes are the environments where your software runs,  \n[10:46] and there's no ingress required to those spokes.  \n[10:49] So,  \n[10:50] they only reach out to the hub.  \n[10:52] This enables us and our partners to ship software to environments where other solutions  \n[10:58] can't really reach.  \n[11:02] So,  \n[11:04] Apollo gets Nemotron running  \n[11:06] and keeps it current.  \n[11:07] But even a frontier model is just a raw capability.  \n[11:11] It's intelligence without context,  \n[11:15] and it becomes valuable only when you connect it  \n[11:18] to your operations: your data, your logic, your ability to act.  \n[11:22] That connective tissue is the ontology, Palantir's shared world for human and AI teams.  \n[11:27] It's where model stops answering questions in a chat interface and starts doing work:  \n[11:32] driving agents, triggering actions,  \n[11:35] writing back to the systems that run your business.  \n[11:38] Under one governance model and without"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 1150,
+  "end": 1390,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21925,
+    "candidatesTokenCount": 1448,
+    "totalTokenCount": 23373,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1448
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcription of the video segment:\n\n[19:10] **Speaker**: Right? So we're defining the business logic in our ontology to capture that in a very useful and productive way.  \n[19:16] Again, hammering home our ontology design principles, this is capturing domain driven design, right?  \n[19:22] Derived properties make it much easier to avoid data duplication and represent your objects in a semantic way  \n[19:28] without having to deal with the brittleness of denormalizing your data.  \n[19:33] Okay, this last section I'm going to kind of fly through.  \n[19:36] This is a lot of very complicated ways to combine all of the features that we've talked about so far, as well as a few additional ones.  \n[19:44] And what I really want you to take home from this is the depth that you can reach with the ontology when you layer all of these features together.  \n[19:50] You don't really need to understand these examples. I'm just trying to show you the depth that you can achieve.  \n[19:56] So,  \n[19:57] one of the more powerful features of Gotham, as I said, is that properties can have multiple values at different security levels.  \n[20:03] Let's talk about where you might want that in Foundry.  \n[20:06] We're going to have, uh, now skipping to a different example, patients  \n[20:10] and, uh,  \n[20:11] data about them, right?  \n[20:13] So we've got a few patients here, and at our level zero of security, we've just got dataset backed security, right?  \n[20:19] All of these have the same security applied to them.  \n[20:23] With row-wise security, which you can achieve through restricted views, or with object security policies that Kevin and Laura were launching earlier,  \n[20:30] you can now say this row is secret, right?  \n[20:35] Uh, Alex Karp is a VIP. Not everyone at the hospital needs to know that he's there.  \n[20:39] But, you see some additional information that might need to be restricted.  \n[20:43] You can step this up into cell-level security by combining row-wise security and column-wise security,  \n[20:47] which again is what Kevin and Laura were talking about earlier.  \n[20:50] With OSPs, this is very easy. You could also achieve this in the past with restricted views, plus multi dataset objects,  \n[20:56] MDOs.  \n[20:57] And now you can see that the patient note section has different security for different, uh, objects.  \n[21:02] And you can see that that has a different security from other columns in our dataset.  \n[21:08] You can step this up a level further though with derived properties to achieve sub-cell security.  \n[21:13] So in this case, we've split the array of patient notes  \n[21:18] so that each element of the array has its own unique security level. And you can see that some of our more sensitive patient notes,  \n[21:24] like this patient suspects the spouse is poisoning him, uh, can be locked away with a more secret marking applied to it.  \n[21:30] And then you can go a level further.  \n[21:32] Gotham has a really powerful tool called entity resolution,  \n[21:35] where if you notice in your data that actually I have two objects, I realize, uh, this was a data integration error, or I've just learned some new things,  \n[21:43] I want to resolve them to be a single object.  \n[21:46] You can do that as well.  \n[21:48] So in this case, we've seen, uh, that we have a Diana Mercer and we have a Diane Mercer.  \n[21:52] We've realized actually, this is actually just a single person. We should resolve them together.  \n[21:56] With derived properties, if you link it up in just the right ways, you can achieve, uh, this entity resolution concept,  \n[22:02] so that when you open up either the Diana Mercer object or the Diane Mercer object, you see properties from both  \n[22:07] and they carry with them their individual original securities.  \n[22:12] This is a very complex data model. You don't need to understand it, but this is how that works under the hood basically.  \n[22:17] We've got, uh, basically two layers of objects, which is in this example like equipment and then equipment observations.  \n[22:24] You can see a bunch of links between them about what's been resolved to what,  \n[22:27] and you can see a three-step chain on the derived properties for how to ensure that whether you're looking at Equipment A  \n[22:33] or Equipment B, you see the same data in either case. And if you were to resolve in a third Equipment C,  \n[22:39] you would see that that immediately updates with all of the data from all three equipments.  \n[22:45] Levels of security,  \n[22:46] uh, again,  \n[22:48] ontology design principles  \n[22:49] empower you to do domain-driven design. You're expressing your security in a semantically precise way,  \n[22:54] right?  \n[22:55] Especially with object security policies, as you saw from Kevin and Laura's demo earlier,  \n[22:59] you could see that directly in the ontology, you have security policies with names that make sense and which protect specific properties or specific rows of your data.  \n[23:08] Finally, I'd like to introduce"
+}

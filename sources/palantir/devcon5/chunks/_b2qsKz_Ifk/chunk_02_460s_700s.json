@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1471,
+    "totalTokenCount": 23394,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1471
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the audio in the provided video segment:\n\n[07:40] **Speaker:** together, or one at a time.  \n[07:42] So, in this example here, we've got some  \n[07:46] uh interface powered workflow that's going to be built on the building interface.  \n[07:48] And you can see that we've got restaurants, office buildings, and arenas  \n[07:54] as three different object types that implement the building interface.  \n[07:57] And so, either we can apply our workflow across all three of them all at once,  \n[08:01] or we can kind of have a a picker maybe when we go into this workflow about  \n[08:04] \"Oh, I'm going to be looking at restaurants today,\"  \n[08:06] uh and I don't need to build three copies of the same app  \n[08:09] for each of these three workflows, or each of these three um data environments.  \n[08:15] You can also see that over on the right there,  \n[08:18] arena also extends schedulable resource.  \n[08:21] This is important. The Foundry Ontology is multi-inheritance,  \n[08:25] so you can use the arena in both  \n[08:27] workflows built around buildings  \n[08:29] or workflows built around schedulable resources.  \n[08:32] Say that you're trying to schedule a game, you might need to schedule um you know, some events  \n[08:36] uh as well as a building, you can use the arena for both of those.  \n[08:41] Uh not really shown here, but I also wanted to highlight that interfaces are  \n[08:45] uh multi-level, so you can have interfaces that extend other interfaces for uh more complex uh workflows.  \n[08:54] Okay, let's tie that back to our ontology design principles.  \n[08:58] First and most importantly, we have domain-driven designs.  \n[09:01] Interfaces are going to let you think abstractly without hyperfixating on any specific data set quirks that you might have.  \n[09:07] One of the worst patterns that I see\u2014  \n[09:09] uh not to call out anyone that's done this before\u2014  \n[09:12] but is to go through Pipeline Builder and just kind of click \"Next, Next, Next\",  \n[09:17] \"Ontologize\", and click \"Map all of my properties.\"  \n[09:20] That's going to result in you effectively just copying whatever your upstream data set is,  \n[09:25] which is fine as a starting point, great as a starting point,  \n[09:28] but  \n[09:30] uh it doesn't  \n[09:31] allow you the uh time to actually like step back from the problem and think through your workflows from first principles.  \n[09:38] Overall, the goal is that with a well-designed ontology,  \n[09:41] using it should feel very intuitive.  \n[09:44] You should be able to  \n[09:46] uh enter a flow state when you're trying to work with it, as well as your agents.  \n[09:49] You should have API names that make sense, you should have links that make sense.  \n[09:54] The more that your ontology represents what you're actually dealing with in the real world,  \n[09:58] the more flexible and scalable you'll find it to be.  \n[10:02] Next, interfaces help you to not repeat yourself, right?  \n[10:04] I've talked about how this um  \n[10:07] uh buildings interface lets us build a buildings workshop,  \n[10:10] and then that can be used for our three different object types,  \n[10:13] right? So, interfaces make it much easier to avoid workflow duplication.  \n[10:19] Next,  \n[10:20] open for extension and closed for modification.  \n[10:22] So, you can imagine that this building interface is something that's like  \n[10:25] core to our enterprise. It's been battle-tested, it's uh been refined over time.  \n[10:31] We figured out like what are the critical properties here,  \n[10:34] what are the critical links that it might have.  \n[10:37] We want to lock those down, so we're going to uh, you know, close that interface for modification so that no one accidentally messes it up,  \n[10:44] while still leaving it open for extension. So, new, other builders in your organization uh can extend it with new workflows, new object types, etc.  \n[10:54] Because the ontology is multi-inheritance,  \n[10:59] um  \n[10:59] you also can uh favor composition over inheritance.  \n[11:02] Again, this is a really common software debate, composition versus inheritance.  \n[11:07] Um and for our example of the sports arena, you can see that it extended  \n[11:10] both building and schedulable  \n[11:13] independently, effectively composing those two topics  \n[11:16] rather than uh trying to inherit this  \n[11:19] weird schedulable building object or interface that you might have otherwise.  \n[11:25] Finally, we have Producer Extends, Consumer Super (PECS), again called covariance and contravariance.  \n[11:30] If you go look that up on Wikipedia, you'll find that this is a pretty common programming language term.  \n[11:34] Uh effectively, what this means is that you have flexibility when you use interfaces.  \n[11:38] So, if you've built an OSDK"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1019,
+    "totalTokenCount": 22942,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1019
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[07:40] **Speaker 1:** With that threat model in hand, we hands that information in context of the attack surface and of all the different API endpoints that could be at stake  \n[07:51] to vulnerability hunting agents. And those hunting agents are tasked with specific  \n[07:56] jobs in order to find certain types of vulnerabilities. So you see here an agent tasked with finding authentication bypass issues.  \n[08:05] Next, we move on to the triage step  \n[08:08] where we attempt to figure out if this vulnerability is in fact a true positive.  \n[08:14] Or we dismiss it outright. And then we move on to a deduplication step and the reporting phase so that  \n[08:22] our human engineers at the end of the loop don't have to sift through hundreds or thousands of findings in a report that isn't prioritized, and instead, we're able to  \n[08:34] surface exactly what they need to to know  \n[08:38] right when they know it, so we can leverage their excellence and their expertise  \n[08:43] to the maximal effect, and that we can actually start to close that remediation loop faster and faster, and solve the problem that we care about,  \n[08:52] which is fixing vulnerabilities in our systems, and not allowing adversaries to attack us, rather than just finding the vulnerabilities in the first place.  \n[09:02] So with that, we've seen how a single vulnerability was found and remediated in this system.  \n[09:08] But how do we make this useful across an entire organization? And an entire organization of hundreds or thousands of repositories.  \n[09:16] And this obvious part of scale is we'll run Security Forge across all of our repositories.  \n[09:23] And we do that, and that's with the power of AIP. But I think a more interesting part of scale is how do we scale expertise and performance across those hundreds and thousands of repositories  \n[09:35] so that we're not producing generic results.  \n[09:40] And with that, we're looking at  \n[09:42] how do we want this single harness to be run  \n[09:46] against each individual product. And instead of having that one harness run against every product of ours,  \n[09:52] we want a tailored har- set of it's set of tailored harnesses for each service type,  \n[09:58] for each programming language that is our code is written in, for every different class of vulnerability or exploit.  \n[10:05] And by modeling orchestrators abstractly in this manner, we're able to pull their configuration from the ontology and lay it down into our execution engine framework to let it operate against the code bases in an attempt to find these vulnerabilities.  \n[10:21] So we don't have to write a harness every time from scratch. And that's exactly how we scale.  \n[10:28] So you can see here we're creating a orchestrator specifically tailored for reviewing JavaScript backend services.  \n[10:36] And in doing that, we can add stages. So in this stage, we want to start off with that reconnaissance step of understanding the attack surface of the code base.  \n[10:47] From there, we'll move on to configuring a hunting stage, where we can add multiple agents, we can coordinate these agents either sequentially,  \n[10:57] in parallel, or in a loop, and model this all entirely in the ontology  \n[11:02] for our execution engine to go then run and attempt to find vulnerabilities.  \n[11:08] So now that we have an end-to-end vulnerability remediation loop, we want Security Forge to compound over time. How do we get the results  \n[11:16] to make Security Forge improve upon itself?  \n[11:21] And make this loop so that we're not just finding and fixing vulnerabilities, but we're capturing that valuable knowledge that can be used in downstream workflows.  \n[11:30] So that could include understanding weaknesses in code bases,  \n[11:34] understanding critical hot paths of code that have brittle security around it,  \n[11:39] and"
+}

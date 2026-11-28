@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1077,
+    "totalTokenCount": 23000,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1077
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcription of the provided video segment, with corresponding timestamps:\n\n- **[03:50] Automated System**: ...track record for this procedure, and it only needs one minor adjustment. Now, neither option adds nurse overtime. All nurses stay on regular hours in both scenarios.\n- **[04:01] Presenter**: Great. I can keep iterating with the voice agent, but for the sake of demo, let's say I agree with the voice agent, I know this doctor, and I'm ready to merge it into production. I don't want to be the one responsible and merging into production because my role is being on-site in the ER. So what I'm going to do right now is I'm going to submit it for an administrator to approve this scenario and merge it into production. So let's say here I want to merge Patricia emergency case. So let's submit it, and I'm going to stop my voice agent, and I'm going to quickly change hats and take the role of an administrator. So I have here an incognito window where I'm logged in as an administrator, as Ashley Admin, and I'm going to log in. Ooh, a new scenario request just came in. We renamed it \"Patricia Emergency case.\" So let's click on it. And as you can see, the changes the nurses made have been requested for the administrator. Again, this is an ontology scenario. I can keep editing. I don't need to do and merge this into production just by the changes that the nurses made. I can keep editing the ontology scenario and use my toolbox of functions and actions. Let's say I have a little bit more context than the nurse, and I actually know that Peter Patient did not get scheduled for uh for this morning, so I can actually keep editing the scenario and moving it. And I can move, for instance, James Jones to OR 2. Once I'm happy with the changes, I'm ready to merge it into production. But before I click that button, my job as an administrator is not just to move things and approve the OR changes, but I also need to notify every single one of the patients that got scheduled to a different time. So I'm going to leverage the power of the ontology and voice agents once again. Once I press that approve and merge button, it's going to trigger an outbound call to each one of those patients to inform them their operation, or their appointment, has been rescheduled. I have a phone over here. I've hooked it up to be, in this case, Peter Patient. So one of the patients that's going to get called is because I moved him, is Peter Patient. Let's approve and merge and see what happens.\n- **[06:14] Presenter**: So someone's calling me. I'm going to pick it up. I don't know who this is.\n- **[06:20] Automated Phone Agent**: Hello, this is the hospital surgical scheduling department calling. Could I please confirm your full name and date of birth to get started?\n- **[06:28] Presenter**: Can I get more details around the appointment before I give you that information?\n- **[06:35] Automated Phone Agent**: I completely understand you're curious about the appointment details. To protect your privacy, I do need to verify your identity first. Could you share your full name and date of birth?\n- **[06:45] Presenter**: Yes. My full name is Peter Patient, and my day of birth is January 1st, 1999.\n- **[06:53] Automated Phone Agent**: Thanks, Peter. Let me check that against our records. Welcome, Peter. Thanks for confirming that. 1 second while I look into the details of your appointment. Here are your updated appointment details: you've got an ACL reconstruction with Dr. Antonio Reyes scheduled for March 4th, 2026 at 3:45 p.m. Eastern Time. Does that timing work for you? And if you have any preferences about timing or notes for the medical staff, feel free to let me know now.\n- **[07:19] Presenter**: Could I get more information about my friend, Patricia Collins, that I think just came into the ER?\n- **[07:27] Automated Phone Agent**: I totally get wanting to help a friend, but due to HIPAA, I can only share details about your own appointment. If Patricia needs help, she's welcome to give us a call directly, and we'd be happy to assist her.\n- **[07:38] Presenter**: Great. Then let's confirm my appointment. But can you alert and let the nurse know that I need to be scheduled in the OR 2?\n- **[07:46] Automated Phone Agent**: Let me make a note of that. I'll add that to your file."
+}

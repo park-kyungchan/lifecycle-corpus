@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1450,
+    "totalTokenCount": 23373,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1450
+      }
+    ]
+  },
+  "text": "Below is the verbatim transcript of the audio in this video segment, including timestamps and speaker designations:\n\n- **[03:50] Speaker 1:** gasoline recipe, cell by cell. So when I click the cell, I can see the trend right away on the right-side panel. So if I click the quantity of it, I can see the tank inventory of the intermediate, and if I click the quality of it, I can see whole lab result data of it.\n- **[04:06] Speaker 1:** But one batch is still over a hundred cells, so I- which means if I want to make one batch of the gasoline, I have to modify 100 cells.\n- **[04:14] Speaker 1:** And, one schedule is never enough. That's the worst part. Because if I just modify only one schedule of it, and all the following schedule should be modified because we are sharing same intermediate inventories.\n- **[04:27] Speaker 1:** So,\n- **[04:29] Speaker 1:** this kind of job is really time-consuming and done by a human, so may have a risk of to making mistakes.\n- **[04:36] Speaker 1:** So, our question was, what if we could run these studies in a safe, virtual space, one that never touches our real data? And what if an AI agent could help?\n- **[04:46] Speaker 1:** So, that's what we built, an scenario agent on the top of Foundry's scenario feature.\n- **[04:51] Speaker 1:** To show how scenarios make it possible, I'll pass it to Simon.\n- **[04:55] Speaker 2:** Exactly. So if we want to use an agent to create schedules, we don't want that agent to operate directly on the production data.\n- **[05:04] Speaker 2:** Instead, we want to have the ability to create many different schedule proposals. It requires a lot of trial and error, and that's why we need a sandbox.\n- **[05:14] Speaker 2:** And this is where Scenarios come in.\n- **[05:16] Speaker 2:** So a scenario is a lightweight sandbox on top of the ontology.\n- **[05:22] Speaker 2:** Using these scenarios, we can spin up multiple of them, and then run these agents to try and create different schedules.\n- **[05:28] Speaker 2:** And so,\n- **[05:29] Speaker 2:** as some of you might know,\n- **[05:32] Speaker 2:** Foundry has actually had a product called Scenarios for several years.\n- **[05:37] Speaker 2:** But that product was embedded somewhere in Workshop,\n- **[05:40] Speaker 2:** it was quite hidden away, and not very easy to use, and it was focused on modeling use cases.\n- **[05:46] Speaker 2:** We thought that the idea of running agents in this sandbox environment is really exciting.\n- **[05:52] Speaker 2:** And that's why we took this product,\n- **[05:55] Speaker 2:** we completely rebuilt it,\n- **[05:57] Speaker 2:** and we are now launching it as a first-class primitive in the ontology.\n- **[06:02] Speaker 2:** Once you create a scenario,\n- **[06:04] Speaker 2:** you're able to use it immediately. It's available for the entire ontology,\n- **[06:08] Speaker 2:** and there's no need to wait for any kind of indexing.\n- **[06:11] Speaker 2:** It can instantly uh it instantly allows you to use all the tools that you're used to from your main ontology.\n- **[06:17] Speaker 2:** You can run actions on the scenario,\n- **[06:20] Speaker 2:** you can run functions,\n- **[06:21] Speaker 2:** you can run all the applications that you already have,\n- **[06:25] Speaker 2:** and you can run an agent on the scenario.\n- **[06:27] Speaker 2:** And inside of that scenario,\n- **[06:30] Speaker 2:** the agent can operate as if it was directly editing the live data, but it's not yet editing the live data. It's just in the sandbox.\n- **[06:39] Speaker 2:** And so, Jin-hu, can you now show us how you are using these agents to create better schedules inside of a scenario?\n- **[06:46] Speaker 1:** Sure.\n- **[06:47] Speaker 1:** So like I said before, the refinery faces many unexpected circumstances.\n- **[06:53] Speaker 1:** Maybe a semi-product run short, or a vessel schedule may get delayed for weather issues.\n- **[06:58] Speaker 1:** To handle these situations, we built a scenario feature, and on the top of that, scenario agent automatically drafts a schedule, and presents it to the scheduler.\n- **[07:08] Speaker 1:** So before this, schedulers had to do many work\n- **[07:12] Speaker 1:** through dozens of this case studies, and now the agent runs them instead, so cutting the time dramatically and developing uh delivering an optimized result every single run, because we implemented the optimizers that optimization logic into the scenario agent.\n- **[07:29] Speaker 1:** So this is example of it. So now, what you see here is the optimized schedule set generated by the scenario agent.\n- **[07:35] Speaker 1:** Now,\n- **[07:36] Speaker 1:** let's say there was a bad weather, so ship number one was delayed. So if we swap the vessel schedule, as you can see,\n- **[07:44] Speaker 1:** so we have to recreate a completely new schedule set.\n- **[07:47] Speaker 1:** So before the scenario agent existed,"
+}

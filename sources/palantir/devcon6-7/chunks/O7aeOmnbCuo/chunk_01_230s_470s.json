@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1189,
+    "totalTokenCount": 23112,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1189
+      }
+    ]
+  },
+  "text": "The verbatim transcript of the video from 03:50 to 07:50 is provided below:\n\n[03:50] **Emily:** time thinking about how the analyst could quickly understand what was going on, rather than exposing the full LLM reasoning.  \n[03:57] This allowed users to more quickly see who was involved in the decision-making, whether that was a human or an agent, and then allow our users to discover  \n[04:06] the little cards to see more reasoning if they wanted to, rather than exposing it all up front.  \n[04:10] So, as systems become more and more complex,  \n[04:14] we also iterated on some other patterns to show complex systems. So, some inspiration for your next project as you build more multi-agent systems:  \n[04:22] on the left, we designed a node layout to represent an orchestrator agent, and that was responsible for reaching out to a broader agent network.  \n[04:31] Technical users love to see the granularity, to see exactly where in the agent chain called out to other agents.  \n[04:37] But a little technical for maybe your like common analyst, so on the right we have a simpler representation of multiple agents,  \n[04:43] in a chronological timeline that allows you to see, \"Hey, what has spawned off? What was the output?\"  \n[04:49] So, remember, as you design complex agent systems for your end users,  \n[04:54] uh remember that agent outputs are still non-deterministic.  \n[04:57] And add ways that users can understand how those decisions are being made. I'll pass it off to Filip to talk about the next mistake.  \n[05:05] **Filip:** Thank you, Emily.  \n[05:07] Let's take a look at the common mistake number two:  \n[05:10] hum- humans and agent workflow are separated.  \n[05:14] We are looking at AI-powered application for managing legal agreements.  \n[05:18] The first thing that stood out to me is deployment of the agent chat feature, quite isolated from the main workflow.  \n[05:25] Leader, what do you think?  \n[05:28] **Leader:** Well, when the chat is detached from the main workflow, it usually does not have any context of what the user is working on.  \n[05:35] Also, when the plan of the action, uh,  \n[05:40] is generated on the chat, to use it, the user have to manually copy-paste it to put it into the input box in the middle,  \n[05:48] which to me feels like a broken workflow.  \n[05:51] In the meanwhile, any further iterations on the response will have to happen separately in the chat interface,  \n[05:58] uh in that chat panel, forcing the users to repeat the broken workflow again and again in the future.  \n[06:04] **Filip:** Now, let's look how we avoided the same similar issues in as- another application. Specifically, an example of effectively integrating agent workflow  \n[06:14] right where users are doing their work.  \n[06:17] This is a fund formation engine, designed for one of the largest legal law firms.  \n[06:23] In this workflow, where lawyers are reviewing and authoring complex fund agreements, under serious pressure of time,  \n[06:30] the first thing to call out is an agent status.  \n[06:33] First of all, it shows the agent working within the context of the current task,  \n[06:38] and you can tell what the agent is actually doing by looking at the line items underneath.  \n[06:44] This keeps users in the loop, and trust builds even before the response even arrives.  \n[06:50] Next, users are given multiple solutions to choose from, rather than a single AI response,  \n[06:57] which puts users in control of what will happen next.  \n[07:01] To provide a proper AI attribution, when hovering the suggestion, you can see that a small marker  \n[07:07] indicates that this came from an agent, not a human,  \n[07:11] meaning, before moving forward, users have to review it.  \n[07:15] Besides the agent generating a proposal, it also showing reasoning why the response is structured the way it is,  \n[07:22] and to provide the original sources so that users can directly reference them and make an informed decision.  \n[07:29] And finally, users can make final edits to the proposed agent-generated solution  \n[07:34] right before approving it.  \n[07:37] In addition, here are two small details that also very helpful  \n[07:43] to facilitate the collaboration. On the left, an agent asking users to provide the additional context  \n[07:49] to improve"
+}

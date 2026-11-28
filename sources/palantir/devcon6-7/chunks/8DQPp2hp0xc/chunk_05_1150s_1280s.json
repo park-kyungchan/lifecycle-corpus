@@ -1,0 +1,32 @@
+{
+  "start": 1150,
+  "end": 1280,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 11373,
+    "candidatesTokenCount": 714,
+    "totalTokenCount": 12087,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3105
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 8184
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 714
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[19:10] **Speaker 1:** Python transforms.  \n[19:12] This is something that we start to hope to get to users by the end of the year.  \n[19:16] Uh, and the backstory here is that historically, Python transforms have had  \n[19:21] significant overhead associated with them.  \n[19:24] This is because they need to run in a completely isolated setting, and because we have to deal with expensive,  \n[19:30] large Python environments to run them.  \n[19:33] The effect of this is that for a single node transform  \n[19:37] in the platform today,  \n[19:39] uh, even if it's completely trivial,  \n[19:41] we're looking at a run time of around 22 seconds,  \n[19:44] and a large portion of that is just waiting for resources and container initialization.  \n[19:50] The speedup on the new serverless infrastructure is  \n[19:54] over an order of magnitude.  \n[19:56] The same job can now run in just 0.66 seconds,  \n[20:00] and I understand that the question may be how,  \n[20:03] the answer is years of engineering work.  \n[20:06] [laughter] Um,  \n[20:07] but I think it speaks for itself in the result, and we're incredibly excited  \n[20:11] uh to see what people can do with this new, incredibly fast primitive in the platform.  \n[20:16] The thing I really want to highlight here though, and maybe echoing some of the points that Xander made earlier about Pipeline Builder,  \n[20:23] is that by investing in Palantir primitives and infrastructure,  \n[20:26] people are going to be getting this improvement for free.  \n[20:30] Uh, and so choosing to work within the platform means that you not only get security and stability,  \n[20:36] but continuous improvement.  \n[20:40] So, to round everything out and bring it together,  \n[20:44] Foundry gives you sovereignty in your data, and compute, and logic layers.  \n[20:49] This is important. It protects your alpha,  \n[20:52] and it gives you control over the decisions that matter to your organization.  \n[20:57] It also gives you the flexibility and freedom to make the trade-offs required.  \n[21:03] While you do that, focusing on the things which are actually important,  \n[21:07] we take on the burden of keeping it secure,  \n[21:09] maintainable,  \n[21:10] and stable.  \n[21:13] Thank you very much."
+}

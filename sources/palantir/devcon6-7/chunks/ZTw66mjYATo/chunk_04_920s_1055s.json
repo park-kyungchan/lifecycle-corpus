@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1055,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 11915,
+    "candidatesTokenCount": 822,
+    "totalTokenCount": 12737,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 8580
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3252
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 822
+      }
+    ]
+  },
+  "text": "Here is the full, verbatim transcript of the video segment from 15:20 through 17:35:\n\n[15:20] were to fail, then we could rehydrate using this orchestrator ledger for this particular patient discharge.  \n[15:26] And so, the next thing I want to highlight is that  \n[15:30] we actually have this tool call here called fetchExternalRecords. And so, here's what that code looks like.  \n[15:35] And the kind of interesting thing is that getting orchestrator or getting the the agent to suspend is as simple as just adding in this orchestrator.signal method,  \n[15:43] and then kind of providing a few fields to fill it out.  \n[15:46] And then, from there, you actually have the ability to prevent the execution of this tool, because this is like an external like database manipulation tool, as an example.  \n[15:53] So, you're going to want to gate it the approval on a user sign-off before you actually execute the logic for this tool.  \n[16:00] So, flipping back to our demo, if I hit \"Grant Access\"\u2014actually, before I get there,  \n[16:06] so this process is currently suspended. And I just want to re-highlight that that means this isn't running anywhere, it's not running on any  \n[16:11] there's no memory, no CPU, there's nothing, there's no VM associated with this right now.  \n[16:16] And as soon as I hit \"Grant Access,\" it's actually going to spin up a new microVM, rehydrate from scratch, and actually proceed to generating the discharge plan.  \n[16:25] And so, you can kind of see it kicked off. There we go.  \n[16:28] Now we have a plan.  \n[16:30] This looks pretty good to me.  \n[16:32] And we have a bill for the insurance, looks great.  \n[16:35] And so, this kind of corresponds in code, just to circle back to it,  \n[16:38] to the  \n[16:40] orchestrator.signal here, which is waiting clinician sign-off on the final plan.  \n[16:44] So, if I hit go ahead and approve and sign off, you'll see that it actually moves forward to fulfilling the side effects of this execution, so it's going to dispatch to the pharmacy,  \n[16:53] and it's going to send the invite the send the invoice to the insurance company,  \n[16:56] thus completing this agent loop.  \n[17:01] Great, so to circle back to where we started,  \n[17:03] the bottleneck for this agent was not intelligence. There's plenty of models out there smart enough today to draft discharge plans. It was trust.  \n[17:10] And this is just one example, this agent.  \n[17:13] Basically, the same foundational primitives of suspension,  \n[17:17] suspension, durability,  \n[17:19] and isolation can be used to take any high-stakes agent  \n[17:23] and make it something you can trust with real-world data,  \n[17:25] with real-world customers, and real-world consequences.  \n[17:29] Thank you."
+}

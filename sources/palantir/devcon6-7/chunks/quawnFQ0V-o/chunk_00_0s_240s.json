@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 981,
+    "totalTokenCount": 22902,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 981
+      }
+    ]
+  },
+  "text": "Here's a verbatim transcript of the audio, along with timestamp intervals and speaker identification:\n\n[00:00 - 00:06] **Speaker 1**: Please welcome co-founder and CTO at Balto Energy, Frank Chen.\n\n[00:14 - 00:30] **Frank Chen**: Hi, I'm Frank. In the last three months, we've entirely rebuilt our company around Foundry and Ontologies. Balto is a vertical AI roll-up of home energy companies. People are different, context matters, things change.\n\n[00:30 - 00:43] **Frank Chen**: Every contractor and every home is different. Balto creates digital twins of each. For each time, we use the ontology to make the next digital twin easier and easier. First, let me tell you where we're going.\n\n[00:43 - 01:13] **Frank Chen**: Balto acquires solar and battery contractors as the wedge into whole home electrification. As an ITC-qualified entity, we sell tax offsets to corporate buyers to subsidize deployments, a capital stack that self-funds further acquisitions, each margin accretive. The platform goes from 3.5X to over 8X EBITDA, while digital twins underwrite energy outcomes across a long-lived homeowner relationship that carries every future electrification upgrade. Next, I'll talk about what we've learned so far.\n\n[01:13 - 01:32] **Frank Chen**: In March, Balto and Northern Pacific signed a term sheet for our first acquisition. In April, Balto joined a fellowship for the first build workshop. The very next week, Balto forward-deployed to Northern Pacific for a week-long build workshop. Classic Palantir. Today, we operate as one team.\n\n[01:32 - 01:53] **Frank Chen**: We have over 15 production use cases I know about, each compounding in business value and shaping our trajectory. We have over 500 submissions to our shared company context graph. The magic, eight key contributors never wrote code before. And of course, this company context graph deploys to Foundry as our operations layer. We are still so early.\n\n[01:53 - 02:16] **Frank Chen**: We have line of sight to make 84% of our first opco's tasks AI-augmentable or automatable. Before Foundry, a generic marketing campaign took 11 weeks to launch. Today, a campaign launches in less than a day, and are highly customized to the person and context. An example is a 38% open rate and 4% action rate campaign.\n\n[02:16 - 02:39] **Frank Chen**: Similarly, before Foundry, an exceptional salesman had a meticulous multi-data-silo task, performed over 300 times a year. Multiple agent loops today series will save this person at least 250 hours. This type of AI enablement should lead to approximately a 50% reduction in cycle time, and subsequently working capital needs. How does this work?\n\n[02:39 - 03:09] **Frank Chen**: One company, one context graph, operationalized in Foundry. The thesis is simple. Our entire company can operate like a code base. Every workflow ships two artifacts: the results, and the version improvement to the system that produced it. Again, we create two digital twins. This capture happens differently for contractors versus homes, but for both, we capture learnings into the ontology, then operationalize the useful signals to make the next easier to build\n\n[03:09 - 03:36] **Frank Chen**: and create wins. For each great contractor, we connect a multitude of source systems, capture decision traces and tacit knowledge through ESM, and shape the ontology around their unique ways of working. For each homeowner network, we calibrate digital twins to individual usage patterns, bills, weather, and equipment, which then unlocks the ability to create an underwritable asset class. Let me show you what this looks like.\n\n[03:36 - 04:00] **Frank Chen**: Here's our current comprehensive view for relationships in the ontology. This is useful to orient our team. Now, let's zoom in to a few use cases. I'll talk through some of the production loops, which are currently expert-human-gated on a single ontology. This data flow is literally the lifeblood of our company. Let's start with contractor operations."
+}

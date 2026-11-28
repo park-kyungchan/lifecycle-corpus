@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1353,
+    "totalTokenCount": 23274,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1353
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the video segment provided:\n\n[00:00] **Asbj\u00f8rn:** Hi everyone, my name is Asbj\u00f8rn, and I'm a software engineer at Palantir.  \n[00:04] **Ankit:** Hi, I'm Ankit, and I'm a software engineer at Palantir.  \n[00:10] Our goal with AI is for it to do the work that actually matters to us, and drive the outcomes that we care about in our organizations.  \n[00:18] We want AI to get better at doing that work over time, and for that to happen,  \n[00:23] we need to be able to measure AI agents.  \n[00:26] So what does it take to measure agents doing real work?  \n[00:31] We just saw a good example of this.  \n[00:33] A few minutes ago, we saw an agent that worked through rebooking passengers after a ground stop at Newark.  \n[00:39] The agent came back with a plan: 104 proposed booking changes.  \n[00:44] But was that plan any good?  \n[00:46] Did all the passengers end up on the right flights?  \n[00:49] Would a different model have done better?  \n[00:51] If the agent got anything wrong, how would we know? And how do we make sure it doesn't repeat those mistakes in the future?  \n[00:58] When we think about evals, we might think about a chart like this one:  \n[01:03] a bunch of models across the top,  \n[01:05] a bunch of benchmarks down the side, and a score in every cell.  \n[01:09] Things like proxies for knowledge work,  \n[01:13] computer use,  \n[01:14] something like humanity's last exam,  \n[01:16] and the scores are really impressive.  \n[01:18] So which of these models would have done a better job rebooking those passengers?  \n[01:25] When we If we look at what's actually on this chart, it's measuring proxies for the things that we care about.  \n[01:31] Our organizations definitely do things like knowledge work and multidisciplinary reasoning,  \n[01:36] but nobody running an airline is thinking about the score on the eval for humanity's last exam  \n[01:43] as what matters for their agents.  \n[01:46] They're thinking about how many passengers arrived on time,  \n[01:49] and how fast the stranded ones got home.  \n[01:52] A hospital is thinking about how quickly patients were seen and  \n[01:55] how quickly they were able to be discharged.  \n[01:58] So if we add those to the chart,  \n[02:01] what we get is a question mark for every single cell.  \n[02:06] None of these benchmarks can tell you which model is going to get your passengers home.  \n[02:11] The only one who can fill in these rows is you.  \n[02:15] So what would it take to actually fill in these rows?  \n[02:19] Let's take passengers arriving on time.  \n[02:21] That's not one decision, it's the result of thousands of decisions every day across crew scheduling, gate operations,  \n[02:27] rebooking,  \n[02:28] and more and more of these decisions are being made by agents.  \n[02:32] So you might have a rebooking agent whose job is getting every passenger on the right flight,  \n[02:38] and you might have a crew recovery agent  \n[02:40] where the job is keeping every crew legal and within their timeouts.  \n[02:45] Those agents are going to have different test cases,  \n[02:47] different ways they fail, and different definitions of good.  \n[02:50] And that's true everywhere, from the factory floor to the hospital bed.  \n[02:54] You end up with hundreds of agents, and every one of them needs evals of their own.  \n[03:00] And here's the thing about those benchmarks: every benchmark on that chart is static.  \n[03:06] It's the same questions in an isolated environment.  \n[03:09] But your agents don't get to work in a world that holds still.  \n[03:12] Your data and your business are constantly changing,  \n[03:15] and your agent is making decisions in the middle of all of that,  \n[03:19] right alongside your people who are stepping in and steering the agent as it goes.  \n[03:24] So if you want to know whether that agent is actually good,  \n[03:27] you have to measure it in that world.  \n[03:31] This is what we mean when we talk about sovereignty.  \n[03:34] It's all about owning what makes your organization uniquely successful.  \n[03:40] And that's exactly what we've been building at Palantir.  \n[03:44] It starts with the ontology, because that is where your context, logic, and actions already live.  \n[03:50] Every agent session runs against the ontology,  \n[03:54] which means telemetry captures everything that happened automatically, and importantly, with the same security standards as"
+}

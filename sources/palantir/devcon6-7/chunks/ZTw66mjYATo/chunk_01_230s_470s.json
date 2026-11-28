@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1207,
+    "totalTokenCount": 23130,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1207
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[03:50] fetch labs call on the next run would return Wednesday's labs.  \n[03:53] This leads to non-deterministic behavior in your agent that can be really hard to reason about and causes a lot of problems.  \n[04:00] So the next problem we run into is that these agents Restarting an agent can lead to duplicate side effects in the real world, right? Like agents are only useful if they're doing something, and you don't want that thing to happen more than once. Like you don't want to send a prescription to the pharmacy twice, you don't want to double bill a patient's insurance.  \n[04:17] And it's not just the functions you see on screen here that might double execute, it's also the functions in the tool calls that might double execute. And so we have to find a way to like handle that as well.  \n[04:27] And then a third problem is that uh these agents can't wait, but you kind of need them to, right? Like there's a lot of human interaction in in real agent workflows. Like in this case, we need a doctor to sign off before we uh send a prescription to a pharmacy. We need to make sure that prescription is valid for that patient.  \n[04:44] And keeping a long-lived process open, like doing the naive thing and just having your agent running somewhere, lends itself to running into any of the problems I mentioned earlier around out of memory issues, node restarts, upgrades, et cetera.  \n[04:57] And so, and on top of that, there's also the problem of like if you have thousands of these agents running, that's incurring a lot of compute costs. It starts adding up.  \n[05:04] And then another problem is that you can't easily replay agents. So if you have a bug in a service or an API, the naive thing to do would be, oh, I want to hit it again with the thing that caused the bug and try to recreate the scenario, to try to debug it, basically. Uh you can't really do that for agents because the world's moved on, time has moved forward, side effects have happened. Maybe this person has a new allergy and the check allergies tool call resolves something else than it did the first time. It It adds too many variables in here to be able to uh easily figure out what happened in the debugging process for these agents.  \n[05:37] So this highlights one of the central tensions you face when building agents, which is that the more capabilities and access an agent has, the more powerful it is and the more business value you can achieve. But that also leads to more complicated and dangerous failure modes for that agent.  \n[05:54] And this reveals a key insight about agents themselves, which is that the bottleneck for an agent's usefulness today is often not intelligence.  \n[06:03] It is trust.  \n[06:05] Every AI company in the world right now is spending breathtaking amounts of money making their models smarter, and it's working. The models are getting smarter. But the difference between the current world in a world in which agents accomplish real work is not intelligence. It's that we trust those agents to be able to safely complete that work.  \n[06:23] Because when an agent fails, those failures can have real-world consequences, whether it's our patient getting to their medication multiple times, or duplicate database rights leading to database corruption, double billing for a purchase. There's many examples of how the agent in interactions with the world are dangerous and need to be uh need to be trustworthy for us to rely on them.  \n[06:44] And these actions impact the real world, and they they can't be undone.  \n[06:48] So, making agents trustworthy enough to put in production is a problem we've been solving at Palantir for years now, across many agents and many customer use cases. And I want to show now how we've codified a lot of those learnings into our new product called Orchestrator.  \n[07:03] So, here's the same discharge agent that I showed earlier. Except for this time, we've made it durable by wrapping it in our new Orchestrator SDK.  \n[07:11] So, by introducing only two methods, orchestrator.run and orchestrator.signal, we're able to save solve all the problems that I mentioned earlier and a few more that I'll talk about in a second.  \n[07:20] And the way that it works is like this: Wrapping each step in orchestrator.run causes the operation to be executed once, and then recorded into the Orchestrator Service's ledger.  \n[07:30] This ledger is durably stored so that you don't need to worry about it going away if the agent fails or restarts.  \n[07:36] On every later re-invocation, we replay that recorded result from the ledger instead of re-executing the code directly.  \n[07:43] And the doctor's sign off I'll talk about in a second, but that's now replaced with that orchestrator's signal, and I'll explain how that works in a couple slides.  \n[07:50] So,"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1203,
+    "totalTokenCount": 23126,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1203
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcript of the spoken dialogue for the specified video segment:\n\n- **[03:50] Speaker 1:** It's seeing patterns in the data, right? What what kind of categories exist. Um it's going on it's reading on on about the kind of OSHA regulations we have here. And then once it has that understanding it enters logi- logic creation mode, and it uses all of its new tools for building logic functions um and creates this nice first draft logic function for me here. Um so let's click into that and see what it looks like.\n- **[04:12] Speaker 1:** Great. So it takes in an Incident object, but you'll notice a few things are different immediately. So it used semantic search to actually pull in the relevant documentation from OSHA regulations, which is pretty cool. Um it also wrote a uh kind of Use LLM block for us. If I scroll in here, you'll see the prompt it made up for me is quite a bit more detailed than that initial prompt that I just came up with. I think building something like this probably would've taken me hours of research and copy-pasting from OSHA regulations. Um so clearly, you know, AI FDE is a lot more patient than I am um and faster at building logic functions. Um and so the great thing about this is like, now I have this first draft that's probably better than what I would've come up with in the first place. Um but as many of you know, when you're building these AI systems, getting to this first draft state is not really the hard part. The hard part is actually taking your prototype and bringing it all the way to production. So, at this point, maybe we should actually like test out how it looks like to run this function. Um and s- and maybe eyeball the outputs, but honestly for something like this, something so critical that our users want to depend on, um we should really be writing evals, and not just like eyeballing these outputs.\n- **[05:17] Speaker 1:** So, maybe I'll go in here and start uh you know, writing an eval suite. So, I'll click into evals, and maybe my goal here is like, let's make sure it's outputting the right severity, classification, required actions. So, what I need to do is like probably should set up a few test cases here and select some incidents. And honestly, I should really be digging into the ontology to to come up with good test cases, but maybe for the sake of the the example, I'll just, you know, select some random ones here. And I want to check that it's getting the right thing, so I need to set up an evaluator and an accuracy metric. Um and so\u2014\n- **[05:45] Speaker 2:** Hold up. This seems like a lot of work. Can AI FDE do this?\n- **[05:49] Speaker 1:** I'm glad you asked, because um actually, in that very same AI FDE session that I kicked off before this, um we can go over there, um it didn't just stop at like writing the logic function. It knew that it we had this historical data from the ontology, and it then started to write an eval suite. So, it created an eval suite, and since it had researched all these incidents, it had a good sense of what are like good, diverse, representative test cases that have different patterns. So, we can click into that here and see what did that eval suite that it came up with look like. And um as you can see, it came up with just 10 kind of representative test cases. They span a variety of different classifications, severities, expected actions, right? Um it they uh it set up, you know, different accuracy metrics to check if we're getting things right or wrong. Um and it didn't stop at like creating the eval suite. It ran the eval suite, and good thing it did, because um on that first run of the eval suite, um nine out of 10 test cases failed the metrics. It was getting those required actions wrong, like 90% of the time. So, even though we came up with that good initial first draft logic function, good thing we wrote evals, because if we had put this in prod, it would've been horrible. Um but AI FDE is smart enough to know not only can it get eval, you know, data, it can go and continue doing that work of debugging for me. So, it gets the test case failures. It starts reading the logic execution details. When it has clarification questions about, \"Oh, should the test case really be defined this way or do we actually need to update the logic?\" It can ask clarification for me, and I as a dev can start working and collaborating on the spec with the agent. Um and then after doing a lot of that work, it comes up with this synthesis for me: the LLM is categorically over-prescribing actions. And then it translates, you know, that learning into an action, saying, \"Okay, let me go and refine the prompt with much more precise, you know, restrictive rules.\" It goes and does that. It can edit logic functions. Um and in a loop, it re-runs the evals. It goes and debugs again, and only in one iteration we go we go from 90% failing to 90% passing on our tests. Um so, we started with with no logic function and just data and a totally manual process. I dragged all that into"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1092,
+    "totalTokenCount": 23015,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1092
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[11:30] **Speaker:** talk about this later, so I'm not going to talk about it now. Uh but suffice it to say that observability is very important as well.  \n\n[11:37] So, I want to show a simplified diagram of how these pieces fit together so you can kind of see a little bit of the architecture.  \n\n[11:44] So, starting from left to right, when an agent execution request enters Orchestrator, we put it into a queue and this queue allows us to uh support things like back pressure. So, if you're if there's a model provider outage or you're at token limits, we can actually hold the work and execution requests in the queue and wait for those resources to become available.  \n\n[12:00] When they do become available, we pull it off in our event loop and we then call our Cordite service, which is what manages our microVMs, to spin us up basically a new microVM and we start running the agent.  \n\n[12:11] The agent is then free to make tool calls to uh execute code in line, call sub-agents, etc. and continue kind of running until it hits a suspension point.  \n\n[12:20] When it hits a suspension point, it actually shuts down entirely and uh exists only in the ledger at this point in Orchestrator and will wait for some signal service to complete a signal telling it to rehydrate or to spin up, basically.  \n\n[12:35] Uh an example of the signal services could be like an LLM call completion, a user approval like we showed in the demo earlier, ontology object additions or move uh or removals,  \n\n[12:45] timers, webhooks, etc. Basically, any real-world event that you would want to trigger an action can have a signal completion event that models it and uh allows you to re-spin up your agent from it.  \n\n[12:57] So,  \n\n[12:59] and then, so when the signal's completed, we then rehydrate the agent using the ledger plus the signal data to kind of resume where it left off and continue its execution.  \n\n[13:08] So, all of this complexity in this diagram gets distilled down into two simple methods:  \n\n[13:15] orchestrator.run for durable execution and orchestrator.signal for enabling agents that can suspend.  \n\n[13:22] And this reflects one of the key design goals in Foundry, which is to abstra- abstract away the complex infrastructure concerns to allow developers to be able to focus on building against their business outcomes directly.  \n\n[13:32] So, with that, let's look at some actual agent code running on a Palantir stack to show you how this looks in real life.  \n\n[13:58] Great. So, here is the TypeScript version of the code we just showed. You can see that we have this orchestrator context, um, which is our Orchestrator SDK.  \n\n[14:07] We then have a uh our computing the since variable, which is one of the uh variables that had a bug in it that we showed earlier. We then load a patient from the ontology, uh, before finally sending the patient information plus a handful of tool calls into this agent running loop,  \n\n[14:24] which actually computes the plan. Uh, and then we finally wait that clinician sign off before diving into actually executing the side effects for this discharge plan. So, sending the medications to the pharmacy and, uh, billing the insurance agent.  \n\n[14:38] So, what does it actually look like when we run it? Well, if we come over here, we take a new patient, notional patient, we hit execution, you can actually see it going through the various steps of this agent. It's resolving the admissions date, it's fetching the patient record,  \n\n[14:51] uh, that's the ontology look up. Here is calling the different tools.  \n\n[14:55] And here, it's actually getting the results from these tools. Uh, and then we actually see that one of our tool calls has a approval process in it. So, I'll talk about that in a second, but first I just want to dive into this technical details tab we added, which shows what this ledger actually looks like.  \n\n[15:08] So, we can see all of these like task completions. These all represent different orchestrator.run calls.  \n\n[15:14] And each one of them stores durably the actual resolution of that run call. And so, if we were to fail, then we could rehydrate using this Orchestrator ledger for this particular patient discharge.  \n\n[15:26] And so, the next thing I want to highlight is that, um, we actually"
+}

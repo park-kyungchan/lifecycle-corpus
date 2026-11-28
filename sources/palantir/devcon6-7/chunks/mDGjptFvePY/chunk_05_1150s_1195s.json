@@ -1,0 +1,32 @@
+{
+  "start": 1150,
+  "end": 1195,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 3640,
+    "candidatesTokenCount": 169,
+    "totalTokenCount": 3809,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 982
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2574
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 169
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript for the video segment from 19:10 to 19:49:\n\n- **[19:10] Speaker:** define complex agents.\n- **[19:15] Speaker:** And on top of that, we also have a new application called Agent Manager for monitoring and governing your agents. Any agent published in this stack, both pro and low-code, will show up in Agent Manager.\n- **[19:30] Speaker:** This app will be your common pane of glass across the agents in your enterprise.\n- **[19:40] Speaker:** And with that, um I'd like to hand it back over to to Ankit to talk through how we're adding observability into every layer of this stack."
+}

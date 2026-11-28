@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1256,
+    "totalTokenCount": 23179,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1256
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[07:40] **Speaker 1:** features in the platform that we get from this.\n\n[07:44] **Speaker 1:** Firstly, Zander already mentioned maintenance.\n\n[07:48] **Speaker 1:** These are the procedures that keep your tables healthy and keep downstream reads performant.\n\n[07:53] **Speaker 1:** We've made this process very easy. I can add a maintenance task with just a few clicks.\n\n[07:58] **Speaker 1:** You can see that a few of the core procedures provided by open-source Iceberg are there for me to select, and I can also define a completely custom maintenance task.\n\n[08:08] **Speaker 1:** In this case, I'm going to choose \"Rewrite data files\", which is just what Iceberg calls compaction.\n\n[08:14] **Speaker 1:** There's a bunch of additional configurations I can choose, but for now we'll stick with the defaults.\n\n[08:21] **Speaker 1:** Once this is set up, it will run on our managed infrastructure and you don't need to worry about it.\n\n[08:27] **Speaker 1:** Another cool feature which Iceberg has is the ability to time travel over your data.\n\n[08:33] **Speaker 1:** This can be incredibly helpful in understanding how your data has changed, and it's allowed us to build this really useful interface to explore that.\n\n[08:43] **Speaker 1:** In this case, I want to see what's changed over the last few builds, so I can select a time range,\n\n[08:49] **Speaker 1:** uh spec a primary key, which I happen to know exists in this table,\n\n[08:54] **Speaker 1:** and then choose the time range that I'm interested in.\n\n[08:59] **Speaker 1:** Oh, okay. So, I actually see something a bit surprising here. Uh a lot of rows have been removed from my table, and\n\n[09:07] **Speaker 1:** scrolling through it a bit, we see a pattern emerging.\n\n[09:12] **Speaker 1:** All of them have an order total of 100.\n\n[09:16] **Speaker 1:** Um, given this isn't something I necessarily expect,\n\n[09:19] **Speaker 1:** I think it's worth diving into a bit deeper and understand why this change has actually come about.\n\n[09:25] **Speaker 1:** And for that, we have the Compare tab.\n\n[09:28] **Speaker 1:** This is a really powerful tool that allows you to do high-level and semantic comparisons between any two tables.\n\n[09:35] **Speaker 1:** In this case, I actually just want to compare the table to a different version of the same table, so I'll select that.\n\n[09:44] **Speaker 1:** And then I'll pin to the version which I had in my time travel query.\n\n[09:49] **Speaker 1:** Once again, we see the same pattern emerging here, where previously I had 150,000 rows,\n\n[09:57] **Speaker 1:** and now I have just 133,000.\n\n[10:02] **Speaker 1:** Thankfully, this comparison tool makes my life easy and flags that there's actually been a code change between these versions.\n\n[10:09] **Speaker 1:** Clicking on that, I get this perfect attribution, where someone changed the code to have a filter condition that was greater than or equal to 100 and is now greater than 100.\n\n[10:23] **Speaker 1:** From this point, I can of course decide whether that change was correct or erroneous and remediate it.\n\n[10:30] **Speaker 1:** One of the reasons that I was actually particularly excited to show off this tooling, both time travel and comparison, is that, increasingly, these pipelines are being written and managed by agents.\n\n[10:41] **Speaker 1:** It's incredibly important to be able to understand how your data has changed, and perhaps more importantly, why.\n\n[10:48] **Speaker 1:** And that's exi- exactly what these tools do, so you can build agentically, but maintain confidence over your system and debuggability.\n\n[11:00] **Speaker 1:** Thank you.\n\n[11:04] **Speaker 1:** So, that covers data.\n\n[11:06] **Speaker 1:** What's required for sovereignty in the compute and logic layer?\n\n[11:11] **Speaker 1:** Firstly, you need to have the freedom to choose any language or tool.\n\n[11:16] **Speaker 1:** Secondly, and in a similar way to uh the data side, that logic needs to be portable.\n\n[11:22] **Speaker 1:** Thirdly, you should have the flexibility to choose the runtime and execution model that suits your use case.\n\n[11:30] **Speaker 1:** And finally, it should be possible to run all of this on whatever hardware you want.\n\n[11:36] **Speaker 1:** Once again, very happy to say that Foundry ticks all the boxes,"
+}

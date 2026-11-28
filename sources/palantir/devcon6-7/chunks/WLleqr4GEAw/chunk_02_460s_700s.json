@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1179,
+    "totalTokenCount": 23102,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1179
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[07:40] **Speaker:** first one it proposed, the thing the thing it thought was the highest potential savings opportunity, which was for one of these criteria matching agents, [07:45] essentially taking some some guidelines and uh determining whether or not it applied for a certain patient, coming up with that synthesized utilization review narrative. And [07:55] after running Evolve on this part of this agent, um it was able to identify that there were two places [08:00] where we were using Claude Sonnet and we could actually replace that entirely with GPT-5 mini [08:10] for an overall reduction of 68% lower cost here. With some trade-off on some latency, [08:15] which we were kind of okay with, uh but ultimately Evolve was saying this is equivalent or better performance. So [08:25] I'm sure many of you are thinking, okay that sounds great, but you probably could have told me that Sonnet is more expensive than GPT-5 mini. Like, how do we know that this is the right [08:30] place to land for this? Uh how do we know this optimization is trustworthy? So as we scroll through, we can see some more details here. [08:35] First there's that model swap that I just mentioned, but also it came with this prompt optimization that made GPT-5 mini more performant as compared to Sonnet. [08:45] So we can talk more about that in a second. And then it goes into how Evolve validated it. So, there are two components to this. The first is the one I already mentioned in the prior demo. So that's this test case selection piece. [08:55] Evolve intelligently came up with different realistic test cases rooted in real ontology data, real production runs [09:05] that covered different cases of complex different inputs here. So from different units, uh from different levels of complexity in the notes, [09:10] different uh you know volumes of notes here. So it was really trying to exercise this particular piece of logic and see where would it fail, where would it be fine. And this was one means by which Evolve could do side-by-side comparisons, [09:20] see how the unoptimized version was performing, how the optimized version was performing, and then make adjustments from there. But [09:30] ultimately the question that really matters here is does a nurse on the other end of the system who's reading these utilization reviews actually trust the outputs? And Evolve is smart enough to recognize as that as well. And so [09:40] that brings us to the second part of how Evolve helped us validate these results here. In the course of this optimization, [09:50] Evolve built out this application you're seeing on the screen here. It's a fully custom OSDK application built on the TGH ontology, where Evolve sampled a list of different test cases it wanted expert review on. It placed them in this interface where it gave the old version of the outputs versus the new optimized version of the outputs, [10:05] gave its analysis here sort of on the bottom, but it situated all of that within the actual ontology context of in this example, the patient's chart, the notes, the labs, etc. [10:15] that are most relevant for someone judging these two outputs. And then it has this interface here where an expert could go in, leave their feedback, their pass/fail results here on this optimization, [10:25] uh test case by test case. And we were able to give this to one of our experts at TGH who could give feedback on all of these outputs. [10:35] Um, and I want to show you briefly just what this iteration looked like as Evolve optimized progressively through multiple iterations. So, here's the agent graph, the lineage here of each optimization step Evolve took. Again, it's very very complex. It's a bit more complex than the last uh demo you just saw. [10:45] Um, but if I go and expand this, you can see really everything that Evolve tested. So, [10:50] one thing I'd like to highlight is essentially Evolve screened a whole different uh suite of models. It tried across providers: [11:00] GPT-4.1, Mini, uh some nano models on the later generations, Claude Haiku, Gemini Flash, etc. And then from there, based on both the evals and the expert feedback, it was able to rule out certain options, [11:10] keep some for further optimization. And you can see as I scroll here uh you'll see it gets more and more complex as Evolve started to take each of these different options separately, [11:20] then optimize the prompts for them, each suited to whatever model we were swapping to, whatever gains it thought we could get. And that's what progressed us towards this final proposal. [11:30] Um, and ultimately, just to show you what the prompt changes sort of looked like here: On the left side, you can see the old unoptimized version of the AIP logic. On the right, you can see the optimized version using G\u2014"
+}

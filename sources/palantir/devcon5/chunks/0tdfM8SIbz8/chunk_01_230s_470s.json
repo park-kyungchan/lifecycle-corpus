@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1297,
+    "totalTokenCount": 23220,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1297
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcription of the provided video segment:\n\n[03:50] **Speaker:** earlier, to more users, helping make the the whole platform more accessible.  \n[03:56] Today, I'm going to do a real deep dive on two of these: Federated Compute and SQL.  \n[04:02] We're going to start with SQL.  \n[04:05] Our investments in this space run really deep in the platform,  \n[04:09] but the primary thing that you're going to notice will probably be the new SQL console.  \n[04:14] It looks like a pretty standard SQL editor, and it's very lightweight and minimal.  \n[04:19] It allows you to run queries on both datasets and ontologies.  \n[04:23] It allows you to create and update tables,  \n[04:26] and it allows you to save these analyses in worksheets in your Compass file tree.  \n[04:33] So the question that you might ask off the bat is,  \n[04:36] why do we care so much about investing in SQL?  \n[04:39] Well, SQL truly is the lingua franca of data.  \n[04:44] By allowing users to work with ontologies and datasets with SQL,  \n[04:48] we fully democratize access.  \n[04:51] There's no Palantir syntax, no special jargon,  \n[04:55] no uh custom tool chains required.  \n[04:58] I can't count the number of times where I've been on site with a customer,  \n[05:02] or I've spoken to a guardian at previous DevCons,  \n[05:04] and they've told me that an org of data scientists and data engineers have an entirely SQL-based tool chain,  \n[05:11] and when they have to migrate to Foundry, this causes friction.  \n[05:16] These are the kind of barriers that we're looking to remove and allow you to extract as much value as possible from AIP.  \n[05:23] Another major benefit of SQL is that it's fast by design.  \n[05:28] Its simplicity allows editors to stay lightweight and snappy,  \n[05:32] and it allows engines to perform uh very, very well.  \n[05:36] To fully leverage this, we've actually built out two new query engines: one for datasets and one for ontologies.  \n[05:42] So in the dataset case, we have Furnace,  \n[05:45] and this decouples the SQL query syntax from the underlying execution engine.  \n[05:50] This has two main benefits: The first is that we can use heuristics to route to the most appropriate compute possible,  \n[05:57] but it also means that we can pick up on the latest and greatest in query engine technology  \n[06:01] without breaking user queries.  \n[06:05] The final and perhaps the most exciting uh benefit of adopting SQL  \n[06:10] is that it's perfectly suited to an agentic world.  \n[06:14] LLMs have long proved that they're really good at writing SQL queries.  \n[06:18] This will come as no surprise to anyone who's used AIFDE or the Foundry MCP server,  \n[06:23] as a SQL tool gets used incredibly extensively in both.  \n[06:28] As we invest in the actual behaviors that we support through SQL,  \n[06:32] we're unlocking more functionality in a syntax that is very well supported by these models.  \n[06:39] So, a SQL editor.  \n[06:42] It's not particularly revolutionary, right?  \n[06:45] Well, that's right,  \n[06:46] and this is why I said our SQL investments run deep.  \n[06:51] The SQL console is just an interface,  \n[06:54] but it's not the reason you should be getting excited about SQL in Foundry and AIP.  \n[06:59] This is a reflection on what we've known here at Palantir for a long time,  \n[07:02] which is that a SQL editor on its own is a useful tool,  \n[07:06] but it doesn't provide value in production workflows.  \n[07:10] What you should instead be excited by is the integrations that we're building out.  \n[07:15] So yes, you can analyze ontologies and you can analyze datasets,  \n[07:20] but more importantly, you can power agents.  \n[07:23] As I already said, it's used extensively by AIFDE and in- and Foundry MCP today,  \n[07:27] and as we add more and more functionalities, it's going to allow agents  \n[07:31] to interact with the platform in an idiomatic way.  \n[07:35] We allow you to transform data in place for the first time in Foundry,  \n[07:39] which unlocks new rapid prototyping flows.  \n[07:43] And finally, we shipped SQL functions, which allow you to define functions on top of your ontology in SQL,  \n[07:49] providing a new and"
+}

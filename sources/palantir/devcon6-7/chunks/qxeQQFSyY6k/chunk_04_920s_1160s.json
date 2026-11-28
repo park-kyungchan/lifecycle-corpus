@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21924,
+    "candidatesTokenCount": 1266,
+    "totalTokenCount": 23190,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1266
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[15:20] **Female Speaker:** training job running.  \n[15:22] It does take some minutes, though, so let's fast forward to the model  \n[15:28] that I, ah, already created in advance.  \n[15:32] Uh so what I want to highlight is the part of what you get when you train a model  \n[15:38] is this collection of files linked to the lightweight LoRA adapter. And these files contain  \n[15:43] like the workflow-specific behavior learned by my model.  \n[15:50] Okay, fantastic. I have a model. So maybe let's pause for a second and reflect  \n[15:54] what just happened, what we've accomplished.  \n[15:57] Well, we've started from the agent that runs in production,  \n[16:01] and we built a feedback capturing flow that lets me  \n[16:05] capture the  \n[16:07] assessment about agent performance directly into the ontology.  \n[16:11] Then I used  \n[16:14] ontology to determine which traces were good traces that I want to put in my training data.  \n[16:21] That in turn is used to fine-tune a model.  \n[16:25] And now this model,  \n[16:27] this model's behavior is shaped by our company's decisions.  \n[16:32] So really, last thing left to do is to see if all that work actually pays off,  \n[16:38] if this model performs any better.  \n[16:41] So I ran several experiments,  \n[16:44] and actually, it wasn't the only model I fine-tuned. The first model I fine-tuned on uncurated data.  \n[16:50] So this doesn't take any information from the ontology into account.  \n[16:55] And you can see that it performs pretty poorly.  \n[16:59] Same with the base model,  \n[17:01] only 50% pass rate.  \n[17:03] So then I used my domain expertise  \n[17:07] and this operational feedback captured in the ontology to fine-tune a model on curated traces,  \n[17:12] on curated data.  \n[17:14] And that model performs great.  \n[17:17] Actually, it outperforms every candidate model, including the frontier.  \n[17:24] And what I want to highlight is,  \n[17:27] is our final fine-tuned model,  \n[17:30] it might not be the best model for every single task,  \n[17:34] but it doesn't have to be.  \n[17:37] This is a model that is specialized for your workflow,  \n[17:41] that is shaped by your data,  \n[17:44] and it's measured against your success criteria.  \n[17:48] And this is sovereignty extended to the model layer.  \n[17:53] That's the demo how to fine-tune a model in Foundry, and I will hand over back to Gaurav to continue our presentation.  \n[18:00] **Male Speaker (Gaurav):** Thanks, Alex.  \n[18:02] Um,  \n[18:03] the demo you just saw walks us through an example of how you can use something like supervised fine-tuning  \n[18:10] to improve the model performance.  \n[18:12] What's really nice is that once we start moving towards more sophisticated training algorithms,  \n[18:16] different components of the agentic stack that we saw earlier start to come together  \n[18:21] to simplify the training process even further.  \n[18:24] Take RLVR, for example.  \n[18:26] For folks that are unfamiliar,  \n[18:27] RLVR is Reinforcement Learning with Verifiable Rewards.  \n[18:31] It's a training methodology that relies on the presence of programmatic reward function  \n[18:36] to guide the training process. So,  \n[18:39] for a set of inputs or traces, if the reward function gives a positive value,  \n[18:44] then that is the path that training will prioritize, and if it doesn't, then vice versa.  \n[18:48] Multi-step training processes like this can get very, very complex if you do them outside of AIP. You would typically have tens of different scripts that would orchestrate across different GPUs, different nodes.  \n[18:59] So it takes a lot of effort to manage this process.  \n[19:01] But since you can do this now in AIP,  \n[19:03] what you can do is,  \n[19:09] yep, so you can directly link the production agent into the the Model Studio, uh, training process.  \n[19:15] Each training iteration,  \n[19:17] um, will automatically call the production agent"
+}

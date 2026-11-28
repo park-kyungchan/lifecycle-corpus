@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 634,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 15459,
+    "candidatesTokenCount": 917,
+    "totalTokenCount": 16376,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4223
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 11154
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 917
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the specified segment from the video:\n\n[07:40] **Speaker 1:** super crazy under the, under the hood. It does get, uh, quite complicated. But think of this as logic that runs on different automate conditions, as soon as objects are created, and those plans are created and executed.\n\n[07:51] Next, though, is not just taking those outputs, uh, for granted, and saying, \"Okay, great. I made an agent, it gave me an output.\" But actually being skeptical, separating the concerns between them, giving them a specific, you know, narrow lens to focus on.\n\n[08:04] And that's what you're seeing here. So, hey, given, you know, I've got on, my initial V1 of my plan, I've got my team of agents, they're going and running, I'm going to give you suggestions, refinements, improvements, etc. Or, you know, say, \"Hey, this isn't ready to move forward. Kick that back, run V2, V3, V4, etc.\"\n\n[08:18] That happens in multiple different stages. It doesn't also have to be applied within Hivemind, you can take that and apply that to different parts of your, your business. Um, very kind of configurable and flexible on different problem sets.\n\n[08:29] And overall, we refer to this process as annealing, or, um, improving the quality of the outputs by, uh, you know, iteratively, you know, improving and pressing on those, not, you know, just kind of like linearly running through a workflow. That's what you're seeing here. So, hey, version one of the proposal came in. We took it to the commander or to the, the executive. They had some feedback, they gave it to the agent. Now that feedback is injected into every single, uh, part of the plan, or part of the process, not just for that one run, but for every run in the future.\n\n[08:58] We kind of store those in the ontology, and then, you know, as, through that process, we'll be injecting this, that compounding knowledge base.\n\n[09:05] And finally, as I mentioned execution. So again, we don't want this to be a system that just, you know, comes up with good ideas, and we don't know if they work or not.\n\n[09:12] So, I showed you the example of Maverick for the real world previously, but this is AiFDE. So, as soon as, uh, Hivemind proposal is finished, uh, we'll automatically then just generate a set of instructions for AiFDE as a system of labor to go and do work in the platform for you. And that's what you're seeing here. Hivemind's finished with its plan, ready to hand off, uh, to FDE to go and code up, say, these, um, operational, uh, intelligence monitoring pipeline, or the logistics supply chain, uh, monitoring pipeline, for example.\n\n[09:41] So, with that, I want you to think of Hivemind as a few different things. It's capability that's being developed. It's definitely not finished. Um, everywhere that we've deployed this in the real world, uh, whether for hard engineering problems, or for planning problems, or for investment decisions, we've come up with a new idea, not just from ourselves, but from people that have used it. Added something onto the left, taken a piece out, applied that, you know, Lego brick in a different way, or, you know, customized something on the end. So, we also think of it as basically an encapsulation of the tradecraft that's been working in the field for pretty hard problems.\n\n[10:14] So, as you get to build with this later today, would love to, you know, kind of see what you come up with. Think about this as, set of capabilities, set of building blocks, and then, would love your kind of creative application on what to take it next. Thanks."
+}

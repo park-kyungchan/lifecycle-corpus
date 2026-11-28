@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1222,
+    "totalTokenCount": 23143,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1222
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcript of the audio from the specified video segment:\n\n[00:00] Welcome to DevCon, everyone.  \n[00:03] Um and for those of you visiting, welcome to New York City.  \n[00:06] I am uh David Zier. I'm the medical director for Physician Advising Services at Tampa General Hospital.  \n[00:13] Tampa General Hospital is one of the leading academic medical centers in the country.  \n[00:18] It performs more solid organ transplants than any other institution.  \n[00:23] When hospitals can no longer take care of their patients because it's too complex for them, they send those patients to Tampa General Hospital.  \n[00:30] So, you can get a feeling for just how complicated our patients are, and this is relevant to our talk today because  \n[00:38] that complexity generates these super voluminous and super complicated charts, right, for these patients.  \n[00:48] So, our problem today  \n[00:50] that we really want to solve at Tampa General revolves around something called a utilization review. So, this is something that  \n[00:57] probably no one has heard of unless they're deep inside the administration of a hospital. So, a utilization review is basically something across between a clinical summary for a patient, and then also like  \n[01:08] a legal brief to kind of justify why that patient needs the services that they need.  \n[01:13] So, this utilization review basically is happening on every patient, probably multiple times a day at every single hospital. The reason why this is important is because these utilization reviews for the patient  \n[01:25] really is going to determine for that patient, a,  \n[01:28] you know, if they're going to have a major co-pay with their visit,  \n[01:31] or the hospitalization,  \n[01:33] or if they're going to have no co-pay. But even more important than that, it's going to really determine if they're going to qualify for services after they're discharged. Can they go to rehab? Can they get home services, right?  \n[01:45] For the hospital, this utilization review is critical especially for financial payment, right? It's going to determine whether you get paid, what you get paid for,  \n[01:54] uh if you get denied.  \n[01:57] Um so, very critical.  \n[01:59] Hospitals run on a margin of less than 2%.  \n[02:02] So, there are hospitals that have gone out of business because their utilization practices were lackluster, basically. So, this is a very critical component.  \n[02:10] So, it takes very specialized nurses to put this utilization review together. It requires going through the chart, and oftentimes the difference between  \n[02:19] a patient being approved for a case  \n[02:22] or for a service is really just one small nugget deep down in the chart somewhere in some deep note that's not maybe even a physician's note, right? So,  \n[02:30] really to expect  \n[02:32] humans to really be able to constantly go and dig through these charts to make sure that the patients qualify the for the optimal care is really like a limiting factor, right? And there's a lot of variability there. So, this is the perfect use case to really work with Palantir to really kind of improve these processes here.  \n[02:51] So, not only  \n[02:53] is that  \n[02:55] just a utilization review, there are other types of reviews are pretty much the same as a utilization review. It just has a different audience,  \n[03:03] but it's used for different purposes,  \n[03:05] uh whether they can continue to stay in the hospital,  \n[03:08] whether the case gets denied.  \n[03:10] We continue to reassemble these clinical summaries over and over again for the purposes that we need. But basically, work that goes into diving into these charts is pretty much the same.  \n[03:20] And I think you're kind of already starting to feel what the problem is going to be with this case, right?  \n[03:25] So, we have to mention ontology for a second here, too, right? Because this this can't be like a simple data dive, right? We have to build that  \n[03:34] that,  \n[03:35] you know, that layer of relationships  \n[03:38] and really create like a live patient,  \n[03:40] right? So, you've got to connect this disease process  \n[03:44] to this treatment to this billing code to this outcome, right?  \n[03:49] So, that is really a big part of why it's been successful is really focusing on developing the ontology, right?  \n[03:56] So, we love it. We've developed this  \n[03:58] wonderful um AI"
+}

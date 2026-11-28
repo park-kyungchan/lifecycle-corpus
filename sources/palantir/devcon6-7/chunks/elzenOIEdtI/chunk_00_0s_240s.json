@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1107,
+    "totalTokenCount": 23028,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1107
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the designated video segment:\n\n[00:00] **Speaker:** Good morning, everyone. Um, so, as you've heard all this morning, um, we're giving you a lot of very exciting tools to build agents in production. Um, and I want to take a few minutes of your time to talk about the experience that underlines all of this, which is the developer experience, um, that applies to agents, but also to your all your regular development. Um, now, th- the spoiler is in the title. That's what we call the SuperRepo. Um, and my colleague, John, who's standing at the back there, gave a quick sneak peek of SuperRepo um at the last DevCon. Um,\n[00:32] **John:** And that's developers, developers, developers, developers, developers! Thank you!\n[00:36] **Speaker:** He may have borrowed this from someone who's a bit more famous, but I think that that's how much we care about developers um at Palantir. Um, and so, uh uh and I think, like, what I want to do this time is talk to you about what's available to you today um in terms of SuperRepo, but also how it ties into agentic development um and all of the features that you can leverage there. Before we do this, let's take a quick step back. So, you're building an application stack, um or a new workflow that you're trying to automate within Foundry. Um, the way you usually do this is you start with pipelines. You get all of your data in, ingest that. And then on top of this, you start adding some structure. So, you build your ontology. Um, you define some objects and links between them. Um, and once you do this, you have a correct schema. You go ahead and try to implement logic into that on- that ontology. Um, and this is where you author functions and then expose them through actions. Um, and once you have all of this ready, um, you try to add something on top of it. So you're like you're adding a UI, whether that's a Workshop application or something that you built in, you know, using the OSDK and, let's say, React app. Um, and then, increasingly, we're we're here to talk about agents, as well. Um, and so agents are also a user of the rest of the stack, but also something that sits next to it, um, at the front-end layer at some points. So, either it's an agent that's operating your ontology and operating your workflow or it's something that um you, as a user, is is interfacing with your stack through this agent. Um, and so that entire stack is incredibly powerful, but and it's standalone and full-stack on its own, but it's really powerful because it plugs into the rest of the Foundry ecosystem. And so, for free, you usually get all of this kind of like resource management, and security, and markings, and deployability of this through the entire um throughout the entire stack. Now, on the developer platform team, we often speak about developer loops. Um, and so what I mean by that is what does it take for you, as a developer, let's say you have an existing application, to go from an idea to then implement it in the ontology, change your schema, uh propagate that functions and actions, and then propagate that all the way to the front-end application that your users are interacting with? Um, and our goal really is to make that developer loop as fast as possible. That matters for the developers, but it matters like tenfold or a hundredfold for agents. Um, so coding agents that are trying to operate on your stack and it- iterate on new ideas, um that that loop matters more. And so what we want is we don't want you to um have to jump between applications at every layer or wait between um if I make a change at one layer, and then I go and try to implement it somewhere else, I have to wait for CI to run in between those. Um, so that's something that we don't like because that kind of like slows down your developer loop. Um, and often, development is not linear. So what you do is you don't know exactly what your ontology is going to look like before you go and implement the front end. You discover it iteratively over time, and and back and forth. Um, and it's a very messy process where you have to go back and forth between applications. A- And so what we're trying to do was we're going to try to solve that. Um, and the way we're solving that is by condensing this entire stack into what we call the SuperRepo. Um, and I'm very pleased to say that SuperRepo is now available in beta for DevCon users, um and it's going to be available to all of you at your own stacks by the end of this month. So, what's a SuperRepo? Well, the naive version of this is that it's a monorepo"
+}

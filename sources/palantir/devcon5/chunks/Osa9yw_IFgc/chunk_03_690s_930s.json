@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1455,
+    "totalTokenCount": 23378,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1455
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[11:30] **Speaker:** key operations,  \n[11:31] uh  \n[11:32] the workflow and logical flow of this file  \n[11:34] in a human-readable form, referencing data sets, referencing procedures, referencing  \n[11:39] variables in input and output.  \n[11:41] For us to evaluate and re- and detail,  \n[11:43] we have decision points, validation flags,  \n[11:47] uh iterative steps,  \n[11:49] and data that's necessary.  \n[11:51] We also evaluate all the inputs,  \n[11:53] so what external data sets are read in,  \n[11:56] what temporary data sets are made,  \n[11:59] upstream data sets, macro variables, everything that inputs into this and where it comes from as well across the code base.  \n[12:05] We'll look at the output, so all the data sets that this file writes  \n[12:09] and where that's used down the line as well as temporary and downstream usage,  \n[12:13] uh global variables,  \n[12:15] and the same. So comprehensive analysis of the inputs, the outputs.  \n[12:18] We also look, since this is SAS, we do SAS specific inventories of those procedures I was talking about,  \n[12:24] as well as macro analysis.  \n[12:26] And finally, we summarize the risks.  \n[12:29] So these are the risks that we saw before.  \n[12:33] With some human intervention, this  \n[12:35] regression that the agent uh did not know about,  \n[12:38] uh we added some information and now it's recommending uh a Python library called statsmodels  \n[12:43] that you can do linear regression on.  \n[12:46] So, using some of the information we add, and this is added to the corpus of knowledge as well, so future iterations will understand that this Python library is probably referenceable  \n[12:52] to this regression and does the same kind of work.  \n[12:56] Then we triage it by high risks, medium risks,  \n[12:58] and low risks. So this get you your comprehensive report on each file within that code base, as well as across the whole code base uh what you're looking at.  \n[13:06] So after this approval,  \n[13:08] uh after we prove all these reports,  \n[13:10] then the automation kicks off to do two things. One, we're going to decode,  \n[13:14] and then we're going to encode into our target language.  \n[13:19] So we move on to the decode agent. So the decode agent  \n[13:22] takes all of those recon reports.  \n[13:25] We can see some of the information  \n[13:27] that it pulls.  \n[13:29] We take the SAS file, we take all the warnings from the manifest, we take the recon report from that file,  \n[13:35] as well as some ancillary documentation  \n[13:37] that we've ingested and made searchable  \n[13:40] to evaluate and build up a kind of comprehensive  \n[13:45] dossier  \n[13:46] to pass into the pseudocode agent. So this is going to take all of this information,  \n[13:52] file dependencies, warnings,  \n[13:55] confirmed inputs and outputs,  \n[13:58] and then develop  \n[14:00] a pseudocode along a lot of translation rules  \n[14:03] and staging or instances.  \n[14:05] So the goal is not to just take a file and say straight pseudocode.  \n[14:08] You'll see this is also going to break it down into execution stages. So not just a logical flow,  \n[14:14] but what kind of  \n[14:15] parts of the file can be grouped together in execution stages  \n[14:18] that we can then triage later.  \n[14:22] So, in this case, you know, we get an agent confidence score, how confident it is in the translation of this document.  \n[14:27] Uh this recommended six identified six execution stages within this one file.  \n[14:34] And you can see them here as a summary.  \n[14:36] So we have historical data preparation,  \n[14:38] we have model building infrastructure,  \n[14:40] and then we have the actual statistical modeling.  \n[14:44] Uh as well as some other information regarding uh encoding notes,  \n[14:47] so some of the procedures being used, some of the warnings we identified earlier,  \n[14:51] all  \n[14:52] comprised in this uh what we call pseudocode document, which details these stages.  \n[14:58] This is actually written out more for agents  \n[15:00] as opposed to human-readable. So this is all JSON we're passing on down the line. JSON is works well with agents.  \n[15:07] Um if you want to see the full, like raw pseudocode, in this case, Stage 1  \n[15:10] has this logic, which is really pseudocode logic, step-wise what's going on and what's being referenced.  \n[15:16] Stage 2 is also relatively short.  \n[15:19] And you'll see Stage 3 is quite long and complex, right? So within those stages, we can identify complexity of how much work needs to be done as execution stages."
+}

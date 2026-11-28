@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1234,
+    "totalTokenCount": 23155,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1234
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from the specified video segment:\n\n[00:00] Good morning.  \n[00:01] I'm really excited about what we have to show today, and I'd like to frame some of what you are going to see next.  \n[00:09] Palantir has shipped real agents to production to help our customers achieve their mission.  \n[00:16] For example, agents that help discharge patients faster,  \n[00:20] leading to more patients treated.  \n[00:22] Or agents that process mortgage applications to get loans approved faster.  \n[00:27] Or first-party agents that help you build faster, like AIP Assist,  \n[00:31] or leverage your ontology, like AIP Analyst.  \n[00:35] Through forward-deployed engineering, we found what's necessary to actually earn those wins.  \n[00:41] Today, we're launching those as new capabilities.  \n[00:46] To motivate this, let's try and build an agent to see some of the challenges that, uh, come up as you go through this process.  \n[00:55] This is the \"before\" in the before-and-after process.  \n[00:59] Uh, so we're going to see some things that that might make this challenging.  \n[01:03] We can start with a trivial agent for something that searches for data and answers questions, just to demonstrate this.  \n[01:11] So, first we need a model.  \n[01:13] It takes inputs, mostly text, but also things like images,  \n[01:18] audio, and video, uh, and descriptions of tools,  \n[01:22] so that it can use those to interact with other systems.  \n[01:25] It then produces outputs, like text,  \n[01:29] images, uh, thinking and reasoning traces, and tool calls.  \n[01:35] This is DevCon, so let's see this in code.  \n[01:37] Uh, it typically looks something like this.  \n[01:40] And this is using one of the open source AI libraries, but you can swap out any of those, the same concepts apply.  \n[01:47] We provide some input to the model as messages.  \n[01:50] We can add a tool, in this case, let's say, a simple dataset search tool.  \n[01:55] It has an input schema and a function to actually execute.  \n[02:00] This function typically will do some things like loading some data  \n[02:05] and then formatting the results.  \n[02:08] This should look familiar if you've built any sort of agents, both in the platform or just elsewhere.  \n[02:15] In practice, though, you end up with a lot more complexity.  \n[02:20] Here's a tool in AIP Assist that has a very rich set of presentation states  \n[02:26] and interactivity.  \n[02:28] The model can trigger a build, or a user can trigger a build.  \n[02:32] The build service can update the state of this build.  \n[02:36] A user can say, \"I actually don't want to block this agent on waiting for this build, and I want to just proceed anyway.\"  \n[02:42] There's a lot of different ways you can actually engage with, uh, the process that the agent is going through.  \n[02:48] It's more of a state machine than a simple function.  \n[02:53] And this is one example, but, in practice, many agents are multiplayer like this.  \n[02:58] Along with the model, you have participants like the user expressing their intent, or external systems updating the state of the world.  \n[03:05] And expressing this can be challenging, but ignoring this makes it much harder for users to engage with and steer the agent.  \n[03:14] Let's say we get past those challenges,  \n[03:17] and we want to go in and add a front end.  \n[03:20] Why do we even need a front end? And what makes a good front end?  \n[03:23] Well, if we want to build agents that are doing real work, this means that we need to be able to understand their work and build trust before increasing their autonomy.  \n[03:32] This means putting agents in front of the decision-makers: the nurse, the foreman, the network engineer.  \n[03:39] We want to present context in the natural UI for it, at the right resolution for those decision-makers.  \n[03:46] We want the proof that the agent did the right work, and to see the state of the world as it went in and made those decisions.  \n[03:54] Let's zoom in to our example.  \n[03:57] In code,  \n[03:59] the models and"
+}

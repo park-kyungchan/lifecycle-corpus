@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1513,
+    "totalTokenCount": 23436,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1513
+      }
+    ]
+  },
+  "text": "Here is the complete, verbatim transcript of the specified video segment:\n\n[11:30] **Speaker 1:** reading feedback, and synthesizing basically what it found,  \n[11:34] here's what went wrong, here's why I think it went wrong,  \n[11:37] here's what the user was seeing, and, and what we should do to fix it.  \n[11:39] And so what it does is, is it follows this evals-driven development approach that we've kind of baked into AI FDE, which  \n[11:44] essentially lets it write a test case in our eval suite,  \n[11:47] run the evals, see how it's failing, and then continue to iterate, and iterate, and iterate on the logic function  \n[11:52] until we're left with a passing result where we actually take that test case that was previously failing, rooted in that user feedback,  \n[11:59] and we fix it.  \n[12:00] Um, and so,  \n[12:01] that's great because  \n[12:03] I've taken this user feedback, and the system is actually going to compound, and it's going to learn from our operators. These end users can participate in the development of the system in a way because  \n[12:11] they're kind of authoring the spec for us and defining these new rules.  \n\n[12:14] **Speaker 2:** But this isn't really what it looks like when you're working on these kinds of problems. Like, the feedback that  \n[12:20] I see when you're working on something like this is not something that's as detailed as- or as actionable as this. It's something like,  \n[12:26] \"This is bad.\"  \n[12:28] Uh, and so then I have to do a bunch of work of sitting with the user, figuring out  \n[12:33] why it's actually bad, drilling into what I need to do to, um, get the- make it actionable, turn it into something I can change the, you know, actual  \n[12:41] **Speaker 1:** Yeah.  \n[12:41] **Speaker 2:** logic with.  \n\n[12:41] **Speaker 1:** But can't AI FDE do that?  \n[12:44] Because, um, I had the same idea,  \n[12:46] and actually, I asked AI FDE basically, what if we had an agent in this process?  \n[12:51] What if when we get bad feedback, we could have an agent intercept it and ask the user a clarifying question?  \n[12:56] I'd kind of ran with this idea. I threw it into another AI FDE session right before this.  \n[12:59] Kind of gave it the same context,  \n[13:01] and it kind of went through this evals-driven development approach of building a feedback quality gate agent,  \n[13:06] ran evals, kind of iterated in a loop, right, until we got this end logic function, which I had wired up into this workshop.  \n[13:12] And so, when users now submit bad feedback,  \n[13:16] we have another agent prompt them to give better feedback,  \n[13:18] right? What is the specific thing  \n[13:20] that makes this bad?  \n[13:21] Um, and so, you know,  \n[13:23] in a sense, we use an agent, right, that's AI FDE, to build this agent, this clarifying question agent, that will teach our human users to kind of give  \n[13:29] better feedback to this main agent,  \n[13:32] right? So we have agents building agents building agents.  \n\n[13:34] **Speaker 2:** Yep.  \n[13:35] Great. Could we switch back to the slides?  \n\n[13:39] All right.  \n[13:41] So, what you saw here is a process of going through and layering on these agents to bring automation to one of these workflows. You saw this using the Logic tools and, uh, evals to iterate in that loop to get to something that is useful, and then also,  \n[13:56] uh, can automate more and more of that process.  \n[13:59] We have a few other capabilities to talk through here.  \n[14:02] The next one is one of the most requested features for AI FDE, and that's the ability to create and edit Workshop applications.  \n[14:10] So,  \n[14:11] with this, you can build on those ontology primitives and take all of the extensive widgets that are available in Workshop,  \n[14:19] and use them, and have AI FDE create and use, uh, applications based on that.  \n[14:24] This lets you interact with agents because it's built on top of that same ontology basis.  \n[14:30] Applications are one way of interacting with your agents, but you also want them to be able to act proactively.  \n[14:37] AI FDE can now create Automates for you,  \n[14:40] which let the events that drive your agents trigger them as they're needed.  \n[14:45] So, not only can it create the agent, but it can also connect it up to the relevant events.  \n[14:51] As we take these building blocks, we really want to increase the kinds of tasks that AI FDE goes after.  \n[14:58] So, we've introduced the ability for AI FDE to not just work on one specific task in the platform, but really access the whole breadth of the platform  \n[15:06] with this automatic mode switching that we've deployed, which increases the scale of the kinds of tasks that it can take on.  \n[15:13] As the kinds of tasks it can take on grows, we also have introduced new capabilities for smart context management that can help it maintain coherence throughout that autonomous session.  \n[15:25] As it takes these building blocks, it's able to work as an architect to design"
+}

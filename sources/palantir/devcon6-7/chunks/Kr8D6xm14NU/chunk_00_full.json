@@ -1,0 +1,32 @@
+{
+  "start": null,
+  "end": null,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 10477,
+    "candidatesTokenCount": 647,
+    "totalTokenCount": 11124,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2862
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 91
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 7524
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 647
+      }
+    ]
+  },
+  "text": "- [00:01] Hey, I'm Saakshaat and I work on the AIP Infra team at Palantir.\n- [00:05] We're going to be talking about a brand new offering at AIP called Registered Models.\n- [00:11] Registered Models in AIP are a way to bring your own models to Foundry and use them as first-class citizens across every AIP app.\n- [00:18] Any provider, any account.\n- [00:20] Register them once and use them everywhere.\n- [00:24] Models can come from anywhere:\n- [00:26] a hosted provider via REST API Data Connection\n- [00:29] or your own model running in a compute module in Foundry.\n- [00:33] Take this registered model, for example.\n- [00:36] This is our own custom proxy to GPT-5.2 hosted outside Foundry and we're able to connect to it across AIP and configure it with AIP-native features like rate limits and new capabilities like tool calling.\n- [00:49] We're also launching compute modules backed by registered models, which let you handle complex cases\n- [00:54] like LLM Federation and self-hosting your own models in Foundry,\n- [00:58] unlocking sovereign AI:\n- [01:00] your own hardware, your own GPUs, and your own models.\n- [01:05] Let's take a look at this example where we're running a Gemma 4 model inside a compute module.\n- [01:10] We're going to register this in Control Panel.\n- [01:13] So, we're going to select the source.\n- [01:16] We're going to configure the provider, the endpoints, and the capabilities.\n- [01:20] And we're going to register it with AIP.\n- [01:23] This is now available across all supported AIP apps.\n- [01:27] So, let's use this in AIPDE.\n- [01:30] I can now see this model in the native model selector,\n- [01:33] and as a Foundry user, I'm able to select this.\n- [01:36] So, let's ask it a question.\n- [01:39] We see that AIPDE was able to use the Gemma 4 model that's running in a compute module that we just registered, and it was able to answer with Foundry-specific context.\n- [01:48] That is Registered Models.\n- [01:50] Bring your own models to Foundry however you need to.\n- [01:53] Check it out."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1212,
+    "totalTokenCount": 23135,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1212
+      }
+    ]
+  },
+  "text": "Below is a verbatim transcript of the audio from the specified video segment:\n\n- **03:50 - 04:06 [Speaker 1]:** bounded, they need to be durable. What does this mean? Well, it means they need to be checkpointed. It's not acceptable to start right from the beginning of a process again just because we didn't we weren't able to get enough tokens for a particular model. We need to resume after failure from exactly where we left off, and that is another capability.\n- **04:07 - 04:23 [Speaker 1]:** Interruptibility is the third capability of orchestrator we're showing today. What I mean by that is in order to enable human-agent collaboration, we need the ability to pause an execution for a provisionally unbounded amount of time waiting for that agent input, wait waiting for that human input rather.\n- **04:24 - 04:47 [Speaker 1]:** Finally, if we're going to have tens of thousands of these or hundreds of thousands of agents executing millions of executions, we need a way of looking at that. Like, as developers, we need to be able to go in and say, \"Okay, well, this one line of this prompt made the the LLM do this, and I need to fix that.\" Having that full traceability, as you'll see in the demo in a moment, is absolutely essential.\n- **04:48 - 04:52 [Speaker 1]:** And so with those as the features that we plan on showing, I'm actually now going to hand over to Vishesh to walk through the demonstration of these features. If we can go demo. Thank you.\n- **04:52 - 05:24 [Speaker 2]:** Awesome. So, I'm going to take on the role of a member of the hospital billing department, and I see in my dashboard I have a bunch of pre-authorization cases uh where basically a patient uh needs some sort of procedure that needs to be authorized by their insurance company uh or the payer. And I've already gone ahead and kicked off batch execution of the agent uh on all of these active cases. Um typically, this would be kicked off via an automade or an automation when a new case arrives, but for the purpose of this demo, I've gone ahead and kicked off that execution via an action.\n- **05:25 - 05:37 [Speaker 2]:** Typically, um now we see here that uh the cases are changing in their status. Uh some of the cases are moving into the \"agent needs info\" uh status. So, let's go ahead and open one of these cases up. I'll click on this case.\n- **05:38 - 05:57 [Speaker 2]:** Immediately, I'm able to see a high-level overview of the case. I see who the case is about, Catherine Blake. I see who her payer is, who her ordering provider is, as well as a quick clinical summary. Catherine is a 59-year-old female with left rotator cuff tear, and she needs an arthroscopic rotator cuff repair.\n- **05:57 - 06:34 [Speaker 2]:** If I scroll down, I can also see all of the clinical documents that the hospital has curated for this case, whether it be radiology reports of the MRI or physical therapy notes. And I also see that these PDFs, an a different agent has already gone in and summarized these documents and pulled out the relevant information uh that'll be required to um address whether the criteria that the payer has set are met. Typically, ordinarily, if I was a member of the billing staff, I would have to sift through all these different PDF documents, uh figure out whether they satisfy these different criteria, and and summarize and and organize in that manner. But the agent has already done that for me.\n- **06:35 - 07:07 [Speaker 2]:** Also, if I scroll up, I see that the payer uh Commonwealth Care has set four criteria that they require for arthroscopic rotator cuff repair. The agent has gone in and said that three of these criteria are satisfied by the documentation that's provided. However, one of those criteria, the agent has come back and said that it needs more information. And uh that's why at the top in the case progress screen, we're able to see that the agent needs more information, and it's pulsing here waiting for that information to be provided by the human.\n- **07:07 - 07:23 [Speaker 1]:** And this is actually a great point to point out the first feature I want to highlight of Orchestrator, which is the ability to use the ontology as that shared substrate. If we scroll down to where the agent is requesting more information, it's a highly specific request.\n- **07:24 - 07:50 [Speaker 1]:** You may have worked with chat agents where it's just a text box, whereas this, instead, what the agent has done is it's created an object to be filled in with exactly the information that it needs. In this case, a document. Another example it could do is perhaps there's an existing document, but it's blurry or um it needs clarification on some strange uh anachronistic medical verbiage or something like that. And so the ontology is how you're able to encode opinion around exactly the information that should pass between the human and the agent"
+}

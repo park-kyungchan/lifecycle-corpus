@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 362,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 11558,
+    "candidatesTokenCount": 449,
+    "totalTokenCount": 12007,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3160
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 8316
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 449
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcript of the audio in the provided video segment:\n\n[03:50] at the different stages progressively through that drug development process. And so, what I want to see is these cell products are actually improving or staying high quality through the entire process, and so that will be a green process line across the entire development. And what I don't want to see is something that maybe starts out good and drops off, or something that just consistently is bad across the entire process.\n\n[04:18] If I want to look at more in-depth data, I can take a look at the the samples themselves. You can see here CART-A has a better profile than CART-B. There's an AI analyst that tells you which products, which manufacturing workflows are better, and you can have that assist you to develop reports, as well.\n\n[04:38] So, let's go back to the slides.\n\n[04:43] So, the biggest takeaway that we had in the last 8 weeks is that Foundry fundamentally changed what we thought we were building. We started with an analysis workflow, and we ended with the foundations of a SaaS platform. So, the next step is to grow this with our customers to move from internal workflows to a standard for cell therapy and immunotherapy development.\n\n[05:03] And recently, our data was accepted into a high-impact publication, and we've been shortlisted for a industry award, and we're really excited to be able to announce that in the coming months, so please stay tuned.\n\n[05:18] Here's our team. Susan Thomas is our scientific co-founder. She's a Woodruff Professor at Georgia Tech, a leader in immune cell trafficking and engineered microphysiological systems. And previously, I was the technology co-founder of IsoPlexis, a single-cell proteomics company that we took from research bench to early platform scaling to IPO and eventual acquisition.\n\n[05:43] And together with Foundry, we're taking on some of the world's most challenging diseases. Thank you."
+}

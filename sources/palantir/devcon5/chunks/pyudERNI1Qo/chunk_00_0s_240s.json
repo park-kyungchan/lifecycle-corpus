@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1198,
+    "totalTokenCount": 23119,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1198
+      }
+    ]
+  },
+  "text": "Here is the full, verbatim transcript of the provided video segment:\n\n[00:00] **Speaker 1:** We're here to talk about building agents that solve meaningful problems for your organization. To do this, we're going to talk about a few new capabilities in AIP. Let's see what this looks like in practice.  \n[00:11] **Speaker 2:** Awesome. Cool. And rather than kind of just naming off these different capabilities, what I want to show you is how, taken all together, I think these capabilities spell out a new paradigm for agentic engineering in AIP. And so, what we're actually going to do is we're going to walk up to a totally manual, human-driven process, and with the help of AIP, we're going to build up to a, kind of, complex, compounding, you know, layered, agentic system that actually, kind of, solves problems for our notional customers and gets better over time. And so, what you're seeing on the screen here is an incident inbox. So, for the sake of this demo, we can imagine that we all, kind of, work at, like, this manufacturing company, and we have these safety incidents coming in by the hundreds every week. And so, those are things like equipment failures, and near-misses on the factory floor, the assembly line. And it's the job of one of our safety officers, so to speak, to kind of take each of these incidents\u2014hundreds per week\u2014and review them, and triage them, and figure out: what is the type of incident, what is the severity of this incident, and what are our required next actions? And today, in this manual world, doing this work takes, you know, a lot of time and energy. So, for, for an example, like, here we have this incident. It's about ventilation, and some paint booth is cutting out. Um, if I'm a safety officer, and I'm trying to figure out, you know, how to triage this, I might have to review historical incidents that are in my ontology. I might have to go and read up on the, kind of, you know, regulations that I'm bound by, find relevant definitions or any decision trees that I need to read up on. Um, I might need to go and look at, like, the spec of the part that I'm working with, figure out what does maintenance look like going forward for this kind of thing. Um, I might ne- need to, kind of, look at the facility floor plan and understand where did this happen and, like, you know, do I have any internal processes I need to follow? Um, so, only then, after doing all of that research and reasoning, can I really come up with a well-informed answer for what is the type of incident, what's our severity here, and what are our required actions? So, let's take an excep- like, let's take a step back. So, our goal is, let's automate this. Let's empower our safety officers with an agent that will amplify their work, kind of, abstract away some of this tedious research, and uh let the safety officers kind of focus on the most, you know, thorny, tricky safety incidents. So, how would I do this today? Well, we're building in AIP, so I'd probably reach for one of my favorite agent building tools, like AIP Logic. Um, and so, you know, that looks something like this. I'd start setting it up, so like, input here will be an incident object. So, I'll pull that in. Um, and select it, and then I'll, you know, set up an LLM here, and I'll write out a system prompt. So, like: You are a safety incident triage agent. Come up with incident type, severity, required actions. Need to pull in my data from the ontology here, of course. So, I'll add that.  \n[02:55] **Speaker 1:** Now, hold on. This is not going to be the last time that you hear me say this, but can't AIP do this?  \n[03:00] **Speaker 2:** Well, I'm glad you asked, um, because actually, before I came up here, I ran an AIP session. Um, I dragged kind of that workshop that I was showing you earlier into AIP, and along with it came all of this context from the ontology. That's the nice thing about building in Foundry, because, you know, this workshop is linked to this, you know, incident data. Those are linked to relevant regulation, right? It has the actions that the operators are calling, um, and I gave it a simple prompt. I said: Here's my data. I've got 50 safety incidents. I've got this documentation from OSHA regulations. Um, I want to automate this process. I'm looking for the type of incident, the severity, required actions. Please build this for me. And with just that, AIP started decomposing this problem for me. It entered exploration mode and started doing the actual work that I would have had to do to make that prompt better. It's querying the ontology. It's understanding what the incidents look like. It's seeing patterns in the data, right? What kind of categories exist. Um, it's going on, it's reading on on about the, the kind of OSHA regulations we have here, and then once it has that understanding, it enters"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1021,
+    "totalTokenCount": 22944,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1021
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from the specified video segment:\n\n[03:50] see the state of the world as it went in and made those decisions.  \n[03:55] Let's zoom into our example.  \n[03:58] In code, the models and all the libraries that use them, all give you something similar. Something like this to represent the interactions that the agent has as messages in a session.  \n[04:10] We've already star-, we're already starting to see some of the trickiness here. Things like tool parameters being untyped, and outputs being more oriented around what we're showing the model than what we want to represent to be able to go out and build the interfaces that we care about. We're losing a lot of that structure that we need to be able to on-, interpret a session that an agent goes through.  \n[04:36] Working with what we have, we can render a session that looks something like this. Uh and the main part to pay attention to here is the detail of how we actually show something like tool calls.  \n[04:50] It might look something like this.  \n[04:52] But we actually want to render this UI in some sort of structured way. Maybe we want to show a table with formatted results, or we want to show something else that represents it in the way that our decision-makers think about uh think about it.  \n[05:05] This often means we have to do things like reload the data. But the data the world might have changed and we might be showing a state that is not what the agent saw when it was going and making these these decisions.  \n[05:16] And the alternative of parsing out what we see from what we're showing the model is equally messy and and unreliable.  \n[05:27] The- these challenges go beyond just building interfaces. Even though building interfaces is a critical part of actually putting your agents in production and building that trust, we also need it because we want to be able to compound over time.  \n[05:40] We want to use this structure to aggregate and understand what is and isn't working in the different sessions that we have. What are the patterns of success and failure?  \n[05:50] And how can we improve our agent over time?  \n[05:54] This is where that compounding is is key, and this is a ingredient we need to get that.  \n[06:00] In addition to all of these problems, we also have the challenge of durable execution.  \n[06:06] Agents go through all of these complex series of interactions across several states.  \n[06:12] Failures from model APIs, which are not uncommon, uh or external systems can leave an agent process in an incomplete state.  \n[06:21] Production agents need to be resilient to this type of failure. And this is doubly true with agents that can span not just minutes, but hours, days, or weeks.  \n[06:33] And when you're working against critical workflows like being able to address patient care, you can't drop these sessions on the ground. You have to be able to address them uh and make sure they work reliably.  \n[06:48] And those are only some of the challenges that we see.  \n[06:50] We also have things like security. How can we make sure that the scope of an agent is the minimum needed to complete a task to defend against the risks that you have? Or the handling of retry semantics, or concurrency, or observability and optimization of the end-to-end workflow instead of an individual session.  \n[07:09] Or things like model migration when token costs run rampant. Or when a new model comes out, deciding if it's the right tool for the task.  \n[07:18] Bringing agents to production takes a lot.  \n[07:23] Today, we're launching the Agent Stack:  \n[07:26] a set of products to help you build production agents with the lessons that we've learned built uh built-in.  \n[07:33] This is an overview of what- of what you'll see across some of the next launches.  \n[07:38] First, we need a durable execution layer.  \n[07:42] Orchestrator provides this foundation with isolation, security, and observability out of the box, and it's built to efficiently manage these executions"
+}

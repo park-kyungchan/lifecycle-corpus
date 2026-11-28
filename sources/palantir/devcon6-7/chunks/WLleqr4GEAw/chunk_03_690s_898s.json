@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 898,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 18473,
+    "candidatesTokenCount": 1009,
+    "totalTokenCount": 19482,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 13332
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 5059
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1009
+      }
+    ]
+  },
+  "text": "An accurate verbatim transcript matching the specified timeframe (11:30 to 14:58):\n\n[11:30] **Colton Rusch**: Just to show you what the prompt changes sort of looked like here. On the left side, you can see the old, unoptimized version of the AIP logic. On the right, you can see the optimized version using GPT-5 mini.  \n[11:41] The Sonnet version of the prompt had some uh some prompting, some some rules here, some some ontology context.  \n[11:47] After Evolve took a crack at optimizing this function, it came up with this much more detailed prompt that really gets into the heart of what do end users, what do experts and nurses actually care about when they're reading these utilization reviews. So, you can see this prompt goes into all sorts of detail around the tone,  \n[12:03] details to include and exclude, uh you know, all all sorts of ways of structuring these utilization reviews so it's most parseable for the end user on the other side of it. Um and so, through this iteration, we were able to get to the point where Evolve produced this vastly cheaper version. It was 68% lower compute costs.  \n[12:19] Um but at the same time, after we did this expert side-by-side review, we found that 90% of the time our expert preferred the optimized version over the unoptimized version. So, we got lower quartz- cost and better quality at the same time.  \n[12:33] That's just one form of optimization that Evolve can do, again. Uh this was prompt tweaking and model tuning and finding the right size of model for the use case.  \n[12:42] But we also threw some other kinds of optimizations at Evolve for the same utilization review workflow. I'd like to show you one of them because this is a bit different.  \n[12:50] This is a place where Evolve took a look at where we were using AI across the system. It found a place in particular, we were using GPT-4.1 in this instance. And after analyzing the ontology, the different  \n[13:03] semantic relationships we had, the c- some of the documentation that was in there about, you know, uh in in the logic, uh we were able to get Evolve to determine that maybe we didn't need AI at all.  \n[13:13] And in the course of this evolution, Evolve built out a fully deterministic TypeScript-backed function that it tested and validated with evals and then registered that function in the ontology, swapped it out conditionally within this AIP logic. And it found that 84% of the time we could totally change from using AI and using GPT to using just this deterministic piece of TypeScript.  \n[13:36] Um, and that would cut hundreds of thousands, if not millions of calls that we were making to GPT.  \n[13:42] Um, and in doing so, reduce the cost further. Um, and so, I think the main point I want I'm trying to get across here is Evolve is this engine that will spawn agents to optimize for you, but it's optimizing  \n[13:54] with regards to what your actual objectives are. It wants to maximize the value that you're producing with AI. And then sometimes that looks like swapping models, sometimes that looks like optimizing prompts.  \n[14:04] But also it could mean getting rid of AI entirely, because all of those are implementat- implementation details that sit below the real value that AI can deliver for your organizations. So,  \n[14:14] super excited by some of these results we're seeing with TGH. I think to close this out, I'd love to hand it back to David.  \n[14:19] **David Satcher**: Sure, yeah. So, I think you can see the use case very clearly here. So, we know this is an inevitability for every single hospital. They're going to have to go down this route. So, at TGH, we just want to help develop those blueprints, right? So, what you can do with this is just replace these arcane processes with AI-leveraged processes that work better, and then you can redeploy those resources to what matters most, and that's direct patient care, and then having our clinicians, our physicians really spend more time with their patients instead of all this administrative work for the teams. So, I thank you guys so much."
+}

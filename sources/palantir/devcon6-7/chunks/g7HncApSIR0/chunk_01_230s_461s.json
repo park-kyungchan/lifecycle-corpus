@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 461,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 20565,
+    "candidatesTokenCount": 935,
+    "totalTokenCount": 21500,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 14850
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 5633
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 935
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcript of the requested video segment:\n\n[03:50] and calls Claude through Foundry's LLM proxy for the interpretation and to present the data to the user.  \n[04:00] That's a supplier specific negotiation strategy, concession sequencing, leverage points, predicting counter moves generated from this company's own history and market data in 30 seconds.  \n[04:12] As this is generating it's worth emphasizing that everything you're seeing is grounded in the customer's own procurement data. The AI isn't producing generic negotiation advice. It is combining deterministic analysis with enterprise context from the ontology to generate recommendations that are specific,  \n[04:29] explainable, and actionable.  \n[04:32] The goal isn't to replace procurement professionals. It's to give them the information  \n[04:37] that they need to walk into every negotiation better prepared and with greater confidence.  \n[04:45] So here's the result.  \n[04:47] As we click through the various tabs,  \n[04:50] we can see the pieces of the data that will help the procurement professional be fully informed going into the negotiation.  \n[04:57] For example, if you look under strategy,  \n[05:00] concession plan, you will see a sequence of if then scenarios that help you understand how the supplier may react to various negotiation tactics.  \n[05:09] Let's say we have a follow-up question.  \n[05:12] For example, show me the last three deals with this supplier.  \n[05:15] The same agent can pick from nine different MCP tools that we have defined and attempt to answer the question asked using these tools.  \n[05:22] In this case, the agent has access to all of our ontology objects, so it can create a custom query based on our prompt to find the relevant data and provide an answer to our question.  \n[05:34] The interesting part is that the agent isn't following a predefined workflow here.  \n[05:38] Based on the user's questions, it reasons about which combination of tools is required, executes them, incorporates intermediate results into its context, and only then generates a response.  \n[05:49] So we can here see that we have pulled the last three contracts for the supplier.  \n[05:55] If we can go back to the slides.  \n[06:00] So a few key takeaways from our experience building in the Foundry ecosystem.  \n[06:04] Firstly, the ontology layer was truly foundational. Every downstream surface, our analysis tools, our AI agent, the frontend application, all read from one centralized semantic model, and it is this streamlined approach that enables us to easily integrate new customers with various and numerous upstream data sources both efficiently and smoothly.  \n[06:23] Secondly, with Foundry we were able to implement every level of our application stack in an integrated and seamless developer ecosystem, which was a huge win for us.  \n[06:33] And lastly, we leaned heavily on Palantir's MCP and REST surfaces configuring almost everything declaratively from a single repo. Having this AI native tooling was critical for our development workflows.  \n[06:48] As far as next steps, we are currently in the process of onboarding our production clients, starting with a major Turkish automotive manufacturer with an annual procurement budget of over 300 million annually.  \n[06:59] We are continuing to refine our infrastructure as code approach and look forward to collaborating with the product teams here at Palantir to implement some of their exciting new IaC product offerings.  \n[07:12] Procurement is a trillion dollar industry that still negotiates on instinct.  \n[07:16] We're giving it intelligence, and we're building it on Foundry. If you're ready to stop negotiating on instinct, please go to monq.io and book a session with us. Let's change the rules of your game, of the game in your favor. Thank you very much."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1362,
+    "totalTokenCount": 23285,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1362
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the designated video segment:\n\n[03:50] **David Mendoza:** Big part of why it's been successful is really focusing on developing the ontology, right?  \n[03:56] So we love it. We've developed this wonderful um AI-supported clinical summary that does utilization reviews.  \n[04:04] My physician advisors, they they're they've increased their capacity almost fivefold because of this technology.  \n[04:11] The utilization re- uh nurses have almost like increased their capacity tenfold, right?  \n[04:16] Th- So we're addicted to this. We're not going to leave this, right?  \n[04:19] So, but again, this is the warning, right? So in the prototype stage, AI is a magic. It's wonderful, right?  \n[04:27] But then when you start mass deploying it, we got the bill, right?  \n[04:31] And so this is where AIP Evolve really came in to save the day, right?  \n[04:35] So it really helped us reduce those costs by almost about 70% through different modalities.  \n[04:41] But I'm going to hand it over to Colton so he can go through the demo and talk more about this.  \n[04:45] **Colton Rusch:** Yeah. Awesome. Thank you so much.  \n[04:48] So, where I want to start, so basically to set a goal here, I want to show you what AIP Evolve looks like in product and how it's actually reducing costs without compromising quality.  \n[04:57] Um so if we swap to the demo here, I can show you where I want to start with this.  \n[05:01] Um so this is a notionalized version of where nurses and AI are collaborating on these reviews every day.  \n[05:07] Um so you can see here, it's the Utilization Management Review Hub.  \n[05:10] Um on the left, you can see the AI proposed utilization review.  \n[05:14] So this is something that a nurse would go through, they'd revise, edit, accept it, send it off.  \n[05:19] Um but then on the on the left, or sorry, on the right-hand side, you can see the corresponding patient chart.  \n[05:25] So as David was saying, at scale, these are very very expensive to produce.  \n[05:30] Um but at the same time, if we want to optimize for cost, we can't have cheaper AI at the expense of a worse clinical narrative being told, with worse evidence being selected.  \n[05:39] So it's a really really delicate balance here.  \n[05:42] Um so if we want to get into the actual tactical question of like, okay, what do we opt- optimize here? What are the levers we can pull?  \n[05:48] We have to really understand how does a review get produced in the first place.  \n[05:52] So what I'm showing you here is a utilization review's journey through the ontology as it's being manipulated by different human and AI actions.  \n[06:01] So you can see a bunch of different automations are being called. It's a mixture of deterministic and agent-backed logic here.  \n[06:08] Um and you can see as I go from left to right, as work is handed off between AI and humans, gets more and more complex.  \n[06:14] And this is just for utilization reviews.  \n[06:17] That's not the only thing that's happening at TGH. This is connected to all sorts of upstream and downstream processes, things like patient authorization, things like documentation processing.  \n[06:27] So it's really hard, as we take a look at this full end-to-end picture from kind of this perspective,  \n[06:31] it's hard to say, \"Okay, let's just zero in on one of these nodes and say, 'Okay, let's swap to from from a really expensive model to a cheaper model.'\"  \n[06:40] Because how do we know how that's going to affect the downstream decisions that are being made based on the final review result?  \n[06:47] How do we know how different variations in upstream logic are going to change how these reviews are produced, how these different models are going to perform, or whatever the optimization might be?  \n[06:56] So as David was saying, because all of this complexity is modeled in the TGH ontology,  \n[07:01] that means we can reason across this complexity and actually make intelligent optimizations.  \n[07:06] So what I want to show you next is the result after we pointed AIP Evolve at this really really complex UM review system.  \n[07:14] It came back with its deconstruction of how data was flowing through the system, places where we're using LLMs, how that varied conditionally across different branches of logic.  \n[07:23] And then it came up with its sense of what were the top optimization opportunities for us,  \n[07:28] what were the the the kind of highest leverage points where we could optimize.  \n[07:31] We took each of these and ran it through different AIP Evolve optimizations.  \n[07:36] And I'm really excited to show you some of the results for for these, and I want to start with this first one it proposed,  \n[07:41] the thing the thing it thought was the highest potential savings opportunity, which is for one of these criteria matching agents.  \n[07:47] Essentially taking some some guidelines and"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1108,
+    "totalTokenCount": 23031,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1108
+      }
+    ]
+  },
+  "text": "Below is the verbatim transcription of the provided video segment, with corresponding timestamps and speaker labels:\n\n**[11:30] Speaker 1:** ...to make it look less like AI-generated and build more trust with the user.\n\n**[11:35] Speaker 1:** So let's name the pattern. Look at the app on the screen right now. Philip, how do you know this is a AI-generated app?\n\n**[11:45] Speaker 2:** Well, first of all, the palette: indigo, pink, purple gradients everywhere, in the backgrounds, and in buttons, and even in the headers.\n\n**[11:53] Speaker 2:** Second, the glassmorphism. It is a beautiful effect, but it's been used everywhere and in on everything.\n\n**[12:01] Speaker 2:** And third, emoji. You can just tell nobody really bothered to design something with a real iconography.\n\n**[12:09] Speaker 2:** Also, the layout is not content-aware. For a data-heavy domain like this application, the agent choose a very low information density layout, which doesn't match the current use case.\n\n**[12:22] Speaker 1:** Thank you. Very good observation.\n\n**[12:25] Speaker 1:** Now you might say, those are very obvious, and it's easy to spot and also easy to fix. And I think you are totally right. With a little clean up, or maybe you use a better model, it can look fine, in a neat and clean app.\n\n**[12:39] Speaker 1:** However, here is where it actually breaks. If you're managing a team that is more than one people, or if you're managing more than one product, and then it gets messy very quickly. If everyone is vibe coding with no shared guardrails, you get inconsistency.\n\n**[12:56] Speaker 1:** Each one app on its own can look totally fine here, but the problem shows up when you zoom out across 10 apps or 20 apps, and none of them agree with each other.\n\n**[13:07] Speaker 1:** For example, your primary color may shift from product to product.\n\n**[13:12] Speaker 1:** Some nav bar is on the top, some is on the side. Users now have to relearn your interface every single time they open a different tool, and the learning curve just goes straight up.\n\n**[13:23] Speaker 1:** And underneath that, it's worse for us. We end up with the same table component built five different times by five different people, and also each with slightly different behavior, which means five times the maintenance, five times the bugs, and a codebase that is getting harder and harder to maintain over time.\n\n**[13:43] Speaker 1:** So, how do we fix this without killing the speed that made vibe coding great in the first place?\n\n**[13:49] Speaker 1:** We're aware of this, thus, we are presenting you three different tools, all designed to work with the agent, not against it.\n\n**[13:58] Speaker 1:** One: shared OSDK components library. Earlier this year, we started pulling together the components we saw repeating across our products over and over.\n\n**[14:08] Speaker 1:** We have object table, we have filter list, we have the viewer that handle multiple different file types, we have action forms. And instead of agent reinventing those components from scratch, they are just there.\n\n**[14:21] Speaker 1:** They're also themable. As you can see, I'm pulling together the DevCon theme. And also, they knows about your ontology, and also, they're already battle-tested.\n\n**[14:32] Speaker 1:** Two: design.md. You may wonder, what is a design.md? Here is an example. A design.md is a Markdown file that encodes your actual design opinion.\n\n**[14:42] Speaker 1:** It encodes your typography choices, your spacing, your color, your branding, in a format that the agent can read.\n\n**[14:51] Speaker 1:** And also, we now support getting a design.md directly in the OSDK components library Storybook. You can literally just modify the colors and export one directly.\n\n**[15:03] Speaker 1:** And three: agent skills. Those are reusable little package of processes that are workflow uh uh agent can actually reuse whenever it needs it, and instead of always improvising it every time.\n\n**[15:17] Speaker 1:** Here is an example of the front-end develop skill.\n\n**[15:22] Speaker 1:** And currently, we have a lot of opinionated design skill for you to start with. You can also create a skill as a Foundry resource, and"
+}

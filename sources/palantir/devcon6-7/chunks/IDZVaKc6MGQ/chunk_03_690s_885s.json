@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 885,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 17371,
+    "candidatesTokenCount": 1022,
+    "totalTokenCount": 18393,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4749
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 12540
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1022
+      }
+    ]
+  },
+  "text": "Here's a verbatim transcription of the provided video section, along with the corresponding timestamps and identified speakers:\n\n[11:30] **Speaker 1:** Interface and starts doing work.  \n[11:32] **Speaker 1:** Driving agents, triggering actions,  \n[11:35] **Speaker 1:** writing back to the systems that run your business.  \n[11:38] **Speaker 1:** Under one governance model, and without your data ever leaving your control.  \n[11:43] **Speaker 1:** And plugging Nemotron in  \n[11:46] **Speaker 1:** via Apollo is just another deployment.  \n[11:49] **Speaker 1:** It arrives to Apollo, registers in AIP as a, as a governed model. It's instantly available to every workflow that's already built on your Ontology.  \n[11:59] **Speaker 1:** That capability becomes a differentiation pillar differentiating pillar for your business.  \n[12:03] **Speaker 1:** The expertise expertise you encode compounds as your alpha in your Ontology.  \n[12:12] **Speaker 1:** Over to Tim  \n[12:13] **Speaker 1:** to do the demo, to start the demo.  \n[12:17] **Tim:** So, we're going to start here on the NGC Catalog and go down to the NVIDIA NIMs. And basically what this will do is bring up the page with all of our NVIDIA NIMs. I'm going to go ahead and go over to Nemotron-3-Ultra.  \n[12:30] **Tim:** And then we'll go ahead and showcase how to push this over. And so, this is the uh Release Importer we built as part of this demo. We can basically push the entire container image over to Apollo for scanning, or we can just reference uh the container image on NGC. We can also ship as a module or as an individual product. I'm just going to list all the default config that we're going to send over as part of this product into Apollo.  \n[12:56] **Tim:** And I'll scroll down here and show the Helm values, and then go ahead and hit start pushing this uh container image over into Apollo. And so, what we did there is basically ship just the container image, and I'm going to be pulling the weights directly from NGC on the individual spoke that Apollo will push uh Nemotron-3-Ultra to once it goes through the release pipeline. So, I'm going to head uh to open an Apollo hub.  \n[13:22] **Tim:** I'll switch tabs here. And as you can see, there we have Nemotron-3-Ultra.  \n[13:33] **Speaker 1:** And now, as we can tell, Nemotron-3-Ultra is already running in this environment. By the way, this environment is locked down, egress only,  \n[13:40] **Speaker 1:** which means that we can't really hit Nemotron from the outside.  \n[13:45] **Speaker 1:** To put it to work, we just need to deploy the AIP proxy. That's a standard Apollo module. A few clicks here in the UI or one command from the Apollo CLI, and then Nemotron-3-Ultra shows in Foundry and it's registered in AIP.  \n[13:58] **Speaker 1:** Um, it's actually  \n[14:00] **Speaker 1:** by registering it in AIP, it inherits the same access controls as the first class citizen in AIP, token budgets and so on.  \n[14:07] **Speaker 1:** And then here in AIP Logic, which is Foundry's uh point-and-click agent builder,  \n[14:12] **Speaker 1:** we can um take it for its for a spin. It's ready immediately. A sovereign, NVIDIA-powered model ready to create and capture alpha.  \n[14:20] **Speaker 1:** So, what we're demonstrating here is  \n[14:24] **Speaker 1:** a principle on one model, one environment, one workflow, but Apollo actually scales this to every model kept current across  \n[14:31] **Speaker 1:** every environment you run, powering thousands of agents against your real operations.  \n[14:36] **Speaker 1:** Um, thank you, and we can open it now for questions."
+}

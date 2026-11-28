@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 902,
+    "totalTokenCount": 22825,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 902
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcript of the provided video segment:\n\n[03:50] **Jinsoo:** Data offline. Now, let's create something.\n\n[03:57] **Jinsoo:** Let's say we found damage on the critical part of ship's engine. That's exactly the kind of issue we need to record before handlin- vessel over to the customer. I will add the comment here. And some of fields in this form are connected to the other Ontology object. For example, the list of the available inspectors. We can configure those related object types to download to the device too. So, the information we need is available when we are offline.\n\n[04:30] **Jinsoo:** I'll save this on the device. The update is recorded in embedded Ontology even though we don't have a connection right now. Now let's say we are back somewhere with internet access.\n\n[04:46] **Jinsoo:** I will reconnect and sync. The changes we made offline are sent back to Foundry, and we also download any relevant Ontology updates that happened while we were disconnected. The app itself is installed directly on the device as a Progressive Web App, so users can open it like any other app and use both app and its local Ontology data offline.\n\n[05:14] **Jinsoo:** That gave us an offline capable workflows, but it still requires a lot of manual input. Finding the right values from the long list can be tedious, especially on mobile device. On top of that, sea trials are demanding. Comments are often brief and lack context. Translating, summarizing, and turning them into useful data takes extra work. And because we are in an offline environment, we are still missing one important part of the Foundry, AIP. That's where edge AI comes in. I will hand it over to Greg.\n\n[05:55] **Greg:** Great. Thanks Jinsoo. So, we've seen how the app can read and update the Ontology without an internet connection. Now, let's try to add intelligence to the same workflow. What we've done is we've downloaded an open model from Foundry directly onto the device. In this case, we're using Gemma, which is an open model created by Google and hosted by Foundry. I'm going to go ahead, load it into the app, and use it to help us create a report.\n\n[06:23] **Greg:** So, let's say I want to create a new report on the same issue that I found using these on-device AI features. I also want to use the model that we've loaded on the device to translate and summarize the issue, and I also want it to help me assign the issue to the right ship part and responsible party. So, first I'm going to make sure that the device has the model loaded. What we've already downloaded is the on-device model from Foundry, so all I need to do is load it in the app. Because the app works offline, uh our OSDK app is built to store the model weights directly on the device. So what we're doing is we're loading the already downloaded model into the device, and we see that WebGPU is available on our device, uh which is our common substrate for running these uh models.\n\n[07:07] **Greg:** So now, I'm going to um go ahead and create the same report that we did earlier, but with the assistance of voice transcription. So, I'm going to say a report that uh com- may commonly happen uh on the ship during a sea trial.\n\n[07:23] **Greg:** \"The flame sensor tripped unexpectedly in the engine room when switching auxiliary boiler to heavy fuel oil. This is an installation error that can be resolved by replacing the module.\"\n\n[07:34] **Greg:** So, this is actually sending the audio that we just took to the model, and it's going to give me two things. The first thing is is it's going to give me a transcription of what I've said, which looks pretty accurate. But more importantly, it's going to give me a selection of the form that Jinsoo filled out"
+}

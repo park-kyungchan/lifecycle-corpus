@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1374,
+    "totalTokenCount": 23297,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1374
+      }
+    ]
+  },
+  "text": "Here is a complete, verbatim transcription of the provided video segment:\n\n[07:40] rapid prototyping flows.  \n[07:42] And finally, we shipped SQL functions, which allow you to define functions on top of your ontology in SQL,  \n[07:49] providing a new and incredibly easy way to build with ontology.  \n[07:54] I have a short demo that runs you through the suite of features.  \n[07:59] Um, so, as you would expect, we're able to run some queries here,  \n[08:02] which look at data sets in our platform.  \n[08:05] We can load up a worksheet that has some saved analysis and run through these queries.  \n[08:11] As I said, these worksheets are compass resources, so they can be shared between you and your colleagues.  \n[08:16] We can then take advantage of an all-new feature,  \n[08:19] the ability to run a CREATE TABLE statement  \n[08:21] and materialize the results of a query.  \n[08:24] This was never possible in an interactive interface like this before.  \n[08:28] But you'll see that, under the hood, it still just runs a build, meaning it's fully integrated with our orchestration and governance.  \n[08:34] And things like data lineage work exactly as you would expect.  \n[08:38] In the video, I go on to take an object type,  \n[08:41] uh sorry, build an object type off of the table that I just created.  \n[08:44] The reason I'm doing this is so I can show off some of the ontology SQL functionalities,  \n[08:48] but I've sped it up here for convenience.  \n[08:51] I wanted to keep the whole video, uh, without any breaks, though,  \n[08:55] um, just so I could show you how easy it is to go from  \n[08:58] analyzing datasets,  \n[08:59] transforming your data into the shape to ingest into ontology,  \n[09:03] bringing it through to the ontology,  \n[09:05] and then going on into the app-building, AI, and, and, ultimately, value creation layer of the platform.  \n[09:12] So, you can see, from Ontology Manager, we have the same SQL Console interface,  \n[09:16] only this time, we have ontology resources in our Explorer.  \n[09:20] I can, once again, run interactive queries on top of this.  \n[09:23] You can see here that I do a basic filter just to get a single row from the object type.  \n[09:29] And then, when I'm happy with my analysis, I can save it in a worksheet.  \n[09:34] There's actually two states of the worksheets.  \n[09:36] There's a draft state, which is private and auto-saves and allows you to iterate on some analysis.  \n[09:41] And then, when you're happy with it, you can save it as a fully-fledged file.  \n[09:45] Once saved, we can publish a function.  \n[09:47] And it literally takes one click, a few fields, and you're ready to go.  \n[09:52] This function can then be used from workshops, actions, whatever you want.  \n[09:57] I think that this is particularly exciting  \n[09:59] as it's one of the fastest ways to get through to that app-building layer of the platform.  \n[10:07] So, hopefully, based on what you've seen, you're excited.  \n[10:10] But I want to tell you that we're far from done.  \n[10:14] As I said, we want to make SQL a fundamental building block in the platform  \n[10:19] that allows you to leverage the full AIP ecosystem.  \n[10:23] As such, we have many more integrations to build.  \n[10:28] Firstly, we want to build a Workshop integration to allow you to leverage SQL queries and SQL analysis from AIP applications.  \n[10:35] We want to add support for SQL object sets so that you can maintain the semantic layer of the ontology  \n[10:41] on top of the output of your queries.  \n[10:44] We want to allow you to embed these analysis in reports  \n[10:47] so that you can create artifacts that are more meaningful than the raw data alone.  \n[10:51] We want to allow you to store procedures so that you can modularize pieces of logics  \n[10:56] and, and reuse them in multiple places.  \n[10:58] We want SQL enterprise pipelining capabilities  \n[11:01] to allow you to take these analyses and scale them into something produ- for production workflows.  \n[11:07] And, finally, we want integrations in our data catalog to give you a new way of exploring your data.  \n[11:16] The next thing I wanted to talk about was federated compute.  \n[11:21] I really like this diagram, as I think it's a good representation of how a lot of Palantirians think about AIP.  \n[11:29] At the top layer, we have the ontology,  \n[11:32] which forms the foundation of our value and decision-making layer.  \n[11:37] That's what's powering agents, automations, and ap-"
+}

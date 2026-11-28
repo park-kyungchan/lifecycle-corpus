@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1019,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 8553,
+    "candidatesTokenCount": 500,
+    "totalTokenCount": 9053,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 6138
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2332
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 500
+      }
+    ]
+  },
+  "text": "Here is the accurate verbatim transcription of the provided video segment:\n\n[15:20] **Speaker:** logic in the front end that just tries to run all of these.  \n[15:23] I unassign the nurse, I unassign the room prep, but then the call I make to unassign doctor fails. Maybe they had a bug in their code, maybe there was even just a network blip.  \n[15:32] But now I'm in a weird state.  \n[15:35] I built an application that told the user they were canceling their appointment, but I still have a doctor assigned to an appointment that doesn't even exist.  \n[15:43] This is why we built transactions.  \n[15:45] As an engineer, it's incredibly important for me to know that all of these actions succeeded, or if any of them fail, they all fail.  \n[15:53] I either cancel the appointment, or I didn't.  \n[15:57] So in the case that one of them fails, because they're running in a transaction, all of those changes get canceled, and none of them were ever written to the ontology.  \n[16:05] We believe, for many of the developers here, this is a familiar, but obviously powerful tool for you to develop with.  \n[16:13] 'Kay, we've talked about a lot. Let's summarize.  \n[16:16] We built some agentic workflows that were fully leveraging the power of an existing ontology. Specifically, they use voice agents and live audio, and they were able to perform what-if analysis and operations in that persisted sandbox we call scenarios.  \n[16:30] We provided new guardrails like object security policies and transactions to make sure that those agents operated in a secure and predictable way.  \n[16:39] Some of these features are still actively in development, but we made them all available to you in some form on your DevCon stack.  \n[16:46] Please try them out during the hackathon, and reach out to the two of us if you have any questions.  \n[16:51] Thanks."
+}

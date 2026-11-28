@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 630,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 15089,
+    "candidatesTokenCount": 772,
+    "totalTokenCount": 15861,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4117
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 10890
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 772
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the provided video segment (07:40 - 10:30):\n\n[07:40] **Speaker 1:** is it's it's going to give me a transcription of what I've said, which looks pretty accurate. But more importantly, it's going to give me a selection of the form that Jinsoo filled out based off of its inference of the available static and ontology-based selections available to it.  \n[07:57] So this looks good to me. I'm going to go ahead and hit apply.  \n[08:02] Now I didn't give the form all the information that it needed, so I'm going to go ahead and fill out the rest of this form.  \n[08:11] Great.  \n[08:14] Now, as I approach the end of the form,  \n[08:17] um  \n[08:19] I'm met with one interesting piece where we need the the on-device AI model to give us a a descriptive title and additional comment of the the the issue that we've described. So I'm going to go ahead and generate that as well. And this is useful because in many cases, we need a common description of what happened.  \n[08:39] Great. So this looks good is as well. I'm going to go ahead and apply that.  \n[08:44] And this looks like it's all done. So I'm going to go and issue that comment in the same way that Jinsoo has earlier.  \n[08:52] Great.  \n[08:54] So  \n[08:55] I think we can switch back to the slides.  \n[08:58] Our device runs an open weight Gemma model directly in the browser and our device downloads the model weights directly from Foundry, saves it to the device itself, and loads the model into the browser memory when needed.  \n[09:10] We've packaged this behavior into a Foundry artifact, we call it Mimesis, which allows any Foundry OSDK app to do the same, and we're making Mimesis available to all attendees at DevCon today. If you're interested in using it, feel free to find Jinsoo or myself after the session.  \n[09:28] So, with Mimesis, we're able to extend the embedded ontology even further with edge intelligence. You don't just have to run an LLM, either. Mimesis supports all open transformer-based models small enough to run on your device. So you can run anything from classifiers to document extraction directly on your device, as well.  \n[09:49] So you may notice that a couple of DevCons ago we were demonstrating the early versions of embedded ontology, but now we can put these workflows into the field seamlessly with the new infrastructure that we at Palantir have built.  \n[10:02] **Speaker 2:** And with this application, we brought two different pieces together. Our device's intelligence can work directly with the ontology, even when it's offline. That brings the semantic understanding of our business right to the edge, in the hands of each factory  \n[10:19] or workers at HD Hyundai.  \n[10:22] Thank you.  \n[10:23] **Speaker 1:** Yeah, thank you."
+}

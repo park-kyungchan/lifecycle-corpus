@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1013,
+    "totalTokenCount": 22934,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1013
+      }
+    ]
+  },
+  "text": "[00:00] [Speaker 1]: Hello, everybody. Thanks for joining us. [00:02] Today, we're going to be talking about design patterns [00:04] for human-agent collaboration. [00:07] I'm Emmeline, this is Lida and Philip. [00:09] We're product designers at Palantir [00:11] who have worked on designing agentic apps [00:14] for both our internal products and for businesses. [00:17] We've worked a lot with different customers [00:20] and different use cases and have found really interesting [00:23] design challenges designing for the AI landscape. [00:26] For the last few years, [00:28] AI design patterns have been changing really fast. [00:30] As agents become more and more powerful, [00:32] everyone in this room is now dealing with the [00:35] so many new design challenges designing for agents. [00:38] We all remember designing for our users, using like human [00:41] like computer interaction principles, [00:43] but now we have to do human-computer-agent principles [00:46] um who work now at 10 times the velocity [00:48] of our human designers. [00:51] So, today, [00:52] we'll talk about what's changed designing in the age of AI, [00:55] common UX mistakes that we've seen in the field, [00:58] and fun bonus tips for how to make your AI apps [01:01] not look like slop. [01:03] Cool. So, take the humble chat bot interface today. [01:06] This is the interface that most of us are very comfortable, [01:09] familiar interacting with AI today. [01:13] But [01:14] as you've seen all these really cool keynotes with agent engine, [01:16] orchestrator, durable functions, all these things, [01:19] we're now dealing with [01:21] designing UI complexity of agents spawning other agents, [01:24] working alongside our users, [01:27] which means our whole interface paradigms about to change. [01:31] So, as builders and designers in this room, [01:34] our job is to help our users get familiar [01:37] with this rapidly changing technology [01:39] both for interactive agents and long-running agents. [01:42] We're going to talk about a couple of UX mistakes [01:44] we've seen in the field that builders [01:46] and ourselves have made and UX patterns [01:48] that we have found to improve [01:51] making human-agent interaction a bit more legible. [01:54] Now, a lot of these UX mistakes we'll see are [01:56] maybe small, kind of obvious in isolation, [02:00] but as we've heard all throughout today, [02:02] designing in this age of AI is all about trust. [02:04] And a lot of about UX principles is about building trust [02:07] for users to make sure they feel like [02:09] we're understanding their workflows and how agents will work [02:11] alongside them. [02:13] So, [02:14] first mistake number one, [02:16] a lot of users don't actually understand [02:18] how agents get to a decision. [02:20] We're going to talk about this UI [02:22] where a designer worked with a health agency [02:25] and the builders had built a bunch of logic functions [02:28] to generate outbreak investigations. [02:30] And this helped users monitor [02:32] and make decisions about potential outbreaks. [02:35] So, looking at this UI, [02:37] a few things feel a little off. [02:39] What are your thoughts?"
+}

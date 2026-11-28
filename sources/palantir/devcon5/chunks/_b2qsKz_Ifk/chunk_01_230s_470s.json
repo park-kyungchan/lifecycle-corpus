@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1460,
+    "totalTokenCount": 23383,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1460
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken content from the video segment:\n\n[03:50] **Speaker 1:** is the virtual twin of what really exists out in the world.  \n[03:54] By structuring your data and your ontology to capture all of this semantic information,  \n[03:58] uh with objects that make sense, links that make sense,  \n[04:03] um you're going to find it much more intuitive to use, and also your agents are going to find it much more intuitive to use.  \n[04:09] Um.  \n[04:11] Next we have uh \"Don't Repeat Yourself\", using the Rule of Three, which is to say: if you've built the same thing three times,  \n[04:18] you should probably try to refactor and capture that  \n[04:22] common workflow or that common data.  \n[04:25] Um again, this is going to help both you to navigate your ontology and your agents to navigate your ontology.  \n[04:31] So,  \n[04:32] uh this is going to help a lot with context management rather than having to sift through 12 object types that all look more or less identical,  \n[04:39] uh but maybe are used for slightly different niches of data or like by slightly different teams at your organization.  \n[04:45] If you capture all of that into one object type or into interfaces, as we'll see later,  \n[04:50] uh you can avoid repetition and it'll be much easier for you to manage  \n[04:54] uh and figure out like what is the canonical representation of this data, what is the canonical workflow.  \n[04:58] And, again, this'll help your agents with context management.  \n[05:02] These next two are going to borrow some uh language from Java.  \n[05:06] Uh I'm a Java developer,  \n[05:09] um so, uh bear with me for a second here.  \n[05:12] We have \"Open for extension, and Closed for modification,\" typically shortened to \"Open-Closed\".  \n[05:16] What this means is that you are capturing the nuggets of your workflow  \n[05:21] um in a way that you you've kind of like locked away this like most critical, core pieces,  \n[05:27] right? That's closed for modification.  \n[05:28] No one's going to like accidentally break your core workflows.  \n[05:32] At the same time, you want that to be open for extension so that other developers in your enterprise can build off of your core data model.  \n[05:39] So, they're going to extend it with new workflows, with new types of data that fit into common interfaces, as we'll cover later.  \n[05:46] Next, we have \"Producer Extends, Consumer Super\" (PECS),  \n[05:51] um also known as \"covariance and contravariance\".  \n[05:54] Again, this is a bit of a Java term, so bear with me.  \n[05:56] But, basically, what that means is that you can have a plug-and-play ontology,  \n[06:01] which is to say, if you've designed things on interfaces,  \n[06:04] uh you can extend them and you can consume from things that  \n[06:08] uh, you know, you  \n[06:09] you can use superclasses to uh consume them as well.  \n[06:14] You'll also see a couple of books down here that I would recommend on the topic overall.  \n[06:18] And, for all of the software developers, what you're probably realizing is that these four ontology design principles that I've just laid out  \n[06:26] are, in fact, software design principles.  \n[06:28] This is really one of the key insights you should take away.  \n[06:30] The ontology is effectively the software that's powering your organization.  \n[06:35] Because of this,  \n[06:36] uh we can  \n[06:38] uh borrow lessons from the long history of programming language research, software engineering research.  \n[06:43] Uh I've read actually some really exciting papers about it,  \n[06:46] and those are the types of uh open source projects and places that we see this, you know, not just in Palantir's ontology, but elsewhere in the world,  \n[06:54] and we can draw lessons from uh all of this open-source intelligence, everything else that people have been trying.  \n[07:00] In summary,  \n[07:02] uh over the time and battle testing of all of our various deployments, all of our various enterprises across government, across commercial, across lots of different regions of the world,  \n[07:12] these are the four principles that I wanted to focus on today.  \n[07:15] Um they've been,  \n[07:17] as I said,  \n[07:17] uh proven themselves over time, they've been battle-tested,  \n[07:20] and they're the principles that we've found the most success with when designing the most functional ontologies in the world.  \n[07:26] I wanted to start with interfaces, which we've talked about at a couple of previous DevCons.  \n[07:31] The idea of interfaces is that you can have interface-powered workflows  \n[07:35] that then work off of any of the object types that implement those interfaces, either all together or one at a time.  \n[07:42] So, in this example here, we've got some  \n[07:44] uh interface-powered workflow that's going to be built on the building interface,  \n[07:48] and you can see that we've got restaurant"
+}

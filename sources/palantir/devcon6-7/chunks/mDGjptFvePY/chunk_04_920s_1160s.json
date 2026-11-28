@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21924,
+    "candidatesTokenCount": 1154,
+    "totalTokenCount": 23078,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1154
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the audio in the requested segment:\n\n[15:20] **Natasha Armbrust:** ...agent session  \n[15:21] instead of before,  \n[15:23] which is just printing them to the LLM,  \n[15:26] I now have them as  \n[15:27] strongly typed state, so I can render them properly on  \n[15:31] on the front end, instead of just regex parsing them on the front end.  \n[15:37] And you can see in in in the demo one, if we go to Aisha, her lab results are  \n[15:43] are stored as, basically, uh a a blob.  \n[15:49] So, the last thing I want to show is one of the additional requirements that we had, which is our agent needs to be able to handle incoming data. So if a new lab results comes in, my agent needs to be able to update to reflect that new data.  \n[16:05] And so, I'll go to our lab approval UI\u2014  \n[16:09] or sorry, lab console UI, and I'll upload a new lab result for David.  \n[16:19] And this is a a COVID  \n[16:23] positive test result.  \n[16:25] Uh you can see my hands aren't on the keys, my agent's on the left,  \n[16:28] uh the lab results on the right. Pay attention to the agent state.  \n[16:35] And I intentionally made this a a long PDF to OCR, <laughter> <chuckle> so that </laughter> </chuckle>  \n[16:40] we'd have suspense.  \n[16:47] Maybe too long. <laughter> <snicker> <chuckle> </laughter> </snicker> </chuckle>  \n[16:51] Okay, there we go.  \n[16:54] Our lab result came in, our patient reassessed and said,  \n[16:59] \"This lab result is concerning. This patient has COVID. We should not discharge this patient.\"  \n[17:04] How did that actually happen in in the agent? Well,  \n[17:09] what we did is, when we uploaded the lab result in our lab console UI,  \n[17:14] we sent an event to this agent. We sent a new lab result event.  \n[17:18] This came in  \n[17:20] to our agent as an event that I've typed here,  \n[17:24] that submit approv\u2014 sorry, new lab result event ca- came in,  \n[17:28] got handilered through our agent handler, which then in- dischar\u2014 or dispatched an invalidate discharge event,  \n[17:35] and that got handled in our context item state  \n[17:39] to set the context item state to invalidated,  \n[17:43] which rendered to our LLM that the lab dis- the discharge decision is stale, and you need to reassess,  \n[17:50] and that reran the agent loop. The LLM got more results and decided not to discharge the patient.  \n[17:57] So it wasn't that many lines of code in order to add those the complexity that we actually require for uh an agent like this that's actually discharging patients.  \n[18:13] So to recap, what I showed here today  \n[18:17] was the lower levels of our agent stack.  \n[18:19] We have an Agent SDK that makes it extremely easy to define complex agents.  \n[18:25] And we've also expressed low-level primitives with the Agent Engine to build agents of any shape.  \n[18:31] All agents built on the SDK run on top of Orchestrator, our durable infrastructure layer.  \n[18:38] So you can get all of the benefits that John mentioned.  \n[18:42] You'll be able to use a beta version of the Agent SDK at DevCon, and we have a canary session walking through how to get started.  \n[18:50] I'm really excited to see what you guys build.  \n[18:54] But as I said at the start,  \n[18:56] this is just the beginning of the agent stack.  \n[18:59] The primitives primitives powering our pro-code Agent SDK are coming to our new low-code Agent Builder.  \n[19:06] This will make it extremely easy for anyone in your organization to define complex agents.  \n[19:14] And,  \n[19:16] on top of that,  \n[19:17] we also have a new application called"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1411,
+    "totalTokenCount": 23334,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1411
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the speech in the designated video segment:\n\n[07:40] **Jinhoo Lee:** So, if we swap the vessel schedule, as you can see,  \n[07:44] so we have to recreate a completely new schedule set.  \n[07:47] So before the scenario agent existed,  \n[07:49] when this kind of change happened frequently, we focused only on speed,  \n[07:54] not on cost efficiency.  \n[07:56] This was because we are running out of time, so we wanted to get it out ASAP.  \n[07:59] But now,  \n[08:01] I'm just making a simply, to create a new scenario object,  \n[08:04] and I'm going to tell a scenario agent to rerun  \n[08:08] whole schedule sets. So let's watch it.  \n[08:10] So now I'm calling this, uh, scenario agent,  \n[08:13] and  \n[08:14] just inputting some titles,  \n[08:16] and give some  \n[08:17] small prompts of it,  \n[08:19] and if I click submit button,  \n[08:21] the scenario agent itself going to make whole schedule sets.  \n[08:31] So, agent has started. So on the right panel, you can see how the agent thinks, and you can see the pucks are, uh, creating.  \n[08:41] And the interesting thing is, we just let,  \n[08:44] we just gave the validation logic into the scenario agent. So you can see that these agents keep  \n[08:49] deleting and making again and again.  \n[08:52] So, so that it validates  \n[08:55] like, uh, finally. So do you can see, you can see that like a yellowish metric over there? That is an error.  \n[09:00] So if the error comes up,  \n[09:03] the agent remakes the puck until it fits the validation logic.  \n[09:09] So every schedule it builds is already cost-optimized, like I said, I just implemented the cost optimization logic into the scenario agent.  \n[09:23] So this is the comparison report. So case number one is before we swapped the shipping schedule, and case number two  \n[09:30] is after we swapped the shipping schedule.  \n[09:34] So  \n[09:36] all I need to do is just check it if it's right on the case two. So if I think it's valid,  \n[09:41] all I should do is just click the merge button over there. So scenario is like a really, like a safe sandbox in there.  \n[09:47] So it doesn't interfere to the main branch.  \n[09:50] So we can do whatever we want inside the scenario, and if you think it's valid, I can just merge into the main branch of it.  \n[09:56] So if I click it,  \n[09:58] and job's done.  \n[10:04] **Philipp B\u00e4rfuss:** Amazing.  \n[10:06] Let's take a step back  \n[10:08] and look at what we just saw in this demo.  \n[10:11] So first, we had an unexpected delay.  \n[10:14] One of the ships was late,  \n[10:16] and that invalidated our complete original schedule.  \n[10:18] So in the past,  \n[10:20] Jinhoo and his team would have to go and crunch a bunch of ex- Excel sheets  \n[10:24] for many hours under time pressure  \n[10:27] to try and create a new schedule.  \n[10:29] The new schedule that they would come up with probably wouldn't even be optimal, and as a result, the company is losing money.  \n[10:35] And now, as you have seen in this demo,  \n[10:38] it is incredibly easy to spin up an agent on the scenario  \n[10:42] to then try and create a schedule.  \n[10:44] The crucial thing here is that this agent can use this really tight iteration loop.  \n[10:49] It can make a change on the scenario to try it out,  \n[10:53] and then it can run all the tools of the ontology. It can run functions to evaluate the constrains- constraints of the schedule.  \n[10:59] It can run other functions to calculate costs,  \n[11:02] and then make further changes if so required.  \n[11:06] And then,  \n[11:07] once the agent concludes that the scenario is finished, or that the schedule proposal is good,  \n[11:12] it will pass it on for final human review.  \n[11:14] And then Jinhoo can open the review dashboard, look at the changes that are being proposed,  \n[11:19] and if you like them,  \n[11:21] you can merge them back into production using the merge button.  \n[11:25] Um,  \n[11:27] so this scenario agents, we've already used them to transform the operations  \n[11:31] at Hyundai Oilbank,  \n[11:33] and we have a lot more in the works.  \n[11:34] We want to use them there  \n[11:36] in order to use scenarios as a collaboration environment  \n[11:39] for the different teams"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1098,
+    "totalTokenCount": 23021,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1098
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the specified segment (03:50\u201307:50):\n\n[03:50] complicated forecasting model to help with that forecasting. SAS is a statistical analysis language, and it's run on on-premises servers in another organization with a lot of manual overhead, a lot of manual work to actually run these forecast models, do those projections, and then adjust training down the road.  \n[04:09] So our software team, as part of developing this solution, wasn't going to modernize that forecasting process, and they were able to do that. So a team of engineers, product management, and platform support,  \n[04:22] using AIFDE, as well as some of the other AI coding tools within Foundry, started small with a single file of SAS.  \n[04:30] Uh they were able to successfully convert it to a Foundry transform. With that success, they started to build up over the course of days larger and larger components of this forecasting model.  \n[04:41] Additionally, they were able to build out a knowledge base in markdown so that future iterations of the AI agents can learn from what they've operated on in the past.  \n[04:50] With the end goal, after about two weeks, was this entire forecasting model had been transformed into Foundry transforms and installed on our platform,  \n[05:00] with some testing and validation ongoing as well. We've also taken the knowledge that we've learned, that knowledge base with markdown documents and all of our lessons,  \n[05:10] transmitted that to the receiving organization so they can access and use these tools against other legacy code bases as well as continue to modernize and transform this current forecasting model. And then we can hook up our software solutions to that.  \n[05:25] What we're doing now is looking to automate and build out agentic workflows to do a lot of automation that gets you from, uh gets you basically 90% of the way there very quickly so we can get to the last mile where the hard work and expertise is done. I'll show you that now.  \n[05:44] So to start, we were talking about taking SAS code, transforming it into a set of Foundry transforms that can run on a modern cloud architecture.  \n[05:54] We're going to go through five stages. One is decomposing those files, decomposing that code base into core components that we can then use later down the line.  \n[06:03] Step two is once we've decomposed that, we look across the entire code base as well as individual files to identify different warnings, identify critical issues that need to be addressed prior to actually doing transforms.  \n[06:15] After we've identified those issues and triaged them, we can go on to reconnaissance, which is a detailed exploration of each of the files as well as the code base and the processes around that.  \n[06:25] All this information is used to go into two stages for the translation. One is decoding into pseudocode, and then taking that pseudocode and then encoding it into our target language.  \n[06:36] So we do that for two reasons. One, that pseudocode is like a universal translation layer.  \n[06:41] So for instance, if I want to transmit SAS and transform it into R, I just swap out the encoder for an R-specific encoder, and I don't have to worry about the rest of the pipeline. Everything up to that pseudocode point is still valid,  \n[06:53] and then we can, you know, adjust encoding to different languages at rapid pace.  \n[06:58] So now that we've gone through this, we'll go through each step in a little more detail.  \n[07:03] Let's start with decoding. So a little bit about SAS, if you don't know it, I will pull up a little bit of SAS code here. This is all generated, so notional data.  \n[07:12] But SAS is a procedural language, so it involves data steps where you process data, what's called proc steps or procedures where you do specific procedures,  \n[07:20] and then macros, which is like building code at run time based on variables.  \n[07:26] And you'll see some examples of this. This PROC SQL is actually how you run SQL in a SAS environment. You say PROC SQL, you run SQL statement.  \n[07:34] Down here you'll see PROC MEANS, which is actually taking, in this case, the number of records, number of missing records, minimum and maximum of these columns, right? So you run a procedure, returns results, and then you move on, right?  \n[07:46] Very, uh, listed out, and then files pass data to each other as"
+}

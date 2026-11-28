@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1318,
+    "totalTokenCount": 23241,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1318
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the audio in this video segment, along with timestamps and speaker identification:\n\n[03:50] **Speaker:** So, again, this agent's been given the guidance to go and assess different sites for this operation. Um, and it's been given a set of tools that it can optionally choose to use. It can write, um, it can do more research. Research can look like looking across different objects in your ontology, going out and hitting the web, whatever the case may be. Um, it can also, um, though, go right and execute code securely in the platform to help to inform some of the quantitative reasoning about this problem.  \n[04:15] So, for example, in this case, the agent decided to grab the coding tool, write a little script, run that on the kind of bottom right, and then we've generated a little explanation of that and, you know, a visualization for for the human planners to interact with.  \n[04:28] Now, each of these ideas in turn is, um, having that team of critique agents go and, uh, write and, you know, their critiques, hand that off to the rest of the team to go iteratively refine and improve on that.  \n[04:39] But once an idea is ready to actually move on to a full-blown plan, um, the way that Hivemind's going to do that, uh, is very similar to the last stage.  \n[04:48] Uh, we say, \"Hey, we've got an idea. It's ready to promote to a plan. Let's actually go and create the team of agents to task out to go and write different pieces of this plan.\" So, for example, again, we've got, um, one around, uh, maritime shuttle operations, one around logistics. Each of these agents is then tasked with writing their piece of the plan.  \n[05:04] So, for example, if I take one of these, uh, this is a a facet or a piece of the plan, it's gone and, um, additionally been, you know, written its output. And then again, iteratively through the kind of same process, we'll spin up a team of agents that'll go and, uh, poke holes at that, refine it, give it recommendations for improving.  \n[05:21] Again, they can use more, uh, tools if they'd like to, they can go and, um, hit different pieces of the ontology, and, um, ultimately come up with that full-blown, uh, plan, which is what you're seeing in the center of the screen here.  \n[05:31] But in Hivemind, we don't want our plans just to kind of sit on the shelf and be theoretical, uh, things. All of the, uh Everything that we've shown so far, uh, is actually this is the plan. So because the ontology has orchestrated this, every agent in the system has written their work back to the ontology. Everything you're seeing here is all the work that's happened, uh, and will be monitored kind of in real time. So everything from your initial problem, all the research that was done, all the code that was written, all the ideas that were come up with, and finally our plan that's ready to execute.  \n[06:01] And speaking of execution, uh, the way we, uh, you know, think about, uh, this. So, for example, uh, this is software that is deployed around the world for different types of military operations. And here I've asked the agent to basically say, \"Hey, go grab that Hivemind plan that we just made and turn it into something I'm ready to go and execute.\"  \n[06:17] So now every, uh, asset, every phase of the operation, uh, every different, you know, task that's been given is automatically kind of parsed out into this Gantt chart here with different objectives, phases, etc. And we're ready to actually go and, you know, do this for real, see if this works in the real world.  \n[06:33] Now, let's zoom back out, and this is Hivemind. Everything that I just showed you is, you know, built on the same primitives that you're used to: uh, AIP logic functions running on different Automate conditions, deployed through Marketplace, etc. This is a very complicated graph, so to take a step back, let's, uh uh, you know, kind of peel back the onion on some of the pieces that go into this if we could pop back to the slides.  \n[06:54] So one of the first kind of principles we found here is, um, being able to, uh, generate agents for different parts of this problem set. So if we had tried to create all tens or, you know, even hundreds of agents that have, uh, contributed to solving that problem, it would take forever, we would never get it done, and we wouldn't get it right.  \n[07:12] So what you're seeing here is, for example, at the proposal stage like I showed you, when we need to create the team that's going to go and write different pieces of this, this is a logic function that takes, uh, all the context so far, uh, in this problem set, and it goes in and says, \"Hey, create this team of agents, give them the instructions they need, give them the tools that they need, uh, give them the specific access to what they need to solve the problem, and then have them go, uh, come up with their plans and execute those.\"  \n[07:37] So all the same tooling you're used to, nothing super crazy under the under the hood. It does get, uh, quite complicated, but think of this as logic that runs on different Automate conditions as soon as objects are created, and those plans are created"
+}

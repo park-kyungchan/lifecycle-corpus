@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1246,
+    "totalTokenCount": 23169,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1246
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the provided video segment:\n\n[03:50] **Speaker 1:** of our liking. But this is a very simple example.  \n[03:56] If you've ever been in a major incident, and you've got a complex process or a complex agent,  \n[04:02] there's usually hundreds, thousands of traces on the screen. You're sweating. You don't know exactly what to look at. And the truth is, you don't just want the raw exhaust;  \n[04:12] you want the narrative that has been produced by it.  \n[04:15] And this is what we have on the right.  \n[04:17] Because AIP is producing these structured outputs, we're able to quickly tell what's happened here.  \n[04:24] In this case, we've had an Orchestrator-managed function that has been handling the creation of this delivery.  \n[04:31] We've had an action that has changed two objects in my ontology, and there have been two calls to LLMs.  \n[04:38] We can even go as far as seeing the specifics of those calls to the LLMs: the requests, the responses, and the token usage.  \n[04:47] But this isn't telling us the story. We're actually just seeing, still, some version of the raw output.  \n[04:54] What becomes interesting here is then jumping in and seeing this telemetry through multiple lenses,  \n[05:01] despite the fact that it is a single output.  \n[05:03] So to start with, I wrote this orchestrated function in AIP Logic,  \n[05:08] and I can see the raw version of this narrative in Logic in terms of the transforms I've written.  \n[05:14] Then John came on stage, and he spoke about us having this durable compute layer for Orchestrator,  \n[05:20] and here I can see the direct ledger of every event that has happened in my durable compute,  \n[05:27] and whether those tasks started, completed, and when the invocation and process completed.  \n[05:32] And then finally,  \n[05:35] introducing AIP Inspect.  \n[05:37] AIP Inspect is this data made available to your operational user.  \n[05:42] So your operational user may not need to care about the fact that this is a Logic function,  \n[05:47] but they do need to rationalize the reasoning and the decisions that an agent made.  \n[05:52] So in this case, I have a summary of this work order that was generated,  \n[05:57] and as a user, I can go in and look at this agent step,  \n[06:01] even though that this was deeply embedded in an automation that was running a Logic function, that was running an agent internally.  \n[06:10] I mentioned this is just one isolated piece of telemetry.  \n[06:15] We actually are talking about a narrative and what happened to this work order over time.  \n[06:21] And this allows me to take a step back and introduce Agent Timeline.  \n[06:26] So once we zoom out, and we look at the lifecycle  \n[06:30] of this particular work order,  \n[06:33] we see that the concept of optimization and performance has many factors.  \n[06:38] So in this narrative,  \n[06:40] this is my individual trace that represented delivery fulfillment.  \n[06:44] But 83% of the time was waiting for me to respond to a quote,  \n[06:49] uh, when a Request for Quotes was created. I'm sorry, it was early in my day.  \n[06:54] And we can even see there's a large amount of token usage,  \n[06:58] but the majority of that token usage sits in my chatbot.  \n[07:01] So an optimization here may not be  \n[07:04] just trying to take token usage out of individual agent executions or trying to create efficiencies.  \n[07:11] It may be as simple as replacing this chatbot  \n[07:13] with a form.  \n[07:15] So,  \n[07:16] I've shown a zoomed-out narrative of a single ontology object,  \n[07:20] but then once you have this agent running in the field for a long time over multiple cycles,  \n[07:26] you start to create a rich substrate of information that we can start to evolve this workflow with.  \n[07:33] I'm going to go back to this particular trace,  \n[07:37] and I'm going to pass over to Colton, who's going to talk about how we evolve these in the platform.  \n[07:41] **Speaker 2:** Awesome.  \n[07:43] So, I want to take us back to sort of the domain context that this demo is operating in. So,  \n[07:48] uh I think as Jago was saying,"
+}

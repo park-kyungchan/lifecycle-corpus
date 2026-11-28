@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1023,
+    "totalTokenCount": 22946,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1023
+      }
+    ]
+  },
+  "text": "Below is the verbatim transcription of the provided video segment, with corresponding timestamps:\n\n[11:30] **Natasha Armbrust:** these three primitives together, we actually get an extremely powerful agent loop that under the hood is a distributed state machine.  \n[11:39] So let's go back to the demo and let's fix our agent here.  \n[11:43] [silence]  \n[11:50] Okay, so I've built a second agent, this patient discharge approval agent.  \n[11:56] This looks quite similar to the agent we just saw. It has a model and system prompt, um but it also has uh some some context items that I that I mentioned before, so some custom context items,  \n[12:09] and some event handlers for those context items, and the same three tools I have before.  \n[12:16] So let's start by looking at our discharge patient tool because this is the tool we actually want to update and require a nurse approval now.  \n[12:24] So it looks quite similar to how we had it before, but instead of returning just the string literal and executing the discharge patient within the actual tool, we return this pending discharge context item.  \n[12:38] If we jump into this context item, this holds strongly typed state.  \n[12:43] So the state schema that I have is both the patient ID and this approval status.  \n[12:49] It can be pending, approved, denied, and invalidated.  \n[12:53] And when I create this context item, it gets created in the pending state.  \n[12:58] So this context item mutates it own its own state through events, and these are events that I'm I'm writing in code.  \n[13:06] And so, I can submit a discharge approval event, and this event has an approval state associated with it,  \n[13:13] and I update the context item state through returning a mutation, which is approved or denied.  \n[13:22] And you'll see that if I've approved the if the nurse has approved the uh discharge decision, and so I have this event coming in with the approval status as approved,  \n[13:32] we actually then return an effect, which is this perform discharge effect.  \n[13:37] And that effect is handled here, where we call the same discharge patient helper, which calls the action in the ontology.  \n[13:46] And so,  \n[13:47] what we've actually done is we've moved the discharge patient effect from the tool call into this context item state,  \n[13:56] which allows us to durably hold this pending state in our agent.  \n[14:01] I want to show what that actually looks like by running a new version of this agent.  \n[14:08] And if we run this  \n[14:10] agent,  \n[14:12] um we've also built a UI on top of these on top of the context items, so it doesn't look um  \n[14:21] as bad as it looked before. Oh sorry, ran it on Aisha.  \n[14:26] Run it on David Park.  \n[14:29] And we see the lab results. The lab results look good. Um there's nothing concerning, and so, our agent says that we should uh discharge this patient.  \n[14:40] I also want to show that if I refresh this page, that discharge a pa- um discharge approval state stays there.  \n[14:50] So we have this pending. It's durable.  \n[14:53] And if we look at the raw results, which we saw before, this is actually held in the agent session as this pending discharge context item,  \n[15:03] which we saw in the code.  \n[15:05] And to show how powerful context items are, it actually re- lets us render our front end to the to the nurse in um the way that you see here, where the lab results are shown in a user-friendly way  \n[15:18] because if I look at the lab results in the agent session, instead of before, which is just printing them to the LLM, I now have them as strongly typed state, so I can run"
+}

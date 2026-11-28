@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 698,
+    "totalTokenCount": 22619,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 698
+      }
+    ]
+  },
+  "text": "- **[00:00] Announcer**: Please welcome founder and CEO at Antonine, Zach Wilson.\n- **[00:13] Zach Wilson**: Hello, everyone. Thank you for your time. I'm Zach Wilson, founder and CEO of Antonine.\n- **[00:19] Zach Wilson**: Antonine focuses on accelerating deal investment and providing deal intelligence for private equity, family offices, and real estate.\n- **[00:29] Zach Wilson**: Where we land is the initial diligence of when a deal comes through the door, and you have to put together a screening and an IC memo, and the first pass of a model, we help accelerate that.\n- **[00:39] Zach Wilson**: A process that may take an analyst anywhere from 6 to 10 hours, we do in just under 10 minutes.\n- **[00:46] Zach Wilson**: Diligence is the bottleneck. You might imagine as an analyst or an associate, you have 10 deals coming in the door while working on live deal work the same time.\n- **[00:54] Zach Wilson**: At this point, LLMs have infiltrated all PE firms, so analysis itself is commoditized. Ultimately, what you really need is compounding intelligence and an understanding of a firm's actual workflows.\n- **[01:08] Zach Wilson**: Lean deal teams have limited bandwidth, and the knowledge that these employees have lives in their heads, and the AI doesn't intuitively know this stuff.\n- **[01:19] Zach Wilson**: So our motto is documents in, and decisions out in minutes. Drop in deal materials, and you'll receive a diligence screen, IC memo, and first pass of a financial model in seconds.\n- **[01:30] Zach Wilson**: Deals are screened against your firm's investment criteria, and you can interact with the platform directly via an Excel-native plugin.\n- **[01:38] Zach Wilson**: All of this exists within the ontology and creates deal objects with each pass. So every deal makes your system smarter and compounds accordingly.\n- **[01:51] Zach Wilson**: So now we'll take a look at the demo.\n- **[01:55] Zach Wilson**: So here, we'll take the place of a private equity analyst or associate, and this is an example of what our financial model might look like. You'll see on the right-hand side, we've got our Excel model plugin. So we'll go ahead and save this model as a template.\n- **[02:14] Zach Wilson**: And saving this essentially adds it to the ontology as a input directly.\n- **[02:26] Zach Wilson**: So now that that's added to the ontology, what we'll then do is move over to the SDK and upload the deal directly here.\n- **[02:35] Zach Wilson**: So this is an example of what our deal might look like. It's going to be a one- to two-page teaser. This would be provided by an investment bank for a deal that they're bringing to market."
+}

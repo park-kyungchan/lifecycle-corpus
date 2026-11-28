@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 731,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 3282,
+    "candidatesTokenCount": 250,
+    "totalTokenCount": 3532,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 890
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2310
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 250
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[11:30] **Speaker:** on the operations at Hyundai Oilbank,  \n[11:33] and we have a lot more in the works. We want to use them there  \n[11:36] in order to use scenarios as a collaboration environment  \n[11:39] for the different teams along the supply chain.  \n[11:42] We also want to use that final human decision-making process  \n[11:46] approving or not approving a scenario  \n[11:48] in order to approve the agentic reasoning.  \n[11:52] And the good news for all of you today is  \n[11:54] that we just shipped scenario agents to everyone.  \n[11:58] So please go and try them out at this DevCon.  \n[12:00] And if you have any questions, come find us afterwards, we'll be happy to help.  \n[12:04] Thank you for listening."
+}

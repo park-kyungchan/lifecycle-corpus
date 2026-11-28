@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1143,
+    "totalTokenCount": 23066,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1143
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[07:40] **Speaker 1:** anachronistic medical verbiage or something like that. And so, the ontology is how you're able to encode opinion around exactly the information that should pass between the human and the agent, and allows us to build extremely rich UIs from what behind the scenes is a non-deterministic string producing agent. And so, I I think that's a a pretty exciting capability of Orchestrator and I think we're going to fill that information in right now, right? \n\n[08:04] **Speaker 2:** Yep, exactly. So if if if you see here, the missing information that the agent is requesting is a response to this corticosteroid injection. Basically, it's asking for the injection records for this patient. Typically, as a member of the billing staff, I would have to go reach out to a different department in the hospital to retrieve those records. But for the purpose of this demo, I have the document ready to upload. \n\n[08:26] So, I'll go ahead and do that. \n\n[08:28] Once I click and I upload this document, a different agent will come in and actually summarize and extract the relevant information it needs to make that determination on whether this document will satisfy the criteria. While that agent is doing its thing, I'm going to move to a different screen to kind of dive deeper under the hood to show you how was this orchestration built? How was this agent actually constructed using AIP Logic? So, I'll go ahead and upload this document, and it'll begin parsing. Uh but in the meantime, I'll move over to the debugger, the actual logic function debugger. \n\n[08:59] Um and and here in this screen, I'm able to see live stream of exactly all the edits and all the different things that are going on behind the scenes that the logic function is thinking about to analyze this case. And I see here that it's pulsing awaiting some object condition. Um to go even further, I'm going to show you the construction of how this logic function was built. \n\n[09:18] So, I'll go back to the editor. Um how this works is first uh we're gathering a bunch of metadata, information about the patient, who is the payer for this patient, what are the what's the treatment that the patient needs, what are the requirements, what are the different criteria. But the crux of the logic happens in this for loop. What's happening here is that for each of the criteria that the payer requires for a treatment, we're making a call to the LLM. We're asking, \"Hey, for this criteria, is it approved, denied, or do you need more information based on the documentation that the hospital has curated?\" And if the LLM says that it needs more info, we enter this conditional, \n\n[09:58] where \n\n[10:00] uh where an agent action is written back to the ontology, where the agent says, \"Hey, I need more information,\" and the status of the case is updated. We also then hit this await condition that we saw in the debugger, where basically the agent is saying, \"Hey, I'm not going to proceed. I'm going to suspend execution until the extracted text from that document that was uploaded by the human is not null.\" \n\n[10:23] **Speaker 1:** And this is a great point to point out the second feature and actually the feature of Orchestrator I am most excited about, which is the ability to suspend execution on some ontological condition. \n\n[10:33] So, uh as as Vishay was saying, what we're doing here is we're suspending and that's exactly what was powering the application a moment ago where we were awaiting for further input, and that input is that the extracted text from the document is present, i.e., not null. The reason why I care about this so much is that I believe it's an incredibly flexible primitive for building that human-agent collaboration. \n\n[10:52] Normally, if you're trying to build some kind of suspension like this, you have to think about state machines, you have to think about queues, you might have to set up Kafka, you might have to do a whole bunch of complicated engineering behind the scenes. But I could just here with the await condition, I can just express what I want to happen. I want to pause until this thing becomes true. I don't have to worry about it consuming resources in the background. It's going to efficiently shut that down if it's not been fulfilled within 5 minutes. And I can exactly express what I want my agent to do, and this allows This is much more flexible than a simple text-eight-based agent that is just waiting for for you to type another message. So, I'm very excited about this um and this is the second feature of Orchestrator we're showing today. \n\n[11:32] **Speaker 2:** Great. So now if I go back to that debugger to see the live execution of the agent, I'm able to see that it got past uh that await block. And in"
+}

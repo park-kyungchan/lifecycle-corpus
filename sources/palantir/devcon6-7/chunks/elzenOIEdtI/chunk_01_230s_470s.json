@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1595,
+    "totalTokenCount": 23518,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1595
+      }
+    ]
+  },
+  "text": "Here is the exact verbatim transcription of the specified video segment:\n\n[03:50] **Speaker 1:** is going to be available to all of you at your own stacks by the end of this month.  \n[03:55] So, what's a SuperRepo?  \n[03:57] Well,  \n[03:58] the na\u00efve version of this is that it's a mono repo that lets you do all of the above.  \n[04:02] And so you can define objects in code,  \n[04:05] define all of your ontology there,  \n[04:08] but you can also import objects that exist, so you don't have to start from scratch. You can just type import of an existing object, and we'll code gen that for you  \n[04:15] in code.  \n[04:16] It also lets you you know the define functions and actions, and also the front end applications, all within the same repository.  \n[04:23] And then, you do that by also leveraging the rest of the platform. So, you get security, and resource management, and observability, and all of that for free.  \n[04:32] And in the last stages,  \n[04:34] there is no point building an application if you can't deploy it.  \n[04:37] Um so what you'll be able to do is also deployed production  \n[04:40] directly from the SuperRepo, and what we'll do is we'll go create all of those resources for you from that single mono repo.  \n[04:47] Now  \n[04:49] the the way to think about SuperRepo is that this is the way that we're defining DevX for us and the DevX strategy for the next few years.  \n[04:54] And so all of the capabilities that you've heard about this time, and possibly at future DevCons, will be part of SuperRepo.  \n[05:00] So, you'll be able to define like in the future automations and agents. You'll be able to build pipelines, anything that you can do in the platform should be defined through the SuperRepo.  \n[05:09] And  \n[05:10] and I think importantly, what SuperRepo is, is it's built on top of the ontology.  \n[05:14] So, it's not just about having a full stack framework  \n[05:18] standing on its own.  \n[05:19] It really is leveraging the rest of the platform and the rest of the ontology.  \n[05:24] So, what I mean by that concretely is let's say your team  \n[05:27] is a team of developers, you're building agents, you're building the ontology in code, your functions in code, everything in code, and you have your full code stack. We still want you to be able to publish those objects  \n[05:36] and have someone else on another team leverage the same objects, and actions, and your ontology,  \n[05:42] by building workshop applications, or automations, or  \n[05:46] maybe an analytics on that. We don't want those to be separate concepts. We want them all to be  \n[05:51] compounding on top of each other.  \n[05:53] So, le- let's  \n[05:55] maybe I'll jump to a demo to show you what that means concretely,  \n[05:58] but  \n[05:59] before I go there, maybe like very quick,  \n[06:01] and if you have any questions about any of those blocks, take a picture, ask me about it over the next two days.  \n[06:07] So, the reason I said  \n[06:09] the na\u00efve definition of SuperRepo is that it's a mono repo that lets you define your ontology as code and everything else together,  \n[06:14] is because I think it's a lot more than that.  \n[06:16] It's about the developer loop that comes with it.  \n[06:18] So, what we did is we rebuilt our entire developer stack  \n[06:22] through a local embedded ontology in Rust that runs on your machine,  \n[06:26] that you can develop against it,  \n[06:28] and that you can test, run test cases, integration tests against that as well.  \n[06:31] And I'll show you in a second what that looks like.  \n[06:34] And  \n[06:36] and and so AI agents can leverage that as well.  \n[06:40] So, you can  \n[06:41] just give an idea for a feature,  \n[06:43] start from the ontology, it can make the ontology change, see it in functions, see the front end,  \n[06:47] and then be able to test all of that using mock data  \n[06:50] all locally without having to wait for processes in between.  \n[06:53] So, that means that you don't have to wait for any external systems, or CI checks,  \n[06:57] to be able to like make a quick change, discover that you made a mistake, go back, do that change again, and do that back and forth, back and forth.  \n[07:05] And and what we're trying to do is we're building all of that with a first class, kind of like integrated,  \n[07:11] developer standard tools. So, you'll be able to host all of the SuperRepo and deploy it through first class integrations in the platform.  \n[07:18] But, let's say your team already has a GitHub setup with your own CircleCI, and you're opinionated about that,  \n[07:23] you'll also be able to do SuperRepo  \n[07:25] in there, and then publish to the platform, and still leverage everything else that comes with it.  \n[07:30] And then the last bit here is  \n[07:33] this deployment through Marketplace. We don't believe there's a pro code a good pro code developer experience without a good pro code DevOps experience.  \n[07:42] And so, we don't want you to be able to build a SuperRepo and then have to go and click UI's to do this.  \n[07:47] So, what you'll be able to do is using just a foundry deploy command"
+}

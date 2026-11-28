@@ -1,0 +1,32 @@
+{
+  "start": 1380,
+  "end": 1506,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 9013,
+    "candidatesTokenCount": 600,
+    "totalTokenCount": 9613,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2461
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 6468
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 600
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the video segment from [23:00] to [24:38]:\n\n[23:00] directly in the ontology, you have security policies with names that make sense, and which protect specific properties, or specific rows of your data.  \n[23:07] Finally, I'd like to introduce object-backed link types.  \n[23:10] It's another one of our more complex features.  \n[23:13] In this, returning to our org chart example, we have employees, and we have ventures, which is the team that they're working on.  \n[23:20] And we also have a venture staffing, which connects them.  \n[23:24] So, this venture staffing object captures some metadata about when the employee worked on a particular venture.  \n[23:29] Now, this is kind of special case because sometimes, in some workflows, you don't really care about the venture staffing. You just want to see: what are all of the teams that this person has ever worked on?  \n[23:38] For that, you want to take a link directly from the employee to the venture.  \n[23:43] And with object-backed link types, you can implement that link with the venture staffing object.  \n[23:49] On the other hand, in some workflows, you do want to step through the venture staffing object and filter based on those properties.  \n[23:54] For example, if you want to find the current venture, that's the process that you would use to do that.  \n[23:59] How do object-backed links fit into our ontology design principles?  \n[24:02] Once again, domain-driven design, our most important principle.  \n[24:06] Objects should represent semantically meaningful concepts, and the links between them should represent semantically meaningful concepts.  \n[24:12] Sometimes, the venture staffing is semantically meaningful.  \n[24:16] Sometimes, it's just a helper object, and it needs to be hidden.  \n[24:18] With object-backed link types, you can achieve both.  \n[24:21] All right, I'd like to conclude by hammering again our four ontology design principles, which is domain-driven design, don't repeat yourself, open and closed, and producer extends, consumer super.  \n[24:33] I think with that, I will close it out and take any questions.  \n[24:37] Thank you."
+}

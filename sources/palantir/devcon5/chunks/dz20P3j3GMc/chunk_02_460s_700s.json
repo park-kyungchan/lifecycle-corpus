@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1672,
+    "totalTokenCount": 23595,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1672
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the provided video segment:\n\n- **[07:40] Presenter (Laura):** confirm my appointment, but can you let let the nurse know that I need to be scheduled in OR 2?\n- **[07:46] Voice Agent:** Let me make a note of that. I'll add that to your file.\n- **[07:51] Voice Agent:** All right, your appointment is confirmed. The confirmation ID is CONS-7B711233.\n- **[07:59] Voice Agent:** Is there anything else I can help you with today?\n- **[08:02] Presenter (Laura):** No, that's all. Thank you.\n- **[08:04] Presenter (Laura):** Okay. So, a lot of things just happened. I had an OSDK application that was powered by the force of the ontology, and I used voice agents to help the nurse initiate a new schedule.\n- **[08:15] Presenter (Laura):** I've also had an administrator that has changes and approve those changes of the of the scenario and merge into production.\n- **[08:24] Presenter (Laura):** Once the we've merged those changes into production to your live data, that has triggered an outbound call.\n- **[08:29] Presenter (Laura):** I want to take a pause here and make sure that you guys heard that it tried to verify that I was Peter Patient before trying to give me any information,\n- **[08:36] Presenter (Laura):** as well as like I tried to get information about Patricia Patient, but it denied me.\n- **[08:41] Presenter (Laura):** So, keep that in mind. We'll come back later, but I'm going to pass it to Kevin to explain what just happened over here.\n- **[08:48] Presenter (Kevin):** Cool. Can we go back to slides?\n- **[08:52] Presenter (Kevin):** So, first of all, I just want to say it was awesome that Laura could build all of that in one weekend.\n- **[08:58] Presenter (Kevin):** And you might be asking yourself, how did she do it?\n- **[09:00] Presenter (Kevin):** Luckily, she had the entire power of the ontology and the existing data asset already in the platform.\n- **[09:06] Presenter (Kevin):** I want to break down what she used step-by-step.\n- **[09:09] Presenter (Kevin):** First, let's talk about how this data is secured.\n- **[09:12] Presenter (Kevin):** Object Security Policies is a new feature that allows you to define granular policies on your object types within the ontology.\n- **[09:21] Presenter (Kevin):** We want to make sure, especially with the sensitive data, the right people can only see the right things.\n- **[09:27] Presenter (Kevin):** So, let's walk through how this works.\n- **[09:29] Presenter (Kevin):** Consider our Patient object.\n- **[09:32] Presenter (Kevin):** It's the object with the most sensitive data,\n- **[09:34] Presenter (Kevin):** but it's also the thing you're going to reuse across all of your workflows.\n- **[09:38] Presenter (Kevin):** So, let's break down how we can permission it differently for the three users that Laura just discussed.\n- **[09:44] Presenter (Kevin):** First, consider the admin.\n- **[09:46] Presenter (Kevin):** Their job is to make sure that patients know when they're they're scheduled appointments are.\n- **[09:53] Presenter (Kevin):** That doesn't mean they're providing medical care. They don't need to see that medical information.\n- **[09:57] Presenter (Kevin):** They're also not doing anything related to insurance or any other information, so they also probably don't need to see sensitive things like their social security number.\n- **[10:05] Presenter (Kevin):** The nurse, on the other hand,\n- **[10:08] Presenter (Kevin):** they are the ones responsible for the care and\n- **[10:11] Presenter (Kevin):** medicine of their patients.\n- **[10:14] Presenter (Kevin):** They need to know name, phone number. They also need to know internal hospital information like their risk levels. Should I be prioritizing this patient? Do they need someone on call all the time?\n- **[10:24] Presenter (Kevin):** Also, their blood type and other things that are important to day-to-day operations.\n- **[10:29] Presenter (Kevin):** Lastly, let's consider the patient.\n- **[10:31] Presenter (Kevin):** Patient should not see anyone else's information, just their own.\n- **[10:34] Presenter (Kevin):** They should be able to see their very sensitive information because, well, you've got to make sure that's right.\n- **[10:39] Presenter (Kevin):** But on the flip side, let's say, for that risk level, that's an internal hospital detail.\n- **[10:44] Presenter (Kevin):** They're the ones prioritizing patients, and it's not something they necessarily want to expose to all of their patients.\n- **[10:50] Presenter (Kevin):** This was how we secured all of the objects that you saw within that OSDK app within Foundry.\n- **[10:56] Presenter (Kevin):** But inherently, we had to cross another boundary when we made that outbound call.\n- **[11:00] Presenter (Kevin):** Making a call to Laura's phone is an external system, so Laura is going to talk about how the security works there.\n- **[11:06] Presenter (Laura):** Perfect. So,\n- **[11:07] Presenter (Laura):** the last part you saw making me re- receiving a phone call from uh the hospital about Peter Patient schedule. In order to know that, it needed to know that I was Peter Patient. It needed to know my appointment details,\n- **[11:20] Presenter (Laura):** so kind of want to drill down of the security layers that we've built for those inbound and outbound calls.\n- **[11:25] Presenter (Laura):** The first one\n- **[11:27] Presenter (Laura):** is Network Control.\n- **[11:29] Presenter (Laura):** Perfect. You don't want to expose your voice agent to the whole internet, so we want to make sure that you have the power to determine the network configuration of your voice agent.\n- **[11:39] Presenter (Laura):** The next one"
+}

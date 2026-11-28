@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1621,
+    "totalTokenCount": 23542,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1621
+      }
+    ]
+  },
+  "text": "- **[00:00] Simon:** All right, hey everyone. I'm Simon. I work on the ontology.\n- **[00:04] Jinho Kim:** Hi, I'm Jinho Kim from HD Hyundai Oilbank.\n- **[00:08] Simon:** And today, as Anurag just said, we want to show you how we're using agents on scenarios.\n- **[00:15] Simon:** So a scenario is a safe sandbox on the ontology and that scenario we're using in order to provide that agent with an in our with an environment that it can operate in.\n- **[00:27] Simon:** And so now, Jinho, can you tell us a bit more about what challenges we are facing every day in the oil industry?\n- **[00:33] Jinho Kim:** Sure. So, let me explain about my company.\n- **[00:36] Jinho Kim:** So, HD Hyundai Oilbank runs one of the largest refinery in South Korea.\n- **[00:41] Jinho Kim:** So everyday, we process about 450 k-barrels of crude and every year, we run over 2,500 shipping schedules and over 2,300 blending schedules.\n- **[00:53] Jinho Kim:** So scheduling is not a small task for us. I would say it's the heartbeat of the plant.\n- **[00:58] Jinho Kim:** And about me, I've been here for 10 years and I've used Palantir Foundry for the last five.\n- **[01:04] Jinho Kim:** So, today we'll talk about the core system of our company.\n- **[01:09] Jinho Kim:** The product scheduling system, we call it PSS.\n- **[01:13] Jinho Kim:** So let's take gasoline as an example.\n- **[01:16] Jinho Kim:** Everyday, we blend thousands of kilo liters of it and we mix different components such as like a reformate, alkylate and any kinds of naphthas.\n- **[01:24] Jinho Kim:** And the blending ratio must be exact to fulfill the requirements of the gasoline spec.\n- **[01:30] Jinho Kim:** And this work was quite complex because\n- **[01:33] Jinho Kim:** data was scare- scattered everywhere and we planning done in Excel before we met Palantir Foundry.\n- **[01:40] Jinho Kim:** So there were a lot of in- inefficiencies.\n- **[01:43] Jinho Kim:** So we built PSS on the top of the ontology to connect everything in one place,\n- **[01:48] Jinho Kim:** faster and simpler.\n- **[01:49] Jinho Kim:** And a refinery never stops changing.\n- **[01:52] Jinho Kim:** And that's why we also needed the scenario feature to handle frequent replanning.\n- **[01:57] Jinho Kim:** Since we ontologized all data,\n- **[01:59] Jinho Kim:** so this enables us to scenario features easily.\n- **[02:03] Jinho Kim:** So let me walk you through our value chain. So this is the picture to keep in mind.\n- **[02:07] Jinho Kim:** So first, crude oil comes in\n- **[02:09] Jinho Kim:** and in the process unit, we treat it, such as we remove the sulfur or we reform it.\n- **[02:16] Jinho Kim:** So this makes semi-products, and these semi-products goes to the buffer tanks.\n- **[02:21] Jinho Kim:** And then we follow the schedule, so each of the intermediate directly goes into final product to become a final product such as gasoline, diesels, or jet fuels.\n- **[02:32] Jinho Kim:** So here's the key point:\n- **[02:33] Jinho Kim:** a refinery runs 24/7, so it almost never stops.\n- **[02:37] Jinho Kim:** So this whole chain never stops either.\n- **[02:40] Jinho Kim:** So this means when one thing changed upstreams or the downstreams, for example,\n- **[02:44] Jinho Kim:** we are running out of crude oil or the ship is late,\n- **[02:47] Jinho Kim:** we must fix the schedule right away.\n- **[02:49] Jinho Kim:** So every time this happens, we need to run what-if studies.\n- **[02:54] Jinho Kim:** So for years, we did it all in Excel files,\n- **[02:56] Jinho Kim:** but the work doesn't stay as data, and it's hard to manage,\n- **[02:59] Jinho Kim:** and it's hard to reuse.\n- **[03:01] Jinho Kim:** So in the last 6 months, we turned it into a real system, so let me show you.\n- **[03:06] Jinho Kim:** So this is the image of it. So at the top of the Gantt chart, you will see the purple pucks.\n- **[03:11] Jinho Kim:** Each one represents a vessel schedule.\n- **[03:14] Jinho Kim:** And below that, the rows break down into two types of operations:\n- **[03:18] Jinho Kim:** the white for the production and the dark purple for confirmed vessel loading by each tanks.\n- **[03:25] Jinho Kim:** The system lets schedulers build a full schedule to meet those vessel schedules.\n- **[03:31] Jinho Kim:** So this is our real scheduling Gantt chart, so first, I'll make a puck,\n- **[03:35] Jinho Kim:** the one block, one white block, and it means\n- **[03:38] Jinho Kim:** we're going to produe- produce one batch of the gasoline product.\n- **[03:42] Jinho Kim:** So the puck has made.\n- **[03:44] Jinho Kim:** And then we're we're going to go inside there, so\n- **[03:46] Jinho Kim:** so that we can see the blending module, yeah, there you go.\n- **[03:49] Jinho Kim:** So here, we built a gasoline recipe cell by cell.\n- **[03:53] Jinho Kim:** So when I click a cell, I can see the trend right away on the right-side panel.\n- **[03:56] Jinho Kim:** So if I click the quantity of it, I can see the tank inventory of the"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 766,
+    "totalTokenCount": 22689,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 766
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the speech in the specified video segment:\n\n[07:40] **Speaker 1:** have, um, a list of system prompt, user messages, assistant me- messages. These are actually typed as context items. I'll get back to that in a second here of why that's important. But, if I scroll down, we have the patient's been discharged successfully, and we've actually executed the tool call, \"discharge_patient\". And if we go up, we see that our patient's been discharged by discharge agent. Um, and, so, this is great. Our agent runs, but there's a lot that's missing in this agent. Um, one thing, this UI is terrible. Uh, we probably want, uh, a better UI on top of on top of of this agent. And we'd also want a nurse approving the agent's results. We don't want any a the patient, er sorry, the agent just discharging patients. Nobody signed off on that. Um, and to render the agent to the nurse, we also need to be able to render it in a format that is valuable for the nurse to be able to see the results that that might be relevant to the agent's decision. And, also, we need to make sure that our agent responds to any incoming decision or data coming in. So, if new lab results come in, our agent needs to be able to reflect upon that and update its decision. So, you can see the list of requirements starts to expand as we start to stress test our agents against the real world. So, what I want to do is actually talk through how we can easily add on a few lines of code to make our agent handle this type of complexity. Before we do that, though, I want to talk about the primitives that the agent engine offers, because I think it's important to understand those, to understand how we can build, um, the requirements into this agent. So, the agent engine is built is is our lower layer, and it provides the APIs for building flexible agent. If we can go back to the slides? Great. Um, so, you saw how orchestrator provided durability. On top of orchestrator, we built agent engine, which handles our agent primitives, um, and then the agent SDK on top, which makes it extremely easy to define agents, which you just saw here. You can start high with the code I showed, but you can always escape hatch down, um, to build in to build in on top of the agent engine API layer. So, what makes the SDK and APIs powerful is built on these three primitives: context items, events, and effects. So, a session an agent session is composed of context items. These are strongly typed data defined by you, the developer of the agent. Context items mutate through events, and they're actually they hold their own state, their own strongly typed state. Events return effects, which can accu- asynchronously run and dispatch new events. So, it's how the agents gets connected to the outside world. If we put these three primitives together, what we actually have is an agent loop. New events come into your agent, and these go into the event queue. Events are process processed through handlers that you define. Those handlers can return mutations and effects. Mutations update state, both context items state and session state. Effects are asynchronous, so they reach out to the real world, like a model provider API, um, and they come back as more dispatched events. And by stitching these three primitives together, we actually get an extremely powerful agent loop that under the hood is a distributed state machine. So,"
+}

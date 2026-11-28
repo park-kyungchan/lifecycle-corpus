@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 714,
+    "totalTokenCount": 22637,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 714
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the specified segment (07:40 - 11:40), including timestamps and speaker labels:\n\n**07:40 - 08:35**  \n[Speaker 1]: is not the training itself, it's curating good training data. And to do that, you need four things. Firstly, you need the inputs. So what the execute what the agent saw at execution time. You need the behavior, what the agent did. And both of those things can be accessed via telemetry data. Then you need the expected outcome, what should have happened in the business. And that is saved in the ontology, either via human feedback or via leveraging historical data. And finally, there is the judgment piece, and that itself might not be part of the training data, but it tells us which traces are trustworthy, which should be excluded, and which need to be transformed into examples of the behavior that we do want model to learn.\n\n**08:35 - 08:50**  \n[Speaker 1]: So let's now jump to a quick demo to show you how it looks in practice.\n\n**08:50 - 11:40**  \n[Speaker 1]: Okay. For the purpose of this demo, we are a furniture company, and we have an agent that triages customer refund requests. And our agent can approve, deny, ask customer for more information, or escalate to human for review. And we had this agent running in production for a while now, and we are not happy. As you can see, only less than half of all the reviewed requests was actually handled well. And we've tried everything. We've tried better prompts, different tools, larger models, but still the results are pretty underwhelming. And even if we want to, and can, always rely on the largest, newest model for every single request, this can become expensive quite quickly. So what can we do? Well, we already have this rich ontology asset here, including historical decisions, operational feedback, and the context around each request. So we can now use this data to fine-tune a model and see if that actually helps our agent perform any better. And you know, sometimes the agent actually does pretty well already. Like, in this case, we had a return request. Customer uh just preferred a different style of the chair, and they also provided uh evidence showing that the item is in unused condition, and our agent um our agent correctly searched the policies here, our return policies, analyzed this evidence, and then proceeded to approve the request. But agents do not always get it right. Like, in this case, we'll see that the agent made the same analyze evidence tool call kind of like over and over again, and we can see the questions are kind of badly generated. So it really just became confused, entered this doom loop, and then finally uh gave up and then asked a human for help. So this contrast gives me more than just right or wrong outcome. It gives me the behaviors that I want to reinforce, like in the first case, and the behaviors I want to correct, like here. And as the application developer, I built a feedback flow that is tailored to my specific use case, that lets me capture that judgment directly in the ontology. And over time, every reviewed request like this adds to this compounding ontology asset that helps me evaluate and improve"
+}

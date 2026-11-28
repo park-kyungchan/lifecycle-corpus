@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1173,
+    "totalTokenCount": 23094,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1173
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the video segment provided:\n\n[00:00] Ted: Hello, everyone. Thank you so much for joining us today. My name's Ted, and I lead the data plane along with my colleague here, Zander.  \n[00:09] Ted: And today, we're going to talk to you about data sovereignty in Foundry with the multimodal data plane.  \n[00:17] Ted: So, Palantir models sovereignty in seven layers, with data at the bottom, and the knowledge that your organization ultimately runs on at the top.  \n[00:26] Ted: I think the most important question to answer off the bat is, why does any of this matter?  \n[00:32] Ted: Well, sovereignty means ownership over the value that your organization creates.  \n[00:38] Ted: It's alpha.  \n[00:40] Ted: If the data, logic, and decisions that power that alpha are locked into an external system, then so is your advantage.  \n[00:48] Ted: Each and every one of these layers is an opportunity for you to retain control or to lose it.  \n[00:55] Ted: Today, we're going to very specifically focus on the data and compute and logic layers.  \n[01:02] Ted: These are foundational in the stack.  \n[01:04] Ted: Everything above them depends on them.  \n[01:08] Ted: You cannot be sovereign over your models or your ontology if you aren't sovereign over your data or your compute and logic.  \n[01:16] Ted: For each of these layers, we're going to dive into what sovereignty requires,  \n[01:20] Ted: how Foundry fulfills that,  \n[01:21] Ted: and then we have a couple of specific examples to show you.  \n[01:26] Ted: So, let's start with data.  \n[01:28] Ted: What does it actually take to be sovereign over your data?  \n[01:33] Ted: First, it needs to be stored in open table formats.  \n[01:38] Ted: Proprietary formats that only a single vendor can read are no good.  \n[01:42] Ted: As an extension to that, the data itself needs to be portable.  \n[01:46] Ted: It should be easy to move it elsewhere should you require to.  \n[01:51] Ted: You should be able to query existing data in place  \n[01:55] Ted: without having to do expensive copies.  \n[01:59] Ted: And finally, the data should be accessible to any tool through standard interfaces.  \n[02:06] Ted: I'm pleased to say that Foundry ticks all of the boxes.  \n[02:10] Ted: Um on the open table front, we recently made our Iceberg catalog generally available.  \n[02:16] Ted: For those of you who maybe haven't heard of Iceberg before, it's an open table specification that's supported by most query engines and most data platforms.  \n[02:26] Ted: On the portability, we allow you to store those tables in your own buckets, and you can even choose to encrypt them with your own keys.  \n[02:35] Ted: On querying existing data in place, we have virtual tables.  \n[02:40] Ted: These allow you to store pointers to data in Databricks, Snowflake, BigQuery, or cloud storage,  \n[02:48] Ted: um and and not have to make duplicates of that data in Foundry at all.  \n[02:53] Ted: This means that Foundry and MMDP can fit very seamlessly into existing data estates.  \n[03:00] Ted: Finally, on the standard interfaces front, our Iceberg catalog follows the open source REST specification, and on top of that, we also support Arrow Flight SQL.  \n[03:13] Ted: So across those four categories, Iceberg came up in three of them.  \n[03:18] Ted: And I think it's worth doing a bit of a deeper dive on what makes Iceberg so critical to data sovereignty.  \n[03:26] Zander: Thanks, Ted.  \n[03:29] Zander: So, I'm super excited to be able to say that the Iceberg catalog is now GA, and it's available to all of our users.  \n[03:35] Zander: But what is Iceberg, and why do we care about it?  \n[03:39] Zander: Apache Iceberg is an open table format that decouples the query engine from the underlying data.  \n[03:47] Zander: What that means is that you can bring your own engines, like Spark or Trino, Flink or DuckDB, or external systems, like Snowflake or Databricks, and query the same data with the same governance and underlying semantics."
+}

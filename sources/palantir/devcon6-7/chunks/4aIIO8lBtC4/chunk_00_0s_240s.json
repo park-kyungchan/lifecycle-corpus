@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 918,
+    "totalTokenCount": 22839,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 918
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the video segment:\n\n[00:00] Please welcome co-founder and CEO at Infiltrate  \n[00:04] Bio, Jon Chen.  \n[00:16] Hi,  \n[00:17] I'm Jon Chen,  \n[00:18] CEO and co-founder of Infiltrate Bio.  \n[00:20] And we're we're building a platform to optimize cell and immune therapies for solid tumors.  \n[00:27] If we could understand which immune cells actually get to tumors, we can build better therapies, select better candidates, and ultimately improve outcomes for patients.  \n[00:36] One in three people will develop cancer at some point in their lifetimes,  \n[00:40] and 90% of these will be solid tumors.  \n[00:43] Next-generation therapies have shown incredible promise in blood cancers,  \n[00:47] but solid tumors are still largely out of reach.  \n[00:50] The real challenge is getting the cells to actually reach the tumor.  \n[00:54] And so what we've done at our company is build a biomimetic platform  \n[00:58] that recreates the physiology of the tumor blood vessels  \n[01:00] and lets us watch how cells behave, how they roll, adhere,  \n[01:05] to predict  \n[01:07] the tumor infiltration potential of these cells.  \n[01:09] The catch though, is that it produces an enormous amount of unstructured data that is really difficult to to deal with.  \n[01:15] And so that's exactly why we chose to build on Foundry.  \n[01:19] Essentially, our platform, our chip, is the sensor, and Foundry is the brain.  \n[01:23] Initially, we thought we were building an analysis tool, just something to process our own data with  \n[01:28] and to help us run our experiments faster.  \n[01:31] What we didn't anticipate was how quickly we could build on Foundry and how that could take us from analysis to an actual product.  \n[01:38] And within weeks, we had brought experiment metadata,  \n[01:42] chip runs, machine learning off of our platform, quality metrics, et cetera, into one governed environment.  \n[01:47] And that really helped us change how we looked at our business model.  \n[01:50] Instead of keeping it internal, we could build a SaaS product  \n[01:53] with the security and governance  \n[01:55] that our partners expect.  \n[01:58] So,  \n[01:59] here's  \n[02:00] the the architecture.  \n[02:02] What you're looking at here is every sensor run,  \n[02:05] fed into Palantir's ontology and modeled as an object.  \n[02:08] So, each one of those nodes is a decomposed  \n[02:11] construct from  \n[02:12] the raw feed off of each individual sensor run.  \n[02:16] And that breaks down into individual cell tracks,  \n[02:19] and we recompose that  \n[02:22] where each cell track then becomes its own object and assembles  \n[02:26] back into each full  \n[02:27] sample run.  \n[02:28] And together that structure  \n[02:30] essentially forms a digital a digital twin.  \n[02:33] And our AI machine learning models built on Foundry turn that raw data into measurable attributes.  \n[02:40] [Silence]"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21924,
+    "candidatesTokenCount": 1041,
+    "totalTokenCount": 22965,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1041
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the designated video segment:\n\n[15:20] One of the most powerful features of Gotham is that every property can have multiple values. Could be coming from different data sources, could have different securities, could just be something that's been updated over time. So, for example, if you look at a person object and they have an address, everyone moves around, every person is going to have multiple addresses over time, so you're going to be capturing that history of the address property by just, basically capturing it as a list. And the metadata about when they lived at each address is going to be metadata fields on the address struct.\n\n[15:53] So, what we're doing with reducers is we're pulling from that list of different addresses. In this case, we've said it as like, we're going to pull the most recent, the struct which has the most recent last-modified-on metadata property and basically bubble that one to the top. And what that means is that in many of our UIs, you'll see just that one address, right? That's the one that you want to focus on. And if you hover on it, or in some UIs there's like a expand or like a show more type of button, you'll see the rest of the addresses. You can search across all of them, but when you don't need to think about the full history, you just get to look at the single one.\n\n[16:32] A similar concept applies for struct main fields. In this case, we've got a geolocation, and the main field is just going to be that single geopoint property. But we also want to capture metadata like when it was created, who created it, and so on. And so what we've defined here is that we've defined the value, which is the geopoint property, as the only struct main field. So, we can actually use this property, even though it's a struct, we can use it as if it was just a geopoint, right? We can use it in all of our geopoint workflows. It will show up as just a geopoint in the UI, and again, on hover, or if you need to, you can look through the additional metadata fields to to see that additional information.\n\n[17:12] Bringing this back, again, to our ontology design principles: How do structs, reducers, and struct main fields fit into those? First, we have domain-driven design. Objects should represent semantically meaningful concepts, and this is perfect to do with structs. You don't have to separate each of the fields of the struct into different properties, right? This is a more semantic way to capture that data. And again, don't repeat yourself. Structs can also help capture the most important metadata in the most proximate location, which is associated with the rest of those properties. Otherwise, you might have to go pile those metadata fields onto a sidecar object or onto some other hidden properties.\n\n[17:50] Okay, next I want to talk about derived properties. This is a very powerful feature. In this example here, we've got basically an org chart. So, we've got my object up there: Landon Carter, group lead, right? Team Ontology. But we want to add some additional fields, right? \"Peeps\" is basically our internal term for like people that report to me. So let's say, in this example, I have three peeps, and their peep names are 1, 2, and 3, right? I could capture that data by adding additional properties to the worker object to just write them there. That would be called denormalizing the data. I'm copying it around so that it's very useful to use in place. However, that can make the data very brittle, right? If one of my peeps decides to update their name, if I get a new peep, that data is already represented in the rest of the ontology through the links and the linked objects. With derived properties, I can leave my data in a normalized format, which is to say, I leave all of the data where it normally would live, and I can define the semantic business logic around how I would infer those property values. So, in this case, I've got my peep names, is I'm going to search around to my peep objects, and then I'm going to collect a list of the worker name property, so that's the names of all of my peeps. For the peep count, I'm just going to count the number of linked worker objects where I have a lead peep relationship with them, right? So, we're defining the business logic in our ontology to capture that in a very useful and productive way.\n\n[19:15] Again, hammering home our ontology design principles, this is"
+}

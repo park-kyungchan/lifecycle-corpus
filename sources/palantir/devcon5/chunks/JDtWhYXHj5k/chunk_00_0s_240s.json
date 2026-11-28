@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1199,
+    "totalTokenCount": 23120,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1199
+      }
+    ]
+  },
+  "text": "The following is a verbatim transcription of the provided video segment:\n\n[00:00] Hello, and welcome everyone to our second product launch session. This one is going to be on enterprise automation, and we're very excited to announce a brand new product capability called Orchestrator. We're also going to be showing some new features around observability and object set watcher, which allows you to build live reloading, OSDK, and workshop applications. [00:18] I'm Matt Hawes, one of the AIP development team leads, and this is Vishesh. [00:22] Hey, I'm Vishesh. I'm a forward-deployed engineer. [00:24] So, let's chat a little bit about what we're going to cover today. First, I'll give an overview of the workflow we plan to show. This workflow is going to be used to kind of, uh, give a reason why we need some of these features that we're building. I'll, I'll talk about why we need those features, what it takes. I'll then introduce the features before we then move to a demonstration, and then I'll try and leave some questions, uh, some time at the end for any questions. [00:46] So, what's the demo? The demo today we're going to show is a medical payer pre-authorization workflow. Probably most Americans here are familiar with this, but for British people and other international folks who are maybe not familiar, the way it works in the US, if you need to get a medical procedure, is you go to a hospital and you say, uh, you might have some tests, etc., and then somebody in the medical billing department has to determine what's your insurer, who should pay for this, auto, Medicare, Medicaid, private health insurance. And for each insurer, there are different criteria saying whether or not the person, uh, is able to get this procedure due to medical necessity. [01:18] This is a pretty human-driven process. The human in the billing department has to go through all of this, and then once they've collected together your clinical notes, they will either call up or send an email to the insurance company to get a pre-approval for the procedure. You should watch out later today, we're going to show a very cool demo about how we can do voice agent automation for that part of the workflow. Today, we're going to be showing it via, via the email process. [01:40] I've demonstrated this here as if it's a pretty linear process, but, in reality, it's a many-fibrillated process with lots of different decision points, uh, you have to actually have someone making a determination, and that's why we need AI here, right? We need to make a determination, uh, based on the information available. It can't just be, kind of, a rote deterministic process. [02:02] So, this is what we're seeking to automate. The other thing I want to highlight is that this is just one workflow within a much wider corpus of interconnected workflows across the entirety of the business, and it's necessary to have those different workflows, those different automations, either humans or agents in those organizations, communicating with one another, and we're going to see that in the demonstration. [02:24] So, given that that's the goal, what does it take to achieve this goal of enterprise automation? Well, from what I've seen, from working with you guys, from, from our customers, it takes two main themes. The first thing is human-agent collaboration. If you imagine a payer authorization workflow, there's some things that AI is just not going to be able to do, probably never going to be able to do. It can't give you a CT scan. It's not going to be able to pick up a document, uh, read the notes, and type them in and clarify. [02:51] We're going to need some kind of human-agent collaboration, and because we need that collaboration, we need a shared substrate for, uh, executing that collaboration. And that shared substrate, as Akshay was saying, is the ontology. The reason why we need ontologies is because we want to encode opinion around how those agents and humans collaborate, and we'll see that in the demo. [03:12] The second thing it takes is a brand-new execution run time that we are announcing and calling Orchestrator. You may remember when I was on stage, if you were, uh, at the last DevCon, they announced we started building that, and it's now available for you guys to use in the sessions, and we're walking through that capability today. [03:28] So, what is Orchestrator, and why do we need it? First off, Orchestrator enables long-running executions of functions. A payer pre-authorization workflow doesn't take 2 minutes, doesn't take 10 minutes, it might take days, it might take months, it might even never complete if the case gets abandoned. [03:44] So, we need to be able to have potentially unbounded executions. Additionally, if they're going to be unbounded, they need to be durable. What does this mean? Well, it means they need to be checkpointed. It's not acceptable to start right from the beginning of a process again just because we didn't, we weren't able to get enough tokens"
+}

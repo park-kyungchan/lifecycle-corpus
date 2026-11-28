@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1121,
+    "totalTokenCount": 23044,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1121
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the video segment with matching timestamps and speaker identification:\n\n[07:41] **Speaker:** So passengers in the same bookings need to be rebooked together, like the Patel family here.  \n[07:46] You also need to make sure that if passengers have connecting flights, they\u2014these connecting flights are rescheduled as well, so the passengers end up where they need to go.  \n[07:56] And if there are not enough open seats on flights on the same day and passengers need hotels, reimbursements, meal vouchers, those are appropriately, uh, coordinated as well.  \n[08:10] And finally, things are changing really quickly on the ground.  \n[08:15] We have ad hoc messages like station bulletins that can flag airports or flights to avoid that might not be in other data sources.  \n[08:23] In this case, Denver is also going through a ground stop and we probably don't want to reroute passengers through there.  \n[08:30] It's a lot to consider.  \n[08:32] But luckily, at Agent Air, we have an agent to help us resolve cancellations.  \n[08:37] So, we're kicking it off here.  \n[08:40] And what you see here on the right is a session.  \n[08:42] Sessions, as Natasha mentioned, are the first part of the Agent primitive.  \n[08:47] You can see that this session view is really customized for this use case.  \n[08:52] As an user, I can understand very easily with one glance what this agent is doing, the information that it's reading, what it's referencing, and it gives me confidence in the decisions that this agent is making.  \n[09:05] Now, as a developer, we're able to render this custom UI because context items come strongly typed from the backend.  \n[09:14] We're not just parsing free text responses from the model, we can actually differentiate between different tool calls, messages, and events.  \n[09:21] So, let's take a look behind the scenes.  \n[09:26] This is our same rebooking agent in Agent Manager.  \n[09:30] Agent Manager is the main entry point for everything about your agent.  \n[09:33] Natasha will show you more of it later, but for now let's focus on sessions.  \n[09:38] This is the session that we just started.  \n[09:41] As it runs, you can see what the default view for a session looks like.  \n[09:45] You can also click into here and see what these raw context items look like under the hood.  \n[09:52] Now, this default view is pretty good for something that you get out of the box by default, but if you compare it to the custom view that we were able to reimplement in our app, you can see how much more flexibility a custom frontend and structured context items give you as developers.  \n[10:10] Now, let's go one level deeper and take a look at how this agent is defined in Agent Builder.  \n[10:21] So, a lot of these configurations in Agent Builder will feel familiar if you've built with the platform.  \n[10:28] I have a really basic agent setup here. It was really quick to build, it took me less than 10 minutes, and it works pretty well in a demo, as you saw.  \n[10:36] But flight rebooking is quite complex, especially at larger airports when there are hundreds of bookings to go through.  \n[10:42] And the agent can sometimes make silly mistakes like forgetting to read all the documents or tell you it's done before it actually is, and we've all seen this working with LLMs.  \n[10:54] It's fine for a demo, but not really good enough for production.  \n[10:59] And so let's talk through a few of these common problems and how we solve them in Agent Builder.  \n[11:06] So, the first thing you would notice in my system prompt is that I'm trying really hard to get this agent to call this action before it does anything else.  \n[11:15] You've probably seen similar wording in other system prompts like \"MAKE NO MISTAKES\" in all caps or ask your agent to like, \"Be careful and think harder.\"  \n[11:24] And that works sometimes, but it's very inefficient, like you're wasting tokens just asking the model to do something that you know should happen.  \n[11:34] With Agent Builder, I've a lot more control over the agent loop.  \n[11:39] And so we"
+}

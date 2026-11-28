@@ -1,0 +1,32 @@
+{
+  "start": 1380,
+  "end": 1525,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 12739,
+    "candidatesTokenCount": 636,
+    "totalTokenCount": 13375,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 9174
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3481
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 636
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcript of the spoken words in the video segment, including timestamps and speaker identification:\n\n- **[23:00] Speaker:** get the same benefits.\n- **[23:02] Speaker:** So we're publishing out-of-the-box adapters for common SDKs.\n- **[23:07] Speaker:** This is a agent built using the OpenAI SDK that similarly rebooks passengers after delays.\n- **[23:16] Speaker:** And it has custom context items and events.\n- **[23:20] Speaker:** It runs in sessions and shows up in Agent Manager, just like the agents built with our Agent SDK or Agent Builder.\n- **[23:28] Speaker:** We know one agent design doesn't fit every workflow, so you have the flexibility in how you build while getting a shared view of your agent and integration points across the platform.\n- **[23:41] Speaker:** Let's come back to the question we started with, which is what does it take to make an agent work in production?\n- **[23:48] Speaker:** If we return to our five lessons, we can see how what we've shown addresses each one.\n- **[23:54] Speaker:** Our rebooking agent runs in sessions that last forever, which means it can keep working over time and respond when a new flight is canceled.\n- **[24:02] Speaker:** Sessions composed of strongly typed contexts context items let us build rich UIs for operational users to understand what the agent did and build trust in the work.\n- **[24:13] Speaker:** Orchestrator provides durable infrastructure that lets our agent recover from failures, so a failed call doesn't mean an abandoned task.\n- **[24:21] Speaker:** The Agent SDK gives us the flexibility to build different kinds of agents, and Agent Builder makes those capabilities accessible through low code, so the workflow can shape the agent.\n- **[24:33] Speaker:** The record of what happened, the timeline we saw on Agent Manager, gives us the gives us the evidence to understand failures, create feedback loops, and improve the agent so it doesn't repeat the same mistakes. Our next talk will show how we actually do that.\n- **[24:50] Speaker:** Everything that we built has made me optimistic about the future. As we roll out the agent stack with our customers, we're already seeing what becomes possible: an agent advocating for a patient throughout their hospital stay, reducing costs for the airline, and improving the passenger experience.\n- **[25:07] Speaker:** That opportunity comes with responsibility. It also gives us a chance to move beyond today's tradeoffs.\n- **[25:14] Speaker:** That's what excites me about the Agent Stack and what we're looking forward to building with you."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1519,
+    "totalTokenCount": 23442,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1519
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the audio in the requested segment:\n\n[03:50] **Speaker:** ...tion is a pretty standard React Vite app.  \n[03:54] And we go back here. Uh in this particular setup we've set up to use NX. NX is just a simple project orchestrator, it's open source tooling. We're leaning very much on industry-standard tooling um to kind of coordinate this. You're not locked in  \n[04:07] to anything in particular. You get to choose whatever build tooling you prefer. You get to even create your own templates if you have uh something that makes more sense for your organizations.  \n[04:15] Um,  \n[04:16] we can kind of like see the different things that are running. We like designed it so that it's like hot-reloadable servers, so as you make changes in whatever components of your project, you get to see the outcomes immediately. Like those feedback loops have never been tighter.  \n[04:29] Um and in this case we have like the web app that we've created, and voila! You can clearly tell this was built by a back-end engineer  \n[04:36] uh to demonstrate that we have all these features.  \n[04:39] Um, so I'm going to create a random product, that means the ontology is already running, and this is all running in localhost:8080.  \n[04:46] The embe- using the this new technology that's called the embedded ontology, it's running straight on your laptop.  \n[04:52] No need to connect to Foundry to do any of the things that I just described.  \n[04:54] Um, we can even run functions, again, right in code. In this case, I'm going to calculate discount in TypeScript and then calculate it again in Python, just to flex that I can do both.  \n[05:03] Um, and and I kind of you can already see like this is pretty exciting. You have all these things defined in code.  \n[05:09] I'm going to go through like a more complicated app  \n[05:11] that I had been like been building for the last few days. It's called TaskFlow, so I'm going to run the same command and spin it up.  \n[05:18] Um,  \n[05:19] and as that like  \n[05:21] um  \n[05:22] gets started, I'm going to kind of explain to you what the this project is. It's a simple task um inbox with a few different tasks that I have across my team.  \n[05:32] So, in this case, we're going to go through.  \n[05:35] Um I can feed in some tasks across my team, every task has a name, uh some comp- like priority,  \n[05:40] uh and you can see this number for every single task.  \n[05:43] Uh this is what I was experimenting with for the last two days. Uh kind of like we realized that medium, low, high is it's like too simple. We decided to like implement a custom function  \n[05:54] that uh calculates priority based on like certain fields in the ontology that matter.  \n[05:59] Um, and I'm kind of going to walk you through like the why we think this new way of like writing your applications is very exciting,  \n[06:05] by doing two different changes. So, if we go to our code,  \n[06:08] uh we have this function that I just described, like that estimates the task complexity and we've gotten some feedback saying that they would rather uh all the  \n[06:15] like the estimations  \n[06:17] uh from zero to to uh 10.  \n[06:19] So, we're just going to go and make a simple change  \n[06:21] in code,  \n[06:22] and immediately as I do so,  \n[06:24] the servers are already picking it up. Everything is recompiling.  \n[06:27] Um, and once that's through,  \n[06:29] the SDK gets generated, the app picks it up, uh and that means if I go back to Foundry, look to my app and refresh,  \n[06:36] voila!  \n[06:37] All the complexities are now calculated from zero to 10, which is exactly the goal that I wanted to do.  \n[06:43] Um, the second version of this that is very exciting is what happens when you make changes to your ontology.  \n[06:48] Um, and how this propagates across the different components of your app.  \n[06:52] So, in this case, again, we have the ontology, we have some task object, an employee object, I want to show you that like, okay,  \n[06:57] we've come up with this task complexity metric, which we're very happy about.  \n[07:01] So, I'm going to get rid of the priority property, right? We don't need this anymore.  \n[07:05] Um, and I saved this.  \n[07:07] Again,  \n[07:08] to flip back to my terminal, you'll see that things are already picking up automatically, and the SDK is getting generated, which means I get squiggly lines in my actual React app once this is done gone and like generated the SDK.  \n[07:21] You'll see that now we'll freak out that the priority on the task doesn't actually exist.  \n[07:26] Um,  \n[07:27] once this is through.  \n[07:30] There we go.  \n[07:32] Tells you that the priority property doesn't exist anymore and now I have much more confidence in how I actually roll out changes  \n[07:38] to my products  \n[07:40] as I continue to like build um  \n[07:42] all the workflows that I want  \n[07:44] to capture in code.  \n[07:46] With that, flip back to slides.  \n[07:50] To wrap this up,"
+}

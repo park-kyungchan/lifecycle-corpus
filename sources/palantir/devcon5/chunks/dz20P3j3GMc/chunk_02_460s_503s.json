@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 503,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 3996,
+    "candidatesTokenCount": 249,
+    "totalTokenCount": 4245,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1076
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2838
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 249
+      }
+    ]
+  },
+  "text": "This is a verbatim transcript of the audio in the provided video segment:\n\n- **07:40 - 07:45** [Speaker 1]: \"...confirm my appointment, but can you alert let the nurse know that I need to be scheduled in OR 2?\"\n- **07:46 - 08:01** [Voice Agent]: \"Let me make a note of that. I'll add that to your file. All right, your appointment is confirmed. The confirmation ID is CONF-7B711233. Is there anything else I can help you with today?\"\n- **08:02 - 08:03** [Speaker 2]: \"No, that's all. Thank you.\"\n- **08:04 - 08:23** [Speaker 2]: \"Okay, so a lot of things just happened. I had an OSDK application that was powered by the force of the ontology, and I used voice agents to help the nurse initiate a new schedule. I've also had an administrator that has changes and approved those changes of the of the scenario and merge into production.\""
+}

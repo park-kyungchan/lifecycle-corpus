@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1222,
+    "totalTokenCount": 23143,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1222
+      }
+    ]
+  },
+  "text": "Below you'll find a timeline of events from the video, with detailed descriptions.\n\n- **00:00 - 00:23**: Good morning everybody. My name is Ben. I work on AI across our US Government business and I'd like to take a few minutes this morning and share with you one of the newer capabilities we've been developing, we call it AI Hivemind, that lets you, on the fly, dynamically create agent swarms to solve complex problems in your enterprise, your organization. So, let's take a look at what we mean by that.\n- **00:23 - 00:56**: We're going to walk through a few different pieces here. How do you create agents on the fly? How does the ontology actually orchestrate those to solve your problem? But, not just how do you take their outputs, how do you refine them, improve them iteratively over time on the fly in, you know, real time, not just, hey, version one runs today, version two runs tomorrow, but doing that reactively in dynamic situations. How does it How do those refinements ultimately improve the quality bar overall of the outputs that you're getting? And then finally, not just how do you come up with a plan to solve a problem, but does that compile in the real world? Can you actually go and execute that?\n- **00:56 - 01:27**: So, I'm going to switch over to a demo now and show you what we mean here. So, in this example, I'm going to uh play the role of a military operational planner that's responding to a real-time crisis where a natural disaster has occurred and we need to come up with a plan in real time. So, I've given just a brief problem statement for that just like you would start working with any other kind of system. However, we could start with, you know, real-time situation monitoring or a ticket queue in an enterprise, anything like that.\n- **01:27 - 02:09**: And as soon as we start here, Hivemind has gone and done an initial kind of problem framing which you're seeing on the left hand side. So, beyond just, \"Hey, there's a disaster that's happened, we need to respond to it, come up with an operational plan,\" what are the requirements for that? What are some constraints? Given the number of moving parts here, what are the risks, how are we going to mitigate those? And if you see in the center of the screen here, there's going to be a lot of things that are happening kind of in the in the foreground, but also many different background asynchronous agents uh running on different conditions. And one of those is coming up with different ideas to solve these. So, as you can see here on the right-hand side, one of the ideas that came up was, um, hey, there's you know, if we need to get people out, maybe a hybrid uh kind of option for railway evacuations and sea-based barges.\n- **02:09 - 02:39**: Now, we make agents in Hivemind write plans and then go and execute those. Um, so you can see some of the things that it's asking for, it's going to go and do uh feasibility analysis, go do some research, uh go model some of the throughput for this, maybe simulate different options, and then come up with a plan. Now, at any given time in Hivemind, we've got lots of different agents doing a lot of different work and here we've got, you can see one of these uh ideas is being executed, but down here on the bottom right all of these have already created uh been completed as we were kind of prepping this scenario.\n- **02:39 - 03:26**: Now, as soon as Hivemind uh creates an idea, or several different options for the planner, so, in this case, I showed you there was one in the works for, you know, a rail-based operation, there's, you know, an aviation operation, a maritime operation. What these are is basically like loose initial uh ways to solve this problem. So, how many ships do I need to get different people in and out? And that idea is, you know, a good kind of starting point, but it's not our our finishing point. So, the way that we're actually going to go and improve uh that idea and actually make it something that we're ready to execute, is by creating a team of agents in the context of this idea and this problem set to go and critique, refine, and improve that. So, in the middle of the screen here, in red, you've seen the agents that Hivemind's created. One about logistics, one about the risk or site selection, for example.\n- **03:26 - 04:00**: Each of these agents, as you can see here, they've had their prompts generated uh on the fly uh by the, you know, by Hivemind, not just ahead of time, that's, you know, we don't always have a logistician, we don't always have a intelligence specialist or a medical specialist, for example. Um, in every different idea and every different problem, the agents are uniquely tailored to that context. And their job is to go and write a critique of that specific idea. So again, this agent's been given the guidance to go and assess different sites for this operation. Um, and it's been given a set of tools that it can optionally choose to use. It can write uh, it can do"
+}

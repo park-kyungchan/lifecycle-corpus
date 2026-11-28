@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1014,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 8106,
+    "candidatesTokenCount": 446,
+    "totalTokenCount": 8552,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2215
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 5808
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 446
+      }
+    ]
+  },
+  "text": "Here is the accurate, verbatim transcription of the provided video segment:\n\n[15:20] **Tom**: logs for that particular execution and granularly figure out what was the exact LLM requests and responses that were sent back? How long, what, exactly what prompts, and on a line-by-line level. And this, I think, is absolutely essential if we're going to be trying to debug millions of these executions and we're trying to look for that needle in the haystack to try and figure out what went wrong in this particular execution that could have lasted months in duration.\n\n[15:44] **Tom**: And so, with that, I'd like to go back to the slides and kind of recap what we've achieved and also maybe have time for some questions.\n\n[15:51] **Tom**: So, I talked a little bit about what it takes and I think we've shown a lot of why it requires human-agent collaboration in this process. We then also spoke about that execution run time, why it's necessary for it to be long-running, why it needs to be durable, to how we can use interruptibility to enable human-agent teaming on problems and even agent-agent teaming. You may not have noticed, but um, when we uploaded that email, it was parsed by an agent and that agent wrote to the ontology, which then triggered the other agent to be able to continue.\n\n[16:21] **Tom**: Finally, observability. Showing why\u2014oh, sorry, showing rather how it's possible to manage an enormous system of complex automations uh by using some of the infrastructure that's now available.\n\n[16:33] **Tom**: And so, with that, um I also would like to announce that Orchestrator is available for you to try in the build sessions. So, if you would like to try some of these features, come say hi to me and Vishesh and we can help get you set up. Um, yeah, very excited to be announcing this. And uh, thank you very much for your time."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1286,
+    "totalTokenCount": 23207,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1286
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken content within the specified timeframe (00:00 to 04:00):\n\n[00:00] _[Applause]_\n\n[00:05] **Landon Carter**: Hi, everyone. Thanks for coming. I'm Landon. I'm a group lead uh at\n\n[00:09] uh and I work on the Ontology here at Palantir. Hopefully, you've heard of it.\n\n[00:13] Um today, we're going to be talking about some advanced Ontology features, but really we're going to be talking about mastering the underlying primitives.\n\n[00:21] We've been adding a lot of new features to the Ontology lately. Some you may be aware of and have seen at DevCon launches, some you might not have seen yet.\n\n[00:29] Um you also might not understand the intention behind these features or quite how they all fit together.\n\n[00:34] This session is going to walk through the features, why we've built them, and how we are putting them together.\n\n[00:39] Um this is going to be a deep look at some of our problem-solving, showing how we're turning problems into products.\n\n[00:46] Sweet. Let's talk a little bit about the journey of the Ontology.\n\n[00:50] We started with golden tables. This is about getting your data integrations right,\n\n[00:54] pulling all of your data from disparate sources,\n\n[00:57] uh collecting it in one place, making it easy to use, and eventually getting it into the Ontology.\n\n[01:03] Next, we step to operational decision-making.\n\n[01:06] This is about capturing the kinetics of your organization through things\n\n[01:10] like actions, logic, functions, etc.,\n\n[01:13] um and integrating all of the models as well.\n\n[01:16] It's about taking data into the system,\n\n[01:18] doing compute inside the system, making those operational decisions, and then getting it out of the system into the real world where it can have real effects.\n\n[01:26] And finally, we move to AI-first.\n\n[01:29] Now, we're starting to integrate LLMs into the system. We're starting to layer on automation\n\n[01:34] that is going to be\n\n[01:36] uh mechanizing all of those uh kinetics that you've already captured in your actions, functions, etc.\n\n[01:44] Now, before we dive into the features, I also want to take a look back in history\n\n[01:49] uh towards Gotham, which was Palantir's original product.\n\n[01:52] Gotham is used to power all of our uh intel and defense applications. Still is.\n\n[01:58] Um and we have a long history of uh developing the Gotham product.\n\n[02:04] In the past, uh a lot of the intelligence workflows uh made very, very heavy use of unstructured data, right? You can think about reports coming in, PDFs,\n\n[02:13] documents, etc. And analysts sitting, toiling for hours, trying to extract that data out of them. And Gotham was built to\n\n[02:20] um help them ontologize that data, help them capture that value.\n\n[02:24] So, my point here is that we've been at this for a long time,\n\n[02:27] and we're very good at helping you capture that nuggets of information out of your unstructured data.\n\n[02:34] And with the advent of AI-first workflows, LLMs themselves are very good at capturing this unstructured data.\n\n[02:42] Overall, uh the Ontology that we've built out through Gotham and now through Foundry and then AIP,\n\n[02:47] uh has been battle-tested and has a huge amount of depth of features, as you've seen throughout this presentation and in prior DevCons.\n\n[02:56] We don't really think that any AI lab is going to magic an ontology into existence that's as deep,\n\n[03:01] well-built, or battle-tested as this one.\n\n[03:04] Okay.\n\n[03:05] As we go into the features, I'm going to be hitting on these four Ontology design principles,\n\n[03:10] and this is really the crux of what I want you to take away from this presentation.\n\n[03:14] These Ontology design principles are lessons that we've learned from the field over many years of tradecraft.\n\n[03:20] These are the things that our forward-deployed engineers are using and thinking about when they are helping you to to design your ontologies.\n\n[03:28] Um we've broken this down into four principles for this presentation.\n\n[03:31] First and most importantly, we have domain-driven design.\n\n[03:35] This is about capturing the semantic intent of your data. This is about the fact that most of your real-world objects should be represented one-to-one in the virtual twin that is your ontology,\n\n[03:45] right? This is not a virtual twin of your data sets into the ontology. This is a virtual twin of what really exists out in the world.\n\n[03:53] By structuring your data and your ontology to capture all of this semantic information,\n\n[03:58] uh with objects"
+}

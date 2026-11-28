@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1493,
+    "totalTokenCount": 23416,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1493
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the video segment:\n\n[07:40] **Speaker 1:** ...these in the platform.\n\n[07:41] **Speaker 2:** Awesome.\n\n[07:42] So,\n\n[07:43] I want to take us back to sort of the domain context\n\n[07:46] that this demo is operating in. So,\n\n[07:48] uh I think\n\n[07:50] as Jay was saying,\n\n[07:51] this is a really, really urgent work order that's coming in. And\n\n[07:54] now that we have all of this rich observability infrastructure, we can tell that this human agent system works.\n\n[08:00] But as many of you know, getting an AI system to just work\n\n[08:04] is not sufficient.\n\n[08:06] Um it doesn't matter if it just works today, it has to work tomorrow.\n\n[08:09] Also has to work the next day, and then the next day, and then the next day,\n\n[08:11] has to keep working. That's what production means. Um but also, ideally, it's getting better over time. It's getting faster, it's getting cheaper, it's improving quality over time.\n\n[08:21] So, um I'd like to drill down into this. Uh I think\n\n[08:24] as we're looking at this trace,\n\n[08:26] Jay was saying this is a really urgent work order. If I look at how long this particular agent took to run, it was 32 seconds.\n\n[08:32] Um\n\n[08:34] that is not fast enough. Uh and I think\n\n[08:36] to solve that, there's so many different options we need to explore, right? There's, we have all of this rich infrastructure to see this trace, understand what's costing, you know, latency where. Um but if I were actually to myself go in and then try to like fix this problem, I'd have to think through like a bunch of different ideas of how to optimize.\n\n[08:52] I'd have to figure out, okay, if I make any of these changes, is it going to break anything upstream or downstream? I have to really think about like the end-to-end system, you know, the the human on the other end of this agent. Um and I'd have to like really, really be sure of all of these changes.\n\n[09:05] That takes a lot of time. Imagine doing that across not just one agent, but maybe a handful, maybe dozens, maybe hundreds, maybe thousands. Um and each of these agents are getting more and more embedded into your operations.\n\n[09:16] So, that's why I'm extremely excited to launch AIP Evolve, which is our new product for agentic optimization.\n\n[09:22] So, it can take any of your AI systems, and it will deploy teams of agents against those to optimize any objective that you have to make your AI systems better. Whether you are trying to bring down token costs, whether you're trying to make something faster, like we'll do here, or improving quality just measured by your evals,\n\n[09:38] Evolve can do that, and it can do that in them within the context of your organization.\n\n[09:43] So,\n\n[09:44] I want to show you what that actually looks like in product.\n\n[09:46] I'll click this button up here as we're looking at this execution. This will take us to AIP Evolve.\n\n[09:50] Um\n\n[09:51] It'll load for a second here, but it's capturing all of that context from that rich observability layer that we were just looking at. Um the first step of starting one of these optimizations with Evolve is to define what your goal is. And you can see there's a bunch that comes out of the box here,\n\n[10:04] something like optimizing cost, optimizing your eval scores. In this case, we know we want to optimize for latency, try to bring that from 32 seconds down to whatever the fastest version of this agent could look like.\n\n[10:13] So,\n\n[10:14] that's the first thing. That's our North Star that Evolve is going to operate against and work towards.\n\n[10:19] But once we've set that North Star, we have to think about, okay, as Evolve does this work,\n\n[10:23] how can we make sure that it doesn't break anything in the meantime? How does it validate itself as it performs this work agentically?\n\n[10:29] So, here we can select from whether or not we, you know, have existing evals we want to use or if we need AIP Evolve to generate some new ones for us.\n\n[10:37] Uh it can look at your actual ontology data, your actual production runs. Again, rooted in all of this observability infrastructure, and it can choose what good evals might look like based on the complexity of your use case.\n\n[10:48] Um you can choose how many tests you want to configure. Um you can also think through, okay, do I have metrics I already know about or do I want Evolve to do some sort of LLM-as-a-judge side-by-side comparison?\n\n[10:57] That's all fair game here. You can also configure how much output divergence is acceptable, whether you need it to match behavior exactly, whether some level of semantic differences is okay, or if you just want Evolve to decide.\n\n[11:09] Finally,\n\n[11:11] after we've configured that validation strategy, we then have to then think about, as Evolve optimizes towards this North Star objective of optimizing latency in this case,\n\n[11:21] what constraints should we put on the agent?\n\n[11:23] What changes is it allowed to make? What's that action space? So, for example, in this case, I know we're using LLMs, maybe a model swap could bring down latency. We can swap to something that's faster, cheaper.\n\n[11:32] Um maybe, as we do so, we'll need to tweak the prompt and update our instructions, because every model has its own quirks. Maybe there are broader things"
+}

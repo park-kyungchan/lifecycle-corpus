@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 912,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 19823,
+    "candidatesTokenCount": 1042,
+    "totalTokenCount": 20865,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 14322
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 5419
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1042
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcript of the requested video segment:\n\n[11:30] **Christian:** night has 12. So, what we need to do before running the agent is to reset to the snapshot state, and that way we can guarantee that what the agent ends up seeing is exactly the same as it saw in the real world.  \n[11:41] So, we've gone ahead and run this ahead of time, and we see now in the snapshotting case here, this is failing every single time. So, now we have a clear evidence uh of when the agent is failing, and we're actually able to repeat this as many times as we need through any amount of agent iterations until we can get this right.  \n[11:59] And this is all based on our real data. This is based on stuff we saw happen in production and what is going on in our real ontology with our real business events.  \n[12:08] Um, and this is really the way that we can then take control of this data and sort of compound that over our own organization and make sure that we can grow value through this eval suite.  \n[12:18] **Faisal:** Cool. So, we've seen taking the production traces of our agent, capture the things that matter and what it interacted with, and snapshot the the world around it so that we can then accurately measure the work that it's doing and then see if it is able to complete that task successfully.  \n[12:37] Can you show how we can now take that baseline of measurements that we've set up and use it to actually improve this this agent, and how uh AI can help us in that process as well?  \n[12:48] **Christian:** Yes, absolutely. So, we have this tool called AIP Evolve, which is our AI optimization engine. And what it allows you to do is to select a target and select anything you want to optimize for, and then it'll automatically run a bunch of experiments and try to improve.  \n[13:04] So, for this, let's select this rebooking agent. Um, and let's say we want to optimize eval scores for this. And then we have a bunch of options with respect to, like, exactly how do we want Evolve to run these experiments? In the interest of time, I ran this ahead. Um, and let's look at what Evolve came up with.  \n[13:21] So, if we enter the agent graph here first, we can see all the experiments that Evolve kicked off. Uh, and we see that it's running these experiments trying to figure out what is the bug in the agent. Like, what is the the logic issue that we could fix to make it sure that it actually solves this rebooking correctly in the first go?  \n[13:38] And also does a model sweep, tries out some different models and sees if maybe that can improve on the score.  \n[13:43] Um, and finally we see that Evolve submits this proposal of changes where it's able to swap to a cheaper model, as well as fix the logic in the agent to improve it, which is actually able to let us pass all of our eval cases now.  \n[13:56] So, we both have a cheaper agent and a better agent that actually accomplishes what we define as our success criteria.  \n[14:03] **Faisal:** All right. So, we were able to go from capturing production traces based on the ontology data that we have, to being able to convert those into measurements of success that's relevant for our task.  \n[14:15] Then, use ontology snapshotting and scenarios to be able to set make sure that those measures are actually correct, even as the world underneath us changes.  \n[14:24] And then, finally, use AIP Evolve to be able to optimize those scores that we've those those evals that we've put in place to make sure that we are actually um improving our agent over time.  \n[14:35] Cool. If we could go back to slides.  \n[14:39] This is what we it means to be able to own your evals, and what how that translates to owning your alpha.  \n[14:46] It lets you measure what actually matters, starting from the outcomes.  \n[14:52] It lets you then capture everything across your agentic workflows with the ontology as the foundation.  \n[14:58] And finally, it makes sure that the next decision is better than the current one, so your agents are always improving.  \n[15:05] Thank you."
+}

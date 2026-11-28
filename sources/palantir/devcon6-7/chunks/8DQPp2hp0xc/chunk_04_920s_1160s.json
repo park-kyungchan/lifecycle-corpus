@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21924,
+    "candidatesTokenCount": 1196,
+    "totalTokenCount": 23120,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1196
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken dialogue from 15:20 to 19:20:\n\n[15:20] **Speaker 1:** along with all of the other benefits that you get from a production pipelining tool, like being able to unmark outputs, being able to branch and protect main, \n[15:29] **Speaker 1:** and and all of the other things like unit testing that have made Builder a great tool for building production pipelines.\n\n[15:36] **Speaker 2:** Awesome.\n\n[15:41] **Speaker 2:** Uh of course, one challenge we have is that not all logic or or data definitions are in such a structured format as SQL or Pipeline Builder. \n[15:51] **Speaker 2:** And this makes it significantly more difficult to manage migrations. \n[15:55] **Speaker 2:** And for that, we actually have a really exciting new product to help, \n[15:59] **Speaker 2:** which is Pipeline Agents. \n[16:02] **Speaker 2:** So in these cases, we can deploy agents against something less structured like Python code in order to fulfill these tasks. \n[16:09] **Speaker 2:** The example that we have up on the slide right now is an agent that was able to convert a PySpark transform into a Polars transform. \n[16:18] **Speaker 2:** And for those of you who haven't heard of Polars before, it's a single-node execution engine that is generally far more performant in the small-to-medium data scale and generally also more cost-effective. \n[16:30] **Speaker 2:** One thing that I really want to highlight with this though, is that the agent did a deterministic validation of the results. \n[16:38] **Speaker 2:** In this process, we're actually putting it on rails to ensure that by merging this pull request, you are not going to change any downstream data and potentially cause problems in production use cases. \n[16:51] **Speaker 2:** Now this conversion agent is just the first one which we're planning to roll out to people's code repositories, but we have ambitions to build many more. \n[16:58] **Speaker 2:** With this unlimited cognition, it's become possible to do granular optimizations on a code repo by code repo basis, and also deal with things like build failures in a more proactive way. \n[17:10] **Speaker 2:** In all of these cases, we will build rails to make sure that the checks are deterministic and to help the reviewer build confidence in the changes that the agent has made. \n\n[17:22] **Speaker 2:** Now, I hope through the presentation thus far we've convinced you that Foundry gives you a lot of opportunities to choose in our very powerful and varied data stack. \n[17:33] **Speaker 2:** There is a concern with having so much varied and powerful options in the platform, though, which is that it can become operationally expensive to manage. \n[17:42] **Speaker 2:** We mitigate this by taking that operational burden away from you. \n[17:48] **Speaker 2:** One key way in which we do this is in how we manage runtime upgrades in production. \n[17:53] **Speaker 2:** When you deploy a pipeline in Foundry, it's constantly receiving updates to make sure that it's running on the latest and greatest technology. \n[18:02] **Speaker 2:** This in itself sounds scary, but we use a process called adjudication to make sure it's safe. \n[18:09] **Speaker 2:** So when we get a new runtime version, we'll run it on your job, and in the case it fails, it will fall back to the last successful version. \n[18:17] **Speaker 2:** This means you never see a failed upgrade, and crucially, it means that we can do things like ship Spark 4, which is rolling out to the fleet as we speak, without users having to lift a finger. \n[18:29] **Speaker 2:** It's through this same process that we're able to continuously ship security fixes. \n[18:35] **Speaker 2:** Considering the ways in which AI has meaningfully changed the cybersecurity landscape, it's more important than ever to make sure that your alpha remains protected, and this is what helps us help you. \n[18:47] **Speaker 2:** Finally, we offer managed profiles, which will rightsize the compute allocated to your jobs based on recent historical runs. \n[18:56] **Speaker 2:** This ensures that you only end up paying for the compute that you actually use. \n\n[19:02] **Speaker 2:** I have a very exciting, slightly more forward-looking investment in the infrastructure, which is Serverless Python Transforms. \n[19:12] **Speaker 2:** This is something that we start to hope to get to users by the end of the year. \n[19:16] **Speaker 2:** Uh and the backstory here is that historically, Python transforms"
+}

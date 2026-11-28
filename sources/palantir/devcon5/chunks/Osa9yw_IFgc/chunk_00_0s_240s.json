@@ -1,0 +1,47 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 783,
+    "totalTokenCount": 22704,
+    "cachedContentTokenCount": 17728,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 12811
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4853
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 64
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 783
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcript of the video segment, including timestamps and speaker labels:\n\n[00:04] **Lieutenant Colonel Mark Escue:** Good afternoon. Uh, I am Lieutenant Colonel Mark Escue, and I'm joined here uh with my colleague, Mr. Alan Monahan. Uh, we are very proud to be here to talk to you about some of the work that the Army Software Factory has been doing in modernizing the Army's business practices through agentic automation uh, and using a lot of the tools and capabilities that you've all been learning about today. What we're going to talk to you about is a real Army problem that was submitted to us, that was worked on by one of our software development teams and pushed into deployment.\n\n[00:40] First, I'd like to give you a brief introduction of what the Army Software Factory is. The Army Software Factory uh was stood up about five years ago as a pilot program to test out the capabilities of soldiers performing software operations. Software operations is delivering results through software delivery to solve real Army problems. This program has been incredibly successful within the Army. We've shown that active-duty soldiers can come in, identify problems, scope them, develop, and deliver real solutions. We work across a variety of different tech stacks to include uh some of the technologies you're going to see today to provide real mission value to the Army.\n\n[01:21] What we try to do is uh at the Army Software Factory is is provide two things: we provide people trained in software operations and outcomes. The people that we produce are trained in product management, design, uh software development, and platform engineering. Those people work at the software factory to solve problems, and then go out into the force to go to various echelons and solve real-world mission problems at scale.\n\n[01:50] The second thing I would like to talk about is the outcomes. You see some metrics behind me that outline some of the value that we have contributed to the Army. What we try to do is actually identify the right problem and identify how a software solution can be implemented to solve that problem and bring real mission value. We do this at the operational, tactical, and strategic level. Uh, a lot of the applications that you would think about with Army software are, you know, probably more tactically-oriented. What we're going to talk about today is some of the enterprise-level problems that we've identified, specifically one with implementing digital transformation, modernization of legacy systems. The The Army is a large enterprise. We have uh a lot of legacy processes, systems, IT applications that need to be modernized, need to be streamlined. Our software teams go out and tackle these problems and really deliver the value that our stakeholders need. So with this, I'm going to hand it over to Mr. Monahan, who is going to go through a live demo of what we've done with this problem.\n\n[03:01] **Alan Monahan:** Thank you. So, as Mark said, our software teams develop software solutions for real Army problems. One of our teams is currently working on modernizing a process involving taking personnel, identifying uh training locations, identifying training paths, as well as optimizing uh the uh training cycles, the uh throughput for training organizations, and distribution of training so that long-term, we can fulfill the needs of personnel for the Army. So, the software team, developing a software solution that involves what is currently being done, which is the same process, but with legacy code uh written in SAS, rather complicated forecasting model to help with that forecasting. SAS is a statistical analysis language uh and it's run on on-premises servers in another organization with a"
+}

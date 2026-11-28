@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1392,
+    "totalTokenCount": 23315,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1392
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcript of the designated video segment:\n\n[11:30] If you go look that up on Wikipedia, you'll find that this is a pretty common [11:32] programming language term.  \nUh effectively what this means is that you have flexibility when you use interfaces. [11:37] So, if you've built an OSDK app or a Workshop, for example, that uh works off of [11:43] object sets of things that extend Event, so like question mark extends Event, [11:47] then you can safely pass in an object set of NBA games [11:51] or an object set of DevCon keynotes.  \n[11:55] Uh on the other side of that, uh for super\u2014this is a bit of a Java terminology, [11:59] but uh if you're trying to call a function on DevCon keynote, [12:02] which is to say like consume a DevCon keynote uh [12:06] uh uh object, you can safely call reschedule DevCon keynote [12:10] or you can call a function whose signature is reschedule [12:14] question mark super Event, right? So, uh you can call it [12:17] because uh DevCon keynote has a superclass of Event. [12:21] Again, Java terminology, if that doesn't make sense, that's fine. [12:24] Basically, what this means is that interfaces gives you flexibility with your workflows [12:28] and flexibility with your functions.  \n[12:32] Next, I want to talk about structs. Uh this is a pretty old UI, [12:35] uh and I basically just wanted to hammer home again that like we've been at this for a long time. [12:39] This is our original Gotham Palantir Dynamic Ontology Manager, [12:43] P-DOM, uh and this is the address uh struct property that we have there.  \n[12:47] Um and this is how uh the address struct shows up in uh in the Gotham front end. [12:53] So, you can see that the address is made up of multiple fields even though it's a single property. [12:57] So, we have N\u00f8rregade 42, which is the street address. We have Copenhagen, [13:01] which is the city. So, these are two different fields on our struct. [13:04] We're also capturing metadata. So, you can see that uh under the Sources, [13:08] uh you can see that this is Manually Entered Data as opposed to coming from one of our [13:12] upstream data sources. You can see who created it, when it was created, [13:16] when it was last modified, etc.  \nUm and all of this is metadata that we've captured [13:20] directly alongside the property value as uh effectively additional struct fields.  \n[13:26] How does this show up in Foundry? Um [13:29] You see something very similar now, right? You can define a struct property. In this case, we have [13:33] our same address on our Office Building example. You can see that the address has a Street Address, [13:37] City, State, and Postal Code. And then this also shows up in Actions, [13:41] where you get this uh fancy little drop down that kind of indicates to you [13:44] that these are grouped together.  \n[13:47] We've also found that structs are very useful in the advent of LLMs, [13:51] right? As Colton was showing in his demo earlier, [13:54] AIP Logic does ap\u2014 uh does kind of behind-the-scenes capture some of the [13:58] reasoning for you, um but sometimes it's really useful to ontologize that for further processing. [14:03] So, this is a real-world example um of a [14:07] uh Slack helper uh bot basically that we've set up on one of our uh help-ontology [14:12] channels where people ask questions. And you can see that out of this AIP Logic, [14:16] we're capturing both the response that we want to pass along to the user, [14:19] we're capturing some metadata like the most relevant Slack message if this question has been asked before, [14:24] the most rel\u2014 relevant doc URL. Uh this is linked to our public docs page, [14:29] um as well as the reasoning that the LLM had behind its answer. [14:33] And we can use that for downstream processing.  \n[14:36] So, if I actually go run this example, I ask, \"How do I make a new object type?\" [14:40] It gives me a response, and I'm capturing both, again, the response, [14:44] most relevant Slack message\u2014it didn't need one because this is a very straightforward question. [14:48] We're capturing the most relevant doc URL, which is probably our page about object types, [14:53] and uh we're also capturing the reasoning if we wanted to look at that later as well.  \n[14:59] Now, you might be asking this metadata it kind of goes against some of [15:03] our ontology design principles where we really want to focus on semantically relevant information. [15:08] That metadata is relevant, but it's not semantic, [15:12] right? To bridge this gap, we're going to also introduce two new features: [15:17] Reducers and Struct Main Fields.  \n[15:20] One of the most powerful features of Gotham is that every property can have [15:24] multiple values. Could be coming from different data sources, could have different security"
+}

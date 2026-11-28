@@ -1,0 +1,32 @@
+{
+  "start": null,
+  "end": null,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 4093,
+    "candidatesTokenCount": 275,
+    "totalTokenCount": 4368,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2904
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 91
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1098
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 275
+      }
+    ]
+  },
+  "text": "- [00:00] Hi, my name is Christian, and today I'm going to demonstrate how to use- [00:03] AIP logic's new native PDF extraction block.\n- [00:06] Here, I'm setting the start page and the end page- [00:08] to extract the contents only of the first page.\n- [00:11] As you can see, we extract raw text,\n- [00:14] but we can also extract in markdown,\n- [00:16] which preserves the layout and structure of the PDF.\n- [00:20] If the PDF contains markdown,\n- [00:23] it will reflect this in the extraction.\n- [00:25] We can also preserve layout and structure,\n- [00:28] which breaks each page into image, blocks, text blocks,\n- [00:31] and tables with bounding boxes,\n- [00:33] language data, and reading order,\n- [00:35] which allows downstream LLMs to consume unstructured data- [00:39] in a far more contextually relevant manner."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1248,
+    "totalTokenCount": 23169,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1248
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the designated video segment:\n\n[00:00] [Music]\n\n[00:00] Please welcome co-founder and CEO at Elmeeda,\n\n[00:05] Abdu Kholmatov.\n\n[00:07] [Music]\n\n[00:14] Hello everyone, my name is Abdu, co-founder and CEO of Elmeeda,\n\n[00:17] and we're building the decision and execution layer for fleet maintenance.\n\n[00:23] We believe that in the next 10 years, the physical economy will go fully autonomous.\n\n[00:28] The problem with that is that uh, uh when when equipment breaks down\n\n[00:34] like trucks, municipal fleets, construction, agricultural uh equipment,\n\n[00:39] when it breaks down, the autonomy falls uh back on a human being to coordinate the repair and analyze the situation.\n\n[00:46] Trucking alone loses more than $25 billion every single year to unplanned downtime because when equipment breaks down, no one has wha- the full picture in one place.\n\n[00:57] So we built Tony to address that specifically.\n\n[01:00] When a breakdown happens, Tony reads the information from the engine of the truck,\n\n[01:06] understands the uh cargo impact of the equipment and of the breakdown,\n\n[01:10] and works on the repair workflow coordination right away.\n\n[01:20] Demo, please.\n\n[01:21] Let me show you how Tony works.\n\n[01:25] Okay, so this is a live fleet. In this case, unit 3820 has a critical breakdown.\n\n[01:32] What Tony does is it goes through the historical maintenance data of this unit,\n\n[01:36] reads all the information that's available to it through the computer of the truck,\n\n[01:40] and makes the best decision on where to route the truck, and what components are being affected right now.\n\n[01:46] We can see all the data in fault codes,\n\n[01:50] historical maintenance events, and costs\n\n[01:53] through Tony all in one place and one ontology.\n\n[01:56] In our case, Tony decided that Columbus uh,\n\n[01:59] in this case, Fyda Freightliner in Columbus,\n\n[02:03] is the best shop to minimize the downtime and get it, uh get the truck back on the road as quickly as possible.\n\n[02:08] Once Tony selects the shop,\n\n[02:11] it makes the next decision and the next action, which is calling the driver. In this case, it's going to be me.\n\n[02:20] Hello?\n\n[02:22] Hey Abdu, this is Tony from Maintenance. You got a minute?\n\n[02:25] Yeah, what's up?\n\n[02:28] One of our systems flagged unit 3820. There's a DEF system fault, pretty severe, needs to be addressed right away.\n\n[02:35] Good news is, we've already got Fyda Freightliner in Columbus lined up, about 5 mi from you.\n\n[02:40] Before we send you over there, anything else feeling off with the truck? Anything weird you're noticing?\n\n[02:46] Yeah, I saw the DEF uh w- warning light on, and uh\n\n[02:51] just was just about to call you.\n\n[02:53] You guys do know that I'm loaded, right? What's going to happen to my cargo?\n\n[02:56] Yeah, we've got you covered on the load. A relief truck is being sent to the shop.\n\n[03:00] Just park the trailer there before the truck goes into the bay, and we'll take care of the swap.\n\n[03:04] You're all set on that end.\n\n[03:06] Other than the DEF light, anything else going on with the truck, any other lights, sounds, anything?\n\n[03:12] No. Nope, can you send me the address of the shop?\n\n[03:16] Absolutely. I'll text you the details now. It's Fyda Freightliner in Columbus, about 5 mi out.\n\n[03:22] Just sent it. Check your messages. Head over there when you're ready, park the trailer, and the team will handle the rest.\n\n[03:27] Anything else before I let you go?\n\n[03:29] Nope, thank you.\n\n[03:32] All right, drive safe, Abdu. Take care.\n\n[03:35] Awesome.\n\n[03:37] And this is the most important part of workflow.\n\n[03:40] Tony analyzed the situation, read all the data, live and historical data that it was available to it, through different, more than 10 different systems that every fleet uses,\n\n[03:49] read the data from the computer of the engine, made the decision,\n\n[03:54] booked the appointment with the shop, and the and got back and then got the truck back on the road as quickly as possible. In this case,"
+}

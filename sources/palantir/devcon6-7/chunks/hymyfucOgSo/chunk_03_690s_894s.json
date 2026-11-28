@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 894,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 18190,
+    "candidatesTokenCount": 961,
+    "totalTokenCount": 19151,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 13134
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4974
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 961
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[11:30] **Speaker:** So that could include understanding weaknesses in codebases,  \n[11:34] understanding critical hot paths of code that have brittle security around it,  \n[11:40] and also understand how agents behave themselves in order to go find those vulnerabilities.  \n[11:46] So in particular, if we look at understanding how agents actually acted to find the vulnerabilities that we saw earlier,  \n[11:53] we can apply agent introspection in order to understand every single tool call that was made, every single MCP  \n[11:59] server that was used, as well as all of the reasoning and thinking blocks that were included in it.  \n[12:05] So if an agent takes 10 steps, gets blocked,  \n[12:09] pivots, and then ultimately achieves its final goal of finding the vulnerability,  \n[12:14] we can understand exactly why it got blocked. How did it pivot and get away  \n[12:20] from that issue in order to achieve its desired goal?  \n[12:23] And then if we're able to feed these insights into future runs, we can improve this system so that the next run of Security  \n[12:30] Forge isn't just getting blocked again, but instead is more performant and can go directly  \n[12:36] to the end result that we care about to speed up that vulnerability remediation loop.  \n[12:42] And we're giving our agents access to all this information  \n[12:46] through updated agent definitions, through MCP servers and our knowledge store.  \n[12:51] And and in addition to the read access that we want to give agents,  \n[12:55] we also want to give them write access. And that write access includes writing outputs to the ontology.  \n[13:02] So we're storing data on those threat models in the ontology.  \n[13:06] We're storing all the vulnerabilities that are being found into the ontology, and storing all those penetration test reports in the ontology  \n[13:13] so that they can be used not only in future Security Forge runs, but also in all of your other workflows that are valuable.  \n[13:21] Additionally, we want to be able to dynamically test these exploits  \n[13:26] that are being found and these vulnerabilities that are being detected to introduce verifiability into the system  \n[13:33] so that when our human operators at the end of the system have to go in and take a look at these results,  \n[13:40] we can know for a fact that the results are of the highest signal and that we're not wasting their time when they have to look through a  \n[13:48] report of findings.  \n[13:50] And then lastly, we need to drive that knowledge capture that can be used in the future to capture that understanding of exactly  \n[13:57] where vulnerabilities are being found so that we can update engineering docs  \n[14:02] or otherwise improve systems so that vulnerabilities aren't even introduced into our codebases in the future.  \n[14:10] So with that,  \n[14:12] that's been our journey from starting with AI to impact and augment our security reviews  \n[14:18] all the way to closing the vulnerability remediation loop.  \n[14:21] And we've learned along the way that the model alone  \n[14:24] wasn't the only answer. It's all the context and the system around the model that we need to build in order to generate the best results.  \n[14:32] And we built this structure  \n[14:34] around the system to let it to scale to thousands of services, as well as interoperate with all the existing tools that we have  \n[14:42] so that we can compound and get smarter with every single run in order to secure our enterprise.  \n[14:48] Thank you."
+}

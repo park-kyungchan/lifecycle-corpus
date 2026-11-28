@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1127,
+    "totalTokenCount": 23050,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1127
+      }
+    ]
+  },
+  "text": "Here is the complete verbatim transcript of the requested video segment:\n\n[03:50] specifically to the domains and contexts in which we deploy our own software.  \n[03:56] So, for example, at Palantir,  \n[03:59] we have a microservice architecture,  \n[04:02] where we don't roll our authentication services  \n[04:06] to every single one of our products.  \n[04:08] Instead, we have a single service that each of those products integrate with.  \n[04:13] What that means is that there are specific design best practices and anti-patterns that our developers have to look out for.  \n[04:20] That specific knowledge, when applied to agents,  \n[04:24] is, enables them to find those misconfigurations  \n[04:27] that otherwise wouldn't be found with a generic Claude Code session.  \n[04:31] And that's the key insight.  \n[04:33] It's all of the information that has made our human engineers excel.  \n[04:37] We need to figure out how to give that information  \n[04:40] to the agents.  \n[04:42] And that brings us to Security Forge,  \n[04:44] which intends to close the vulnerability remediation loop, and it's what sits between your system of record,  \n[04:51] your source code, the documentation that you have about your engineering architecture and the deployment infrastructure,  \n[04:57] while coordinating everything through the ontology.  \n[05:00] And this allows us to autonomously find novel vulnerabilities.  \n[05:05] We're able to speed up the remediation of known vulnerabilities in our systems  \n[05:09] and otherwise understand our security posture and defend against  \n[05:14] those adversarial threats at the scale and speed that we need to operate at.  \n[05:19] And this loop,  \n[05:21] what you have is Security Forge, starting with the detection and the validation of vulnerabilities that are found,  \n[05:28] moving onto the remediation and resolution of those issues,  \n[05:32] and finally circling back and making this a continuously improving process that learns over time and gets better with every single run.  \n[05:41] So, I want to start with a real vulnerability that Security Forge found, and we'll begin at the end.  \n[05:48] With this, we have a recommendation of how to resolve this vulnerability.  \n[05:54] We can see  \n[05:56] that we can trigger an automated code generation service in order to go fix that vulnerability,  \n[06:00] or we can leverage the ontology MCP and package all of this context that Security Forge has gathered along the way in its ability to find this vulnerability  \n[06:12] and hand it to the developers where they know best, and that's likely going to be them working in Claude Code or Codex on their local machines.  \n[06:22] And by meeting developers where they are, we're able to give them the context about the description of that vulnerability, every single code location that might be at stake here in this vulnerability. What's the impact?  \n[06:36] Why did we find this vulnerability, and how did we find this vulnerability?  \n[06:40] Then we're able to ground the results of what we found  \n[06:44] in the commonly accepted community security communi- community standards  \n[06:49] of CVE records, of CWEs, of MITRE ATT&CK and D3FEND techniques.  \n[06:55] And in doing that, we make the system explainable and reliable so that we're not hallucinating  \n[07:01] a CVSS score or severity,  \n[07:04] and instead, we can rely on the ontology in order to ground the agent's results in what matters most.  \n[07:12] And from this reference knowledge architecture, we're able to understand exactly how that vulnerability was found.  \n[07:19] But  \n[07:20] how is that produced across all of these agents? And with that, we come into our orchestration layer.  \n[07:28] So, when we're looking at orchestrating multiple agents across an entire codebase, we like to start with a threat modeling step,  \n[07:36] just like how any application security review would begin.  \n[07:41] With that threat model in hand, we hands  \n[07:45] that information and context of the attack surface and of all the different API endpoints that could"
+}

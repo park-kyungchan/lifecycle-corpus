@@ -1,0 +1,32 @@
+{
+  "start": 1150,
+  "end": 1387,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21651,
+    "candidatesTokenCount": 1153,
+    "totalTokenCount": 22804,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15642
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 5925
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1153
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[19:10] **Speaker 1:** So one SAS file has three individual foundry transforms, [19:15] with the imports and a key key indicator here and key option that we do [19:20] is wherever we write Python, we include as comments, the SAS file [19:26] lines that are relevant to that Python code. So within the code itself, [19:32] we can take subject matter expertise, we can take foundry experts, identify [19:38] this SAS file is supposed to run this. This is the Python that executes that same logic, right? [19:44] So throughout the code, we can validate [19:47] in our original file, what's happening. In our transform, what's happening, keep that all within the file structure itself. [19:53] Finally, to reference to make it simple, we reference one SAS file to one foundry transform in the end. [20:00] We have a compilation agent which takes these transforms, compiles them together into one file in operational order, [20:06] deduplicates the imports, and does does validation across, [20:12] to do validation of the code within these transforms as well as [20:16] validation of the Python imports. And then this gets you to [20:20] a set of transformed files that should be relevant against the SAS files. And that gets you to the last mile, right? Where the hard work begins [20:28] and the expertise really helps of hooking those up to data sets, validating the outputs. [20:34] And we're currently working towards building out validation and reference frameworks, [20:38] so that we can start to evaluate the inputs and outputs of a file that we have, [20:43] versus inputs and outputs of a transform, and any incongruencies, [20:47] we're going to have agents start to validate and propose adjustments until those outputs are identical to each other. [20:54] So through this whole process, [20:57] taking six files takes about an hour or so to process through all this [21:02] with some human intervention. Like I said, that gets you most of the way there, and then you can really spend your effort on that last mile to really [21:09] hook everything up and validate. [21:12] So what we've learned through this is a couple best practices I'd like to share. One is, ontology is a data layer. [21:17] Use the ontology to house, store and warehouse all of your knowledge from prior work, as well as pass that information on. [21:26] Separation of concerns, right? So one agent, scope it down to specific sets of work, [21:32] so that we can focus and not have provide too much context, which takes us to three, curate the context you're passing. [21:38] So we don't overload agents with too much information, they start to get confused. [21:42] We're building out adversarial review, like it's talked about in Hivemind, [21:46] where once we develop a transform, [21:49] we'll have a different agent evaluate that transform, critique it for [21:54] against documentation, for issues that might come up, and then propose solutions. [21:58] And finally, human you can't take the human out of the loop. We certainly have several validation checks [22:03] because these are important systems. These are important code bases to modernize, [22:08] right? So, we're trying to speed along modernization [22:12] of legacy work into modern cloud architecture, allowing our software teams [22:18] to speed [22:20] to solutions for the Army. [22:21] Back to you, Mark. Any closing comments?\n\n[22:22] **Speaker 2:** Thanks, Alan. No, that was great. [22:24] Um, yeah, a couple closing comments. I I think [22:27] this use case is is a great uh, example of the power of [22:34] uh, the platform and what you can do with it. I I was really excited that the uh, Hivemind demo happened earlier today. I think there's a lot of [22:42] uh, similar uh, kind of logic that goes behind the construction of uh, automated uh, processes, [22:50] both with this project and with Hivemind. You're using a lot of the same functionality within Foundry. You're using AIP logics. You're using automations. [22:56] AI FDE helps sync everything up. That's how uh, Alan was able to kind of build this and pull this all together. [23:02] And at the end, you have a automated workflow [23:06] that is reusable"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1077,
+    "totalTokenCount": 23000,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1077
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[07:40] **Speaker 1:** occurs, minimum and maximum of these columns, right? So, you run a procedure, it returns results, and then you move on, right? Very uh listed out. And then files pass data to each other, as well as variables and macros.\n\n[07:52] So, our first step is to decompose this. Not just take a code file, but decompose it to core components that we can uh use down the line, as well as log that information for future use.\n\n[08:04] So, in this case, in the middle is our code manifest, which is our entire codebase. We have six SAS files around it that make up this codebase. And then each SAS file is decomposed into the procedures it uses, the data sets it references, the data steps it uses, as well as macros, system functions, file inputs, and other information.\n\n[08:23] So, out of one SAS file, we get nine different ontology objects of the core components of that file. And this is actually done just through regular expressions, all right? We have a pipeline that takes a SAS file, takes the text of it and parses it out to all these different components, and saves it to the ontology.\n\n[08:39] That way we can build up a you know a knowledge base of procedures that are used and enrich that information to use it for future processes.\n\n[08:49] In this this case, we have 54 different procedures identified, but only 12 unique ones. We can catalog that.\n\n[08:56] So, after we've decomposed all the files, move on to the warning system.\n\n[09:01] We take across the codebase uh across as well as each file and identify obvious warnings. They're either hard stops, which means this translation or transformation will not work without addressing, or soft flags, which is uh issues that we identified that may need to be addressed down the line, but aren't going to stop this process.\n\n[09:17] This is our first human-in-the-loop interaction where we take a subject-matter expert address these hard-stop warnings, provide additional context and a way forward for the agents to use down the line.\n\n[09:28] In this case, this is a uh essentially a warning agent which is takes all those core components, as well as the SAS file itself and does some triaging down.\n\n[09:37] So, we load up all the objects um and all the data from that. And then we start running uh several logic functions: one to do dynamic warnings, one for circular dependencies, uh file references, if there's a local file that's referenced that we don't have, right? That would be a hard stop, and we need to identify where that file is.\n\n[09:57] So, the outcome of this is a set of warning objects that need to be addressed by subject-matter experts or people who understand uh this codebase.\n\n[10:05] Um you can see for this perspective like this, in this case, this is the first time I've run this. PROC GLM is a generalized linear model, and the agent really doesn't hasn't seen that before. It has no reference to what that is. We have SAS documentation we can add to understand that. Or a subject-matter expert can come in here, add notes to that to under to describe what that is, so agents down the line will know that that's a linear model, how that operates, and that sort of information. And we build up that corpus of knowledge, so future iterations will know what a uh PROC GLM is, a PROC REG, which is just another linear regression, and so on and so forth.\n\n[10:40] And also identify maybe conditional statements that we need to to tweak and that sort of thing.\n\n[10:45] Once we've addressed the warnings, we go back, and our Recon agent goes file by file and makes a comprehensive uh analysis of each file in human-readable form. So, this is the major the next major point where we bring in subject-matter expertise in the codebase to evaluate uh all this information coming in a human-readable form. We can add information to it and then approve this prior to our translation uh workflows.\n\n[11:13] In this case, we get a summary of the file, what it's doing. We get a logical flow uh for each of the stages. I picked one file to follow all this through. This is our statistical forecast file that develops the forecast and builds it out.\n\n[11:26] So, it breaks it down into stages, identifying what the inputs and outputs are, key operations, uh the workflow and logical flow of this file in a human-readable form, referencing data sets, referencing procedures, referencing variables that can input and output,"
+}

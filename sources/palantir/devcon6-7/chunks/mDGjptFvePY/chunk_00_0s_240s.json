@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 990,
+    "totalTokenCount": 22911,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 990
+      }
+    ]
+  },
+  "text": "Here is a complete, verbatim transcript of the speech in the provided video segment, along with timestamps and speaker identification:\n\n[00:00] **Haley:** Hi, everyone. Uh, thanks for being here today. Pretty, uh, cool talks that we just saw. Orchestrator for our durability lay- layer for agents. [00:13] And what I want to do in this talk is, um, give an update on where we're going with agents, and a preview of what's coming. [00:23] So, we've learned from you and others in the field, and we're buil- building a full agent stack to solve the real problems we've seen when making agents in production. [00:34] The stack is built on top of the ontology stack that we know and love. [00:39] So, you'll see the lower layers in this talk, and some teasers of what's to come. [00:46] So, you just saw orchestrator for durability for agent loops. [00:51] And I'm going to talk about our new agent engine and our new Agent SDK. [00:56] Agent engine is the API and run-time layer that hosts and runs our agent primitives. [01:03] And the Agent SDK helps you easily build agents that run on top. [01:10] Uh, before we go into the agent engine and Agent SDK, I want to take a step back and talk about the lessons that we learned that led to this agent stack. [01:21] John talked about lessons we learned at the infrastructure layer, but I want to talk about lessons we learned at the agent design layer. [01:29] One of the big lessons we've learned is that agents aren't one shape. We've built task agents, copilots. [01:36] We've built simple agents, autonomous agents, interactive agents, AI FDE, AIP Analysts. [01:43] We've built agents that aren't interactive at all, and just about everything in between. [01:50] And we learned that any framework needs to handle providing developers ways to build all of these agents. [02:00] We've also learned that agents act with the world and vice versa. [02:06] And the real world is asynchronous. And so, in the real world, a reply [02:12] um isn't just when I spin up my laptop. An agent could be waiting on a nurse, a lab result, a build system, [02:20] each of which could take a week or more to come back. [02:26] And the world operates concurrently. A user could be working with an agent while an email comes in, or two emails come in at once. [02:34] You have race conditions. And so, the real world starts to look much more like a distributed system. Many agents and many humans. [02:44] And every participant in the system needs a different view. The nurse responding to the patient discharge. [02:51] The hospital admin making sure patient discharges have been done correctly for the day. [02:57] Maybe another model providing a feedback loop on the agent response chain. [03:03] You can't build trust without properly rendering the agent to each participant involved. [03:09] So, let's take an example that Ankit mentioned earlier, and I want to- to go into more detail about one of the [03:17] the functionalities we've built within AI FDE. This is the build functionality within AI FDE. [03:25] And so, as a user, I have the ability to spin up builds in AI FDE. Builds are long-running jobs. They have a status associated with them as such, so they can be started, running, canceled, failed. [03:37] Um, but because they're long-running jobs, they can take minutes or hours. So, when I'm in AI FDE, I want the ability to be able to skip [03:45] the results of my build and let the session continue. [03:49] But when those results come in, I want to be updated that they've come in, and I want my agent to properly respond to those results. [03:58] Um, but if another user canceled"
+}

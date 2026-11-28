@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1025,
+    "totalTokenCount": 22948,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1025
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[03:50] **Zander:** Flink or DuckDB or external systems like Snowflake or Databricks and query the same data with the same governance and underlying semantics.  \n[04:02] **Zander:** Iceberg also gives us a whole host of additional benefits that are worth talking about for a moment.  \n[04:08] **Zander:** Compaction of your data allows for granular control over the size of your Parquet files, allowing for true petabyte-scale tables.  \n[04:17] **Zander:** Row-level updates and deletes allow for novel new pipelining capabilities like CDC-style pipelines.  \n[04:26] **Zander:** Metadata parsing allows for very efficient queries and scans making OLAP-style queries incredibly performant on the platform, especially when you're using SQL Studio.  \n[04:37] **Zander:** And ex- uh exotic partitioning schemes allow you to he- allow users to have very granular control over the underlying layout of their data, again, improving performance.  \n[04:49] **Zander:** But this is the tip of the iceberg.  \n[04:54] **Zander:** What we've learned as we've started to build out our catalog is that the specification lacks a lot of things that our users deserve in terms of the ergonomics of using these tables on the platform.  \n[05:05] **Zander:** Examples of those include transactional builds and not leaving uh tables in an undefined state just because they fail or run out of memory.  \n[05:15] **Zander:** Schemas per branch. The Iceberg specification doesn't natively allow us to mutate schema on a branch. That means adding columns, changing their types, or removing columns is something that is currently purely blocked as a an activity that you can do on main.  \n[05:31] **Zander:** We've allowed the catalog to keep track of what a schema looks like on a branch, allowing you to really experiment with your data, figure out what you want it to look like in terms of the schema and the underlying files, and then merge your logic and data together.  \n[05:47] **Zander:** We've brought governance that should be familiar to you from the existing Foundry data sets. So that means that when data is marked upstream as say having P- PII, the markings propagate downstream as you transform and work with your data, and that will flow all the way into the ontology.  \n[06:04] **Zander:** Incremental tracking on the platform allows for CDC-style readers to keep track of exactly where they're at so that they don't fall behind and they never miss a row.  \n[06:15] **Zander:** Managed maintenance. We've made this super easy on the platform. So when we talk about the the advantages that we get when we have compaction, we need to do a bit more effort in order to actually allow folks to to to do that compaction operation very easily and with just a few clicks.  \n[06:33] **Zander:** As Ted mentioned before, bringing your own bucket and your own keys is critical to to what we're trying to achieve with the Iceberg catalog. So that means if you're have an existing AWS S3 or or Blob Storage in general, our catalog will work with that out-of-the-box.  \n[06:49] **Zander:** And of course, I wouldn't be here if I couldn't say that the ontology can natively be backed by these new Iceberg tables allowing for very efficient syncs and faster performance as we head towards our objects.  \n[07:03] **Zander:** Ted,  \n[07:04] **Zander:** should we show them what it looks like in reality?  \n[07:06] **Ted:** I think we should.  \n[07:18] **Ted:** So here, uh I have some data from my e-commerce side gig, and for those of you who've used the platform before, this is a very familiar view. It looks very much like uh the data sets that we have in the platform today.  \n[07:34] **Ted:** One thing you'll notice though is that this is an Iceberg table, and I want to highlight a couple of the features in the platform that we get from this.  \n[07:44] **Ted:** Firstly, Zander already mentioned maintenance. These are the procedures that keep your tables healthy and"
+}

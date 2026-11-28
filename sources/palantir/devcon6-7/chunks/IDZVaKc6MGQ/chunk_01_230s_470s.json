@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 929,
+    "totalTokenCount": 22852,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 929
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken audio within the specified timeframe:\n\n[03:50] driving the open-source software stacks that bring it to life.\n\n[03:55] Central to our open models is our Nemotron model family,\n\n[04:00] engineered specifically to deliver efficient, intelligent reasoning across a variety of compute footprints.\n\n[04:09] Spanning from nimble configurations like Nano to enterprise-scale architectures,\n\n[04:15] this model family democratizes top-tier cognitive capabilities.\n\n[04:20] It represents our commitment to providing models that are open,\n\n[04:25] accessible, and ready to tackle unique workloads.\n\n[04:31] At the top of the Nemotron 3 lineup is our Nemotron 3 Ultra model, our flagship model. With 550 billion parameters,\n\n[04:40] it's purpose-built for frontier-level reasoning, complex orchestration,\n\n[04:45] and multi-turn agent workflows.\n\n[04:48] Ideal for enterprises moving beyond basic queries\n\n[04:52] into autonomous, agentic AI systems.\n\n[04:57] Three breakthroughs that make Ultra stand out:\n\n[04:59] It learns from multiple expert teachers,\n\n[05:03] runs from a single checkpoint across Hopper and Blackwell, and is trained for real agent workflows,\n\n[05:10] giving developers higher intelligence,\n\n[05:13] simpler deployment,\n\n[05:14] and more dependable automation.\n\n[05:18] Ultra routinely punches above its weight class in instruction-following,\n\n[05:24] coding, and long-horizon planning.\n\n[05:27] By optimizing token efficiency,\n\n[05:30] it reduces cost per task while maintaining high accuracy.\n\n[05:35] And one of the most exciting things about Ultra is that it delivers frontier-level intelligence\n\n[05:41] while generating tokens five times faster than leading alternative open models.\n\n[05:48] As partners seek to adopt and deploy open models, though, often the first question that we get asked is how to set up an inference stack, and then how to ensure that it's optimized.\n\n[05:59] A do-it-yourself approach works great for early prototyping,\n\n[06:03] but it quickly results in operational sprawl.\n\n[06:07] To enable partners to quickly deploy GPU-optimized inference stacks,\n\n[06:13] we recognized a critical need to provide partners with basically an LLM inference stack in a box,\n\n[06:20] optimized from the ground up to run efficiently on their specific GPU cluster configuration.\n\n[06:29] That foundational need is exactly why we built NVIDIA NIM.\n\n[06:34] NIM handles the complexity of deploying and operating models so that your team doesn't have to.\n\n[06:40] NIM combines managed API simplicity with self-hosted control.\n\n[06:46] NIM Microservices package everything needed:\n\n[06:49] the latest models, optimized inference runtimes, standard inference and observability APIs,\n\n[06:55] delivered as enterprise-grade containers that run anywhere:\n\n[07:00] on a workstation, in your on-prem data center, or even in the cloud.\n\n[07:05] By using a NIM, partners can spin up production-ready model endpoints in minutes\n\n[07:13] with built-in observability, the ability to auto-scale, and updates.\n\n[07:19] Deploying integrate Deploying enterprise-grade AI models typically requires 3 to 6 weeks of manual engineering,\n\n[07:27] performance optimization, security hardening, and infrastructure setup.\n\n[07:34] NVIDIA NIM completely changes that by automating the entire lifecycle out of the box,\n\n[07:40] letting your team get to an optimized model endpoint\n\n[07:44] up and running faster.\n\n[07:48] NIM optimizes"
+}

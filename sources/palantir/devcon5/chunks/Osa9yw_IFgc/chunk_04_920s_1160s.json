@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21924,
+    "candidatesTokenCount": 1351,
+    "totalTokenCount": 23275,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1351
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the specified video segment:\n\n[15:20] **Speaker:** Stage three is quite long and complex, right?  \n[15:23] So within those stages, we can identify a complexity of how much work needs to be done as that executes in stages.  \n[15:31] So we've developed our decoding and our pseudocode documents.  \n[15:34] It's time to move to the encoding pipeline, which takes this information and runs through the encoding.  \n[15:40] There's actually a several-step process in an orchestrated manner.  \n[15:44] So we start with the same pseudocode document that we were talking about.  \n[15:48] That gets passed to an assessment agent.  \n[15:50] So the assessment agent's job is to look at the complexity and the number of stages and how detailed those stages are, and identify if it's going to be a single agent or an orchestrated framework  \n[16:01] to do these translations.  \n[16:03] And if it is orchestrated,  \n[16:05] uh what stages can be grouped together for a single agent to process, so that it keeps the context, as well as we can speed up the encoding within this.  \n[16:13] And it gives it\u2014we give it a framework across four different criteria regarding  \n[16:20] how complex it is, and assign it a complexity score, and that determines if it's orchestrated and how many agents.  \n[16:25] Going back to that concept of scoping agents down to limited context and limited work with that.  \n[16:32] So in this case, we have four different dimensions: What's the number of outputs?  \n[16:36] How much of the risk we identified earlier is concentrated in this file and in these stages, right?  \n[16:42] As well as uh interdependencies and a general confidence, right? If we have a low confidence, that we're going to assign more agents to triage that and work on it.  \n[16:51] After the assessment agent,  \n[16:53] assessment agent generates an encoding session, which we save to the ontology.  \n[16:57] So it just recommended an orchestrated framework, and it recommends three agents across those six stages we identified earlier.  \n[17:05] And we also get a complexity assessment of why it made that decision and what the major signals were, so we can evaluate that later as well.  \n[17:14] And you'll see here,  \n[17:16] each of these of translation  \n[17:18] agents is going to get various stages. This first one is getting stages one and two, which we identified were a little shorter.  \n[17:24] Stage three is going to be translated by itself by an agent.  \n[17:28] That was the long, complex forecasting model that was actually built out in that pseudocode.  \n[17:32] And then four, five, and six are going to take a third agent.  \n[17:34] So these can be done in parallel,  \n[17:36] but are referenceable once we run the final Foundry transforms.  \n[17:40] That gets passed to an orchestrator agent, which still develops what's called a transform contract for each of these stages here.  \n[17:47] So a transform contract  \n[17:49] tells the pseudocode what stages\u2014  \n[17:51] oh, tells the agent what pseudocode stages it's going to do.  \n[17:53] We're going to pull all of that information in. We're going to pull in all the information from the reconnaissance report for that file, as well as the warnings associated with that file.  \n[18:02] Uh we're going to pull in the lines of code from the SAS file that uh the pseudocode identified with those stages.  \n[18:09] So we're not using all the file; we're just using the context that's relevant to that agent.  \n[18:16] And then finally,  \n[18:18] uh we're going to  \n[18:19] develop what you see here, which is a transform contract.  \n[18:22] So this is all the detailed information we had before, and instructions to spell out  \n[18:27] this translation subagent how it's going to translate the file and the information it has.  \n[18:32] So in this case, this uh once this transform contract is made, it triggers your subagent for each of these.  \n[18:37] And we're going to go through several calls: one to filter information, one to validate  \n[18:42] the lines of code that we pulled in versus uh what's referenced in the pseudocode document.  \n[18:47] And then,  \n[18:48] you know, all this information compiled together for the transform agent to actually pull the transform.  \n[18:54] We're also pulling in Foundry documentation  \n[18:56] that it can reference to understand how to write a transform, what that needs, and that sort of thing.  \n[19:02] And then the final output,  \n[19:04] after we operate all this,  \n[19:06] is each of these subagents writes out a single Foundry transform.  \n[19:10] So one SAS file has three individual Foundry transforms uh with the imports,  \n[19:17] and key key indicator here and key op-"
+}

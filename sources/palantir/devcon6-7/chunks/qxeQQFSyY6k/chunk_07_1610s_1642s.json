@@ -1,0 +1,32 @@
+{
+  "start": 1610,
+  "end": 1642,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 2466,
+    "candidatesTokenCount": 177,
+    "totalTokenCount": 2643,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 666
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 1716
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 177
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from 26:50 to 27:22:\n\n[26:50] into a model that you own.  \n[26:52] Model Hubs and GPU Hubs, then  \n[26:54] let you deploy those models at scale using dedicated or multi-adapter inference.  \n[26:59] Our goal is to give you a model factory where each of your workflows can run on specialized models encoded with your business context.  \n[27:08] Right after this talk, uh you'll hear from one of our customers, McCarthy,  \n[27:12] who has successfully embarked on that journey and are starting to see results.  \n[27:15] Thank you."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1291,
+    "totalTokenCount": 23214,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1291
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcription of the provided video segment:\n\n[07:40] **Speaker 1:** is also very helpful  \n[07:42] to facilitate  \n[07:44] the collaboration. On the left,  \n[07:46] an agent asking users to provide the additional context  \n[07:49] to improve quality of the output.  \n[07:52] When agent asks  \n[07:54] rather than assumes, it keeps  \n[07:56] people in the loop.  \n[07:58] On the right, an agent could partially fill out  \n[08:00] the response and ask human to review it if it's not sure.  \n[08:06] In your future project, instead of making agents and humans work separately,  \n[08:11] integrate agent workflows  \n[08:13] as your users do their work.  \n[08:16] Finally,  \n[08:17] let's take a closer look at the mistake number three.  \n[08:20] Plain markdown text responses are dead ends.  \n[08:24] In this example, we are looking at the application built to run agentic analysis.  \n[08:30] Let's give it some critique.  \n[08:32] **Speaker 2:** Yeah, so I think the first thing I'm seeing is that the agent response is a huge block of text. There's no reference to resources. There's no sources,  \n[08:41] ontology. It's pretty illegible, and I can't actually interact with it to take me to how the agent has made the decision inside the platform.  \n[08:50] The other thing we try to do uh for this UI was  \n[08:54] build a visualization to give you an overview of what the chat responses could look like. But we didn't actually test the complexity of that scale, and you can see all the dots kind of overlapping with each other. So, it's not scaling with the chat complexity as well.  \n[09:07] **Speaker 1:** To address these pain points, we will enrich the responses with sources,  \n[09:12] ontology, and references.  \n[09:15] Now we are looking at a much more advanced version of the chat.  \n[09:19] As we redesigned this panel,  \n[09:21] we decided to render specific resources within the text itself.  \n[09:25] The corresponding subagents are linked as live entities.  \n[09:29] The knowledge nodes are referenced with IDs,  \n[09:32] and the ontology reference has its own special visual treatment in the chat.  \n[09:37] We also made components collapsible to allow users to peek into the agent chain of thought,  \n[09:43] giving a detailed breakdown of all the events that happen  \n[09:47] from the prompt to the response.  \n[09:51] It is no longer just a large block of a markdown text.  \n[09:55] This pattern also allowed us to give users access to exact code snippets  \n[10:01] and any artifacts generated in the process without overwhelming them upfront.  \n[10:07] When we showed this to an executive, they were able to understand that LLM response wasn't just made up, but actually was running code underneath the hood.  \n[10:19] Here is another example of a similar pattern from the earlier app.  \n[10:23] Here, we did not stop at just block of text for the AI response rationale.  \n[10:28] We also added a list of sources  \n[10:31] located under the text block. And this allows users to cross-reference  \n[10:36] the original material and ensure the quality of the decision they are making.  \n[10:41] Remember,  \n[10:42] if you're just generating raw text as your agent response,  \n[10:46] think about how you can enrich the agent responses  \n[10:49] with the richness of the platform itself.  \n[10:52] Now, I'll pass it off to Leader to give us a visual bonus tip.  \n[10:56] **Speaker 3:** Thank you.  \n[11:00] Okay. The last one, it is a bonus tip and it's about UI fixes  \n[11:06] and specifically how do we stop our apps from looking like AI slop.  \n[11:11] As we all know, vibe coding has changed who gets to build.  \n[11:14] We can all make a product that actually works.  \n[11:17] But as the model gets better at making things make uh look more polished,  \n[11:21] they are also really really good at making things look very similar.  \n[11:25] And users have started to notice that.  \n[11:27] As designers, that's now a real request for us to make it look less like AI generated and build more trust with the user.  \n[11:35] So let's name the pattern.  \n[11:37] Look at the app on the screen right now.  \n[11:39] Philip, how do you"
+}

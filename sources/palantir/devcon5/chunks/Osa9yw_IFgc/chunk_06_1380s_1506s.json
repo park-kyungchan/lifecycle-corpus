@@ -1,0 +1,32 @@
+{
+  "start": 1380,
+  "end": 1506,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 11016,
+    "candidatesTokenCount": 582,
+    "totalTokenCount": 11598,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 3012
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 7920
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 582
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from [23:00] to [25:06] in the video:\n\n[23:00] **Speaker 1:** to kind of build this and pull this all together. And at the end, you have a automated workflow that is reusable, that is language-agnostic, that uses the ontology to continue to build your uh  \n[23:14] your your, you know, breadth of knowledge across all these workflows, and take this one black box, which is what we started out with this problem, and be able to translate that to other legacy processes.  \n[23:28] We can take this, we can import a new code base, and then using the same lessons learned, the same ontology sets that we've built for this,  \n[23:36] you know, give more uh auditability, traceability, and validity to the output in a modernized format, to start to use Foundry to do what they were previously doing on-prem in legacy systems.  \n[23:50] Uh but this was all done with the tools that's available that we're going over uh through this uh you know, through this event here. And that uh, you know, the builders, you guys will have access to. Really, it's it's identifying the problem, you know, decomposing it,  \n[24:04] getting a list of the tools and capabilities, and figuring out what your automation, what your orchestration of agents works, uh will work, how it will work, excuse me. Uh and then implementing that.  \n[24:14] Testing, validating, iterating, and then eventually you get to a point where you're able to take this process, package it, and use it for really anything. Uh any problem that you see that could use these agents,  \n[24:28] uh it's not just for code transformation. You can do anything where you want to take some inputs, generate objects, generate a code base of knowledge, and then get that output.  \n[24:36] So, I think this is a great example of that. Uh I think uh, you know, we will continue to use uh this sort of framework in future problem sets. Uh, you know, the Army always has problems uh that need to be solved,  \n[24:49] and we're looking to continue to, you know, use the platform, use our expertise uh to solve them, and help uh improve the Army every day.  \n[24:57] So, that's uh all we've got. Thank you very much."
+}

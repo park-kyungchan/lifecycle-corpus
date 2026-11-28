@@ -1,0 +1,32 @@
+{
+  "start": 1150,
+  "end": 1390,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21925,
+    "candidatesTokenCount": 1140,
+    "totalTokenCount": 23065,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1140
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcription of the spoken audio within the specified timeframe:\n\n[19:10] and directly link the production agent into the the Model Studio training process. [19:15] Each training iteration um will automatically call the production agent and it will generate traces [19:22] as part of the training process by running it in uh Agent Sandbox. [19:28] Each run then will generate traces which will then be passed through a Python function uh [19:33] which will be the reward function that you implement. And the output of that Python function [19:39] will eventually feed into the weight updates and use your actual workflow embedded in the ontology [19:44] to train the the model. I think this is increasingly a direction we expect [19:48] post-training workflows to take in the near future. The ontology already understands [19:53] what your business context is and so we want to minimize the effort that goes into trace curation [19:57] and data creation and directly embed the workflow as part of the training process. [20:02] So, effectively we start using your ontology as the reinforcement learning primitive. [20:10] Okay, uh so let's switch gears now to talk about compute a little bit. [20:15] The lowest level in our agentic stack. Just about everything you do with open weight models [20:20] requires uh you to have access to GPUs whether it's training or inference. [20:25] We've been hard at work over the past few months to make GPUs super easy to use and and give you [20:30] access to them for compute. [20:34] GPUs tend to be quite different from regular computes. To start, they're quite expensive. [20:39] Um they're not interchangeable like CPUs. Like you cannot have a workflow that's running on [20:44] GPU X that you can simply port to run on GPU Y uh without considering the driver dependencies, [20:49] the runtime dependencies, and like a variety of things that you need to make sure work with specific GPU [20:53] architectures. And then to schedule jobs on GPUs, you need to take multiple variables into consideration [20:59] like what is the size of the VRAM? Uh what are the requirements from the model side? [21:04] Whether or not you need RDMA-connected nodes. So needless to say, running GPUs at scale [21:10] requires managing a lot of operational scale and complexity. [21:15] So, today we're launching something called regional hubs uh Regional GPU Hubs for AIP. [21:22] Within each of these hubs, we're adding GPU nodes and building primitives for scheduling, [21:26] security, and networking to handle all the operational complexity in a single place. [21:31] There's a lot of engineering that has gone into making this a reality and some of my colleagues will talk [21:35] about this in a little more detail in a later talk. The essence however is that if you click \"Deploy\" [21:40] on a post-trained model, AIP will fetch the GPUs from the Regional GPU pool and it will launch your [21:46] model to give you reliable and scalable inference for production workloads. The entire complexity, the [21:52] operational complexity of managing GPUs will remain invisible to you. [21:58] But what if you're in the experimentation phase of your model development and you want to test out a few different things quickly? [22:04] For the larger models, moving the weights around, downloading them for each iteration can be fairly [22:08] time- time consuming. And what if your workload doesn't see enough traffic? Uh it doesn't merit, [22:13] let's say, dedicated GPUs for inference. GPUs can be quite expensive. [22:18] If you remember from earlier in the talk where I introduced LoRA adapters as a first-class concept, [22:23] this is basically where they start becoming incredibly useful. [22:27] Today we're launching something also uh today we're launching something that we call Multi-Adapter Deployments. [22:33] With Multi-Adapter Deployments, if you train your model in Model Studio, at launch time you will [22:37] have the option of either picking a dedicated resource like we saw earlier, or you can choose [22:42] to launch it on an AIP Hub. [22:47] For supported models, Palantir will keep warm auto-scaling nodes for the base model uh on [22:53] GPUs within the AIP Model Hub and when you click \"Deploy,\" your adapter will be packaged and [22:59] shipped to these warm nodes to be ready for inference almost immediately. Since LoRA adapters [23:04] are much smaller in size compared to the actual base weights, we're able to dynamically swap"
+}

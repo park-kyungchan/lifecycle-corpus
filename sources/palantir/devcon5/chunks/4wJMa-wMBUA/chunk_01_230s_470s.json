@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 16456,
+    "candidatesTokenCount": 1077,
+    "totalTokenCount": 17533,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 11880
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4494
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1077
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[03:50] **Speaker:** able to simulate real world consequences.  \n[03:53] The consequences of acting upon data, choosing different logic,  \n[03:56] or coordinating specific actions.  \n[03:58] This goes far beyond code commits or atomic transactions.  \n[04:01] It's the simulation of complex and cascading decisions.  \n[04:05] And when working in the context where many of you live, whether that's in energy production  \n[04:08] or medical context, or military domains, or the manufacturing floor,  \n[04:12] this stuff is simply non-negotiable.  \n[04:14] Every decision carries actual opportunity and actual risk.  \n[04:19] In other words, we need the Ontology.  \n[04:21] And the shape of the Ontology system and the surrounding infrastructure is radically evolving  \n[04:25] to power human-agent teaming for builders working in these critical domains.  \n[04:30] Integration must move beyond the historic requirements of the modern data stack or ETL tools.  \n[04:35] Every data connection, every streaming or batch transformation,  \n[04:38] every health check must be composable by agents  \n[04:41] and must leverage foundational lineage, observability, and security.  \n[04:45] Orchestration must move beyond static definitions and processes that are chained to a particular runtime.  \n[04:50] Different agentic loops will require different underlying architectures  \n[04:54] and must be able to dynamically leverage different engines, tool sets, and interfaces,  \n[04:58] which all stay anchored in common security and compliance.  \n[05:02] Validation must be far more than a set of shallow checks that are performed post hoc.  \n[05:06] The criteria for success needs to be anchored in real world operations  \n[05:10] and continuous feedback from decisions being taken by humans and agents,  \n[05:14] and the full context of where and how particular actions are being taken.  \n[05:19] Now, just taking a step back, all of this matters  \n[05:22] because, as builders who are working in the crucibles of the world's most important institutions and industries,  \n[05:26] you are faced with an ever-shifting frontier.  \n[05:29] You know, I think some people fantasize about this hermetic reality where all work is simply solved,  \n[05:34] all work is simply automated.  \n[05:36] But if you're working within one of the contexts that many of you work in,  \n[05:39] you know the only constant is change.  \n[05:42] Demands on you are always changing, the environment is always changing,  \n[05:45] your competition is always changing.  \n[05:47] To simply automate away what exists today, in financial terms, is to produce beta:  \n[05:52] the same kind of output that everybody else will produce in some form.  \n[05:56] You need AI to produce alpha:  \n[05:58] distinct value that builds around your tribal knowledge and your unique advantages.  \n[06:02] And that requires human-agent teaming at ever-increasing bandwidths  \n[06:06] to navigate an ever-changing frontier.  \n[06:09] And if we zoom all the way out and think about the grand arc of this revolution  \n[06:13] and the ethos of forward-deployed engineering that's now universally accepted  \n[06:17] as the de facto way of building in the AI era,  \n[06:20] bluntly put, you need maximum leverage:  \n[06:23] to swarm at problems as fast as possible with human-agent teams,  \n[06:27] to metabolize learnings and iterate on new problems at machine speed,  \n[06:32] and to fuel a compounding intelligence core that is shared across all the outcomes you're pursuing.  \n[06:37] Not a set of Markdown files, not a denatured context graph,  \n[06:41] but the encoded intelligence that is yours,  \n[06:44] which empowers all reasoning entities, whether human or agent,  \n[06:47] building now and into the future."
+}

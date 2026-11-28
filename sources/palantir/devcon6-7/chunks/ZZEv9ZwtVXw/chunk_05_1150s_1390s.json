@@ -1,0 +1,32 @@
+{
+  "start": 1150,
+  "end": 1390,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21925,
+    "candidatesTokenCount": 1187,
+    "totalTokenCount": 23112,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 84
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1187
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the provided video segment:\n\n[19:10] **Speaker:** So you get the same views and out-of-the-box,\n[19:13] uh debugging tools, regardless of how you build.\n[19:16] So, Sinnie showed a low-code agent, so I wanted to show um, a pro-code version.\n[19:21] The, um this agent is defined using the Agent SDK,\n[19:26] and, similarly, rebooks passengers based off of cancellations and delays.\n[19:32] The agent configuration is done through this `defineAgent` block provided by the Agent SDK.\n[19:39] And here, we have our context items\n[19:42] and our events, like we mentioned before.\n[19:46] And remember, one agent design doesn't fit every workflow. The SDK\n[19:50] gives developers the flexibility to define the behavior their workflow needs.\n[19:56] And for our rebooking workflow,\n[19:57] flights often get delayed.\n[20:00] And sometimes delayed again.\n[20:02] And again.\n[20:03] Some of you might have experienced that coming to Miami.\n[20:07] Our agent can't make a rebooking plan and assume that the world will stay still.\n[20:11] So, to signal the agent as updates come in,\n[20:15] I've defined a custom live update event.\n[20:20] In Automate,\n[20:22] when a live update comes in, I can either create a new session with my agent, or send an event to an existing session.\n[20:30] So this automation is configured to send the live update event to our existing session\n[20:35] when a new delay or cancellation arrives.\n[20:39] We can see this all come together\n[20:41] in Agent Manager.\n[20:43] I'll go to a previous session that I ran\n[20:47] in the debug view.\n[20:48] And on the timeline, we can see the internal events that move the agent forward,\n[20:53] as well as our external event. This live update here comes in\n[20:57] multiple times as the agent is operating.\n[21:01] And if I wanted to simulate what the session looked like before\n[21:05] and after this update,\n[21:07] I can view historical snapshots and go back in time.\n[21:12] You get all of this out-of-the-box UI for free once you have an agent.\n[21:17] And you're empowered to build your own views on top of the agent primitive\n[21:20] using the Agent Engine APIs.\n[21:25] So now we see a session and we've seen one of the events come in.\n[21:28] I'm going to simulate sending an event directly to the agent in Agent Manager.\n[21:35] So I'll just take the payload here of this previous live update.\n[21:49] So with the Agent SDK, I can control I can control\n[21:51] exactly how the event is presented to the agent as it's doing work.\n[21:55] In this case, we load our event and render it to the agent. Gets rendered into the session\n[22:01] as a custom context item. And this event will wake our agent back up.\n[22:07] So we can see it here on the timeline.\n[22:10] And in this case, the agent already processed this update. It was the same site\n[22:14] same live update that the agent got before. And we can um see it recognizes and explains that the rebooking plan doesn't need to change.\n[22:22] So remember our second lesson, that trust is often the biggest bottleneck.\n[22:27] Here we can inspect what information the agent received and how it responded.\n[22:31] We can test behavior and inspect the results all in the same place because it's backed by the agent primitive.\n[22:37] And these UIs exist for pro and low-code.\n[22:42] And we know um so we've shown the Automate integration,\n[22:45] and you also get integrations for Workshop, OSDK, alongside debugging and observability views in Agent Manager and more.\n[22:52] And we know that many of you have built agents with existing SDKs, and we want to make it easy to bring them into the agent primitive\n[22:59] and get the same benefits.\n[23:02] So we're publishing out-of-the-box adapters for common SDKs.\n[23:07] This is a\n[23:09] agent"
+}

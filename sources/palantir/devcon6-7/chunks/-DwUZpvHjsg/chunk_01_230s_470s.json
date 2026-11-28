@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 943,
+    "totalTokenCount": 22866,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 943
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the video segment:\n\n[03:50] **Speaker 1:** ...and cost of sorting through all of those false positives was hidden. With all data integrated in a single place, we used the links between RFIs and change orders in our ontology to find which RFIs actually resulted in an impact to cost. This laid a foundation to fine-tuning a model to assist with correctly classifying RFIs, and now we need GPUs to perform this training.\n\n[04:10] **Speaker 2:** Fine-tuning needs big, expensive ones, and they're operationally complex. They need special data center conditions, and special software. So we really want them in a few places, managed centrally, allowing the- us to provision capacity for all of our customers as they need it. However, we don't want McCarthy engineers to learn a new set of primitives just for that. They need to be able to use the applications they know and love, like Model Studio, with the data they already integrated, governed by the same existing applications they have. That's why we have integrated familiar Foundry concepts: resource queues, with the new type of environment we are calling GPU hub. Here's what it looks like for McCarthy. Some of you have seen Model Hubs, which bring inference from different providers into your environment. It's the same idea, applied for training. And McCarthy were our early access partner. The Hub uses the same underlying building blocks of Apollo and Rubix, connected to a primary environment over private networking, and is built using the same security, legal, and compliance standards. And it doesn't have to be just one Hub. The same environment can connect to several, in different regions, with different cl- cloud providers, with different kinds of GPUs, and still be available to McCarthy engineers through the same resource management primitives. We have enough GPUs to run the training. What's next?\n\n[05:32] **Speaker 1:** We prepared the labeled examples for the task, pairing each RFI's subject and question with its yes or no cost impact label, then carried them downstream into the SFT dataset. We then split the data set 70, 15, and 15, where 70% was used for training, 15% for validation, and 15% held back as locked test cases. That gi- That gives us a training examples to learn from, validation data to guide development, and a separate locked set for evaluation. We also wrote AIP Evals for the decisions we care about: does the model identify the RFI cost impact signal against a reviewed label? We look beyond a single headline score using things like balanced accuracy and F1, considering false positives and false negatives. An alert that overwhelms engineers and a missed change create different kinds of risk. Now we just need to run this process many times.\n\n[06:22] **Speaker 2:** As mentioned, we have provisioned a new GPU hub in addition to your existing AIP Hub running closed-weight models. Afterwards, we ran a small model on the GPU hub. That produced the LoRA adapter you've just heard about, which is small ex- set of extra weights that sit on top of the base model. We are able to then run it for inference on the same GPU hub, and evaluate it against the closed-weight model. And then we did it a ton of times: different base models, different parameters, running side-by-side. Also, we leverage the standard Rubix autoscaling infrastructure to dynamically provision more GPUs as needed. For example, to run a larger model. And while we have promising early results, this infrastructure is flexible such that we can bring you different or more GPU capacity using a variety of infrastructure providers, or different GPU architectures as they become available, as well as leveraging new primitives, such as multi-adapter deployment on Model Hubs, where one base model will serve multiple adapters that you trained before. However, all this infrastructure is only as valuable as the outcomes we have been enabled.\n\n[07:31] **Speaker 1:** We ran our evals against a variety of frontier models to understand the baseline performance. As you can see on the bottom-left, the untuned, open-weight model is performing significantly worse than frontier, even though it's running faster and cheaper. Now let's see what happens when we provide the model a collection of confirmed cost-impactful RFIs and modify the model's weights."
+}

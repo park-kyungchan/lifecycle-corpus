@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1078,
+    "totalTokenCount": 23001,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1078
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken content from the video:\n\n[11:30] **Laura**: don't want to expose your voice agent to the whole internet. So we want to make sure that you have the po- power to determine the network configuration of your voice agent.\n\n[11:39] The next one is export controls. You don't want to let the builder decide what data the voice agent has. That data might be marked, so you want to make an information security officer of your company be responsible for approving that that data can get leaked over the phone.\n\n[11:56] And that there enough railways on that phone call.\n\n[11:59] The next one is model security. It's very important that some of you have geo-restrictions permissions on your model, so we want to make sure we comply with those. So the models that we provide you in the platform to use follow the geo-restriction guarantees that you require.\n\n[12:14] And the fourth one, as I said, it verified that I was Peter Patient before it tried to give me information about my appointment. And once it verified I was Peter Patient, it did not give me information about Patricia Collins. So we've built tools that you can use around your agent to make sure your agent performs to the standards that you want. It follows a simple pattern to build both deterministic and non-deterministic workflows.\n\n[12:39] So, I'll pass it to Kevin to explain a bit more of the security of how we did this.\n\n[12:44] **Kevin**: So, that was just the way we secured your data, but what about all of the other tools we use in Foundry? Laura, can you show us the workflow lineage?\n\n[12:51] **Laura**: Yes, let's go to slides. Thank you.\n\n[12:54] **Kevin**: Cool. First, I just want to highlight that that ontology is as simple as I said earlier. We had operating rooms, we had nurses, we have surgeons, we have patients. The thing to note is because we used ontology-native scenarios, we were able to do all of those sandbox changes without requiring any additional data modeling.\n\n[13:12] Let's look at the patient object for an example of of one of those objects.\n\n[13:18] So, you can see all of those properties, as we described, are here. Let's go look at the security to see those property those object policies in practice.\n\n[13:27] You can see we've secured every row of data as well as those sensitive properties and fields that are specific to the hospital and the patient and their communications.\n\n[13:38] Going back to the lineage, you can see that we also had a ton of functions pre-built in the platform. These are your backend tools that were already available and might be used for many workflows. Again, in scenarios, we were able to take advantage of those existing functions because all of those changes weren't just happening on the backend. They were happening within that sandbox within the ontology. You could call your actions, your functions, whatever tools you already had available.\n\n[14:04] Let's maybe take a step back from scheduling your appointments, but let's say I need to build even more.\n\n[14:11] If Peter Patient needed to cancel their appointment, I need a cancellation workflow. There are already some functions that let me do that in this ontology, like remove nurse assignment, remove surgeon assignment. I need to build a single atomic function that does all of those things when it gets cancelled.\n\n[14:27] I'm going to talk to you about how transactions, the feature we just built, allows us to do that.\n\n[14:36] Back to the slides.\n\n[14:39] Back to slides. Thank you.\n\n[14:41] So, maybe I'll set the stage a little bit.\n\n[14:45] As a developer, and as there becomes more developers wherever you work, building different things, there's going to be different teams owning different parts of your business. Let's say one developer team know owns nurses operations. One team owns doctor operations. One team owns all of the inventory.\n\n[15:02] I just want to work on appointments. I don't want to have to think through all the different things that it takes to reassign a nurse, but I still want to use their existing logic.\n\n[15:13] If I just use it without thinking too hard, I'm going to run into a problem. Let's say I just run a very simple piece of logic in the front end that just tries to run all of these. I unassign the nurse, I unassign the room prep, but then the call I make to unassign doctor fails. Maybe they had a bug in their code,"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 940,
+    "totalTokenCount": 22863,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 940
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[11:30] **Ramzi Karam:** agent aware of them. So, if you've noticed, when I did add the service object and I added the foreign key, um, on the incident, I get an error in my editor that says the service ID is missing from my triage agent. Um, and so that's a neat way of, um, of showing that because I have all of those concepts within this super-repo, when I make a change, I can tell like my editor and my linter rules can tell me, \"Hey, you added the service concept to the triage function, but that you haven't handled this in your agent.\" Um, and so I need to go there, and I just click here, and it tells me, \"Oh, like this is my triage agent.\" It's also defined in my super-repo, um, and I can do that, um, I can add that kind of like connection between services and agents. Um, so I'm going to be to very quickly just do this. Um, I have a prompt here that's pre-saved, and it tells my agent to assign services based on the root cause and analyzing the stack trace. Um, and then I have a tool called that a tool call that gets my service topology, uh, between the different services. Um, and so what I'm doing here is I used a third-party harness, uh. You can bring any harness you want to build an agent within the super-repo, um, and it will also be will have first-class support for agent SDK and everything that Natasha and everyone else spoke about today. Um, and so very quickly, I'll define those services, and this is the error in question, which is my triage decision was missing the service concept, um, that I added in my ontology, I added in my action, but I never updated my agent to do this. Um, and so if we go there, what I should see now is, um, if I close this, I should be able to take a ticket, let's say, um, and then triage it very quickly. Um, and hopefully my agent should now be aware of services, and it should be able to, um, kind of like show me the service view. Oh. One step that I forgot about is, um So, I don't have any seed data. And I actually forgot about adding seed data to this. Um, if we go back very quickly to my to to this view, you'll notice that I have five objects, three objects, but zero objects for my services. Um, and that's because I never went to my services, uh, MTS, which exists in my ontology seed data folder, um, and I never added those. So, I need those to do tests and integration tests. Uh, but I can just go here and uncomment those as well, um, and the service object. Um, and ideally I should be able to kind of like see a change here that tells me that I have those objects reloaded within my local embedded embedded ontology. Um, and so let's go back and run this again. So, if I triage the log in load uh log in latency ticket, um ideally I should be able to get that correctly triaged to my um to my auth system. Um, so I think I like this like services. What happened? Seems like I made a mistake in my code, uh which happens sometimes. Let's see where I did that. Probably didn't write the service down. Um, Cool. We can We can re-triage this service. Um So again, those mistakes happen um often during the development process. It could be a personal So, Still having a problem with that. Um, but the idea here is Well, we can skip this act. That was the last part of the demo, um and I can show you that it works right in a few minutes, but the idea is that this um this usually kind of like I get this quick feedback, and this quick developer loop across those different stages. Um, so what I did there is um I didn't have to go and add that service object to my ontology manually and then define my function, and then define kind of like the front end for it. Um, I can do this all within the super-repo. And if I notice that there is a mistake, or I notice there's a"
+}

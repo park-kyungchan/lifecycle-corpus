@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 981,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 5102,
+    "candidatesTokenCount": 417,
+    "totalTokenCount": 5519,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 3630
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 1390
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 417
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[15:20] **Speaker 1:** all the complexity in the ontology. We'll talk a lot more about that  \n[15:23] in a second. Um, but you can click into any of these artifacts and see, what did these evals look like?  \n[15:27] What were the metrics configured? Was it just doing side-by-side reviews?  \n[15:30] Um, if you really want to get into the weeds, you can see the tables and  \n[15:33] all of the side-by-side differences here as we scroll through.  \n[15:36] But, to- to kind of take a big step back,  \n[15:39] Evolve is this new layer of AIP that lets you pursue these optimization objectives so that you can improve your agents  \n[15:46] over time. Whether that means latency, whether that means cost, whether that means just performance in general,  \n[15:50] Evolve is here for you to deploy against your AI use cases  \n[15:54] in production. And the way it can work, the way it's so uh powerful,  \n[15:57] is because it's all rooted in the ontology, the domain  \n[16:01] model of your actual organization, and this rich  \n[16:04] observability layer of AIP, which has all of this  \n[16:07] information you need to see what's going on, see what's working, what's not working.  \n[16:11] And that's how AIP Evolve lets you compound.  \n[16:14] So, thank you, everyone."
+}

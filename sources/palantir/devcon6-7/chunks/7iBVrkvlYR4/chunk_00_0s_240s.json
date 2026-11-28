@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 851,
+    "totalTokenCount": 22772,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 851
+      }
+    ]
+  },
+  "text": "Below is the full, verbatim transcript for the video segment:\n\n[00:00] **Junsu:** Hi everyone. I'm Junsu from HD Hyundai.\n\n[00:04] **Greg:** And I'm Greg. I'm currently a forward deployed engineer at Palantir.\n\n[00:08] **Junsu:** And today we are going to talk about new capabilities we've been developing at HD Hyundai that allow us to run AI models on your device in edge environment with Foundry.\n\n[00:23] HD Hyundai is the largest shipbuilder in Korea and in the world. Across our shipyard, we built more than 100 ships every year for both commercial and military customers.\n\n[00:36] Before a customer can take delivery of ship, it must go through sea trials.\n\n[00:41] This is where we perform final quality checks and make sure the vessel is ready for the ocean and delivery to the customer.\n\n[00:50] These trials are complex. Issues emerge on board often while the vessel is offshore and disconnected.\n\n[00:58] Today, the shipyard may not see those issues until the vessel returns.\n\n[01:04] And every hour matters.\n\n[01:06] The deliv- uh delivery milestone doesn't move, so lost time must be recovered through the compressed schedules, rework, and additional resources.\n\n[01:18] Like we do across our other operations, we want to use Foundry to connect our work to the ontology.\n\n[01:26] That will help us capture test results more reliably and make the information easier to use.\n\n[01:33] Through the ontology, keeping track of sea trial is a valuable part of how we understand our business and operations as we interact with our customers.\n\n[01:47] But sea trials happen offshore. Internet connectivity can be unreliable or unavailable for days at a time.\n\n[01:57] We can't build a workflow that depends on always being online.\n\n[02:05] And we also want to bring AI to the ontology, helping people translate and summarize information and complete reports in a clear, consistent way.\n\n[02:16] So, how do we bring the ontology and useful AI with us, even when we are disconnected?\n\n[02:28] This is now possible with Palantir's investment in embedded ontology infrastructure.\n\n[02:34] The idea is simple: we can build a progressive web app that runs in a browser, works offline, and uses the device that workers already have.\n\n[02:44] The OSDK let us build disconnected workflows on top of the Foundry ontology, bringing that business context into the physical world.\n\n[02:55] While the device is online, it can download the relevant ontology data.\n\n[02:59] When it's offline, users can still read that data and make changes.\n\n[03:04] When the device reconnects, those changes can sync back to Foundry along with updates that happened while the device was offline.\n\n[03:16] In Ontology Manager, we enable peering for the object types we need.\n\n[03:22] This lets the device sync only the relevant changes between the local ontology and Foundry.\n\n[03:29] It's efficient, and we can configure it for the object types our workflow needs.\n\n[03:38] Now we're in the app. We've already selected a ship, and even though this device is offline, we can see relevant information, including past comments.\n\n[03:48] So, we can read ontology data offline.\n\n[03:52] Now, let's create something.\n\n[03:57] Let's say we found damage on a critical part of"
+}

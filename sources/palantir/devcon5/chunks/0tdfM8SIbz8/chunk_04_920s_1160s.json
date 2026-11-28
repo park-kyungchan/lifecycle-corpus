@@ -1,0 +1,33 @@
+{
+  "start": 920,
+  "end": 1160,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 15824,
+    "candidatesTokenCount": 778,
+    "totalTokenCount": 16713,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 4323
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 11418
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 778
+      }
+    ],
+    "thoughtsTokenCount": 111
+  },
+  "text": "Here is the verbatim transcription of the spoken audio for the specified segment:\n\n**[15:22] Speaker:** A more recent development is our deep integration with Snowflake, allowing you to leverage Snowflake compute on top of Foundry-defined transforms in the platform.\n\n**[15:33] Speaker:** So as you can see here, with a Foundry Iceberg input table and a Foundry Iceberg output table, you now have the choice of single-node compute, Spark, or Snowflake.\n\n**[15:44] Speaker:** What's particularly special about this is that you can continue to leverage the orchestration, governance, and pipeline authoring features of Foundry, while leveraging Snowflake's compute.\n\n**[15:57] Speaker:** For me, this is an incredibly energizing workflow to deliver on, as it really hits at the crux of what MMDP is trying to achieve.\n\n**[16:05] Speaker:** That is a truly interoperable data plane where there are no caveats, and it's low friction, and it's a real first-class offering.\n\n**[16:14] Speaker:** I have a short video that shows you just how first-class this is.\n\n**[16:18] Speaker:** So from a table, you can go to create a Pipeline Builder pipeline as you normally would.\n\n**[16:24] Speaker:** And at the bottom, where you would normally select between Spark or single-node, you can also select to choose external compute.\n\n**[16:32] Speaker:** Here, we set it up with an existing Snowflake connection, and this connection just tells the pipeline where the compute should run.\n\n**[16:41] Speaker:** From there, you get a completely normal pipeline authoring experience in Pipeline Builder.\n\n**[16:46] Speaker:** And this to me is what is so special about this offering.\n\n**[16:50] Speaker:** Pipeline Builder, in my opinion, is one of our most impressive applications. It's so strongly typed, it's so feature-rich, and there's really nothing else like it on the market.\n\n**[17:01] Speaker:** To be able to take advantage of this in your broader data architecture is a humongous win.\n\n**[17:07] Speaker:** In this case, we're just defining a really simple pipeline that filters down to a single row.\n\n**[17:13] Speaker:** And as you can see, all of the normal pipeline capabilities, like preview, work exactly as they would with any other Pipeline Builder pipeline.\n\n**[17:21] Speaker:** When we go ahead and run this, you'll be able to see that the compute is running in Snowflake.\n\n**[17:27] Speaker:** And once that underlying query gets kicked off, we actually get a nice button that can take us to the external platform and actually show us where that compute ran.\n\n**[17:45] Speaker:** So just to round out discussion, I wanted to frame how you should think about data plane in the broader context of AIP today.\n\n**[17:53] Speaker:** Over the next two days, you're going to see a ton of really cool demos and products that make use of AI and agentic flows.\n\n**[18:02] Speaker:** But the success of all of these depends on your data, your ability to scale, and your ability to build.\n\n**[18:09] Speaker:** That is what we are here to deliver on."
+}

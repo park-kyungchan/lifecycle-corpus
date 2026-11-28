@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 567,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 9285,
+    "candidatesTokenCount": 566,
+    "totalTokenCount": 9851,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2537
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 6666
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 566
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words from [07:40] to [09:21]:\n\n[07:40] **Jack McCarthy**: than frontier, even though it's running faster and cheaper.\n\n[07:43] Now, let's see what happens when we provide the model a collection of confirmed, cost-impactful RFIs, and modify the model's weights.\n\n[07:51] After tuning a small, four-billion-parameter model, and running it at our evaluation set, it reached about a 73% balanced accuracy, compared with 70, or 62% for Astra, at a fraction of the cost.\n\n[08:02] It also produced only 20% as many false alerts, saving significant amount of review time for our project engineers, at a slight cost of more missed positive cases.\n\n[08:11] This showed us that generic frontier models, which were designed for more math olympiad questions and software engineering benchmarks than making construction decisions, could be beaten by using our unique construction alpha.\n\n[08:21] We came away with three big lessons.\n\n[08:23] First, the real differentiator is data.\n\n[08:26] The carefully curated examples from the ontology gave us the leverage to improve performance.\n\n[08:31] Second, fine-tuning can genuinely perform better than frontier models on specific tasks.\n\n[08:36] And third, getting from a promising model to something teams can rely on in production, is a substantial infrastructure and product challenge.\n\n[08:43] Working closely with FDEs and devs like Vova, helped make fine-tuning scalable for enterprise workflows.\n\n[08:50] So how do we at McCarthy choose the next workflow to fine-tune?\n\n[08:53] We start with a task that's repeatable and important.\n\n[08:56] Often a classification or decision workflow.\n\n[08:58] Then we look for a single, learning, or a strong learning signal.\n\n[09:02] Clean historical examples, reliable labels, and, or production feedback.\n\n[09:06] Fine-tuning takes real effort, and it isn't the right answer for every workflow.\n\n[09:10] But when we find a well-scoped task, have relevant data, and evaluate against real-world decisions, fine-tuning can be a strong path from experimentation towards a dependable, production workflow.\n\n[09:20] Thank you."
+}

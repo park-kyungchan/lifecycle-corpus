@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1082,
+    "totalTokenCount": 23005,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1082
+      }
+    ]
+  },
+  "text": "- **[11:30] Speaker 1:** Second feature of Orchestrator we're showing today.\n- **[11:32] Speaker 2:** Great. So now, if I go back to that debugger to see the live execution of the agent, I'm able to see that it got past uh that await block. And in fact, it's reevaluating the criteria based on the uploaded document. And now, it's actually hit a different await block. It's now awaiting an inbound email. And to sh- to show this fully, I'll head back to the app. I now see that the criteria that for which the document I uploaded is approved, and the case status has moved from Agent Needs More Info to now Sent to Payer. So, basically, what happened is the agent decided that it had enough information, because all the criteria were approved, to actually draft a communication to the insurance company. So, it's send this outbound communication, um in the form of an email, uh to the insurance company, and I'll go ahead and actually open the inbox that we've set up for this, and I'm able to see that I have a list of all the prior authorization requests that the um agent has actually sent me. I can go ahead and actually respond to the specific um request uh for authorization.\n- **[12:35] Speaker 1:** And while Vishesh is uh typing up the reply to that, I want to highlight third and fourth features of Orchestrator, which are a little bit difficult to see in a UI because they're deep infrastructural capabilities, but I think this point in the demo highlights their existence and their necessity, which is the ability to have long-running and durable executions. Emails, I don't know about you, takes me a while to respond to my emails, might even take me a few weeks to respond to my emails. The execution that's sitting behind this, that's waiting for the email to come back, can't simply fail after some kind of timeout. I need to wait for a provisionally unbound an amount of time for this email to come in, and if the email passing failed, it would be totally unacceptable to go back to the start of the process, require me to on re-upload the document and resume the prior authorization flow. And so, I think this highlights the third and fourth features of Orchestrator as part of this.\n- **[13:21] Speaker 2:** Yep, and we're we're leveraging event listeners here, so that the emails are streamed in real time directly back to Foundry. And if I go back to the app, I'm able to see that now the agent has received an inbound communication, uh which is like the case has been approved. And if I scroll up, I can also see that now uh the agent has changed the status of the case from Sent to Payer to Approved, um and we're able to ensure that Catherine's able to receive uh the arthroscopic rotator cuff repair. So now, zooming out, I just want to recap what we've shown here. We've shown that, in a quite complex workflow of medical prior authorization, we can have AI be the orchestration layer of the workflow. What that means is an orchestration agent that's able to evaluate criteria, await human and external system input that teams up with smaller subagents that extract information from emails or extract information from documents, is able to automate an enterprise workflow. And now, I'll hand it back to Matt, who's going to talk about how to handle these things at scale.\n- **[14:22] Speaker 1:** Thanks. We're now going to open up the workflow builder that sits behind this to try and see a little bit about what sits behind the scenes. This is showing me all of the uh automations, actions, functions, etc., that sit behind uh the agent. So, we can see, as Vishesh was saying, we've got the main agent here, and then we've got the ability to parse the email as it receives is received from the inbound uh inbox. I can come in here, and I can try and figure out uh, how long has this been running for, um on average, right? Like, what's the P99 of duration? What does my model usage look like? Looks a little bit spikey here, cuz as we were building this, we were testing out different models. And this should help you figure out, well, is my token usage increasing, is my token usage decreasing? How much money am I spending on this? Additionally, I can also come in here, and I can granularly search through the logs. So, if someone tells me that there's a particular case that didn't go very well or the the LLM did something strange, I might need to go in and try and find all the relevant logs for that particular execution and granularly figure out what was the exact LLM requests and responses that were sent back. How long, what exactly what prompts, and on and on and on."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1104,
+    "totalTokenCount": 23027,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1104
+      }
+    ]
+  },
+  "text": "Here is a verbatim transcript of the audio in the specified video segment:\n\n[03:50] **Speaker 1:** in, I want to be updated that they've come in and I want my agent to properly respond to those results.  \n[03:57] Um, but if another user canceled the build in a different UI, then my agent should also reflect those updates. And these are just some of the requirements of this functionality.  \n[04:09] And as Ankit showed before, what this actually looks like is more of a state machine.  \n[04:16] And this is a simplified version where we have states that transition to other states, and rich human-in-the-loop interactions.  \n[04:26] And so, you can see as we start to stress test our agents against the requirements in the real world, it looks much harder to solve our problems with a simple while loop, wrapping simple tool calls.  \n[04:40] Because what we actually have is agents that need to be multiplayer.  \n[04:44] They need to handle race conditions, and incoming signals,  \n[04:49] and they have to have maximal flexibility and be renderable to all participants.  \n[04:54] This is not an easy list.  \n[04:58] And you may think that I'm laying on the requirements here, taking a bit of a strategy credit because this is what we've built,  \n[05:06] um but I'd argue that you've seen this before.  \n[05:10] In Claude Code, if the terminal dies while the agent is working, you lose all your subagents' work.  \n[05:16] So, this might be slightly annoying or costly in Claude Code, but in a different context, it can have mission-critical implications.  \n[05:26] On the battlefield, you need to know you're doing the right thing.  \n[05:30] And so, in the environments and stakes we operate at,  \n[05:34] we have to be able to provide these requirements to our agents.  \n[05:40] And so, we've built our Agent Stack to solve the problems we've seen in the field.  \n[05:45] I want to go into a demo to show actually how this looks in practice, cuz I think that's the best way to actually,  \n[05:52] uh, see what we've built here.  \n[05:56] So, I'm going to be building on John's example of discharge patient- discharging patients. So, our agent has the ability to discharge patients,  \n[06:06] um, and I'm going to be showing the Agent SDK. So, the Agent SDK makes it extremely simple defining complex agents.  \n[06:14] Uh, this is using the SDK, which is actually available here as a beta at DevCon, and we have a canary session later, so I'm very excited to see what you all build.  \n[06:25] Um, and so the Agent SDK makes a simple things simple. I can define a model, system prompt. In this agent, I have three tools associated with it: looking up patients, getting their lab results, and then discharging the patient.  \n[06:39] Let's look at the discharge patient tool.  \n[06:41] Also quite simple: uh name, description, input schema, and then an async execute function, and this calls our discharge patient helper, which actually discharges the patient  \n[06:52] and then tells the model that we've discharged the patient. Under the hood, these, uh the patients are ontology objects, and this is just running an action to tur- uh to uh turn a boolean field on the patient object from  \n[07:07] `is_discharge` false to true.  \n[07:09] This is simplified for the purpose of this DevCon demo. You can imagine in in, um,  \n[07:16] in the real world there's a lot more complexity, and we're actually going to add some of that complexity here in a second.  \n[07:22] But I want to start by just running this agent and showing what it looks like. So, I've got my discharge patient portal here,  \n[07:29] and I'll take my first patient, Aisha Patel,  \n[07:33] and I'll determine her discharge status by running my agent.  \n[07:38] So, we can see we have, um, a list of system prompt, user messages, assistant messages, these are actually typed as context items.  \n[07:47] I'll get back to that in a second,"
+}

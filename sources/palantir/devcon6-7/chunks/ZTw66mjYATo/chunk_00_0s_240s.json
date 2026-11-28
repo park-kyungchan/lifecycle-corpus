@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1744,
+    "totalTokenCount": 23665,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1744
+      }
+    ]
+  },
+  "text": "Here is a complete, verbatim transcript of the speech in the provided video segment, with corresponding timestamps:\n\n[00:00] **Dan Becker**: Welcome, everyone.  \n[00:02] So, I'm going to use this session to kind of expand a little bit on what Ankit just mentioned.  \n[00:06] In particular, about how to build production agents at scale,  \n[00:10] as it relates to the infrastructure layer.  \n[00:13] So, I want to show you how Orchestrator, our new product that we're launching,  \n[00:16] lays the foundation for building agents that you can trust.  \n[00:20] So, everyone here has probably seen a dozen demo-ware agents  \n[00:24] that seemingly tackle some interesting business problem or valuable workflow.  \n[00:27] But in reality, those agents almost always fail when you put them in production.  \n[00:32] But to see why that is, I actually want us to walk through building an agent from scratch  \n[00:36] and then look at all the ways in which that agent can fail  \n[00:39] before showing how Orchestrator, the new product we're launching,  \n[00:43] actually solved these problems.  \n[00:45] I'll then tie it all together with a demo at the end,  \n[00:47] where we can actually see this running on our DevCon stack.  \n[00:49] But before I build this agent, I kind of want to talk about how  \n[00:53] these agents don't exist in a vacuum.  \n[00:55] They They exist as part of a broader context,  \n[00:57] in part of your organization,  \n[00:59] which has a lot of integra\u2014 data integrations, processes,  \n[01:03] complex workflows, etc.  \n[01:06] So, all the problems I'm going to show you for a single agent get even more difficult to reason about  \n[01:10] and more challenging  \n[01:12] when these agents start interacting with each other in the rest of your organization.  \n[01:16] So, with that in mind, the pi\u2014 agent we're going to build today  \n[01:20] is a patient discharge agent,  \n[01:22] that's responsible for coming up with a discharge plan for a patient before they leave the hospital.  \n[01:26] So, what does this look like?  \n[01:28] Uh this agent works by taking in a patient identifier,  \n[01:31] getting some context from the current day,  \n[01:33] and then passing it off to an agentic loop  \n[01:36] to actually call some tools and draft a discharge plan,  \n[01:39] before finally awaiting for a doctor sign off before executing  \n[01:43] uh some real-world effects of sending off to a pharmacy and billing the insurance.  \n[01:47] It's pretty simple.  \n[01:48] Despite this agent being simple,  \n[01:50] it already has a large number of major issues that might not be obvious.  \n[01:54] Uh that's because when you run this agent in production,  \n[01:57] it's only a matter of time until it crashes.  \n[02:00] And this could be from the process dying,  \n[02:02] a node upgrading, out of memory issue,  \n[02:05] model failure, model provider outage.  \n[02:07] There's a million reasons why your agent might fail and it will eventually fail.  \n[02:11] And the first problem is actually that  \n[02:13] we need to detect that the agent failed,  \n[02:15] and that itself isn't that easy, especially when you have thousands of these running in parallel across your organization.  \n[02:20] And uh my colleague later today is going to talk about how we chal\u2014 tackled that problem, so I'm not going to touch on it right now.  \n[02:26] But,  \n[02:26] let's say, for the purpose of this discussion,  \n[02:28] we do discover that the agent failed.  \n[02:31] It's unacceptable for us to like just let that be. We need this to succeed eventually,  \n[02:36] because we need to make sure this patient gets their prescriptions, we need to make sure their insurance gets billed.  \n[02:41] Um  \n[02:42] So, let's do the naive thing that we want to do as a software engineer, which is:  \n[02:45] turn it off and turn it back on again, right? Restart the process.  \n[02:49] Well, the first problem we run into if we restart it is that  \n[02:53] the agent has no memory.  \n[02:55] Uh if the date the agent's data is only stored locally, then when you restart the process,  \n[02:59] it'll be gone,  \n[03:00] and uh  \n[03:01] that's kind of a problem, right? You can't resume anything.  \n[03:03] So, the naive solution here would be to take the agent's conversation history,  \n[03:08] uh maybe store it to disk or a durable store like S3.  \n[03:13] But this actually is not sufficient,  \n[03:15] because  \n[03:16] when this agent re-executes,  \n[03:18] even if the model stores the con\u2014 even if you store the model's conversation history,  \n[03:21] you're actually not going to have  \n[03:24] the stored results of these contextual variables. So,  \n[03:27] to make that concrete,  \n[03:29] let's take this \"since\" variable here.  \n[03:31] If I ran the agent initially at,  \n[03:33] let's say, 11:58 p.m. on a Tuesday,  \n[03:36] uh and then it crashes,  \n[03:37] and I rerun it at 12:02 a.m., just four minutes later,  \n[03:40] on a Wednesday,  \n[03:42] that variable is actually going to propagate into these tool calls  \n[03:45] and resolve to different values. So, the fetch labs call on the first run  \n[03:48] would return Tuesday's labs.  \n[03:50] The fetch labs call on the next run would return Wednesday's labs.  \n[03:54] This leads to  \n[03:55] non-deterministic behavior in your agent that can be really hard to reason about and causes a lot of problems."
+}

@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1369,
+    "totalTokenCount": 23290,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1369
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcription of the provided video segment:\n\n- **[00:00] Vova:** Hi, everyone. I'm Vova Koval, a software engineer working at Palantir on compute infrastructure for Sovereign AI.\n- **[00:08] Leo Deuker:** And I'm Leo Deuker, an AI engineer at McCarthy Building Companies. I'm excited to share what we've been working on.\n- **[00:13] Vova:** McCarthy's project engineers and Palantir's forward-deployed engineering team have been working on fine-tuning in Foundry's Model Studio.\n- **[00:22] Vova:** Leo will start with change order management workflow and introduce the data and the evaluations behind the experiment.\n- **[00:29] Vova:** I'll come back to explain the infrastructure powering it all.\n- **[00:33] Vova:** And then Leo will show you some exciting results and talk about what's next. So, stay tuned.\n- **[00:39] Vova:** Over to you, Leo.\n- **[00:40] Leo Deuker:** Thanks, Vova. Let me start with a little context about McCarthy.\n- **[00:44] Leo Deuker:** McCarthy is a fully employee-owned general contractor with 160 years of construction experience.\n- **[00:49] Leo Deuker:** Our teams coordinate owners, architects, subcontractors, and project teams to deliver complex projects.\n- **[00:55] Leo Deuker:** As work progresses, requests for information, or RFIs, can surface conflicts in the drawings or agreed scope.\n- **[01:01] Leo Deuker:** Some of those issues may ultimately require a formal change order.\n- **[01:06] Leo Deuker:** Here's a workflow from a job-site cost manager perspective. They open an alert, review the cited RFI, and assess whether it could affect cost or schedule.\n- **[01:15] Leo Deuker:** The model identifies RFIs that may signal a change, and drafts proposed revisions to the change package.\n- **[01:21] Leo Deuker:** The manager checks each suggestion against the source evidence and chooses what to accept.\n- **[01:26] Leo Deuker:** Accepted revisions are staged in the package for review, before the manager prepares and sends an owner notification.\n- **[01:31] Leo Deuker:** Earlier notice, supported by evidence, can help protect McCarthy's ability to recover costs.\n- **[01:36] Leo Deuker:** False positives erode trust, while missed changes can affect the bottom line.\n- **[01:40] Leo Deuker:** This is why we turned to fine-tuning, to ensure the highest possible accuracy in LLM-generated change alerts.\n- **[01:48] Vova:** Importantly, McCarthy wasn't starting from zero.\n- **[01:51] Vova:** By building Foundry, they already control data and compute engine behind every pipeline, the code behind every function, which LLM they use to run their workflows, how to define the ontology and how to use it, how to build applications, and generally, how to preserve knowledge that is unique to them.\n- **[02:08] Vova:** That's what we mean by sovereignty: taking control of your destiny at every layer of the stack, and choosing the options that work best for you.\n- **[02:18] Vova:** Today, we'll focus on one of those layers: models.\n- **[02:22] Vova:** The premise behind our multi-model data plane architecture is this: any data, any compute, any model, anywhere.\n- **[02:30] Vova:** However, most of the time \"any model\" meant picking from a catalog or registering an external model in Foundry.\n- **[02:37] Vova:** For our engagement with McCarthy, we believed it will not be enough.\n- **[02:41] Leo Deuker:** For us, fine-tuning creates value in three ways. First, sovereignty and economics. We can adapt and self-host models for our workflows with more control over deployment, token usage, and cost.\n- **[02:53] Leo Deuker:** Second, performance. Instead of relying only on frontier models, which are trained on software engineering benchmarks and Olympiad math questions, we can tune open-weight models around construction-specific decisions that our teams make.\n- **[03:05] Leo Deuker:** And third, compounding on our alpha. In Foundry, every action taken, data uploaded, or feedback sent in response to our model's outputs can be used to close the loop and train future versions of our own sovereign models.\n- **[03:18] Leo Deuker:** One exciting realization was that McCarthy already had roughly 110,000 historical RFIs labeled by project engineers for cost impact.\n- **[03:26] Leo Deuker:** Those labels capture real-world judgment and gave us a prom\u2014a promising starting point for supervised fine-tuning.\n- **[03:32] Leo Deuker:** But an RFI labeled yes for cost impact doesn't always lead to a change order, and we wondered why.\n- **[03:37] Leo Deuker:** Turns out reviewers were biased to\u2014towards making or towards marking the majority of items as cost-impactful.\n- **[03:43] Leo Deuker:** It was a case of better safe than sorry.\n- **[03:46] Leo Deuker:** Catching all change orders that would impact schedule or costs is incredibly important, but the human cost of sorting through all those false positives was hidden.\n- **[03:54] Leo Deuker:** With all data integrated in a single place, we used the links between RFIs and change orders in our ontology to fine\u2014"
+}

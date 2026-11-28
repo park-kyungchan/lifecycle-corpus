@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 962,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 3442,
+    "candidatesTokenCount": 221,
+    "totalTokenCount": 3663,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 2442
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 918
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 221
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken content from the video clip, including timestamps and speaker labels:\n\n- **[15:20] Speaker:** can help it maintain coherence throughout that autonomous session.  \n- **[15:25] Speaker:** As it takes these building blocks, it's able to work as an architect to design and document bigger processes.  \n- **[15:33] Speaker:** Here, it's using its Solution Design tools to come up with a draft plan for how it would implement a workflow.  \n- **[15:40] Speaker:** And then it can use that plan as a task list to actually go and execute and build out each of the pieces of that workflow.  \n- **[15:47] Speaker:** We have many more capabilities coming uh that are rolled out in AI FDE that we're excited to have you try out today at DevCon.  \n- **[15:55] Speaker:** That's what we had to show."
+}

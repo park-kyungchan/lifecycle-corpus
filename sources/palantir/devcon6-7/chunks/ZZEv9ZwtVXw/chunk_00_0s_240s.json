@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 736,
+    "totalTokenCount": 22657,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 736
+      }
+    ]
+  },
+  "text": "- [00:00] This is our presentation on the Agent Stack. I'm Natasha Armbrust, a group lead here at Palantir.\n- [00:06] And I'm Sinnie, also a group lead at Palantir.\n- [00:10] At last DevCon, we introduced the Agent Stack, and our pro-code agent SDK, built from what we learned deploying agents into production alongside our customers. Many of you in this very room. We dove into Orchestrator, Agent Engine, and the Agent SDK. And at the end, I teased two new products, Agent Manager and Agent Builder. Well, today, they're here, and I'm excited to launch both. We'll walk through how the Agent Stack models agents, build an agent with Agent Builder, and see all the capabilities you get once you have an agent. But first, I want to go back to basics. The Agent Stack was built around a simple question: What does it take to make an agent work in production? To figure this out, let's look at a simple version of an agent. This agent rebooks passengers onto new flights after cancellations and ground delays. We'll use this workflow throughout the presentation. It's a good proxy for any workflow with changing conditions, multiple participants, and systems that need to coordinate. This agent is built using an open source SDK. It's basically a model with tools and a while loop. And this might be what you'd start off with if you're trying to build an agent. But what if the tool call fails? What if another ground delay comes in while the agent is working? What if an operator needs to approve a rebooking? Or something goes wrong, and we need to understand what happened? These are the problems that arise when you bring agents into real operational workflows. They aren't edge cases. It's how the world works: distributed, concurrent, and prone to failure. As we deployed more agents into production, we saw these same challenges across very different workflows. And it led to a series of five lessons that each shaped a requirement for how agents need to work. First, tasks take time. Real work is ongoing, and the agent needs to stay with the task as it evolves. That opens up our agents to do more consequential work, like following a situation over days or weeks, and responding as changes occur. Second, trust is often the biggest bottleneck, not intelligence. If an agent says it rebooked your passengers, you need to know who moved on to which flights and why. Trust comes from being able to verify the agent's work. Third, failures happen mid-task. Models and tools will fail along the way. If you've ever built an agent, you know how common this is. A transient network failure can't mean a passenger never gets rebooked. Fourth, one agent design doesn't fit every workflow. For our rebooking agent, exploring alternative routes might be open-ended, committing a booking might follow a tightly controlled sequence, and an expensive hotel booking might require an operator's approval. Those need very different patterns of control, and so the workflow shapes the agent. And finally, mistakes repeat without feedback. How many times have you given your agent the same instructions only to have them mess up the next time? If you're doing this, you and your agent are living in Groundhog Day, the same mistakes over and over. I'd argue the feedback loop matters just as much as the agent loop."
+}

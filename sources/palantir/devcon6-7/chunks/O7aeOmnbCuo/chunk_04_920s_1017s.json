@@ -1,0 +1,32 @@
+{
+  "start": 920,
+  "end": 1017,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 8374,
+    "candidatesTokenCount": 500,
+    "totalTokenCount": 8874,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 6006
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 2285
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 500
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[15:20] **Yixian Shen:** ...that skill.  \n[15:21] And currently,  \n[15:23] we have a lot of opinionated design skill for you to start with.  \n[15:27] You can also create a skill as a Foundry resource, and AI FDE  \n[15:31] now support using, creating, and also editing a skill.  \n[15:35] Here is an example. For example, if I just  \n[15:38] mention something related to that skill, and then it will actually load the skill and actually started using it.  \n[15:50] All right. Just to recap:  \n[15:52] next time you're building your product,  \n[15:54] now you know that you can start with building with OSDK, share components library.  \n[15:59] Now you know that you can use design.md to make it look cool and also your branding.  \n[16:04] And now you know that you can apply this to your other 10  \n[16:08] or 20 different products with the help of the agent skill.  \n[16:13] In summary, in this session, we covered trust and attribution,  \n[16:17] encouraging collaboration,  \n[16:19] enriching the response, and also UI fixes for human-agent design patterns.  \n[16:24] Please feel free to go ahead and snap a picture of this slide. Always find a summary slide is what people comes back to later,  \n[16:31] and is what is most useful.  \n[16:33] And get ready  \n[16:35] to build your next agentic feature.  \n[16:39] I'll give 10 seconds for the slide.  \n[16:45] Okay. Let's design and build a better human-agentic,  \n[16:48] collaborative world together. Thank you."
+}

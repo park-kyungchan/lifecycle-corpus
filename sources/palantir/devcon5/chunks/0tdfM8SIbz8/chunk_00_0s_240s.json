@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1228,
+    "totalTokenCount": 23149,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1228
+      }
+    ]
+  },
+  "text": "All spoken words from the video clip are provided below as a transcript, with associated timestamps and speaker tags:\n\n- **00:04** Speaker: Hello, everyone. Thank you very much for coming. Today, I'm going to talk to you about the latest and greatest in the multi-modal data plane. But before I explain what that is, I'll quickly introduce myself.\n- **00:16** Speaker: So, I'm Ted. I co-lead our data plane group. Broadly speaking, we look after all of the core data platform features within Foundry.\n- **00:27** Speaker: So, a lot of you are probably going to be thinking, off the bat,\n- **00:33** Speaker: what is a multi-modal data plane?\n- **00:36** Speaker: It's our open data and compute architecture that allows you to integrate, manage, and ultimately extract value from your data.\n- **00:43** Speaker: It supports structured data, unstructured data, media, time series, and streams.\n- **00:49** Speaker: And at the crux of it all, we want to provide this without requiring you to do lengthy migrations or expensive replatforming efforts. Everything should just work seamlessly.\n- **01:01** Speaker: In a single phrase, it's the foundation of our AI platform.\n- **01:07** Speaker: So, in a more concrete terms, let me give you an overview of some of the products that fall into MMDP.\n- **01:15** Speaker: You can broadly break the data platform down into three pillars.\n- **01:20** Speaker: In the core, we have features that run across the entirety of Foundry and AIP.\n- **01:25** Speaker: These are based around orchestration and governance.\n- **01:29** Speaker: They provide functionalities like data lineage,\n- **01:32** Speaker: our enterprise pipeline management tooling,\n- **01:35** Speaker: and, of course, our best-in-class security model.\n- **01:38** Speaker: They're absolutely core to the development of MMDP. And whether we're building interoperability with external platforms or extending the feature set of our internal data platform,\n- **01:49** Speaker: these are always critical, and we never compromise.\n- **01:53** Speaker: On the left, you can see we have storage. And the theme here is interoperability.\n- **01:59** Speaker: Whether data is stored externally, or whether it's stored within the platform,\n- **02:04** Speaker: all of our products should work seamlessly,\n- **02:06** Speaker: and there should be no\n- **02:08** Speaker: there should be no gaps.\n- **02:10** Speaker: The\n- **02:12** Speaker: the most popular product, which really encompasses this to date, is virtual tables,\n- **02:16** Speaker: which allow you to store references to externally stored data sets. These could be in platforms like Databricks, BigQuery, or Snowflake.\n- **02:24** Speaker: All of our analytics, pipeline, and ingestion into ontology features work seamlessly with these as if they were natively hosted data sets.\n- **02:33** Speaker: A more nascent project is our undertaking of providing native Iceberg tables.\n- **02:39** Speaker: The key motivator for this was to unlock the interoperability features that Iceberg brings brings as an open standard.\n- **02:46** Speaker: But on top of this, we get a bunch of extra really cool features in the platform\n- **02:50** Speaker: and some pretty nice performance upgrades, too.\n- **02:54** Speaker: So, these two interoperability plays are on top of our core multimodal data architecture,\n- **03:00** Speaker: which we get from media sets, streams, and data sets,\n- **03:04** Speaker: all of which can power multimodal models in the platform.\n- **03:08** Speaker: Finally, on the right here, I have our compute pillar. And the theme here is flexibility.\n- **03:15** Speaker: In the platform, we allow you to choose the most appropriate compute for the job.\n- **03:19** Speaker: So, for real-time processing, you can use Flink on top of streams.\n- **03:24** Speaker: For low-latency, hyper-efficient batch transformations, you can use our single-node compute engine offerings.\n- **03:30** Speaker: And then, for really big data, you can utilize Spark.\n- **03:34** Speaker: On top of these in-platform offerings, we allow you to push down compute to external systems through our federated compute.\n- **03:42** Speaker: A more recent area of investment has been SQL.\n- **03:46** Speaker: We undertook this as a way of exposing Foundry compute in a way that was more familiar to more users, helping make the the whole platform more accessible.\n- **03:55** Speaker: Today, I'm going to do a real deep dive on two of these:\n- **03:59** Speaker: federated compute,"
+}

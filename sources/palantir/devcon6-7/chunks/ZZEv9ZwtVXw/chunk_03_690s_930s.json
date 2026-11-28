@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1173,
+    "totalTokenCount": 23096,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1173
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the video segment:\n\n[11:30] **Speaker 1:** asking the model to do something that you know should happen.  \n[11:34] With Agent Builder, I have a lot more control over the agent loop.  \n[11:39] And so, we have a section on the left that lets me  \n[11:44] configure uh logic to run before the agent runs, and I can simply find the action,  \n[11:49] add it,  \n[11:51] and this also lets me set values deterministically that the agent was originally setting before. Now I'm going to rename this nicely:  \n[11:59] Create  \n[12:02] Plan.  \n[12:04] And so, we're no longer relying on the model to provide the right inputs for actions that we know need to happen.  \n[12:10] I can now remove the action from the tools that are available to the agent  \n[12:14] and also remove my very aggressive system prompt.  \n[12:18] Much better.  \n[12:20] Now you have more control over the agent loop  \n[12:23] with fewer tokens.  \n[12:25] Now, another inefficiency you'll see if I just quickly run this preview here  \n[12:29] is that the agent will actually start by doing a lot of deterministic reading in SQL.  \n[12:35] And it's quite deterministic because the agent always needs to load policies  \n[12:40] and forecasts,  \n[12:41] and instead of having the agent, you know, figure out ontology SQL, knowing what filters to apply,  \n[12:48] I can simply give the agent a deterministic reading tool.  \n[12:52] And this is really easy with custom tools.  \n[12:55] And so I'm going to name this  \n[12:57] uh get  \n[12:59] Current  \n[13:00] Policies.  \n[13:00] Um this tool does not require any inputs,  \n[13:04] but I do need to\u2014  \n[13:09] I can look for Policies.  \n[13:12] And I don't want the agent to just read all of the policies, I actually want to be able to filter  \n[13:18] on just the policies that are currently relevant.  \n[13:22] And so it needs to be effective  \n[13:24] from before  \n[13:26] the current date, and this is a filter that the agent would have to know how to apply as well or it will risk loading way more more data.  \n[13:33] And then I can print this  \n[13:35] as a\u2014  \n[13:36] sorry, wrong button\u2014  \n[13:37] CSV  \n[13:39] to the agent.  \n[13:43] And now,  \n[13:46] a custom tool is important because the shape of tools defines how the agent works.  \n[13:51] And by doing this, we're guaranteeing that the agent would always read the right set of policies  \n[13:57] with the right filters every time. Another category of avoidable errors that we've eliminated.  \n[14:05] Our final problem with this agent  \n[14:08] is that we're asking the agent to do a bit of mental math. The part of rebooking that's actually agentic is coming up with the rebooking strategy,  \n[14:17] knowing which flights to prioritize and which airports to avoid, but the work to actually match bookings  \n[14:24] to flights once you have this strategy  \n[14:27] is actually deterministic.  \n[14:29] And so if we can let the agent write an algorithm dynamically  \n[14:34] based on the current constraints, it would actually not even need to lo- load all of the bookings into context, and it would let this agent solve this problem much faster and at a much higher scale.  \n[14:47] This is exactly what the code execution tool enables.  \n[14:53] Your agent can write code and execute it in a secure sandbox.  \n[14:59] It retains the flexibility of being able to respond to all these different types of requirements, while keeping the quality and correctness of the solution really high.  \n[15:10] The sandbox also exposes common libraries for analysis, computation, and artifact generation,  \n[15:17] plus platform APIs for loading dir- data directly from the ontology.  \n[15:22] Code execution is widely used  \n[15:24] in coding agents because it lets models work with data far more efficiently and"
+}

@@ -1,0 +1,32 @@
+{
+  "start": 230,
+  "end": 470,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1176,
+    "totalTokenCount": 23099,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1176
+      }
+    ]
+  },
+  "text": "Here is a complete, verbatim transcription of the provided video segment:\n\n[03:50] **Speaker 1:** are living in Groundhog Day: the same mistakes over and over.\n\n[03:55] I'd argue the feedback loop matters just as much as the agent loop.\n\n[04:01] Taken together, these lessons made us rethink agents as a whole system,\n\n[04:06] from how they run and recover, to how people interact with them, to how developers build them.\n\n[04:13] We had powerful pieces already.\n\n[04:16] AIP Logic let us run AI work to fi- workflows interactively,\n\n[04:19] or, sorry, headlessly.\n\n[04:21] Chatbot Studio gave us interactive experiences.\n\n[04:24] And our work with agents in code showed how showed us how much flexibility developers needed.\n\n[04:30] But operational agents needed all of those capabilities together and more.\n\n[04:35] That meant rethinking the foundation.\n\n[04:37] That's why we built the Agent Stack.\n\n[04:41] At the core of the Agent Stack is the ontology.\n\n[04:44] Gives an agent the same model of work that people use:\n\n[04:47] the objects, relationships, and actions that matter to the workflow.\n\n[04:52] Next is Orchestrator, our durable infrastructure layer,\n\n[04:56] where can pause and resume without keeping a VM running,\n\n[05:00] and failures don't mean having to start over.\n\n[05:05] On top of that is Agent Engine,\n\n[05:07] which provides our infrastructure for our agents.\n\n[05:09] Agent Engine backs the new agent primitive.\n\n[05:14] Then there are multiple ways to build agents:\n\n[05:16] the Agent SDK for code\n\n[05:18] and Agent Builder for low-code development.\n\n[05:22] Both publish to the same agent primitive.\n\n[05:26] And Agent Manager is where you find all your agents and observe and monitor them.\n\n[05:32] The key insight behind the Agent Stack is that we model the agent itself as a state machine.\n\n[05:38] That lets us represent not just what the agent does next,\n\n[05:41] but how it waits, recovers, and responds to change.\n\n[05:46] Before we see this in platform,\n\n[05:48] there are three concepts I want to remember, I want you guys to remember, as part of our new agent primitive:\n\n[05:53] sessions, context items, events.\n\n[05:58] Agents run in sessions.\n\n[06:00] For our airline, a session is an ongoing rebooking task.\n\n[06:04] It gives the work continuity through time.\n\n[06:08] Context items are strongly typed data within the session.\n\n[06:12] They let you control how information is rendered to the model\n\n[06:15] and presented to each participant, like our airline operator.\n\n[06:19] Events bring new information into the session\n\n[06:23] and move the work forward, like another ground delay arriving while the agent is already working.\n\n[06:29] Together, sessions, context items, and events power the agent primitive:\n\n[06:34] how the work persists, how information is stored and shared, and how the agent responds to change.\n\n[06:41] Remember these because you'll be seeing them again.\n\n[06:46] Last time, we showed you how to build on this foundation with code with the Agent SDK.\n\n[06:51] Today, Agent Builder brings that same foundation to low code.\n\n[06:55] Syni is going to show what that looks like in platform.\n\n[07:02] **Speaker 2:** Cool. Can we switch over to my laptop?\n\n[07:08] Thank you. Okay.\n\n[07:09] What you're looking at here is an OSDK app built on top of the ontology and the agent primitive.\n\n[07:16] I'll walk you through the workflow. We'll show how the agent is built in Agent Builder,\n\n[07:20] and end with some thoughts on why agent configuration matters.\n\n[07:25] So here, we're using the example of an airline, Agent Air.\n\n[07:29] Agent Air is based out of Newark, and, unfortunately, there's been a ground stop and flights are being canceled.\n\n[07:34] We need to rebook passengers, but that's quite a complex task.\n\n[07:41] So passengers in the same bookings need to be rebooked together,\n\n[07:44] like the Patel family here.\n\n[07:47] You also need to make sure that if passengers have connecting flights,"
+}

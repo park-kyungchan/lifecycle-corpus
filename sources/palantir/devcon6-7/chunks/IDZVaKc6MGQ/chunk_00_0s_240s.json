@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1272,
+    "totalTokenCount": 23193,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1272
+      }
+    ]
+  },
+  "text": "[00:00] Hi everyone. [00:02] My name is Vasil [00:04] um and I'm a forward-deployed engineer here at Palantir. [00:06] I have Tim with me who leads uh Public Sector Field Engineering at NVIDIA. [00:10] We recently partnered and in this session we're [00:13] going to share what we built together and, more importantly, why we build it. [00:19] So, we're going to start [00:20] with the \"why\": [00:22] the sovereign AI challenge. [00:24] Then Tim's going to take us through the NVIDIA Nemotron models [00:27] and what a NIM actually is. [00:30] Um [00:32] I'm going to come back for an Apollo and AIP overview [00:34] and then we're going to [00:36] show you how the thing works in action [00:38] uh by shipping a NIM through Apollo uh and using it in AIP. [00:43] Finally, we'll have some time for Q&A at the end. [00:49] So, let me start with the claim: [00:51] your AI sovereignty [00:54] dictates your institution's future. [00:55] Sovereignty is the precondition for choice. [00:58] Relinquish it [01:00] and you've handed your future choices to someone else. [01:03] No one- Nowhere is that more apparent than your weights. [01:06] Your institution's distilled, hard-won knowledge. [01:10] Control them [01:11] and you control your fate. [01:13] Lose them, and your alpha migrates into someone else's business. [01:16] This isn't theoretical. [01:18] The institutions doing the high-stakes work: on the battlefield, [01:21] in the hospital, on the factory floor, [01:24] these are the ones least willing to hand their data [01:28] over to someone else. [01:29] So, institutions feel forced [01:31] to pick a to pick a side. [01:34] Rent the frontier: [01:36] so, capability arrives fast, [01:38] but you never own your weights. [01:41] Or [01:42] own the stack. [01:44] You keep control, but then you inherit a second job: [01:46] maintenance, [01:48] patching, [01:49] vulnerabilities, hardware tuning, [01:52] distribution, and then [01:54] um [01:56] sometimes you- that the model doesn't even reach a real business problem. [02:04] So that trade-off is false. [02:06] There's no contradiction between sovereignty and capability. [02:11] You just need the right architecture. [02:13] And it comes down to two problems. [02:15] First, you have to own your AI: your models, your weights, [02:20] the infrastructure they run on. [02:22] And second, you have to make it deliver. [02:24] AI has to stay up-to-date, secure, and reach every environment you run: from 100 factories to an air-gapped network [02:32] or the edge. And then go straight to work [02:34] on your problems. [02:36] NVIDIA solves the first problem by [02:38] shipping [02:40] world-class [02:42] open models [02:43] tuned to the hardware [02:45] and [02:46] readily available to be deployed everywhere. [02:48] Part Palantir solves the second via Apollo which distributes and maintains those models across your whole footprint. [02:55] Then AIP turns them into safe, precise, operational value without your data ever leaving your control. [03:03] So, [03:04] sovereign and frontier-capable is no longer a trade-off. That's what we built and I'm going to hand it over to Tim uh to talk about the models. [03:13] Thank you, Vasil. [03:16] So hi everyone. The future of AI intelligence needs an open, collaborative ecosystem. [03:24] At NVIDIA, we are leading that charge [03:27] by providing open models [03:29] to empower our partners [03:32] to integrate, [03:34] to customize and innovate against. [03:36] From physical AI to agentic AI, [03:39] we're rapidly expanding our open-source repositories to fuel global innovation [03:44] across every major industry. [03:47] We aren't just building the world's best hardware. We're driving open-source software stacks [03:52] that bring it to life. [03:55] Central to our open models is our Nemotron model family. [03:59] In"
+}

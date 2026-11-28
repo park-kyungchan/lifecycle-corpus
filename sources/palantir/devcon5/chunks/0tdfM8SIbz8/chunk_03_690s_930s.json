@@ -1,0 +1,32 @@
+{
+  "start": 690,
+  "end": 930,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1159,
+    "totalTokenCount": 23082,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1159
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the spoken words in the specified video segment:\n\n[11:30] **Speaker**: At the top layer, we have the ontology,  \n[11:33] which forms the foundation of our value and decision-making layer.  \n[11:37] That's what's powering agents, automations, and applications.  \n[11:41] Below that in the core, we have governance and orchestration,  \n[11:45] and this is what allows you to deploy and to run these applications at scale.  \n[11:50] And then in the foundation, we have the multi-modal data plane.  \n[11:55] This layer exists to get your data into the ontology as quickly and as easily as possible.  \n[12:03] We recognize that to do that, it may mean taking advantage of existing resources in your organization,  \n[12:10] fitting seamlessly into what a data architecture you already have set up,  \n[12:14] or just uh working around existing barriers that exist in messy real-world situations.  \n[12:21] So to power the multi-modal data plane, we have both in-platform compute and federated compute.  \n[12:28] A few years ago, our data platforming capabilities looked something like this:  \n[12:33] You had a Foundry dataset input,  \n[12:35] you could define a transformation on that, which would run in Spark, and you would output to another Foundry dataset.  \n[12:43] Now Spark was a pretty reasonable choice here.  \n[12:47] It can run arbitrary data scale. It'll work for a 1 MB table, and it will work for a 1 PB table.  \n[12:53] However,  \n[12:54] a jack of all trades is a master of none,  \n[12:57] and the compute landscape has shifted significantly since Spark was originally developed.  \n[13:04] In recognition of this fact, we invested heavily in compute optionality in the platform.  \n[13:10] We added support for single-node compute engines like Polars, DuckDB, and DataFusion.  \n[13:17] This was in response to the fact that we now run in a cloud native way,  \n[13:21] instead of running on commodity hardware, where we need to share the load of compute between a bunch of machines together.  \n[13:28] On top of that,  \n[13:29] advancements in GPU and CPU architectures have meant that the parallel processing that we can leverage on a single machine has greatly improved.  \n[13:38] As such, these single-node engines are able to deliver incredible performance and efficiency characteristics.  \n[13:46] Seeing the adoption across the fleet since we initially rolled this out has been amazing,  \n[13:50] and it's been particularly cool to see the latency-critical workflows that were previously not possible with batch compute,  \n[13:56] but can now be delivered with these single-node engines.  \n[14:00] Uh if you would like to hear like more detail about these offerings in particular,  \n[14:04] we actually did a deep dive on this last DevCon, which you can find on YouTube.  \n[14:10] We built on this flexibility that we established with the options to choose single-node compute uh compute engines,  \n[14:17] and we extended the virtual table primitive that existed in the platform.  \n[14:22] So, as I already mentioned, virtual tables allow you to essentially store references to externally stored data.  \n[14:29] And in the platform, they look just like a regular dataset.  \n[14:33] Well, what we then did is we allowed you to define a transform on that data, just as you would be able to do with any other dataset.  \n[14:40] But what was special is that the compute would run in the external source system.  \n[14:46] This shows our commitment to two things:  \n[14:49] Firstly, it shows that you're able to leverage whatever compute makes most sense for your organization and use case.  \n[14:57] And secondly, it shows the commitment to fit with existing data architectures.  \n[15:02] There is one key problem with this architecture, though,  \n[15:05] and it's that the data and the compute must be collocated and federated.  \n[15:11] While, in some cases, this makes perfect sense,  \n[15:14] it does have the downside that it it means you're tightly coupled to whatever external system you choose.  \n[15:21] A more recent development is our deep integration with Snowflake,  \n[15:26] allowing you to leverage Snowflake compute on top of"
+}

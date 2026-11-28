@@ -1,0 +1,32 @@
+{
+  "start": 460,
+  "end": 700,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21923,
+    "candidatesTokenCount": 1537,
+    "totalTokenCount": 23460,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 82
+      },
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1537
+      }
+    ]
+  },
+  "text": "Here is the verbatim transcript of the specified video segment:\n\n[07:40] DevOps experience. Um, and so we don't want you to be able to build a SuperRepo and then have to go and click UIs to do this. So, what you'll be able to do is, using just a `foundry deploy` command,  \n[07:50] um whether you run that on your local machine or run that in CI, uh you'll be able to deploy to as many stacks as you want.  \n[07:56] Um, your application.  \n[07:59] Does that sound exciting?  \n[08:02] Do you want to see a quick demo?  \n[08:04] All right. I'll jump to my laptop.  \n[08:07] Okay.  \n[08:08] So, this is a notional demo of an incident triage um tool that I built for my team.  \n[08:15] Um it's a very simple one. You'll see that we have a bunch of tickets here, um and if you've been on call at some point,  \n[08:21] you probably know that you get a bunch of dumps of stack traces and messages  \n[08:26] um in those tickets, and you have some metadata that's not filled, because who has a lot of time for that?  \n[08:31] Um and so what we're\u2014what I built here is like build a quick agent that  \n[08:36] um I'm going to trigger here. What it does is it looks at this ticket. Um it's an agent that runs in platform, and then it's going to analyze a bunch of information,  \n[08:44] call tool calls uh that gets me my on-call schedules, et cetera, who's responsible for that part of the stack,  \n[08:51] um and it's going to just triage it to, it's going to decide a severity. It decided who the on-call person based on what they work on,  \n[08:58] and then um just like kind of like from the stack trace triaged that.  \n[09:01] Um,  \n[09:02] and so all of that is built in a SuperRepo. You can actually see the code here from the front-end to the ontology to the back-end that underpins it.  \n[09:10] Um, it's all defined in this SuperRepo.  \n[09:13] Now, th- this is kind of like the front-end view of this, but I wanted to show you the guts of it.  \n[09:18] Um so, what does my ontology look like behind this? Um so, if I pull back the curtain on my on my application,  \n[09:24] I have this view which is kind of like my backdoor or admin view of what my ontology looks like.  \n[09:30] And you can see that I have two concepts in my world. So, I have the engineer and the incident, and they're linked by an assignment link  \n[09:37] between those two objects.  \n[09:38] Um, but if you notice those tickets,  \n[09:41] so if I like  \n[09:42] pull this back,  \n[09:43] if you'll notice, I have the service  \n[09:45] uh field that's not being filled, and my agent doesn't know about how to triage my my tickets to my services.  \n[09:51] And that's because I don't have the concept of a service within my world.  \n[09:56] Um, my ontology does not know about services, and that's what we're going to implement very quickly.  \n[09:59] Um, so if I go back to my code, I have this `ontology.mts` file  \n[10:03] that defines my ontology in code. I can do this programmatically. I can do this in a loop. I can do this with an agent, uh whatever uh you'd prefer.  \n[10:11] And what I'm going to do is come here and like,  \n[10:14] um and just  \n[10:17] uncomment the service object.  \n[10:18] Um, and so what I should be able to see is, if I go back to my ontology, kind of like admin view,  \n[10:24] it will automatically update. Um and so what it's doing is, it's not just um reading the code in this case, what it's doing is it's reading the ontology back-end that's running locally and just reflecting that state of the world um in here.  \n[10:35] So, I can see very quickly, oh, now I have services.  \n[10:38] Um, and we know about services, but they're kind of like disconnected. So, what do I do about that?  \n[10:42] Well, I have to add links, of course.  \n[10:44] Um, and the way that I do this is I link services to incidents, but I also link services together,  \n[10:49] because  \n[10:51] uh they're interconnected and they have dependencies. And I just need to go there and define a foreign key on the on the incident object.  \n[10:59] Um, and and what we should see is, in a second, what we're doing under the hood is we're entirely regenerating your OSDK.  \n[11:06] We're regenerating your OSDK, we're changing the development server, we're changing your um your schema there, and then we're reloading your seed data so that you can quickly test um your code changes, you can quickly test your application live as it's going.  \n[11:19] Um, and so I think that's kind of like a neat way of visualizing what all that's happening under the hood of my application. Cool. So, now I have different objects. I have services. They get linked to incidents.  \n[11:28] Um, how do I make my agent aware of them?  \n[11:32] So, if you've noticed, when I did add the service object and I added the foreign key um on the incident,  \n[11:39] I get an error in my editor that"
+}

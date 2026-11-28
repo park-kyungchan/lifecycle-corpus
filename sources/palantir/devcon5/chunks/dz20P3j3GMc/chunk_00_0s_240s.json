@@ -1,0 +1,32 @@
+{
+  "start": 0,
+  "end": 240,
+  "finishReason": "STOP",
+  "usage": {
+    "promptTokenCount": 21921,
+    "candidatesTokenCount": 1157,
+    "totalTokenCount": 23078,
+    "trafficType": "ON_DEMAND",
+    "promptTokensDetails": [
+      {
+        "modality": "AUDIO",
+        "tokenCount": 6001
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 80
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15840
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1157
+      }
+    ]
+  },
+  "text": "All spoken words from the video segment are transcribed below, including accurate timestamps and speaker identification:\n\n- **[00:00] Kevin**: Hello, DevCon! Thank you for joining us for our third sessions, specifically about updates to our ontology foundations. I'm Kevin, one of the ontology group leads at Palantir.\n- **[00:13] Laura**: I'm Laura, I'm a software engineer for data connection and real-time voice.\n- **[00:17] Kevin**: We're both really excited to announce some new foundational features coming to the ontology, specifically that will better support and enable your agentic workflows.\n- **[00:27] Kevin**: When we think about building new features in the ontology, we reason about them in two separate ways. One: how do we expand the capabilities of the platform? How do you do more with your existing ontology?\n- **[00:39] Kevin**: And then two: how do we provide you with the proper guard rails so both your users and agents can operate in a secure and safe way?\n- **[00:48] Kevin**: Well, in classic Palantir fashion, I think the best way we can show you this is with a demo. We're going to show you some of our favorite recent features, and Laura, thankfully, built a notional\n- **[01:02] Kevin**: operating room scheduling app quickly over just this weekend, and I think it will use an ontology many of you are familiar with: nurses, patients, doctors, etc. So, I'll kick it over to Laura.\n- **[01:13] Laura**: Yes, so I'm going to take the role here of a nurse. I'm in the ER and I need to help schedule patients for operations, but obviously\n- **[01:22] Laura**: for that I built an ontology OSDK application. So, I'm going to log in as a nurse. You guys can see here my OR schedule. I have operations that are going on across different ORs,\n- **[01:33] Laura**: but as a nurse I really do not have the time to sit down in a computer and understand the patient preference, the blood supply, the equipment,\n- **[01:42] Laura**: the hours of the nurses, the hours of the doctors. So, what if I had all those constraints encoded in my ontology and I can leverage the power of voice agents to help me schedule new patient on this OR? So,\n- **[01:56] Laura**: shall we try it out? I have a voice agent here to help me.\n- **[02:01] Voice Agent**: Hey, I've got the board up. What do you need?\n- **[02:04] Laura**: I was wondering if you can help me schedule Patricia Collins for a last-minute cardiac bypass?\n- **[02:10] Voice Agent**: Sure thing. Let's get Patricia Collins on the board. How long do you expect that cardiac bypass to run?\n- **[02:18] Laura**: It should be around three hours.\n- **[02:21] Voice Agent**: Got it. That's 180 minutes. Running that through the schedule now. Let me pull up options for that.\n- **[02:32] Voice Agent**: Looked at the whole board and cross-referenced surgeon availability, patient preferences, and room capabilities. B fits best. Dr. Miguel Dubois in operating room two. Three fewer moves than the best outcome option.\n- **[02:46] Laura**: So, before I keep talking with my voice agent, what just happened? My voice agent has helped me understand the ontology constraints and come up with three different scenarios. But,\n- **[02:57] Laura**: those scenarios, first of all, they're not ephemeral. I can go around in the ER and come back later and keep editing them. But, they're also not in production data. I'm not editing the production data. I'm leveraging the power of\n- **[03:10] Laura**: ontology scenarios, which are data-persisted sandboxes that allow you to use all your ontology toolbox: your actions, your functions, but without touching\n- **[03:20] Laura**: your live data. So, let me keep talking with my voice agent to see if I can com- come up with a solution that I want in production.\n- **[03:29] Laura**: Great. Can you help me figure out the difference between option A and B? What are the nurses hours looking like for those?\n- **[03:36] Voice Agent**: Sure. The difference between A and B: A gives you Dr. Aiko Patel, a top cardiac specialist, but it takes four schedule changes and a lot of reshuffling.\n- **[03:46] Voice Agent**: B uses Dr. Miguel Dubois, who's not a cardiac specialist, but has a good track record for this procedure, and it only needs one minor adjustment.\n- **[03:54] Voice Agent**: Now, neither option adds nurse overtime. All nurses stay on regular hours in both scenarios."
+}
