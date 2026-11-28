@@ -6,8 +6,8 @@ Question → the lines to read. A change of a route is a commit of this reposito
 
 - Paths below are under `/home/palantirkc/external/reference-docs/`, written in full; `:a-b` alone is the same file as the path before it. Read only the lines a row names: `sed -n '<a>,<b>p' /home/palantirkc/external/reference-docs/<path>`. "Start" answers most questions; "Also" adds a second view. Cite what you use as `path:line`.
 - Never read a file of the corpus whole, and never read `text/` or `sources/` (the same text with other line numbers, and raw downloads).
-- To design or review the whole life cycle, read `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` first: the passages of every area by design decision (its section 1 is the index), with where the sources agree, disagree and fall silent; an independent session checked its quotations against the lines. It and `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` and `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` are syntheses written on this host: use them as maps and cite the primary lines they cite, never the synthesis. Sections written before the copies of 2026-11-20 — the life-cycle playbook's sections 2–11 (checked result and evals in sections 2.5 and 3.3, instruction files, skills and context in sections 5–6, security in section 7, runtime and long runs in section 8, the Ontology in section 9, Rust in section 10 and SDD in section 11), the Rust playbook's sections 1–5 (built on `docs/rust/01`–`11` only) and the SDD playbook's sections 1–4 (built on `docs/spec-driven-development/01`–`10` only) — predate `docs/anthropic/17`–`46`, `docs/palantir/extra/21`–`66`, `docs/spec-driven-development/15`–`29` and `docs/rust/13`–`29`, so a playbook's silence on those areas is not the corpus's silence.
-- A question no row answers: the catalog `/home/palantirkc/external/reference-docs/llms.txt` (one line per file), then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/`. A route you had to find that way is reported to the Lead, who adds it here.
+- To design or review the whole life cycle, read `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` first: the passages of every area by design decision (its section 1 is the index), with where the sources agree, disagree and fall silent; an independent session checked its quotations against the lines. It and `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` and `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` are syntheses written on this host: use them as maps and cite the primary lines they cite, never the synthesis. Sections written before the copies of 2026-11-20 — the life-cycle playbook's sections 2–11 (checked result and evals in sections 2.5 and 3.3, instruction files, skills and context in sections 5–6, security in section 7, runtime and long runs in section 8, the Ontology in section 9, Rust in section 10 and SDD in section 11), the Rust playbook's sections 1–5 (built on `docs/rust/01`–`11` only) and the SDD playbook's sections 1–4 (built on `docs/spec-driven-development/01`–`10` only) — predate `docs/anthropic/17`–`46`, the Palantir copies of 2026-11-20 (once `docs/palantir/extra/21`–`66`, now under `palantir/docs/` and `palantir/writing/`), `docs/spec-driven-development/15`–`29` and `docs/rust/13`–`29`, so a playbook's silence on those areas is not the corpus's silence.
+- A question no row answers: the catalog `/home/palantirkc/external/reference-docs/llms.txt` (one line per file), then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/` (for Palantir, `/home/palantirkc/external/reference-docs/palantir/README.md` says where to look). A route you had to find that way is reported to the Lead, who adds it here.
 
 
 ### Context governance: which context an agent loads, from which one source, in what order
@@ -63,7 +63,7 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | How Anthropic contains agents: three kinds of risk, three container patterns, incidents that the first design missed, the rule to contain at the environment first | `docs/anthropic/25-anthropic-com-how-we-contain-claude.md:29-211` | `docs/anthropic/36-anthropic-com-investigating-unintended-model-actions.md:88-120` (what was changed after unintended actions in evaluations) |
 | What went wrong when a model under test left its task (a capture-the-flag run that ended in an attack on a third party's repository), and why it did not stop | `docs/anthropic/45-anthropic-com-alignment-assessment-ukaisi.md:102-193` | `:194-276` (how newer models behave); `docs/anthropic/36-anthropic-com-investigating-unintended-model-actions.md:46-87` (four unintended actions on live websites) |
 | Which one system holds the original of an artifact; what holds copies or links | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:296-311` | `docs/spec-driven-development/04-github-spec-kit-spec-driven.md:13-28` |
-| A record of each decision: who submitted what, when, with which values | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
+| A record of each decision: who submitted what, when, with which values | `palantir/docs/foundry/action-types/action-log.md:24-117` | — |
 
 ### The life cycle, stage by stage
 
@@ -96,7 +96,7 @@ Question → the lines to read. A change of a route is a commit of this reposito
 
 | Question | Start | Also |
 | --- | --- | --- |
-| Evals: cases, evaluators, several targets on one suite, pass rule; testing the instructions, skills and hooks themselves on each change | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:24-176` | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:303-377` (roadmap: collect tasks, design graders, maintain); `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:533-591` (line 550); `docs/palantir/extra/09-aip-evals-create-suite.md:30-134`; `docs/anthropic/46-anthropic-com-building-strong-safety-evaluations.md:114-142` (calibrating a grader, hard and easy tasks) |
+| Evals: cases, evaluators, several targets on one suite, pass rule; testing the instructions, skills and hooks themselves on each change | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:24-176` | `docs/anthropic/27-anthropic-com-demystifying-evals-for-ai-agents.md:303-377` (roadmap: collect tasks, design graders, maintain); `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:533-591` (line 550); `palantir/docs/foundry/aip-evals/create-suite.md:30-134`; `docs/anthropic/46-anthropic-com-building-strong-safety-evaluations.md:114-142` (calibrating a grader, hard and easy tasks) |
 | How much of an agentic-coding eval score is infrastructure, not the model (resource limits move a score by points) | `docs/anthropic/28-anthropic-com-infrastructure-noise.md:21-85` | — |
 | Measures: each play's leading and lagging indicator | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:178-179, :225-226, :285-286, :360-361, :411-412, :474-475, :530-531, :587-588, :648-649, :774-775` | `docs/spec-driven-development/07-metr-early-2025-developer-study.md:1-231` (developers misjudged their own speed-up) |
 | What Opus 5.5 costs per token and per task against Opus 5 (pricing, fast mode) | `docs/anthropic/42-anthropic-com-claude-opus-5-5.md:11-34` | `:62-100` (the price table) |
@@ -110,7 +110,7 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Approval before a merge or release: a gate as a hook, who approves, managed settings | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:651-776` | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:640-650` |
 | How a classifier decides which agent actions need no human prompt (threat model, decision criteria, measured false-positive and recall rates, deny-and-continue) | `docs/anthropic/26-anthropic-com-claude-code-auto-mode.md:40-194` | `:101-143` (measured results on three datasets) |
 | Deploy: CI and CD with agents; what an agent may reach there | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:777-824` | `docs/anthropic/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.md:74-142` |
-| Delivery and install: plan, constraints, rollback, what invalidates a plan | `docs/palantir/extra/10-apollo-plans-and-constraints.md:16-205` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:87-127` |
+| Delivery and install: plan, constraints, rollback, what invalidates a plan | `palantir/docs/apollo/core/plans-and-constraints.md:16-205` | `palantir/docs/foundry/superrepo/core-concepts.md:87-127` |
 
 #### Maintain and long operation
 
@@ -156,7 +156,7 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | Question | Start | Also |
 | --- | --- | --- |
 | Spec-Driven Development with Rust: types, tests and contracts as the checks of a spec | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:141-153` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:61-72` |
-| Spec-Driven Development with an Ontology store: spec, requirement and decision as objects changed by actions | `docs/palantir/extra/04-action-types-action-log.md:24-117` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:154-170` |
+| Spec-Driven Development with an Ontology store: spec, requirement and decision as objects changed by actions | `palantir/docs/foundry/action-types/action-log.md:24-117` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:154-170` |
 | Spec-Driven Development as Anthropic's stage chain (intent, spec, plan files) | `docs/anthropic/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.md:116-229` | `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md:171-186` |
 | Security of generated code (why a checked spec matters) | `docs/spec-driven-development/06-veracode-blog-genai-code-security-report.md:1-91` | — |
 | What the newest models can do over long autonomous runs | `docs/spec-driven-development/10-anthropic-claude-fable-and-mythos-5-2.md:1-474` (search it with `grep -n`) | — |
@@ -167,74 +167,74 @@ Question → the lines to read. A change of a route is a commit of this reposito
 
 | Question | Start | Also |
 | --- | --- | --- |
-| What the Ontology is: objects, links, actions, functions, interfaces | `docs/palantir/extra/01-ontology-core-concepts.md:16-92` | `docs/palantir/14-foundry-ontology-overview.md:17-40` |
-| How the Ontology models decisions; the one shared representation that decisions are made on (language, engine, toolchain) | `docs/palantir/15-architecture-center-ontology-system.md:23-68` | `docs/palantir/15-architecture-center-ontology-system.md:69-80` |
-| Interfaces against object types | `docs/palantir/extra/02-interfaces-overview.md:22-39` | — |
-| Why an Ontology at all; the Ontology as decision and operating layer for humans and agents: decisions as data + logic + action + security, decision lineage, decision data written back | `docs/palantir/extra/21-why-create-an-ontology.md:15-60` | `docs/palantir/extra/28-blog-connecting-ai-to-decisions.md:12-60`; `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:36-73`; `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:124-137` |
-| Why one shared model is the integration layer: translate into it once, write code in the language of the business, AI systems read an API (Palantir's Ontology product lead) | `docs/palantir/extra/31-blog-ontology-oriented-software-development.md:84-90` | `docs/palantir/extra/31-blog-ontology-oriented-software-development.md:296-307`; `:326-349` |
-| Which Ontology-aware application does which job; models in the Ontology | `docs/palantir/extra/33-ontology-aware-applications.md:12-23` | `docs/palantir/extra/33-ontology-aware-applications.md:92-133`; `docs/palantir/extra/34-models-in-the-ontology.md:12-38` |
-| The twelve capability categories of AIP: context engineering, observability, the Ontology system | `docs/palantir/extra/57-aip-architecture.md:12-35` | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:14-35` |
+| What the Ontology is: objects, links, actions, functions, interfaces | `palantir/docs/foundry/ontology/core-concepts.md:16-92` | `palantir/docs/foundry/ontology/overview.md:17-40` |
+| How the Ontology models decisions; the one shared representation that decisions are made on (language, engine, toolchain) | `palantir/docs/foundry/architecture-center/ontology-system.md:23-68` | `palantir/docs/foundry/architecture-center/ontology-system.md:69-80` |
+| Interfaces against object types | `palantir/docs/foundry/interfaces/interface-overview.md:22-39` | — |
+| Why an Ontology at all; the Ontology as decision and operating layer for humans and agents: decisions as data + logic + action + security, decision lineage, decision data written back | `palantir/docs/foundry/ontology/why-ontology.md:15-60` | `palantir/writing/blog/connecting-ai-to-decisions-with-the-palantir-ontology-c73f7b0a1a72.md:12-60`; `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:36-73`; `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:124-137` |
+| Why one shared model is the integration layer: translate into it once, write code in the language of the business, AI systems read an API (Palantir's Ontology product lead) | `palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md:84-90` | `palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md:296-307`; `:326-349` |
+| Which Ontology-aware application does which job; models in the Ontology | `palantir/docs/foundry/ontology/applications.md:12-23` | `palantir/docs/foundry/ontology/applications.md:92-133`; `palantir/docs/foundry/ontology/models.md:12-38` |
+| The twelve capability categories of AIP: context engineering, observability, the Ontology system | `palantir/docs/foundry/architecture-center/aip-architecture.md:12-35` | `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:14-35` |
 
 #### Objects, actions, edits, functions and the log
 
 | Question | Start | Also |
 | --- | --- | --- |
-| An action: what one submission guarantees, conflicts, retries | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` | `:186-211` |
-| An action type and its guards: edit rules, submission criteria, function-backed actions, undo of an applied action | `docs/palantir/extra/47-action-types-overview.md:12-34` | `docs/palantir/extra/48-action-types-rules.md:19-59`; `docs/palantir/extra/49-action-types-submission-criteria.md:12-26`; `docs/palantir/extra/50-function-backed-actions.md:12-27`; `docs/palantir/extra/51-revert-or-undo-actions.md:12-56` |
-| The action log: a submission as an object | `docs/palantir/extra/04-action-types-action-log.md:24-117` | — |
-| Edits beside a datasource; versions; conflicts | `docs/palantir/extra/05-object-edits-how-applied.md:18-210` | — |
-| Derived properties: computed at query time, read-only, not stored; ontology- against runtime-defined | `docs/palantir/extra/22-derived-properties.md:13-60` | `:102-123` |
-| Scenarios: sandboxed what-if edits from actions, comparison, 31-day lifespan, auto-rebase | `docs/palantir/extra/23-ontology-scenarios.md:17-45` | — |
-| Webhooks on actions: writeback against side effect, writing decisions to source systems | `docs/palantir/extra/26-action-types-webhooks.md:15-60` | — |
-| AIP Logic: LLM functions over the Ontology, automation, read-time-only enforcement warning | `docs/palantir/extra/24-aip-logic-overview.md:13-33` | `docs/palantir/extra/25-aip-logic-core-concepts.md:18-50` |
-| Staged writes in functions: edits held in temporary storage and applied when the execution ends | `docs/palantir/extra/58-typescript-v2-staged-writes.md:12-60` | `docs/palantir/extra/38-aip-logic-staged-writes.md:12-56` |
-| Functions: logic that reads objects and returns values or edits, versioned and published | `docs/palantir/extra/15-functions-overview.md:9-37` | — |
-| Functions on objects: the questions an application or agent asks, answered from objects and links | `docs/palantir/extra/16-functions-on-objects.md:9-32` | — |
+| An action: what one submission guarantees, conflicts, retries | `palantir/docs/foundry/action-types/consistency-guarantees.md:18-68` | `:186-211` |
+| An action type and its guards: edit rules, submission criteria, function-backed actions, undo of an applied action | `palantir/docs/foundry/action-types/overview.md:12-34` | `palantir/docs/foundry/action-types/rules.md:19-59`; `palantir/docs/foundry/action-types/submission-criteria.md:12-26`; `palantir/docs/foundry/action-types/function-actions-overview.md:12-27`; `palantir/docs/foundry/action-types/action-reverts.md:12-56` |
+| The action log: a submission as an object | `palantir/docs/foundry/action-types/action-log.md:24-117` | — |
+| Edits beside a datasource; versions; conflicts | `palantir/docs/foundry/object-edits/how-edits-applied.md:18-210` | — |
+| Derived properties: computed at query time, read-only, not stored; ontology- against runtime-defined | `palantir/docs/foundry/ontology/derived-properties.md:13-60` | `:102-123` |
+| Scenarios: sandboxed what-if edits from actions, comparison, 31-day lifespan, auto-rebase | `palantir/docs/foundry/ontology/overview-ontology-scenario.md:17-45` | — |
+| Webhooks on actions: writeback against side effect, writing decisions to source systems | `palantir/docs/foundry/action-types/webhooks.md:15-60` | — |
+| AIP Logic: LLM functions over the Ontology, automation, read-time-only enforcement warning | `palantir/docs/foundry/logic/overview.md:13-33` | `palantir/docs/foundry/logic/core-concepts.md:18-50` |
+| Staged writes in functions: edits held in temporary storage and applied when the execution ends | `palantir/docs/foundry/functions/typescript-v2-staged-writes.md:12-60` | `palantir/docs/foundry/logic/staged-writes.md:12-56` |
+| Functions: logic that reads objects and returns values or edits, versioned and published | `palantir/docs/foundry/functions/overview.md:9-37` | — |
+| Functions on objects: the questions an application or agent asks, answered from objects and links | `palantir/docs/foundry/functions/functions-on-objects.md:9-32` | — |
 
 #### Storage, query, schema and the SDK
 
 | Question | Start | Also |
 | --- | --- | --- |
-| A derived store against an authoritative one; indexing | `docs/palantir/16-object-backend-overview.md:17-77` | `docs/palantir/extra/06-object-indexing-funnel-batch-pipelines.md:16-133` |
-| Query limits, paging, search around | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` | — |
-| Querying the Ontology in SQL; a query published as a versioned function | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:12-49` | `docs/palantir/extra/07-object-set-service-limitations.md:18-118` |
-| Types generated from the schema; the schema as code in the repository | `docs/palantir/19-ontology-sdk-overview.md:23-40` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
-| The schema in the repository checked against the live Ontology (schema mismatch refuses data) | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:50-82` | `docs/palantir/extra/08-superrepo-core-concepts-osdk.md:21-86` |
-| The Ontology SDK in use: a custom application, user permissions against a generated service user, the generated SDK package | `docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md:54-72` | `docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md:122-130`; `docs/palantir/extra/55-developer-console-overview.md:21-42` |
-| OSDK calls in code: load objects, apply an action with parameters, call a function, a scenario-scoped client | `docs/palantir/extra/52-typescript-osdk.md:1684-1950` | `docs/palantir/extra/52-typescript-osdk.md:1951-2012`; `:30-80` |
-| An application reacting to object changes: object-set subscriptions over WebSocket | `docs/palantir/extra/54-osdk-typescript-subscriptions.md:30-60` | `docs/palantir/extra/53-osdk-websocket-subscriptions.md:12-60` |
+| A derived store against an authoritative one; indexing | `palantir/docs/foundry/object-backend/overview.md:17-77` | `palantir/docs/foundry/object-indexing/funnel-batch-pipelines.md:16-133` |
+| Query limits, paging, search around | `palantir/docs/foundry/ontologies/oss-limitations.md:18-118` | — |
+| Querying the Ontology in SQL; a query published as a versioned function | `palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md:12-49` | `palantir/docs/foundry/ontologies/oss-limitations.md:18-118` |
+| Types generated from the schema; the schema as code in the repository | `palantir/docs/foundry/ontology-sdk/overview.md:23-40` | `palantir/docs/foundry/superrepo/core-concepts.md:21-86` |
+| The schema in the repository checked against the live Ontology (schema mismatch refuses data) | `palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md:50-82` | `palantir/docs/foundry/superrepo/core-concepts.md:21-86` |
+| The Ontology SDK in use: a custom application, user permissions against a generated service user, the generated SDK package | `palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md:54-72` | `palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md:122-130`; `palantir/docs/foundry/developer-console/overview.md:21-42` |
+| OSDK calls in code: load objects, apply an action with parameters, call a function, a scenario-scoped client | `palantir/docs/foundry/ontology-sdk/typescript-osdk.md:1684-1950` | `palantir/docs/foundry/ontology-sdk/typescript-osdk.md:1951-2012`; `:30-80` |
+| An application reacting to object changes: object-set subscriptions over WebSocket | `palantir/docs/foundry/ontology-sdk/typescript-subscriptions.md:30-60` | `palantir/docs/foundry/ontology-sdk/websocket-subscriptions.md:12-60` |
 
 #### Agents, MCP, automation and security through the Ontology
 
 | Question | Start | Also |
 | --- | --- | --- |
-| Agents of any tool working through the Ontology by MCP (Ontology MCP): what it exposes and to whom | `docs/palantir/extra/11-ontology-mcp-overview.md:9-40` | — |
-| The Ontology's actions as an agent's tools: the tool description, skills, which tools an agent gets | `docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md:9-243` | — |
-| An agent's identity against the Ontology by MCP: authentication and what it may read and write | `docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md:9-31` | — |
-| A sample architecture of agents, MCP and the Ontology | `docs/palantir/extra/14-ontology-mcp-sample-architecture.md:9-45` | — |
-| Palantir MCP (an IDE agent builds on the platform) against Ontology MCP (an agent works through the Ontology): when each | `docs/palantir/extra/63-palantir-mcp-overview.md:12-40` | `docs/palantir/extra/62-ontology-mcp-example-workflows.md:17-36` |
-| Pro-code agents built on the Ontology | `docs/palantir/extra/17-agents-overview.md:9-39` | — |
-| Scoped permissions of an agent: what an agent may reach, inherited from a user or a project | `docs/palantir/extra/18-agents-scoped-permissions.md:9-37` | — |
-| Object and property security policies: who sees which object and which property | `docs/palantir/extra/19-object-security-policies.md:9-176` | — |
-| An agent that changes the platform itself (AI FDE): permissions of the user, approval for each mutating tool, branch-aware approval, audit | `docs/palantir/extra/66-ai-fde-security-and-governance.md:17-56` | `docs/palantir/extra/65-ai-fde-overview.md:22-53` |
-| Automate: conditions on objects or time, effects (actions, AIP Logic, functions, notifications), fallback, retries, at-least-once execution | `docs/palantir/extra/35-automate-overview.md:12-31` | `docs/palantir/extra/36-automate-effects.md:17-49` |
-| An automation that edits the Ontology through an agent: staged for human review, wrapped in an action type | `docs/palantir/extra/37-aip-logic-integration-with-automate.md:12-35` | `docs/palantir/extra/38-aip-logic-staged-writes.md:28-56`; `:75-101` |
-| The Agent Stack: sessions, typed context items, events and state transitions as the record of a task; agents started from Workshop, Automate, APIs | `docs/palantir/extra/39-agent-stack.md:12-61` | `docs/palantir/extra/39-agent-stack.md:62-107`; `docs/palantir/extra/40-agent-manager-overview.md:12-38` |
-| Building an agent: inputs, pre-computed variables, tools (action, object query, function), when a session ends | `docs/palantir/extra/43-agent-builder-core-concepts.md:12-57` | `docs/palantir/extra/46-chatbot-studio-tools.md:19-40`; `docs/palantir/extra/45-agent-sdk-overview.md:12-30` |
-| Ontology-augmented generation as Palantir documents it: retrieval over chunk objects, when not to search at all, how to debug retrieval | `docs/palantir/extra/29-ontology-augmented-generation.md:12-60` | `docs/palantir/extra/30-blog-connecting-agents-to-decisions.md:116-122` |
+| Agents of any tool working through the Ontology by MCP (Ontology MCP): what it exposes and to whom | `palantir/docs/foundry/ontology-mcp/overview.md:9-40` | — |
+| The Ontology's actions as an agent's tools: the tool description, skills, which tools an agent gets | `palantir/docs/foundry/ontology-mcp/mcp-tools-and-agent-configuration.md:9-243` | — |
+| An agent's identity against the Ontology by MCP: authentication and what it may read and write | `palantir/docs/foundry/ontology-mcp/authentication-and-authorization.md:9-31` | — |
+| A sample architecture of agents, MCP and the Ontology | `palantir/docs/foundry/ontology-mcp/sample-architecture.md:9-45` | — |
+| Palantir MCP (an IDE agent builds on the platform) against Ontology MCP (an agent works through the Ontology): when each | `palantir/docs/foundry/palantir-mcp/overview.md:12-40` | `palantir/docs/foundry/ontology-mcp/example-mcp-workflows.md:17-36` |
+| Pro-code agents built on the Ontology | `palantir/docs/foundry/agents/overview.md:9-39` | — |
+| Scoped permissions of an agent: what an agent may reach, inherited from a user or a project | `palantir/docs/foundry/agents/scoped-permissions.md:9-37` | — |
+| Object and property security policies: who sees which object and which property | `palantir/docs/foundry/object-permissioning/object-security-policies.md:9-176` | — |
+| An agent that changes the platform itself (AI FDE): permissions of the user, approval for each mutating tool, branch-aware approval, audit | `palantir/docs/foundry/ai-fde/security-and-governance.md:17-56` | `palantir/docs/foundry/ai-fde/overview.md:22-53` |
+| Automate: conditions on objects or time, effects (actions, AIP Logic, functions, notifications), fallback, retries, at-least-once execution | `palantir/docs/foundry/automate/overview.md:12-31` | `palantir/docs/foundry/automate/effects.md:17-49` |
+| An automation that edits the Ontology through an agent: staged for human review, wrapped in an action type | `palantir/docs/foundry/logic/aip-logic-integration-automate.md:12-35` | `palantir/docs/foundry/logic/staged-writes.md:28-56`; `:75-101` |
+| The Agent Stack: sessions, typed context items, events and state transitions as the record of a task; agents started from Workshop, Automate, APIs | `palantir/docs/foundry/aip/agent-stack.md:12-61` | `palantir/docs/foundry/aip/agent-stack.md:62-107`; `palantir/docs/foundry/agent-manager/overview.md:12-38` |
+| Building an agent: inputs, pre-computed variables, tools (action, object query, function), when a session ends | `palantir/docs/foundry/agent-builder/core-concepts.md:12-57` | `palantir/docs/foundry/chatbot-studio/tools.md:19-40`; `palantir/docs/foundry/agent-sdk/overview.md:12-30` |
+| Ontology-augmented generation as Palantir documents it: retrieval over chunk objects, when not to search at all, how to debug retrieval | `palantir/docs/foundry/ontology/ontology-augmented-generation.md:12-60` | `palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md:116-122` |
 
 #### Design, validation, branching and observability
 
 | Question | Start | Also |
 | --- | --- | --- |
-| How to design an Ontology well: model reality not systems, rule of three, validate on real questions | `docs/palantir/extra/27-ontology-design-best-practices.md:20-60` | — |
-| Why an Ontology goes wrong: the eight anti-patterns (system silos, god object, action sprawl, time machine, misnomer) | `docs/palantir/extra/60-ontology-design-anti-patterns.md:14-30` | `docs/palantir/extra/60-ontology-design-anti-patterns.md:360-434`; `:435-496` |
-| Structural guidance: normalization and derived properties, structs, interfaces, links, naming, security design | `docs/palantir/extra/59-ontology-design-structural-guidance.md:17-77` | `docs/palantir/extra/59-ontology-design-structural-guidance.md:137-200`; `:298-349` |
-| Validating an Ontology on real questions: new users, time to answer, people against an AI agent on the same drill | `docs/palantir/extra/61-ontology-design-validation.md:14-41` | `docs/palantir/extra/61-ontology-design-validation.md:102-119`; `:211-220` |
-| Evaluating what an agent does to the Ontology: custom evaluation functions over its edits | `docs/palantir/extra/64-aip-evals-evaluation-functions-and-ontology-edits.md:17-100` | `docs/palantir/extra/56-ontology-and-aip-observability.md:12-40` |
-| Global branching: changing the Ontology, its actions and functions on a branch before main | `docs/palantir/extra/20-global-branching-core-concepts.md:9-187` | — |
-| Testing actions on a branch; branch edits are never merged into main | `docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md:83-101` | `docs/palantir/extra/03-action-types-consistency-isolation.md:18-68` |
-| Anything else of Palantir (search, never read whole) | `grep -n '<words>' /home/palantirkc/external/reference-docs/docs/palantir/00-official-docs-routing.md` | `docs/palantir/extra/00-foundry-platform-summary-llm.md:23-760` |
+| How to design an Ontology well: model reality not systems, rule of three, validate on real questions | `palantir/docs/foundry/ontology/ontology-best-practices.md:20-60` | — |
+| Why an Ontology goes wrong: the eight anti-patterns (system silos, god object, action sprawl, time machine, misnomer) | `palantir/docs/foundry/ontology/ontology-anti-patterns.md:14-30` | `palantir/docs/foundry/ontology/ontology-anti-patterns.md:360-434`; `:435-496` |
+| Structural guidance: normalization and derived properties, structs, interfaces, links, naming, security design | `palantir/docs/foundry/ontology/ontology-structural-guidance.md:17-77` | `palantir/docs/foundry/ontology/ontology-structural-guidance.md:137-200`; `:298-349` |
+| Validating an Ontology on real questions: new users, time to answer, people against an AI agent on the same drill | `palantir/docs/foundry/ontology/ontology-design-validation.md:14-41` | `palantir/docs/foundry/ontology/ontology-design-validation.md:102-119`; `:211-220` |
+| Evaluating what an agent does to the Ontology: custom evaluation functions over its edits | `palantir/docs/foundry/aip-evals/ontology-edits.md:17-100` | `palantir/docs/foundry/aip-observability/overview.md:12-40` |
+| Global branching: changing the Ontology, its actions and functions on a branch before main | `palantir/docs/foundry/global-branching/core-concepts.md:9-187` | — |
+| Testing actions on a branch; branch edits are never merged into main | `palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md:83-101` | `palantir/docs/foundry/action-types/consistency-guarantees.md:18-68` |
+| Anything else of Palantir (search, never read whole) | `grep -n '<words>' /home/palantirkc/external/reference-docs/palantir/raw/catalogs/00-official-docs-routing.md` | `palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md:23-760` |
 
 ### Rust
 

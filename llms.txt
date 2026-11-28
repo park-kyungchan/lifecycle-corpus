@@ -12,13 +12,13 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 - `llms.txt` — This catalog.
 - `SHA256SUMS` — `sha256sum` lines of every file of this directory but itself, sorted by path.
 - `docs/anthropic/` (59 `.md` files) — Cleaned Anthropic AI-native SDLC playbook, security/agentic articles, 2026 Trends Report chapters, Claude Academy courses/lessons, platform pages (`11`–`16`), engineering writing of 2026-10 to 2026-11 (`17`–`46`), a master index (`00-anthropic-index.md`, covering `01`–`10` only), `_citation_map.md` and `extra/` (skills, trends, `additional-anthropic-resources.md`).
-- `docs/palantir/` (79 `.md` files) — Official Palantir documentation routing index (`00-official-docs-routing.md`, 865L), core corpus (`11`–`20`), `_citation_map.md` and deep-dive docs (`extra/00`–`66`).
+- `palantir/` — Everything of Palantir, by evidence class (`palantir/README.md` says what each directory counts for; contract `specs/palantir.md`): documentation copies under `palantir/docs/` at the path of their URL and blog and site copies under `palantir/writing/` (once `docs/palantir/11`–`20` and `extra/00`–`66`), DevCon talks under `palantir/talks/`, indexes under `palantir/index/`, and provenance under `palantir/raw/` (the routing catalog `raw/catalogs/00-official-docs-routing.md`, 865L, and `_citation_map.md`). `python3 -I -B ci/check_palantir.py --former <old path>` gives a moved file's present path.
 - `docs/rust/` (30 `.md` files) — `00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` (a synthesis written on this host; it carries no rule of this host) plus primary-source evidence and audits (`01`–`05`: Bun, GitHub Copilot, Google Android, Anthropic C compiler / GoDaddy / OpenAI / Mündler 2025, `cargo-mutants`; `06`–`09`: Rust `1.96`–`1.100` release notes, `1.100` core/std APIs, Cargo `1.100` lints/cache/cooldowns, `rustc`/Clippy lints; `10`–`12`: production migrations/systems, academic LLM verification loops and Cargo 1.101 notes; `13`–`29`: Rust in AI infrastructure, libraries and production systems).
 - `docs/spec-driven-development/` (31 `.md` files) — `00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` (a synthesis written on this host) plus SDD sources (`01`–`29`) and `_citation_map.md`.
 - `docs/tailscale/` (3 `.md` files) — Tailscale SSH, tsidp, and grants against ACLs.
 - `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` (1 `.md` file) — Synthesis written on this host over every area, by design decision.
-- `text/` (19 `.txt` files) — Cleaned, noise-free plain-text/Markdown versions (`01`–`19`) with 0 empty-bullet nav artifacts and 0 PUA glyph characters.
-- `sources/` — Raw downloaded HTML (`sources/01-*.html` to `sources/19-*.html`), `sources/urls.txt`, plus extra raw fetches in `sources/extra/anthropic/`, `sources/extra/palantir/`, and `sources/rust/`.
+- `text/` (10 `.txt` files) — Cleaned, noise-free plain-text/Markdown versions (`01`–`10`; the Palantir ones, `11`–`19`, are under `palantir/raw/text/`) with 0 empty-bullet nav artifacts and 0 PUA glyph characters.
+- `sources/` — Raw downloaded HTML (`sources/01-*.html` to `sources/10-*.html`), `sources/urls.txt`, plus extra raw fetches in `sources/extra/anthropic/` and `sources/rust/`; the raw Palantir files are under `palantir/raw/`.
 
 ---
 
@@ -31,11 +31,11 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 4. [docs/rust/05-cargo-mutants-and-verification-loop.md](docs/rust/05-cargo-mutants-and-verification-loop.md) — `cargo mutants --in-diff` in a check command and in CI, and the file's case for it in place of mutants written by reviewers.
 
 ### Route B: Working on Ontology Engine / Academy Read Store / OSDK / Actions / Funnel
-1. [docs/palantir/00-official-docs-routing.md](docs/palantir/00-official-docs-routing.md) — Master domain map of Palantir docs (and note that Palantir has no official `llms.txt`; [extra/00-foundry-platform-summary-llm.md](docs/palantir/extra/00-foundry-platform-summary-llm.md) is Palantir's official LLM summary).
-2. [docs/palantir/16-object-backend-overview.md](docs/palantir/16-object-backend-overview.md) & [extra/06-object-indexing-funnel-batch-pipelines.md](docs/palantir/extra/06-object-indexing-funnel-batch-pipelines.md) — OSv2, OSS, Actions, and the Object Data Funnel pattern for indexing datasources + user edits.
-3. [docs/palantir/19-ontology-sdk-overview.md](docs/palantir/19-ontology-sdk-overview.md) & [extra/08-superrepo-core-concepts-osdk.md](docs/palantir/extra/08-superrepo-core-concepts-osdk.md) — Generated type-safe OSDK and SuperRepo local regeneration loop.
-4. [docs/palantir/extra/03-action-types-consistency-isolation.md](docs/palantir/extra/03-action-types-consistency-isolation.md), [04-action-types-action-log.md](docs/palantir/extra/04-action-types-action-log.md), & [05-object-edits-how-applied.md](docs/palantir/extra/05-object-edits-how-applied.md) — ACID transactions, action log modeling, and merging edits with datasource updates.
-5. [docs/palantir/extra/07-object-set-service-limitations.md](docs/palantir/extra/07-object-set-service-limitations.md) — OSS tiered query execution, pagination, and search-around limits.
+1. [palantir/raw/catalogs/00-official-docs-routing.md](palantir/raw/catalogs/00-official-docs-routing.md) — Master domain map of Palantir docs (and note that Palantir has no official `llms.txt`; [extra/00-foundry-platform-summary-llm.md](palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md) is Palantir's official LLM summary).
+2. [palantir/docs/foundry/object-backend/overview.md](palantir/docs/foundry/object-backend/overview.md) & [extra/06-object-indexing-funnel-batch-pipelines.md](palantir/docs/foundry/object-indexing/funnel-batch-pipelines.md) — OSv2, OSS, Actions, and the Object Data Funnel pattern for indexing datasources + user edits.
+3. [palantir/docs/foundry/ontology-sdk/overview.md](palantir/docs/foundry/ontology-sdk/overview.md) & [extra/08-superrepo-core-concepts-osdk.md](palantir/docs/foundry/superrepo/core-concepts.md) — Generated type-safe OSDK and SuperRepo local regeneration loop.
+4. [palantir/docs/foundry/action-types/consistency-guarantees.md](palantir/docs/foundry/action-types/consistency-guarantees.md), [04-action-types-action-log.md](palantir/docs/foundry/action-types/action-log.md), & [05-object-edits-how-applied.md](palantir/docs/foundry/object-edits/how-edits-applied.md) — ACID transactions, action log modeling, and merging edits with datasource updates.
+5. [palantir/docs/foundry/ontologies/oss-limitations.md](palantir/docs/foundry/ontologies/oss-limitations.md) — OSS tiered query execution, pagination, and search-around limits.
 
 ### Route C: Porting or Writing Rust Code / Migration Playbook
 1. [docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md](docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md) — Start here (a synthesis written on this host; it carries no rule of this host and points to the shared references for them): Checker Cost Ladder, Type-Encoding Boundary, Pattern A/B matrix, 12 semantic traps, step-by-step checklists, and Section 5 three-way taxonomy / `1.100.0` map.
@@ -121,42 +121,42 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 | [docs/tailscale/02-tailscale-com-tsidp.md](docs/tailscale/02-tailscale-com-tsidp.md) | 285 | 14,748 | tsidp (added 2026-11-19, the final check) |
 | [docs/tailscale/03-tailscale-com-grants-vs-acls.md](docs/tailscale/03-tailscale-com-grants-vs-acls.md) | 111 | 7,862 | Grants vs. ACLs (added 2026-11-19, the final check) |
 
-### 3.2 Palantir Foundry, Ontology, AIP, OSDK & Apollo Corpus (`docs/palantir/`)
+### 3.2 Palantir Foundry, Ontology, AIP, OSDK & Apollo Corpus (`palantir/`)
 | Path | Lines | Bytes | Summary | Key Sections |
 | --- | ---: | ---: | --- | --- |
-| [docs/palantir/00-official-docs-routing.md](docs/palantir/00-official-docs-routing.md) | 865 | 80,206 | Official routing index from `sidebarNavProps` (722 Foundry + ~85 Apollo links) + endpoint audit (`llms.txt` 404 verification). | `1. Official Endpoint & Sitemap Verification`, `2. Local Corpus Map`, `3. Official Palantir Documentation Routes by Domain` |
-| [docs/palantir/_citation_map.md](docs/palantir/_citation_map.md) | 20 | 7,370 | Citation map: legacy citations into `text/` and `docs/palantir/11-…`–`19-…`. | — |
-| [docs/palantir/11-palantir-platforms.md](docs/palantir/11-palantir-platforms.md) | 110 | 4,851 | Palantir Platforms overview extracted from `__NEXT_DATA__` (`AIP`, `Foundry`, `Gotham`, `Apollo`). | `AIP`, `Foundry`, `Gotham`, `Apollo`, `Platform Navigation & LaunchPad` |
-| [docs/palantir/12-foundry-platform-overview.md](docs/palantir/12-foundry-platform-overview.md) | 287 | 30,651 | Foundry platform architecture, Ontology, Human+AI proposal workflows, platform capabilities. | `The Ontology`, `Decision components`, `Platform capabilities` |
-| [docs/palantir/13-architecture-center-platforms.md](docs/palantir/13-architecture-center-platforms.md) | 96 | 9,352 | Architecture Center: integrated AIP, Foundry, and Apollo enterprise OS & unified security. | `Enterprise Operating System`, `Unified security architecture`, `Extensibility` |
-| [docs/palantir/14-foundry-ontology-overview.md](docs/palantir/14-foundry-ontology-overview.md) | 47 | 4,202 | Ontology building overview: semantic elements (objects, properties, links), kinetics (actions, functions), interfaces. | `Object and link types`, `Action types and functions`, `Interfaces`, `Powering decision-making` |
-| [docs/palantir/15-architecture-center-ontology-system.md](docs/palantir/15-architecture-center-ontology-system.md) | 88 | 8,803 | The Ontology System: modeling decisions, Ontology Language/Engine/Toolchain, agent+human dynamic security. | `How the Ontology models decisions`, `Ontology Language, Engine, and Toolchain` |
-| [docs/palantir/16-object-backend-overview.md](docs/palantir/16-object-backend-overview.md) | 126 | 10,834 | Object Backend (OSv2): OMS, OSS (object sets), Actions, Object Data Funnel, Functions on Objects. | `Functional components and architecture`, `Evolution of the Ontology backend` |
-| [docs/palantir/17-aip-overview.md](docs/palantir/17-aip-overview.md) | 57 | 5,203 | AIP overview: data/operations integration, governance, model management, explainability. | `Seamless integration`, `Security and governance`, `Model management` |
-| [docs/palantir/18-aip-features.md](docs/palantir/18-aip-features.md) | 108 | 11,421 | AIP features & restored builder capability matrix (AIP Assist, Logic, Chatbot Studio, Evals). | `AIP applications and builder capabilities`, `AIP and the developer toolchain` |
-| [docs/palantir/19-ontology-sdk-overview.md](docs/palantir/19-ontology-sdk-overview.md) | 88 | 8,619 | Ontology SDK (OSDK): strong type-safety from generated types, scoped tokens, SuperRepo Ontology-as-code. | `OSDK benefits`, `Getting started`, `SDK references` |
-| [docs/palantir/extra/00-foundry-platform-summary-llm.md](docs/palantir/extra/00-foundry-platform-summary-llm.md) | 769 | 44,068 | Palantir's official engineer-reviewed Foundry summary written specifically for LLMs and AI agents. | Comprehensive Foundry architecture, terminology, data & Ontology integration |
-| [docs/palantir/extra/01-ontology-core-concepts.md](docs/palantir/extra/01-ontology-core-concepts.md) | 110 | 6,676 | Core definitions: Ontology, Object type, Property, Shared property, Link type, Action type, Roles. | `Ontology`, `Object type`, `Property`, `Shared property`, `Link type`, `Action type`, `Roles` |
-| [docs/palantir/extra/02-interfaces-overview.md](docs/palantir/extra/02-interfaces-overview.md) | 81 | 7,509 | Ontology Interfaces: polymorphism across object types, shared capabilities, and permissions. | `Interface features`, `Differences between interfaces and object types`, `Interface permissions` |
-| [docs/palantir/extra/03-action-types-consistency-isolation.md](docs/palantir/extra/03-action-types-consistency-isolation.md) | 254 | 23,903 | Action ACID guarantees, staged writes, conflict checks, and isolation levels. | `ACID guarantees`, `How writes work`, `Isolation levels`, `Retry mode` |
-| [docs/palantir/extra/04-action-types-action-log.md](docs/palantir/extra/04-action-types-action-log.md) | 168 | 15,399 | Modeling successful Action submissions as Ontology object types for audit and analytics. | `When to use the action log`, `Action log Ontology`, `Action log timeline` |
-| [docs/palantir/extra/05-object-edits-how-applied.md](docs/palantir/extra/05-object-edits-how-applied.md) | 222 | 21,941 | How Action user edits and datasource updates merge, entity version control, persistent edit storage. | `Edit objects via Actions`, `Ontology entity version control`, `Resolve conflicting user edits` |
-| [docs/palantir/extra/06-object-indexing-funnel-batch-pipelines.md](docs/palantir/extra/06-object-indexing-funnel-batch-pipelines.md) | 169 | 15,666 | Funnel batch indexing pipelines: Changelog, Merge changes, Indexing, Hydration, incremental/full reindex. | `Components of a Funnel batch pipeline`, `Live and replacement Funnel pipelines` |
-| [docs/palantir/extra/07-object-set-service-limitations.md](docs/palantir/extra/07-object-set-service-limitations.md) | 140 | 11,906 | OSS tiered query execution strategies, object set size limits, pagination, Search Around limits. | `Query execution strategies`, `Object set size limitations`, `Understanding Search Around` |
-| [docs/palantir/extra/08-superrepo-core-concepts-osdk.md](docs/palantir/extra/08-superrepo-core-concepts-osdk.md) | 138 | 10,470 | SuperRepo lifecycle: Ontology-as-code with local OSDK regeneration in one edit-and-preview loop. | `Development`, `Build`, `Deploy` |
-| [docs/palantir/extra/09-aip-evals-create-suite.md](docs/palantir/extra/09-aip-evals-create-suite.md) | 145 | 14,047 | AIP Evals: building evaluation suites with manual/object-set cases and deterministic/LLM-judge evaluators. | `Additional target functions`, `Add test cases`, `Evaluators` |
-| [docs/palantir/extra/10-apollo-plans-and-constraints.md](docs/palantir/extra/10-apollo-plans-and-constraints.md) | 218 | 20,123 | Apollo orchestration: Plans, Plan Lifecycle, Rollbacks, Suppressions, and Constraints. | `Plans`, `Plan Lifecycle`, `What causes Apollo to invalidate`, `Constraints` |
-| [docs/palantir/extra/11-ontology-mcp-overview.md](docs/palantir/extra/11-ontology-mcp-overview.md) | 40 | 3,082 | Ontology MCP (OMCP) (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md](docs/palantir/extra/12-ontology-mcp-tools-and-agent-configuration.md) | 243 | 12,013 | MCP tools and agent configuration (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md](docs/palantir/extra/13-ontology-mcp-authentication-and-authorization.md) | 31 | 3,761 | Authentication and authorization (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/14-ontology-mcp-sample-architecture.md](docs/palantir/extra/14-ontology-mcp-sample-architecture.md) | 45 | 5,005 | Sample architecture (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/15-functions-overview.md](docs/palantir/extra/15-functions-overview.md) | 37 | 2,987 | Functions (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/16-functions-on-objects.md](docs/palantir/extra/16-functions-on-objects.md) | 32 | 2,890 | Functions on objects (FOO) (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/17-agents-overview.md](docs/palantir/extra/17-agents-overview.md) | 39 | 4,233 | Pro-code agents (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/18-agents-scoped-permissions.md](docs/palantir/extra/18-agents-scoped-permissions.md) | 37 | 2,618 | Scoped permissions for pro-code agents (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/19-object-security-policies.md](docs/palantir/extra/19-object-security-policies.md) | 176 | 19,207 | Object and property security policies (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/extra/20-global-branching-core-concepts.md](docs/palantir/extra/20-global-branching-core-concepts.md) | 187 | 16,302 | Core concepts (added 2026-11-19, the Ontology as the base) |
-| [docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md](docs/palantir/20-foundry-announcements-2026-11-ontology-excerpt.md) | 101 | 6,562 | Foundry announcements, November 2026 (excerpt: Ontology SQL GA; SuperRepo remote preview; media upload actions on global branches) (added 2026-11-19) |
+| [palantir/raw/catalogs/00-official-docs-routing.md](palantir/raw/catalogs/00-official-docs-routing.md) | 865 | 80,206 | Official routing index from `sidebarNavProps` (722 Foundry + ~85 Apollo links) + endpoint audit (`llms.txt` 404 verification). | `1. Official Endpoint & Sitemap Verification`, `2. Local Corpus Map`, `3. Official Palantir Documentation Routes by Domain` |
+| [palantir/raw/catalogs/_citation_map.md](palantir/raw/catalogs/_citation_map.md) | 20 | 7,370 | Citation map: legacy citations into `text/` and `docs/palantir/11-…`–`19-…`. | — |
+| [palantir/writing/site/platforms.md](palantir/writing/site/platforms.md) | 110 | 4,851 | Palantir Platforms overview extracted from `__NEXT_DATA__` (`AIP`, `Foundry`, `Gotham`, `Apollo`). | `AIP`, `Foundry`, `Gotham`, `Apollo`, `Platform Navigation & LaunchPad` |
+| [palantir/docs/foundry/platform-overview/overview.md](palantir/docs/foundry/platform-overview/overview.md) | 287 | 30,651 | Foundry platform architecture, Ontology, Human+AI proposal workflows, platform capabilities. | `The Ontology`, `Decision components`, `Platform capabilities` |
+| [palantir/docs/foundry/architecture-center/platforms.md](palantir/docs/foundry/architecture-center/platforms.md) | 96 | 9,352 | Architecture Center: integrated AIP, Foundry, and Apollo enterprise OS & unified security. | `Enterprise Operating System`, `Unified security architecture`, `Extensibility` |
+| [palantir/docs/foundry/ontology/overview.md](palantir/docs/foundry/ontology/overview.md) | 47 | 4,202 | Ontology building overview: semantic elements (objects, properties, links), kinetics (actions, functions), interfaces. | `Object and link types`, `Action types and functions`, `Interfaces`, `Powering decision-making` |
+| [palantir/docs/foundry/architecture-center/ontology-system.md](palantir/docs/foundry/architecture-center/ontology-system.md) | 88 | 8,803 | The Ontology System: modeling decisions, Ontology Language/Engine/Toolchain, agent+human dynamic security. | `How the Ontology models decisions`, `Ontology Language, Engine, and Toolchain` |
+| [palantir/docs/foundry/object-backend/overview.md](palantir/docs/foundry/object-backend/overview.md) | 126 | 10,834 | Object Backend (OSv2): OMS, OSS (object sets), Actions, Object Data Funnel, Functions on Objects. | `Functional components and architecture`, `Evolution of the Ontology backend` |
+| [palantir/docs/foundry/aip/overview.md](palantir/docs/foundry/aip/overview.md) | 57 | 5,203 | AIP overview: data/operations integration, governance, model management, explainability. | `Seamless integration`, `Security and governance`, `Model management` |
+| [palantir/docs/foundry/aip/aip-features.md](palantir/docs/foundry/aip/aip-features.md) | 108 | 11,421 | AIP features & restored builder capability matrix (AIP Assist, Logic, Chatbot Studio, Evals). | `AIP applications and builder capabilities`, `AIP and the developer toolchain` |
+| [palantir/docs/foundry/ontology-sdk/overview.md](palantir/docs/foundry/ontology-sdk/overview.md) | 88 | 8,619 | Ontology SDK (OSDK): strong type-safety from generated types, scoped tokens, SuperRepo Ontology-as-code. | `OSDK benefits`, `Getting started`, `SDK references` |
+| [palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md](palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md) | 769 | 44,068 | Palantir's official engineer-reviewed Foundry summary written specifically for LLMs and AI agents. | Comprehensive Foundry architecture, terminology, data & Ontology integration |
+| [palantir/docs/foundry/ontology/core-concepts.md](palantir/docs/foundry/ontology/core-concepts.md) | 110 | 6,676 | Core definitions: Ontology, Object type, Property, Shared property, Link type, Action type, Roles. | `Ontology`, `Object type`, `Property`, `Shared property`, `Link type`, `Action type`, `Roles` |
+| [palantir/docs/foundry/interfaces/interface-overview.md](palantir/docs/foundry/interfaces/interface-overview.md) | 81 | 7,509 | Ontology Interfaces: polymorphism across object types, shared capabilities, and permissions. | `Interface features`, `Differences between interfaces and object types`, `Interface permissions` |
+| [palantir/docs/foundry/action-types/consistency-guarantees.md](palantir/docs/foundry/action-types/consistency-guarantees.md) | 254 | 23,903 | Action ACID guarantees, staged writes, conflict checks, and isolation levels. | `ACID guarantees`, `How writes work`, `Isolation levels`, `Retry mode` |
+| [palantir/docs/foundry/action-types/action-log.md](palantir/docs/foundry/action-types/action-log.md) | 168 | 15,399 | Modeling successful Action submissions as Ontology object types for audit and analytics. | `When to use the action log`, `Action log Ontology`, `Action log timeline` |
+| [palantir/docs/foundry/object-edits/how-edits-applied.md](palantir/docs/foundry/object-edits/how-edits-applied.md) | 222 | 21,941 | How Action user edits and datasource updates merge, entity version control, persistent edit storage. | `Edit objects via Actions`, `Ontology entity version control`, `Resolve conflicting user edits` |
+| [palantir/docs/foundry/object-indexing/funnel-batch-pipelines.md](palantir/docs/foundry/object-indexing/funnel-batch-pipelines.md) | 169 | 15,666 | Funnel batch indexing pipelines: Changelog, Merge changes, Indexing, Hydration, incremental/full reindex. | `Components of a Funnel batch pipeline`, `Live and replacement Funnel pipelines` |
+| [palantir/docs/foundry/ontologies/oss-limitations.md](palantir/docs/foundry/ontologies/oss-limitations.md) | 140 | 11,906 | OSS tiered query execution strategies, object set size limits, pagination, Search Around limits. | `Query execution strategies`, `Object set size limitations`, `Understanding Search Around` |
+| [palantir/docs/foundry/superrepo/core-concepts.md](palantir/docs/foundry/superrepo/core-concepts.md) | 138 | 10,470 | SuperRepo lifecycle: Ontology-as-code with local OSDK regeneration in one edit-and-preview loop. | `Development`, `Build`, `Deploy` |
+| [palantir/docs/foundry/aip-evals/create-suite.md](palantir/docs/foundry/aip-evals/create-suite.md) | 145 | 14,047 | AIP Evals: building evaluation suites with manual/object-set cases and deterministic/LLM-judge evaluators. | `Additional target functions`, `Add test cases`, `Evaluators` |
+| [palantir/docs/apollo/core/plans-and-constraints.md](palantir/docs/apollo/core/plans-and-constraints.md) | 218 | 20,123 | Apollo orchestration: Plans, Plan Lifecycle, Rollbacks, Suppressions, and Constraints. | `Plans`, `Plan Lifecycle`, `What causes Apollo to invalidate`, `Constraints` |
+| [palantir/docs/foundry/ontology-mcp/overview.md](palantir/docs/foundry/ontology-mcp/overview.md) | 40 | 3,082 | Ontology MCP (OMCP) (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/ontology-mcp/mcp-tools-and-agent-configuration.md](palantir/docs/foundry/ontology-mcp/mcp-tools-and-agent-configuration.md) | 243 | 12,013 | MCP tools and agent configuration (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/ontology-mcp/authentication-and-authorization.md](palantir/docs/foundry/ontology-mcp/authentication-and-authorization.md) | 31 | 3,761 | Authentication and authorization (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/ontology-mcp/sample-architecture.md](palantir/docs/foundry/ontology-mcp/sample-architecture.md) | 45 | 5,005 | Sample architecture (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/functions/overview.md](palantir/docs/foundry/functions/overview.md) | 37 | 2,987 | Functions (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/functions/functions-on-objects.md](palantir/docs/foundry/functions/functions-on-objects.md) | 32 | 2,890 | Functions on objects (FOO) (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/agents/overview.md](palantir/docs/foundry/agents/overview.md) | 39 | 4,233 | Pro-code agents (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/agents/scoped-permissions.md](palantir/docs/foundry/agents/scoped-permissions.md) | 37 | 2,618 | Scoped permissions for pro-code agents (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/object-permissioning/object-security-policies.md](palantir/docs/foundry/object-permissioning/object-security-policies.md) | 176 | 19,207 | Object and property security policies (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/global-branching/core-concepts.md](palantir/docs/foundry/global-branching/core-concepts.md) | 187 | 16,302 | Core concepts (added 2026-11-19, the Ontology as the base) |
+| [palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md](palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md) | 101 | 6,562 | Foundry announcements, November 2026 (excerpt: Ontology SQL GA; SuperRepo remote preview; media upload actions on global branches) (added 2026-11-19) |
 
 ### 3.3 Rust Migration Playbook & Primary Evidence (`docs/rust/`)
 | Path | Lines | Bytes | Summary | Key Sections |
@@ -175,7 +175,7 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 | [docs/rust/11-academic-llm-rust-verification-loops.md](docs/rust/11-academic-llm-rust-verification-loops.md) | 112 | 16,584 | Empirical LLM + Rust verification loops (`RustAssistant`, `C2SaferRust`, Weiss et al., `LLMloop`, `AutoVerus`, `KVerus`), Tier-1 `1.100.0` shift-left, and `rustc` limits. | `1. Comparative Matrix`, `2. Detailed Evidence`, `3. Mapping to Tier 1`, `4. What rustc Alone Still Misses` |
 | [docs/rust/12-cargo-1-101-changelog-unreleased.md](docs/rust/12-cargo-1-101-changelog-unreleased.md) | 234 | 6,704 | Cargo changelog: Cargo 1.101 (2026-12-24), unreleased section (added 2026-11-19) |
 
-### 3.4 Cleaned Plain-Text Corpus (`text/`) & Raw Archives (`sources/`)
+### 3.4 Cleaned Plain-Text Corpus (`text/`, `palantir/raw/text/`) & Raw Archives (`sources/`, `palantir/raw/`)
 - `text/01-claude-com-resources-articles-the-ai-native-sdlc-playbook.txt` (954L, 73,709B)
 - `text/02-claude-com-resources-articles-how-anthropic-secures-its-ai-native-soft.txt` (182L, 19,838B)
 - `text/03-claude-com-resources-articles-introduction-to-agentic-coding.txt` (175L, 12,987B)
@@ -186,16 +186,16 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 - `text/08-claude-com-resources-guides-2026-agentic-coding-trends-report-foundati.txt` (66L, 5,876B)
 - `text/09-academy-claude-com-courses-ai-native-sdlc-playbook.txt` (41L, 4,419B)
 - `text/10-academy-claude-com-courses-introduction-to-agent-skills.txt` (25L, 2,491B)
-- `text/11-www-palantir-com-platforms-.txt` (103L, 4,478B)
-- `text/12-www-palantir-com-docs-foundry-platform-overview-overview.txt` (275L, 29,987B)
-- `text/13-www-palantir-com-docs-foundry-architecture-center-platforms.txt` (84L, 8,639B)
-- `text/14-www-palantir-com-docs-foundry-ontology-overview.txt` (35L, 3,659B)
-- `text/15-www-palantir-com-docs-foundry-architecture-center-ontology-system.txt` (76L, 8,095B)
-- `text/16-www-palantir-com-docs-foundry-object-backend-overview.txt` (114L, 10,047B)
-- `text/17-www-palantir-com-docs-foundry-aip-overview.txt` (45L, 4,704B)
-- `text/18-www-palantir-com-docs-foundry-aip-aip-features.txt` (96L, 10,820B)
-- `text/19-www-palantir-com-docs-foundry-ontology-sdk-overview.txt` (76L, 7,996B)
-- Raw archives: `sources/urls.txt`, `sources/01-*.html` to `sources/19-*.html`, `sources/extra/anthropic/` (10 HTML), `sources/extra/palantir/` (11 HTML + 11 JSON), `sources/rust/` (13 primary/reference files).
+- `palantir/raw/text/11-www-palantir-com-platforms-.txt` (103L, 4,478B)
+- `palantir/raw/text/12-www-palantir-com-docs-foundry-platform-overview-overview.txt` (275L, 29,987B)
+- `palantir/raw/text/13-www-palantir-com-docs-foundry-architecture-center-platforms.txt` (84L, 8,639B)
+- `palantir/raw/text/14-www-palantir-com-docs-foundry-ontology-overview.txt` (35L, 3,659B)
+- `palantir/raw/text/15-www-palantir-com-docs-foundry-architecture-center-ontology-system.txt` (76L, 8,095B)
+- `palantir/raw/text/16-www-palantir-com-docs-foundry-object-backend-overview.txt` (114L, 10,047B)
+- `palantir/raw/text/17-www-palantir-com-docs-foundry-aip-overview.txt` (45L, 4,704B)
+- `palantir/raw/text/18-www-palantir-com-docs-foundry-aip-aip-features.txt` (96L, 10,820B)
+- `palantir/raw/text/19-www-palantir-com-docs-foundry-ontology-sdk-overview.txt` (76L, 7,996B)
+- Raw archives: `sources/urls.txt`, `sources/01-*.html` to `sources/10-*.html`, `sources/extra/anthropic/` (10 HTML), `sources/rust/` (13 primary/reference files); Palantir's `palantir/raw/pages/` (`11-*.html` to `19-*.html`), `palantir/raw/pages/extra/` (11 HTML + 11 JSON) and `palantir/raw/talks/` (the DevCon downloads and transcripts).
 
 ---
 
@@ -221,52 +221,52 @@ The question these copies serve: what SDD is today, as against its legacy forms 
 | [docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md](docs/spec-driven-development/12-github-spec-kit-workflows-review-gates.md) | 132 | 5,851 | Spec Kit Workflows (overview) (added 2026-11-19) |
 | [docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md](docs/spec-driven-development/13-arxiv-2611-05094-gated-spec-driven-workflow-claude-code.md) | 1255 | 66,647 | A Gated Spec-Driven Workflow: An Audit-Trail Study of Coding-Agent Work (added 2026-11-19) |
 | [docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md](docs/spec-driven-development/14-arxiv-2608-25202-sdd-prescribed-and-practiced.md) | 1199 | 75,477 | Spec-Driven Development as Prescribed and as Practiced (added 2026-11-19) |
-| [docs/palantir/extra/21-why-create-an-ontology.md](docs/palantir/extra/21-why-create-an-ontology.md) | Why create an Ontology? (added 2026-11-20) |
-| [docs/palantir/extra/22-derived-properties.md](docs/palantir/extra/22-derived-properties.md) | Derived properties (added 2026-11-20) |
-| [docs/palantir/extra/23-ontology-scenarios.md](docs/palantir/extra/23-ontology-scenarios.md) | Ontology scenarios (added 2026-11-20) |
-| [docs/palantir/extra/24-aip-logic-overview.md](docs/palantir/extra/24-aip-logic-overview.md) | AIP Logic overview (added 2026-11-20) |
-| [docs/palantir/extra/25-aip-logic-core-concepts.md](docs/palantir/extra/25-aip-logic-core-concepts.md) | AIP Logic core concepts (added 2026-11-20) |
-| [docs/palantir/extra/26-action-types-webhooks.md](docs/palantir/extra/26-action-types-webhooks.md) | Webhooks (action types) (added 2026-11-20) |
-| [docs/palantir/extra/27-ontology-design-best-practices.md](docs/palantir/extra/27-ontology-design-best-practices.md) | Ontology design: Best practices (added 2026-11-20) |
-| [docs/palantir/extra/28-blog-connecting-ai-to-decisions.md](docs/palantir/extra/28-blog-connecting-ai-to-decisions.md) | Connecting AI to Decisions with the Palantir Ontology (blog) (added 2026-11-20) |
-| [docs/palantir/extra/29-ontology-augmented-generation.md](docs/palantir/extra/29-ontology-augmented-generation.md) | Ontology-augmented generation (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/30-blog-connecting-agents-to-decisions.md](docs/palantir/extra/30-blog-connecting-agents-to-decisions.md) | Connecting Agents to Decisions (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/31-blog-ontology-oriented-software-development.md](docs/palantir/extra/31-blog-ontology-oriented-software-development.md) | Ontology-Oriented Software Development (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md](docs/palantir/extra/32-blog-building-with-aip-the-ontology-sdk.md) | Building with Palantir AIP: The Ontology Software Development Kit (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/33-ontology-aware-applications.md](docs/palantir/extra/33-ontology-aware-applications.md) | Ontology-aware applications (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/34-models-in-the-ontology.md](docs/palantir/extra/34-models-in-the-ontology.md) | Models in the Ontology (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/35-automate-overview.md](docs/palantir/extra/35-automate-overview.md) | Automate (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/36-automate-effects.md](docs/palantir/extra/36-automate-effects.md) | Effects (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/37-aip-logic-integration-with-automate.md](docs/palantir/extra/37-aip-logic-integration-with-automate.md) | AIP Logic integration with Automate (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/38-aip-logic-staged-writes.md](docs/palantir/extra/38-aip-logic-staged-writes.md) | Staged writes in AIP Logic (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/39-agent-stack.md](docs/palantir/extra/39-agent-stack.md) | The Agent Stack (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/40-agent-manager-overview.md](docs/palantir/extra/40-agent-manager-overview.md) | Agent Manager (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/41-agent-manager-investigate-a-session.md](docs/palantir/extra/41-agent-manager-investigate-a-session.md) | Investigate a session (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/42-agent-builder-overview.md](docs/palantir/extra/42-agent-builder-overview.md) | Agent Builder (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/43-agent-builder-core-concepts.md](docs/palantir/extra/43-agent-builder-core-concepts.md) | Core concepts (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/44-agent-builder-getting-started.md](docs/palantir/extra/44-agent-builder-getting-started.md) | Getting started (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/45-agent-sdk-overview.md](docs/palantir/extra/45-agent-sdk-overview.md) | Agent SDK (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/46-chatbot-studio-tools.md](docs/palantir/extra/46-chatbot-studio-tools.md) | Tools (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/47-action-types-overview.md](docs/palantir/extra/47-action-types-overview.md) | Action types (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/48-action-types-rules.md](docs/palantir/extra/48-action-types-rules.md) | Rules (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/49-action-types-submission-criteria.md](docs/palantir/extra/49-action-types-submission-criteria.md) | Submission criteria (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/50-function-backed-actions.md](docs/palantir/extra/50-function-backed-actions.md) | Function-backed actions (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/51-revert-or-undo-actions.md](docs/palantir/extra/51-revert-or-undo-actions.md) | Revert or undo actions (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/52-typescript-osdk.md](docs/palantir/extra/52-typescript-osdk.md) | TypeScript OSDK (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/53-osdk-websocket-subscriptions.md](docs/palantir/extra/53-osdk-websocket-subscriptions.md) | Subscribe to changes in object sets via WebSocket (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/54-osdk-typescript-subscriptions.md](docs/palantir/extra/54-osdk-typescript-subscriptions.md) | Subscribe to changes in object sets with the TypeScript OSDK (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/55-developer-console-overview.md](docs/palantir/extra/55-developer-console-overview.md) | Developer Console (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/56-ontology-and-aip-observability.md](docs/palantir/extra/56-ontology-and-aip-observability.md) | Ontology and AIP observability (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/57-aip-architecture.md](docs/palantir/extra/57-aip-architecture.md) | AIP architecture (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/58-typescript-v2-staged-writes.md](docs/palantir/extra/58-typescript-v2-staged-writes.md) | Staged writes [Beta] (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/59-ontology-design-structural-guidance.md](docs/palantir/extra/59-ontology-design-structural-guidance.md) | Ontology design: Structural guidance (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/60-ontology-design-anti-patterns.md](docs/palantir/extra/60-ontology-design-anti-patterns.md) | Ontology design: Anti-patterns (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/61-ontology-design-validation.md](docs/palantir/extra/61-ontology-design-validation.md) | Ontology design: Validation (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/62-ontology-mcp-example-workflows.md](docs/palantir/extra/62-ontology-mcp-example-workflows.md) | Example use cases for Ontology MCP (OMCP) (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/63-palantir-mcp-overview.md](docs/palantir/extra/63-palantir-mcp-overview.md) | Palantir MCP (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/64-aip-evals-evaluation-functions-and-ontology-edits.md](docs/palantir/extra/64-aip-evals-evaluation-functions-and-ontology-edits.md) | Evaluation functions and Ontology edits (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/65-ai-fde-overview.md](docs/palantir/extra/65-ai-fde-overview.md) | AI FDE (added 2026-11-20, pass 2) |
-| [docs/palantir/extra/66-ai-fde-security-and-governance.md](docs/palantir/extra/66-ai-fde-security-and-governance.md) | Security and governance (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology/why-ontology.md](palantir/docs/foundry/ontology/why-ontology.md) | Why create an Ontology? (added 2026-11-20) |
+| [palantir/docs/foundry/ontology/derived-properties.md](palantir/docs/foundry/ontology/derived-properties.md) | Derived properties (added 2026-11-20) |
+| [palantir/docs/foundry/ontology/overview-ontology-scenario.md](palantir/docs/foundry/ontology/overview-ontology-scenario.md) | Ontology scenarios (added 2026-11-20) |
+| [palantir/docs/foundry/logic/overview.md](palantir/docs/foundry/logic/overview.md) | AIP Logic overview (added 2026-11-20) |
+| [palantir/docs/foundry/logic/core-concepts.md](palantir/docs/foundry/logic/core-concepts.md) | AIP Logic core concepts (added 2026-11-20) |
+| [palantir/docs/foundry/action-types/webhooks.md](palantir/docs/foundry/action-types/webhooks.md) | Webhooks (action types) (added 2026-11-20) |
+| [palantir/docs/foundry/ontology/ontology-best-practices.md](palantir/docs/foundry/ontology/ontology-best-practices.md) | Ontology design: Best practices (added 2026-11-20) |
+| [palantir/writing/blog/connecting-ai-to-decisions-with-the-palantir-ontology-c73f7b0a1a72.md](palantir/writing/blog/connecting-ai-to-decisions-with-the-palantir-ontology-c73f7b0a1a72.md) | Connecting AI to Decisions with the Palantir Ontology (blog) (added 2026-11-20) |
+| [palantir/docs/foundry/ontology/ontology-augmented-generation.md](palantir/docs/foundry/ontology/ontology-augmented-generation.md) | Ontology-augmented generation (added 2026-11-20, pass 2) |
+| [palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md](palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md) | Connecting Agents to Decisions (added 2026-11-20, pass 2) |
+| [palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md](palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md) | Ontology-Oriented Software Development (added 2026-11-20, pass 2) |
+| [palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md](palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md) | Building with Palantir AIP: The Ontology Software Development Kit (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology/applications.md](palantir/docs/foundry/ontology/applications.md) | Ontology-aware applications (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology/models.md](palantir/docs/foundry/ontology/models.md) | Models in the Ontology (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/automate/overview.md](palantir/docs/foundry/automate/overview.md) | Automate (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/automate/effects.md](palantir/docs/foundry/automate/effects.md) | Effects (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/logic/aip-logic-integration-automate.md](palantir/docs/foundry/logic/aip-logic-integration-automate.md) | AIP Logic integration with Automate (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/logic/staged-writes.md](palantir/docs/foundry/logic/staged-writes.md) | Staged writes in AIP Logic (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/aip/agent-stack.md](palantir/docs/foundry/aip/agent-stack.md) | The Agent Stack (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/agent-manager/overview.md](palantir/docs/foundry/agent-manager/overview.md) | Agent Manager (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/agent-manager/session-debugging.md](palantir/docs/foundry/agent-manager/session-debugging.md) | Investigate a session (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/agent-builder/overview.md](palantir/docs/foundry/agent-builder/overview.md) | Agent Builder (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/agent-builder/core-concepts.md](palantir/docs/foundry/agent-builder/core-concepts.md) | Core concepts (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/agent-builder/getting-started.md](palantir/docs/foundry/agent-builder/getting-started.md) | Getting started (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/agent-sdk/overview.md](palantir/docs/foundry/agent-sdk/overview.md) | Agent SDK (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/chatbot-studio/tools.md](palantir/docs/foundry/chatbot-studio/tools.md) | Tools (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/action-types/overview.md](palantir/docs/foundry/action-types/overview.md) | Action types (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/action-types/rules.md](palantir/docs/foundry/action-types/rules.md) | Rules (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/action-types/submission-criteria.md](palantir/docs/foundry/action-types/submission-criteria.md) | Submission criteria (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/action-types/function-actions-overview.md](palantir/docs/foundry/action-types/function-actions-overview.md) | Function-backed actions (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/action-types/action-reverts.md](palantir/docs/foundry/action-types/action-reverts.md) | Revert or undo actions (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology-sdk/typescript-osdk.md](palantir/docs/foundry/ontology-sdk/typescript-osdk.md) | TypeScript OSDK (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology-sdk/websocket-subscriptions.md](palantir/docs/foundry/ontology-sdk/websocket-subscriptions.md) | Subscribe to changes in object sets via WebSocket (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology-sdk/typescript-subscriptions.md](palantir/docs/foundry/ontology-sdk/typescript-subscriptions.md) | Subscribe to changes in object sets with the TypeScript OSDK (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/developer-console/overview.md](palantir/docs/foundry/developer-console/overview.md) | Developer Console (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/aip-observability/overview.md](palantir/docs/foundry/aip-observability/overview.md) | Ontology and AIP observability (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/architecture-center/aip-architecture.md](palantir/docs/foundry/architecture-center/aip-architecture.md) | AIP architecture (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/functions/typescript-v2-staged-writes.md](palantir/docs/foundry/functions/typescript-v2-staged-writes.md) | Staged writes [Beta] (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology/ontology-structural-guidance.md](palantir/docs/foundry/ontology/ontology-structural-guidance.md) | Ontology design: Structural guidance (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology/ontology-anti-patterns.md](palantir/docs/foundry/ontology/ontology-anti-patterns.md) | Ontology design: Anti-patterns (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology/ontology-design-validation.md](palantir/docs/foundry/ontology/ontology-design-validation.md) | Ontology design: Validation (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ontology-mcp/example-mcp-workflows.md](palantir/docs/foundry/ontology-mcp/example-mcp-workflows.md) | Example use cases for Ontology MCP (OMCP) (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/palantir-mcp/overview.md](palantir/docs/foundry/palantir-mcp/overview.md) | Palantir MCP (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/aip-evals/ontology-edits.md](palantir/docs/foundry/aip-evals/ontology-edits.md) | Evaluation functions and Ontology edits (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ai-fde/overview.md](palantir/docs/foundry/ai-fde/overview.md) | AI FDE (added 2026-11-20, pass 2) |
+| [palantir/docs/foundry/ai-fde/security-and-governance.md](palantir/docs/foundry/ai-fde/security-and-governance.md) | Security and governance (added 2026-11-20, pass 2) |
 | [docs/spec-driven-development/15-thoughtworks-radar-spec-driven-development.md](docs/spec-driven-development/15-thoughtworks-radar-spec-driven-development.md) | Thoughtworks Technology Radar: Spec-driven development (added 2026-11-20) |
 | [docs/spec-driven-development/16-kiro-steering.md](docs/spec-driven-development/16-kiro-steering.md) | Kiro steering (added 2026-11-20) |
 | [docs/spec-driven-development/17-kiro-hooks.md](docs/spec-driven-development/17-kiro-hooks.md) | Kiro hooks (added 2026-11-20) |
