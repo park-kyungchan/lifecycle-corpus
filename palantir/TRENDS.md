@@ -327,6 +327,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
 | `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon5/devcon5-06-vckWTAbGly4.md:68-68 | not documented yet |
+| `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:125-129 | palantir/docs/foundry/ontology/models.md |
 
 #### Engine: action (`engine-action`)
 
@@ -359,7 +360,6 @@ From the newest event: its session files, then the routes of role said by cell, 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
 | `toolchain-security.agent-scope`: Under which identity and scope does an agent built on the Ontology reach its objects? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:86-98 | palantir/docs/foundry/architecture-center/ontology-system.md |
-| `toolchain-security.agent-scope`: Under which identity and scope does an agent built on the Ontology reach its objects? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:125-129 | palantir/docs/foundry/architecture-center/ontology-system.md |
 
 #### Method (`method`)
 
