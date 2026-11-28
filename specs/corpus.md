@@ -14,7 +14,7 @@ Purpose: The corpus holds the design sources of the host as evidence: copies of 
 - R8: Every `path:a-b` of `ROUTES.md` names an existing file and lines inside it. Held by step 1 of `./check`.
 - R9: The lines a route names say what its row says. Held by a reviewer.
 - R10: A route changes only by a commit of this repository. Held by a reviewer.
-- R11: `./check` at the repository root runs `python3 -I -B check-routes.py`, then `sha256sum -c --quiet SHA256SUMS`, then every `ci/test_*.py`, stops at the first failure with that step's output, and prints `check: ok` as its last line only when all pass. Held by step 3 of `./check` through `ci/test_check.py`.
+- R11: `./check` at the repository root runs `python3 -I -B check-routes.py`, then `sha256sum -c --quiet SHA256SUMS`, then `python3 -I -B ci/check_palantir.py` (the root `palantir/`, `specs/palantir.md`), then every `ci/test_*.py`, stops at the first failure with that step's output, and prints `check: ok` as its last line only when all pass. Held by step 4 of `./check` through `ci/test_check.py`.
 - R12: `.github/workflows/check.yml` runs `./check` on every pull request and on every push to main as one job named `rust`, with the repository checked out in full history, actions pinned by commit SHA, and read permission of contents only. Held by a reviewer.
 
 ## Interface
@@ -26,5 +26,5 @@ Purpose: The corpus holds the design sources of the host as evidence: copies of 
 ## Not included
 
 - The content of any publisher's page, and whether it is true.
-- The Palantir area's own root and its contract (a later specification).
+- The Palantir area's own root and its contract: `specs/palantir.md`.
 - The ruleset on GitHub: it is applied from the platform repository.
