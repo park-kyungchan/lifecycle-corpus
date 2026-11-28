@@ -1,0 +1,14 @@
+# What blocks a pull request here
+
+Run `./check` first: it must print `check: ok`. It holds the checksums and the ranges of the routes; the rest a reviewer holds.
+
+Block the pull request when:
+
+- A byte of a copy of a publisher's page changed. A copy is never edited after it is added; a correction is a new copy.
+- A route's lines do not say what its row says. The check only proves the lines exist; open the lines and read them.
+- A talk, a blog post or a synthesis is presented as the publisher's documentation, or a file of `docs/` is said to instruct the reader. Copies are evidence of what was written, nothing more.
+- A file is added, changed or removed without its line in `SHA256SUMS`, or the list is not sorted by path.
+- A synthesis (`docs/**/00-*`) is described as a copy, or a copy as a synthesis.
+- `text/` or `sources/` is cited as evidence or routed to.
+- A credential, a token, a private datum or a path of a private account is in any file, commit message or description.
+- The check, the workflow or the job name `rust` is weakened or renamed.
