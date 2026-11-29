@@ -32,8 +32,10 @@
 {"id": "engine-action.writeback-webhook", "cell": "engine-action", "question": "What does a writeback webhook guarantee when the external call or a later rule fails?", "silent": false}
 {"id": "engine-action.written", "cell": "engine-action", "question": "Which properties does an action count as written, and can a rule overwrite another user's edit?", "silent": false}
 {"id": "engine-data.aggregation", "cell": "engine-data", "question": "What can an aggregation compute and group by, and how many results does it return?", "silent": false}
+{"id": "engine-data.aggregation-accuracy", "cell": "engine-data", "question": "Is an aggregation over many buckets exact, and how does a caller ask for an accurate result?", "silent": false}
 {"id": "engine-data.data-plane", "cell": "engine-data", "question": "Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform?", "silent": "grep -i -E 'virtual table|iceberg|data plane|snowflake|compute module' palantir/index/pages.jsonl (URL and title): 4 pages, 0 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; said only."}
 {"id": "engine-data.fast-filter", "cell": "engine-data", "question": "Which filters and sorts stay on the indexed path, and how is a model that hits the query limits restructured?", "silent": false}
+{"id": "engine-data.indexing-mode", "cell": "engine-data", "question": "When is an object type's data indexed incrementally rather than in full, and how fresh are its objects after a datasource changes?", "silent": false}
 {"id": "engine-data.load-all", "cell": "engine-data", "question": "When may a function load every object of a set into memory, and what should it use instead?", "silent": false}
 {"id": "engine-data.paging", "cell": "engine-data", "question": "How should a client page through a large object set, and is a read over several pages consistent?", "silent": false}
 {"id": "engine-data.primary-key-duplicates", "cell": "engine-data", "question": "How are duplicate primary keys and deleted rows treated when objects are indexed incrementally?", "silent": false}
@@ -202,6 +204,7 @@
 {"id": "toolchain-action.schema-change-reindex", "cell": "toolchain-action", "question": "What happens to live objects when an object type's schema changes?", "silent": false}
 {"id": "toolchain-action.staged-writes-version", "cell": "toolchain-action", "question": "Does switching a function to staged writes publish a new major version, and how are its automations moved?", "silent": false}
 {"id": "toolchain-action.storage-migration", "cell": "toolchain-action", "question": "Must an object type still on the old object storage be migrated, and by when?", "silent": false}
+{"id": "toolchain-action.storage-migration-plan", "cell": "toolchain-action", "question": "What must be settled before an object type moves to the new object storage, and what can still be rolled back once it runs?", "silent": false}
 {"id": "toolchain-action.which-mcp", "cell": "toolchain-action", "question": "Which MCP should an agent use: one that writes data through actions, or one that changes the types?", "silent": false}
 {"id": "toolchain-data.application-limit", "cell": "toolchain-data", "question": "How many data resources may one application of the SDK reach?", "silent": false}
 {"id": "toolchain-data.property-load", "cell": "toolchain-data", "question": "Which properties does an SDK read return by default, and how are wide or derived properties kept out of a load?", "silent": false}
