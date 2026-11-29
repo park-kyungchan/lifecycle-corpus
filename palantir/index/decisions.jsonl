@@ -121,6 +121,7 @@
 {"id": "language-data.link-type", "cell": "language-data", "question": "What is a link type, and which cardinalities can a link between two object types have?", "silent": false}
 {"id": "language-data.multi-datasource", "cell": "language-data", "question": "Should an object type take its columns from several datasources, and what limits such an object type?", "silent": false}
 {"id": "language-data.object-type", "cell": "language-data", "question": "What does an object type model, and how do an object type, an object and an object set differ?", "silent": false}
+{"id": "language-data.process-state", "cell": "language-data", "question": "How should the state of an entity that moves through a process be modelled on its object type, and when must parallel states be split?", "silent": false}
 {"id": "language-data.property", "cell": "language-data", "question": "What is a property of an object type, and when should one property be shared by several object types?", "silent": false}
 {"id": "language-data.property-display", "cell": "language-data", "question": "How are a property's values formatted and rendered in applications, and which rule wins when several apply?", "silent": false}
 {"id": "language-data.regex-search", "cell": "language-data", "question": "What must a string property enable for regular-expression search, and how does such a pattern match the property's value?", "silent": false}
@@ -189,15 +190,18 @@
 {"id": "method.naming", "cell": "method", "question": "How should object types, properties and links be named, and how is naming kept consistent?", "silent": false}
 {"id": "method.principles", "cell": "method", "question": "Which design principles apply, in which order of priority, and when may one be compromised?", "silent": false}
 {"id": "method.rule-of-three", "cell": "method", "question": "When should duplicated object types or logic be refactored into a shared one?", "silent": false}
+{"id": "method.scheduling", "cell": "method", "question": "How should a scheduling or resource allocation workflow model its resources, constraints and dependencies on the Ontology?", "silent": false}
 {"id": "method.stable-core", "cell": "method", "question": "May a core object type in production be changed, and how is it extended safely?", "silent": false}
 {"id": "method.system-silos", "cell": "method", "question": "Should each source system get its own object type for the same real-world entity?", "silent": false}
 {"id": "method.tool-fit", "cell": "method", "question": "Which mechanism fits which logic: an action, a pipeline, a function or an automation?", "silent": false}
 {"id": "method.validation", "cell": "method", "question": "Is a structural review enough to validate an Ontology, and how is a task-based drill run?", "silent": false}
 {"id": "method.validation-loop", "cell": "method", "question": "How do validation observations become Ontology changes, and how often is the Ontology validated?", "silent": false}
 {"id": "method.validation-questions", "cell": "method", "question": "Where do the questions that validate an Ontology come from?", "silent": false}
+{"id": "toolchain-action.branch-access", "cell": "toolchain-action", "question": "Who may manage, see and merge a branch of the Ontology, and do a branch's roles grant edits on the resources on it?", "silent": false}
 {"id": "toolchain-action.branch-action-run", "cell": "toolchain-action", "question": "What must be indexed on a branch before an action runs there, and do its webhooks, external calls and notifications run?", "silent": false}
 {"id": "toolchain-action.branch-function", "cell": "toolchain-action", "question": "How is a function developed and published on a branch, and which of its versions reach main when the branch merges?", "silent": false}
 {"id": "toolchain-action.branch-lifetime", "cell": "toolchain-action", "question": "When is a branch's Ontology data de-indexed and deleted?", "silent": false}
+{"id": "toolchain-action.branch-or-release", "cell": "toolchain-action", "question": "Should a change to the Ontology be developed on a branch or promoted across environments by release management, and how do they combine?", "silent": false}
 {"id": "toolchain-action.branch-rebase", "cell": "toolchain-action", "question": "How does a branch with Ontology changes take in the changes of main, and when must a conflict keep main's side?", "silent": false}
 {"id": "toolchain-action.branch-scope", "cell": "toolchain-action", "question": "What does a change on a branch affect on main, and are edits made by actions on a branch ever merged?", "silent": false}
 {"id": "toolchain-action.deploy-as-code", "cell": "toolchain-action", "question": "How is an Ontology defined as code deployed from its repository to several environments?", "silent": false}
@@ -233,6 +237,7 @@
 {"id": "toolchain-data.schema-export", "cell": "toolchain-data", "question": "Can an Ontology's schema be exported, edited as a file and imported again, and may a tool depend on that file's format?", "silent": false}
 {"id": "toolchain-data.schema-mismatch", "cell": "toolchain-data", "question": "What happens when the schema in the repository differs from the live Ontology?", "silent": false}
 {"id": "toolchain-data.sdk", "cell": "toolchain-data", "question": "How does code reach the Ontology's objects, actions and functions through an SDK generated from the schema, and what does it expose?", "silent": false}
+{"id": "toolchain-data.sdk-branch", "cell": "toolchain-data", "question": "Can code that uses the SDK be developed against a branch's Ontology, and which SDKs and builds support it?", "silent": false}
 {"id": "toolchain-data.sdk-scenario", "cell": "toolchain-data", "question": "How does code read, edit and merge a scenario through the SDK, and what may it not do inside one?", "silent": false}
 {"id": "toolchain-data.superrepo", "cell": "toolchain-data", "question": "What does a monorepo that holds the Ontology as code with its functions and applications cover, and what does it not support yet?", "silent": false}
 {"id": "toolchain-data.type-mapping", "cell": "toolchain-data", "question": "What does mapping an object type into a second platform's ontology commit to: can it be undone, and does its security carry over?", "silent": false}
