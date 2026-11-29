@@ -41,7 +41,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon7/devcon7-06-7iBVrkvlYR4.md:79-81 | not documented yet |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon7/devcon7-06-7iBVrkvlYR4.md:79-81 | palantir/docs/foundry/superrepo/advanced-workflows.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon7/devcon7-01-rlfYLQzzrcQ.md:66-66 | palantir/docs/foundry/ontology/models.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon7/devcon7-04-qxeQQFSyY6k.md:69-71 | palantir/docs/foundry/ontology/models.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon7/devcon7-04-qxeQQFSyY6k.md:107-109 | palantir/docs/foundry/ontology/models.md |
@@ -156,8 +156,8 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:71-71 | not documented yet |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:96-98 | not documented yet |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:71-71 | palantir/docs/foundry/superrepo/advanced-workflows.md |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:96-98 | palantir/docs/foundry/superrepo/advanced-workflows.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon6/devcon6-12-Kr8D6xm14NU.md:41-45 | palantir/docs/foundry/ontology/models.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md:40-40 | palantir/docs/foundry/ontology/models.md |
 
@@ -326,7 +326,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon5/devcon5-06-vckWTAbGly4.md:68-68 | not documented yet |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon5/devcon5-06-vckWTAbGly4.md:68-68 | palantir/docs/foundry/superrepo/advanced-workflows.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:125-129 | palantir/docs/foundry/ontology/models.md |
 
 #### Engine: action (`engine-action`)
