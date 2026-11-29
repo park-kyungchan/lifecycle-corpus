@@ -124,6 +124,7 @@
 {"id": "language-logic.function-backed-column", "cell": "language-logic", "question": "What must a function take and return to compute a column for a table of objects at run time?", "silent": false}
 {"id": "language-logic.function-declaration", "cell": "language-logic", "question": "What must a function's code declare to be discovered and published, and what gives a published function its identity?", "silent": false}
 {"id": "language-logic.function-edits", "cell": "language-logic", "question": "Which edits may a function make to an object: its properties and arrays, its primary key, its links, its creation and deletion?", "silent": false}
+{"id": "language-logic.function-errors", "cell": "language-logic", "question": "How does a function declare the errors its callers can handle, which of them may a user see, and which does the runtime add?", "silent": false}
 {"id": "language-logic.function-interface", "cell": "language-logic", "question": "What is a function interface, and what must a function that implements one match?", "silent": false}
 {"id": "language-logic.function-language", "cell": "language-logic", "question": "Which language should a function be written in, and which capabilities does each language support?", "silent": false}
 {"id": "language-logic.function-on-scenario", "cell": "language-logic", "question": "Does a function read and edit a scenario as it does the main Ontology?", "silent": false}
@@ -137,6 +138,7 @@
 {"id": "language-logic.staged-write", "cell": "language-logic", "question": "How is a function that writes to the Ontology declared, and what must it give to create an object?", "silent": false}
 {"id": "language-logic.staged-write-interface", "cell": "language-logic", "question": "Can a function that writes edit objects through an interface?", "silent": false}
 {"id": "language-logic.streaming-function", "cell": "language-logic", "question": "Can a function stream its result in chunks, in which languages, how is its return type declared, and who can consume the stream?", "silent": false}
+{"id": "language-logic.undefined-values", "cell": "language-logic", "question": "How should a function handle a property or a link of an object it reads that may be undefined?", "silent": false}
 {"id": "language-security.action-authorization", "cell": "language-security", "question": "How are the markings an action may read and the minimum security of what it writes bounded, and may an action declassify data?", "silent": false}
 {"id": "language-security.action-permission", "cell": "language-security", "question": "Who may run an action, and what else must the user be granted to run it?", "silent": false}
 {"id": "language-security.datasource-permissions", "cell": "language-security", "question": "Do an object type's objects take their permissions from its backing datasource, and what grants them when it has none?", "silent": false}
