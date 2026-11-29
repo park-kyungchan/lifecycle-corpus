@@ -69,6 +69,7 @@
 {"id": "language-action.function-version", "cell": "language-action", "question": "Does a function-backed action follow new versions of its function, and what do auto upgrades risk?", "silent": false}
 {"id": "language-action.inline-edit", "cell": "language-action", "question": "Which action types can back an inline edit, and which submission criteria still hold when inline edits are submitted in bulk?", "silent": false}
 {"id": "language-action.interface-action-constraint", "cell": "language-action", "question": "Should an object type that implements several interfaces fulfil their action type constraints with one action type or one each?", "silent": false}
+{"id": "language-action.interface-action-contract", "cell": "language-action", "question": "What does an interface's action type constraint fix for the action types that satisfy it, and what does it leave to each of them?", "silent": false}
 {"id": "language-action.interface-actions", "cell": "language-action", "question": "What can an action type on an interface create, modify, delete or link, and what can it not do?", "silent": false}
 {"id": "language-action.link-edit", "cell": "language-action", "question": "How does an action or a function create or delete a link of each cardinality?", "silent": false}
 {"id": "language-action.media-upload", "cell": "language-action", "question": "Should an action upload files to a media reference property rather than an attachment, and who controls the media set's access?", "silent": false}
@@ -99,7 +100,12 @@
 {"id": "language-data.entity-history", "cell": "language-data", "question": "Should an entity's history live on its object type or in a linked object type of its own?", "silent": false}
 {"id": "language-data.ids", "cell": "language-data", "question": "Which IDs and fields must an object type and its properties have, and may an ID change once applications use it?", "silent": false}
 {"id": "language-data.interface", "cell": "language-data", "question": "What is an interface, and how does it differ from an object type?", "silent": false}
+{"id": "language-data.interface-change", "cell": "language-data", "question": "How may an interface's definition change once object types implement it and applications consume it?", "silent": false}
 {"id": "language-data.interface-design", "cell": "language-data", "question": "What should an interface capture, and should a shared shape be an interface rather than a type hierarchy?", "silent": false}
+{"id": "language-data.interface-extension", "cell": "language-data", "question": "May an interface extend other interfaces, and what does an extending interface inherit and oblige its implementers to satisfy?", "silent": false}
+{"id": "language-data.interface-implementation", "cell": "language-data", "question": "Which of an interface's properties, links and action constraints should be required, and what must an implementing object type map for each?", "silent": false}
+{"id": "language-data.interface-link", "cell": "language-data", "question": "Should an interface's link type constraint target an interface or an object type, and with which cardinality?", "silent": false}
+{"id": "language-data.interface-searchable", "cell": "language-data", "question": "Should an interface be searchable, and how many object types may implement a searchable or a non-searchable interface?", "silent": false}
 {"id": "language-data.interface-unsupported", "cell": "language-data", "question": "Should an interface be defined where a tool does not yet support interfaces?", "silent": false}
 {"id": "language-data.keys", "cell": "language-data", "question": "Which keys must an object type have, and what must its primary key be so that edits and links survive a build?", "silent": false}
 {"id": "language-data.link-backing", "cell": "language-data", "question": "Should a link be direct or object-backed, with an object that holds the relationship's own properties?", "silent": false}
