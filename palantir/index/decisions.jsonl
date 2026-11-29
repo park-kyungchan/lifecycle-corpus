@@ -120,6 +120,7 @@
 {"id": "language-logic.function-declaration", "cell": "language-logic", "question": "What must a function's code declare to be discovered and published, and what gives a published function its identity?", "silent": false}
 {"id": "language-logic.function-edits", "cell": "language-logic", "question": "Which edits may a function make to an object: its properties and arrays, its primary key, its links, its creation and deletion?", "silent": false}
 {"id": "language-logic.function-interface", "cell": "language-logic", "question": "What is a function interface, and what must a function that implements one match?", "silent": false}
+{"id": "language-logic.function-language", "cell": "language-logic", "question": "Which language should a function be written in, and which capabilities does each language support?", "silent": false}
 {"id": "language-logic.function-on-scenario", "cell": "language-logic", "question": "Does a function read and edit a scenario as it does the main Ontology?", "silent": false}
 {"id": "language-logic.llm-function-edits", "cell": "language-logic", "question": "How may an LLM function edit the Ontology: staged writes applied by an action type, or legacy mode?", "silent": false}
 {"id": "language-logic.ontology-imports", "cell": "language-logic", "question": "Which Ontology types and resources must be imported before a function can use them, and what does an import give its code?", "silent": false}
