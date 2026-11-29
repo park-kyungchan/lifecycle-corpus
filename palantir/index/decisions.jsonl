@@ -45,10 +45,14 @@
 {"id": "engine-data.vector-search", "cell": "engine-data", "question": "How many neighbours can a nearest-neighbour query over a vector property return?", "silent": false}
 {"id": "engine-logic.embedded", "cell": "engine-logic", "question": "Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge?", "silent": "grep -i -E 'embedded|edge|offline' palantir/index/pages.jsonl (URL and title): 1 pages, 0 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; said only."}
 {"id": "engine-logic.execution-mode", "cell": "engine-logic", "question": "Should a function run serverless or in a long-lived deployment, and what does each mode allow and cost?", "silent": false}
+{"id": "engine-logic.function-configuration", "cell": "engine-logic", "question": "Does a function's configured timeout or memory carry over to the function's new versions?", "silent": false}
+{"id": "engine-logic.function-limits", "cell": "engine-logic", "question": "Which time, memory, threading and object-loading limits bind one execution of a function, and which of them can be configured?", "silent": false}
 {"id": "engine-logic.models", "cell": "engine-logic", "question": "Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run?", "silent": false}
+{"id": "engine-logic.pipeline-udf", "cell": "engine-logic", "question": "How does a function run as a user-defined function in a pipeline, and what may it take, return and reach there?", "silent": false}
 {"id": "engine-logic.runtime", "cell": "engine-logic", "question": "What does a function's runtime allow and refuse: which libraries, languages and modes of execution?", "silent": false}
 {"id": "engine-security.downstream", "cell": "engine-security", "question": "Does object security still protect data once it is read out: exports, SDK outputs, an LLM's writes?", "silent": false}
 {"id": "engine-security.extended-function", "cell": "engine-security", "question": "May a function call actions or hold a longer-lived token, and who allows it to?", "silent": false}
+{"id": "engine-security.function-client-scope", "cell": "engine-security", "question": "Which scopes does the platform client given to a function hold, and what can it not read once the function is published?", "silent": false}
 {"id": "engine-security.llm-function-identity", "cell": "engine-security", "question": "Under whose permissions does an LLM function run: the running user's or its project's?", "silent": false}
 {"id": "engine-security.materialization", "cell": "engine-security", "question": "How do security policies hold when an object type's data is materialized to a dataset?", "silent": false}
 {"id": "engine-security.runtime", "cell": "engine-security", "question": "Is security checked at run time on every read, tool call and agent action, derived values included?", "silent": false}
@@ -123,6 +127,7 @@
 {"id": "language-logic.function-language", "cell": "language-logic", "question": "Which language should a function be written in, and which capabilities does each language support?", "silent": false}
 {"id": "language-logic.function-on-scenario", "cell": "language-logic", "question": "Does a function read and edit a scenario as it does the main Ontology?", "silent": false}
 {"id": "language-logic.llm-function-edits", "cell": "language-logic", "question": "How may an LLM function edit the Ontology: staged writes applied by an action type, or legacy mode?", "silent": false}
+{"id": "language-logic.object-identity", "cell": "language-logic", "question": "How does a function tell that two loaded objects are the same object, and which of an object's identifiers may be undefined?", "silent": false}
 {"id": "language-logic.ontology-imports", "cell": "language-logic", "question": "Which Ontology types and resources must be imported before a function can use them, and what does an import give its code?", "silent": false}
 {"id": "language-logic.scenario", "cell": "language-logic", "question": "What is a scenario for, and is it a way to version the Ontology's data?", "silent": false}
 {"id": "language-logic.scenario-lifetime", "cell": "language-logic", "question": "How long does a scenario live, how is it rebased onto main, and what limits its merge?", "silent": false}
@@ -135,6 +140,7 @@
 {"id": "language-security.design", "cell": "language-security", "question": "How should an Ontology's security be designed, and should object types be split to enforce it?", "silent": false}
 {"id": "language-security.dropdown-filter", "cell": "language-security", "question": "May an action's object dropdown filter on a static value without exposing data to users who cannot see those objects?", "silent": false}
 {"id": "language-security.edit-permission-datasources", "cell": "language-security", "question": "What must a user be able to view to create, edit, delete or link an object whose properties come from several datasources?", "silent": false}
+{"id": "language-security.function-permission", "cell": "language-security", "question": "Who may execute a published function, and what must they be granted beyond the function itself?", "silent": false}
 {"id": "language-security.mandatory-control", "cell": "language-security", "question": "How should a per-object marking, organization or classification be held on an object type, and what enforces it?", "silent": false}
 {"id": "language-security.not-membership", "cell": "language-security", "question": "May a submission criterion or a granular policy test that a user is not in a group, marking or organization?", "silent": false}
 {"id": "language-security.object-policies", "cell": "language-security", "question": "How do object and property security policies decide whether a user sees an object and each property?", "silent": false}
@@ -162,9 +168,12 @@
 {"id": "toolchain-action.branch-scope", "cell": "toolchain-action", "question": "What does a change on a branch affect on main, and are edits made by actions on a branch ever merged?", "silent": false}
 {"id": "toolchain-action.deploy-as-code", "cell": "toolchain-action", "question": "How is an Ontology defined as code deployed from its repository to several environments?", "silent": "grep -i -E 'superrepo|deploy' palantir/index/pages.jsonl (URL and title): 16 pages, 1 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; the also routes describe it."}
 {"id": "toolchain-action.function-portability", "cell": "toolchain-action", "question": "How does a function stay portable across environments: which of its references should be aliases rather than hard-coded values?", "silent": false}
+{"id": "toolchain-action.function-publish", "cell": "toolchain-action", "question": "What does tagging a version of a functions repository publish, and from which branch and checks?", "silent": false}
 {"id": "toolchain-action.function-versioning", "cell": "toolchain-action", "question": "How must a function's versions be chosen: which changes break its consumers, and what do the compatibility checks miss?", "silent": false}
+{"id": "toolchain-action.installed-function-version", "cell": "toolchain-action", "question": "Which version and API name does a function installed from a product get, and what happens when they are already taken?", "silent": false}
 {"id": "toolchain-action.manual-change", "cell": "toolchain-action", "question": "What must be done before a managed deployment is changed by hand?", "silent": false}
 {"id": "toolchain-action.package-actions", "cell": "toolchain-action", "question": "Can an action type be packaged into a product for another Ontology, and what must its submission criteria avoid?", "silent": false}
+{"id": "toolchain-action.package-functions", "cell": "toolchain-action", "question": "How is a function packaged into a product for another environment: its source, execution mode, inputs and aliases, and what fails on install?", "silent": false}
 {"id": "toolchain-action.package-types", "cell": "toolchain-action", "question": "Which object types, link types and properties can be packaged into a product for another Ontology to install, and what stays out?", "silent": false}
 {"id": "toolchain-action.platform-agent-branch", "cell": "toolchain-action", "question": "What does an agent that edits the Ontology's types need, and should it work on a branch?", "silent": false}
 {"id": "toolchain-action.property-type-change", "cell": "toolchain-action", "question": "When a property's base type changes, what else must change: its backing column, the actions that edit it, the index?", "silent": false}
