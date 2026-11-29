@@ -36,11 +36,13 @@
 {"id": "engine-data.data-plane", "cell": "engine-data", "question": "Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform?", "silent": "grep -i -E 'virtual table|iceberg|data plane|snowflake|compute module' palantir/index/pages.jsonl (URL and title): 4 pages, 0 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; said only."}
 {"id": "engine-data.data-restrictions", "cell": "engine-data", "question": "Which values does the object store refuse when it indexes an object type, and what happens to a batch or a stream that holds one?", "silent": false}
 {"id": "engine-data.fast-filter", "cell": "engine-data", "question": "Which filters and sorts stay on the indexed path, and how is a model that hits the query limits restructured?", "silent": false}
+{"id": "engine-data.indexing-cost", "cell": "engine-data", "question": "What drives the compute and the storage that indexing an object type costs, and how are they kept low?", "silent": false}
 {"id": "engine-data.indexing-failure", "cell": "engine-data", "question": "What happens when an indexing job fails: is it retried, and what limits the size of an index?", "silent": false}
 {"id": "engine-data.indexing-mode", "cell": "engine-data", "question": "When is an object type's data indexed incrementally rather than in full, and how fresh are its objects after a datasource changes?", "silent": false}
 {"id": "engine-data.load-all", "cell": "engine-data", "question": "When may a function load every object of a set into memory, and what should it use instead?", "silent": false}
 {"id": "engine-data.paging", "cell": "engine-data", "question": "How should a client page through a large object set, and is a read over several pages consistent?", "silent": false}
 {"id": "engine-data.primary-key-duplicates", "cell": "engine-data", "question": "How are duplicate primary keys and deleted rows treated when objects are indexed incrementally?", "silent": false}
+{"id": "engine-data.query-cost", "cell": "engine-data", "question": "What does a query, an aggregation, a search around or an action on the Ontology cost, and to which resource is the cost attributed?", "silent": false}
 {"id": "engine-data.query-thresholds", "cell": "engine-data", "question": "How many objects can one query load or search around before it slows, times out or fails?", "silent": false}
 {"id": "engine-data.sort-order", "cell": "engine-data", "question": "How are string values ordered when a query sorts by a property?", "silent": false}
 {"id": "engine-data.sql", "cell": "engine-data", "question": "Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios?", "silent": "grep -i -E 'sql' palantir/index/pages.jsonl (URL and title): 0 pages, 0 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; the also routes describe it."}
@@ -171,6 +173,7 @@
 {"id": "language-security.policy-limits", "cell": "language-security", "question": "Who may author a security policy, and what limits a property or granular policy?", "silent": false}
 {"id": "language-security.roles", "cell": "language-security", "question": "What is the Ontology's permission model, and on which resources are roles granted?", "silent": false}
 {"id": "language-security.schema-edit-permission", "cell": "language-security", "question": "Who may create or change an object type, link type, shared property or action type, and what must they hold on the resources it touches?", "silent": false}
+{"id": "language-security.shared-ontology", "cell": "language-security", "question": "What does one Ontology hold, which organizations may reach it, and when should it be shared rather than private?", "silent": false}
 {"id": "method.anti-patterns", "cell": "method", "question": "Which recurring anti-patterns should an Ontology design be checked against?", "silent": false}
 {"id": "method.denormalization", "cell": "method", "question": "Should a fact be copied onto linked object types for convenience?", "silent": false}
 {"id": "method.department-silos", "cell": "method", "question": "Should each department get its own version of an entity that several departments share?", "silent": false}
@@ -189,6 +192,7 @@
 {"id": "toolchain-action.branch-action-run", "cell": "toolchain-action", "question": "What must be indexed on a branch before an action runs there, and do its webhooks, external calls and notifications run?", "silent": false}
 {"id": "toolchain-action.branch-function", "cell": "toolchain-action", "question": "How is a function developed and published on a branch, and which of its versions reach main when the branch merges?", "silent": false}
 {"id": "toolchain-action.branch-lifetime", "cell": "toolchain-action", "question": "When is a branch's Ontology data de-indexed and deleted?", "silent": false}
+{"id": "toolchain-action.branch-rebase", "cell": "toolchain-action", "question": "How does a branch with Ontology changes take in the changes of main, and when must a conflict keep main's side?", "silent": false}
 {"id": "toolchain-action.branch-scope", "cell": "toolchain-action", "question": "What does a change on a branch affect on main, and are edits made by actions on a branch ever merged?", "silent": false}
 {"id": "toolchain-action.deploy-as-code", "cell": "toolchain-action", "question": "How is an Ontology defined as code deployed from its repository to several environments?", "silent": "grep -i -E 'superrepo|deploy' palantir/index/pages.jsonl (URL and title): 16 pages, 1 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; the also routes describe it."}
 {"id": "toolchain-action.deployed-function-release", "cell": "toolchain-action", "question": "How is a new version of a deployed function released to the applications that use it with little downtime?", "silent": false}
@@ -199,6 +203,7 @@
 {"id": "toolchain-action.function-versioning", "cell": "toolchain-action", "question": "How must a function's versions be chosen: which changes break its consumers, and what do the compatibility checks miss?", "silent": false}
 {"id": "toolchain-action.installed-function-version", "cell": "toolchain-action", "question": "Which version and API name does a function installed from a product get, and what happens when they are already taken?", "silent": false}
 {"id": "toolchain-action.manual-change", "cell": "toolchain-action", "question": "What must be done before a managed deployment is changed by hand?", "silent": false}
+{"id": "toolchain-action.ontology-migration", "cell": "toolchain-action", "question": "Can an Ontology's resources move to another Ontology, and what do they keep or lose there: permissions, edits, value types?", "silent": false}
 {"id": "toolchain-action.package-actions", "cell": "toolchain-action", "question": "Can an action type be packaged into a product for another Ontology, and what must its submission criteria avoid?", "silent": false}
 {"id": "toolchain-action.package-functions", "cell": "toolchain-action", "question": "How is a function packaged into a product for another environment: its source, execution mode, inputs and aliases, and what fails on install?", "silent": false}
 {"id": "toolchain-action.package-types", "cell": "toolchain-action", "question": "Which object types, link types and properties can be packaged into a product for another Ontology to install, and what stays out?", "silent": false}
@@ -206,6 +211,7 @@
 {"id": "toolchain-action.property-type-change", "cell": "toolchain-action", "question": "When a property's base type changes, what else must change: its backing column, the actions that edit it, the index?", "silent": false}
 {"id": "toolchain-action.proposal-merge", "cell": "toolchain-action", "question": "Who may propose a branch's merge, what must pass before it, and what blocks it?", "silent": false}
 {"id": "toolchain-action.release-dependencies", "cell": "toolchain-action", "question": "How does a release reach an environment, and how are version dependencies and constraints between products enforced?", "silent": false}
+{"id": "toolchain-action.resource-protection", "cell": "toolchain-action", "question": "Which Ontology resources can be protected so that every change needs a branch and an approved proposal, and what must they be first?", "silent": false}
 {"id": "toolchain-action.schema-change-edits", "cell": "toolchain-action", "question": "Which schema changes to an object type or link type erase the history of users' edits, and which are safe?", "silent": false}
 {"id": "toolchain-action.schema-change-reindex", "cell": "toolchain-action", "question": "What happens to live objects when an object type's schema changes?", "silent": false}
 {"id": "toolchain-action.staged-writes-version", "cell": "toolchain-action", "question": "Does switching a function to staged writes publish a new major version, and how are its automations moved?", "silent": false}
