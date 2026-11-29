@@ -99,6 +99,7 @@
 {"id": "language-data.array-reducer", "cell": "language-data", "question": "Should an array property be reduced to one value, to display it or to fill a single-valued interface property, and what does that lose?", "silent": false}
 {"id": "language-data.backing-datasource", "cell": "language-data", "question": "Which datasource may back an object type, may one datasource back several types, and may a type have none?", "silent": false}
 {"id": "language-data.base-types", "cell": "language-data", "question": "Which base types may a property have, which may be arrays, and what does a complex base type require?", "silent": false}
+{"id": "language-data.derived-aggregation", "cell": "language-data", "question": "Which aggregations and expressions may a derived property use, and when must it aggregate rather than select a linked value?", "silent": false}
 {"id": "language-data.derived-cost", "cell": "language-data", "question": "When does a derived property cost too much at query time, and how is it loaded?", "silent": false}
 {"id": "language-data.derived-limits", "cell": "language-data", "question": "What can a derived property not be or do: a key, required, edited, nested, or more than three link traversals?", "silent": false}
 {"id": "language-data.derived-or-stored", "cell": "language-data", "question": "Should a value be stored on the object by a pipeline or derived at query time from properties and links?", "silent": false}
@@ -122,8 +123,10 @@
 {"id": "language-data.object-type", "cell": "language-data", "question": "What does an object type model, and how do an object type, an object and an object set differ?", "silent": false}
 {"id": "language-data.property", "cell": "language-data", "question": "What is a property of an object type, and when should one property be shared by several object types?", "silent": false}
 {"id": "language-data.property-display", "cell": "language-data", "question": "How are a property's values formatted and rendered in applications, and which rule wins when several apply?", "silent": false}
+{"id": "language-data.regex-search", "cell": "language-data", "question": "What must a string property enable for regular-expression search, and how does such a pattern match the property's value?", "silent": false}
 {"id": "language-data.render-hints", "cell": "language-data", "question": "Which render hints should a property have, and how do they change its indexing, search and sort?", "silent": false}
 {"id": "language-data.required", "cell": "language-data", "question": "Should a property be required, when is a missing value rejected, and can a required property still end up null?", "silent": false}
+{"id": "language-data.semantic-search", "cell": "language-data", "question": "How should objects be prepared for semantic search: which embedding model, which chunk size, and which fields stored on each chunk?", "silent": false}
 {"id": "language-data.shared-property", "cell": "language-data", "question": "What does a shared property define once for every object type that uses it, and what must a type's column match to use it?", "silent": false}
 {"id": "language-data.status", "cell": "language-data", "question": "What does the status of an object type, link type or property permit: may an active one be deleted, renamed or re-keyed?", "silent": false}
 {"id": "language-data.struct", "cell": "language-data", "question": "When should related fields be one struct property rather than several flat properties?", "silent": false}
@@ -153,6 +156,7 @@
 {"id": "language-logic.query-function", "cell": "language-logic", "question": "What is a query function, what may it not do, and when must a change through the API be an action instead?", "silent": false}
 {"id": "language-logic.scenario", "cell": "language-logic", "question": "What is a scenario for, and is it a way to version the Ontology's data?", "silent": false}
 {"id": "language-logic.scenario-lifetime", "cell": "language-logic", "question": "How long does a scenario live, how is it rebased onto main, and what limits its merge?", "silent": false}
+{"id": "language-logic.scenario-persistence", "cell": "language-logic", "question": "Should a scenario live for one session or be persisted as an object, and how is a persisted scenario governed?", "silent": false}
 {"id": "language-logic.sql-function", "cell": "language-logic", "question": "Can a function on the Ontology be written as a parameterized SQL query and published?", "silent": "grep -i -E 'sql' palantir/index/pages.jsonl (URL and title): 0 pages, 0 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; said only."}
 {"id": "language-logic.staged-write", "cell": "language-logic", "question": "How is a function that writes to the Ontology declared, and what must it give to create an object?", "silent": false}
 {"id": "language-logic.staged-write-interface", "cell": "language-logic", "question": "Can a function that writes edit objects through an interface?", "silent": false}
@@ -176,6 +180,7 @@
 {"id": "language-security.schema-edit-permission", "cell": "language-security", "question": "Who may create or change an object type, link type, shared property or action type, and what must they hold on the resources it touches?", "silent": false}
 {"id": "language-security.shared-ontology", "cell": "language-security", "question": "What does one Ontology hold, which organizations may reach it, and when should it be shared rather than private?", "silent": false}
 {"id": "method.anti-patterns", "cell": "method", "question": "Which recurring anti-patterns should an Ontology design be checked against?", "silent": false}
+{"id": "method.consumer-application", "cell": "method", "question": "Which application should serve an Ontology's users: a walk-up explorer, an analysis, a dashboard or a built application?", "silent": false}
 {"id": "method.denormalization", "cell": "method", "question": "Should a fact be copied onto linked object types for convenience?", "silent": false}
 {"id": "method.department-silos", "cell": "method", "question": "Should each department get its own version of an entity that several departments share?", "silent": false}
 {"id": "method.god-object", "cell": "method", "question": "When does one object type hold several entities, and how is it split?", "silent": false}
