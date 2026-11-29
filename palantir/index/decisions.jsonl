@@ -116,6 +116,7 @@
 {"id": "language-data.link-backing", "cell": "language-data", "question": "Should a link be direct or object-backed, with an object that holds the relationship's own properties?", "silent": false}
 {"id": "language-data.link-storage", "cell": "language-data", "question": "Which datasource backs a link type of each cardinality, and which link types can users edit?", "silent": false}
 {"id": "language-data.link-type", "cell": "language-data", "question": "What is a link type, and which cardinalities can a link between two object types have?", "silent": false}
+{"id": "language-data.multi-datasource", "cell": "language-data", "question": "Should an object type take its columns from several datasources, and what limits such an object type?", "silent": false}
 {"id": "language-data.object-type", "cell": "language-data", "question": "What does an object type model, and how do an object type, an object and an object set differ?", "silent": false}
 {"id": "language-data.property", "cell": "language-data", "question": "What is a property of an object type, and when should one property be shared by several object types?", "silent": false}
 {"id": "language-data.property-display", "cell": "language-data", "question": "How are a property's values formatted and rendered in applications, and which rule wins when several apply?", "silent": false}
@@ -160,6 +161,7 @@
 {"id": "language-security.datasource-permissions", "cell": "language-security", "question": "Do an object type's objects take their permissions from its backing datasource, and what grants them when it has none?", "silent": false}
 {"id": "language-security.design", "cell": "language-security", "question": "How should an Ontology's security be designed, and should object types be split to enforce it?", "silent": false}
 {"id": "language-security.dropdown-filter", "cell": "language-security", "question": "May an action's object dropdown filter on a static value without exposing data to users who cannot see those objects?", "silent": false}
+{"id": "language-security.edit-changes-access", "cell": "language-security", "question": "Can an edit to a property that a security policy references change who may see the object?", "silent": false}
 {"id": "language-security.edit-permission-datasources", "cell": "language-security", "question": "What must a user be able to view to create, edit, delete or link an object whose properties come from several datasources?", "silent": false}
 {"id": "language-security.function-permission", "cell": "language-security", "question": "Who may execute a published function, and what must they be granted beyond the function itself?", "silent": false}
 {"id": "language-security.mandatory-control", "cell": "language-security", "question": "How should a per-object marking, organization or classification be held on an object type, and what enforces it?", "silent": false}
@@ -168,6 +170,7 @@
 {"id": "language-security.policies-or-views", "cell": "language-security", "question": "Should row-level access be an object security policy or a restricted view?", "silent": false}
 {"id": "language-security.policy-limits", "cell": "language-security", "question": "Who may author a security policy, and what limits a property or granular policy?", "silent": false}
 {"id": "language-security.roles", "cell": "language-security", "question": "What is the Ontology's permission model, and on which resources are roles granted?", "silent": false}
+{"id": "language-security.schema-edit-permission", "cell": "language-security", "question": "Who may create or change an object type, link type, shared property or action type, and what must they hold on the resources it touches?", "silent": false}
 {"id": "method.anti-patterns", "cell": "method", "question": "Which recurring anti-patterns should an Ontology design be checked against?", "silent": false}
 {"id": "method.denormalization", "cell": "method", "question": "Should a fact be copied onto linked object types for convenience?", "silent": false}
 {"id": "method.department-silos", "cell": "method", "question": "Should each department get its own version of an entity that several departments share?", "silent": false}
