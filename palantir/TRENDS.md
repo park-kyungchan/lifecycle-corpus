@@ -41,7 +41,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon7/devcon7-06-7iBVrkvlYR4.md:79-81 | not documented yet |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon7/devcon7-06-7iBVrkvlYR4.md:79-81 | palantir/docs/foundry/superrepo/advanced-workflows.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon7/devcon7-01-rlfYLQzzrcQ.md:66-66 | palantir/docs/foundry/ontology/models.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon7/devcon7-04-qxeQQFSyY6k.md:69-71 | palantir/docs/foundry/ontology/models.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon7/devcon7-04-qxeQQFSyY6k.md:107-109 | palantir/docs/foundry/ontology/models.md |
@@ -156,8 +156,8 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:71-71 | not documented yet |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:96-98 | not documented yet |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:71-71 | palantir/docs/foundry/superrepo/advanced-workflows.md |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:96-98 | palantir/docs/foundry/superrepo/advanced-workflows.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon6/devcon6-12-Kr8D6xm14NU.md:41-45 | palantir/docs/foundry/ontology/models.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md:40-40 | palantir/docs/foundry/ontology/models.md |
 
@@ -223,9 +223,9 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `agents.stage-for-review`: Should an automated change apply at once or be staged for a human's review, and what is decided first? | palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md:72-74 | palantir/docs/foundry/automate/overview.md |
 | `agents.stage-for-review`: Should an automated change apply at once or be staged for a human's review, and what is decided first? | palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md:80-80 | palantir/docs/foundry/automate/overview.md |
 | `agents.stage-for-review`: Should an automated change apply at once or be staged for a human's review, and what is decided first? | palantir/talks/devcon6/devcon6-07-mZcpr3vX_XY.md:85-93 | palantir/docs/foundry/automate/overview.md |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon6/devcon6-03-ZTw66mjYATo.md:83-83 | not documented yet |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon6/devcon6-03-ZTw66mjYATo.md:89-93 | not documented yet |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md:54-56 | not documented yet |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon6/devcon6-03-ZTw66mjYATo.md:83-83 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon6/devcon6-03-ZTw66mjYATo.md:89-93 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md:54-56 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
 | `agents.tools`: Which tools should an agent get over the Ontology: actions, fixed queries, SQL or code, and how are they typed? | palantir/talks/devcon6/devcon6-02-6_6OvDIET_w.md:48-50 | palantir/docs/foundry/agent-builder/core-concepts.md |
 | `agents.tools`: Which tools should an agent get over the Ontology: actions, fixed queries, SQL or code, and how are they typed? | palantir/talks/devcon6/devcon6-02-6_6OvDIET_w.md:57-59 | palantir/docs/foundry/agent-builder/core-concepts.md |
 | `agents.tools`: Which tools should an agent get over the Ontology: actions, fixed queries, SQL or code, and how are they typed? | palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md:63-63 | palantir/docs/foundry/agent-builder/core-concepts.md |
@@ -326,7 +326,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon5/devcon5-06-vckWTAbGly4.md:68-68 | not documented yet |
+| `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge? | palantir/talks/devcon5/devcon5-06-vckWTAbGly4.md:68-68 | palantir/docs/foundry/superrepo/advanced-workflows.md |
 | `engine-logic.models`: Which models can the Ontology's functions and agents call, external, registered or post-trained, and where do they run? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:125-129 | palantir/docs/foundry/ontology/models.md |
 
 #### Engine: action (`engine-action`)
@@ -386,9 +386,9 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon5/devcon5-03-pyudERNI1Qo.md:109-111 | palantir/docs/foundry/ai-fde/overview.md |
 | `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon5/devcon5-03-pyudERNI1Qo.md:113-115 | palantir/docs/foundry/ai-fde/overview.md |
 | `agents.stack`: Which layers make up the agent stack, and what must an agent runtime give beyond a model calling tools in a loop? | palantir/talks/devcon5/devcon5-07-YLBnmtqeljw.md:50-50 | palantir/docs/foundry/agent-builder/overview.md |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:71-73 | not documented yet |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:99-99 | not documented yet |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:101-101 | not documented yet |
-| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:106-108 | not documented yet |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:71-73 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:99-99 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:101-101 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
+| `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:106-108 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
 | `agents.tools`: Which tools should an agent get over the Ontology: actions, fixed queries, SQL or code, and how are they typed? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:57-57 | palantir/docs/foundry/agent-builder/core-concepts.md |
 | `agents.tools`: Which tools should an agent get over the Ontology: actions, fixed queries, SQL or code, and how are they typed? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:79-79 | palantir/docs/foundry/agent-builder/core-concepts.md |
