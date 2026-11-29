@@ -17,11 +17,13 @@
 {"id": "engine-action.conflict-avoidance", "cell": "engine-action", "question": "How should a workflow keep actions that edit the same objects from failing on conflicts?", "silent": false}
 {"id": "engine-action.discard-edits", "cell": "engine-action", "question": "Can a user's edit be undone or discarded once it is applied?", "silent": false}
 {"id": "engine-action.edit-conflict", "cell": "engine-action", "question": "When a datasource and users both change an object, which value wins?", "silent": false}
+{"id": "engine-action.edit-history", "cell": "engine-action", "question": "What does an object type's user edit history record, from when, and who may read it?", "silent": false}
 {"id": "engine-action.editable", "cell": "engine-action", "question": "What must an object type or link type have before users can edit it, and where are the users' edits stored?", "silent": false}
 {"id": "engine-action.function-snapshot", "cell": "engine-action", "question": "How must the function of a function-backed action take its snapshot under the action's isolation level?", "silent": false}
 {"id": "engine-action.isolation", "cell": "engine-action", "question": "Which isolation level should an action type use: snapshot, read committed or legacy?", "silent": false}
 {"id": "engine-action.log-design", "cell": "engine-action", "question": "What limits the design of an action log, and what must a function-backed action have to be logged?", "silent": false}
 {"id": "engine-action.log-scope", "cell": "engine-action", "question": "Which change question does the action log answer, and which edits does it not record?", "silent": false}
+{"id": "engine-action.materialization", "cell": "engine-action", "question": "When should an object type's edited state be materialized to a dataset, how fresh is it, and what does it keep?", "silent": false}
 {"id": "engine-action.read-after-write", "cell": "engine-action", "question": "Will a read made right after an action see the action's edit?", "silent": false}
 {"id": "engine-action.retry", "cell": "engine-action", "question": "Which actions does the platform retry after a transient error, and which retry mode should an action type use?", "silent": false}
 {"id": "engine-action.rule-order", "cell": "engine-action", "question": "Which combinations of rules in one action are invalid, and does their order matter?", "silent": false}
@@ -47,7 +49,9 @@
 {"id": "engine-security.materialization", "cell": "engine-security", "question": "How do security policies hold when an object type's data is materialized to a dataset?", "silent": false}
 {"id": "engine-security.runtime", "cell": "engine-security", "question": "Is security checked at run time on every read, tool call and agent action, derived values included?", "silent": false}
 {"id": "language-action.action-scope", "cell": "language-action", "question": "How broad should an action type be: one business operation, or one edit of one property?", "silent": false}
+{"id": "language-action.action-surfaces", "cell": "language-action", "question": "Where does an action appear to users, and how does a single action type differ from a bulk one?", "silent": false}
 {"id": "language-action.action-type", "cell": "language-action", "question": "What is an action type, and what does one submission of an action change?", "silent": false}
+{"id": "language-action.attachment", "cell": "language-action", "question": "How does an action upload an attachment, which permissions govern it, and which limits bind it?", "silent": false}
 {"id": "language-action.automation", "cell": "language-action", "question": "What can start an automation, a condition on objects or on time, and which effects may it run?", "silent": "grep -i -E 'automate' palantir/index/pages.jsonl (URL and title): 3 pages, 3 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; the also routes describe it."}
 {"id": "language-action.automation-llm-edit", "cell": "language-action", "question": "How does an automation run an LLM function that edits objects?", "silent": false}
 {"id": "language-action.form", "cell": "language-action", "question": "How is an action's form laid out: sections, columns, order and conditional visibility of parameters?", "silent": false}
@@ -58,6 +62,7 @@
 {"id": "language-action.interface-action-constraint", "cell": "language-action", "question": "Should an object type that implements several interfaces fulfil their action type constraints with one action type or one each?", "silent": false}
 {"id": "language-action.interface-actions", "cell": "language-action", "question": "What can an action type on an interface create, modify, delete or link, and what can it not do?", "silent": false}
 {"id": "language-action.link-edit", "cell": "language-action", "question": "How does an action or a function create or delete a link of each cardinality?", "silent": false}
+{"id": "language-action.media-upload", "cell": "language-action", "question": "Should an action upload files to a media reference property rather than an attachment, and who controls the media set's access?", "silent": false}
 {"id": "language-action.notification", "cell": "language-action", "question": "Whom does an action's notification reach, when is it sent, and from which state is its content generated?", "silent": false}
 {"id": "language-action.parameter", "cell": "language-action", "question": "What is an action's parameter, what may it carry and reference, and where does its value come from?", "silent": false}
 {"id": "language-action.parameter-defaults", "cell": "language-action", "question": "How does an action's parameter get its default value, and does a form fill in the current object by itself?", "silent": false}
@@ -116,6 +121,7 @@
 {"id": "language-security.datasource-permissions", "cell": "language-security", "question": "Do an object type's objects take their permissions from its backing datasource, and what grants them when it has none?", "silent": false}
 {"id": "language-security.design", "cell": "language-security", "question": "How should an Ontology's security be designed, and should object types be split to enforce it?", "silent": false}
 {"id": "language-security.dropdown-filter", "cell": "language-security", "question": "May an action's object dropdown filter on a static value without exposing data to users who cannot see those objects?", "silent": false}
+{"id": "language-security.edit-permission-datasources", "cell": "language-security", "question": "What must a user be able to view to create, edit, delete or link an object whose properties come from several datasources?", "silent": false}
 {"id": "language-security.mandatory-control", "cell": "language-security", "question": "How should a per-object marking, organization or classification be held on an object type, and what enforces it?", "silent": false}
 {"id": "language-security.not-membership", "cell": "language-security", "question": "May a submission criterion or a granular policy test that a user is not in a group, marking or organization?", "silent": false}
 {"id": "language-security.object-policies", "cell": "language-security", "question": "How do object and property security policies decide whether a user sees an object and each property?", "silent": false}
