@@ -132,6 +132,7 @@
 {"id": "language-logic.function-language", "cell": "language-logic", "question": "Which language should a function be written in, and which capabilities does each language support?", "silent": false}
 {"id": "language-logic.function-media", "cell": "language-logic", "question": "How does a function read, upload, transform and attach media, and when is the media it uploads kept?", "silent": false}
 {"id": "language-logic.function-on-scenario", "cell": "language-logic", "question": "Does a function read and edit a scenario as it does the main Ontology?", "silent": false}
+{"id": "language-logic.function-types", "cell": "language-logic", "question": "Which types may a function's inputs and output have in each language, and as which registry type is each one registered?", "silent": false}
 {"id": "language-logic.llm-function-edits", "cell": "language-logic", "question": "How may an LLM function edit the Ontology: staged writes applied by an action type, or legacy mode?", "silent": false}
 {"id": "language-logic.object-identity", "cell": "language-logic", "question": "How does a function tell that two loaded objects are the same object, and which of an object's identifiers may be undefined?", "silent": false}
 {"id": "language-logic.ontology-imports", "cell": "language-logic", "question": "Which Ontology types and resources must be imported before a function can use them, and what does an import give its code?", "silent": false}
