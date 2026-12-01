@@ -19,7 +19,7 @@ summary: "Synthesizes the SDD sources of this directory, with the Anthropic, Pal
 
 # Spec-Driven Development Playbook
 
-> **What this file is**: a synthesis, written on this host, of the sources it cites. It decides nothing for this host and carries no rule of this host: section 3 lists options and their trade-offs, not choices. The rules of this host are in `/root/.agents/AGENTS.md` and `/root/.agents/runtime-references/`. Every statement below is cited as `path:line`, with paths relative to the corpus root `/home/palantirkc/external/reference-docs/`. A sentence marked **Inference** joins two cited statements and is this file's reading, not a source's.
+> **What this file is**: a synthesis, written on this host, of the sources it cites. It decides nothing for this host and carries no rule of this host: section 3 lists options and their trade-offs, not choices. The rules of this host are in `/root/.agents/AGENTS.md` and `/root/.agents/runtime-references/`. Every statement below is cited as `path:line`, with paths relative to the corpus root `/root/workspace/external/reference-docs/`. A sentence marked **Inference** joins two cited statements and is this file's reading, not a source's.
 
 ## Source Map
 

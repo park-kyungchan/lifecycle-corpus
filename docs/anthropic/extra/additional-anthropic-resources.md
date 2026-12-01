@@ -9,7 +9,7 @@ summary: "Pointer and summary index of additional Anthropic engineering articles
 Beyond the 10 core Anthropic sources (`01`–`10`) and the fetched sibling chapters/lessons in `docs/anthropic/extra/`, two sibling workspace directories hold directly relevant Anthropic primary sources:
 
 ## 1. `intent/READING-SDLC-SOURCES.md`
-Path: `/home/palantirkc/work/workspace-strategy-reassessment-20261109/intent/READING-SDLC-SOURCES.md`
+Path: `/root/workspace/work/workspace-strategy-reassessment-20261109/intent/READING-SDLC-SOURCES.md`
 
 Key Anthropic takeaways recorded there (beyond `01` and `02` in this directory):
 - **"Which Claude model should you build with?"** (`claude.dev` blog, 2026-11-09):
@@ -18,7 +18,7 @@ Key Anthropic takeaways recorded there (beyond `01` and `02` in this directory):
   - Mixing: keep the expensive model's context for decisions and let cheaper subagents do verbose reading; switch models at a break with a short written plan rather than mid-session (avoids paying cache write for the whole conversation).
 
 ## 2. `integration-review-6-20261114/sources/`
-Path: `/home/palantirkc/work/workspace-strategy-reassessment-20261109/integration-review-6-20261114/sources/`
+Path: `/root/workspace/work/workspace-strategy-reassessment-20261109/integration-review-6-20261114/sources/`
 
 Contains fetched HTML and extracted text for 23 Anthropic Engineering blog posts and Claude Code documentation pages:
 - **Claude Code Docs:** `docs-agent-teams`, `docs-costs`, `docs-headless`, `docs-hooks`, `docs-memory`, `docs-permission-modes`, `docs-skills`, `docs-sub-agents`

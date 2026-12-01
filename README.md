@@ -1,6 +1,6 @@
 # reference-docs: what each file here counts for
 
-This page says what each kind of file of `/home/palantirkc/external/reference-docs/` is worth as evidence. It is not the route table: the one route table of this corpus (question → `path:first-last`) is `ROUTES.md` beside this file. Read only the lines a row there names.
+This page says what each kind of file of `/root/workspace/external/reference-docs/` is worth as evidence. It is not the route table: the one route table of this corpus (question → `path:first-last`) is `ROUTES.md` beside this file. Read only the lines a row there names.
 
 | Kind | Where | Status |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ This page says what each kind of file of `/home/palantirkc/external/reference-do
 
 What holds on this host is decided by this host's source, tools and measurements, not by this corpus.
 
-`docs/` holds about 2.7 MB and `palantir/` without `raw/` about 1.6 MB: never read either whole. A question no row answers: `llms.txt`, then `grep -rn '<words>' /home/palantirkc/external/reference-docs/docs/`; for Palantir, `palantir/README.md` first.
+`docs/` holds about 2.7 MB and `palantir/` without `raw/` about 1.6 MB: never read either whole. A question no row answers: `llms.txt`, then `grep -rn '<words>' /root/workspace/external/reference-docs/docs/`; for Palantir, `palantir/README.md` first.
 
 Keeping it true: a copy keeps its bytes once made; a file added or changed here is followed by a new `SHA256SUMS` (`sha256sum` of every file but itself, sorted by path); a route changes only in `ROUTES.md`, by a commit of this repository, whose `pre-commit` hook checks every line range (`check-routes.py`) and `SHA256SUMS`.
 
