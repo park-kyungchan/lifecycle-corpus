@@ -43,6 +43,7 @@ COPIES = "palantir/docs"
 FETCH_TIMEOUT = "40"
 RUN_LIMIT = 180  # seconds a program may run, beyond its own --timeout
 KEYS = ("title", "source_url", "publisher", "date_published", "date_copied", "note")
+HEX = re.compile(r"[0-9a-f]{64}\Z")
 
 
 def page_path(url):
@@ -247,13 +248,13 @@ def compare(args):
         source = rec.get("source")
         if rec.get("class") != "documentation" or not source:
             continue
-        state = compare_one(root, args.raw, source, rec.get("path"))
+        state = compare_one(root, args.raw, source, rec.get("path"), rec.get("markdown_sha256"))
         print(json.dumps({"source": source, "path": rec.get("path"), "state": state,
                           "detector": DETECTOR}, ensure_ascii=False))
     return 0
 
 
-def compare_one(root, raw, source, path):
+def compare_one(root, raw, source, path, markdown_sha256=None):
     own = page_path(source)
     page_file = os.path.join(raw, RAW_PAGES, own + ".html") if own else None
     if page_file is None or not os.path.isfile(page_file):
@@ -265,16 +266,22 @@ def compare_one(root, raw, source, path):
         page = None
     if page is None:
         return "gone"
-    body = None
+    raw_copy = None
     if isinstance(path, str) and clean_path(path):
         try:
             with open(os.path.join(root, path), "rb") as f:
-                body = body_of(f.read())
+                raw_copy = f.read()
         except OSError:
-            body = None
-    if body is None:
+            raw_copy = None
+    if raw_copy is None:
         return "not_comparable"
-    return "same" if body == page[0].encode("utf-8") else "differs"
+    fetched = page[0].encode("utf-8")
+    body = body_of(raw_copy)
+    if body is not None:
+        return "same" if body == fetched else "differs"
+    if isinstance(markdown_sha256, str) and HEX.match(markdown_sha256):
+        return "same" if hashlib.sha256(fetched).hexdigest() == markdown_sha256 else "differs"
+    return "not_comparable"
 
 
 def main(argv=None):

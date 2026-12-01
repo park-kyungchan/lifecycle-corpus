@@ -235,6 +235,12 @@ class Passing(Base):
         self.assertEqual(self.run_program("--former", DOC)[:2], (0, DOC + "\n"))
         self.assertEqual(self.run_program("--former", "docs/widgetry/02-none.md")[:2], (1, ""))
 
+    def test_manifest_markdown_sha256_on_documentation_passes_and_resolves_former(self):
+        self.set_record(DOC, markdown_sha256="a" * 64)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        self.assertEqual(self.run_program("--former", DOC_FORMER)[:2], (0, DOC + "\n"))
+
     def test_files_outside_that_do_not_name_the_root_pass(self):
         self.write("sources/10-a.html", "x\n")
         self.write("docs/other/11-b.md", "x\n")
@@ -300,6 +306,14 @@ class Refusals(Base):
             rows = self.decisions() + [{"id": "zz", "cell": "why", "question": "Q?", "silent": True}]
             self.put(cp.DECISIONS, rows)
             self.refused("record_invalid")
+        for path, val in ((BLOG, "a" * 64), (RAW, "a" * 64), (TALK1, "a" * 64),
+                          (DOC, None), (DOC, 5)):
+            with self.subTest(("markdown_sha256", path, val)):
+                self.fresh()
+                self.set_record(path, markdown_sha256=val)
+                self.seal()
+                got, _ = self.codes()
+                self.assertIn("record_invalid", got)
 
     def test_unsorted_manifest(self):
         rows = self.manifest()
@@ -341,6 +355,11 @@ class Refusals(Base):
             with self.subTest((path, value)):
                 self.fresh()
                 self.set_record(path, sha256=value)
+                self.refused("sha256_invalid", seal=False)
+        for value in ("XYZ", "A" * 64, ""):
+            with self.subTest(("markdown_sha256", value)):
+                self.fresh()
+                self.set_record(DOC, markdown_sha256=value)
                 self.refused("sha256_invalid", seal=False)
 
     def test_class_differs(self):

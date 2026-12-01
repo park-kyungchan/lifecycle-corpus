@@ -230,10 +230,13 @@ class CompareTest(Scratch):
         path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
         return path
 
-    def record(self, name, cls="documentation", source=True, path=None):
-        return {"path": path or f"palantir/docs/widgetry/ledger/{name}.md", "sha256": None, "class": cls,
-                "source": f"{BASE}widgetry/ledger/{name}/" if source else None, "copied": None,
-                "title": None, "former": []}
+    def record(self, name, cls="documentation", source=True, path=None, markdown_sha256=None):
+        rec = {"path": path or f"palantir/docs/widgetry/ledger/{name}.md", "sha256": None, "class": cls,
+               "source": f"{BASE}widgetry/ledger/{name}/" if source else None, "copied": None,
+               "title": None, "former": []}
+        if markdown_sha256 is not None:
+            rec["markdown_sha256"] = markdown_sha256
+        return rec
 
     def put(self, root, name, text):
         p = root / "palantir" / "docs" / "widgetry" / "ledger" / f"{name}.md"
@@ -280,6 +283,35 @@ class CompareTest(Scratch):
         manifest = self.manifest(corpus, [self.record("rules")])
         r = pages("compare", "--manifest", str(manifest), "--raw", str(raw))
         self.assertEqual(json.loads(r.stdout)["state"], "not_comparable")
+
+    def test_compare_reads_recorded_markdown_sha256_for_old_form_copies(self):
+        raw = self.raw_from_site("overview.html", "rules.html", "empty.html", "moved.html")
+        corpus = self.tmp / "corpus"
+        overview_sha = hashlib.sha256(OVERVIEW_MD.encode("utf-8")).hexdigest()
+        rules_sha = hashlib.sha256(RULES_MD.encode("utf-8")).hexdigest()
+        self.put(corpus, "overview", front("Ledger overview", "/widgetry/ledger/overview/", "2026-11-20",
+                                           note="Fetched with --ai-targeted.") + "old form\n")
+        self.put(corpus, "rules", front('Ledger "rules"', "/widgetry/ledger/rules/", "2026-11-20",
+                                        note="By hand.") + "old form\n")
+        self.put(corpus, "moved", "# Moved page\n\nOld form with bad hash.\n")
+        self.put(corpus, "empty", "old form\n")
+        self.put(corpus, "absent", "old form\n")
+        manifest = self.manifest(corpus, [
+            self.record("overview", markdown_sha256=overview_sha),
+            self.record("rules", markdown_sha256="0" * 64),
+            self.record("moved", markdown_sha256="not-a-sha"),
+            self.record("empty", markdown_sha256="0" * 64),
+            self.record("absent", markdown_sha256="0" * 64),
+            self.record("rules", path="palantir/docs/widgetry/ledger/missing.md", markdown_sha256=rules_sha),
+        ])
+        before = (self.tree(corpus), self.tree(raw))
+        r = pages("compare", "--manifest", str(manifest), "--raw", str(raw))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        lines = [json.loads(x) for x in r.stdout.splitlines()]
+        self.assertEqual([(x["path"].rsplit("/", 1)[1], x["state"]) for x in lines], [
+            ("overview.md", "same"), ("rules.md", "differs"), ("moved.md", "not_comparable"),
+            ("empty.md", "gone"), ("absent.md", "not_fetched"), ("missing.md", "not_comparable")])
+        self.assertEqual((self.tree(corpus), self.tree(raw)), before)
 
     def test_fetch_extract_compare_end_to_end(self):
         urls = self.tmp / "urls.txt"
