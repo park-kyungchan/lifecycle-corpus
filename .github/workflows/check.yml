@@ -8,12 +8,21 @@ on:
 permissions:
   contents: read
 
+# One group per ref: a newer push to a pull request cancels its superseded run.
+# A push to main adds its own run id to the group, so a run of main is never
+# cancelled or replaced by a later one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   rust:
     name: rust
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+          persist-credentials: false
       - run: ./check
