@@ -142,6 +142,7 @@ def is_silent(v):
 MANIFEST_FIELDS = {"path": is_text, "sha256": is_str_or_null, "class": is_str,
                    "source": is_str_or_null, "copied": is_str_or_null,
                    "title": is_str_or_null, "former": is_former}
+MANIFEST_OPTIONAL = {"markdown_sha256": is_str}
 PAGE_FIELDS = {"url": is_text, "section": is_str, "title": is_str, "path": is_str_or_null}
 DECISION_FIELDS = {"id": is_text, "cell": is_str, "question": is_text, "silent": is_silent}
 ROUTE_FIELDS = {"decision": is_str, "role": is_str, "path": is_str, "lines": is_lines,
@@ -153,6 +154,18 @@ CELL_FIELDS = {"id": is_text, "title": is_text, "definition": is_text}
 def shaped(obj, fields):
     return (isinstance(obj, dict) and set(obj) == set(fields)
             and all(check(obj[k]) for k, check in fields.items()))
+
+
+def manifest_shaped(obj):
+    if not isinstance(obj, dict):
+        return False
+    base = {k: obj[k] for k in MANIFEST_FIELDS if k in obj}
+    rest = {k: v for k, v in obj.items() if k not in MANIFEST_FIELDS}
+    if not shaped(base, MANIFEST_FIELDS):
+        return False
+    if not rest:
+        return True
+    return obj["class"] == "documentation" and shaped(rest, MANIFEST_OPTIONAL)
 
 
 def route_shaped(obj):
@@ -252,7 +265,7 @@ def check_manifest(s, rendering):
         present |= set(RENDERED)
     prev = None
     for n, obj in jsonl(s.root, MANIFEST):
-        if not shaped(obj, MANIFEST_FIELDS):
+        if not manifest_shaped(obj):
             s.refuse("record_invalid", MANIFEST, n)
             continue
         path = obj["path"]
@@ -269,6 +282,8 @@ def check_manifest(s, rendering):
             if obj["sha256"] is not None:
                 s.refuse("sha256_invalid", MANIFEST, n)
         elif obj["sha256"] is None or not HEX.match(obj["sha256"]):
+            s.refuse("sha256_invalid", MANIFEST, n)
+        if "markdown_sha256" in obj and not HEX.match(obj["markdown_sha256"]):
             s.refuse("sha256_invalid", MANIFEST, n)
         if path not in present:
             s.refuse("manifest_file_missing", MANIFEST, n)
@@ -567,7 +582,7 @@ def former(root, path):
     if not (root / MANIFEST).is_file():
         return None
     for _, obj in jsonl(root, MANIFEST):
-        if shaped(obj, MANIFEST_FIELDS) and (obj["path"] == path or path in obj["former"]):
+        if manifest_shaped(obj) and (obj["path"] == path or path in obj["former"]):
             return obj["path"]
     return None
 
