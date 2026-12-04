@@ -1,5 +1,6 @@
 {"path": "palantir/INDEX.md", "sha256": null, "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/README.md", "sha256": "e4438f60ea86b2cb7df1ea32fa50d15a6d73d1c52407d36cc839f6788c33f39d", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/SOURCES.md", "sha256": null, "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/TRENDS.md", "sha256": null, "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/docs/widgetry/ledger/overview.md", "sha256": "bace97e69d988e0a4ed970cfcbe2745231dd26741118613cdb650495c62847c5", "class": "documentation", "source": "https://docs.example.org/widgetry/ledger/overview/", "copied": "2026-01-15", "title": "Ledger overview", "former": ["docs/widgetry/01-ledger-overview.md"]}
 {"path": "palantir/docs/widgetry/ledger/rules.md", "sha256": "5305d2c7589bd7383e91af27d1a583b855f589c32de7dc9493d1e5a6725f198a", "class": "documentation", "source": "https://docs.example.org/widgetry/ledger/rules/", "copied": "2026-01-15", "title": "Ledger rules", "former": []}
@@ -7,6 +8,7 @@
 {"path": "palantir/index/decisions.jsonl", "sha256": "bdd4b9c94717d79a511b4122161ec3b16192133622be36750d139ce63174bfd0", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/index/pages.jsonl", "sha256": "d291ce4d9c378076c3ca9603926ce4a7efdf91f2c08c33b3ba7b2944d632bc0b", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/index/routes.jsonl", "sha256": "151c4beb65ac796915ef897699d806d0868f9cc9ca0e288b88d29f7a51884841", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "palantir/index/sources.jsonl", "sha256": "f4abea518134cbe0a3769c34e3016be1cfddcfe36e1140b7f6bd701163eea8fc", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/raw/notes.txt", "sha256": "2bc0a7ead91a6182dda339e32ed623f09e2d4be2bc78e920543f7a199a96b737", "class": "raw", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/talks/README.md", "sha256": "c9e48c2c43a62be9947d7a4aa07ac1131b2b233c90647538a6f1402798d56511", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "palantir/talks/fair1/README.md", "sha256": "e2ab7dbcdcdca7020787ee215770fe7704d0b8d9de6ec804be36b967b5384124", "class": "index", "source": null, "copied": null, "title": null, "former": []}

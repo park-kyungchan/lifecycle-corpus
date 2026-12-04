@@ -1,8 +1,8 @@
-"""Check the root palantir/ of this corpus against specs/palantir.md, and render its two indexes.
+"""Check the root palantir/ of this corpus against specs/palantir.md, and render its three indexes.
 
   python3 -I -B ci/check_palantir.py             check; one line `<code>@<path>[:<line>]` per refusal
-  python3 -I -B ci/check_palantir.py --render    write palantir/INDEX.md, palantir/TRENDS.md and their
-                                                 lines of SHA256SUMS, then check
+  python3 -I -B ci/check_palantir.py --render    write palantir/INDEX.md, palantir/TRENDS.md,
+                                                 palantir/SOURCES.md and their lines of SHA256SUMS, then check
   python3 -I -B ci/check_palantir.py --former P  print the present path of the file that had path P
 
 The tree checked is the directory that holds this file's ci/. While palantir/index/manifest.jsonl
@@ -14,22 +14,26 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 P = "palantir/"
 MANIFEST = "palantir/index/manifest.jsonl"
 PAGES = "palantir/index/pages.jsonl"
+SOURCES_INDEX = "palantir/index/sources.jsonl"
 CONCEPTS = "palantir/index/concepts.json"
 DECISIONS = "palantir/index/decisions.jsonl"
 ROUTES = "palantir/index/routes.jsonl"
 INDEX = "palantir/INDEX.md"
 TRENDS = "palantir/TRENDS.md"
-RENDERED = (INDEX, TRENDS)
-REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, DECISIONS, ROUTES)
-INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, DECISIONS, ROUTES))
+SOURCES = "palantir/SOURCES.md"
+RENDERED = (INDEX, TRENDS, SOURCES)
+REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES)
+INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES))
 
 CLASSES = ("documentation", "writing", "talk", "index", "raw")
+SOURCE_KINDS = ("blog", "site", "whitepaper", "community", "talk-video")
 CELL_IDS = frozenset(["why", "method", "agents"] + [
     f"{layer}-{facet}" for layer in ("language", "engine", "toolchain")
     for facet in ("data", "logic", "action", "security")])
@@ -49,7 +53,7 @@ def class_of(path):
         return None
     parts = path[len(P):].split("/")
     if len(parts) == 1:
-        return "index" if parts[0] in ("README.md", "INDEX.md", "TRENDS.md") else None
+        return "index" if parts[0] in ("README.md", "INDEX.md", "TRENDS.md", "SOURCES.md") else None
     top = parts[0]
     if top == "docs":
         return "documentation"
@@ -144,6 +148,8 @@ MANIFEST_FIELDS = {"path": is_text, "sha256": is_str_or_null, "class": is_str,
                    "title": is_str_or_null, "former": is_former}
 MANIFEST_OPTIONAL = {"markdown_sha256": is_str}
 PAGE_FIELDS = {"url": is_text, "section": is_str, "title": is_str, "path": is_str_or_null}
+SOURCE_FIELDS = {"url": is_text, "kind": is_str, "title": is_str,
+                 "date_published": is_str_or_null, "path": is_str_or_null}
 DECISION_FIELDS = {"id": is_text, "cell": is_str, "question": is_text, "silent": is_silent}
 ROUTE_FIELDS = {"decision": is_str, "role": is_str, "path": is_str, "lines": is_lines,
                 "quote": is_str}
@@ -210,6 +216,8 @@ class State:
         self.cells = []
         self.decisions = []
         self.routes = []
+        self.pages = []
+        self.sources = []
 
     def refuse(self, code, path, line=None):
         self.errors.append(f"{code}@{path}" + (f":{line}" if line is not None else ""))
@@ -235,6 +243,8 @@ def check(root, rendering=False):
     check_manifest(s, rendering)
     if (root / PAGES).is_file():
         check_pages(s)
+    if (root / SOURCES_INDEX).is_file():
+        check_sources(s)
     if (root / CONCEPTS).is_file():
         check_concepts(s)
     if (root / DECISIONS).is_file():
@@ -322,6 +332,26 @@ def check_pages(s):
             rec = s.records.get(path)
             if rec is None or class_of(path) != "documentation" or rec[1]["source"] != obj["url"]:
                 s.refuse("page_path_invalid", PAGES, n)
+        s.pages.append(obj)
+
+
+def check_sources(s):
+    prev = None
+    for n, obj in jsonl(s.root, SOURCES_INDEX):
+        if not shaped(obj, SOURCE_FIELDS):
+            s.refuse("record_invalid", SOURCES_INDEX, n)
+            continue
+        if prev is not None and obj["url"] <= prev:
+            s.refuse("unsorted", SOURCES_INDEX, n)
+        prev = obj["url"]
+        if obj["kind"] not in SOURCE_KINDS:
+            s.refuse("source_kind_unknown", SOURCES_INDEX, n)
+        path = obj["path"]
+        if path is not None:
+            rec = s.records.get(path)
+            if rec is None or class_of(path) not in ("writing", "talk") or rec[1]["source"] != obj["url"]:
+                s.refuse("source_path_invalid", SOURCES_INDEX, n)
+        s.sources.append(obj)
 
 
 def check_concepts(s):
@@ -546,7 +576,79 @@ def render(s):
         if not any_cell:
             out += ["No route of role said yet.", ""]
     trends = "\n".join(out[:-1]) + "\n"
-    return {INDEX: index, TRENDS: trends}
+
+    def product_of(page):
+        p = urllib.parse.urlparse(page["url"]).path.lstrip("/")
+        if p.startswith("docs/"):
+            p = p[len("docs/"):]
+        seg = p.split("/", 1)[0]
+        if seg:
+            return seg
+        return page["section"].split("/", 1)[0] if page["section"] else "other"
+
+    by_prod = {}
+    for p in s.pages:
+        prod = product_of(p)
+        by_prod.setdefault(prod, {}).setdefault(p["section"], []).append(p)
+    by_kind = {}
+    for src in s.sources:
+        by_kind.setdefault(src["kind"], []).append(src)
+
+    out = [f"Rendered by `{RENDER_COMMAND}` from {PAGES} and {SOURCES_INDEX};"
+           " do not edit it by hand.", "",
+           "# Palantir: sources by product, section and kind", "",
+           "Hierarchical catalog of documentation pages and other official publications.", ""]
+    out += ["## Summary", ""]
+    if by_prod or by_kind:
+        out += ["| Group | Copied | Total |", "| --- | --- | --- |"]
+        for prod in sorted(by_prod, key=lambda x: x.encode("utf-8")):
+            all_p = [p for sec in by_prod[prod].values() for p in sec]
+            copied = sum(1 for p in all_p if p["path"] is not None)
+            out.append(f"| `docs/{cell_text(prod)}` | {copied} | {len(all_p)} |")
+        for kind in sorted(by_kind, key=lambda x: x.encode("utf-8")):
+            all_s = by_kind[kind]
+            copied = sum(1 for r in all_s if r["path"] is not None)
+            out.append(f"| `{cell_text(kind)}` | {copied} | {len(all_s)} |")
+        out.append("")
+    else:
+        out += ["No sources yet.", ""]
+
+    out += ["## Documentation", ""]
+    if not by_prod:
+        out += ["No documentation page cataloged yet.", ""]
+    for prod in sorted(by_prod, key=lambda x: x.encode("utf-8")):
+        out += [f"### {cell_text(prod)}", ""]
+        for sec in sorted(by_prod[prod], key=lambda x: x.encode("utf-8")):
+            rows = by_prod[prod][sec]
+            copied = sum(1 for p in rows if p["path"] is not None)
+            sec_label = sec if sec else "(root)"
+            out += [f"#### {cell_text(sec_label)} ({copied}/{len(rows)} copied)", "",
+                    "| Title | Copy | URL |", "| --- | --- | --- |"]
+            for p in rows:
+                copy_cell = cell_text(p["path"]) if p["path"] is not None else "not copied"
+                out.append(f"| {cell_text(p['title'])} | {copy_cell} | {cell_text(p['url'])} |")
+            out.append("")
+
+    out += ["## Other publications", ""]
+    if not by_kind:
+        out += ["No other publication cataloged yet.", ""]
+    for kind in sorted(by_kind, key=lambda x: x.encode("utf-8")):
+        rows = sorted(by_kind[kind], key=lambda r: r["url"].encode("utf-8"))
+        dated = sorted([r for r in rows if r["date_published"] is not None],
+                       key=lambda r: r["date_published"].encode("utf-8"), reverse=True)
+        undated = [r for r in rows if r["date_published"] is None]
+        ordered = dated + undated
+        copied = sum(1 for r in ordered if r["path"] is not None)
+        out += [f"### {cell_text(kind)} ({copied}/{len(ordered)} copied)", "",
+                "| Date | Title | Copy | URL |", "| --- | --- | --- | --- |"]
+        for r in ordered:
+            date_cell = cell_text(r["date_published"]) if r["date_published"] is not None else "—"
+            copy_cell = cell_text(r["path"]) if r["path"] is not None else "not copied"
+            out.append(f"| {date_cell} | {cell_text(r['title'])} | {copy_cell} | {cell_text(r['url'])} |")
+        out.append("")
+
+    sources = "\n".join(out[:-1]) + "\n"
+    return {INDEX: index, TRENDS: trends, SOURCES: sources}
 
 
 def write_sums(root, texts):
