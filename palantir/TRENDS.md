@@ -56,14 +56,14 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `toolchain-logic.observability`: How is each agent execution and its Ontology actions traced, inspected and kept as a record? | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:122-126 | palantir/docs/foundry/agent-manager/overview.md |
 | `toolchain-logic.observability`: How is each agent execution and its Ontology actions traced, inspected and kept as a record? | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:138-138 | palantir/docs/foundry/agent-manager/overview.md |
 | `toolchain-logic.observability`: How is each agent execution and its Ontology actions traced, inspected and kept as a record? | palantir/talks/devcon7/devcon7-03-Y8noCH9zjLk.md:72-72 | palantir/docs/foundry/agent-manager/overview.md |
-| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon7/devcon7-03-Y8noCH9zjLk.md:162-168 | not documented yet |
+| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon7/devcon7-03-Y8noCH9zjLk.md:162-168 | palantir/docs/foundry/aip-evolve/overview.md |
 
 #### Agents (`agents`)
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
 | `agents.code-execution`: Should an agent process many objects by running code in a sandbox rather than loading them into its context? | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:102-104 | not documented yet |
-| `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon7/devcon7-07-8DQPp2hp0xc.md:87-87 | not documented yet |
+| `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon7/devcon7-07-8DQPp2hp0xc.md:87-87 | palantir/docs/foundry/announcements/2026-08.md |
 | `agents.session-model`: How is an agent's session recorded: as typed context items, events and states rather than free text? | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:74-76 | palantir/docs/foundry/aip/agent-stack.md |
 | `agents.session-model`: How is an agent's session recorded: as typed context items, events and states rather than free text? | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:88-90 | palantir/docs/foundry/aip/agent-stack.md |
 | `agents.stack`: Which layers make up the agent stack, and what must an agent runtime give beyond a model calling tools in a loop? | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:60-60 | palantir/docs/foundry/aip/agent-stack.md |
@@ -132,7 +132,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-13-R-JBTgydLy0.md:36-36 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-15-Czuw6QT16ws.md:35-35 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:36-36 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:40-40 | not documented yet |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:40-40 | palantir/docs/foundry/sql-warehousing/ontology-sql.md |
 
 #### Engine: logic (`engine-logic`)
 
@@ -158,16 +158,16 @@ From the newest event: its session files, then the routes of role said by cell, 
 | --- | --- | --- |
 | `toolchain-logic.observability`: How is each agent execution and its Ontology actions traced, inspected and kept as a record? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:59-63 | palantir/docs/foundry/agent-manager/overview.md |
 | `toolchain-logic.observability`: How is each agent execution and its Ontology actions traced, inspected and kept as a record? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:68-74 | palantir/docs/foundry/agent-manager/overview.md |
-| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-01-sohHJ-RL7xc.md:59-59 | not documented yet |
-| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:88-90 | not documented yet |
-| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:93-99 | not documented yet |
-| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:104-112 | not documented yet |
+| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-01-sohHJ-RL7xc.md:59-59 | palantir/docs/foundry/aip-evolve/overview.md |
+| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:88-90 | palantir/docs/foundry/aip-evolve/overview.md |
+| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:93-99 | palantir/docs/foundry/aip-evolve/overview.md |
+| `toolchain-logic.optimization`: Can an agent be optimized automatically against an objective or its eval suite, and how is a change validated? | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md:104-112 | palantir/docs/foundry/aip-evolve/overview.md |
 
 #### Toolchain: action (`toolchain-action`)
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `toolchain-action.branch-scope`: What does a change on a branch affect on main, and are edits made by actions on a branch ever merged? | palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md:36-36 | not documented yet |
+| `toolchain-action.branch-scope`: What does a change on a branch affect on main, and are edits made by actions on a branch ever merged? | palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md:36-36 | palantir/docs/foundry/release-notes/2026.md |
 | `toolchain-action.deploy-as-code`: How is an Ontology defined as code deployed from its repository to several environments? | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md:73-75 | palantir/docs/foundry/superrepo/core-concepts.md |
 | `toolchain-action.proposal-merge`: Who may propose a branch's merge, what must pass before it, and what blocks it? | palantir/talks/devcon6/devcon6-15-Czuw6QT16ws.md:43-43 | palantir/docs/foundry/global-branching/core-concepts.md |
 
@@ -280,11 +280,11 @@ From the newest event: its session files, then the routes of role said by cell, 
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:59-59 | not documented yet |
+| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:59-59 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
 | `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:61-63 | palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md |
-| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:65-65 | not documented yet |
-| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:111-113 | not documented yet |
-| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:117-123 | not documented yet |
+| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:65-65 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
+| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:111-113 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
+| `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:117-123 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:71-71 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:77-77 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:97-97 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
@@ -344,7 +344,7 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `agents.handoff`: Should an agent ask a human for input, or hand work to another agent, through objects of the Ontology? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:87-87 | not documented yet |
 | `agents.handoff`: Should an agent ask a human for input, or hand work to another agent, through objects of the Ontology? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:118-118 | palantir/docs/foundry/aip/agent-stack.md |
 | `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon5/devcon5-01-V_K0XM3_X94.md:68-68 | palantir/docs/foundry/ai-fde/overview.md |
-| `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon5/devcon5-03-pyudERNI1Qo.md:109-111 | not documented yet |
+| `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon5/devcon5-03-pyudERNI1Qo.md:109-111 | palantir/docs/foundry/announcements/2026-08.md |
 | `agents.platform-agent-capabilities`: What may an agent that builds on the platform create and change: functions, applications, triggers, pipelines? | palantir/talks/devcon5/devcon5-03-pyudERNI1Qo.md:113-115 | palantir/docs/foundry/ai-fde/overview.md |
 | `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:71-73 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
 | `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:99-99 | not documented yet |

@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 2 | 282 |
-| `docs/foundry` | 494 | 3264 |
+| `docs/foundry` | 497 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
@@ -3977,7 +3977,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Troubleshooting | not copied | https://www.palantir.com/docs/foundry/solution-designer/troubleshooting/ |
 | Tutorial: Create your first diagram | not copied | https://www.palantir.com/docs/foundry/solution-designer/tutorial-create-your-first-diagram/ |
 
-#### foundry/sql-warehousing (0/15 copied)
+#### foundry/sql-warehousing (3/15 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -3986,13 +3986,13 @@ Hierarchical catalog of documentation pages and other official publications.
 | Furnace | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/furnace/ |
 | Ad hoc Iceberg metadata updates | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/iceberg-metadata/ |
 | Add SQL worksheets to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/marketplace-sql-worksheets/ |
-| Ontology SQL | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/overview/ |
+| Ontology SQL | palantir/docs/foundry/sql-warehousing/ontology-sql.md | https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/ |
+| Overview | palantir/docs/foundry/sql-warehousing/overview.md | https://www.palantir.com/docs/foundry/sql-warehousing/overview/ |
 | SQL console | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-console/ |
 | Manage SQL definitions for an output | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-definitions/ |
 | SQL dialect | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-dialect/ |
 | SQL examples | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-examples/ |
-| Ontology SQL functions | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/ |
+| Ontology SQL functions | palantir/docs/foundry/sql-warehousing/sql-functions.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/ |
 | SQL permissions | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-permissions/ |
 | SQL Studio | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-studio/ |
 | SQL worksheets | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/worksheets/ |
