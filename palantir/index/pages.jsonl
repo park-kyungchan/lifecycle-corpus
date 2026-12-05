@@ -319,49 +319,49 @@
 {"url": "https://www.palantir.com/docs/foundry/action-types/upload-media/", "section": "foundry/action-types", "title": "Upload media", "path": "palantir/docs/foundry/action-types/upload-media.md"}
 {"url": "https://www.palantir.com/docs/foundry/action-types/use-actions/", "section": "foundry/action-types", "title": "Use actions in the platform", "path": "palantir/docs/foundry/action-types/use-actions.md"}
 {"url": "https://www.palantir.com/docs/foundry/action-types/webhooks/", "section": "foundry/action-types", "title": "Webhooks", "path": "palantir/docs/foundry/action-types/webhooks.md"}
-{"url": "https://www.palantir.com/docs/foundry/administration/analyze-user-activity-metrics/", "section": "foundry/administration", "title": "Analyze user activity metrics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-application-access/", "section": "foundry/administration", "title": "Configure application access", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-cloud-identities/", "section": "foundry/administration", "title": "Configure cloud identities", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-code-workbook-profiles/", "section": "foundry/administration", "title": "Configure Code Workbook profiles", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-code-workspaces-profiles/", "section": "foundry/administration", "title": "Configure Code Workspaces compute profiles", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-cors/", "section": "foundry/administration", "title": "Configure CORS (cross-origin resource sharing)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-documentation-provider/", "section": "foundry/administration", "title": "Configure documentation provider", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-domains-and-certificates/", "section": "foundry/administration", "title": "Configure domains and certificates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-egress-certificates/", "section": "foundry/administration", "title": "Configure egress certificates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-egress/", "section": "foundry/administration", "title": "Configure egress", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-ingress/", "section": "foundry/administration", "title": "Configure ingress", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-logging/", "section": "foundry/administration", "title": "Configure logging", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-outbound-applications/", "section": "foundry/administration", "title": "Configure outbound applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-platform-experience/", "section": "foundry/administration", "title": "Configure platform experience", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-private-link-egress-aws/", "section": "foundry/administration", "title": "Configure private link egress for AWS", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-private-link-egress-azure/", "section": "foundry/administration", "title": "Configure private link egress for Azure", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-private-link-egress/", "section": "foundry/administration", "title": "Configure private link egress", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-remote-marketplace-stores/", "section": "foundry/administration", "title": "Configure remote Marketplace stores", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-rstudio-license/", "section": "foundry/administration", "title": "Configure RStudio® license", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-scoped-sessions/", "section": "foundry/administration", "title": "Configure scoped sessions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-security-presets/", "section": "foundry/administration", "title": "Configure security presets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-support-teams/", "section": "foundry/administration", "title": "Configure support teams", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-support-types/", "section": "foundry/administration", "title": "Configure support types", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-user-and-group-visibility/", "section": "foundry/administration", "title": "Configure user and group visibility", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-vpn-ingress/", "section": "foundry/administration", "title": "Configure VPN ingress", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-workshop/", "section": "foundry/administration", "title": "Configure Workshop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/configure-workspaces/", "section": "foundry/administration", "title": "Configure workspaces", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/connected-hubs/", "section": "foundry/administration", "title": "Connected hubs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/container-governance/", "section": "foundry/administration", "title": "Container governance", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/container-restrictions/", "section": "foundry/administration", "title": "Container restrictions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/control-panel-approvals/", "section": "foundry/administration", "title": "Approvals in Control Panel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/control-panel/", "section": "foundry/administration", "title": "Control Panel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/embed-foundry-externally/", "section": "foundry/administration", "title": "Embed resources externally", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-access/", "section": "foundry/administration", "title": "Managing access", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-permissions/", "section": "foundry/administration", "title": "Permissions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-retention/", "section": "foundry/administration", "title": "Retention policies", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations/", "section": "foundry/administration", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/internal-dataset-export/", "section": "foundry/administration", "title": "Internal dataset export", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/network-egress-observability/", "section": "foundry/administration", "title": "Network egress observability", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/overview/", "section": "foundry/administration", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/platform-communications/", "section": "foundry/administration", "title": "Configure contact information", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/secure-tunnels-ingress/", "section": "foundry/administration", "title": "Configure secure tunnel ingress", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/administration/secure-tunnels/", "section": "foundry/administration", "title": "Configure secure tunnels", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/administration/analyze-user-activity-metrics/", "section": "foundry/administration", "title": "Analyze user activity metrics", "path": "palantir/docs/foundry/administration/analyze-user-activity-metrics.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-application-access/", "section": "foundry/administration", "title": "Configure application access", "path": "palantir/docs/foundry/administration/configure-application-access.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-cloud-identities/", "section": "foundry/administration", "title": "Configure cloud identities", "path": "palantir/docs/foundry/administration/configure-cloud-identities.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-code-workbook-profiles/", "section": "foundry/administration", "title": "Configure Code Workbook profiles", "path": "palantir/docs/foundry/administration/configure-code-workbook-profiles.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-code-workspaces-profiles/", "section": "foundry/administration", "title": "Configure Code Workspaces compute profiles", "path": "palantir/docs/foundry/administration/configure-code-workspaces-profiles.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-cors/", "section": "foundry/administration", "title": "Configure CORS (cross-origin resource sharing)", "path": "palantir/docs/foundry/administration/configure-cors.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-documentation-provider/", "section": "foundry/administration", "title": "Configure documentation provider", "path": "palantir/docs/foundry/administration/configure-documentation-provider.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-domains-and-certificates/", "section": "foundry/administration", "title": "Configure domains and certificates", "path": "palantir/docs/foundry/administration/configure-domains-and-certificates.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-egress-certificates/", "section": "foundry/administration", "title": "Configure egress certificates", "path": "palantir/docs/foundry/administration/configure-egress-certificates.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-egress/", "section": "foundry/administration", "title": "Configure egress", "path": "palantir/docs/foundry/administration/configure-egress.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-ingress/", "section": "foundry/administration", "title": "Configure ingress", "path": "palantir/docs/foundry/administration/configure-ingress.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-logging/", "section": "foundry/administration", "title": "Configure logging", "path": "palantir/docs/foundry/administration/configure-logging.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-outbound-applications/", "section": "foundry/administration", "title": "Configure outbound applications", "path": "palantir/docs/foundry/administration/configure-outbound-applications.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-platform-experience/", "section": "foundry/administration", "title": "Configure platform experience", "path": "palantir/docs/foundry/administration/configure-platform-experience.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-private-link-egress-aws/", "section": "foundry/administration", "title": "Configure private link egress for AWS", "path": "palantir/docs/foundry/administration/configure-private-link-egress-aws.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-private-link-egress-azure/", "section": "foundry/administration", "title": "Configure private link egress for Azure", "path": "palantir/docs/foundry/administration/configure-private-link-egress-azure.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-private-link-egress/", "section": "foundry/administration", "title": "Configure private link egress", "path": "palantir/docs/foundry/administration/configure-private-link-egress.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-remote-marketplace-stores/", "section": "foundry/administration", "title": "Configure remote Marketplace stores", "path": "palantir/docs/foundry/administration/configure-remote-marketplace-stores.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-rstudio-license/", "section": "foundry/administration", "title": "Configure RStudio® license", "path": "palantir/docs/foundry/administration/configure-rstudio-license.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-scoped-sessions/", "section": "foundry/administration", "title": "Configure scoped sessions", "path": "palantir/docs/foundry/administration/configure-scoped-sessions.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-security-presets/", "section": "foundry/administration", "title": "Configure security presets", "path": "palantir/docs/foundry/administration/configure-security-presets.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-support-teams/", "section": "foundry/administration", "title": "Configure support teams", "path": "palantir/docs/foundry/administration/configure-support-teams.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-support-types/", "section": "foundry/administration", "title": "Configure support types", "path": "palantir/docs/foundry/administration/configure-support-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-user-and-group-visibility/", "section": "foundry/administration", "title": "Configure user and group visibility", "path": "palantir/docs/foundry/administration/configure-user-and-group-visibility.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-vpn-ingress/", "section": "foundry/administration", "title": "Configure VPN ingress", "path": "palantir/docs/foundry/administration/configure-vpn-ingress.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-workshop/", "section": "foundry/administration", "title": "Configure Workshop", "path": "palantir/docs/foundry/administration/configure-workshop.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/configure-workspaces/", "section": "foundry/administration", "title": "Configure workspaces", "path": "palantir/docs/foundry/administration/configure-workspaces.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/connected-hubs/", "section": "foundry/administration", "title": "Connected hubs", "path": "palantir/docs/foundry/administration/connected-hubs.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/container-governance/", "section": "foundry/administration", "title": "Container governance", "path": "palantir/docs/foundry/administration/container-governance.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/container-restrictions/", "section": "foundry/administration", "title": "Container restrictions", "path": "palantir/docs/foundry/administration/container-restrictions.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/control-panel-approvals/", "section": "foundry/administration", "title": "Approvals in Control Panel", "path": "palantir/docs/foundry/administration/control-panel-approvals.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/control-panel/", "section": "foundry/administration", "title": "Control Panel", "path": "palantir/docs/foundry/administration/control-panel.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/embed-foundry-externally/", "section": "foundry/administration", "title": "Embed resources externally", "path": "palantir/docs/foundry/administration/embed-foundry-externally.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-access/", "section": "foundry/administration", "title": "Managing access", "path": "palantir/docs/foundry/administration/enrollments-and-organizations-access.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-permissions/", "section": "foundry/administration", "title": "Permissions", "path": "palantir/docs/foundry/administration/enrollments-and-organizations-permissions.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-retention/", "section": "foundry/administration", "title": "Retention policies", "path": "palantir/docs/foundry/administration/enrollments-and-organizations-retention.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations/", "section": "foundry/administration", "title": "Overview", "path": "palantir/docs/foundry/administration/enrollments-and-organizations.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/internal-dataset-export/", "section": "foundry/administration", "title": "Internal dataset export", "path": "palantir/docs/foundry/administration/internal-dataset-export.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/network-egress-observability/", "section": "foundry/administration", "title": "Network egress observability", "path": "palantir/docs/foundry/administration/network-egress-observability.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/overview/", "section": "foundry/administration", "title": "Overview", "path": "palantir/docs/foundry/administration/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/platform-communications/", "section": "foundry/administration", "title": "Configure contact information", "path": "palantir/docs/foundry/administration/platform-communications.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/secure-tunnels-ingress/", "section": "foundry/administration", "title": "Configure secure tunnel ingress", "path": "palantir/docs/foundry/administration/secure-tunnels-ingress.md"}
+{"url": "https://www.palantir.com/docs/foundry/administration/secure-tunnels/", "section": "foundry/administration", "title": "Configure secure tunnels", "path": "palantir/docs/foundry/administration/secure-tunnels.md"}
 {"url": "https://www.palantir.com/docs/foundry/agent-builder/core-concepts/", "section": "foundry/agent-builder", "title": "Core concepts", "path": "palantir/docs/foundry/agent-builder/core-concepts.md"}
 {"url": "https://www.palantir.com/docs/foundry/agent-builder/getting-started/", "section": "foundry/agent-builder", "title": "Getting started", "path": "palantir/docs/foundry/agent-builder/getting-started.md"}
 {"url": "https://www.palantir.com/docs/foundry/agent-builder/overview/", "section": "foundry/agent-builder", "title": "Overview", "path": "palantir/docs/foundry/agent-builder/overview.md"}
@@ -437,68 +437,68 @@
 {"url": "https://www.palantir.com/docs/foundry/aip/self-host-models/", "section": "foundry/aip", "title": "Self-host models with AIP", "path": "palantir/docs/foundry/aip/self-host-models.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip/supported-llms/", "section": "foundry/aip", "title": "Supported LLMs", "path": "palantir/docs/foundry/aip/supported-llms.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip/use-registered-llm/", "section": "foundry/aip", "title": "", "path": "palantir/docs/foundry/aip/use-registered-llm.md"}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/architecture/", "section": "foundry/analytics-connectivity", "title": "Architecture", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/downloads/", "section": "foundry/analytics-connectivity", "title": "Downloads", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/excel/", "section": "foundry/analytics-connectivity", "title": "Excel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/identify-dataset-rid/", "section": "foundry/analytics-connectivity", "title": "Identify a dataset's RID or filepath", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/microstrategy/", "section": "foundry/analytics-connectivity", "title": "MicroStrategy", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-setup/", "section": "foundry/analytics-connectivity", "title": "Setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/odbc-jdbc-drivers/", "section": "foundry/analytics-connectivity", "title": "ODBC & JDBC drivers for Foundry datasets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-faqs/", "section": "foundry/analytics-connectivity", "title": "FAQs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-rest/", "section": "foundry/analytics-connectivity", "title": "REST Connector setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-setup/", "section": "foundry/analytics-connectivity", "title": "Setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-setup/", "section": "foundry/analytics-connectivity", "title": "Server setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-oauth-setup/", "section": "foundry/analytics-connectivity", "title": "OAuth setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-server-setup/", "section": "foundry/analytics-connectivity", "title": "Tableau Server setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-setup/", "section": "foundry/analytics-connectivity", "title": "Setup", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/troubleshooting-odbc-jdbc/", "section": "foundry/analytics-connectivity", "title": "Troubleshooting issues", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/dashboards/", "section": "foundry/analytics", "title": "Dashboards", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/datasets-object-sets/", "section": "foundry/analytics", "title": "Datasets and Object Sets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/exporting-outputs/", "section": "foundry/analytics", "title": "Exporting outputs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/models/", "section": "foundry/analytics", "title": "Models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/overview/", "section": "foundry/analytics", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/reporting/", "section": "foundry/analytics", "title": "Reporting", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/reusable-logic/", "section": "foundry/analytics", "title": "Reusable logic", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/analytics/types-of-analysis/", "section": "foundry/analytics", "title": "Types of analysis", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/architecture/", "section": "foundry/analytics-connectivity", "title": "Architecture", "path": "palantir/docs/foundry/analytics-connectivity/architecture.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/downloads/", "section": "foundry/analytics-connectivity", "title": "Downloads", "path": "palantir/docs/foundry/analytics-connectivity/downloads.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/excel/", "section": "foundry/analytics-connectivity", "title": "Excel", "path": "palantir/docs/foundry/analytics-connectivity/excel.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/identify-dataset-rid/", "section": "foundry/analytics-connectivity", "title": "Identify a dataset's RID or filepath", "path": "palantir/docs/foundry/analytics-connectivity/identify-dataset-rid.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/microstrategy/", "section": "foundry/analytics-connectivity", "title": "MicroStrategy", "path": "palantir/docs/foundry/analytics-connectivity/microstrategy.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": "palantir/docs/foundry/analytics-connectivity/msft-report-builder-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": "palantir/docs/foundry/analytics-connectivity/msft-report-builder-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-setup/", "section": "foundry/analytics-connectivity", "title": "Setup", "path": "palantir/docs/foundry/analytics-connectivity/msft-report-builder-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/odbc-jdbc-drivers/", "section": "foundry/analytics-connectivity", "title": "ODBC & JDBC drivers for Foundry datasets", "path": "palantir/docs/foundry/analytics-connectivity/odbc-jdbc-drivers.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": "palantir/docs/foundry/analytics-connectivity/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-faqs/", "section": "foundry/analytics-connectivity", "title": "FAQs", "path": "palantir/docs/foundry/analytics-connectivity/power-bi-faqs.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": "palantir/docs/foundry/analytics-connectivity/power-bi-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": "palantir/docs/foundry/analytics-connectivity/power-bi-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-rest/", "section": "foundry/analytics-connectivity", "title": "REST Connector setup", "path": "palantir/docs/foundry/analytics-connectivity/power-bi-rest.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-setup/", "section": "foundry/analytics-connectivity", "title": "Setup", "path": "palantir/docs/foundry/analytics-connectivity/power-bi-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": "palantir/docs/foundry/analytics-connectivity/qlik-sense-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": "palantir/docs/foundry/analytics-connectivity/qlik-sense-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-setup/", "section": "foundry/analytics-connectivity", "title": "Server setup", "path": "palantir/docs/foundry/analytics-connectivity/qlik-sense-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-getting-started/", "section": "foundry/analytics-connectivity", "title": "Getting started", "path": "palantir/docs/foundry/analytics-connectivity/tableau-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-oauth-setup/", "section": "foundry/analytics-connectivity", "title": "OAuth setup", "path": "palantir/docs/foundry/analytics-connectivity/tableau-oauth-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-overview/", "section": "foundry/analytics-connectivity", "title": "Overview", "path": "palantir/docs/foundry/analytics-connectivity/tableau-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-server-setup/", "section": "foundry/analytics-connectivity", "title": "Tableau Server setup", "path": "palantir/docs/foundry/analytics-connectivity/tableau-server-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-setup/", "section": "foundry/analytics-connectivity", "title": "Setup", "path": "palantir/docs/foundry/analytics-connectivity/tableau-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/troubleshooting-odbc-jdbc/", "section": "foundry/analytics-connectivity", "title": "Troubleshooting issues", "path": "palantir/docs/foundry/analytics-connectivity/troubleshooting-odbc-jdbc.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/dashboards/", "section": "foundry/analytics", "title": "Dashboards", "path": "palantir/docs/foundry/analytics/dashboards.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/datasets-object-sets/", "section": "foundry/analytics", "title": "Datasets and Object Sets", "path": "palantir/docs/foundry/analytics/datasets-object-sets.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/exporting-outputs/", "section": "foundry/analytics", "title": "Exporting outputs", "path": "palantir/docs/foundry/analytics/exporting-outputs.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/models/", "section": "foundry/analytics", "title": "Models", "path": "palantir/docs/foundry/analytics/models.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/overview/", "section": "foundry/analytics", "title": "Overview", "path": "palantir/docs/foundry/analytics/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/reporting/", "section": "foundry/analytics", "title": "Reporting", "path": "palantir/docs/foundry/analytics/reporting.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/reusable-logic/", "section": "foundry/analytics", "title": "Reusable logic", "path": "palantir/docs/foundry/analytics/reusable-logic.md"}
+{"url": "https://www.palantir.com/docs/foundry/analytics/types-of-analysis/", "section": "foundry/analytics", "title": "Types of analysis", "path": "palantir/docs/foundry/analytics/types-of-analysis.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/", "section": "foundry", "title": "", "path": "palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md"}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2022-08/", "section": "foundry/announcements", "title": "August 2022", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2022-09/", "section": "foundry/announcements", "title": "September 2022", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2022-10/", "section": "foundry/announcements", "title": "October 2022", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2022-11/", "section": "foundry/announcements", "title": "November 2022", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2022-12/", "section": "foundry/announcements", "title": "December 2022", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-01/", "section": "foundry/announcements", "title": "January 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-02/", "section": "foundry/announcements", "title": "February 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-03/", "section": "foundry/announcements", "title": "March 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-04/", "section": "foundry/announcements", "title": "April 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-05/", "section": "foundry/announcements", "title": "May 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-06/", "section": "foundry/announcements", "title": "June 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-07/", "section": "foundry/announcements", "title": "July 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-08/", "section": "foundry/announcements", "title": "August 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-09/", "section": "foundry/announcements", "title": "September 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-10/", "section": "foundry/announcements", "title": "October 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-11/", "section": "foundry/announcements", "title": "November 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2023-12/", "section": "foundry/announcements", "title": "December 2023", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-01/", "section": "foundry/announcements", "title": "January 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-02/", "section": "foundry/announcements", "title": "February 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-03/", "section": "foundry/announcements", "title": "March 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-04/", "section": "foundry/announcements", "title": "April 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-05/", "section": "foundry/announcements", "title": "May 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-06/", "section": "foundry/announcements", "title": "June 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-07/", "section": "foundry/announcements", "title": "July 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-08/", "section": "foundry/announcements", "title": "August 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-09/", "section": "foundry/announcements", "title": "September 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-10/", "section": "foundry/announcements", "title": "October 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-11/", "section": "foundry/announcements", "title": "November 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2024-12/", "section": "foundry/announcements", "title": "December 2024", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2022-08/", "section": "foundry/announcements", "title": "August 2022", "path": "palantir/docs/foundry/announcements/2022-08.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2022-09/", "section": "foundry/announcements", "title": "September 2022", "path": "palantir/docs/foundry/announcements/2022-09.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2022-10/", "section": "foundry/announcements", "title": "October 2022", "path": "palantir/docs/foundry/announcements/2022-10.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2022-11/", "section": "foundry/announcements", "title": "November 2022", "path": "palantir/docs/foundry/announcements/2022-11.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2022-12/", "section": "foundry/announcements", "title": "December 2022", "path": "palantir/docs/foundry/announcements/2022-12.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-01/", "section": "foundry/announcements", "title": "January 2023", "path": "palantir/docs/foundry/announcements/2023-01.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-02/", "section": "foundry/announcements", "title": "February 2023", "path": "palantir/docs/foundry/announcements/2023-02.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-03/", "section": "foundry/announcements", "title": "March 2023", "path": "palantir/docs/foundry/announcements/2023-03.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-04/", "section": "foundry/announcements", "title": "April 2023", "path": "palantir/docs/foundry/announcements/2023-04.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-05/", "section": "foundry/announcements", "title": "May 2023", "path": "palantir/docs/foundry/announcements/2023-05.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-06/", "section": "foundry/announcements", "title": "June 2023", "path": "palantir/docs/foundry/announcements/2023-06.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-07/", "section": "foundry/announcements", "title": "July 2023", "path": "palantir/docs/foundry/announcements/2023-07.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-08/", "section": "foundry/announcements", "title": "August 2023", "path": "palantir/docs/foundry/announcements/2023-08.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-09/", "section": "foundry/announcements", "title": "September 2023", "path": "palantir/docs/foundry/announcements/2023-09.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-10/", "section": "foundry/announcements", "title": "October 2023", "path": "palantir/docs/foundry/announcements/2023-10.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-11/", "section": "foundry/announcements", "title": "November 2023", "path": "palantir/docs/foundry/announcements/2023-11.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2023-12/", "section": "foundry/announcements", "title": "December 2023", "path": "palantir/docs/foundry/announcements/2023-12.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-01/", "section": "foundry/announcements", "title": "January 2024", "path": "palantir/docs/foundry/announcements/2024-01.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-02/", "section": "foundry/announcements", "title": "February 2024", "path": "palantir/docs/foundry/announcements/2024-02.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-03/", "section": "foundry/announcements", "title": "March 2024", "path": "palantir/docs/foundry/announcements/2024-03.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-04/", "section": "foundry/announcements", "title": "April 2024", "path": "palantir/docs/foundry/announcements/2024-04.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-05/", "section": "foundry/announcements", "title": "May 2024", "path": "palantir/docs/foundry/announcements/2024-05.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-06/", "section": "foundry/announcements", "title": "June 2024", "path": "palantir/docs/foundry/announcements/2024-06.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-07/", "section": "foundry/announcements", "title": "July 2024", "path": "palantir/docs/foundry/announcements/2024-07.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-08/", "section": "foundry/announcements", "title": "August 2024", "path": "palantir/docs/foundry/announcements/2024-08.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-09/", "section": "foundry/announcements", "title": "September 2024", "path": "palantir/docs/foundry/announcements/2024-09.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-10/", "section": "foundry/announcements", "title": "October 2024", "path": "palantir/docs/foundry/announcements/2024-10.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-11/", "section": "foundry/announcements", "title": "November 2024", "path": "palantir/docs/foundry/announcements/2024-11.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2024-12/", "section": "foundry/announcements", "title": "December 2024", "path": "palantir/docs/foundry/announcements/2024-12.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2025-01/", "section": "foundry/announcements", "title": "January 2025", "path": "palantir/docs/foundry/announcements/2025-01.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2025-02/", "section": "foundry/announcements", "title": "February 2025", "path": "palantir/docs/foundry/announcements/2025-02.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2025-03/", "section": "foundry/announcements", "title": "March 2025", "path": "palantir/docs/foundry/announcements/2025-03.md"}
@@ -523,7 +523,7 @@
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-10/", "section": "foundry/announcements", "title": "October 2026", "path": "palantir/docs/foundry/announcements/2026-10.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-11/", "section": "foundry/announcements", "title": "November 2026", "path": "palantir/docs/foundry/announcements/2026-11.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-12/", "section": "foundry/announcements", "title": "December 2026", "path": "palantir/docs/foundry/announcements/2026-12.md"}
-{"url": "https://www.palantir.com/docs/foundry/announcements/release-notes/", "section": "foundry/announcements", "title": "Release notes", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/announcements/release-notes/", "section": "foundry/announcements", "title": "Release notes", "path": "palantir/docs/foundry/announcements/release-notes.md"}
 {"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/", "section": "foundry/api-reference", "title": "API Reference ↗", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-configure/", "section": "foundry/api-reference", "title": "@configure annotation", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform/", "section": "foundry/api-reference", "title": "@lightweight decorator", "path": null}
