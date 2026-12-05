@@ -1,12 +1,19 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Toolchain: action (`toolchain-action`) (part 2 of 2)
 
 How a change reaches the Ontology and its consumers: change management with branches and review, delivery of a release, and MCP through which agents call the Ontology's actions and functions.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 Part 2 of 2, listed in palantir/maps/cells/toolchain-action.md; previous palantir/maps/cells/toolchain-action-01.md.
+
+## `toolchain-action.staged-writes-version`: Does switching a function to staged writes publish a new major version, and how are its automations moved?
+
+- decides: palantir/docs/foundry/logic/aip-logic-integration-automate.md:87-97 · docs copy, copied 2026-11-20 · § What happens when staged writes are enabled on a Logic function used in an existing automation?
+- decides: palantir/docs/foundry/logic/staged-writes.md:68-73 · docs copy, copied 2026-11-20 · § Versioning when switching modes
+- decides: palantir/docs/foundry/logic/staged-writes.md:105-116 · docs copy, copied 2026-11-20 · § Create an automation
 
 ## `toolchain-action.storage-migration`: Must an object type still on the old object storage be migrated, and by when?
 
@@ -15,7 +22,14 @@ Part 2 of 2, listed in palantir/maps/cells/toolchain-action.md; previous palanti
 - decides: palantir/docs/foundry/object-backend/object-storage-v2-breaking-changes.md:56-60 · docs copy, copied 2026-11-28 · § Temporary breaking changes
 - decides: palantir/docs/foundry/object-backend/osv1-osv2-migration.md:13-15 · docs copy, copied 2026-11-28 · § Migrate from Object Storage v1 (Phonograph) to Object Storage v2
 - decides: palantir/docs/foundry/object-backend/overview.md:84-86 · docs copy · § Object Storage v1 (Phonograph) architecture \[Planned deprecation]
+  - conflict `engine-data.osv1-deprecation-status`: Whether Object Storage v1 (Phonograph) is deprecated.
+    - not deprecated or removed; OSv2 recommended for new object types · palantir/docs/foundry/announcements/2023-05.md:115-117 · 2023-05-26 · docs copy, copied 2026-12-05
+    - planned deprecation; unavailable after June 30, 2026 · palantir/docs/foundry/object-databases/object-storage-v1.md:9-12 · undated · docs copy, copied 2026-11-28
+    - planned deprecation; unavailable after June 30, 2026 · palantir/docs/foundry/object-backend/overview.md:82-85 · undated · docs copy
+    - planned deprecation; unavailable after June 30, 2026 · palantir/docs/foundry/ontologies/oss-limitations.md:59-63 · undated · docs copy
+    - current: planned deprecation, unavailable after 2026-06-30. Why: The 2023 announcement predates the deprecation; four current reference pages carry the planned-deprecation callout with the 2026-06-30 cutoff (a date already past on the copy date, which the pages do not yet reflect).
 - decides: palantir/docs/foundry/object-databases/object-storage-v1.md:11-13 · docs copy, copied 2026-11-28 · § Object Storage v1 (Phonograph) \[Planned deprecation]
+  - conflict `engine-data.osv1-deprecation-status`: as above
 - also: palantir/docs/foundry/object-backend/object-storage-v2-breaking-changes.md:16-16 · docs copy, copied 2026-11-28 · § Breaking changes between Object Storage v1 and Object Storage v2
 - also: palantir/docs/foundry/object-backend/object-storage-v2-breaking-changes.md:51-52 · docs copy, copied 2026-11-28 · § Object Set Service (OSS) changes
 - also: palantir/docs/foundry/object-backend/osv1-osv2-migration.md:17-17 · docs copy, copied 2026-11-28 · § Migrate from Object Storage v1 (Phonograph) to Object Storage v2

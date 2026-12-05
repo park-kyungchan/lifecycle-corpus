@@ -1,10 +1,11 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Agents (`agents`)
 
 How agents work on the Ontology: the agent stack, the tools and context an agent gets, collaboration with humans, and agents that develop on the platform itself.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 ## `agents.agent-design`: What must be decided before an agent is built: its purpose, the minimum data and tools it needs, and what a human reviews?
 
@@ -221,3 +222,17 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - said: palantir/talks/devcon6/devcon6-02-6_6OvDIET_w.md:60-62 · talk transcript, devcon6 · § [03:14-05:27] Front ends, trust and structured sessions · confirmed by palantir/docs/foundry/agent-builder/core-concepts.md
 - said: palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md:66-66 · talk transcript, devcon6 · § [05:40-11:39] Demo 1 and primitives · confirmed by palantir/docs/foundry/agent-builder/core-concepts.md
 - said: palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md:111-115 · talk transcript, devcon7 · § [10:10-18:52] Improving an agent in Agent Builder · not documented yet
+
+## Conflict `agents.chatbot-studio-release-stage`: The release stage of AIP Chatbot Studio (formerly AIP Agent Studio).
+
+- Chatbot Studio (formerly Agent Studio) [Beta] · palantir/docs/foundry/workshop/concepts-events.md:125-125 · undated · docs copy, copied 2026-12-05
+- AIP Agent Studio generally available the week of May 5, 2025 · palantir/docs/foundry/announcements/2025-04.md:272-274 · 2025-04-22 · docs copy, copied 2026-12-05
+- AIP Agent Studio [GA], generally available the week of May 5 · palantir/docs/foundry/release-notes/2025.md:7222-7228 · 2025-04-22 · docs copy, copied 2026-12-05
+- current: generally available (since the week of 2025-05-05). Why: The dated GA announcement, re-annotated after the April 2026 rename, outranks the undated [Beta] tag left in the Workshop events page.
+
+## Conflict `agents.chatbot-studio-rename-target`: The name AIP Agent Studio was given in the rename of the week of April 27, 2026.
+
+- renamed AIP Agent Studio (same name) · palantir/docs/foundry/announcements/2024-10.md:442-446 · 2024-10-01 · docs copy, copied 2026-12-05
+- renamed AIP Chatbot Studio · palantir/docs/foundry/announcements/2024-11.md:389-391 · 2024-11-07 · docs copy, copied 2026-12-05
+- AIP Chatbot Studio, previously known as AIP Agent Studio · palantir/docs/foundry/chatbot-studio/overview.md:9-11 · undated · docs copy, copied 2026-12-05
+- current: AIP Chatbot Studio. Why: Every other rename note and the product overview say AIP Chatbot Studio; the 2024-10 note under the AIP Terminal item repeats the old name, a publisher typo.

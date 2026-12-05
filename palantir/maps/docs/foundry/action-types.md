@@ -66,7 +66,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/action-types/set-up-webhook.md · Documentation | Side effects > Set up a webhook · copied 2026-11-28 · 52 lines
   - 11 Prerequisites · 16 Steps · 46 Next steps
 - palantir/docs/foundry/action-types/side-effects-overview.md · Documentation | Side effects > Overview · copied 2026-11-28 · 24 lines
-- palantir/docs/foundry/action-types/submission-criteria.md · Submission criteria · copied 2026-11-20 · 121 lines
+- palantir/docs/foundry/action-types/submission-criteria.md · Submission criteria (formerly validations) · copied 2026-11-20 · 121 lines
   - 36 › Current user · 46 › Parameter · 52 › Execution context · 67 › Select a value · 75 › Operators · 103 › Value
 - palantir/docs/foundry/action-types/test-run.md · Documentation | Action types > Test run · copied 2026-12-05 · 84 lines
   - 21 Run a test · 37 Interpret the results · 41 › Proposed changes · 47 › Details · 62 What is skipped during a test run · 70 External calls · 80 Limitations

@@ -248,7 +248,7 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/quiver.md; next palantir/maps/
   - 15 Input type · 19 Output type · 23 Usage information
 - palantir/docs/foundry/quiver/card-numeric-range-to-date-range.md · Documentation | Detailed card index > Numeric range to date range · copied 2026-12-05 · 28 lines
   - 15 Input type · 19 Output type · 23 Usage information
-- palantir/docs/foundry/quiver/card-numeric-series-formula.md · Documentation | Detailed card index > Numeric series formula · copied 2026-12-05 · 34 lines
+- palantir/docs/foundry/quiver/card-numeric-series-formula.md · Documentation | Detailed card index > Numeric series formula (formerly Numeric Formula) · copied 2026-12-05 · 34 lines
   - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
 - palantir/docs/foundry/quiver/card-numerical-scatter-plot.md · Documentation | Detailed card index > Numerical scatter plot · copied 2026-12-05 · 34 lines
   - 17 Input type · 21 Output type · 25 Usage information · 32 See also
@@ -302,7 +302,7 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/quiver.md; next palantir/maps/
   - 16 Input type · 20 Output type · 24 Examples · 28 Usage information · 35 See also
 - palantir/docs/foundry/quiver/card-segment-formula-plot.md · Documentation | Detailed card index > Segment formula plot · copied 2026-12-05 · 26 lines
   - 13 Input type · 17 Output type · 21 Usage information
-- palantir/docs/foundry/quiver/card-segment-statistics.md · Documentation | Detailed card index > Segment statistics [Sunset] · copied 2026-12-05 · 36 lines
+- palantir/docs/foundry/quiver/card-segment-statistics.md · Documentation | Detailed card index > Segment statistics [Sunset] (formerly Segment Transformation) · copied 2026-12-05 · 36 lines
   - 19 Input type · 23 Output type · 27 Examples · 31 Usage information
 - palantir/docs/foundry/quiver/card-select-columns.md · Documentation | Detailed card index > Select columns · copied 2026-12-05 · 26 lines
   - 13 Input type · 17 Output type · 21 Usage information

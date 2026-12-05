@@ -1,10 +1,11 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Engine: logic (`engine-logic`)
 
 How the Engine runs the Language's logic: the execution of functions and models where the decision is made, embedded and at the edge included.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 ## `engine-logic.embedded`: Can the Ontology, its functions and models run embedded on a laptop or a device, for tests or at the edge?
 
@@ -108,3 +109,37 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: palantir/docs/foundry/functions/manage-functions.md:102-106 · docs copy, copied 2026-11-28 · § Multithreading
 - decides: palantir/docs/foundry/functions/typescript-v2-migration.md:433-435 · docs copy, copied 2026-11-28 · § Generate unique IDs for objects
 - also: palantir/docs/foundry/functions/platform-sdk.md:25-27 · docs copy, copied 2026-12-05 · § Python version compatibility
+
+## Conflict `engine-logic.compute-modules-release-stage`: The release stage of compute modules.
+
+- Compute modules [Beta] · palantir/docs/foundry/getting-started/application-reference.md:62-62 · undated · docs copy, copied 2026-12-05
+- generally available in Foundry · palantir/docs/foundry/announcements/2026-02.md:604-608 · 2026-02-05 · docs copy, copied 2026-12-05
+- generally available in Foundry · palantir/docs/foundry/release-notes/2026.md:12866-12872 · 2026-02-05 · docs copy, copied 2026-12-05
+- current: generally available (since 2026-02-05). Why: The dated announcement states GA and the compute modules overview page itself carries no beta callout; only the application reference table keeps the [Beta] tag.
+
+## Conflict `engine-logic.python-3-8-failure-date`: The date from which all workflows relying on Python 3.8 or older are no longer supported and fail (the second Python 3.8 deprecation milestone).
+
+- April 1, 2025 · palantir/docs/foundry/release-notes/2024.md:3423-3426 · 2024-09-12 · docs copy, copied 2026-12-05
+- April 30, 2025 · palantir/docs/foundry/announcements/2024-09.md:219-222 · 2024-09-12 · docs copy, copied 2026-12-05
+- current: unclear. Why: Both are copies of the same 2024-09-12 announcement and neither is marked as a correction; the Python versions page gives only the 2025-01-31 support end.
+
+## Conflict `engine-logic.python-3-9-end-of-support-date`: When Python 3.9 was deprecated (support discontinued) in Foundry.
+
+- planned deprecation of Python 3.9 on October 31, 2025 (with foundry_ml) · palantir/docs/foundry/announcements/2024-02.md:85-89 · 2024-02-22 · docs copy, copied 2026-12-05
+- end of life start 2025-10-01; support discontinued 2026-01-31 · palantir/docs/foundry/transforms-python/python-versions.md:30-30 · undated · docs copy, copied 2026-12-05
+- no longer supported as of 2026-01-31 · palantir/docs/foundry/transforms-python/python-versions.md:49-49 · undated · docs copy, copied 2026-12-05
+- current: support discontinued 2026-01-31. Why: The Python versions page is the maintained schedule and was copied after both dates; the 2024 announcement tied Python 3.9 to the foundry_ml date, which the later table moved.
+
+## Conflict `engine-logic.single-node-vs-spark-threshold`: The data scale above which a Python transform should use Spark instead of a single-node (lightweight) engine.
+
+- single-node below 10 million rows; Spark above 10 million rows · palantir/docs/foundry/code-repositories/create-transforms.md:19-20 · undated · docs copy, copied 2026-12-05
+- single-node (Polars, DuckDB) up to 50 GB and 1-200 million rows; Spark above 50 GB / 200 million rows · palantir/docs/foundry/transforms-python/compute-engines.md:109-114 · undated · docs copy, copied 2026-12-05
+- lightweight works well up to 200 million rows or 50 GB uncompressed · palantir/docs/foundry/announcements/2025-09.md:170-170 · 2025-09-09 · docs copy, copied 2026-12-05
+- current: about 200 million rows or 50 GB uncompressed. Why: The engine-choice reference page and the dated 2025-09 announcement agree on 200 million rows / 50 GB; the template list in Code Repositories keeps an older 10 million rows guide.
+
+## Conflict `engine-logic.subgraphs-release-stage`: The release stage of subgraphs in Pipeline Builder.
+
+- beta; may not be available on your enrollment · palantir/docs/foundry/pipeline-builder/transforms-overview.md:75-78 · undated · docs copy, copied 2026-12-05
+- generally available on all enrollments from 2026-10-27 · palantir/docs/foundry/announcements/2026-10.md:152-156 · 2026-10-26 · docs copy, copied 2026-12-05
+- generally available on all enrollments from 2026-10-27 · palantir/docs/foundry/release-notes/2026.md:2472-2478 · 2026-10-26 · docs copy, copied 2026-12-05
+- current: generally available (from 2026-10-27). Why: The dated announcement and release note state the change to GA; the undated beta callout on the transforms overview was not updated.

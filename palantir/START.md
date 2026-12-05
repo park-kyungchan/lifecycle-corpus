@@ -27,6 +27,8 @@ This corpus holds local copies of what Palantir published: its documentation, it
   date: say so, and say what replaced it.
 - When two passages disagree, cite both and say which is current and why (the later dated one; a
   docs copy over a talk or a writing for what the product does).
+- A fact under "Known conflicts" below has passages that disagree: cite the current one and name
+  the other. A name under "Also known as" had earlier names: search for those too.
 - Say "not in the corpus" only after the maps and the search below found nothing.
 - Never cite palantir/index/, palantir/maps/, palantir/raw/, this file or another index, a talk's
   synthesized sections (its front matter's `synthesized`: TL;DR, Outline, Key facts, Corrections
@@ -74,6 +76,37 @@ API endpoint pages (their JSON bodies left out above) are found by title in thei
 | `method` | Method | 17 | palantir/maps/cells/method.md |
 | `agents` | Agents | 17 | palantir/maps/cells/agents.md |
 
+## Known conflicts
+
+Facts on which copies disagree, and the value that is current. The map of the cell gives every value with its lines, date and class, and why one is current; cite the current passage and name the other.
+
+| Fact | Current | Map |
+| --- | --- | --- |
+| The release stage of AIP Chatbot Studio (formerly AIP Agent Studio). | generally available (since the week of 2025-05-05) | palantir/maps/cells/agents.md |
+| The name AIP Agent Studio was given in the rename of the week of April 27, 2026. | AIP Chatbot Studio | palantir/maps/cells/agents.md |
+| Whether Ontology SQL can be relied on as a stable (non-preview) capability through the public REST API endpoint executeOntologySqlQuery. | preview for the REST endpoint; GA for Ontology SQL inside Foundry applications | palantir/maps/cells/engine-data.md |
+| The release stage of Ontology SQL in Foundry applications. | generally available (since the week of 2026-11-09) | palantir/maps/cells/engine-data.md |
+| Whether Object Storage v1 (Phonograph) is deprecated. | planned deprecation, unavailable after 2026-06-30 | palantir/maps/cells/engine-data.md |
+| The maximum size of the result object set of a single Search Around on Object Storage v2. | 10 million objects (OSv2); 100,000 is the in-memory-to-Spark threshold and the OSv1 limit | palantir/maps/cells/engine-data.md |
+| The release stage of compute modules. | generally available (since 2026-02-05) | palantir/maps/cells/engine-logic.md |
+| The date from which all workflows relying on Python 3.8 or older are no longer supported and fail (the second Python 3.8 deprecation milestone). | unclear | palantir/maps/cells/engine-logic.md |
+| When Python 3.9 was deprecated (support discontinued) in Foundry. | support discontinued 2026-01-31 | palantir/maps/cells/engine-logic.md |
+| The data scale above which a Python transform should use Spark instead of a single-node (lightweight) engine. | about 200 million rows or 50 GB uncompressed | palantir/maps/cells/engine-logic.md |
+| The release stage of subgraphs in Pipeline Builder. | generally available (from 2026-10-27) | palantir/maps/cells/engine-logic.md |
+| How many object types may implement a searchable and a non-searchable interface. | searchable 90, non-searchable 5,000 | palantir/maps/cells/language-data.md |
+| The release stage of sync creation for HyperAuto (V2) pipelines. | unclear | palantir/maps/cells/toolchain-data.md |
+| Which Ontology SDK languages support interfaces. | TypeScript, Python and Java OSDKs support interfaces | palantir/maps/cells/toolchain-data.md |
+
+## Also known as
+
+AIP Chatbot Studio (formerly AIP Agent Studio / Agent Studio) · Foundry Rules (formerly Taurus) · AIP Chatbots (formerly AIP Agents) · Workflow Lineage (formerly Workflow Builder) · Faster pipelines (formerly lightweight pipelines) · GeoPoint (formerly Point / Geohash) · Global Branching (formerly Foundry Branching) · Microsoft Entra ID (formerly Azure AD / Azure Active Directory)
+SAP ABAP platform (formerly SAP NetWeaver Application Server) · Sensitive Data Scanner (formerly Foundry Inference) · Spaces (formerly Namespaces) · AIP Agent widget (formerly AIP Interactive widget) · AIP Assist chatbots (formerly AIP Assist agents) · AIP Chatbot (formerly AIP Agent) · AIP Chatbot widget (formerly AIP Agent widget) · Entra ID (formerly Azure AD)
+Filter to time range (formerly Time range / Time series time slice) · Map [Legacy] widget (formerly Map widget) · Map widget (formerly Map Application Template widget) · Package Static Dataset (formerly Package Product) · SDK Generation (formerly Version history) · Space (formerly Namespace) · Space management (formerly Spaces tab) · String Selector widget (formerly String Dropdown widget)
+application state (formerly parameters) · archived (formerly closed) · continuous recurring scans (formerly recurring scans) · .in_ (formerly .is_member_of) · AVEVA PI System (formerly OSIsoft PI) · Action tables (formerly Action grids) · Active page (formerly Customize starting page) · Admin License (formerly Transforms License) · Agent workers (formerly Data Connection Agents)
+Badges (formerly Display) · Builds application (formerly Job Tracker) · Change scope (formerly Cast) · Chatbot Studio (formerly Agent Studio) · Created by you (formerly My requests) · Data Manager License (formerly High Trust License) · Dataset sync (formerly Datasets) · Datasets (formerly Materializations) · Foundry worker sources (formerly direct connection sources)
+Manage application access (formerly Manage Foundry suite workspaces) · Media types (formerly MIME types) · Numeric Series Formula (formerly Numeric Formula) · Ontology branches (formerly ontology proposals) · Operational User License (formerly Frontend License) · Pending approval (formerly In progress) · Quiver functions (formerly Functions) · Segment Statistics (formerly Segment Transformation)
+And 14 more; every name with the passages that say so: palantir/maps/aliases.md. Search for the earlier names too.
+
 ## Newest months of changes
 
 Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
@@ -99,7 +132,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 4089; publisher writings: 196; community threads: 1382; talk transcripts: 104, of 15 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; copies made 2026-11-19 to 2026-12-05.
+Docs copies: 4089; publisher writings: 196; community threads: 1382; talk transcripts: 104, of 15 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-05.
 
 ## Silent decisions
 

@@ -8,7 +8,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 13 Continue · 19 › Get started · 31 › Python transforms · 43 › OSDK · 54 › Palantir MCP integration · 70 › Pricing · 74 › Security · 78 › Availability
 - palantir/docs/foundry/vs-code/benefits.md · Documentation | VS Code workspaces > Benefits of VS Code workspaces · copied 2026-12-05 · 51 lines
   - 13 AI-powered coding assistance with Continue · 17 Enhanced preview features · 25 Optimized VS Code language server · 29 Integrated terminal · 33 Flexibility to work in Foundry or locally · 39 Customizable user experience
-- palantir/docs/foundry/vs-code/global-branching.md · Documentation | VS Code workspaces > Global Branching · copied 2026-12-05 · 92 lines
+- palantir/docs/foundry/vs-code/global-branching.md · Documentation | VS Code workspaces > Global Branching (formerly Foundry Branching) · copied 2026-12-05 · 92 lines
   - 18 Global branches and Code Repositories branches · 31 Branch taskbar · 37 Create a global branch · 48 Check out a global branch · 70 Develop transforms on a branch · 76 Develop functions on a branch · 88 Develop OSDK applications on a branch
 - palantir/docs/foundry/vs-code/local-vs-workspace-guide.md · Documentation | VS Code workspaces > Choose between local development and VS Code workspaces · copied 2026-12-05 · 82 lines
   - 13 Quick comparison · 23 Option: VS Code workspaces · 32 Option: Palantir extension for local development · 46 Data security · 48 › VS Code workspaces · 54 › Palantir extension for local development · 60 Getting started · 62 › VS Code workspaces · 69 › Palantir extension for local development
