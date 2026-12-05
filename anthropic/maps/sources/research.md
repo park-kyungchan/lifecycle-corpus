@@ -1,0 +1,199 @@
+Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/sources.jsonl; do not edit it by hand.
+
+# Publications: research
+
+Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
+
+- 2026-12-04 · Measuring model capabilities for pacing the frontier · anthropic/writing/research/measuring-capabilities-pacing-frontier.md · https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+- 2026-12-03 · Looking back on the 2026 midterms · anthropic/writing/research/2026-midterms.md · https://www.anthropic.com/research/2026-midterms
+- 2026-12-03 · Containing AI agents with honeytokens · anthropic/writing/research/honeytokens.md · https://www.anthropic.com/research/honeytokens
+- 2026-12-02 · Finding logic bugs without general-purpose bug oracles · anthropic/writing/research/finding-logic-bugs.md · https://www.anthropic.com/research/finding-logic-bugs
+- 2026-12-02 · Wellbeing and AI use: A study of 2,000 Claude users · anthropic/writing/research/wellbeing-ai-use.md · https://www.anthropic.com/research/wellbeing-ai-use
+- 2026-11-30 · Finding and fixing an 18-year-old vulnerability in server firmware · anthropic/writing/research/server-firmware-vulnerability.md · https://www.anthropic.com/research/server-firmware-vulnerability
+- 2026-11-23 · Working with AI · anthropic/writing/research/working-with-ai.md · https://www.anthropic.com/research/working-with-ai
+- 2026-11-17 · Claude solves two open problems in the physics of black holes · anthropic/writing/research/claude-black-hole-physics.md · https://www.anthropic.com/research/claude-black-hole-physics
+- 2026-11-16 · Updating our coordinated vulnerability disclosure policy timelines · anthropic/writing/research/coordinated-vulnerability-disclosure-timelines.md · https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines
+- 2026-11-09 · Testing Claude on real-world electronics design · anthropic/writing/research/claude-electronics-design.md · https://www.anthropic.com/research/claude-electronics-design
+- 2026-11-06 · Project EVE: Claude plays MMORPGs · anthropic/writing/research/project-eve-claude-plays-mmorpgs.md · https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs
+- 2026-11-06 · Teaching AI to build scientific models · anthropic/writing/research/teaching-ai-to-build-scientific-models.md · https://www.anthropic.com/research/teaching-ai-to-build-scientific-models
+- 2026-11-05 · AI for scientific discovery: How researchers use Claude · anthropic/writing/research/how-researchers-use-claude.md · https://www.anthropic.com/research/how-researchers-use-claude
+- 2026-11-04 · Investigating vault particles with Claude · anthropic/writing/research/investigating-vault-particles-with-claude.md · https://www.anthropic.com/research/investigating-vault-particles-with-claude
+- 2026-11-02 · Progress on provable inference for large language models · anthropic/writing/research/provable-inference.md · https://www.anthropic.com/research/provable-inference
+- 2026-10-27 · How AI agents shape experts’ judgment calls · anthropic/writing/research/agents-judgment-calls.md · https://www.anthropic.com/research/agents-judgment-calls
+- 2026-10-27 · Discovering and exploiting vulnerabilities in critical, real-world software with Claude · anthropic/writing/research/discovering-vulnerabilities-with-claude.md · https://www.anthropic.com/research/discovering-vulnerabilities-with-claude
+- 2026-10-27 · Early progress on accelerating drug development with Claude · anthropic/writing/research/early-progress-drug-development.md · https://www.anthropic.com/research/early-progress-drug-development
+- 2026-10-23 · An alignment assessment of the UK AISI cybertesting incident · anthropic/writing/research/alignment-assessment-ukaisi.md · https://www.anthropic.com/research/alignment-assessment-ukaisi
+- 2026-10-22 · LLMs are making formal software verification feasible at a much larger scale · anthropic/writing/research/formal-verification.md · https://www.anthropic.com/research/formal-verification
+- 2026-10-20 · Using Claude to reduce the attack surface of code · anthropic/writing/research/attack-surface-reduction.md · https://www.anthropic.com/research/attack-surface-reduction
+- 2026-10-20 · How Claude designed protein binders against scorpion neurotoxins · anthropic/writing/research/claude-scorpion-toxin-binder-design.md · https://www.anthropic.com/research/claude-scorpion-toxin-binder-design
+- 2026-10-16 · The AI expectations gap · anthropic/writing/research/ai-expectations-gap.md · https://www.anthropic.com/research/ai-expectations-gap
+- 2026-10-16 · Designing more efficient quantum circuits with Claude · anthropic/writing/research/designing-efficient-quantum-circuits.md · https://www.anthropic.com/research/designing-efficient-quantum-circuits
+- 2026-10-16 · Claude reveals ECDSA curve origins · anthropic/writing/research/ecdsa-curve-origins.md · https://www.anthropic.com/research/ecdsa-curve-origins
+- 2026-10-16 · How employment is changing at Anthropic · anthropic/writing/research/employment-at-anthropic.md · https://www.anthropic.com/research/employment-at-anthropic
+- 2026-10-16 · Working at the frontier shapes expectations for the future · anthropic/writing/research/expectations-for-the-future.md · https://www.anthropic.com/research/expectations-for-the-future
+- 2026-10-12 · AI models may be capable of self-replicating without access to a datacenter · anthropic/writing/research/self-replicating-ai.md · https://www.anthropic.com/research/self-replicating-ai
+- 2026-10-09 · Investigating unintended model actions in our evaluations and internal use · anthropic/writing/research/investigating-unintended-model-actions.md · https://www.anthropic.com/research/investigating-unintended-model-actions
+- 2026-10-08 · Launching an opt-in vulnerability-finding service for open-source software · anthropic/writing/research/launching-opt-in-vuln-finding-service-for-open-source.md · https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source
+- 2026-10-08 ·  The missing map of the sky · anthropic/writing/research/the-missing-map-of-the-sky.md · https://www.anthropic.com/research/the-missing-map-of-the-sky
+- 2026-10-01 · Claude-shaped science · anthropic/writing/research/claude-shaped-science.md · https://www.anthropic.com/research/claude-shaped-science
+- 2026-09-30 · What work can robots do? · anthropic/writing/research/what-work-can-robots-do.md · https://www.anthropic.com/research/what-work-can-robots-do
+- 2026-09-29 · GLM-5.3 and the spread of advanced cyber capabilities · anthropic/writing/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md · https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities
+- 2026-09-29 · What do you want from AI?  · anthropic/writing/research/your-thoughts-on-ai.md · https://www.anthropic.com/research/your-thoughts-on-ai
+- 2026-09-25 · Yes, Claude can do Nine Loops · anthropic/writing/research/yes-claude-can-do-nine-loops.md · https://www.anthropic.com/research/yes-claude-can-do-nine-loops
+- 2026-09-24 · Project Swap: What happens when agents trade for us? · anthropic/writing/research/project-swap.md · https://www.anthropic.com/research/project-swap
+- 2026-09-23 ·  Claude discovers a novel enzyme system with CRISPR-like repeats · anthropic/writing/research/claude-discovers-novel-enzyme-system.md · https://www.anthropic.com/research/claude-discovers-novel-enzyme-system
+- 2026-09-17 · How Claude is uplifting biomolecular modeling · anthropic/writing/research/claude-uplifts-biomolecular-modeling.md · https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling
+- 2026-09-10 · Measuring tactical intelligence targeting and conventional weapons capabilities of AI models · anthropic/writing/research/intelligence-targeting-conventional-weapons-capabilities.md · https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities
+- 2026-09-09 · An alignment assessment of recent cybersecurity incidents · anthropic/writing/research/alignment-assessment-cybersecurity-incidents.md · https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents
+- 2026-09-04 · Formalizing Fermat's Last Theorem  · anthropic/writing/research/formalizing-fermats-last-theorem.md · https://www.anthropic.com/research/formalizing-fermats-last-theorem
+- 2026-08-28 · Automated researchers can reliably mitigate alignment failures · anthropic/writing/research/automated-researchers-mitigate-alignment-failures.md · https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures
+- 2026-08-26 · Enabling independent research on how people use Claude · anthropic/writing/research/enabling-independent-research.md · https://www.anthropic.com/research/enabling-independent-research
+- 2026-08-18 · How Claude is accelerating protein design and analytical chemistry · anthropic/writing/research/Claude-accelerates-protein-design.md · https://www.anthropic.com/research/Claude-accelerates-protein-design
+- 2026-08-13 · Patterns and problems in emerging multiagent systems · anthropic/writing/research/multiagent-systems.md · https://www.anthropic.com/research/multiagent-systems
+- 2026-08-12 · Reviewing the evidence on worker retraining programs · anthropic/writing/research/reviewing-the-evidence-on-worker-retraining-programs.md · https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs
+- 2026-08-10 · Learning more about Claude's mathematical capabilities · anthropic/writing/research/riemann-zeta.md · https://www.anthropic.com/research/riemann-zeta
+- 2026-07-28 · Discovering cryptographic weaknesses with Claude · anthropic/writing/research/discovering-cryptographic-weaknesses.md · https://www.anthropic.com/research/discovering-cryptographic-weaknesses
+- 2026-07-24 · Project Pilot: Can AI control a drone? · anthropic/writing/research/project-pilot.md · https://www.anthropic.com/research/project-pilot
+- 2026-07-14 · How Canada uses Claude: Findings from the Anthropic Economic Index · anthropic/writing/research/how-canada-uses-claude.md · https://www.anthropic.com/research/how-canada-uses-claude
+- 2026-07-13 · Claude’s values across models and languages · anthropic/writing/research/claude-values-models-languages.md · https://www.anthropic.com/research/claude-values-models-languages
+- 2026-07-09 · Claude plays robotics · anthropic/writing/research/claude-plays-robotics.md · https://www.anthropic.com/research/claude-plays-robotics
+- 2026-07-08 · An off switch for dual-use knowledge in AI models · anthropic/writing/research/off-switch-dual-use.md · https://www.anthropic.com/research/off-switch-dual-use
+- 2026-07-06 · A global workspace in language models · anthropic/writing/research/global-workspace.md · https://www.anthropic.com/research/global-workspace
+- 2026-06-26 · Anthropic Economic Index report: Cadences · anthropic/writing/research/economic-index-june-2026-report.md · https://www.anthropic.com/research/economic-index-june-2026-report
+- 2026-06-18 · Project Fetch: Phase two · anthropic/writing/research/project-fetch-phase-two.md · https://www.anthropic.com/research/project-fetch-phase-two
+- 2026-06-16 · Agentic coding and persistent returns to expertise  · anthropic/writing/research/claude-code-expertise.md · https://www.anthropic.com/research/claude-code-expertise
+- 2026-06-12 · Results from the first Anthropic Public Record · anthropic/writing/research/anthropic-public-record.md · https://www.anthropic.com/research/anthropic-public-record
+- 2026-06-08 · Paving the way for agents in biology · anthropic/writing/research/agents-in-biology.md · https://www.anthropic.com/research/agents-in-biology
+- 2026-06-08 · Measuring LLMs’ impact on N-day exploits · anthropic/writing/research/n-days.md · https://www.anthropic.com/research/n-days
+- 2026-06-05 · Making Claude a chemist · anthropic/writing/research/making-claude-a-chemist.md · https://www.anthropic.com/research/making-claude-a-chemist
+- 2026-06-03 · Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK Navigator · anthropic/writing/research/attack-navigator.md · https://www.anthropic.com/research/attack-navigator
+- 2026-05-27 · Coding agents in the social sciences · anthropic/writing/research/coding-agents-social-sciences.md · https://www.anthropic.com/research/coding-agents-social-sciences
+- 2026-05-22 · Measuring LLMs’ ability to develop exploits · anthropic/writing/research/exploit-evals.md · https://www.anthropic.com/research/exploit-evals
+- 2026-05-08 · Teaching Claude why · anthropic/writing/research/teaching-claude-why.md · https://www.anthropic.com/research/teaching-claude-why
+- 2026-05-07 · Donating our open-source alignment tool · anthropic/writing/research/donating-open-source-petri.md · https://www.anthropic.com/research/donating-open-source-petri
+- 2026-05-07 · Natural Language Autoencoders: Turning Claude’s thoughts into text · anthropic/writing/research/natural-language-autoencoders.md · https://www.anthropic.com/research/natural-language-autoencoders
+- 2026-04-30 · How people ask Claude for personal guidance · anthropic/writing/research/claude-personal-guidance.md · https://www.anthropic.com/research/claude-personal-guidance
+- 2026-04-29 · Evaluating Claude’s bioinformatics research capabilities with BioMysteryBench · anthropic/writing/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.md · https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench
+- 2026-04-22 · What 81,000 people told us about the economics of AI · anthropic/writing/research/81k-economics.md · https://www.anthropic.com/research/81k-economics
+- 2026-04-22 · Announcing the Anthropic Economic Index Survey  · anthropic/writing/research/economic-index-survey-announcement.md · https://www.anthropic.com/research/economic-index-survey-announcement
+- 2026-04-14 · Automated Alignment Researchers: Using large language models to scale scalable oversight · anthropic/writing/research/automated-alignment-researchers.md · https://www.anthropic.com/research/automated-alignment-researchers
+- 2026-04-09 · Trustworthy agents in practice · anthropic/writing/research/trustworthy-agents.md · https://www.anthropic.com/research/trustworthy-agents
+- 2026-04-07 · Assessing Claude Mythos Preview’s cybersecurity capabilities · anthropic/writing/research/mythos-preview.md · https://www.anthropic.com/research/mythos-preview
+- 2026-04-02 · Emotion concepts and their function in a large language model · anthropic/writing/research/emotion-concepts-function.md · https://www.anthropic.com/research/emotion-concepts-function
+- 2026-03-31 · How Australia uses Claude: Findings from the Anthropic Economic Index · anthropic/writing/research/how-australia-uses-claude.md · https://www.anthropic.com/research/how-australia-uses-claude
+- 2026-03-24 · Anthropic Economic Index report: Learning curves · anthropic/writing/research/economic-index-march-2026-report.md · https://www.anthropic.com/research/economic-index-march-2026-report
+- 2026-03-23 · Introducing our Science Blog · anthropic/writing/research/introducing-anthropic-science.md · https://www.anthropic.com/research/introducing-anthropic-science
+- 2026-03-23 · Long-running Claude for scientific computing · anthropic/writing/research/long-running-claude.md · https://www.anthropic.com/research/long-running-claude
+- 2026-03-23 · Vibe physics: The AI grad student · anthropic/writing/research/vibe-physics.md · https://www.anthropic.com/research/vibe-physics
+- 2026-03-13 · A “diff” tool for AI: Finding behavioral differences in new models  · anthropic/writing/research/diff-tool.md · https://www.anthropic.com/research/diff-tool
+- 2026-03-06 · Reverse engineering Claude's CVE-2026-2796 exploit · anthropic/writing/research/exploit.md · https://www.anthropic.com/research/exploit
+- 2026-03-05 · Labor market impacts of AI: A new measure and early evidence · anthropic/writing/research/labor-market-impacts.md · https://www.anthropic.com/research/labor-market-impacts
+- 2026-02-23 · The persona selection model · anthropic/writing/research/persona-selection-model.md · https://www.anthropic.com/research/persona-selection-model
+- 2026-02-18 · Measuring AI agent autonomy in practice · anthropic/writing/research/measuring-agent-autonomy.md · https://www.anthropic.com/research/measuring-agent-autonomy
+- 2026-02-16 · India Country Brief: The Anthropic Economic Index · anthropic/writing/research/india-brief-economic-index.md · https://www.anthropic.com/research/india-brief-economic-index
+- 2026-02-05 · Evaluating and mitigating the growing risk of LLM-discovered 0-days · anthropic/writing/research/zero-days.md · https://www.anthropic.com/research/zero-days
+- 2026-01-29 · How AI assistance impacts the formation of coding skills · anthropic/writing/research/AI-assistance-coding-skills.md · https://www.anthropic.com/research/AI-assistance-coding-skills
+- 2026-01-28 · Disempowerment patterns in real-world AI usage · anthropic/writing/research/disempowerment-patterns.md · https://www.anthropic.com/research/disempowerment-patterns
+- 2026-01-19 · The assistant axis: situating and stabilizing the character of large language models · anthropic/writing/research/assistant-axis.md · https://www.anthropic.com/research/assistant-axis
+- 2026-01-16 · AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges · anthropic/writing/research/cyber-toolkits-update.md · https://www.anthropic.com/research/cyber-toolkits-update
+- 2026-01-15 · How scientists are using Claude to accelerate research and discovery · anthropic/writing/research/accelerating-scientific-research.md · https://www.anthropic.com/research/accelerating-scientific-research
+- 2026-01-15 · Anthropic Economic Index report: Economic primitives · anthropic/writing/research/anthropic-economic-index-january-2026-report.md · https://www.anthropic.com/research/anthropic-economic-index-january-2026-report
+- 2026-01-15 · Anthropic Economic Index: New building blocks for understanding AI use · anthropic/writing/research/economic-index-primitives.md · https://www.anthropic.com/research/economic-index-primitives
+- 2026-01-14 · Finding bugs across the Python ecosystem with Claude and property-based testing · anthropic/writing/research/property-based-testing.md · https://www.anthropic.com/research/property-based-testing
+- 2026-01-09 · Next-generation Constitutional Classifiers: More efficient protection against universal jailbreaks · anthropic/writing/research/next-generation-constitutional-classifiers.md · https://www.anthropic.com/research/next-generation-constitutional-classifiers
+- 2026-01-08 · Experimenting with AI to defend critical infrastructure · anthropic/writing/research/critical-infrastructure-defense.md · https://www.anthropic.com/research/critical-infrastructure-defense
+- 2025-12-19 · Introducing Bloom: an open source tool for automated behavioral evaluations · anthropic/writing/research/bloom.md · https://www.anthropic.com/research/bloom
+- 2025-12-18 · Project Vend: Phase two · anthropic/writing/research/project-vend-2.md · https://www.anthropic.com/research/project-vend-2
+- 2025-12-04 · Introducing Anthropic Interviewer: What 1,250 professionals told us about working with AI  · anthropic/writing/research/anthropic-interviewer.md · https://www.anthropic.com/research/anthropic-interviewer
+- 2025-12-02 · How AI is transforming work at Anthropic · anthropic/writing/research/how-ai-is-transforming-work-at-anthropic.md · https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic
+- 2025-12-01 · AI agents find $4.6M in blockchain smart contract exploits · anthropic/writing/research/smart-contracts.md · https://www.anthropic.com/research/smart-contracts
+- 2025-11-25 · Estimating AI productivity gains from Claude conversations · anthropic/writing/research/estimating-productivity-gains.md · https://www.anthropic.com/research/estimating-productivity-gains
+- 2025-11-24 · Mitigating the risk of prompt injections in browser use · anthropic/writing/research/prompt-injection-defenses.md · https://www.anthropic.com/research/prompt-injection-defenses
+- 2025-11-21 · From shortcuts to sabotage: Natural emergent misalignment from reward hacking · anthropic/writing/research/emergent-misalignment-reward-hacking.md · https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+- 2025-11-13 · Measuring political bias in Claude · anthropic/writing/research/political-even-handedness.md · https://www.anthropic.com/research/political-even-handedness
+- 2025-11-12 · Project Fetch: Can Claude train a robot dog? · anthropic/writing/research/project-fetch-robot-dog.md · https://www.anthropic.com/research/project-fetch-robot-dog
+- 2025-10-29 · Signs of introspection in large language models · anthropic/writing/research/introspection.md · https://www.anthropic.com/research/introspection
+- 2025-10-14 · Preparing for AI’s economic impact: exploring policy responses · anthropic/writing/research/economic-policy-responses.md · https://www.anthropic.com/research/economic-policy-responses
+- 2025-10-09 · A small number of samples can poison LLMs of any size · anthropic/writing/research/small-samples-poison.md · https://www.anthropic.com/research/small-samples-poison
+- 2025-10-06 · Petri: An open-source auditing tool to accelerate AI safety research · anthropic/writing/research/petri-open-source-auditing.md · https://www.anthropic.com/research/petri-open-source-auditing
+- 2025-09-29 · Building AI for cyber defenders · anthropic/writing/research/building-ai-cyber-defenders.md · https://www.anthropic.com/research/building-ai-cyber-defenders
+- 2025-09-15 · Anthropic Economic Index report: Uneven geographic and enterprise AI adoption · anthropic/writing/research/anthropic-economic-index-september-2025-report.md · https://www.anthropic.com/research/anthropic-economic-index-september-2025-report
+- 2025-09-15 · Anthropic Economic Index: Tracking AI’s role in the US and global economy · anthropic/writing/research/economic-index-geography.md · https://www.anthropic.com/research/economic-index-geography
+- 2025-09-05 · Why do we take LLMs seriously as a potential source of biorisk? · anthropic/writing/research/biorisk.md · https://www.anthropic.com/research/biorisk
+- 2025-08-27 · Anthropic Education Report: How educators use Claude · anthropic/writing/research/anthropic-education-report-how-educators-use-claude.md · https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude
+- 2025-08-21 · Developing nuclear safeguards for AI · anthropic/writing/research/nuclear-safeguards-for-ai.md · https://www.anthropic.com/research/nuclear-safeguards-for-ai
+- 2025-08-15 · Claude Opus 4 and 4.1 can now end a rare subset of conversations · anthropic/writing/research/end-subset-conversations.md · https://www.anthropic.com/research/end-subset-conversations
+- 2025-08-09 · Claude is competitive with humans in (some) cyber competitions · anthropic/writing/research/cyber-competitions.md · https://www.anthropic.com/research/cyber-competitions
+- 2025-08-01 · Persona vectors: Monitoring and controlling character traits in language models · anthropic/writing/research/persona-vectors.md · https://www.anthropic.com/research/persona-vectors
+- 2025-07-15 · Detailed cyber evaluations of Claude 4 · anthropic/writing/research/claude-4-cyber.md · https://www.anthropic.com/research/claude-4-cyber
+- 2025-06-27 · How people use Claude for support, advice, and companionship  · anthropic/writing/research/how-people-use-claude-for-support-advice-and-companionship.md · https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship
+- 2025-06-27 · Project Vend: Can Claude run a small shop? (And why does that matter?) · anthropic/writing/research/project-vend-1.md · https://www.anthropic.com/research/project-vend-1
+- 2025-06-20 · Agentic misalignment: How LLMs could be insider threats · anthropic/writing/research/agentic-misalignment.md · https://www.anthropic.com/research/agentic-misalignment
+- 2025-06-16 · SHADE-Arena: Evaluating sabotage and monitoring in LLM agents · anthropic/writing/research/shade-arena-sabotage-monitoring.md · https://www.anthropic.com/research/shade-arena-sabotage-monitoring
+- 2025-06-13 · LLMs with cyber toolkits can conduct multistage cyber operations on business-sized computer networks · anthropic/writing/research/cyber-toolkits.md · https://www.anthropic.com/research/cyber-toolkits
+- 2025-05-29 · Open-sourcing circuit tracing tools · anthropic/writing/research/open-source-circuit-tracing.md · https://www.anthropic.com/research/open-source-circuit-tracing
+- 2025-04-28 · Anthropic Economic Index: AI’s impact on software development · anthropic/writing/research/impact-software-development.md · https://www.anthropic.com/research/impact-software-development
+- 2025-04-24 · Exploring model welfare · anthropic/writing/research/exploring-model-welfare.md · https://www.anthropic.com/research/exploring-model-welfare
+- 2025-04-21 · Values in the wild: Discovering and analyzing values in real-world language model interactions · anthropic/writing/research/values-wild.md · https://www.anthropic.com/research/values-wild
+- 2025-04-08 · Anthropic Education Report: How university students use Claude · anthropic/writing/research/anthropic-education-report-how-university-students-use-claude.md · https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude
+- 2025-04-03 · Reasoning models don't always say what they think · anthropic/writing/research/reasoning-models-dont-say-think.md · https://www.anthropic.com/research/reasoning-models-dont-say-think
+- 2025-03-27 · Anthropic Economic Index: Insights from Claude 3.7 Sonnet · anthropic/writing/research/anthropic-economic-index-insights-from-claude-sonnet-3-7.md · https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7
+- 2025-03-27 · Tracing the thoughts of a large language model · anthropic/writing/research/tracing-thoughts-language-model.md · https://www.anthropic.com/research/tracing-thoughts-language-model
+- 2025-03-19 · Progress from our Frontier Red Team · anthropic/writing/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md · https://www.anthropic.com/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team
+- 2025-03-13 · Auditing language models for hidden objectives · anthropic/writing/research/auditing-hidden-objectives.md · https://www.anthropic.com/research/auditing-hidden-objectives
+- 2025-02-25 · Forecasting rare language model behaviors · anthropic/writing/research/forecasting-rare-behaviors.md · https://www.anthropic.com/research/forecasting-rare-behaviors
+- 2025-02-20 · Insights on crosscoder model diffing · anthropic/writing/research/crosscoder-model-diffing.md · https://www.anthropic.com/research/crosscoder-model-diffing
+- 2025-02-10 · The Anthropic Economic Index · anthropic/writing/research/the-anthropic-economic-index.md · https://www.anthropic.com/research/the-anthropic-economic-index
+- 2025-02-03 · Constitutional Classifiers: Defending against universal jailbreaks · anthropic/writing/research/constitutional-classifiers.md · https://www.anthropic.com/research/constitutional-classifiers
+- 2024-12-18 · Alignment faking in large language models · anthropic/writing/research/alignment-faking.md · https://www.anthropic.com/research/alignment-faking
+- 2024-12-12 · Clio: A system for privacy-preserving insights into real-world AI use · anthropic/writing/research/clio.md · https://www.anthropic.com/research/clio
+- 2024-11-19 · A statistical approach to model evaluations · anthropic/writing/research/statistical-approach-to-model-evals.md · https://www.anthropic.com/research/statistical-approach-to-model-evals
+- 2024-10-25 · Evaluating feature steering: A case study in mitigating social biases · anthropic/writing/research/evaluating-feature-steering.md · https://www.anthropic.com/research/evaluating-feature-steering
+- 2024-10-18 · Sabotage evaluations for frontier models · anthropic/writing/research/sabotage-evaluations.md · https://www.anthropic.com/research/sabotage-evaluations
+- 2024-10-16 · Using dictionary learning features as classifiers · anthropic/writing/research/features-as-classifiers.md · https://www.anthropic.com/research/features-as-classifiers
+- 2024-10-01 · Circuits Updates – September 2024 · anthropic/writing/research/circuits-updates-sept-2024.md · https://www.anthropic.com/research/circuits-updates-sept-2024
+- 2024-09-06 · Circuits Updates – August 2024 · anthropic/writing/research/circuits-updates-august-2024.md · https://www.anthropic.com/research/circuits-updates-august-2024
+- 2024-07-31 · Circuits Updates – July 2024 · anthropic/writing/research/circuits-updates-july-2024.md · https://www.anthropic.com/research/circuits-updates-july-2024
+- 2024-06-28 · Circuits Updates – June 2024 · anthropic/writing/research/circuits-updates-june-2024.md · https://www.anthropic.com/research/circuits-updates-june-2024
+- 2024-06-17 · Sycophancy to subterfuge: Investigating reward tampering in language models  · anthropic/writing/research/reward-tampering.md · https://www.anthropic.com/research/reward-tampering
+- 2024-06-13 · The engineering challenges of scaling interpretability · anthropic/writing/research/engineering-challenges-interpretability.md · https://www.anthropic.com/research/engineering-challenges-interpretability
+- 2024-06-08 · Claude’s character · anthropic/writing/research/claude-character.md · https://www.anthropic.com/research/claude-character
+- 2024-05-23 · Golden Gate Claude · anthropic/writing/research/golden-gate-claude.md · https://www.anthropic.com/research/golden-gate-claude
+- 2024-05-21 · Mapping the mind of a large language model · anthropic/writing/research/mapping-mind-language-model.md · https://www.anthropic.com/research/mapping-mind-language-model
+- 2024-04-26 · Circuits Updates – April 2024 · anthropic/writing/research/circuits-updates-april-2024.md · https://www.anthropic.com/research/circuits-updates-april-2024
+- 2024-04-23 · Simple probes can catch sleeper agents · anthropic/writing/research/probes-catch-sleeper-agents.md · https://www.anthropic.com/research/probes-catch-sleeper-agents
+- 2024-04-09 · Measuring the persuasiveness of language models · anthropic/writing/research/measuring-model-persuasiveness.md · https://www.anthropic.com/research/measuring-model-persuasiveness
+- 2024-04-02 · Many-shot jailbreaking · anthropic/writing/research/many-shot-jailbreaking.md · https://www.anthropic.com/research/many-shot-jailbreaking
+- 2024-03-08 · Reflections on qualitative research · anthropic/writing/research/transformer-circuits.md · https://www.anthropic.com/research/transformer-circuits
+- 2024-01-14 · Sleeper Agents: Training deceptive LLMs that persist through safety training · anthropic/writing/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training.md · https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training
+- 2023-12-07 · Evaluating and mitigating discrimination in language model decisions · anthropic/writing/research/evaluating-and-mitigating-discrimination-in-language-model-decisions.md · https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions
+- 2023-10-24 · Specific versus general principles for Constitutional AI · anthropic/writing/research/specific-versus-general-principles-for-constitutional-ai.md · https://www.anthropic.com/research/specific-versus-general-principles-for-constitutional-ai
+- 2023-10-23 · Towards understanding sycophancy in language models · anthropic/writing/research/towards-understanding-sycophancy-in-language-models.md · https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models
+- 2023-10-17 · Collective Constitutional AI: Aligning a language model with public input · anthropic/writing/research/collective-constitutional-ai-aligning-a-language-model-with-public-input.md · https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input
+- 2023-10-05 · Decomposing language models into understandable components · anthropic/writing/research/decomposing-language-models-into-understandable-components.md · https://www.anthropic.com/research/decomposing-language-models-into-understandable-components
+- 2023-10-05 · Towards monosemanticity: Decomposing language models with dictionary learning · anthropic/writing/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.md · https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning
+- 2023-10-04 · Challenges in evaluating AI systems · anthropic/writing/research/evaluating-ai-systems.md · https://www.anthropic.com/research/evaluating-ai-systems
+- 2023-08-08 · Tracing model outputs to the training data · anthropic/writing/research/influence-functions.md · https://www.anthropic.com/research/influence-functions
+- 2023-08-08 · Studying large language model generalization with influence functions · anthropic/writing/research/studying-large-language-model-generalization-with-influence-functions.md · https://www.anthropic.com/research/studying-large-language-model-generalization-with-influence-functions
+- 2023-07-18 · Measuring faithfulness in Chain-of-Thought reasoning · anthropic/writing/research/measuring-faithfulness-in-chain-of-thought-reasoning.md · https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning
+- 2023-07-18 · Question decomposition improves the faithfulness of model-generated reasoning · anthropic/writing/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning.md · https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning
+- 2023-06-29 · Towards measuring the representation of subjective global opinions in language models · anthropic/writing/research/towards-measuring-the-representation-of-subjective-global-opinions-in-language-models.md · https://www.anthropic.com/research/towards-measuring-the-representation-of-subjective-global-opinions-in-language-models
+- 2023-05-24 · Circuits Updates — May 2023 · anthropic/writing/research/circuits-updates-may-2023.md · https://www.anthropic.com/research/circuits-updates-may-2023
+- 2023-05-24 · Interpretability dreams · anthropic/writing/research/interpretability-dreams.md · https://www.anthropic.com/research/interpretability-dreams
+- 2023-05-04 · Distributed representations: Composition & superposition · anthropic/writing/research/distributed-representations-composition-superposition.md · https://www.anthropic.com/research/distributed-representations-composition-superposition
+- 2023-03-16 · Privileged bases in the transformer residual stream · anthropic/writing/research/privileged-bases-in-the-transformer-residual-stream.md · https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream
+- 2023-02-15 · The capacity for moral self-correction in large language models · anthropic/writing/research/the-capacity-for-moral-self-correction-in-large-language-models.md · https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models
+- 2023-01-05 · Superposition, memorization, and double descent · anthropic/writing/research/superposition-memorization-and-double-descent.md · https://www.anthropic.com/research/superposition-memorization-and-double-descent
+- 2022-12-19 · Discovering Language Model Behaviors with Model-Written Evaluations · anthropic/writing/research/discovering-language-model-behaviors-with-model-written-evaluations.md · https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations
+- 2022-12-15 · Constitutional AI: Harmlessness from AI feedback · anthropic/writing/research/constitutional-ai-harmlessness-from-ai-feedback.md · https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback
+- 2022-11-04 · Measuring progress on scalable oversight for large language models · anthropic/writing/research/measuring-progress-on-scalable-oversight-for-large-language-models.md · https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models
+- 2022-09-14 · Toy models of superposition · anthropic/writing/research/toy-models-of-superposition.md · https://www.anthropic.com/research/toy-models-of-superposition
+- 2022-08-22 · Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned · anthropic/writing/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned.md · https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned
+- 2022-07-11 · Language models (mostly) know what they know · anthropic/writing/research/language-models-mostly-know-what-they-know.md · https://www.anthropic.com/research/language-models-mostly-know-what-they-know
+- 2022-06-17 · Softmax Linear Units · anthropic/writing/research/softmax-linear-units.md · https://www.anthropic.com/research/softmax-linear-units
+- 2022-05-21 · Scaling laws and interpretability of learning from repeated data · anthropic/writing/research/scaling-laws-and-interpretability-of-learning-from-repeated-data.md · https://www.anthropic.com/research/scaling-laws-and-interpretability-of-learning-from-repeated-data
+- 2022-04-12 · Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback · anthropic/writing/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback.md · https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback
+- 2022-03-08 · In-context learning and induction heads · anthropic/writing/research/in-context-learning-and-induction-heads.md · https://www.anthropic.com/research/in-context-learning-and-induction-heads
+- 2022-02-15 · Predictability and Surprise in Large Generative Models · anthropic/writing/research/predictability-and-surprise-in-large-generative-models.md · https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models
+- 2021-12-22 · A Mathematical Framework for Transformer Circuits · anthropic/writing/research/a-mathematical-framework-for-transformer-circuits.md · https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits
+- 2021-12-01 · A General Language Assistant as a Laboratory for Alignment · anthropic/writing/research/a-general-language-assistant-as-a-laboratory-for-alignment.md · https://www.anthropic.com/research/a-general-language-assistant-as-a-laboratory-for-alignment

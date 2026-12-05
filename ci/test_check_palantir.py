@@ -420,9 +420,32 @@ class Passing(Base):
                      " what Palantir said or plans", "Give the date of any change",
                      "say which older passage it supersedes", "is out of date",
                      "When two passages disagree, cite both and say which is current and why",
-                     "Say \"not in the corpus\" only after", "Never cite palantir/index/, palantir/maps/,"
-                     " palantir/raw/", "synthesized"):
+                     "say \"not in the corpus\" only after", "Never cite palantir/index/, palantir/maps/,"
+                     " palantir/raw/", "synthesized", "Run tools/find.py first", "read its indented notes",
+                     "`announced:` dates the changes to the page: give that date",
+                     "name that older statement and say it is out of date", "`conflict`: the passages disagree:"
+                     " cite both, and say which is current and why", "never cite a line past it",
+                     "When a talk or a writing says more than the docs, say which class says it",
+                     "Then run the search", "the line count of its file", "A registry block first names",
+                     "Write every answer in this form: the five parts, numbered, in this order",
+                     "says \"none found\"", "go through the `answer checklist:` that ends the output of tools/find.py",
+                     "an `answer checklist:` ends the output: meet each of its lines"):
             self.assertIn(rule, flat)
+        form = [line for line in lines if re.match(r"[1-5]\. (Answer|Out of date|Qualifiers|Sources|Not in the corpus):",
+                                                     line)]
+        self.assertEqual([line.split(":", 1)[0] for line in form],
+                         ["1. Answer", "2. Out of date", "3. Qualifiers", "4. Sources", "5. Not in the corpus"])
+        for part, words in zip(form, (("current value", "date it became current"),
+                                      ("what it says", "`path:a-b`", "its date", "why it is superseded"),
+                                      ("scope", "exceptions", "kind of limit", "second half", "\"only\"", "\"except\"",
+                                       "\"not\""),
+                                      ("class of each claim", "announcement", "release note", "community",
+                                       "only a talk or a writing makes, also what the documentation says on it"),
+                                      ("what was searched for", "not found"))):
+            for w in words:
+                self.assertIn(w, part)
+        self.assertLess(lines.index(form[0]), lines.index("## Search"))
+        self.assertGreater(lines.index(form[0]), lines.index("## How to answer"))
         search = start.split("```\n", 1)[1].split("```", 1)[0]
         self.assertTrue(search.startswith("python3 -I -B tools/find.py <words...>"), search)
         self.assertNotIn("rg ", search)

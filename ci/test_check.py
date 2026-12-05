@@ -34,9 +34,8 @@ class CheckTest(unittest.TestCase):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\n", encoding="utf-8")
         (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n", encoding="utf-8")
         (self.root / "ci").mkdir()
-        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.root / "ci" / "check_palantir.py")
-        shutil.copy2(ROOT / "ci" / "check_official.py", self.root / "ci" / "check_official.py")
-        shutil.copy2(ROOT / "ci" / "check_youtube.py", self.root / "ci" / "check_youtube.py")
+        for name in ("check_palantir.py", "check_anthropic.py", "check_official.py", "check_youtube.py"):
+            shutil.copy2(ROOT / "ci" / name, self.root / "ci" / name)
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
             encoding="utf-8")
@@ -47,6 +46,7 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(out.strip().splitlines()[-1], "check: ok")
         self.assertIn("palantir: no root", out)
+        self.assertIn("anthropic: no root", out)
         self.assertIn("official: no root", out)
         self.assertIn("youtube: no root", out)
 
@@ -78,6 +78,35 @@ class CheckTest(unittest.TestCase):
         code, out = run(self.root)
         self.assertNotEqual(code, 0)
         self.assertIn("route_out_of_range@ROUTES.md:1 palantir/b.md:1-3", out)
+
+    def test_route_into_anthropic(self):
+        (self.root / "anthropic").mkdir()
+        (self.root / "anthropic" / "b.md").write_text("one\ntwo\n", encoding="utf-8")
+        (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n- R: anthropic/b.md:1-2; :2\n",
+                                             encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertEqual(code, 0, out)
+        self.assertIn("routes: 3 ranges, 0 errors", out)
+        (self.root / "ROUTES.md").write_text("- R: anthropic/b.md:1-2; :3\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("route_out_of_range@ROUTES.md:1 anthropic/b.md:3-3", out)
+
+    def test_order_palantir_anthropic_official(self):
+        (self.root / "anthropic" / "index").mkdir(parents=True)
+        (self.root / "anthropic" / "index" / "manifest.jsonl").write_text("", encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("index_file_missing@anthropic/README.md", out)
+        self.assertLess(out.index("palantir: no root"), out.index("anthropic: 1 files, 0 routes,"))
+        self.assertNotIn("official:", out)
+        self.assertNotIn("test ran", out)
 
     def test_palantir_root_refused(self):
         (self.root / "palantir" / "index").mkdir(parents=True)
