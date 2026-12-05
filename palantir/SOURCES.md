@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 2041 | 3331 |
+| `docs/foundry` | 2412 | 3331 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -2866,381 +2866,381 @@ Hierarchical catalog of documentation pages and other official publications.
 | Security | palantir/docs/foundry/palantir-mcp/security.md | https://www.palantir.com/docs/foundry/palantir-mcp/security/ |
 | Tool search | palantir/docs/foundry/palantir-mcp/tool-search.md | https://www.palantir.com/docs/foundry/palantir-mcp/tool-search/ |
 
-#### foundry/pb-functions-expression (0/371 copied)
+#### foundry/pb-functions-expression (371/371 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Convert geocentric coordinates to WGS 84 geodesic coordinates | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/GeocentricToGeodesicV1/ |
-| Convert to hexadecimal | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/HexV1/ |
-| Convert from hexadecimal to string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/UnhexToStringV1/ |
-| Convert from hexadecimal | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/UnhexV1/ |
-| Absolute value | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/absV1/ |
-| Add or update map | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/addOrUpdateMapEntryV1/ |
-| Add or update struct field | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/addOrUpdateStructFieldV1/ |
-| Add numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/addV2/ |
-| All array elements satisfy | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/allArrayElementsSatisfyV1/ |
-| All of | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/allOfV2/ |
-| And | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/andV1/ |
-| Any array element satisfy | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/anyArrayElementSatisfyV1/ |
-| Any of | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/anyOfV2/ |
-| Approximate median | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/approxMedianV1/ |
-| Approximate percentile | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/approximatePercentileV1/ |
-| Arccos | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arccosV1/ |
-| Arccosh | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arccoshV1/ |
-| Arcsin | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arcsinV1/ |
-| Arcsinh | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arcsinhV1/ |
-| Arctan2 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arctan2V1/ |
-| Arctan | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arctanV1/ |
-| Arctanh | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arctanhV1/ |
-| Area | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/areaV1/ |
-| Array add | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayAddV1/ |
-| Array concat | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayConcatV1/ |
-| Array contains null | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayContainsNullV1/ |
-| Array contains | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayContainsV1/ |
-| Array difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayDifferenceV1/ |
-| Array distinct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayDistinctV1/ |
-| Array element | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayElementV1/ |
-| Array flatten | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayFlattenV2/ |
-| Array intersect | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayIntersectV1/ |
-| Join array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayJoinV1/ |
-| Array maximum | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayMaxV1/ |
-| Array minimum | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayMinV1/ |
-| Partition array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayPartitionV1/ |
-| Array position | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayPositionV1/ |
-| Array remove | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRemoveV1/ |
-| Array repeat element | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRepeatElementV1/ |
-| Array repeat | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRepeatV1/ |
-| Array reverse | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayReverseV1/ |
-| Slice array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySliceV1/ |
-| Array sort by struct key | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySortByKeyV2/ |
-| Array sort | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySortV1/ |
-| Sum of array elements | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySumV1/ |
-| Array union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayUnionV1/ |
-| Array cartesian product | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysCartesianProductV1/ |
-| Arrays have intersection | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysHaveIntersectionV1/ |
-| Arrays zip | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysZipV1/ |
-| Transcribe audio into text | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/audioTranscriptionV1/ |
-| Base 64 decode to string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/base64DecodeToStringV1/ |
-| Base64 decode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/base64DecodeV1/ |
-| Base64 encode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/base64EncodeV1/ |
-| Convert to binary string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/binaryStringV1/ |
-| Bit count | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitCountV1/ |
-| Bit shift left | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftLeftV1/ |
-| Bit shift right unsigned | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftRightUnsignedV1/ |
-| Bit shift right | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftRightV1/ |
-| Bitwise and | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseAndV1/ |
-| Bitwise not | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseNotV1/ |
-| Bitwise or | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseOrV1/ |
-| Bitwise xor | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseXorV1/ |
-| Case | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/caseV2/ |
-| Cast media schema | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/castMediaSchemaV1/ |
-| Cast | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/castV2/ |
-| Parse classification string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cbacStringToGroupNamesV3/ |
-| Ceil | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/ceilV1/ |
-| Change timestamp time zone | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/changeTimestampTimeZoneV1/ |
-| Chunk string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/chunkStringV1/ |
-| Cipher decrypt | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherDecryptV1/ |
-| Cipher encrypt | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherEncryptV1/ |
-| Cipher hash | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherHashV1/ |
-| Clean string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cleanStringV1/ |
-| Collect array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/collectArrayV1/ |
-| Collect distinct array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/collectDistinctArrayV1/ |
-| Compact a set of H3 indices | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/compactH3SetV1/ |
-| Concatenate strings | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/concatStringsV1/ |
-| Construct delegated media Gotham identifier (GID) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/constructDelegatedMediaGidV1/ |
-| Create GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/constructGeoPointV1/ |
-| Create geotemporal series reference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/constructGeotemporalSeriesReferenceV1/ |
-| Convert between angle units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertAngleV1/ |
-| Convert base | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertBaseV1/ |
-| Convert between distance units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertDistanceV1/ |
-| Convert legacy OffsetDateTime | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertLegacyOffsetDateTimeV1/ |
-| Convert between time units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertTimeV1/ |
-| Convert between weight units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertWeightV1/ |
-| Cosecant | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cosecantV1/ |
-| Cosine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cosineV1/ |
-| Cotangent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cotangentV1/ |
-| Covariance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/covarianceV1/ |
-| Transcribe audio into JSON using CPU | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cpuJsonAudioTranscriptionV1/ |
-| Create array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createArrayV1/ |
-| Create an empty array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createEmptyArrayV1/ |
-| Create ellipse geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoEllipseGeometryV1/ |
-| Create linestring geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoLineStringV1/ |
-| Create GeoPoint from coordinate system | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoPointFromCoordinateSystemV1/ |
-| Create range fan geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoRangeFanGeometryV1/ |
-| Create geodesic line string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeodesicLineStringV1/ |
-| Create simple geometries from ordered rows of GeoPoints | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeometryFromOrderedGeoPointRowsV1/ |
-| Create null value | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createNullValueV1/ |
-| Convert to Ontology GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createOntologyGeopointV1/ |
-| Create time series reference values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createQualifiedTimeSeriesIdV1/ |
-| Create struct column | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createStructV2/ |
-| Cube root | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cubeRootV1/ |
-| Current date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/currentDateV1/ |
-| Current timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/currentTimestampV2/ |
-| Add value to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateAddV2/ |
-| Extract date part | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/datePartV1/ |
-| Date sequence | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateSequenceV1/ |
-| Subtract value from date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateSubV2/ |
-| Format date as string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateToStringV2/ |
-| Truncate date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateTruncateV1/ |
-| Day of week | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dayOfWeekV1/ |
-| Decode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/decodeV1/ |
-| Dense rank | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/denseRankV1/ |
-| Distinct count | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/distinctCountV1/ |
-| Divide numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/divideV1/ |
-| Convert DMS to GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dmsToGeoPointV1/ |
-| Drop struct fields | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dropStructFieldsV1/ |
-| Ends with | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/endsWithV1/ |
-| Epoch milliseconds to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochMillisToDateV1/ |
-| Epoch milliseconds to timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochMillisToTimestampV1/ |
-| Epoch seconds to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochSecondsToDateV1/ |
-| Epoch seconds to timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochSecondsToTimestampV1/ |
-| Equals | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/equalsV1/ |
-| Euler's number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/eulersNumberV1/ |
-| Explode array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeArrayV1/ |
-| Explode array with position | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeArrayWithPositionV2/ |
-| Explode map | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeMapV1/ |
-| Exponential minus one | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/exponentialMinusOneV1/ |
-| Exponential | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/exponentialV1/ |
-| Extract email body | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractEmailBodyV1/ |
-| Extract map keys | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapKeysV1/ |
-| Extract map values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapValuesV1/ |
-| Extract offset from legacy OffsetDateTime | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractOffsetFromLegacyOffsetDateTimeV1/ |
-| Filter array elements | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/filterArrayElementV1/ |
-| First non null value (coalesce) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/firstNonNullV1/ |
-| First | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/firstV1/ |
-| Floor | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/floorV1/ |
-| Format number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/formatNumberV1/ |
-| Format string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/formatStringV1/ |
-| Convert GeoPoint to DMS | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToDmsV1/ |
-| Convert GeoPoint to Geohash | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeohashV1/ |
-| Convert GeoPoint to geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeometryV1/ |
-| Convert GeoPoint to MGRS | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToMgrsV1/ |
-| Decode Geobuf as GeoJSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geobufToGeometryExpressionV1/ |
-| Geometry 3d affine transformation | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometry3dAffineTransformationV1/ |
-| Geometry array line dissolve | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryArrayLineDissolveV1/ |
-| Geometry array (unary) union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryArrayUnionV1/ |
-| Geometry buffer | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryBufferV1/ |
-| Geometry centroid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryCentroidV1/ |
-| Geometry contains | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryContainsV1/ |
-| Get the convex hull of a geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryConvexHullV1/ |
-| Geometry difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryDifferenceV1/ |
-| Get geometry envelope | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryEnvelopeV1/ |
-| Geometry explode to array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryExplodeToArrayV1/ |
-| Filter by geometry type | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryFilterV1/ |
-| Geometry intersection | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryIntersectionV1/ |
-| Geometries have intersection | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryIntersectsV1/ |
-| Geometry length | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryLengthV1/ |
-| Geometry rotate 2d | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryRotate2dV1/ |
-| Geometry set z-coordinate | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometrySetZCoordinateV1/ |
-| Geometry shortest distance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryShortestDistanceV1/ |
-| Geometry standardize | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryStandardizeV1/ |
-| Geometry symmetric difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometrySymmetricDifferenceV1/ |
-| Encode GeoJSON as Geobuf | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryToGeobufExpressionV1/ |
-| Geometry translate expression | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryTranslateV1/ |
-| Geometry union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryUnionV1/ |
-| Extract audio metadata | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getAudioMetadataV1/ |
-| Get bearing from start point to end point | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getBearingV1/ |
-| Extract document metadata | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getDocumentMetadataV1/ |
-| Extract imagery metadata | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getImageryMetadataV1/ |
-| Get MIME type | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getMimeTypeV1/ |
-| Nth chain in polygon | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getNthChainFromPolygonV1/ |
-| Get PDF page dimensions | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getPdfPageDimensionsV1/ |
-| Get struct field | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getStructFieldV2/ |
-| Get timestamps for scene frames | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getTimestampsForSceneFramesV1/ |
-| Transcribe audio into JSON using GPU | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/gpuJsonAudioTranscriptionV1/ |
-| Greater than or equals | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/greaterThanOrEqualsV2/ |
-| Greater than | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/greaterThanV2/ |
-| Greatest | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/greatestV1/ |
-| Grouped geometry envelope | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedGeometryEnvelopeV1/ |
-| Grouped geometry union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedGeometryUnionV1/ |
-| Grouped latitude/longitude bounding box | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedLatLonBoundingBoxV1/ |
-| Gzip decompress | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/gzipDecompressV1/ |
-| Buffer H3 indices | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3BufferV1/ |
-| H3 cell to children | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3CellToChildrenV1/ |
-| H3 cell to parent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3CellToParentV1/ |
-| Get H3 index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3IndexExpressionV1/ |
-| Get neighbors of an H3 index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3NeighborsV1/ |
-| Convert H3 index to GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3ToGeoPointV1/ |
-| H3 to geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3ToGeometryV1/ |
-| Has media schema | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hasMediaSchemaV1/ |
-| Calculate haversine distance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/haversineV1/ |
-| Hyperbolic cosine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicCosineV1/ |
-| Hyperbolic sine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicSineV1/ |
-| Hyperbolic tangent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicTangentV1/ |
-| Hypotenuse | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hypotenuseV1/ |
-| Extract layout-aware content from image | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/imageLayoutAwareContentExtractionV2/ |
-| Extract text from images (using OCR) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/imageOcrV2/ |
-| Image to embeddings | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/imageToEmbeddingsV1/ |
-| Interpolate geo point along linestring | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/interpolateGeoPointAlongLinestringV1/ |
-| Calculate destination point | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/inverseHaversineV1/ |
-| IPv6 to canonical format | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/ipV6ToCanonicalIpV6V1/ |
-| Array elements are distinct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isArrayUniqueV1/ |
-| Is empty struct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isEmptyStructV1/ |
-| Is in | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isInV1/ |
-| Is NaN | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isNaNV1/ |
-| Is not null | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isNotNullV1/ |
-| Is null | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isNullV1/ |
-| Is valid delegated media gid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidDelegatedMediaGidV1/ |
-| Is valid GeoJSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidGeoJsonV1/ |
-| Is valid Geohash | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidGeohashV1/ |
-| Is valid H3 index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidH3IndexV1/ |
-| Is valid IPv4 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidIpV4V1/ |
-| Is valid IPv6 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidIpV6V1/ |
-| Is valid media reference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMediaReferenceV2/ |
-| Is valid MGRS | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMgrsV1/ |
-| Is valid MIME type | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMimeTypeV1/ |
-| Is valid Ontology GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidOntologyGeopointV1/ |
-| Is valid rid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidRidV1/ |
-| Is valid uuid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidUuidV1/ |
-| Convert data to JSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/jsonStringV2/ |
-| Lag | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lagV1/ |
-| Last day of the week/month/quarter/year | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lastDayV1/ |
-| Last | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lastV1/ |
-| Get lat/long bounding box struct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/latLonBoundingBoxV1/ |
-| Lead | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leadV1/ |
-| Least | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leastV1/ |
-| Left pad string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leftPadV1/ |
-| Left of string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leftStringV1/ |
-| Left trim string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leftTrimV1/ |
-| Length | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lengthV1/ |
-| Less than or equals | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lessThanOrEqualsV2/ |
-| Less than | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lessThanV2/ |
-| Edit distance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/levenshteinDistanceV2/ |
-| Linear regression gradient | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/linearRegressionGradientV2/ |
-| Nth point in linestring | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/linestringPointNV1/ |
-| Convert linestring to polygon | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/linestringToPolygonV1/ |
-| Logarithm with base | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logNV1/ |
-| Logarithm of one plus | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logOnePlusV1/ |
-| Logarithm | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logV1/ |
-| Logical type cast | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logicalTypeCastV1/ |
-| Lowercase | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lowercaseV1/ |
-| Map contains key | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mapContainsKeyV1/ |
-| Create map from arrays | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mapFromArraysV1/ |
-| Map values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mapValuesV2/ |
-| Max by | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/maxByV1/ |
-| Max | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/maxV1/ |
-| Mean | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/meanV1/ |
-| Median | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/medianV1/ |
-| Convert MGRS to GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mgrsToGeoPointV1/ |
-| Min by | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/minByV1/ |
-| Min | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/minV1/ |
-| Mode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/modeV1/ |
-| Modulo | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/moduloV1/ |
-| Multiply numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/multiplyV2/ |
-| Natural random number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/naturalRandomV1/ |
-| Negate | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/negateV1/ |
-| Next day | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/nextDayV1/ |
-| Normal random number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/normalRandomV1/ |
-| Prepare geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/normalizeGeometryV4/ |
-| Not any | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/notAnyV1/ |
-| Not | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/notV1/ |
-| Nullify empty string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/nullifyEmptyStringV1/ |
-| Convert to octal | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/octalV1/ |
-| Convert from Ontology GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/ontologyGeopointToGeopointV1/ |
-| Or | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/orV1/ |
-| Parse duration | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseDurationV1/ |
-| Parse GeoJSON from a non-WGS 84 coordinate system | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseGeoJsonAsGeometryV1/ |
-| Parse JSON string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseJsonAsSchemaV3/ |
-| Parse KML string as geometry list | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseKmlAsGeometryListV1/ |
-| Parse KML string as geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseKmlAsGeometryV1/ |
-| Parse phone number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parsePhoneNumberV2/ |
-| Parse semantic version | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseSemanticVersionV1/ |
-| Parse well known binary as geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseWellKnownBinaryAsGeometryV1/ |
-| Parse well known text as geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseWellKnownTextAsGeometryV1/ |
-| Parse XML as schema | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseXmlAsSchemaV2/ |
-| Extract layout-aware content from PDF | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfLayoutAwareContentExtractionV2/ |
-| Extract text from PDF (using OCR) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfOcrV2/ |
-| Extract table of contents from PDF | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfTableOfContentsV1/ |
-| Extract text from PDF | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfTextExtractionV2/ |
-| Percent rank | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/percentRankV1/ |
-| Perimeter | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/perimeterV1/ |
-| Pi | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/piV1/ |
-| Pivot | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pivotExpressionV1/ |
-| Get H3 indices covering a geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/polygonToH3V1/ |
-| Positive modulo | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/positiveModuloV1/ |
-| Power of | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/powerOfV1/ |
-| Product | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/productV1/ |
-| Rank | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rankV1/ |
-| Reduce array elements | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/reduceArrayElementsV1/ |
-| Extract all regex matches | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexExtractAllV1/ |
-| Regex extract | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexExtractV1/ |
-| Regex find | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexFindV1/ |
-| Regex index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexIndexV2/ |
-| Regex match | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexMatchV2/ |
-| Regex replace | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexReplaceV1/ |
-| Remove map entry by key | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/removeMapEntryByKeyV1/ |
-| Rename struct field | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/renameStructFieldV1/ |
-| Repeat string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/repeatStringV1/ |
-| Replace NaN | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/replaceNanV1/ |
-| Reverse | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/reverseV1/ |
-| Right pad string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rightPadV1/ |
-| Right of string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rightStringV1/ |
-| Right trim string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rightTrimV1/ |
-| ROUGE score | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rougeScoreV1/ |
-| Round to even | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/roundToEvenV1/ |
-| Round number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/roundV1/ |
-| Row count | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rowCountV1/ |
-| Row number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rowNumberV1/ |
-| Sample covariance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sampleCovarianceV1/ |
-| Sample variance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sampleVarianceV1/ |
-| Secant | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/secantV1/ |
-| Sentence case | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sentenceCaseV1/ |
-| Sequence | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sequenceV2/ |
-| Hash sha256 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sha256V1/ |
-| Sign | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/signV1/ |
-| Similarity score | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/similarityScoreV1/ |
-| Simplify geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/simplifyGeometryV1/ |
-| Sine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sineV1/ |
-| Skip bytes | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/skipBytesV1/ |
-| Soundex | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/soundexV1/ |
-| Split string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/splitStringV2/ |
-| Extract content from spreadsheets in JSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/spreadsheetJsonExtractionV1/ |
-| Square root | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sqrtV1/ |
-| Standard deviation | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/standardDeviationV1/ |
-| Starts with | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/startsWithV1/ |
-| String after delimiter | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringAfterDelimiterV1/ |
-| String before delimiter | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringBeforeDelimiterV1/ |
-| String contains | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringContainsV1/ |
-| Convert a string to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringToDateV3/ |
-| Convert a string to timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringToTimestampV3/ |
-| Substring | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/substringV1/ |
-| Subtract multiple expressions | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/subtractManyV1/ |
-| Subtract numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/subtractV1/ |
-| Sum | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sumV1/ |
-| Tangent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/tangentV1/ |
-| Text segmentation | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/textSegmentationV1/ |
-| Text to embeddings | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/textToEmbeddingsV2/ |
-| Timestamp add | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampAddV1/ |
-| Timestamp difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampDiffV1/ |
-| Convert timestamp from UTC | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampFromUtcV1/ |
-| Extract timestamp part | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampPartV1/ |
-| Timestamp sequence | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampSequenceV1/ |
-| Timestamp subtract | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampSubtractV1/ |
-| Timestamp to epoch millis | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToEpochMillisV1/ |
-| Timestamp to epoch seconds | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToEpochSecondsV1/ |
-| Format timestamp as string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToStringV2/ |
-| Convert timestamp to UTC | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToUtcV1/ |
-| Truncate timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampTruncateV1/ |
-| Title case | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/titleCaseV1/ |
-| Token set ratio | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/tokenSetRatioV1/ |
-| Transform array element | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/transformArrayElementV1/ |
-| Transform map keys | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapKeysV1/ |
-| Transform map values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapValuesV1/ |
-| Character-wise translate string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/translateStringV1/ |
-| Trim whitespace | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/trimV1/ |
-| Uncompact a set of H3 indices | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uncompactH3SetV1/ |
-| Unicode normalize | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/unicodeNormalizeV1/ |
-| Uniform random number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uniformRandomV1/ |
-| Uppercase | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uppercaseV1/ |
-| Url decode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/urlDecodeV1/ |
-| Url encode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/urlEncodeV1/ |
-| Use LLM | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/useLlmV3/ |
-| Universally unique identifier (uuid) (unstable) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uuidV1/ |
-| UUID V5 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uuidV5V1/ |
-| Value from map | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/valueFromMapV1/ |
-| Variance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/varianceV1/ |
-| Width bucket | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/widthBucketV1/ |
-| Get XZ curve index of an envelope | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/xzCurveEncodeV1/ |
+| Convert geocentric coordinates to WGS 84 geodesic coordinates | palantir/docs/foundry/pb-functions-expression/GeocentricToGeodesicV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/GeocentricToGeodesicV1/ |
+| Convert to hexadecimal | palantir/docs/foundry/pb-functions-expression/HexV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/HexV1/ |
+| Convert from hexadecimal to string | palantir/docs/foundry/pb-functions-expression/UnhexToStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/UnhexToStringV1/ |
+| Convert from hexadecimal | palantir/docs/foundry/pb-functions-expression/UnhexV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/UnhexV1/ |
+| Absolute value | palantir/docs/foundry/pb-functions-expression/absV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/absV1/ |
+| Add or update map | palantir/docs/foundry/pb-functions-expression/addOrUpdateMapEntryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/addOrUpdateMapEntryV1/ |
+| Add or update struct field | palantir/docs/foundry/pb-functions-expression/addOrUpdateStructFieldV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/addOrUpdateStructFieldV1/ |
+| Add numbers | palantir/docs/foundry/pb-functions-expression/addV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/addV2/ |
+| All array elements satisfy | palantir/docs/foundry/pb-functions-expression/allArrayElementsSatisfyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/allArrayElementsSatisfyV1/ |
+| All of | palantir/docs/foundry/pb-functions-expression/allOfV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/allOfV2/ |
+| And | palantir/docs/foundry/pb-functions-expression/andV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/andV1/ |
+| Any array element satisfy | palantir/docs/foundry/pb-functions-expression/anyArrayElementSatisfyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/anyArrayElementSatisfyV1/ |
+| Any of | palantir/docs/foundry/pb-functions-expression/anyOfV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/anyOfV2/ |
+| Approximate median | palantir/docs/foundry/pb-functions-expression/approxMedianV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/approxMedianV1/ |
+| Approximate percentile | palantir/docs/foundry/pb-functions-expression/approximatePercentileV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/approximatePercentileV1/ |
+| Arccos | palantir/docs/foundry/pb-functions-expression/arccosV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arccosV1/ |
+| Arccosh | palantir/docs/foundry/pb-functions-expression/arccoshV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arccoshV1/ |
+| Arcsin | palantir/docs/foundry/pb-functions-expression/arcsinV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arcsinV1/ |
+| Arcsinh | palantir/docs/foundry/pb-functions-expression/arcsinhV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arcsinhV1/ |
+| Arctan2 | palantir/docs/foundry/pb-functions-expression/arctan2V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arctan2V1/ |
+| Arctan | palantir/docs/foundry/pb-functions-expression/arctanV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arctanV1/ |
+| Arctanh | palantir/docs/foundry/pb-functions-expression/arctanhV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arctanhV1/ |
+| Area | palantir/docs/foundry/pb-functions-expression/areaV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/areaV1/ |
+| Array add | palantir/docs/foundry/pb-functions-expression/arrayAddV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayAddV1/ |
+| Array concat | palantir/docs/foundry/pb-functions-expression/arrayConcatV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayConcatV1/ |
+| Array contains null | palantir/docs/foundry/pb-functions-expression/arrayContainsNullV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayContainsNullV1/ |
+| Array contains | palantir/docs/foundry/pb-functions-expression/arrayContainsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayContainsV1/ |
+| Array difference | palantir/docs/foundry/pb-functions-expression/arrayDifferenceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayDifferenceV1/ |
+| Array distinct | palantir/docs/foundry/pb-functions-expression/arrayDistinctV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayDistinctV1/ |
+| Array element | palantir/docs/foundry/pb-functions-expression/arrayElementV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayElementV1/ |
+| Array flatten | palantir/docs/foundry/pb-functions-expression/arrayFlattenV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayFlattenV2/ |
+| Array intersect | palantir/docs/foundry/pb-functions-expression/arrayIntersectV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayIntersectV1/ |
+| Join array | palantir/docs/foundry/pb-functions-expression/arrayJoinV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayJoinV1/ |
+| Array maximum | palantir/docs/foundry/pb-functions-expression/arrayMaxV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayMaxV1/ |
+| Array minimum | palantir/docs/foundry/pb-functions-expression/arrayMinV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayMinV1/ |
+| Partition array | palantir/docs/foundry/pb-functions-expression/arrayPartitionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayPartitionV1/ |
+| Array position | palantir/docs/foundry/pb-functions-expression/arrayPositionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayPositionV1/ |
+| Array remove | palantir/docs/foundry/pb-functions-expression/arrayRemoveV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRemoveV1/ |
+| Array repeat element | palantir/docs/foundry/pb-functions-expression/arrayRepeatElementV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRepeatElementV1/ |
+| Array repeat | palantir/docs/foundry/pb-functions-expression/arrayRepeatV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRepeatV1/ |
+| Array reverse | palantir/docs/foundry/pb-functions-expression/arrayReverseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayReverseV1/ |
+| Slice array | palantir/docs/foundry/pb-functions-expression/arraySliceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySliceV1/ |
+| Array sort by struct key | palantir/docs/foundry/pb-functions-expression/arraySortByKeyV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySortByKeyV2/ |
+| Array sort | palantir/docs/foundry/pb-functions-expression/arraySortV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySortV1/ |
+| Sum of array elements | palantir/docs/foundry/pb-functions-expression/arraySumV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySumV1/ |
+| Array union | palantir/docs/foundry/pb-functions-expression/arrayUnionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayUnionV1/ |
+| Array cartesian product | palantir/docs/foundry/pb-functions-expression/arraysCartesianProductV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysCartesianProductV1/ |
+| Arrays have intersection | palantir/docs/foundry/pb-functions-expression/arraysHaveIntersectionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysHaveIntersectionV1/ |
+| Arrays zip | palantir/docs/foundry/pb-functions-expression/arraysZipV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysZipV1/ |
+| Transcribe audio into text | palantir/docs/foundry/pb-functions-expression/audioTranscriptionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/audioTranscriptionV1/ |
+| Base 64 decode to string | palantir/docs/foundry/pb-functions-expression/base64DecodeToStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/base64DecodeToStringV1/ |
+| Base64 decode | palantir/docs/foundry/pb-functions-expression/base64DecodeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/base64DecodeV1/ |
+| Base64 encode | palantir/docs/foundry/pb-functions-expression/base64EncodeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/base64EncodeV1/ |
+| Convert to binary string | palantir/docs/foundry/pb-functions-expression/binaryStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/binaryStringV1/ |
+| Bit count | palantir/docs/foundry/pb-functions-expression/bitCountV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitCountV1/ |
+| Bit shift left | palantir/docs/foundry/pb-functions-expression/bitShiftLeftV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftLeftV1/ |
+| Bit shift right unsigned | palantir/docs/foundry/pb-functions-expression/bitShiftRightUnsignedV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftRightUnsignedV1/ |
+| Bit shift right | palantir/docs/foundry/pb-functions-expression/bitShiftRightV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftRightV1/ |
+| Bitwise and | palantir/docs/foundry/pb-functions-expression/bitwiseAndV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseAndV1/ |
+| Bitwise not | palantir/docs/foundry/pb-functions-expression/bitwiseNotV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseNotV1/ |
+| Bitwise or | palantir/docs/foundry/pb-functions-expression/bitwiseOrV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseOrV1/ |
+| Bitwise xor | palantir/docs/foundry/pb-functions-expression/bitwiseXorV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseXorV1/ |
+| Case | palantir/docs/foundry/pb-functions-expression/caseV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/caseV2/ |
+| Cast media schema | palantir/docs/foundry/pb-functions-expression/castMediaSchemaV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/castMediaSchemaV1/ |
+| Cast | palantir/docs/foundry/pb-functions-expression/castV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/castV2/ |
+| Parse classification string | palantir/docs/foundry/pb-functions-expression/cbacStringToGroupNamesV3.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cbacStringToGroupNamesV3/ |
+| Ceil | palantir/docs/foundry/pb-functions-expression/ceilV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/ceilV1/ |
+| Change timestamp time zone | palantir/docs/foundry/pb-functions-expression/changeTimestampTimeZoneV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/changeTimestampTimeZoneV1/ |
+| Chunk string | palantir/docs/foundry/pb-functions-expression/chunkStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/chunkStringV1/ |
+| Cipher decrypt | palantir/docs/foundry/pb-functions-expression/cipherDecryptV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherDecryptV1/ |
+| Cipher encrypt | palantir/docs/foundry/pb-functions-expression/cipherEncryptV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherEncryptV1/ |
+| Cipher hash | palantir/docs/foundry/pb-functions-expression/cipherHashV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherHashV1/ |
+| Clean string | palantir/docs/foundry/pb-functions-expression/cleanStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cleanStringV1/ |
+| Collect array | palantir/docs/foundry/pb-functions-expression/collectArrayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/collectArrayV1/ |
+| Collect distinct array | palantir/docs/foundry/pb-functions-expression/collectDistinctArrayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/collectDistinctArrayV1/ |
+| Compact a set of H3 indices | palantir/docs/foundry/pb-functions-expression/compactH3SetV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/compactH3SetV1/ |
+| Concatenate strings | palantir/docs/foundry/pb-functions-expression/concatStringsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/concatStringsV1/ |
+| Construct delegated media Gotham identifier (GID) | palantir/docs/foundry/pb-functions-expression/constructDelegatedMediaGidV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/constructDelegatedMediaGidV1/ |
+| Create GeoPoint | palantir/docs/foundry/pb-functions-expression/constructGeoPointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/constructGeoPointV1/ |
+| Create geotemporal series reference | palantir/docs/foundry/pb-functions-expression/constructGeotemporalSeriesReferenceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/constructGeotemporalSeriesReferenceV1/ |
+| Convert between angle units | palantir/docs/foundry/pb-functions-expression/convertAngleV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/convertAngleV1/ |
+| Convert base | palantir/docs/foundry/pb-functions-expression/convertBaseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/convertBaseV1/ |
+| Convert between distance units | palantir/docs/foundry/pb-functions-expression/convertDistanceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/convertDistanceV1/ |
+| Convert legacy OffsetDateTime | palantir/docs/foundry/pb-functions-expression/convertLegacyOffsetDateTimeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/convertLegacyOffsetDateTimeV1/ |
+| Convert between time units | palantir/docs/foundry/pb-functions-expression/convertTimeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/convertTimeV1/ |
+| Convert between weight units | palantir/docs/foundry/pb-functions-expression/convertWeightV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/convertWeightV1/ |
+| Cosecant | palantir/docs/foundry/pb-functions-expression/cosecantV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cosecantV1/ |
+| Cosine | palantir/docs/foundry/pb-functions-expression/cosineV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cosineV1/ |
+| Cotangent | palantir/docs/foundry/pb-functions-expression/cotangentV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cotangentV1/ |
+| Covariance | palantir/docs/foundry/pb-functions-expression/covarianceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/covarianceV1/ |
+| Transcribe audio into JSON using CPU | palantir/docs/foundry/pb-functions-expression/cpuJsonAudioTranscriptionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cpuJsonAudioTranscriptionV1/ |
+| Create array | palantir/docs/foundry/pb-functions-expression/createArrayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createArrayV1/ |
+| Create an empty array | palantir/docs/foundry/pb-functions-expression/createEmptyArrayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createEmptyArrayV1/ |
+| Create ellipse geometry | palantir/docs/foundry/pb-functions-expression/createGeoEllipseGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoEllipseGeometryV1/ |
+| Create linestring geometry | palantir/docs/foundry/pb-functions-expression/createGeoLineStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoLineStringV1/ |
+| Create GeoPoint from coordinate system | palantir/docs/foundry/pb-functions-expression/createGeoPointFromCoordinateSystemV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoPointFromCoordinateSystemV1/ |
+| Create range fan geometry | palantir/docs/foundry/pb-functions-expression/createGeoRangeFanGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoRangeFanGeometryV1/ |
+| Create geodesic line string | palantir/docs/foundry/pb-functions-expression/createGeodesicLineStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeodesicLineStringV1/ |
+| Create simple geometries from ordered rows of GeoPoints | palantir/docs/foundry/pb-functions-expression/createGeometryFromOrderedGeoPointRowsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeometryFromOrderedGeoPointRowsV1/ |
+| Create null value | palantir/docs/foundry/pb-functions-expression/createNullValueV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createNullValueV1/ |
+| Convert to Ontology GeoPoint | palantir/docs/foundry/pb-functions-expression/createOntologyGeopointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createOntologyGeopointV1/ |
+| Create time series reference values | palantir/docs/foundry/pb-functions-expression/createQualifiedTimeSeriesIdV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createQualifiedTimeSeriesIdV1/ |
+| Create struct column | palantir/docs/foundry/pb-functions-expression/createStructV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/createStructV2/ |
+| Cube root | palantir/docs/foundry/pb-functions-expression/cubeRootV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/cubeRootV1/ |
+| Current date | palantir/docs/foundry/pb-functions-expression/currentDateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/currentDateV1/ |
+| Current timestamp | palantir/docs/foundry/pb-functions-expression/currentTimestampV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/currentTimestampV2/ |
+| Add value to date | palantir/docs/foundry/pb-functions-expression/dateAddV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dateAddV2/ |
+| Extract date part | palantir/docs/foundry/pb-functions-expression/datePartV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/datePartV1/ |
+| Date sequence | palantir/docs/foundry/pb-functions-expression/dateSequenceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dateSequenceV1/ |
+| Subtract value from date | palantir/docs/foundry/pb-functions-expression/dateSubV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dateSubV2/ |
+| Format date as string | palantir/docs/foundry/pb-functions-expression/dateToStringV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dateToStringV2/ |
+| Truncate date | palantir/docs/foundry/pb-functions-expression/dateTruncateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dateTruncateV1/ |
+| Day of week | palantir/docs/foundry/pb-functions-expression/dayOfWeekV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dayOfWeekV1/ |
+| Decode | palantir/docs/foundry/pb-functions-expression/decodeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/decodeV1/ |
+| Dense rank | palantir/docs/foundry/pb-functions-expression/denseRankV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/denseRankV1/ |
+| Distinct count | palantir/docs/foundry/pb-functions-expression/distinctCountV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/distinctCountV1/ |
+| Divide numbers | palantir/docs/foundry/pb-functions-expression/divideV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/divideV1/ |
+| Convert DMS to GeoPoint | palantir/docs/foundry/pb-functions-expression/dmsToGeoPointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dmsToGeoPointV1/ |
+| Drop struct fields | palantir/docs/foundry/pb-functions-expression/dropStructFieldsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/dropStructFieldsV1/ |
+| Ends with | palantir/docs/foundry/pb-functions-expression/endsWithV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/endsWithV1/ |
+| Epoch milliseconds to date | palantir/docs/foundry/pb-functions-expression/epochMillisToDateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/epochMillisToDateV1/ |
+| Epoch milliseconds to timestamp | palantir/docs/foundry/pb-functions-expression/epochMillisToTimestampV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/epochMillisToTimestampV1/ |
+| Epoch seconds to date | palantir/docs/foundry/pb-functions-expression/epochSecondsToDateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/epochSecondsToDateV1/ |
+| Epoch seconds to timestamp | palantir/docs/foundry/pb-functions-expression/epochSecondsToTimestampV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/epochSecondsToTimestampV1/ |
+| Equals | palantir/docs/foundry/pb-functions-expression/equalsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/equalsV1/ |
+| Euler's number | palantir/docs/foundry/pb-functions-expression/eulersNumberV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/eulersNumberV1/ |
+| Explode array | palantir/docs/foundry/pb-functions-expression/explodeArrayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeArrayV1/ |
+| Explode array with position | palantir/docs/foundry/pb-functions-expression/explodeArrayWithPositionV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeArrayWithPositionV2/ |
+| Explode map | palantir/docs/foundry/pb-functions-expression/explodeMapV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeMapV1/ |
+| Exponential minus one | palantir/docs/foundry/pb-functions-expression/exponentialMinusOneV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/exponentialMinusOneV1/ |
+| Exponential | palantir/docs/foundry/pb-functions-expression/exponentialV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/exponentialV1/ |
+| Extract email body | palantir/docs/foundry/pb-functions-expression/extractEmailBodyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/extractEmailBodyV1/ |
+| Extract map keys | palantir/docs/foundry/pb-functions-expression/extractMapKeysV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapKeysV1/ |
+| Extract map values | palantir/docs/foundry/pb-functions-expression/extractMapValuesV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapValuesV1/ |
+| Extract offset from legacy OffsetDateTime | palantir/docs/foundry/pb-functions-expression/extractOffsetFromLegacyOffsetDateTimeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/extractOffsetFromLegacyOffsetDateTimeV1/ |
+| Filter array elements | palantir/docs/foundry/pb-functions-expression/filterArrayElementV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/filterArrayElementV1/ |
+| First non null value (coalesce) | palantir/docs/foundry/pb-functions-expression/firstNonNullV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/firstNonNullV1/ |
+| First | palantir/docs/foundry/pb-functions-expression/firstV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/firstV1/ |
+| Floor | palantir/docs/foundry/pb-functions-expression/floorV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/floorV1/ |
+| Format number | palantir/docs/foundry/pb-functions-expression/formatNumberV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/formatNumberV1/ |
+| Format string | palantir/docs/foundry/pb-functions-expression/formatStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/formatStringV1/ |
+| Convert GeoPoint to DMS | palantir/docs/foundry/pb-functions-expression/geoPointToDmsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToDmsV1/ |
+| Convert GeoPoint to Geohash | palantir/docs/foundry/pb-functions-expression/geoPointToGeohashV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeohashV1/ |
+| Convert GeoPoint to geometry | palantir/docs/foundry/pb-functions-expression/geoPointToGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeometryV1/ |
+| Convert GeoPoint to MGRS | palantir/docs/foundry/pb-functions-expression/geoPointToMgrsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToMgrsV1/ |
+| Decode Geobuf as GeoJSON | palantir/docs/foundry/pb-functions-expression/geobufToGeometryExpressionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geobufToGeometryExpressionV1/ |
+| Geometry 3d affine transformation | palantir/docs/foundry/pb-functions-expression/geometry3dAffineTransformationV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometry3dAffineTransformationV1/ |
+| Geometry array line dissolve | palantir/docs/foundry/pb-functions-expression/geometryArrayLineDissolveV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryArrayLineDissolveV1/ |
+| Geometry array (unary) union | palantir/docs/foundry/pb-functions-expression/geometryArrayUnionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryArrayUnionV1/ |
+| Geometry buffer | palantir/docs/foundry/pb-functions-expression/geometryBufferV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryBufferV1/ |
+| Geometry centroid | palantir/docs/foundry/pb-functions-expression/geometryCentroidV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryCentroidV1/ |
+| Geometry contains | palantir/docs/foundry/pb-functions-expression/geometryContainsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryContainsV1/ |
+| Get the convex hull of a geometry | palantir/docs/foundry/pb-functions-expression/geometryConvexHullV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryConvexHullV1/ |
+| Geometry difference | palantir/docs/foundry/pb-functions-expression/geometryDifferenceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryDifferenceV1/ |
+| Get geometry envelope | palantir/docs/foundry/pb-functions-expression/geometryEnvelopeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryEnvelopeV1/ |
+| Geometry explode to array | palantir/docs/foundry/pb-functions-expression/geometryExplodeToArrayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryExplodeToArrayV1/ |
+| Filter by geometry type | palantir/docs/foundry/pb-functions-expression/geometryFilterV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryFilterV1/ |
+| Geometry intersection | palantir/docs/foundry/pb-functions-expression/geometryIntersectionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryIntersectionV1/ |
+| Geometries have intersection | palantir/docs/foundry/pb-functions-expression/geometryIntersectsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryIntersectsV1/ |
+| Geometry length | palantir/docs/foundry/pb-functions-expression/geometryLengthV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryLengthV1/ |
+| Geometry rotate 2d | palantir/docs/foundry/pb-functions-expression/geometryRotate2dV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryRotate2dV1/ |
+| Geometry set z-coordinate | palantir/docs/foundry/pb-functions-expression/geometrySetZCoordinateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometrySetZCoordinateV1/ |
+| Geometry shortest distance | palantir/docs/foundry/pb-functions-expression/geometryShortestDistanceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryShortestDistanceV1/ |
+| Geometry standardize | palantir/docs/foundry/pb-functions-expression/geometryStandardizeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryStandardizeV1/ |
+| Geometry symmetric difference | palantir/docs/foundry/pb-functions-expression/geometrySymmetricDifferenceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometrySymmetricDifferenceV1/ |
+| Encode GeoJSON as Geobuf | palantir/docs/foundry/pb-functions-expression/geometryToGeobufExpressionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryToGeobufExpressionV1/ |
+| Geometry translate expression | palantir/docs/foundry/pb-functions-expression/geometryTranslateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryTranslateV1/ |
+| Geometry union | palantir/docs/foundry/pb-functions-expression/geometryUnionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryUnionV1/ |
+| Extract audio metadata | palantir/docs/foundry/pb-functions-expression/getAudioMetadataV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getAudioMetadataV1/ |
+| Get bearing from start point to end point | palantir/docs/foundry/pb-functions-expression/getBearingV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getBearingV1/ |
+| Extract document metadata | palantir/docs/foundry/pb-functions-expression/getDocumentMetadataV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getDocumentMetadataV1/ |
+| Extract imagery metadata | palantir/docs/foundry/pb-functions-expression/getImageryMetadataV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getImageryMetadataV1/ |
+| Get MIME type | palantir/docs/foundry/pb-functions-expression/getMimeTypeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getMimeTypeV1/ |
+| Nth chain in polygon | palantir/docs/foundry/pb-functions-expression/getNthChainFromPolygonV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getNthChainFromPolygonV1/ |
+| Get PDF page dimensions | palantir/docs/foundry/pb-functions-expression/getPdfPageDimensionsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getPdfPageDimensionsV1/ |
+| Get struct field | palantir/docs/foundry/pb-functions-expression/getStructFieldV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getStructFieldV2/ |
+| Get timestamps for scene frames | palantir/docs/foundry/pb-functions-expression/getTimestampsForSceneFramesV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/getTimestampsForSceneFramesV1/ |
+| Transcribe audio into JSON using GPU | palantir/docs/foundry/pb-functions-expression/gpuJsonAudioTranscriptionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/gpuJsonAudioTranscriptionV1/ |
+| Greater than or equals | palantir/docs/foundry/pb-functions-expression/greaterThanOrEqualsV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/greaterThanOrEqualsV2/ |
+| Greater than | palantir/docs/foundry/pb-functions-expression/greaterThanV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/greaterThanV2/ |
+| Greatest | palantir/docs/foundry/pb-functions-expression/greatestV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/greatestV1/ |
+| Grouped geometry envelope | palantir/docs/foundry/pb-functions-expression/groupedGeometryEnvelopeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedGeometryEnvelopeV1/ |
+| Grouped geometry union | palantir/docs/foundry/pb-functions-expression/groupedGeometryUnionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedGeometryUnionV1/ |
+| Grouped latitude/longitude bounding box | palantir/docs/foundry/pb-functions-expression/groupedLatLonBoundingBoxV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedLatLonBoundingBoxV1/ |
+| Gzip decompress | palantir/docs/foundry/pb-functions-expression/gzipDecompressV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/gzipDecompressV1/ |
+| Buffer H3 indices | palantir/docs/foundry/pb-functions-expression/h3BufferV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3BufferV1/ |
+| H3 cell to children | palantir/docs/foundry/pb-functions-expression/h3CellToChildrenV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3CellToChildrenV1/ |
+| H3 cell to parent | palantir/docs/foundry/pb-functions-expression/h3CellToParentV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3CellToParentV1/ |
+| Get H3 index | palantir/docs/foundry/pb-functions-expression/h3IndexExpressionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3IndexExpressionV1/ |
+| Get neighbors of an H3 index | palantir/docs/foundry/pb-functions-expression/h3NeighborsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3NeighborsV1/ |
+| Convert H3 index to GeoPoint | palantir/docs/foundry/pb-functions-expression/h3ToGeoPointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3ToGeoPointV1/ |
+| H3 to geometry | palantir/docs/foundry/pb-functions-expression/h3ToGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/h3ToGeometryV1/ |
+| Has media schema | palantir/docs/foundry/pb-functions-expression/hasMediaSchemaV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/hasMediaSchemaV1/ |
+| Calculate haversine distance | palantir/docs/foundry/pb-functions-expression/haversineV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/haversineV1/ |
+| Hyperbolic cosine | palantir/docs/foundry/pb-functions-expression/hyperbolicCosineV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicCosineV1/ |
+| Hyperbolic sine | palantir/docs/foundry/pb-functions-expression/hyperbolicSineV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicSineV1/ |
+| Hyperbolic tangent | palantir/docs/foundry/pb-functions-expression/hyperbolicTangentV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicTangentV1/ |
+| Hypotenuse | palantir/docs/foundry/pb-functions-expression/hypotenuseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/hypotenuseV1/ |
+| Extract layout-aware content from image | palantir/docs/foundry/pb-functions-expression/imageLayoutAwareContentExtractionV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/imageLayoutAwareContentExtractionV2/ |
+| Extract text from images (using OCR) | palantir/docs/foundry/pb-functions-expression/imageOcrV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/imageOcrV2/ |
+| Image to embeddings | palantir/docs/foundry/pb-functions-expression/imageToEmbeddingsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/imageToEmbeddingsV1/ |
+| Interpolate geo point along linestring | palantir/docs/foundry/pb-functions-expression/interpolateGeoPointAlongLinestringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/interpolateGeoPointAlongLinestringV1/ |
+| Calculate destination point | palantir/docs/foundry/pb-functions-expression/inverseHaversineV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/inverseHaversineV1/ |
+| IPv6 to canonical format | palantir/docs/foundry/pb-functions-expression/ipV6ToCanonicalIpV6V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/ipV6ToCanonicalIpV6V1/ |
+| Array elements are distinct | palantir/docs/foundry/pb-functions-expression/isArrayUniqueV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isArrayUniqueV1/ |
+| Is empty struct | palantir/docs/foundry/pb-functions-expression/isEmptyStructV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isEmptyStructV1/ |
+| Is in | palantir/docs/foundry/pb-functions-expression/isInV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isInV1/ |
+| Is NaN | palantir/docs/foundry/pb-functions-expression/isNaNV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isNaNV1/ |
+| Is not null | palantir/docs/foundry/pb-functions-expression/isNotNullV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isNotNullV1/ |
+| Is null | palantir/docs/foundry/pb-functions-expression/isNullV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isNullV1/ |
+| Is valid delegated media gid | palantir/docs/foundry/pb-functions-expression/isValidDelegatedMediaGidV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidDelegatedMediaGidV1/ |
+| Is valid GeoJSON | palantir/docs/foundry/pb-functions-expression/isValidGeoJsonV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidGeoJsonV1/ |
+| Is valid Geohash | palantir/docs/foundry/pb-functions-expression/isValidGeohashV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidGeohashV1/ |
+| Is valid H3 index | palantir/docs/foundry/pb-functions-expression/isValidH3IndexV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidH3IndexV1/ |
+| Is valid IPv4 | palantir/docs/foundry/pb-functions-expression/isValidIpV4V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidIpV4V1/ |
+| Is valid IPv6 | palantir/docs/foundry/pb-functions-expression/isValidIpV6V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidIpV6V1/ |
+| Is valid media reference | palantir/docs/foundry/pb-functions-expression/isValidMediaReferenceV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMediaReferenceV2/ |
+| Is valid MGRS | palantir/docs/foundry/pb-functions-expression/isValidMgrsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMgrsV1/ |
+| Is valid MIME type | palantir/docs/foundry/pb-functions-expression/isValidMimeTypeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMimeTypeV1/ |
+| Is valid Ontology GeoPoint | palantir/docs/foundry/pb-functions-expression/isValidOntologyGeopointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidOntologyGeopointV1/ |
+| Is valid rid | palantir/docs/foundry/pb-functions-expression/isValidRidV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidRidV1/ |
+| Is valid uuid | palantir/docs/foundry/pb-functions-expression/isValidUuidV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidUuidV1/ |
+| Convert data to JSON | palantir/docs/foundry/pb-functions-expression/jsonStringV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/jsonStringV2/ |
+| Lag | palantir/docs/foundry/pb-functions-expression/lagV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lagV1/ |
+| Last day of the week/month/quarter/year | palantir/docs/foundry/pb-functions-expression/lastDayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lastDayV1/ |
+| Last | palantir/docs/foundry/pb-functions-expression/lastV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lastV1/ |
+| Get lat/long bounding box struct | palantir/docs/foundry/pb-functions-expression/latLonBoundingBoxV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/latLonBoundingBoxV1/ |
+| Lead | palantir/docs/foundry/pb-functions-expression/leadV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/leadV1/ |
+| Least | palantir/docs/foundry/pb-functions-expression/leastV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/leastV1/ |
+| Left pad string | palantir/docs/foundry/pb-functions-expression/leftPadV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/leftPadV1/ |
+| Left of string | palantir/docs/foundry/pb-functions-expression/leftStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/leftStringV1/ |
+| Left trim string | palantir/docs/foundry/pb-functions-expression/leftTrimV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/leftTrimV1/ |
+| Length | palantir/docs/foundry/pb-functions-expression/lengthV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lengthV1/ |
+| Less than or equals | palantir/docs/foundry/pb-functions-expression/lessThanOrEqualsV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lessThanOrEqualsV2/ |
+| Less than | palantir/docs/foundry/pb-functions-expression/lessThanV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lessThanV2/ |
+| Edit distance | palantir/docs/foundry/pb-functions-expression/levenshteinDistanceV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/levenshteinDistanceV2/ |
+| Linear regression gradient | palantir/docs/foundry/pb-functions-expression/linearRegressionGradientV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/linearRegressionGradientV2/ |
+| Nth point in linestring | palantir/docs/foundry/pb-functions-expression/linestringPointNV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/linestringPointNV1/ |
+| Convert linestring to polygon | palantir/docs/foundry/pb-functions-expression/linestringToPolygonV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/linestringToPolygonV1/ |
+| Logarithm with base | palantir/docs/foundry/pb-functions-expression/logNV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/logNV1/ |
+| Logarithm of one plus | palantir/docs/foundry/pb-functions-expression/logOnePlusV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/logOnePlusV1/ |
+| Logarithm | palantir/docs/foundry/pb-functions-expression/logV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/logV1/ |
+| Logical type cast | palantir/docs/foundry/pb-functions-expression/logicalTypeCastV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/logicalTypeCastV1/ |
+| Lowercase | palantir/docs/foundry/pb-functions-expression/lowercaseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/lowercaseV1/ |
+| Map contains key | palantir/docs/foundry/pb-functions-expression/mapContainsKeyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/mapContainsKeyV1/ |
+| Create map from arrays | palantir/docs/foundry/pb-functions-expression/mapFromArraysV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/mapFromArraysV1/ |
+| Map values | palantir/docs/foundry/pb-functions-expression/mapValuesV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/mapValuesV2/ |
+| Max by | palantir/docs/foundry/pb-functions-expression/maxByV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/maxByV1/ |
+| Max | palantir/docs/foundry/pb-functions-expression/maxV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/maxV1/ |
+| Mean | palantir/docs/foundry/pb-functions-expression/meanV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/meanV1/ |
+| Median | palantir/docs/foundry/pb-functions-expression/medianV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/medianV1/ |
+| Convert MGRS to GeoPoint | palantir/docs/foundry/pb-functions-expression/mgrsToGeoPointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/mgrsToGeoPointV1/ |
+| Min by | palantir/docs/foundry/pb-functions-expression/minByV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/minByV1/ |
+| Min | palantir/docs/foundry/pb-functions-expression/minV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/minV1/ |
+| Mode | palantir/docs/foundry/pb-functions-expression/modeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/modeV1/ |
+| Modulo | palantir/docs/foundry/pb-functions-expression/moduloV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/moduloV1/ |
+| Multiply numbers | palantir/docs/foundry/pb-functions-expression/multiplyV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/multiplyV2/ |
+| Natural random number | palantir/docs/foundry/pb-functions-expression/naturalRandomV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/naturalRandomV1/ |
+| Negate | palantir/docs/foundry/pb-functions-expression/negateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/negateV1/ |
+| Next day | palantir/docs/foundry/pb-functions-expression/nextDayV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/nextDayV1/ |
+| Normal random number | palantir/docs/foundry/pb-functions-expression/normalRandomV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/normalRandomV1/ |
+| Prepare geometry | palantir/docs/foundry/pb-functions-expression/normalizeGeometryV4.md | https://www.palantir.com/docs/foundry/pb-functions-expression/normalizeGeometryV4/ |
+| Not any | palantir/docs/foundry/pb-functions-expression/notAnyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/notAnyV1/ |
+| Not | palantir/docs/foundry/pb-functions-expression/notV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/notV1/ |
+| Nullify empty string | palantir/docs/foundry/pb-functions-expression/nullifyEmptyStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/nullifyEmptyStringV1/ |
+| Convert to octal | palantir/docs/foundry/pb-functions-expression/octalV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/octalV1/ |
+| Convert from Ontology GeoPoint | palantir/docs/foundry/pb-functions-expression/ontologyGeopointToGeopointV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/ontologyGeopointToGeopointV1/ |
+| Or | palantir/docs/foundry/pb-functions-expression/orV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/orV1/ |
+| Parse duration | palantir/docs/foundry/pb-functions-expression/parseDurationV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseDurationV1/ |
+| Parse GeoJSON from a non-WGS 84 coordinate system | palantir/docs/foundry/pb-functions-expression/parseGeoJsonAsGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseGeoJsonAsGeometryV1/ |
+| Parse JSON string | palantir/docs/foundry/pb-functions-expression/parseJsonAsSchemaV3.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseJsonAsSchemaV3/ |
+| Parse KML string as geometry list | palantir/docs/foundry/pb-functions-expression/parseKmlAsGeometryListV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseKmlAsGeometryListV1/ |
+| Parse KML string as geometry | palantir/docs/foundry/pb-functions-expression/parseKmlAsGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseKmlAsGeometryV1/ |
+| Parse phone number | palantir/docs/foundry/pb-functions-expression/parsePhoneNumberV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parsePhoneNumberV2/ |
+| Parse semantic version | palantir/docs/foundry/pb-functions-expression/parseSemanticVersionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseSemanticVersionV1/ |
+| Parse well known binary as geometry | palantir/docs/foundry/pb-functions-expression/parseWellKnownBinaryAsGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseWellKnownBinaryAsGeometryV1/ |
+| Parse well known text as geometry | palantir/docs/foundry/pb-functions-expression/parseWellKnownTextAsGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseWellKnownTextAsGeometryV1/ |
+| Parse XML as schema | palantir/docs/foundry/pb-functions-expression/parseXmlAsSchemaV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/parseXmlAsSchemaV2/ |
+| Extract layout-aware content from PDF | palantir/docs/foundry/pb-functions-expression/pdfLayoutAwareContentExtractionV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfLayoutAwareContentExtractionV2/ |
+| Extract text from PDF (using OCR) | palantir/docs/foundry/pb-functions-expression/pdfOcrV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfOcrV2/ |
+| Extract table of contents from PDF | palantir/docs/foundry/pb-functions-expression/pdfTableOfContentsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfTableOfContentsV1/ |
+| Extract text from PDF | palantir/docs/foundry/pb-functions-expression/pdfTextExtractionV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfTextExtractionV2/ |
+| Percent rank | palantir/docs/foundry/pb-functions-expression/percentRankV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/percentRankV1/ |
+| Perimeter | palantir/docs/foundry/pb-functions-expression/perimeterV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/perimeterV1/ |
+| Pi | palantir/docs/foundry/pb-functions-expression/piV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/piV1/ |
+| Pivot | palantir/docs/foundry/pb-functions-expression/pivotExpressionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/pivotExpressionV1/ |
+| Get H3 indices covering a geometry | palantir/docs/foundry/pb-functions-expression/polygonToH3V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/polygonToH3V1/ |
+| Positive modulo | palantir/docs/foundry/pb-functions-expression/positiveModuloV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/positiveModuloV1/ |
+| Power of | palantir/docs/foundry/pb-functions-expression/powerOfV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/powerOfV1/ |
+| Product | palantir/docs/foundry/pb-functions-expression/productV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/productV1/ |
+| Rank | palantir/docs/foundry/pb-functions-expression/rankV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rankV1/ |
+| Reduce array elements | palantir/docs/foundry/pb-functions-expression/reduceArrayElementsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/reduceArrayElementsV1/ |
+| Extract all regex matches | palantir/docs/foundry/pb-functions-expression/regexExtractAllV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/regexExtractAllV1/ |
+| Regex extract | palantir/docs/foundry/pb-functions-expression/regexExtractV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/regexExtractV1/ |
+| Regex find | palantir/docs/foundry/pb-functions-expression/regexFindV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/regexFindV1/ |
+| Regex index | palantir/docs/foundry/pb-functions-expression/regexIndexV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/regexIndexV2/ |
+| Regex match | palantir/docs/foundry/pb-functions-expression/regexMatchV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/regexMatchV2/ |
+| Regex replace | palantir/docs/foundry/pb-functions-expression/regexReplaceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/regexReplaceV1/ |
+| Remove map entry by key | palantir/docs/foundry/pb-functions-expression/removeMapEntryByKeyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/removeMapEntryByKeyV1/ |
+| Rename struct field | palantir/docs/foundry/pb-functions-expression/renameStructFieldV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/renameStructFieldV1/ |
+| Repeat string | palantir/docs/foundry/pb-functions-expression/repeatStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/repeatStringV1/ |
+| Replace NaN | palantir/docs/foundry/pb-functions-expression/replaceNanV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/replaceNanV1/ |
+| Reverse | palantir/docs/foundry/pb-functions-expression/reverseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/reverseV1/ |
+| Right pad string | palantir/docs/foundry/pb-functions-expression/rightPadV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rightPadV1/ |
+| Right of string | palantir/docs/foundry/pb-functions-expression/rightStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rightStringV1/ |
+| Right trim string | palantir/docs/foundry/pb-functions-expression/rightTrimV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rightTrimV1/ |
+| ROUGE score | palantir/docs/foundry/pb-functions-expression/rougeScoreV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rougeScoreV1/ |
+| Round to even | palantir/docs/foundry/pb-functions-expression/roundToEvenV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/roundToEvenV1/ |
+| Round number | palantir/docs/foundry/pb-functions-expression/roundV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/roundV1/ |
+| Row count | palantir/docs/foundry/pb-functions-expression/rowCountV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rowCountV1/ |
+| Row number | palantir/docs/foundry/pb-functions-expression/rowNumberV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/rowNumberV1/ |
+| Sample covariance | palantir/docs/foundry/pb-functions-expression/sampleCovarianceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sampleCovarianceV1/ |
+| Sample variance | palantir/docs/foundry/pb-functions-expression/sampleVarianceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sampleVarianceV1/ |
+| Secant | palantir/docs/foundry/pb-functions-expression/secantV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/secantV1/ |
+| Sentence case | palantir/docs/foundry/pb-functions-expression/sentenceCaseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sentenceCaseV1/ |
+| Sequence | palantir/docs/foundry/pb-functions-expression/sequenceV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sequenceV2/ |
+| Hash sha256 | palantir/docs/foundry/pb-functions-expression/sha256V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sha256V1/ |
+| Sign | palantir/docs/foundry/pb-functions-expression/signV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/signV1/ |
+| Similarity score | palantir/docs/foundry/pb-functions-expression/similarityScoreV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/similarityScoreV1/ |
+| Simplify geometry | palantir/docs/foundry/pb-functions-expression/simplifyGeometryV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/simplifyGeometryV1/ |
+| Sine | palantir/docs/foundry/pb-functions-expression/sineV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sineV1/ |
+| Skip bytes | palantir/docs/foundry/pb-functions-expression/skipBytesV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/skipBytesV1/ |
+| Soundex | palantir/docs/foundry/pb-functions-expression/soundexV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/soundexV1/ |
+| Split string | palantir/docs/foundry/pb-functions-expression/splitStringV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/splitStringV2/ |
+| Extract content from spreadsheets in JSON | palantir/docs/foundry/pb-functions-expression/spreadsheetJsonExtractionV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/spreadsheetJsonExtractionV1/ |
+| Square root | palantir/docs/foundry/pb-functions-expression/sqrtV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sqrtV1/ |
+| Standard deviation | palantir/docs/foundry/pb-functions-expression/standardDeviationV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/standardDeviationV1/ |
+| Starts with | palantir/docs/foundry/pb-functions-expression/startsWithV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/startsWithV1/ |
+| String after delimiter | palantir/docs/foundry/pb-functions-expression/stringAfterDelimiterV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/stringAfterDelimiterV1/ |
+| String before delimiter | palantir/docs/foundry/pb-functions-expression/stringBeforeDelimiterV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/stringBeforeDelimiterV1/ |
+| String contains | palantir/docs/foundry/pb-functions-expression/stringContainsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/stringContainsV1/ |
+| Convert a string to date | palantir/docs/foundry/pb-functions-expression/stringToDateV3.md | https://www.palantir.com/docs/foundry/pb-functions-expression/stringToDateV3/ |
+| Convert a string to timestamp | palantir/docs/foundry/pb-functions-expression/stringToTimestampV3.md | https://www.palantir.com/docs/foundry/pb-functions-expression/stringToTimestampV3/ |
+| Substring | palantir/docs/foundry/pb-functions-expression/substringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/substringV1/ |
+| Subtract multiple expressions | palantir/docs/foundry/pb-functions-expression/subtractManyV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/subtractManyV1/ |
+| Subtract numbers | palantir/docs/foundry/pb-functions-expression/subtractV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/subtractV1/ |
+| Sum | palantir/docs/foundry/pb-functions-expression/sumV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/sumV1/ |
+| Tangent | palantir/docs/foundry/pb-functions-expression/tangentV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/tangentV1/ |
+| Text segmentation | palantir/docs/foundry/pb-functions-expression/textSegmentationV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/textSegmentationV1/ |
+| Text to embeddings | palantir/docs/foundry/pb-functions-expression/textToEmbeddingsV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/textToEmbeddingsV2/ |
+| Timestamp add | palantir/docs/foundry/pb-functions-expression/timestampAddV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampAddV1/ |
+| Timestamp difference | palantir/docs/foundry/pb-functions-expression/timestampDiffV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampDiffV1/ |
+| Convert timestamp from UTC | palantir/docs/foundry/pb-functions-expression/timestampFromUtcV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampFromUtcV1/ |
+| Extract timestamp part | palantir/docs/foundry/pb-functions-expression/timestampPartV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampPartV1/ |
+| Timestamp sequence | palantir/docs/foundry/pb-functions-expression/timestampSequenceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampSequenceV1/ |
+| Timestamp subtract | palantir/docs/foundry/pb-functions-expression/timestampSubtractV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampSubtractV1/ |
+| Timestamp to epoch millis | palantir/docs/foundry/pb-functions-expression/timestampToEpochMillisV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToEpochMillisV1/ |
+| Timestamp to epoch seconds | palantir/docs/foundry/pb-functions-expression/timestampToEpochSecondsV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToEpochSecondsV1/ |
+| Format timestamp as string | palantir/docs/foundry/pb-functions-expression/timestampToStringV2.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToStringV2/ |
+| Convert timestamp to UTC | palantir/docs/foundry/pb-functions-expression/timestampToUtcV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToUtcV1/ |
+| Truncate timestamp | palantir/docs/foundry/pb-functions-expression/timestampTruncateV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampTruncateV1/ |
+| Title case | palantir/docs/foundry/pb-functions-expression/titleCaseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/titleCaseV1/ |
+| Token set ratio | palantir/docs/foundry/pb-functions-expression/tokenSetRatioV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/tokenSetRatioV1/ |
+| Transform array element | palantir/docs/foundry/pb-functions-expression/transformArrayElementV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/transformArrayElementV1/ |
+| Transform map keys | palantir/docs/foundry/pb-functions-expression/transformMapKeysV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapKeysV1/ |
+| Transform map values | palantir/docs/foundry/pb-functions-expression/transformMapValuesV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapValuesV1/ |
+| Character-wise translate string | palantir/docs/foundry/pb-functions-expression/translateStringV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/translateStringV1/ |
+| Trim whitespace | palantir/docs/foundry/pb-functions-expression/trimV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/trimV1/ |
+| Uncompact a set of H3 indices | palantir/docs/foundry/pb-functions-expression/uncompactH3SetV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/uncompactH3SetV1/ |
+| Unicode normalize | palantir/docs/foundry/pb-functions-expression/unicodeNormalizeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/unicodeNormalizeV1/ |
+| Uniform random number | palantir/docs/foundry/pb-functions-expression/uniformRandomV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/uniformRandomV1/ |
+| Uppercase | palantir/docs/foundry/pb-functions-expression/uppercaseV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/uppercaseV1/ |
+| Url decode | palantir/docs/foundry/pb-functions-expression/urlDecodeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/urlDecodeV1/ |
+| Url encode | palantir/docs/foundry/pb-functions-expression/urlEncodeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/urlEncodeV1/ |
+| Use LLM | palantir/docs/foundry/pb-functions-expression/useLlmV3.md | https://www.palantir.com/docs/foundry/pb-functions-expression/useLlmV3/ |
+| Universally unique identifier (uuid) (unstable) | palantir/docs/foundry/pb-functions-expression/uuidV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/uuidV1/ |
+| UUID V5 | palantir/docs/foundry/pb-functions-expression/uuidV5V1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/uuidV5V1/ |
+| Value from map | palantir/docs/foundry/pb-functions-expression/valueFromMapV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/valueFromMapV1/ |
+| Variance | palantir/docs/foundry/pb-functions-expression/varianceV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/varianceV1/ |
+| Width bucket | palantir/docs/foundry/pb-functions-expression/widthBucketV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/widthBucketV1/ |
+| Get XZ curve index of an envelope | palantir/docs/foundry/pb-functions-expression/xzCurveEncodeV1.md | https://www.palantir.com/docs/foundry/pb-functions-expression/xzCurveEncodeV1/ |
 
 #### foundry/pb-functions-transform (0/89 copied)
 
