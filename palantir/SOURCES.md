@@ -8,8 +8,8 @@ Hierarchical catalog of documentation pages and other official publications.
 
 | Group | Copied | Total |
 | --- | --- | --- |
-| `docs/apollo` | 122 | 282 |
-| `docs/foundry` | 497 | 3264 |
+| `docs/apollo` | 153 | 282 |
+| `docs/foundry` | 586 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
@@ -361,66 +361,66 @@ Hierarchical catalog of documentation pages and other official publications.
 | Team notifications | palantir/docs/apollo/managing-notifications/team-notifications.md | https://www.palantir.com/docs/apollo/managing-notifications/team-notifications/ |
 | User notifications | palantir/docs/apollo/managing-notifications/user-notifications.md | https://www.palantir.com/docs/apollo/managing-notifications/user-notifications/ |
 
-#### apollo/managing-products (0/8 copied)
+#### apollo/managing-products (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create a new Product | not copied | https://www.palantir.com/docs/apollo/managing-products/create-a-new-product/ |
-| Deleting Products and Releases | not copied | https://www.palantir.com/docs/apollo/managing-products/delete-product-and-product-release/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-products/overview/ |
-| Edit Product display metadata | not copied | https://www.palantir.com/docs/apollo/managing-products/product-display-metadata/ |
-| Product maintenance windows | not copied | https://www.palantir.com/docs/apollo/managing-products/product-maintenance-window/ |
-| Creating Helm chart Releases | not copied | https://www.palantir.com/docs/apollo/managing-products/publishing-helm-charts/ |
-| Ramped rollouts | not copied | https://www.palantir.com/docs/apollo/managing-products/ramped-rollouts/ |
-| Tracking Product Releases | not copied | https://www.palantir.com/docs/apollo/managing-products/tracking-product-releases/ |
+| Create a new Product | palantir/docs/apollo/managing-products/create-a-new-product.md | https://www.palantir.com/docs/apollo/managing-products/create-a-new-product/ |
+| Deleting Products and Releases | palantir/docs/apollo/managing-products/delete-product-and-product-release.md | https://www.palantir.com/docs/apollo/managing-products/delete-product-and-product-release/ |
+| Overview | palantir/docs/apollo/managing-products/overview.md | https://www.palantir.com/docs/apollo/managing-products/overview/ |
+| Edit Product display metadata | palantir/docs/apollo/managing-products/product-display-metadata.md | https://www.palantir.com/docs/apollo/managing-products/product-display-metadata/ |
+| Product maintenance windows | palantir/docs/apollo/managing-products/product-maintenance-window.md | https://www.palantir.com/docs/apollo/managing-products/product-maintenance-window/ |
+| Creating Helm chart Releases | palantir/docs/apollo/managing-products/publishing-helm-charts.md | https://www.palantir.com/docs/apollo/managing-products/publishing-helm-charts/ |
+| Ramped rollouts | palantir/docs/apollo/managing-products/ramped-rollouts.md | https://www.palantir.com/docs/apollo/managing-products/ramped-rollouts/ |
+| Tracking Product Releases | palantir/docs/apollo/managing-products/tracking-product-releases.md | https://www.palantir.com/docs/apollo/managing-products/tracking-product-releases/ |
 
-#### apollo/managing-release-channels (0/4 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Configure a Release promotion pipeline | not copied | https://www.palantir.com/docs/apollo/managing-release-channels/configure-promotion-pipeline/ |
-| Create a custom Release Channel | not copied | https://www.palantir.com/docs/apollo/managing-release-channels/create-custom-release-channel/ |
-| Manual promotion | not copied | https://www.palantir.com/docs/apollo/managing-release-channels/manual-promotion/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-release-channels/overview/ |
-
-#### apollo/managing-secrets (0/3 copied)
+#### apollo/managing-release-channels (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add, edit, and delete secrets | not copied | https://www.palantir.com/docs/apollo/managing-secrets/add-edit-delete-secrets/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-secrets/overview/ |
-| Reference and use secrets | not copied | https://www.palantir.com/docs/apollo/managing-secrets/reference-and-use-secrets/ |
+| Configure a Release promotion pipeline | palantir/docs/apollo/managing-release-channels/configure-promotion-pipeline.md | https://www.palantir.com/docs/apollo/managing-release-channels/configure-promotion-pipeline/ |
+| Create a custom Release Channel | palantir/docs/apollo/managing-release-channels/create-custom-release-channel.md | https://www.palantir.com/docs/apollo/managing-release-channels/create-custom-release-channel/ |
+| Manual promotion | palantir/docs/apollo/managing-release-channels/manual-promotion.md | https://www.palantir.com/docs/apollo/managing-release-channels/manual-promotion/ |
+| Overview | palantir/docs/apollo/managing-release-channels/overview.md | https://www.palantir.com/docs/apollo/managing-release-channels/overview/ |
 
-#### apollo/managing-teams (0/4 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Create a new team | not copied | https://www.palantir.com/docs/apollo/managing-teams/create-new-team/ |
-| Teams | not copied | https://www.palantir.com/docs/apollo/managing-teams/overview/ |
-| Team contacts | not copied | https://www.palantir.com/docs/apollo/managing-teams/team-contacts/ |
-| View or edit existing teams | not copied | https://www.palantir.com/docs/apollo/managing-teams/view-edit-existing-teams/ |
-
-#### apollo/managing-vulnerabilities (0/8 copied)
+#### apollo/managing-secrets (3/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Base image vulnerability management | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management/ |
-| Upgrade Entities to CVE-recalled Releases | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/overview/ |
-| Package-based suppressions | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/package-based-suppressions/ |
-| Add security information to promotion evaluation | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/promotion-evaluation-security/ |
-| Remediating vulnerabilities | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities/ |
-| Vulnerability scanning | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-scanning/ |
-| Vulnerability suppressions | not copied | https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-suppressions/ |
+| Add, edit, and delete secrets | palantir/docs/apollo/managing-secrets/add-edit-delete-secrets.md | https://www.palantir.com/docs/apollo/managing-secrets/add-edit-delete-secrets/ |
+| Overview | palantir/docs/apollo/managing-secrets/overview.md | https://www.palantir.com/docs/apollo/managing-secrets/overview/ |
+| Reference and use secrets | palantir/docs/apollo/managing-secrets/reference-and-use-secrets.md | https://www.palantir.com/docs/apollo/managing-secrets/reference-and-use-secrets/ |
 
-#### apollo/recalling-releases (0/4 copied)
+#### apollo/managing-teams (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/apollo/recalling-releases/overview/ |
-| Recall ranges | not copied | https://www.palantir.com/docs/apollo/recalling-releases/recall-ranges/ |
-| Issue, edit, and revert a recall | not copied | https://www.palantir.com/docs/apollo/recalling-releases/recall-release/ |
-| Roll-off strategies | not copied | https://www.palantir.com/docs/apollo/recalling-releases/roll-off-strategies/ |
+| Create a new team | palantir/docs/apollo/managing-teams/create-new-team.md | https://www.palantir.com/docs/apollo/managing-teams/create-new-team/ |
+| Teams | palantir/docs/apollo/managing-teams/overview.md | https://www.palantir.com/docs/apollo/managing-teams/overview/ |
+| Team contacts | palantir/docs/apollo/managing-teams/team-contacts.md | https://www.palantir.com/docs/apollo/managing-teams/team-contacts/ |
+| View or edit existing teams | palantir/docs/apollo/managing-teams/view-edit-existing-teams.md | https://www.palantir.com/docs/apollo/managing-teams/view-edit-existing-teams/ |
+
+#### apollo/managing-vulnerabilities (8/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Base image vulnerability management | palantir/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management/ |
+| Upgrade Entities to CVE-recalled Releases | palantir/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades/ |
+| Overview | palantir/docs/apollo/managing-vulnerabilities/overview.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/overview/ |
+| Package-based suppressions | palantir/docs/apollo/managing-vulnerabilities/package-based-suppressions.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/package-based-suppressions/ |
+| Add security information to promotion evaluation | palantir/docs/apollo/managing-vulnerabilities/promotion-evaluation-security.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/promotion-evaluation-security/ |
+| Remediating vulnerabilities | palantir/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities/ |
+| Vulnerability scanning | palantir/docs/apollo/managing-vulnerabilities/vulnerability-scanning.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-scanning/ |
+| Vulnerability suppressions | palantir/docs/apollo/managing-vulnerabilities/vulnerability-suppressions.md | https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-suppressions/ |
+
+#### apollo/recalling-releases (4/4 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | palantir/docs/apollo/recalling-releases/overview.md | https://www.palantir.com/docs/apollo/recalling-releases/overview/ |
+| Recall ranges | palantir/docs/apollo/recalling-releases/recall-ranges.md | https://www.palantir.com/docs/apollo/recalling-releases/recall-ranges/ |
+| Issue, edit, and revert a recall | palantir/docs/apollo/recalling-releases/recall-release.md | https://www.palantir.com/docs/apollo/recalling-releases/recall-release/ |
+| Roll-off strategies | palantir/docs/apollo/recalling-releases/roll-off-strategies.md | https://www.palantir.com/docs/apollo/recalling-releases/roll-off-strategies/ |
 
 ### foundry
 
@@ -600,18 +600,18 @@ Hierarchical catalog of documentation pages and other official publications.
 | Supported LLMs | palantir/docs/foundry/aip/supported-llms.md | https://www.palantir.com/docs/foundry/aip/supported-llms/ |
 |  | palantir/docs/foundry/aip/use-registered-llm.md | https://www.palantir.com/docs/foundry/aip/use-registered-llm/ |
 
-#### foundry/aip-analyst (0/8 copied)
+#### foundry/aip-analyst (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Admin configuration | not copied | https://www.palantir.com/docs/foundry/aip-analyst/admin-configuration/ |
-| Analysis resources | not copied | https://www.palantir.com/docs/foundry/aip-analyst/analysis-resources/ |
-| Capabilities | not copied | https://www.palantir.com/docs/foundry/aip-analyst/capabilities/ |
-| Compute usage | not copied | https://www.palantir.com/docs/foundry/aip-analyst/compute-usage/ |
-| Embed AIP Analyst | not copied | https://www.palantir.com/docs/foundry/aip-analyst/embed/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/aip-analyst/overview/ |
-| Using AIP Analyst | not copied | https://www.palantir.com/docs/foundry/aip-analyst/using-aip-analyst/ |
-| Workshop widget | not copied | https://www.palantir.com/docs/foundry/aip-analyst/workshop-widget/ |
+| Admin configuration | palantir/docs/foundry/aip-analyst/admin-configuration.md | https://www.palantir.com/docs/foundry/aip-analyst/admin-configuration/ |
+| Analysis resources | palantir/docs/foundry/aip-analyst/analysis-resources.md | https://www.palantir.com/docs/foundry/aip-analyst/analysis-resources/ |
+| Capabilities | palantir/docs/foundry/aip-analyst/capabilities.md | https://www.palantir.com/docs/foundry/aip-analyst/capabilities/ |
+| Compute usage | palantir/docs/foundry/aip-analyst/compute-usage.md | https://www.palantir.com/docs/foundry/aip-analyst/compute-usage/ |
+| Embed AIP Analyst | palantir/docs/foundry/aip-analyst/embed.md | https://www.palantir.com/docs/foundry/aip-analyst/embed/ |
+| Overview | palantir/docs/foundry/aip-analyst/overview.md | https://www.palantir.com/docs/foundry/aip-analyst/overview/ |
+| Using AIP Analyst | palantir/docs/foundry/aip-analyst/using-aip-analyst.md | https://www.palantir.com/docs/foundry/aip-analyst/using-aip-analyst/ |
+| Workshop widget | palantir/docs/foundry/aip-analyst/workshop-widget.md | https://www.palantir.com/docs/foundry/aip-analyst/workshop-widget/ |
 
 #### foundry/aip-evals (10/10 copied)
 
@@ -767,12 +767,12 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/app-building/overview/ |
 | Conduct sentiment analysis with AIP | not copied | https://www.palantir.com/docs/foundry/app-building/sentiment-analysis/ |
 
-#### foundry/approvals (0/2 copied)
+#### foundry/approvals (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/approvals/overview/ |
-| Review a request | not copied | https://www.palantir.com/docs/foundry/approvals/review-a-request/ |
+| Overview | palantir/docs/foundry/approvals/overview.md | https://www.palantir.com/docs/foundry/approvals/overview/ |
+| Review a request | palantir/docs/foundry/approvals/review-a-request.md | https://www.palantir.com/docs/foundry/approvals/review-a-request/ |
 
 #### foundry/architecture-center (7/7 copied)
 
@@ -786,19 +786,19 @@ Hierarchical catalog of documentation pages and other official publications.
 | AIP, Foundry, and Apollo | palantir/docs/foundry/architecture-center/platforms.md | https://www.palantir.com/docs/foundry/architecture-center/platforms/ |
 | The Rubix substrate | palantir/docs/foundry/architecture-center/rubix.md | https://www.palantir.com/docs/foundry/architecture-center/rubix/ |
 
-#### foundry/assist (0/9 copied)
+#### foundry/assist (9/9 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Serve custom content sources to users | not copied | https://www.palantir.com/docs/foundry/assist/adding-documentation-to-aip-assist/ |
-| Deploy custom source-backed AIP Chatbots | not copied | https://www.palantir.com/docs/foundry/assist/agents-in-aip-assist/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/assist/aip-assist-custom-docs-overview/ |
-| Register custom content sources | not copied | https://www.palantir.com/docs/foundry/assist/aip-assist-registering-content/ |
-| Suggested actions in AIP Assist | not copied | https://www.palantir.com/docs/foundry/assist/aip-assist-suggested-actions/ |
-| AIP Assist best practices | not copied | https://www.palantir.com/docs/foundry/assist/aip-best-practices/ |
-| AIP Assist application integrations | not copied | https://www.palantir.com/docs/foundry/assist/application-integrations/ |
-| Custom content source best practices | not copied | https://www.palantir.com/docs/foundry/assist/custom-documentation-best-practices/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/assist/overview/ |
+| Serve custom content sources to users | palantir/docs/foundry/assist/adding-documentation-to-aip-assist.md | https://www.palantir.com/docs/foundry/assist/adding-documentation-to-aip-assist/ |
+| Deploy custom source-backed AIP Chatbots | palantir/docs/foundry/assist/agents-in-aip-assist.md | https://www.palantir.com/docs/foundry/assist/agents-in-aip-assist/ |
+| Overview | palantir/docs/foundry/assist/aip-assist-custom-docs-overview.md | https://www.palantir.com/docs/foundry/assist/aip-assist-custom-docs-overview/ |
+| Register custom content sources | palantir/docs/foundry/assist/aip-assist-registering-content.md | https://www.palantir.com/docs/foundry/assist/aip-assist-registering-content/ |
+| Suggested actions in AIP Assist | palantir/docs/foundry/assist/aip-assist-suggested-actions.md | https://www.palantir.com/docs/foundry/assist/aip-assist-suggested-actions/ |
+| AIP Assist best practices | palantir/docs/foundry/assist/aip-best-practices.md | https://www.palantir.com/docs/foundry/assist/aip-best-practices/ |
+| AIP Assist application integrations | palantir/docs/foundry/assist/application-integrations.md | https://www.palantir.com/docs/foundry/assist/application-integrations/ |
+| Custom content source best practices | palantir/docs/foundry/assist/custom-documentation-best-practices.md | https://www.palantir.com/docs/foundry/assist/custom-documentation-best-practices/ |
+| Overview | palantir/docs/foundry/assist/overview.md | https://www.palantir.com/docs/foundry/assist/overview/ |
 
 #### foundry/authentication (0/21 copied)
 
@@ -826,48 +826,48 @@ Hierarchical catalog of documentation pages and other official publications.
 | Configure passkey profiles | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-profiles/ |
 | Manage users within your enrollment | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory/ |
 
-#### foundry/automate (2/38 copied)
+#### foundry/automate (38/38 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Automation administrators | not copied | https://www.palantir.com/docs/foundry/automate/automation-administrators/ |
-| Automation dependencies | not copied | https://www.palantir.com/docs/foundry/automate/automation-dependencies/ |
-| Automations on Ontology scenarios | not copied | https://www.palantir.com/docs/foundry/automate/automations-on-ontology-scenarios/ |
-| Branching automations | not copied | https://www.palantir.com/docs/foundry/automate/branching-automations/ |
-| Dataset condition | not copied | https://www.palantir.com/docs/foundry/automate/condition-dataset/ |
-| Object set conditions | not copied | https://www.palantir.com/docs/foundry/automate/condition-objects/ |
-| Condition settings | not copied | https://www.palantir.com/docs/foundry/automate/condition-settings/ |
-| Time condition | not copied | https://www.palantir.com/docs/foundry/automate/condition-time/ |
-| Action effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-actions/ |
-| Fallback effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-fallback/ |
-| Function effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-function/ |
-| Logic effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-logic/ |
-| Notification effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-notification/ |
-| Effect settings | not copied | https://www.palantir.com/docs/foundry/automate/effect-settings/ |
+| Automation administrators | palantir/docs/foundry/automate/automation-administrators.md | https://www.palantir.com/docs/foundry/automate/automation-administrators/ |
+| Automation dependencies | palantir/docs/foundry/automate/automation-dependencies.md | https://www.palantir.com/docs/foundry/automate/automation-dependencies/ |
+| Automations on Ontology scenarios | palantir/docs/foundry/automate/automations-on-ontology-scenarios.md | https://www.palantir.com/docs/foundry/automate/automations-on-ontology-scenarios/ |
+| Branching automations | palantir/docs/foundry/automate/branching-automations.md | https://www.palantir.com/docs/foundry/automate/branching-automations/ |
+| Dataset condition | palantir/docs/foundry/automate/condition-dataset.md | https://www.palantir.com/docs/foundry/automate/condition-dataset/ |
+| Object set conditions | palantir/docs/foundry/automate/condition-objects.md | https://www.palantir.com/docs/foundry/automate/condition-objects/ |
+| Condition settings | palantir/docs/foundry/automate/condition-settings.md | https://www.palantir.com/docs/foundry/automate/condition-settings/ |
+| Time condition | palantir/docs/foundry/automate/condition-time.md | https://www.palantir.com/docs/foundry/automate/condition-time/ |
+| Action effects | palantir/docs/foundry/automate/effect-actions.md | https://www.palantir.com/docs/foundry/automate/effect-actions/ |
+| Fallback effects | palantir/docs/foundry/automate/effect-fallback.md | https://www.palantir.com/docs/foundry/automate/effect-fallback/ |
+| Function effects | palantir/docs/foundry/automate/effect-function.md | https://www.palantir.com/docs/foundry/automate/effect-function/ |
+| Logic effects | palantir/docs/foundry/automate/effect-logic.md | https://www.palantir.com/docs/foundry/automate/effect-logic/ |
+| Notification effects | palantir/docs/foundry/automate/effect-notification.md | https://www.palantir.com/docs/foundry/automate/effect-notification/ |
+| Effect settings | palantir/docs/foundry/automate/effect-settings.md | https://www.palantir.com/docs/foundry/automate/effect-settings/ |
 |  | palantir/docs/foundry/automate/effects.md | https://www.palantir.com/docs/foundry/automate/effects/ |
-| Error reference | not copied | https://www.palantir.com/docs/foundry/automate/errors/ |
-| Evaluation frequency | not copied | https://www.palantir.com/docs/foundry/automate/evaluation-frequency/ |
-| Notify contract owner when status changes | not copied | https://www.palantir.com/docs/foundry/automate/example-dynamic-contract-owner/ |
-| Close tickets after a specified time | not copied | https://www.palantir.com/docs/foundry/automate/example-relative-time-condition/ |
-| Send a weekly report | not copied | https://www.palantir.com/docs/foundry/automate/example-weekly-report/ |
-| Execution settings | not copied | https://www.palantir.com/docs/foundry/automate/execution-settings/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/automate/getting-started/ |
-| History visibility and scope | not copied | https://www.palantir.com/docs/foundry/automate/history-visibility-and-scope/ |
-| Automation history | not copied | https://www.palantir.com/docs/foundry/automate/history/ |
-| Integrations | not copied | https://www.palantir.com/docs/foundry/automate/integrations/ |
-| Limits | not copied | https://www.palantir.com/docs/foundry/automate/limits/ |
-| Manual executions | not copied | https://www.palantir.com/docs/foundry/automate/manual-execution/ |
-| Add an automation to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/automate/marketplace-automate/ |
-| Muting, pausing, and expiration | not copied | https://www.palantir.com/docs/foundry/automate/muting-pausing-expiration/ |
-| Notification settings | not copied | https://www.palantir.com/docs/foundry/automate/notification-settings/ |
+| Error reference | palantir/docs/foundry/automate/errors.md | https://www.palantir.com/docs/foundry/automate/errors/ |
+| Evaluation frequency | palantir/docs/foundry/automate/evaluation-frequency.md | https://www.palantir.com/docs/foundry/automate/evaluation-frequency/ |
+| Notify contract owner when status changes | palantir/docs/foundry/automate/example-dynamic-contract-owner.md | https://www.palantir.com/docs/foundry/automate/example-dynamic-contract-owner/ |
+| Close tickets after a specified time | palantir/docs/foundry/automate/example-relative-time-condition.md | https://www.palantir.com/docs/foundry/automate/example-relative-time-condition/ |
+| Send a weekly report | palantir/docs/foundry/automate/example-weekly-report.md | https://www.palantir.com/docs/foundry/automate/example-weekly-report/ |
+| Execution settings | palantir/docs/foundry/automate/execution-settings.md | https://www.palantir.com/docs/foundry/automate/execution-settings/ |
+| Getting started | palantir/docs/foundry/automate/getting-started.md | https://www.palantir.com/docs/foundry/automate/getting-started/ |
+| History visibility and scope | palantir/docs/foundry/automate/history-visibility-and-scope.md | https://www.palantir.com/docs/foundry/automate/history-visibility-and-scope/ |
+| Automation history | palantir/docs/foundry/automate/history.md | https://www.palantir.com/docs/foundry/automate/history/ |
+| Integrations | palantir/docs/foundry/automate/integrations.md | https://www.palantir.com/docs/foundry/automate/integrations/ |
+| Limits | palantir/docs/foundry/automate/limits.md | https://www.palantir.com/docs/foundry/automate/limits/ |
+| Manual executions | palantir/docs/foundry/automate/manual-execution.md | https://www.palantir.com/docs/foundry/automate/manual-execution/ |
+| Add an automation to a Marketplace product | palantir/docs/foundry/automate/marketplace-automate.md | https://www.palantir.com/docs/foundry/automate/marketplace-automate/ |
+| Muting, pausing, and expiration | palantir/docs/foundry/automate/muting-pausing-expiration.md | https://www.palantir.com/docs/foundry/automate/muting-pausing-expiration/ |
+| Notification settings | palantir/docs/foundry/automate/notification-settings.md | https://www.palantir.com/docs/foundry/automate/notification-settings/ |
 |  | palantir/docs/foundry/automate/overview.md | https://www.palantir.com/docs/foundry/automate/overview/ |
-| Performance best practices | not copied | https://www.palantir.com/docs/foundry/automate/performance-best-practices/ |
-| Permissions | not copied | https://www.palantir.com/docs/foundry/automate/permissions/ |
-| Manual and automatic retries | not copied | https://www.palantir.com/docs/foundry/automate/retries/ |
-| Security | not copied | https://www.palantir.com/docs/foundry/automate/security/ |
-| Streaming | not copied | https://www.palantir.com/docs/foundry/automate/streaming/ |
-| Third-party application ownership | not copied | https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/ |
-| Troubleshooting performance | not copied | https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/ |
+| Performance best practices | palantir/docs/foundry/automate/performance-best-practices.md | https://www.palantir.com/docs/foundry/automate/performance-best-practices/ |
+| Permissions | palantir/docs/foundry/automate/permissions.md | https://www.palantir.com/docs/foundry/automate/permissions/ |
+| Manual and automatic retries | palantir/docs/foundry/automate/retries.md | https://www.palantir.com/docs/foundry/automate/retries/ |
+| Security | palantir/docs/foundry/automate/security.md | https://www.palantir.com/docs/foundry/automate/security/ |
+| Streaming | palantir/docs/foundry/automate/streaming.md | https://www.palantir.com/docs/foundry/automate/streaming/ |
+| Third-party application ownership | palantir/docs/foundry/automate/third-party-app-ownership.md | https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/ |
+| Troubleshooting performance | palantir/docs/foundry/automate/troubleshooting-performance.md | https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/ |
 
 #### foundry/autopilot (0/9 copied)
 
@@ -1102,15 +1102,15 @@ Hierarchical catalog of documentation pages and other official publications.
 | Zoho Projects | not copied | https://www.palantir.com/docs/foundry/available-connectors/zoho-projects/ |
 | Zuora | not copied | https://www.palantir.com/docs/foundry/available-connectors/zuora/ |
 
-#### foundry/boardroom (0/5 copied)
+#### foundry/boardroom (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Configure a boardroom | not copied | https://www.palantir.com/docs/foundry/boardroom/configure-a-boardroom/ |
-| Create a boardroom | not copied | https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom/ |
-| Boardroom modes | not copied | https://www.palantir.com/docs/foundry/boardroom/modes/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/boardroom/overview/ |
-| Use skills and templates | not copied | https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/ |
+| Configure a boardroom | palantir/docs/foundry/boardroom/configure-a-boardroom.md | https://www.palantir.com/docs/foundry/boardroom/configure-a-boardroom/ |
+| Create a boardroom | palantir/docs/foundry/boardroom/create-a-boardroom.md | https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom/ |
+| Boardroom modes | palantir/docs/foundry/boardroom/modes.md | https://www.palantir.com/docs/foundry/boardroom/modes/ |
+| Overview | palantir/docs/foundry/boardroom/overview.md | https://www.palantir.com/docs/foundry/boardroom/overview/ |
+| Use skills and templates | palantir/docs/foundry/boardroom/skills-and-templates.md | https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/ |
 
 #### foundry/building-pipelines (0/43 copied)
 
@@ -1206,30 +1206,30 @@ Hierarchical catalog of documentation pages and other official publications.
 | Session logging | palantir/docs/foundry/chatbot-studio/session-logging.md | https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/ |
 | Overview | palantir/docs/foundry/chatbot-studio/tools.md | https://www.palantir.com/docs/foundry/chatbot-studio/tools/ |
 
-#### foundry/checkpoints (0/6 copied)
+#### foundry/checkpoints (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Checkpoint types | not copied | https://www.palantir.com/docs/foundry/checkpoints/checkpoint-types/ |
-| Add checkpoint configurations to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace/ |
-| Configure checkpoints | not copied | https://www.palantir.com/docs/foundry/checkpoints/configure-checkpoints/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/checkpoints/core-concepts/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/checkpoints/overview/ |
-| Review checkpoint records | not copied | https://www.palantir.com/docs/foundry/checkpoints/review-checkpoint-records/ |
+| Checkpoint types | palantir/docs/foundry/checkpoints/checkpoint-types.md | https://www.palantir.com/docs/foundry/checkpoints/checkpoint-types/ |
+| Add checkpoint configurations to a Marketplace product | palantir/docs/foundry/checkpoints/checkpoints-marketplace.md | https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace/ |
+| Configure checkpoints | palantir/docs/foundry/checkpoints/configure-checkpoints.md | https://www.palantir.com/docs/foundry/checkpoints/configure-checkpoints/ |
+| Core concepts | palantir/docs/foundry/checkpoints/core-concepts.md | https://www.palantir.com/docs/foundry/checkpoints/core-concepts/ |
+| Overview | palantir/docs/foundry/checkpoints/overview.md | https://www.palantir.com/docs/foundry/checkpoints/overview/ |
+| Review checkpoint records | palantir/docs/foundry/checkpoints/review-checkpoint-records.md | https://www.palantir.com/docs/foundry/checkpoints/review-checkpoint-records/ |
 
-#### foundry/cipher (0/9 copied)
+#### foundry/cipher (9/9 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Apply operations on columns of datasets | not copied | https://www.palantir.com/docs/foundry/cipher/apply-operations/ |
-| Add Cipher to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/cipher/cipher-marketplace/ |
-| Use CipherText properties in Functions and Actions | not copied | https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/cipher/core-concepts/ |
-| Decrypt individual values across applications | not copied | https://www.palantir.com/docs/foundry/cipher/decrypt-individual-values/ |
-| Example use case | not copied | https://www.palantir.com/docs/foundry/cipher/example-use-case/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/cipher/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/cipher/overview/ |
-| Use Cipher for visual obfuscation | not copied | https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/ |
+| Apply operations on columns of datasets | palantir/docs/foundry/cipher/apply-operations.md | https://www.palantir.com/docs/foundry/cipher/apply-operations/ |
+| Add Cipher to a Marketplace product | palantir/docs/foundry/cipher/cipher-marketplace.md | https://www.palantir.com/docs/foundry/cipher/cipher-marketplace/ |
+| Use CipherText properties in Functions and Actions | palantir/docs/foundry/cipher/ciphertext-in-functions-and-actions.md | https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions/ |
+| Core concepts | palantir/docs/foundry/cipher/core-concepts.md | https://www.palantir.com/docs/foundry/cipher/core-concepts/ |
+| Decrypt individual values across applications | palantir/docs/foundry/cipher/decrypt-individual-values.md | https://www.palantir.com/docs/foundry/cipher/decrypt-individual-values/ |
+| Example use case | palantir/docs/foundry/cipher/example-use-case.md | https://www.palantir.com/docs/foundry/cipher/example-use-case/ |
+| Getting started | palantir/docs/foundry/cipher/getting-started.md | https://www.palantir.com/docs/foundry/cipher/getting-started/ |
+| Overview | palantir/docs/foundry/cipher/overview.md | https://www.palantir.com/docs/foundry/cipher/overview/ |
+| Use Cipher for visual obfuscation | palantir/docs/foundry/cipher/visual-obfuscation.md | https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/ |
 
 #### foundry/code-repositories (0/35 copied)
 
@@ -1318,24 +1318,24 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/ |
 | Moving to production | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/ |
 
-#### foundry/code-workspaces (0/14 copied)
+#### foundry/code-workspaces (14/14 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Code viewer | not copied | https://www.palantir.com/docs/foundry/code-workspaces/code-viewer/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/code-workspaces/code-workspaces-faq/ |
-| Compute usage | not copied | https://www.palantir.com/docs/foundry/code-workspaces/compute-usage/ |
-| Interact with data | not copied | https://www.palantir.com/docs/foundry/code-workspaces/data/ |
-| Interact with external systems | not copied | https://www.palantir.com/docs/foundry/code-workspaces/external-systems/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workspaces/getting-started/ |
-| JupyterLab® | not copied | https://www.palantir.com/docs/foundry/code-workspaces/jupyterlab/ |
-| Interact with the Ontology | not copied | https://www.palantir.com/docs/foundry/code-workspaces/ontology/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workspaces/overview/ |
-| Palantir-provided models | not copied | https://www.palantir.com/docs/foundry/code-workspaces/palantir-provided-models/ |
-| RStudio® Workbench | not copied | https://www.palantir.com/docs/foundry/code-workspaces/rstudio/ |
-| Security | not copied | https://www.palantir.com/docs/foundry/code-workspaces/security/ |
-| Train and interact with models | not copied | https://www.palantir.com/docs/foundry/code-workspaces/training-models/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/ |
+| Code viewer | palantir/docs/foundry/code-workspaces/code-viewer.md | https://www.palantir.com/docs/foundry/code-workspaces/code-viewer/ |
+| FAQ | palantir/docs/foundry/code-workspaces/code-workspaces-faq.md | https://www.palantir.com/docs/foundry/code-workspaces/code-workspaces-faq/ |
+| Compute usage | palantir/docs/foundry/code-workspaces/compute-usage.md | https://www.palantir.com/docs/foundry/code-workspaces/compute-usage/ |
+| Interact with data | palantir/docs/foundry/code-workspaces/data.md | https://www.palantir.com/docs/foundry/code-workspaces/data/ |
+| Interact with external systems | palantir/docs/foundry/code-workspaces/external-systems.md | https://www.palantir.com/docs/foundry/code-workspaces/external-systems/ |
+| Getting started | palantir/docs/foundry/code-workspaces/getting-started.md | https://www.palantir.com/docs/foundry/code-workspaces/getting-started/ |
+| JupyterLab® | palantir/docs/foundry/code-workspaces/jupyterlab.md | https://www.palantir.com/docs/foundry/code-workspaces/jupyterlab/ |
+| Interact with the Ontology | palantir/docs/foundry/code-workspaces/ontology.md | https://www.palantir.com/docs/foundry/code-workspaces/ontology/ |
+| Overview | palantir/docs/foundry/code-workspaces/overview.md | https://www.palantir.com/docs/foundry/code-workspaces/overview/ |
+| Palantir-provided models | palantir/docs/foundry/code-workspaces/palantir-provided-models.md | https://www.palantir.com/docs/foundry/code-workspaces/palantir-provided-models/ |
+| RStudio® Workbench | palantir/docs/foundry/code-workspaces/rstudio.md | https://www.palantir.com/docs/foundry/code-workspaces/rstudio/ |
+| Security | palantir/docs/foundry/code-workspaces/security.md | https://www.palantir.com/docs/foundry/code-workspaces/security/ |
+| Train and interact with models | palantir/docs/foundry/code-workspaces/training-models.md | https://www.palantir.com/docs/foundry/code-workspaces/training-models/ |
+| Troubleshooting | palantir/docs/foundry/code-workspaces/troubleshooting.md | https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/ |
 
 #### foundry/compass (0/10 copied)
 
