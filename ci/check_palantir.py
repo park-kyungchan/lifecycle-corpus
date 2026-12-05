@@ -27,6 +27,11 @@ SOURCES_INDEX = "palantir/index/sources.jsonl"
 CONCEPTS = "palantir/index/concepts.json"
 DECISIONS = "palantir/index/decisions.jsonl"
 ROUTES = "palantir/index/routes.jsonl"
+ALIASES = "palantir/index/aliases.jsonl"
+CONFLICTS = "palantir/index/conflicts.jsonl"
+CHANGES = "palantir/index/changes.jsonl"
+CARDS = "palantir/index/cards.jsonl"
+SUPERSEDED = "palantir/raw/superseded/"
 INDEX = "palantir/INDEX.md"
 TRENDS = "palantir/TRENDS.md"
 SOURCES = "palantir/SOURCES.md"
@@ -34,6 +39,7 @@ TALKS_INDEX = "palantir/talks/INDEX.md"
 TALKS_README = "palantir/talks/README.md"
 START = "palantir/START.md"
 MAPS = "palantir/maps/"
+ALIASES_MAP = "palantir/maps/aliases.md"
 RENDERED = (INDEX, TRENDS, SOURCES, TALKS_INDEX, START)
 BOUNDED = frozenset((INDEX, TRENDS, SOURCES, START))
 BOUND = 40960
@@ -41,7 +47,9 @@ LINE_MAX = 400
 START_LINES = 150
 START_MONTHS = 6
 REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES)
-INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES))
+INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES, ALIASES, CONFLICTS,
+                         CHANGES, CARDS))
+START_ALIAS_LINES = 6
 
 CLASSES = ("documentation", "writing", "talk", "index", "raw")
 SOURCE_KINDS = ("blog", "site", "whitepaper", "community", "talk-video")
@@ -72,13 +80,31 @@ MARKS = (("rename", re.compile(r"(?i:\brenam|\bnow (?:called|named|known as)\b|\
          ("GA", re.compile(r"\bGA\b|(?i:generally available|general availability)")))
 MONTH_FILE = re.compile(r"palantir/docs/([^/]+)/announcements/([0-9]{4}-[0-9]{2})\.md\Z")
 YEAR_FILE = re.compile(r"palantir/docs/([^/]+)/release-notes/([0-9]{4})\.md\Z")
+SERVED = "## Content as served"
+_NAMED = r"(?:[\"“*_`]+[A-Za-z.]|\[?[A-Z])"
+_CAPITAL = r"[\"“*_`]*\[?[A-Z]"
+RENAME = re.compile("|".join((
+    r"(?i:\bformerly)(?:\s+(?:known\s+as|called|named))?\s+(?:an?\s+|the\s+)?" + _NAMED,
+    r"(?i:\bpreviously)\s+(?:known\s+as|called|named)\s+(?:an?\s+|the\s+)?" + _NAMED,
+    r"\b(?:was|were|is|are|be|been)\s+renamed(?:\s+from\s+[^.;:,]{1,60}?)?(?:\s+(?:to|as))?\s+(?:the\s+)?" + _NAMED,
+    r"\b(?:is|are)\s+now\s+(?:called|named|known\s+as)\s+(?:the\s+)?" + _CAPITAL,
+    r"(?:^#{1,6}[ \t]+[^.;:]*?|^[ \t]*|\b(?:and|[Ww]e)[ \t]+)(?i:renamed)[ \t]+(?:[^.;:,]{0,60}?[ \t])?(?:to|as)[ \t]+"
+    r"(?:the[ \t]+)?" + _NAMED)))
+RENAME_WORD = re.compile(r"(?i:formerly|previously|renamed|now (?:called|named|known))")
+LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+MARKUP = re.compile(r"[*_`\"“”'’\\\[\]]")
 WRITING_KINDS = {"blog": "blog", "site": "site", "whitepapers": "whitepaper"}
 KIND_CLASS = {"blog": "publisher writing", "site": "publisher writing", "whitepaper": "publisher writing",
               "community": "community threads", "talk-video": "talk transcripts"}
 CELL_LEGEND = ("Each decision: its routes as `role: path:a-b · class · § the heading the lines are"
                " under`. decides: the docs passage that decides it; also: a passage that adds to it;"
                " said: what a talk said (a talk, never documentation), the latest first. Read only those"
-               " lines; cite `path:a-b`.")
+               " lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by"
+               " that conflict: every value with its lines, date and class, which value is current and"
+               " why; the conflicts of this cell close the map.")
+ALIASES_LEGEND = ("One line a name and an earlier name of it, as a docs copy says: the name, the earlier"
+                  " name, and each passage `path:a-b` that says so. Search for both names; a source that"
+                  " uses the earlier name speaks of the same thing.")
 DOCS_LEGEND = ("One line a copy: path, title, copy date, length; then its level-2 headings as `line"
                " heading` and its level-3 headings as `line › heading`. A section runs from its"
                " heading's line to the line before the next heading. Read only those lines (`sed -n"
@@ -119,6 +145,8 @@ START_RULES = [
     "  date: say so, and say what replaced it.",
     "- When two passages disagree, cite both and say which is current and why (the later dated one; a",
     "  docs copy over a talk or a writing for what the product does).",
+    "- A fact under \"Known conflicts\" below has passages that disagree: cite the current one and name",
+    "  the other. A name under \"Also known as\" had earlier names: search for those too.",
     "- Say \"not in the corpus\" only after the maps and the search below found nothing.",
     "- Never cite palantir/index/, palantir/maps/, palantir/raw/, this file or another index, a talk's",
     "  synthesized sections (its front matter's `synthesized`: TL;DR, Outline, Key facts, Corrections",
@@ -267,19 +295,47 @@ def is_terms(v):
     return isinstance(v, list) and len(v) > 0 and all(is_text(x) for x in v)
 
 
+def is_hex(v):
+    return isinstance(v, str) and bool(HEX.match(v))
+
+
+def is_basis(v):
+    """A non-empty list of {path, sha256}, one item a path."""
+    return (isinstance(v, list) and len(v) > 0
+            and all(isinstance(x, dict) and set(x) == {"path", "sha256"} and is_text(x["path"])
+                    and is_hex(x["sha256"]) for x in v)
+            and len({x["path"] for x in v}) == len(v))
+
+
+def is_shas(v):
+    return isinstance(v, list) and len(v) > 0 and all(is_hex(x) for x in v) and len(set(v)) == len(v)
+
+
+def is_values(v):
+    return isinstance(v, list) and len(v) >= 2 and all(shaped(x, VALUE_FIELDS) for x in v)
+
+
 MANIFEST_FIELDS = {"path": is_text, "sha256": is_str_or_null, "class": is_str,
                    "source": is_str_or_null, "copied": is_str_or_null,
                    "title": is_str_or_null, "former": is_former}
-MANIFEST_OPTIONAL = {"markdown_sha256": is_str, "same_as": is_text}
+MANIFEST_OPTIONAL = {"markdown_sha256": is_str, "same_as": is_text, "former_sha": is_shas}
 PAGE_FIELDS = {"url": is_text, "section": is_str, "title": is_str, "path": is_str_or_null}
 SOURCE_FIELDS = {"url": is_text, "kind": is_str, "title": is_str,
                  "date_published": is_str_or_null, "path": is_str_or_null}
-DECISION_FIELDS = {"id": is_text, "cell": is_str, "question": is_text, "silent": is_silent}
-DECISION_OPTIONAL = {"search": is_terms}
+DECISION_FIELDS = {"id": is_text, "cell": is_str, "question": is_text, "silent": is_silent,
+                   "basis": is_basis}
+SILENT_FIELDS = {"search": is_terms}
 ROUTE_FIELDS = {"decision": is_str, "role": is_str, "path": is_str, "lines": is_lines,
                 "quote": is_str}
 SAID_FIELDS = {"event": is_text, "date": is_str_or_null, "confirms": is_str}
+DECIDES_FIELDS = {"basis": is_basis}
 CELL_FIELDS = {"id": is_text, "title": is_text, "definition": is_text}
+VALUE_FIELDS = {"value": is_text, "path": is_text, "lines": is_lines, "date": is_str_or_null,
+                "class": is_str}
+CONFLICT_FIELDS = {"id": is_text, "fact": is_text, "values": is_values, "current": is_text,
+                   "why": is_text, "basis": is_basis}
+ALIAS_FIELDS = {"old": is_text, "new": is_text, "path": is_text, "lines": is_lines, "basis": is_basis}
+CHANGE_FIELDS = {"path": is_text, "old_sha": is_hex, "new_sha": is_hex, "date": is_str}
 
 
 def shaped(obj, fields):
@@ -300,7 +356,7 @@ def manifest_shaped(obj):
         return False
     if "markdown_sha256" in rest and obj["class"] != "documentation":
         return False
-    if "same_as" in rest and obj["class"] not in ("documentation", "writing"):
+    if ("same_as" in rest or "former_sha" in rest) and obj["class"] not in ("documentation", "writing"):
         return False
     return all(MANIFEST_OPTIONAL[k](v) for k, v in rest.items())
 
@@ -312,7 +368,7 @@ def decision_shaped(obj):
     rest = {k: v for k, v in obj.items() if k not in DECISION_FIELDS}
     if not shaped(base, DECISION_FIELDS):
         return False
-    return not rest or (obj["silent"] is not False and shaped(rest, DECISION_OPTIONAL))
+    return not rest if obj["silent"] is False else shaped(rest, SILENT_FIELDS)
 
 
 def route_shaped(obj):
@@ -324,9 +380,11 @@ def route_shaped(obj):
         return False
     if obj["role"] == "said":
         return shaped(rest, SAID_FIELDS)
-    if obj["role"] in ("decides", "also"):
+    if obj["role"] == "decides":
+        return shaped(rest, DECIDES_FIELDS)
+    if obj["role"] == "also":
         return not rest
-    return not rest or shaped(rest, SAID_FIELDS)
+    return not rest or shaped(rest, SAID_FIELDS) or shaped(rest, DECIDES_FIELDS)
 
 
 def date_ok(v):
@@ -341,6 +399,45 @@ def date_ok(v):
 
 def normal(text):
     return re.sub(r"\s+", " ", text).strip()
+
+
+def plain(text):
+    """A text compared for a name: links reduced to their text, emphasis, quotes and brackets left out,
+    white space runs as one space, lower case."""
+    return normal(MARKUP.sub("", LINK.sub(r"\1", text))).lower()
+
+
+def superseded_path(path, sha):
+    """The place of a copy replaced by a refresh: palantir/raw/superseded/<path under palantir/>@<sha12>."""
+    rel = path[len(P):] if path.startswith(P) else path
+    stem, dot, ext = rel.rpartition(".")
+    if not dot or "/" in ext:
+        stem, ext = rel, ""
+    return f"{SUPERSEDED}{stem}@{sha[:12]}" + (f".{ext}" if ext else "")
+
+
+def prose(text):
+    """(line number, line) of a Markdown text outside its front matter and code fences, up to the
+    JSON body of an API page (a line beginning `## Content as served`)."""
+    lines = text.split("\n")
+    start = 0
+    if lines and lines[0].rstrip() == "---":
+        start = next((i + 1 for i in range(1, len(lines)) if lines[i].rstrip() == "---"), 0)
+    fence = None
+    for i in range(start, len(lines)):
+        line = lines[i]
+        if fence is not None:
+            bare = line.strip()
+            if bare and set(bare) == {fence[0]} and len(bare) >= len(fence):
+                fence = None
+            continue
+        m = FENCE.match(line)
+        if m:
+            fence = m.group(1)
+            continue
+        if line.startswith(SERVED):
+            return
+        yield i + 1, line
 
 
 # ---- the check -------------------------------------------------------------------------------
@@ -359,6 +456,10 @@ class State:
         self.routes = []
         self.pages = []
         self.sources = []
+        self.conflicts = []
+        self.aliases = []
+        self.changes = []
+        self.texts = {}
 
     def refuse(self, code, path, line=None):
         self.errors.append(f"{code}@{path}" + (f":{line}" if line is not None else ""))
@@ -392,6 +493,14 @@ def check(root, rendering=False):
         check_decisions(s)
     if (root / ROUTES).is_file():
         check_routes(s)
+    if (root / CONFLICTS).is_file():
+        check_conflicts(s)
+    if (root / ALIASES).is_file():
+        check_aliases(s)
+    check_changes(s)
+    if (root / CARDS).is_file():
+        check_cards(s)
+    check_silence(s)
     check_duplicates(s)
     check_outside(s)
     return s
@@ -590,6 +699,8 @@ def check_routes(s):
             s.refuse("same_as_routed", ROUTES, n)
         if role == "decides" and cls == "documentation":
             decided.add(obj["decision"])
+        if role == "decides" and stale(s, obj["basis"], [path]):
+            s.refuse("basis_stale", ROUTES, n)
         f = s.root / path
         if not f.is_file():
             continue
@@ -603,11 +714,180 @@ def check_routes(s):
             s.refuse("lines_out_of_range", ROUTES, n)
         elif 6 <= words <= 30 and normal(obj["quote"]) not in normal("\n".join(lines[a - 1:b])):
             s.refuse("quote_not_found", ROUTES, n)
+    rests = {}
+    for _, r in s.routes:
+        if r["role"] == "decides":
+            rests.setdefault(r["decision"], set()).add(r["path"])
     for n, d in s.decisions:
         if d["silent"] is False and d["id"] not in decided:
             s.refuse("decision_undecided", DECISIONS, n)
         if d["silent"] is not False and d["id"] in decided:
             s.refuse("silent_decided", DECISIONS, n)
+        if stale(s, d["basis"], rests.get(d["id"], ())):
+            s.refuse("basis_stale", DECISIONS, n)
+
+
+def stale(s, basis, needed=()):
+    """True when a basis does not hold, as the manifest holds it, the sha256 of each path it names and
+    of every path the record rests on."""
+    have = {b["path"]: b["sha256"] for b in basis}
+    for path in set(have) | set(needed):
+        rec = s.records.get(path)
+        if path not in have or rec is None or rec[1]["sha256"] != have[path]:
+            return True
+    return False
+
+
+def passage(s, path, lines, classes, codes):
+    """Check a passage path:lines that a record names; codes collects the refusals. The text of the
+    file, or None."""
+    rec = s.records.get(path)
+    if rec is None:
+        codes.add("route_path_unknown")
+        return None
+    if class_of(path) not in classes:
+        codes.add("route_class_refused")
+        return None
+    if rec[1].get("same_as") is not None:
+        codes.add("same_as_routed")
+    a, b = lines
+    if b - a > 80:
+        codes.add("lines_too_long")
+    f = s.root / path
+    if not f.is_file():
+        return None
+    text = s.texts.get(path)
+    if text is None:
+        text = s.texts[path] = read_text(f)
+    if not 1 <= a <= b <= len(text.splitlines()):
+        codes.add("lines_out_of_range")
+        return None
+    return text
+
+
+def check_conflicts(s):
+    cell_ids = {c["id"] for c in s.cells}
+    prev = None
+    for n, obj in jsonl(s.root, CONFLICTS):
+        if not shaped(obj, CONFLICT_FIELDS):
+            s.refuse("record_invalid", CONFLICTS, n)
+            continue
+        codes = set()
+        if prev is not None and obj["id"] <= prev:
+            codes.add("unsorted")
+        prev = obj["id"]
+        if obj["id"].split(".", 1)[0] not in cell_ids or "." not in obj["id"]:
+            codes.add("cell_unknown")
+        for v in obj["values"]:
+            if v["date"] is not None and not date_ok(v["date"]):
+                codes.add("date_invalid")
+            if v["class"] != class_of(v["path"]):
+                codes.add("class_differs")
+            passage(s, v["path"], v["lines"], ("documentation", "writing", "talk"), codes)
+        if stale(s, obj["basis"], [v["path"] for v in obj["values"]]):
+            codes.add("basis_stale")
+        for code in sorted(codes):
+            s.refuse(code, CONFLICTS, n)
+        s.conflicts.append(obj)
+
+
+def check_aliases(s):
+    prev = None
+    for n, obj in jsonl(s.root, ALIASES):
+        if not shaped(obj, ALIAS_FIELDS) or plain(obj["old"]) == plain(obj["new"]):
+            s.refuse("record_invalid", ALIASES, n)
+            continue
+        codes = set()
+        key = (obj["new"], obj["old"], obj["path"])
+        if prev is not None and key <= prev:
+            codes.add("unsorted")
+        prev = key
+        text = passage(s, obj["path"], obj["lines"], ("documentation", "writing"), codes)
+        if text is not None:
+            a, b = obj["lines"]
+            span = plain("\n".join(text.splitlines()[a - 1:b]))
+            if plain(obj["old"]) not in span or plain(obj["new"]) not in span:
+                codes.add("quote_not_found")
+        if stale(s, obj["basis"], [obj["path"]]):
+            codes.add("basis_stale")
+        for code in sorted(codes):
+            s.refuse(code, ALIASES, n)
+        s.aliases.append(obj)
+
+
+def check_changes(s):
+    """R56: each former_sha of a copy has its change, and each change its replaced copy."""
+    seen = set()
+    if (s.root / CHANGES).is_file():
+        prev = None
+        for n, obj in jsonl(s.root, CHANGES):
+            if not shaped(obj, CHANGE_FIELDS):
+                s.refuse("record_invalid", CHANGES, n)
+                continue
+            key = (obj["date"], obj["path"], obj["old_sha"])
+            if prev is not None and key <= prev:
+                s.refuse("unsorted", CHANGES, n)
+            prev = key
+            if not date_ok(obj["date"]):
+                s.refuse("date_invalid", CHANGES, n)
+            rec = s.records.get(obj["path"])
+            shas = (rec[1].get("former_sha") or []) if rec else []
+            if obj["old_sha"] not in shas:
+                s.refuse("change_invalid", CHANGES, n)
+            else:
+                i = shas.index(obj["old_sha"])
+                if obj["new_sha"] != (shas[i + 1] if i + 1 < len(shas) else rec[1]["sha256"]):
+                    s.refuse("change_invalid", CHANGES, n)
+                seen.add((obj["path"], obj["old_sha"]))
+            old = s.records.get(superseded_path(obj["path"], obj["old_sha"]))
+            if old is None or old[1]["sha256"] != obj["old_sha"]:
+                s.refuse("superseded_missing", CHANGES, n)
+            s.changes.append(obj)
+    for path, (n, obj) in sorted(s.records.items(), key=lambda kv: kv[1][0]):
+        if any((path, sha) not in seen for sha in obj.get("former_sha") or []):
+            s.refuse("change_invalid", MANIFEST, n)
+
+
+def check_cards(s):
+    for n, obj in jsonl(s.root, CARDS):
+        if not isinstance(obj, dict) or not is_basis(obj.get("basis")):
+            s.refuse("record_invalid", CARDS, n)
+        elif stale(s, obj["basis"]):
+            s.refuse("basis_stale", CARDS, n)
+
+
+def check_silence(s):
+    """R50: no term of a silent decision's search is in the title or a level-1 to level-3 heading of a
+    documentation copy."""
+    silent = [(n, d) for n, d in s.decisions if d["silent"] is not False and d.get("search")]
+    if not silent:
+        return
+    names = []
+    for rel in s.files:
+        rec = s.records.get(rel)
+        if class_of(rel) != "documentation" or rec is None or rec[1].get("same_as"):
+            continue
+        names.append(rec[1].get("title") or "")
+        names += [h for _, level, h in outline(read_text(s.root / rel))[1] if level <= 3]
+    names = "\n".join(names)
+    for n, d in silent:
+        for term in d["search"]:
+            if re.search(r"(?<![A-Za-z0-9])" + re.escape(term.strip()) + r"(?![A-Za-z0-9])", names, re.I):
+                s.refuse("silent_has_hits", DECISIONS, n)
+                break
+
+
+def check_rename(s, rel, text, held):
+    """R52: a line of a documentation copy saying a name was formerly, previously or is now known as
+    another, or was renamed, needs an alias record of that copy."""
+    rec = s.records.get(rel)
+    if (class_of(rel) != "documentation" or rec is None or rec[1].get("same_as") or rel in held
+            or not rel.endswith(".md") or not RENAME_WORD.search(text.split("\n" + SERVED, 1)[0])):
+        return
+    for n, line in prose(text):
+        if RENAME.search(line):
+            s.refuse("alias_missing", rel, n)
+            return
 
 
 def check_duplicates(s):
@@ -622,9 +902,12 @@ def check_duplicates(s):
         return p
 
     groups = {}
+    held = {a["path"] for a in s.aliases}
     for rel in s.files:
         if class_of(rel) in ("documentation", "writing") and rel in s.records:
-            body = normal(body_of(read_text(s.root / rel)))
+            text = read_text(s.root / rel)
+            check_rename(s, rel, text, held)
+            body = normal(body_of(text))
             key = hashlib.sha256(body.encode("utf-8")).hexdigest()
             groups.setdefault(key, []).append(rel)
     for paths in groups.values():
@@ -814,6 +1097,16 @@ class Render:
         for _, r in s.routes:
             self.by_decision.setdefault(r["decision"], []).append(r)
         self.question = {d["id"]: d["question"] for _, d in s.decisions}
+        self.touch = {}
+        for c in s.conflicts:
+            for v in c["values"]:
+                self.touch.setdefault(v["path"], []).append((v["lines"], c))
+        self.formerly = {}
+        for a in s.aliases:
+            if len(a["new"].split()) >= 2:
+                self.formerly.setdefault(a["new"], []).append(a["old"])
+        self.formerly = [(re.compile(r"(?<!\w)" + re.escape(plain(new)) + r"(?!\w)"), new, list(dict.fromkeys(olds)))
+                         for new, olds in sorted(self.formerly.items())]
 
     # -- helpers
 
@@ -864,6 +1157,34 @@ class Render:
             out += f", {route['date']}"
         h = self.under(route["path"], route["lines"][0])
         return f"{out} · § {h}" if h else out
+
+    def touching(self, route):
+        """The conflicts with a value whose lines overlap the route's, in the order of conflicts.jsonl."""
+        a, b = route["lines"]
+        out = []
+        for (first, last), c in self.touch.get(route["path"], []):
+            if first <= b and a <= last and c not in out:
+                out.append(c)
+        return out
+
+    def conflict_lines(self, c, lead):
+        """A conflict's values, each with its lines, date and class, then which is current and why."""
+        out = []
+        for v in c["values"]:
+            out += wrap_line(f"{lead}- {v['value']} · {ref(v)} · {v['date'] or 'undated'} ·"
+                             f" {self.class_label(v['path'])}")
+        return out + wrap_line(f"{lead}- current: {c['current']}. Why: {c['why']}")
+
+    def conflict_note(self, route, shown):
+        """The conflicts a route's lines touch: in full the first time in a decision, then by id."""
+        out = []
+        for c in self.touching(route):
+            if c["id"] in shown:
+                out += wrap_line(f"  - conflict `{c['id']}`: as above")
+                continue
+            shown.add(c["id"])
+            out += wrap_line(f"  - conflict `{c['id']}`: {c['fact']}") + self.conflict_lines(c, "    ")
+        return out
 
     def parts(self, base, title, sources, intro, blocks):
         """Write <base>.md, or, over the bound, <base>-01.md, <base>-02.md ... and <base>.md listing
@@ -924,6 +1245,7 @@ class Render:
             for d in ds:
                 i = d["id"]
                 rs = self.by_decision.get(i, [])
+                shown = set()
                 silent = d["silent"] is not False
                 lines = wrap_line(f"## `{i}`{' (silent)' if silent else ''}: {d['question']}") + [""]
                 if silent:
@@ -933,25 +1255,29 @@ class Render:
                 for role in ("decides", "also"):
                     for r in rs:
                         if r["role"] == role:
-                            lines += wrap_line(f"- {role}: {ref(r)} · {self.where(r)}")
+                            lines += wrap_line(f"- {role}: {ref(r)} · {self.where(r)}") + self.conflict_note(r, shown)
                 said = [r for r in rs if r["role"] == "said"]
                 top = latest(said)
                 for r in ([top] + [x for x in said if x is not top]) if top else []:
                     conf = r.get("confirms")
                     conf = "not documented yet" if conf == "not_documented" else f"confirmed by {conf}"
                     lines += wrap_line(f"- said{' (latest)' if r is top else ''}: {ref(r)} · {self.where(r)}"
-                                       f" · {conf}")
+                                       f" · {conf}") + self.conflict_note(r, shown)
                 if not rs:
                     lines.append("- no route yet")
                 blocks.append((i, lines + [""]))
             if not blocks:
-                blocks = [("none", ["No decision yet."])]
-            intro = wrap_line(c.get("definition", "")) + ["", CELL_LEGEND]
+                blocks = [("none", ["No decision yet.", ""])]
+            known = [k for k in s.conflicts if k["id"].split(".", 1)[0] == cid]
+            for k in known:
+                blocks.append((k["id"], wrap_line(f"## Conflict `{k['id']}`: {k['fact']}") + [""]
+                               + self.conflict_lines(k, "") + [""]))
+            intro = wrap_line(c.get("definition", "")) + [""] + wrap_line(CELL_LEGEND)
             rel = self.parts(f"{MAPS}cells/{cid}", f"{title} (`{cid}`)",
-                             f"{CONCEPTS}, {DECISIONS} and {ROUTES}", intro, blocks)
+                             f"{CONCEPTS}, {DECISIONS}, {ROUTES} and {CONFLICTS}", intro, blocks)
             silent = sum(1 for d in ds if d["silent"] is not False)
             routes = sum(len(self.by_decision.get(d["id"], [])) for d in ds)
-            rows.append((cid, title, len(ds), silent, routes, rel))
+            rows.append((cid, title, len(ds), silent, routes, rel, len(known)))
         out = [rendered_line(f"{CONCEPTS}, {DECISIONS} and {ROUTES}"), "",
                "# Palantir: decisions by the order of use", ""]
         out += wrap_line("Start at palantir/START.md. One line a cell of the order of use, and its map:"
@@ -960,9 +1286,10 @@ class Render:
                          " the heading the lines are under. Read only the lines a route names.") + [""]
         if not rows:
             out.append("No cell yet.")
-        for cid, title, nd, ns, nr, rel in rows:
+        for cid, title, nd, ns, nr, rel, nk in rows:
+            known = f", {nk} known conflict{'' if nk == 1 else 's'}" if nk else ""
             out += wrap_line(f"- `{cid}` {title}: {nd} decision{'' if nd == 1 else 's'} ({ns} silent),"
-                             f" {nr} route{'' if nr == 1 else 's'}: {rel}")
+                             f" {nr} route{'' if nr == 1 else 's'}{known}: {rel}")
         self.emit(INDEX, out)
         return rows
 
@@ -1001,7 +1328,15 @@ class Render:
     def copy_lines(self, rel, api):
         rec = self.record(rel)
         n, heads = self.outline(rel)
-        bits = [rel, rec.get("title") or rel.rsplit("/", 1)[-1],
+        title = rec.get("title") or rel.rsplit("/", 1)[-1]
+        bare = plain(title) if self.formerly else ""
+        found = [(m.start(), m.end(), names) for pattern, new, names in self.formerly for m in [pattern.search(bare)] if m]
+        olds = [old for a, b, names in found
+                if not any(x <= a and b <= y and y - x > b - a for x, y, _ in found)
+                for old in names if plain(old) not in bare]
+        if olds:
+            title += f" (formerly {', '.join(dict.fromkeys(olds))})"
+        bits = [rel, title,
                 f"copied {rec['copied']}" if rec.get("copied") else "copy date not recorded", f"{n} lines"]
         if rec.get("same_as"):
             bits.append(f"same body as {rec['same_as']}: cite that copy")
@@ -1029,6 +1364,8 @@ class Render:
                     by_month.setdefault(e[0][:7], []).append(e)
                 for month, entries in by_month.items():
                     months.setdefault(month, {"ann": [], "rel": []})["rel"].append((rel, entries))
+        for c in s.changes:
+            months.setdefault(c["date"][:7], {"ann": [], "rel": []}).setdefault("chg", []).append(c)
         rows = []
         sources = "the announcement copies under palantir/docs/<product>/announcements/ and the yearly" \
                   " release notes under palantir/docs/<product>/release-notes/"
@@ -1060,9 +1397,16 @@ class Render:
                     last = [""] if k + 1 == len(entries) else []
                     blocks.append((date, (head if k == 0 else []) + lines + last))
                 n_rel += len(entries)
-            rel = self.parts(f"{MAPS}changes/{month}", f"Changes of {month}", sources,
-                             wrap_line(CHANGES_LEGEND), blocks)
-            rows.append((month, n_ann, n_rel, marked, rel))
+            replaced = sorted(months[month].get("chg", []), key=lambda c: (c["date"], c["path"]))
+            for k, c in enumerate(replaced):
+                head = [f"## Copies replaced in {month}", ""] if k == 0 else []
+                last = [""] if k + 1 == len(replaced) else []
+                blocks.append((f"replaced {c['date']}", head + wrap_line(
+                    f"- {c['date']} · {c['path']} · {c['old_sha'][:12]} replaced by {c['new_sha'][:12]} · the"
+                    f" replaced copy: {superseded_path(c['path'], c['old_sha'])}") + last))
+            rel = self.parts(f"{MAPS}changes/{month}", f"Changes of {month}",
+                             sources + (f", and {CHANGES}" if replaced else ""), wrap_line(CHANGES_LEGEND), blocks)
+            rows.append((month, n_ann, n_rel, marked, rel, len(replaced)))
         return rows
 
     def talks(self):
@@ -1108,9 +1452,10 @@ class Render:
         out += ["## Changes by month", ""]
         if not months:
             out.append("No announcement or release-note copy yet.")
-        for month, n_ann, n_rel, marked, rel in months:
+        for month, n_ann, n_rel, marked, rel, n_chg in months:
+            replaced = f", {n_chg} cop{'y' if n_chg == 1 else 'ies'} replaced" if n_chg else ""
             out += wrap_line(f"- {month}: {n_ann} announcement{'' if n_ann == 1 else 's'}, {n_rel} release-note"
-                             f" entr{'y' if n_rel == 1 else 'ies'}, {marked} marked: {rel}")
+                             f" entr{'y' if n_rel == 1 else 'ies'}, {marked} marked{replaced}: {rel}")
         out += ["", "## Talks by event", ""]
         if not events:
             out += ["No session file yet.", ""]
@@ -1150,6 +1495,22 @@ class Render:
                            f" {cell_text(fm.get('writer_model', ''))} | {cell_text(synth)} |")
             out.append("")
         self.emit(TALKS_INDEX, out)
+
+    def aliases(self):
+        """palantir/maps/aliases.md: one line a name and an earlier name, with the passages that say so;
+        [(name, earlier names, number of passages)], the most cited first."""
+        groups = {}
+        for a in self.s.aliases:
+            groups.setdefault((a["new"], a["old"]), []).append(a)
+        blocks = [(new, wrap_line(f"- {new}, formerly {old}: " + ", ".join(ref(a) for a in rows)))
+                  for (new, old), rows in groups.items()]
+        self.parts(f"{MAPS}aliases", "Also known as", ALIASES, wrap_line(ALIASES_LEGEND),
+                   blocks or [("none", ["No alias yet."])])
+        names = {}
+        for (new, old), rows in groups.items():
+            shown, olds, n = names.get(plain(new), (new, [], 0))
+            names[plain(new)] = (shown, olds + [old] if plain(old) not in map(plain, olds) else olds, n + len(rows))
+        return sorted(names.values(), key=lambda x: (-x[2], by_bytes(x[0])))
 
     def sources(self):
         s = self.s
@@ -1212,7 +1573,7 @@ class Render:
         self.emit(SOURCES, out)
         return rows
 
-    def start(self, cells, products, months, events, talks):
+    def start(self, cells, products, months, events, talks, names):
         s = self.s
         count = {}
         for rel in s.files:
@@ -1243,14 +1604,35 @@ class Render:
         out += wrap_line("API endpoint pages (their JSON bodies left out above) are found by title in their"
                          " maps: `rg -n -i -e '<words>' palantir/maps/docs/*/api*.md`.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Map |", "| --- | --- | --- | --- |"]
-        for cid, title, nd, ns, nr, rel in cells:
+        for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {cell_text(title)} | {nd} | {rel} |")
+        maps = {cid: rel for cid, title, nd, ns, nr, rel, nk in cells}
+        out += ["", "## Known conflicts", ""]
+        if s.conflicts:
+            out += wrap_line("Facts on which copies disagree, and the value that is current. The map of the"
+                             " cell gives every value with its lines, date and class, and why one is current;"
+                             " cite the current passage and name the other.")
+            out += ["", "| Fact | Current | Map |", "| --- | --- | --- |"]
+            for c in s.conflicts:
+                out += wrap_line(f"| {cell_text(c['fact'])} | {cell_text(c['current'])} |"
+                                 f" {maps.get(c['id'].split('.', 1)[0], INDEX)} |")
+        else:
+            out.append("None registered yet.")
+        out += ["", "## Also known as", ""]
+        items = [f"{new} (formerly {' / '.join(olds)})" for new, olds, n in names]
+        k = len(items)
+        while k and len(pack("", items[:k])) > START_ALIAS_LINES:
+            k -= 1
+        out += pack("", items[:k]) if items else ["No alias yet."]
+        left = len(items) - k
+        out += wrap_line(f"{'And ' + str(left) + ' more; e' if left else 'E'}very name with the passages that"
+                         f" say so: {ALIASES_MAP}. Search for the earlier names too.")
         out += ["", "## Newest months of changes", ""]
         if months:
             out += wrap_line(f"Every month, from {months[-1][0]} to {months[0][0]}, is listed in palantir/TRENDS.md.")
             out += ["", "| Month | Announcements | Release-note entries | Marked | Map |",
                     "| --- | --- | --- | --- | --- |"]
-            for month, n_ann, n_rel, marked, rel in months[:START_MONTHS]:
+            for month, n_ann, n_rel, marked, rel, n_chg in months[:START_MONTHS]:
                 out.append(f"| {month} | {n_ann} | {n_rel} | {marked} | {rel} |")
         else:
             out.append("No announcement or release-note copy yet.")
@@ -1265,7 +1647,8 @@ class Render:
                          f" {count.get('writing', 0)}; community threads: {count.get('community', 0)};"
                          f" talk transcripts: {count.get('talk', 0)}, of {len(events)} events; decisions:"
                          f" {len(s.decisions)} ({len(silent)} silent); routes: {len(s.routes)}; months of"
-                         f" changes: {len(months)}"
+                         f" changes: {len(months)}; known conflicts: {len(s.conflicts)}; aliases:"
+                         f" {len(s.aliases)}"
                          + (f"; copies made {copied[0]} to {copied[-1]}." if copied else "."))
         out += ["", "## Silent decisions", ""]
         if not silent:
@@ -1282,7 +1665,8 @@ class Render:
         self.trends(months, talks, events, maps)
         self.talks_index(talks, events)
         self.sources()
-        self.start(cells, products, months, events, talks)
+        names = self.aliases()
+        self.start(cells, products, months, events, talks, names)
         return self.out
 
 
