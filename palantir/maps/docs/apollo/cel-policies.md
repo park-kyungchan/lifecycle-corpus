@@ -1,0 +1,20 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/apollo/; do not edit it by hand.
+
+# Docs map: apollo/cel-policies
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/apollo/cel-policies/auto-approving-dev-environments.md · Documentation | CEL policies specification > Auto-approve changes in development environments · copied 2026-12-05 · 64 lines
+  - 15 Selecting which environments should be auto-approved · 17 › Using the autoApproveEnvironments CEL variable · 28 › Defining and using a Label to select development environments · 48 Restricting auto-approval to trusted authors
+- palantir/docs/apollo/cel-policies/cel-functions.md · Documentation | CEL policies specification > Response types · copied 2026-12-05 · 178 lines
+  - 18 Result functions · 20 › `approve(reason)` · 28 › `reject(reason)` · 36 › `no_op()` · 42 › `require_role(rid, roleId, reason)` · 54 › `require_operation(rid, operation, reason)` · 66 › `require_team(teamName, reason)` · 77 › `require_any(requirements, reason)` · 91 Predicate functions · 95 › `should_auto_approve_service_user(type, author, onBehalfOf, editors)`
+  - 111 › `is_author_service_user(username, author, onBehalfOf, editors)` · 125 › `is_trusted_module_request(author, metadata, editors)` · 137 › `is_trusted_module_update_eligible_for_auto_approval(author, metadata, editors, request)` · 152 › `is_trusted_import_request(author, metadata, editors)` · 164 › `diff_only_modifies_paths(diff, allowedPatterns)`
+- palantir/docs/apollo/cel-policies/examples.md · Documentation | CEL policies specification > Examples · copied 2026-12-05 · 102 lines
+  - 11 Auto-approve based on author team membership · 31 Require a specific team for a specific Entity type · 43 Combine requirements across policies · 57 Auto-approve installing a specific Module · 75 Gate on a Module release version · 89 Auto-approve egress to a trusted host
+- palantir/docs/apollo/cel-policies/input-types.md · Documentation | CEL policies specification > Change type API reference · copied 2026-12-05 · 594 lines
+  - 19 Referenced resource fields · 41 Entity changes · 43 › `CREATE_ENTITY` · 59 › `UPDATE_ENTITY` · 75 › `UPDATE_ENTITY_SETTINGS` · 91 › `DELETE_ENTITY` · 104 › `entity` sub-fields · 128 › `network-security` configOverrides · 155 Entity maintenance windows · 157 › `CREATE_ENTITY_MAINTENANCE_WINDOW_OVERRIDE` · 172 › `CREATE_GENERIC_ENTITY_MAINTENANCE_WINDOW_OVERRIDE` · 187 Environment changes
+  - 189 › `UPDATE_ENVIRONMENT_SETTINGS` · 202 › `UPDATE_ENVIRONMENT_CONFIG` · 214 › `UPDATE_EXTERNAL_DEPENDENCIES` · 226 › `UPDATE_ENVIRONMENT_PROPERTIES` · 243 › `DELETE_ENVIRONMENT` · 256 › `EXIT_BOOTSTRAP_MODE` · 264 Space settings · 266 › `MODIFY_SPACE_SETTINGS` · 278 › `MODIFY_RESOURCE_OVERRIDE_SPACE_SETTINGS` · 290 Pipeline changes · 292 › `CREATE_PIPELINE` · 315 › `UPDATE_PIPELINE`
+  - 328 › `UPDATE_PIPELINE_TRANSFER_TARGET` · 336 › `DELETE_PIPELINE` · 348 › `ARCHIVE_PIPELINE` · 360 › `UNARCHIVE_PIPELINE` · 372 Team changes · 374 › `CREATE_TEAM` · 390 › `UPDATE_TEAM` · 406 › `DELETE_TEAM` · 418 Product settings · 420 › `CREATE_PRODUCT_SETTINGS` · 434 › `UPDATE_PRODUCT_SETTINGS` · 448 › `DELETE_PRODUCT_SETTINGS` · 460 Security changes · 462 › `CREATE_EGRESS_POLICIES`
+  - 484 › `DELETE_EGRESS_POLICIES` · 496 › `CREATE_TERMINAL_ACCESS_GRANT` · 509 › `MODIFY_VULNERABILITY_SUPPRESSIONS` · 534 › `REMOVE_VULNERABILITY_SUPPRESSIONS` · 552 Management overrides · 554 › `CREATE_MANAGEMENT_OVERRIDE` · 569 › `UPDATE_MANAGEMENT_OVERRIDE` · 584 › `DELETE_MANAGEMENT_OVERRIDE`
+- palantir/docs/apollo/cel-policies/overview.md · Documentation | CEL policies specification > Overview · copied 2026-12-05 · 60 lines
+  - 16 Evaluation model · 24 Policy structure · 31 Input fields · 48 Example

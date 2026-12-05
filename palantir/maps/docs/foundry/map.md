@@ -1,0 +1,90 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/map
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/map/actions.md · Documentation | Interact with maps > Actions · copied 2026-12-05 · 39 lines
+  - 13 Actions on shapes and points · 29 Actions on Ontology objects
+- palantir/docs/foundry/map/add-to-map.md · Documentation | Interact with maps > Add data to a map · copied 2026-12-05 · 86 lines
+  - 17 Add Ontology objects · 27 › Filter objects · 41 › Select and add results · 49 Search for objects geospatially · 63 Add map overlays · 78 Search Around
+- palantir/docs/foundry/map/annotations.md · Documentation | Interact with maps > Annotations · copied 2026-12-05 · 64 lines
+  - 15 Create an annotation · 29 Edit annotations · 37 Annotation styling
+- palantir/docs/foundry/map/application-styles.md · Documentation | Visualize Ontology data > Default styles · copied 2026-12-05 · 100 lines
+  - 21 Configure application styles · 33 Use default displays · 47 › Remove or restore a default display · 53 Add a rendering function · 72 View events and moving objects · 83 Troubleshoot missing displays · 91 Limitations
+- palantir/docs/foundry/map/control-panel.md · Documentation | Configuration > Control Panel · copied 2026-12-05 · 61 lines
+  - 17 Map Defaults · 23 Data loading · 35 API Keys · 37 › Mapbox: Enable Find Locations on map · 41 › Bing Maps: Enable Bing Maps base layers · 45 Base maps · 47 › Enable Mapbox base maps · 51 › Custom base map · 57 › Watermark configurations
+- palantir/docs/foundry/map/core-concepts.md · Documentation | Map > Core concepts · copied 2026-12-05 · 31 lines
+  - 11 Layers · 25 Object styling · 29 Time selection
+- palantir/docs/foundry/map/create-save-maps.md · Documentation | Interact with maps > Create and save maps · copied 2026-12-05 · 25 lines
+  - 11 Create a new map · 17 Save a map
+- palantir/docs/foundry/map/events.md · Documentation | Time > Events · copied 2026-12-05 · 106 lines
+  - 54 Event objects · 69 › Use event objects for styling · 75 › Linked events · 102 Timeline geometries
+- palantir/docs/foundry/map/function-based-styling.md · Documentation | Visualize Ontology data > Function-based styling · copied 2026-12-05 · 98 lines
+  - 15 Define a function for styling · 86 Apply a function to a map · 94 Pass additional arguments in Workshop
+- palantir/docs/foundry/map/getting-started.md · Documentation | Map > Getting started · copied 2026-12-05 · 99 lines
+  - 13 Create a new map · 19 Map application interface overview · 49 Add an object to the map · 73 Search Around for linked objects · 83 Geospatial search
+- palantir/docs/foundry/map/histogram.md · Documentation | Interact with maps > Histogram and filtering · copied 2026-12-05 · 55 lines
+  - 13 Use the histogram · 37 Selection · 43 Filtering
+- palantir/docs/foundry/map/integrate-actions.md · Documentation | Integrate data for the map > Ontology Actions for the map · copied 2026-12-05 · 50 lines
+  - 13 Point Actions · 28 Shape Actions · 34 Use actions to edit object `geoshape` properties
+- palantir/docs/foundry/map/integrate-functions.md · Documentation | Integrate data for the map > Use functions to customize maps · copied 2026-12-05 · 63 lines
+  - 13 Choose between rendering functions, styling functions, and pipelines · 23 › Rendering functions · 33 › Function-based styling · 39 › Pipelines · 49 Performance considerations · 59 Next steps
+- palantir/docs/foundry/map/integrate-objects.md · Documentation | Integrate data for the map > Ontology objects for the map · copied 2026-12-05 · 135 lines
+  - 13 Ontology-native representation · 17 Circles · 27 Choropleths · 31 › Boundary identifiers · 57 › Linked objects · 76 H3 hexagons · 88 Georectified images · 103 Tiled imagery from media sets \[Beta] · 111 Track objects · 121 Event objects · 127 › Event objects on the map · 131 › Event objects linked to objects on the map
+- palantir/docs/foundry/map/integrate-searcharounds.md · Documentation | Integrate data for the map > Search Arounds for the map · copied 2026-12-05 · 227 lines
+  - 13 Link Search Arounds · 17 Link merged Search Arounds · 31 › Set an intermediary object type to always link merge · 41 › Set specific link traversals to be link merged · 51 Search Around functions · 61 › Implement a Map Search Around function · 117 › Tips & troubleshooting · 124 › Examples
+- palantir/docs/foundry/map/layer-editor.md · Documentation | Integrate data for the map > Map Layer Editor · copied 2026-12-05 · 83 lines
+  - 15 Create a new map layer · 33 Vector layers · 46 Raster layers · 60 Object layers · 77 Mapbox JSON layers
+- palantir/docs/foundry/map/layer-management.md · Documentation | Interact with maps > Layer management · copied 2026-12-05 · 39 lines
+  - 13 Toggle layer visibility · 19 Rename layers · 25 Reorder layers · 33 Move objects to new or existing layers
+- palantir/docs/foundry/map/map-overview.md · Documentation | Interact with maps > Map interface overview · copied 2026-12-05 · 41 lines
+  - 15 Panels · 31 Toolbars
+- palantir/docs/foundry/map/marketplace-map-templates.md · Documentation | Map > Add Map templates to a Marketplace product · copied 2026-12-05 · 19 lines
+  - 13 Supported features · 17 Adding Map templates to products
+- palantir/docs/foundry/map/navigation.md · Documentation | Interact with maps > Navigation · copied 2026-12-05 · 51 lines
+  - 13 Basic map controls · 22 Center the map on items · 26 Use the Find panel · 30 › Find objects on map · 37 › Find locations · 47 › Navigate to Coordinates
+- palantir/docs/foundry/map/objects-loading-methods.md · Documentation | Visualize Ontology data > Loading methods · copied 2026-12-05 · 60 lines
+  - 13 Configure loading methods · 31 Add objects with tile-based loading methods · 35 Tile-based loading method compatibility · 41 › Styling · 54 › Filtering · 58 › Shapes
+- palantir/docs/foundry/map/overview.md · Documentation | Map > Overview · copied 2026-12-05 · 23 lines
+  - 21 Geospatial data on the Map
+- palantir/docs/foundry/map/rendering-functions.md · Documentation | Visualize Ontology data > Rendering functions · copied 2026-12-05 · 292 lines
+  - 21 Choose a function type · 36 Create a rendering function · 40 › Create a TypeScript v2 functions repository and add the map rendering library · 52 › Associate the output with its source · 70 › Configure function inputs · 92 › Possible function outputs · 98 › Publish and add the function to a map · 110 › Example object rendering function: Draw routes colored by delay
+  - 169 › Example object set rendering function: Group flights by destination · 284 Troubleshoot missing functions
+- palantir/docs/foundry/map/selection.md · Documentation | Interact with maps > Selection · copied 2026-12-05 · 96 lines
+  - 13 Select items on the map · 43 Select items using the histogram · 49 Locking objects on the map · 59 Selection Panel · 84 Remove items from the map
+- palantir/docs/foundry/map/series-panel.md · Documentation | Time > Series panel [Planned deprecation] · copied 2026-12-05 · 40 lines
+  - 20 Time series
+- palantir/docs/foundry/map/settings.md · Documentation | Configuration > Settings · copied 2026-12-05 · 72 lines
+  - 17 User settings · 21 › Units · 29 › Enable GeoJSON panel · 35 Map settings · 39 › Polling interval · 43 › Time series buckets · 47 › Time zone · 54 › Time format · 64 › Theme · 70 › Enable experimental labels
+- palantir/docs/foundry/map/shapes.md · Documentation | Interact with maps > Shapes · copied 2026-12-05 · 62 lines
+  - 13 Create a shape · 20 › Draw a shape · 30 › From selection · 36 Modify a shape · 53 Perform operations with an active shape
+- palantir/docs/foundry/map/styling.md · Documentation | Map > Styling · copied 2026-12-05 · 177 lines
+  - 13 Styling options · 21 › Color · 40 › Opacity · 57 › Zoom levels · 67 › Stroke width · 71 › Stroke style · 86 › Fill polygons · 90 › Icon · 98 › Marker shape · 109 › Include in legend · 113 › Labels and tooltips · 137 Object layer stylers · 141 › Edit object layer stylers · 167 Saved Styles
+- palantir/docs/foundry/map/templates.md · Documentation | Templates and Workshop widget > Map templates · copied 2026-12-05 · 72 lines
+  - 15 Create a map template · 21 Configure a map template · 23 › Parameters · 32 › Search Arounds · 40 › Layers · 50 › Series · 54 › Interface · 62 Use a map template
+- palantir/docs/foundry/map/time-overview.md · Documentation | Time > Overview · copied 2026-12-05 · 51 lines
+  - 13 Time-based data types available on a map · 15 › Time series · 21 › Events · 27 › Tracks · 33 Selected time and time range · 45 Adjust the selected time, time range, and filtered time window
+- palantir/docs/foundry/map/time-selection.md · Documentation | Time > Time selection · copied 2026-12-05 · 39 lines
+  - 17 Change the selected time · 31 › View the latest data · 35 Change the time window
+- palantir/docs/foundry/map/time-series.md · Documentation | Time > Time series · copied 2026-12-05 · 51 lines
+  - 15 Explore related time series · 36 Use time series for styling · 40 Interact with time series in the timeline \[Beta]
+- palantir/docs/foundry/map/timeline.md · Documentation | Time > Timeline · copied 2026-12-05 · 164 lines
+  - 19 Basic controls · 21 › Open and enable the timeline · 31 › Adjust the selected time · 53 › Adjust the time range · 70 › Filter the time window · 83 › Timeline playback · 93 › Expand the timeline · 99 Add data to the timeline · 103 › Events · 117 › Track breadcrumbs · 129 › Time series \[Beta] · 133 FAQs · 135 › Will time-based data be visible on the map or timeline for large object sets?
+  - 141 › Why am I unable to see time series styling on my map? · 145 › Why am I unable to see time-based opacity on my objects on my map? · 150 › Why am I unable to see any track breadcrumbs on my map? · 154 › Why am I unable to see any time-based data in my timeline?
+- palantir/docs/foundry/map/visualize-choropleths.md · Documentation | Visualize Ontology data > Choropleths · copied 2026-12-05 · 71 lines
+  - 21 Grouping objects into regions · 25 › Group by boundary identifiers · 41 › Group by linked objects · 45 Styling by aggregation · 49 › Standard aggregations · 55 Expression aggregations
+- palantir/docs/foundry/map/visualize-clusters.md · Documentation | Visualize Ontology data > Clusters · copied 2026-12-05 · 23 lines
+  - 17 Styling by aggregation · 21 Cluster text labels
+- palantir/docs/foundry/map/visualize-objects.md · Documentation | Visualize Ontology data > Overview · copied 2026-12-05 · 178 lines
+  - 13 Edit layer styling · 24 Layer style · 30 Displays · 51 Value-based styling · 64 Color styling · 68 › Fixed · 72 › Value-based · 84 Numeric styling · 88 › Fixed · 94 › Value-based · 105 Opacity styling · 123 › Labels · 164 Display visibility by zoom level · 174 Legend
+- palantir/docs/foundry/map/visualize-points.md · Documentation | Visualize Ontology data > Points (icons and circles) · copied 2026-12-05 · 62 lines
+  - 15 Icon configuration · 19 › Icon · 32 › Image media items · 36 › Rotation · 44 › Marker shape · 52 Circle configuration · 60 Loading methods
+- palantir/docs/foundry/map/visualize-polygons-lines.md · Documentation | Visualize Ontology data > Lines and polygons · copied 2026-12-05 · 46 lines
+  - 18 Stroke width · 24 Stroke style · 36 Fill polygons · 44 Loading methods
+- palantir/docs/foundry/map/visualize-timeline.md · Documentation | Visualize Ontology data > Timeline events · copied 2026-12-05 · 43 lines
+  - 19 Styling
+- palantir/docs/foundry/map/visualize-tracks.md · Documentation | Visualize Ontology data > Tracks (moving objects) · copied 2026-12-05 · 59 lines
+  - 31 Track lines · 35 Track breadcrumbs · 47 › Styling
+- palantir/docs/foundry/map/widget.md · Documentation | Templates and Workshop widget > Embed a Map template in a Workshop module · copied 2026-12-05 · 61 lines
+  - 19 Add a Map widget in Workshop · 23 Choose a resource · 27 Configure the widget

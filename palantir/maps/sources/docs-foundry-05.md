@@ -1,0 +1,245 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
+
+# Documentation pages: foundry (part 5 of 17)
+
+By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
+
+Part 5 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-04.md; next palantir/maps/sources/docs-foundry-06.md.
+
+## foundry/autopilot (9/9 copied)
+
+- Automation events · palantir/docs/foundry/autopilot/automation-events.md · https://www.palantir.com/docs/foundry/autopilot/automation-events/
+- Getting started · palantir/docs/foundry/autopilot/getting-started.md · https://www.palantir.com/docs/foundry/autopilot/getting-started/
+- Integrations · palantir/docs/foundry/autopilot/integrations.md · https://www.palantir.com/docs/foundry/autopilot/integrations/
+- Object timeline · palantir/docs/foundry/autopilot/object-timeline.md · https://www.palantir.com/docs/foundry/autopilot/object-timeline/
+- Overview · palantir/docs/foundry/autopilot/overview.md · https://www.palantir.com/docs/foundry/autopilot/overview/
+- Telemetry Navigation Agent · palantir/docs/foundry/autopilot/telemetry-agent.md · https://www.palantir.com/docs/foundry/autopilot/telemetry-agent/
+- Dependency graph view · palantir/docs/foundry/autopilot/workbench-graph.md · https://www.palantir.com/docs/foundry/autopilot/workbench-graph/
+- Kanban board view · palantir/docs/foundry/autopilot/workbench-kanban.md · https://www.palantir.com/docs/foundry/autopilot/workbench-kanban/
+- Workbench · palantir/docs/foundry/autopilot/workbench.md · https://www.palantir.com/docs/foundry/autopilot/workbench/
+
+## foundry/available-connectors (215/215 copied)
+
+- Act! CRM · palantir/docs/foundry/available-connectors/act!-crm.md · https://www.palantir.com/docs/foundry/available-connectors/act!-crm/
+- Act-On · palantir/docs/foundry/available-connectors/act-on.md · https://www.palantir.com/docs/foundry/available-connectors/act-on/
+- ActiveCampaign · palantir/docs/foundry/available-connectors/activecampaign.md · https://www.palantir.com/docs/foundry/available-connectors/activecampaign/
+- Acumatica · palantir/docs/foundry/available-connectors/acumatica.md · https://www.palantir.com/docs/foundry/available-connectors/acumatica/
+- Adobe Analytics · palantir/docs/foundry/available-connectors/adobe-analytics.md · https://www.palantir.com/docs/foundry/available-connectors/adobe-analytics/
+- Adobe Commerce · palantir/docs/foundry/available-connectors/adobe-commerce.md · https://www.palantir.com/docs/foundry/available-connectors/adobe-commerce/
+- ADP · palantir/docs/foundry/available-connectors/adp.md · https://www.palantir.com/docs/foundry/available-connectors/adp/
+- Airtable · palantir/docs/foundry/available-connectors/airtable.md · https://www.palantir.com/docs/foundry/available-connectors/airtable/
+- AlloyDB · palantir/docs/foundry/available-connectors/alloydb.md · https://www.palantir.com/docs/foundry/available-connectors/alloydb/
+- Amazon DynamoDB · palantir/docs/foundry/available-connectors/amazon-dynamodb.md · https://www.palantir.com/docs/foundry/available-connectors/amazon-dynamodb/
+- Amazon Kinesis · palantir/docs/foundry/available-connectors/amazon-kinesis.md · https://www.palantir.com/docs/foundry/available-connectors/amazon-kinesis/
+- Amazon Marketplace · palantir/docs/foundry/available-connectors/amazon-marketplace.md · https://www.palantir.com/docs/foundry/available-connectors/amazon-marketplace/
+- Amazon S3 · palantir/docs/foundry/available-connectors/amazon-s3.md · https://www.palantir.com/docs/foundry/available-connectors/amazon-s3/
+- Apache CouchDB · palantir/docs/foundry/available-connectors/apache-couchdb.md · https://www.palantir.com/docs/foundry/available-connectors/apache-couchdb/
+- Apache HBase · palantir/docs/foundry/available-connectors/apache-hbase.md · https://www.palantir.com/docs/foundry/available-connectors/apache-hbase/
+- Apache Hive · palantir/docs/foundry/available-connectors/apache-hive.md · https://www.palantir.com/docs/foundry/available-connectors/apache-hive/
+- Apache Phoenix · palantir/docs/foundry/available-connectors/apache-phoenix.md · https://www.palantir.com/docs/foundry/available-connectors/apache-phoenix/
+- Asana · palantir/docs/foundry/available-connectors/asana.md · https://www.palantir.com/docs/foundry/available-connectors/asana/
+- Authorize.Net · palantir/docs/foundry/available-connectors/authorize-net.md · https://www.palantir.com/docs/foundry/available-connectors/authorize-net/
+- Avalara · palantir/docs/foundry/available-connectors/avalara.md · https://www.palantir.com/docs/foundry/available-connectors/avalara/
+- AWS Redshift · palantir/docs/foundry/available-connectors/aws-redshift.md · https://www.palantir.com/docs/foundry/available-connectors/aws-redshift/
+- Azure Active Directory · palantir/docs/foundry/available-connectors/azure-active-directory.md · https://www.palantir.com/docs/foundry/available-connectors/azure-active-directory/
+- Azure Cosmos DB · palantir/docs/foundry/available-connectors/azure-cosmos-db.md · https://www.palantir.com/docs/foundry/available-connectors/azure-cosmos-db/
+- Azure Data Catalog · palantir/docs/foundry/available-connectors/azure-data-catalog.md · https://www.palantir.com/docs/foundry/available-connectors/azure-data-catalog/
+- Azure DevOps · palantir/docs/foundry/available-connectors/azure-devops.md · https://www.palantir.com/docs/foundry/available-connectors/azure-devops/
+- Azure Synapse · palantir/docs/foundry/available-connectors/azure-synapse.md · https://www.palantir.com/docs/foundry/available-connectors/azure-synapse/
+- Azure Table Storage · palantir/docs/foundry/available-connectors/azure-table-storage.md · https://www.palantir.com/docs/foundry/available-connectors/azure-table-storage/
+- Basecamp · palantir/docs/foundry/available-connectors/basecamp.md · https://www.palantir.com/docs/foundry/available-connectors/basecamp/
+- BigCommerce · palantir/docs/foundry/available-connectors/bigcommerce.md · https://www.palantir.com/docs/foundry/available-connectors/bigcommerce/
+- BigQuery · palantir/docs/foundry/available-connectors/bigquery.md · https://www.palantir.com/docs/foundry/available-connectors/bigquery/
+- Blackbaud Raisers Edge NXT · palantir/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt.md · https://www.palantir.com/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt/
+- Bugzilla · palantir/docs/foundry/available-connectors/bugzilla.md · https://www.palantir.com/docs/foundry/available-connectors/bugzilla/
+- Bullhorn CRM · palantir/docs/foundry/available-connectors/bullhorn-crm.md · https://www.palantir.com/docs/foundry/available-connectors/bullhorn-crm/
+- Cassandra · palantir/docs/foundry/available-connectors/cassandra.md · https://www.palantir.com/docs/foundry/available-connectors/cassandra/
+- Certinia · palantir/docs/foundry/available-connectors/certinia.md · https://www.palantir.com/docs/foundry/available-connectors/certinia/
+- Cloudant · palantir/docs/foundry/available-connectors/cloudant.md · https://www.palantir.com/docs/foundry/available-connectors/cloudant/
+- CockroachDB · palantir/docs/foundry/available-connectors/cockroachdb.md · https://www.palantir.com/docs/foundry/available-connectors/cockroachdb/
+- Confluence · palantir/docs/foundry/available-connectors/confluence.md · https://www.palantir.com/docs/foundry/available-connectors/confluence/
+- Couchbase · palantir/docs/foundry/available-connectors/couchbase.md · https://www.palantir.com/docs/foundry/available-connectors/couchbase/
+- JDBC (custom) · palantir/docs/foundry/available-connectors/custom-jdbc-sources.md · https://www.palantir.com/docs/foundry/available-connectors/custom-jdbc-sources/
+- Databricks · palantir/docs/foundry/available-connectors/databricks.md · https://www.palantir.com/docs/foundry/available-connectors/databricks/
+- Db2 · palantir/docs/foundry/available-connectors/db2.md · https://www.palantir.com/docs/foundry/available-connectors/db2/
+- Directory · palantir/docs/foundry/available-connectors/directory.md · https://www.palantir.com/docs/foundry/available-connectors/directory/
+- DocuSign · palantir/docs/foundry/available-connectors/docusign.md · https://www.palantir.com/docs/foundry/available-connectors/docusign/
+- Domino · palantir/docs/foundry/available-connectors/domino.md · https://www.palantir.com/docs/foundry/available-connectors/domino/
+- eBay Analytics · palantir/docs/foundry/available-connectors/ebay-analytics.md · https://www.palantir.com/docs/foundry/available-connectors/ebay-analytics/
+- eBay · palantir/docs/foundry/available-connectors/ebay.md · https://www.palantir.com/docs/foundry/available-connectors/ebay/
+- EnterpriseDB · palantir/docs/foundry/available-connectors/enterprisedb.md · https://www.palantir.com/docs/foundry/available-connectors/enterprisedb/
+- Epicor Kinetic · palantir/docs/foundry/available-connectors/epicor-kinetic.md · https://www.palantir.com/docs/foundry/available-connectors/epicor-kinetic/
+- Exact Online · palantir/docs/foundry/available-connectors/exact-online.md · https://www.palantir.com/docs/foundry/available-connectors/exact-online/
+- Facebook Ads · palantir/docs/foundry/available-connectors/facebook-ads.md · https://www.palantir.com/docs/foundry/available-connectors/facebook-ads/
+- Facebook · palantir/docs/foundry/available-connectors/facebook.md · https://www.palantir.com/docs/foundry/available-connectors/facebook/
+- Agent-level filesystem · palantir/docs/foundry/available-connectors/filesystem.md · https://www.palantir.com/docs/foundry/available-connectors/filesystem/
+- Foundry · palantir/docs/foundry/available-connectors/foundry.md · https://www.palantir.com/docs/foundry/available-connectors/foundry/
+- FreshBooks · palantir/docs/foundry/available-connectors/freshbooks.md · https://www.palantir.com/docs/foundry/available-connectors/freshbooks/
+- Freshdesk · palantir/docs/foundry/available-connectors/freshdesk.md · https://www.palantir.com/docs/foundry/available-connectors/freshdesk/
+- FTP/FTPS · palantir/docs/foundry/available-connectors/ftps.md · https://www.palantir.com/docs/foundry/available-connectors/ftps/
+- Generic connector · palantir/docs/foundry/available-connectors/generic.md · https://www.palantir.com/docs/foundry/available-connectors/generic/
+- GitHub · palantir/docs/foundry/available-connectors/github.md · https://www.palantir.com/docs/foundry/available-connectors/github/
+- Gmail · palantir/docs/foundry/available-connectors/gmail.md · https://www.palantir.com/docs/foundry/available-connectors/gmail/
+- Google Campaign Manager · palantir/docs/foundry/available-connectors/google-campaign-manager.md · https://www.palantir.com/docs/foundry/available-connectors/google-campaign-manager/
+- Google Cloud Storage · palantir/docs/foundry/available-connectors/google-cloud-storage.md · https://www.palantir.com/docs/foundry/available-connectors/google-cloud-storage/
+- Google Contacts · palantir/docs/foundry/available-connectors/google-contacts.md · https://www.palantir.com/docs/foundry/available-connectors/google-contacts/
+- Google Data Catalog · palantir/docs/foundry/available-connectors/google-data-catalog.md · https://www.palantir.com/docs/foundry/available-connectors/google-data-catalog/
+- Google Directory · palantir/docs/foundry/available-connectors/google-directory.md · https://www.palantir.com/docs/foundry/available-connectors/google-directory/
+- Google Drive · palantir/docs/foundry/available-connectors/google-drive.md · https://www.palantir.com/docs/foundry/available-connectors/google-drive/
+- Google Search · palantir/docs/foundry/available-connectors/google-search.md · https://www.palantir.com/docs/foundry/available-connectors/google-search/
+- Google Sheets · palantir/docs/foundry/available-connectors/google-sheets.md · https://www.palantir.com/docs/foundry/available-connectors/google-sheets/
+- Google Spanner · palantir/docs/foundry/available-connectors/google-spanner.md · https://www.palantir.com/docs/foundry/available-connectors/google-spanner/
+- GraphQL · palantir/docs/foundry/available-connectors/graphql.md · https://www.palantir.com/docs/foundry/available-connectors/graphql/
+- Greenplum · palantir/docs/foundry/available-connectors/greenplum.md · https://www.palantir.com/docs/foundry/available-connectors/greenplum/
+- HDFS · palantir/docs/foundry/available-connectors/hdfs.md · https://www.palantir.com/docs/foundry/available-connectors/hdfs/
+- Highrise · palantir/docs/foundry/available-connectors/highrise.md · https://www.palantir.com/docs/foundry/available-connectors/highrise/
+- HubSpot · palantir/docs/foundry/available-connectors/hubspot.md · https://www.palantir.com/docs/foundry/available-connectors/hubspot/
+- IBM Cloud Data Engine · palantir/docs/foundry/available-connectors/ibm-cloud-data-engine.md · https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-data-engine/
+- IBM Cloud Object Storage · palantir/docs/foundry/available-connectors/ibm-cloud-object-storage.md · https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-object-storage/
+- Instagram · palantir/docs/foundry/available-connectors/instagram.md · https://www.palantir.com/docs/foundry/available-connectors/instagram/
+- Jira Service Management · palantir/docs/foundry/available-connectors/jira-service-management.md · https://www.palantir.com/docs/foundry/available-connectors/jira-service-management/
+- Kafka · palantir/docs/foundry/available-connectors/kafka.md · https://www.palantir.com/docs/foundry/available-connectors/kafka/
+- Kintone · palantir/docs/foundry/available-connectors/kintone.md · https://www.palantir.com/docs/foundry/available-connectors/kintone/
+- Lakehouse Iceberg REST catalog · palantir/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog.md · https://www.palantir.com/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog/
+- LDAP · palantir/docs/foundry/available-connectors/ldap.md · https://www.palantir.com/docs/foundry/available-connectors/ldap/
+- LinkedIn Marketing Solutions · palantir/docs/foundry/available-connectors/linkedin-marketing-solutions.md · https://www.palantir.com/docs/foundry/available-connectors/linkedin-marketing-solutions/
+- LinkedIn · palantir/docs/foundry/available-connectors/linkedin.md · https://www.palantir.com/docs/foundry/available-connectors/linkedin/
+- REST API plugin (legacy) · palantir/docs/foundry/available-connectors/magritte-rest-v2.md · https://www.palantir.com/docs/foundry/available-connectors/magritte-rest-v2/
+- Mailchimp · palantir/docs/foundry/available-connectors/mailchimp.md · https://www.palantir.com/docs/foundry/available-connectors/mailchimp/
+- Marketo · palantir/docs/foundry/available-connectors/marketo.md · https://www.palantir.com/docs/foundry/available-connectors/marketo/
+- MarkLogic · palantir/docs/foundry/available-connectors/marklogic.md · https://www.palantir.com/docs/foundry/available-connectors/marklogic/
+- Microsoft Access · palantir/docs/foundry/available-connectors/microsoft-access.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-access/
+- Microsoft Ads · palantir/docs/foundry/available-connectors/microsoft-ads.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-ads/
+- Microsoft Bing · palantir/docs/foundry/available-connectors/microsoft-bing.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-bing/
+- Microsoft Dataverse · palantir/docs/foundry/available-connectors/microsoft-dataverse.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-dataverse/
+- Microsoft Dynamics 365 Business Central · palantir/docs/foundry/available-connectors/microsoft-dynamics-365-business-central.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365-business-central/
+- Microsoft Dynamics 365 · palantir/docs/foundry/available-connectors/microsoft-dynamics-365.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365/
+- Microsoft Dynamics CRM · palantir/docs/foundry/available-connectors/microsoft-dynamics-crm.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-crm/
+- Microsoft Dynamics GP · palantir/docs/foundry/available-connectors/microsoft-dynamics-gp.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-gp/
+- Microsoft Dynamics NAV · palantir/docs/foundry/available-connectors/microsoft-dynamics-nav.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-nav/
+- Microsoft Excel Online · palantir/docs/foundry/available-connectors/microsoft-excel-online.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel-online/
+- Microsoft Excel · palantir/docs/foundry/available-connectors/microsoft-excel.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel/
+- Microsoft Exchange · palantir/docs/foundry/available-connectors/microsoft-exchange.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-exchange/
+- Microsoft Office 365 · palantir/docs/foundry/available-connectors/microsoft-office-365.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-office-365/
+- Microsoft OneDrive · palantir/docs/foundry/available-connectors/microsoft-onedrive.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-onedrive/
+- Microsoft OneNote · palantir/docs/foundry/available-connectors/microsoft-onenote.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-onenote/
+- Microsoft Planner · palantir/docs/foundry/available-connectors/microsoft-planner.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-planner/
+- Microsoft Power BI® XMLA · palantir/docs/foundry/available-connectors/microsoft-power-bi-xmla.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-power-bi-xmla/
+- Microsoft Project · palantir/docs/foundry/available-connectors/microsoft-project.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-project/
+- Microsoft SharePoint Excel · palantir/docs/foundry/available-connectors/microsoft-sharepoint-excel.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint-excel/
+- Microsoft SharePoint · palantir/docs/foundry/available-connectors/microsoft-sharepoint.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint/
+- Microsoft SQL Server Analysis Services · palantir/docs/foundry/available-connectors/microsoft-sql-server-analysis-services.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server-analysis-services/
+- Microsoft SQL Server · palantir/docs/foundry/available-connectors/microsoft-sql-server.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server/
+- Microsoft Teams · palantir/docs/foundry/available-connectors/microsoft-teams.md · https://www.palantir.com/docs/foundry/available-connectors/microsoft-teams/
+- Monday · palantir/docs/foundry/available-connectors/monday.md · https://www.palantir.com/docs/foundry/available-connectors/monday/
+- MYOB · palantir/docs/foundry/available-connectors/myob.md · https://www.palantir.com/docs/foundry/available-connectors/myob/
+- Overview · palantir/docs/foundry/available-connectors/netsuite-overview.md · https://www.palantir.com/docs/foundry/available-connectors/netsuite-overview/
+- NetSuite SuiteAnalytics · palantir/docs/foundry/available-connectors/netsuite-suiteanalytics.md · https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteanalytics/
+- NetSuite SuiteQL (JDBC) · palantir/docs/foundry/available-connectors/netsuite-suiteql-jdbc.md · https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteql-jdbc/
+- NetSuite SuiteTalk (JDBC) · palantir/docs/foundry/available-connectors/netsuite-suitetalk-jdbc.md · https://www.palantir.com/docs/foundry/available-connectors/netsuite-suitetalk-jdbc/
+- NFS · palantir/docs/foundry/available-connectors/nfs.md · https://www.palantir.com/docs/foundry/available-connectors/nfs/
+- NoSQL stores · palantir/docs/foundry/available-connectors/nosql-stores.md · https://www.palantir.com/docs/foundry/available-connectors/nosql-stores/
+- OData · palantir/docs/foundry/available-connectors/odata.md · https://www.palantir.com/docs/foundry/available-connectors/odata/
+- Odoo · palantir/docs/foundry/available-connectors/odoo.md · https://www.palantir.com/docs/foundry/available-connectors/odoo/
+- OneLake and Azure Blob Filesystem (ABFS) · palantir/docs/foundry/available-connectors/onelake-and-azure-blob-filesystem.md · https://www.palantir.com/docs/foundry/available-connectors/onelake-and-azure-blob-filesystem/
+- Oracle Eloqua · palantir/docs/foundry/available-connectors/oracle-eloqua.md · https://www.palantir.com/docs/foundry/available-connectors/oracle-eloqua/
+- Oracle Fusion Cloud Financials · palantir/docs/foundry/available-connectors/oracle-fusion-cloud-financials.md · https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-financials/
+- Oracle Fusion Cloud HCM · palantir/docs/foundry/available-connectors/oracle-fusion-cloud-hcm.md · https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-hcm/
+- Oracle Fusion Cloud SCM · palantir/docs/foundry/available-connectors/oracle-fusion-cloud-scm.md · https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-scm/
+- Oracle Sales · palantir/docs/foundry/available-connectors/oracle-sales.md · https://www.palantir.com/docs/foundry/available-connectors/oracle-sales/
+- Oracle Service Cloud · palantir/docs/foundry/available-connectors/oracle-service-cloud.md · https://www.palantir.com/docs/foundry/available-connectors/oracle-service-cloud/
+- Oracle Database · palantir/docs/foundry/available-connectors/oracle.md · https://www.palantir.com/docs/foundry/available-connectors/oracle/
+- Other source types · palantir/docs/foundry/available-connectors/other-source-types.md · https://www.palantir.com/docs/foundry/available-connectors/other-source-types/
+- Outreach · palantir/docs/foundry/available-connectors/outreach.md · https://www.palantir.com/docs/foundry/available-connectors/outreach/
+- Paylocity · palantir/docs/foundry/available-connectors/paylocity.md · https://www.palantir.com/docs/foundry/available-connectors/paylocity/
+- PayPal · palantir/docs/foundry/available-connectors/paypal.md · https://www.palantir.com/docs/foundry/available-connectors/paypal/
+- PI System · palantir/docs/foundry/available-connectors/pi.md · https://www.palantir.com/docs/foundry/available-connectors/pi/
+- Pinterest · palantir/docs/foundry/available-connectors/pinterest.md · https://www.palantir.com/docs/foundry/available-connectors/pinterest/
+- Pipedrive · palantir/docs/foundry/available-connectors/pipedrive.md · https://www.palantir.com/docs/foundry/available-connectors/pipedrive/
+- PostgreSQL · palantir/docs/foundry/available-connectors/postgresql.md · https://www.palantir.com/docs/foundry/available-connectors/postgresql/
+- Presto · palantir/docs/foundry/available-connectors/presto.md · https://www.palantir.com/docs/foundry/available-connectors/presto/
+- Google Pub/Sub · palantir/docs/foundry/available-connectors/pubsub.md · https://www.palantir.com/docs/foundry/available-connectors/pubsub/
+- Quickbase · palantir/docs/foundry/available-connectors/quickbase.md · https://www.palantir.com/docs/foundry/available-connectors/quickbase/
+- QuickBooks Desktop · palantir/docs/foundry/available-connectors/quickbooks-desktop.md · https://www.palantir.com/docs/foundry/available-connectors/quickbooks-desktop/
+- QuickBooks Online · palantir/docs/foundry/available-connectors/quickbooks-online.md · https://www.palantir.com/docs/foundry/available-connectors/quickbooks-online/
+- QuickBooks POS · palantir/docs/foundry/available-connectors/quickbooks-pos.md · https://www.palantir.com/docs/foundry/available-connectors/quickbooks-pos/
+- Raisers Edge NXT · palantir/docs/foundry/available-connectors/raisers-edge-nxt.md · https://www.palantir.com/docs/foundry/available-connectors/raisers-edge-nxt/
+- Reckon Accounts Hosted · palantir/docs/foundry/available-connectors/reckon-accounts-hosted.md · https://www.palantir.com/docs/foundry/available-connectors/reckon-accounts-hosted/
+- Reckon · palantir/docs/foundry/available-connectors/reckon.md · https://www.palantir.com/docs/foundry/available-connectors/reckon/
+- Redis · palantir/docs/foundry/available-connectors/redis.md · https://www.palantir.com/docs/foundry/available-connectors/redis/
+- REST APIs · palantir/docs/foundry/available-connectors/rest-apis.md · https://www.palantir.com/docs/foundry/available-connectors/rest-apis/
+- RSS · palantir/docs/foundry/available-connectors/rss.md · https://www.palantir.com/docs/foundry/available-connectors/rss/
+- Sage 200 · palantir/docs/foundry/available-connectors/sage-200.md · https://www.palantir.com/docs/foundry/available-connectors/sage-200/
+- Sage 300 · palantir/docs/foundry/available-connectors/sage-300.md · https://www.palantir.com/docs/foundry/available-connectors/sage-300/
+- Sage 50 UK · palantir/docs/foundry/available-connectors/sage-50-uk.md · https://www.palantir.com/docs/foundry/available-connectors/sage-50-uk/
+- Sage Business Cloud Accounting · palantir/docs/foundry/available-connectors/sage-business-cloud-accounting.md · https://www.palantir.com/docs/foundry/available-connectors/sage-business-cloud-accounting/
+- Salesforce Marketing Cloud Account Engagement · palantir/docs/foundry/available-connectors/salesforce-marketing-cloud-account-engagement.md · https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud-account-engagement/
+- Salesforce Marketing Cloud · palantir/docs/foundry/available-connectors/salesforce-marketing-cloud.md · https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud/
+- Salesforce V2 · palantir/docs/foundry/available-connectors/salesforce-v2.md · https://www.palantir.com/docs/foundry/available-connectors/salesforce-v2/
+- Salesforce · palantir/docs/foundry/available-connectors/salesforce.md · https://www.palantir.com/docs/foundry/available-connectors/salesforce/
+- Salesloft · palantir/docs/foundry/available-connectors/salesloft.md · https://www.palantir.com/docs/foundry/available-connectors/salesloft/
+- SAP Ariba Procurement · palantir/docs/foundry/available-connectors/sap-ariba-procurement.md · https://www.palantir.com/docs/foundry/available-connectors/sap-ariba-procurement/
+- SAP Business One · palantir/docs/foundry/available-connectors/sap-business-one.md · https://www.palantir.com/docs/foundry/available-connectors/sap-business-one/
+- SAP BusinessObjects BI · palantir/docs/foundry/available-connectors/sap-businessobjects-bi.md · https://www.palantir.com/docs/foundry/available-connectors/sap-businessobjects-bi/
+- SAP ByDesign · palantir/docs/foundry/available-connectors/sap-bydesign.md · https://www.palantir.com/docs/foundry/available-connectors/sap-bydesign/
+- SAP Cloud for Customer · palantir/docs/foundry/available-connectors/sap-cloud-for-customer.md · https://www.palantir.com/docs/foundry/available-connectors/sap-cloud-for-customer/
+- SAP Concur · palantir/docs/foundry/available-connectors/sap-concur.md · https://www.palantir.com/docs/foundry/available-connectors/sap-concur/
+- SAP (Custom source) · palantir/docs/foundry/available-connectors/sap-custom-source.md · https://www.palantir.com/docs/foundry/available-connectors/sap-custom-source/
+- SAP ERP · palantir/docs/foundry/available-connectors/sap-erp.md · https://www.palantir.com/docs/foundry/available-connectors/sap-erp/
+- SAP Fieldglass · palantir/docs/foundry/available-connectors/sap-fieldglass.md · https://www.palantir.com/docs/foundry/available-connectors/sap-fieldglass/
+- SAP HANA XSA · palantir/docs/foundry/available-connectors/sap-hana-xsa.md · https://www.palantir.com/docs/foundry/available-connectors/sap-hana-xsa/
+- SAP SLT · palantir/docs/foundry/available-connectors/sap-slt.md · https://www.palantir.com/docs/foundry/available-connectors/sap-slt/
+- SAP SuccessFactors · palantir/docs/foundry/available-connectors/sap-successfactors.md · https://www.palantir.com/docs/foundry/available-connectors/sap-successfactors/
+- SAS Data Sets · palantir/docs/foundry/available-connectors/sas-data-sets.md · https://www.palantir.com/docs/foundry/available-connectors/sas-data-sets/
+- SAS Xpt · palantir/docs/foundry/available-connectors/sas-xpt.md · https://www.palantir.com/docs/foundry/available-connectors/sas-xpt/
+- SendGrid · palantir/docs/foundry/available-connectors/sendgrid.md · https://www.palantir.com/docs/foundry/available-connectors/sendgrid/
+- SFTP · palantir/docs/foundry/available-connectors/sftp.md · https://www.palantir.com/docs/foundry/available-connectors/sftp/
+- SharePoint Online · palantir/docs/foundry/available-connectors/sharepoint-online.md · https://www.palantir.com/docs/foundry/available-connectors/sharepoint-online/
+- ShipStation · palantir/docs/foundry/available-connectors/shipstation.md · https://www.palantir.com/docs/foundry/available-connectors/shipstation/
+- Shopify · palantir/docs/foundry/available-connectors/shopify.md · https://www.palantir.com/docs/foundry/available-connectors/shopify/
+- SingleStore · palantir/docs/foundry/available-connectors/singlestore.md · https://www.palantir.com/docs/foundry/available-connectors/singlestore/
+- Slack · palantir/docs/foundry/available-connectors/slack.md · https://www.palantir.com/docs/foundry/available-connectors/slack/
+- Smartsheet · palantir/docs/foundry/available-connectors/smartsheet.md · https://www.palantir.com/docs/foundry/available-connectors/smartsheet/
+- SMB · palantir/docs/foundry/available-connectors/smb.md · https://www.palantir.com/docs/foundry/available-connectors/smb/
+- Snapchat Ads · palantir/docs/foundry/available-connectors/snapchat-ads.md · https://www.palantir.com/docs/foundry/available-connectors/snapchat-ads/
+- Snowflake · palantir/docs/foundry/available-connectors/snowflake.md · https://www.palantir.com/docs/foundry/available-connectors/snowflake/
+- Spark SQL · palantir/docs/foundry/available-connectors/spark-sql.md · https://www.palantir.com/docs/foundry/available-connectors/spark-sql/
+- Splunk · palantir/docs/foundry/available-connectors/splunk.md · https://www.palantir.com/docs/foundry/available-connectors/splunk/
+- Square · palantir/docs/foundry/available-connectors/square.md · https://www.palantir.com/docs/foundry/available-connectors/square/
+- Streak · palantir/docs/foundry/available-connectors/streak.md · https://www.palantir.com/docs/foundry/available-connectors/streak/
+- Stripe · palantir/docs/foundry/available-connectors/stripe.md · https://www.palantir.com/docs/foundry/available-connectors/stripe/
+- SugarCRM · palantir/docs/foundry/available-connectors/sugarcrm.md · https://www.palantir.com/docs/foundry/available-connectors/sugarcrm/
+- SuiteCRM · palantir/docs/foundry/available-connectors/suitecrm.md · https://www.palantir.com/docs/foundry/available-connectors/suitecrm/
+- SurveyMonkey · palantir/docs/foundry/available-connectors/surveymonkey.md · https://www.palantir.com/docs/foundry/available-connectors/surveymonkey/
+- SybaseIQ · palantir/docs/foundry/available-connectors/sybaseiq.md · https://www.palantir.com/docs/foundry/available-connectors/sybaseiq/
+- Tableau CRM Analytics · palantir/docs/foundry/available-connectors/tableau-crm-analytics.md · https://www.palantir.com/docs/foundry/available-connectors/tableau-crm-analytics/
+- Tally · palantir/docs/foundry/available-connectors/tally.md · https://www.palantir.com/docs/foundry/available-connectors/tally/
+- TaxJar · palantir/docs/foundry/available-connectors/taxjar.md · https://www.palantir.com/docs/foundry/available-connectors/taxjar/
+- Trello · palantir/docs/foundry/available-connectors/trello.md · https://www.palantir.com/docs/foundry/available-connectors/trello/
+- TSheets · palantir/docs/foundry/available-connectors/tsheets.md · https://www.palantir.com/docs/foundry/available-connectors/tsheets/
+- Twilio · palantir/docs/foundry/available-connectors/twilio.md · https://www.palantir.com/docs/foundry/available-connectors/twilio/
+- Twitter Ads · palantir/docs/foundry/available-connectors/twitter-ads.md · https://www.palantir.com/docs/foundry/available-connectors/twitter-ads/
+- Veeva Vault · palantir/docs/foundry/available-connectors/veeva-vault.md · https://www.palantir.com/docs/foundry/available-connectors/veeva-vault/
+- Wave Financial · palantir/docs/foundry/available-connectors/wave-financial.md · https://www.palantir.com/docs/foundry/available-connectors/wave-financial/
+- Web Feature Service (WFS) · palantir/docs/foundry/available-connectors/wfs.md · https://www.palantir.com/docs/foundry/available-connectors/wfs/
+- WooCommerce · palantir/docs/foundry/available-connectors/woocommerce.md · https://www.palantir.com/docs/foundry/available-connectors/woocommerce/
+- WordPress · palantir/docs/foundry/available-connectors/wordpress.md · https://www.palantir.com/docs/foundry/available-connectors/wordpress/
+- xBase · palantir/docs/foundry/available-connectors/xbase.md · https://www.palantir.com/docs/foundry/available-connectors/xbase/
+- Xero WorkflowMax · palantir/docs/foundry/available-connectors/xero-workflowmax.md · https://www.palantir.com/docs/foundry/available-connectors/xero-workflowmax/
+- Xero · palantir/docs/foundry/available-connectors/xero.md · https://www.palantir.com/docs/foundry/available-connectors/xero/
+- YouTube Analytics · palantir/docs/foundry/available-connectors/youtube-analytics.md · https://www.palantir.com/docs/foundry/available-connectors/youtube-analytics/
+- Zendesk · palantir/docs/foundry/available-connectors/zendesk.md · https://www.palantir.com/docs/foundry/available-connectors/zendesk/
+- Zoho Books · palantir/docs/foundry/available-connectors/zoho-books.md · https://www.palantir.com/docs/foundry/available-connectors/zoho-books/
+- Zoho Creator · palantir/docs/foundry/available-connectors/zoho-creator.md · https://www.palantir.com/docs/foundry/available-connectors/zoho-creator/
+- Zoho CRM · palantir/docs/foundry/available-connectors/zoho-crm.md · https://www.palantir.com/docs/foundry/available-connectors/zoho-crm/
+- Zoho Inventory · palantir/docs/foundry/available-connectors/zoho-inventory.md · https://www.palantir.com/docs/foundry/available-connectors/zoho-inventory/
+- Zoho Projects · palantir/docs/foundry/available-connectors/zoho-projects.md · https://www.palantir.com/docs/foundry/available-connectors/zoho-projects/
+- Zuora · palantir/docs/foundry/available-connectors/zuora.md · https://www.palantir.com/docs/foundry/available-connectors/zuora/
+
+## foundry/boardroom (5/5 copied)
+
+- Configure a boardroom · palantir/docs/foundry/boardroom/configure-a-boardroom.md · https://www.palantir.com/docs/foundry/boardroom/configure-a-boardroom/
+- Create a boardroom · palantir/docs/foundry/boardroom/create-a-boardroom.md · https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom/
+- Boardroom modes · palantir/docs/foundry/boardroom/modes.md · https://www.palantir.com/docs/foundry/boardroom/modes/
+- Overview · palantir/docs/foundry/boardroom/overview.md · https://www.palantir.com/docs/foundry/boardroom/overview/
+- Use skills and templates · palantir/docs/foundry/boardroom/skills-and-templates.md · https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/

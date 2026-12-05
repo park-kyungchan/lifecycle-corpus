@@ -1,0 +1,87 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/transforms-python
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/transforms-python/abort-transactions.md · Documentation | Incremental transforms > Abort transactions · copied 2026-12-05 · 123 lines
+  - 27 Example: Notional custom condition · 106 How does an aborted transaction differ from an ignored job? · 112 How do aborted transactions relate to incremental transactions?
+- palantir/docs/foundry/transforms-python/advanced-compute.md · Documentation | Advanced usage > Advanced compute options · copied 2026-12-05 · 159 lines
+  - 25 Working with Apache DataFusion · 58 Using cuDF · 81 GPU-accelerated Polars with cuDF · 91 › Setup · 119 › Writing with the Polars GPU engine
+- palantir/docs/foundry/transforms-python/bring-container.md · Documentation | Advanced usage > Bring your own container · copied 2026-12-05 · 67 lines
+- palantir/docs/foundry/transforms-python/compute-engines.md · Documentation | Basic transforms > Compute engine selection · copied 2026-12-05 · 136 lines
+  - 17 Feature support comparison · 45 Available query engines · 47 › Pandas · 60 › Polars (Recommended) · 78 › DuckDB · 90 › Spark · 103 Choosing the right engine · 128 Advanced compute options · 134 Migrate from Spark to single node compute
+- palantir/docs/foundry/transforms-python/configure-resources.md · Documentation | Basic transforms > Configure resources · copied 2026-12-05 · 78 lines
+  - 62 GPU provisioning
+- palantir/docs/foundry/transforms-python/create-historical-dataset.md · Documentation | Incremental transforms > Create historical dataset from snapshots · copied 2026-12-05 · 332 lines
+  - 15 Workflow overview · 21 › Sample code · 101 › Why this works · 113 Verify that the dataset accumulates · 138 Warnings · 149 › Increased resource consumption
+- palantir/docs/foundry/transforms-python/data-expectations-getting-started.md · Documentation | Data expectations > Getting started · copied 2026-12-05 · 271 lines
+  - 13 › Repository setup: transforms-expectations library · 17 › Transform setup · 44 › Create checks · 139 › Complex checks
+- palantir/docs/foundry/transforms-python/data-expectations-reference.md · Documentation | Data expectations > Data expectations reference · copied 2026-12-05 · 599 lines
+  - 13 Operators · 40 Column expectations · 56 › Greater or less than · 77 › Column comparison · 90 › Property comparison · 118 › Equals · 136 › Not equals · 154 › Null · 163 › Is in · 178 › rlike (regex) · 198 › Has type · 224 › Exists · 235 Timestamp expectations · 239 › Static timestamp comparison · 257 › Column timestamp comparison · 279 › Relative timestamp comparison
+  - 335 › Group and property timestamp comparison · 357 Array expectations · 361 › Array is in · 372 › Array contains · 382 › Array size · 393 Group-by expectations · 397 › Is unique · 405 › Row count · 417 › Group-by property expectations · 428 Primary key · 455 Schema expectations · 497 Conditional · 530 Foreign value expectations \[Experimental] · 540 › Referential integrity
+  - 577 Cross-dataset row count comparisons
+- palantir/docs/foundry/transforms-python/debugging.md · Documentation | Basic transforms > Debugging · copied 2026-12-05 · 176 lines
+  - 13 Using the debugger · 22 Reading Python tracebacks · 75 Logging · 163 Build metrics
+- palantir/docs/foundry/transforms-python/duckdb.md · Documentation | Basic transforms > DuckDB API · copied 2026-12-05 · 370 lines
+  - 32 When to use DuckDB · 41 Incremental workflows · 63 Read from a .sql file · 86 Use Ibis with DuckDB · 115 Use SQLFrame with DuckDB · 152 › Migrate a Spark transform to DuckDB with SQLFrame · 272 DuckDB configuration · 284 Advanced use cases · 339 › Incremental outputs · 343 › Partitioned outputs · 347 › Eager download
+- palantir/docs/foundry/transforms-python/environment-creation-overview.md · Documentation | Python environment > Environment creation overview · copied 2026-12-05 · 99 lines
+  - 17 Important Terms · 19 › Package · 25 › Channel · 33 › Environment · 37 Performance · 44 › Creating an environment · 65 › Limitations
+- palantir/docs/foundry/transforms-python/environment-overview.md · Documentation | Python environment > Overview · copied 2026-12-05 · 17 lines
+  - 15 › Useful resources
+- palantir/docs/foundry/transforms-python/environment-troubleshooting.md · Documentation | Python environment > Troubleshooting guide · copied 2026-12-05 · 423 lines
+  - 42 Checks fail during package resolution · 46 › New Mamba error messages · 188 › Legacy Mamba error messages · 286 Debugging slowness if there was no change to your `meta.yml` · 293 Jobs timing out if there was a change to your `meta.yml` · 297 Build failures with Conda errors · 312 › Multi-download failures · 326 Build failure with Entry Point Error
+  - 338 Packages which require both a Conda package and a JAR · 390 Best practices for avoiding dependency conflicts · 394 › Best practices for avoiding dependency conflicts: Python · 415 › Best practices for avoiding dependency conflicts: Packages other than Python · 421 Other issues
+- palantir/docs/foundry/transforms-python/file-processing.md · Documentation | Advanced usage > File processing · copied 2026-12-05 · 93 lines
+  - 15 Code example: File processing
+- palantir/docs/foundry/transforms-python/getting-started.md · Documentation | Python > Getting started · copied 2026-12-05 · 418 lines
+  - 17 About the dataset · 27 Set up a Python code repository · 36 › Optional: Use a local Python repository · 62 Write a Python data transformation · 205 Build your output dataset · 209 Add to your data transformation · 342 Apply your data transformation to multiple inputs
+- palantir/docs/foundry/transforms-python/incremental-overview.md · Documentation | Incremental transforms > Overview · copied 2026-12-05 · 190 lines
+  - 15 Example: Non-incremental and incremental transforms · 158 › Limitations and considerations · 184 › Use with media sets · 188 › Limit the batch size of an incremental input
+- palantir/docs/foundry/transforms-python/incremental-usage.md · Documentation | Incremental transforms > Usage guide · copied 2026-12-05 · 575 lines
+  - 11 Incremental decorator · 117 › Important information · 127 Incremental modes of inputs and outputs · 133 › IncrementalTransformInput · 153 › IncrementalTransformOutput · 287 › IncrementalTransformContext · 294 › Summary of incremental modes · 302 Requirements for incremental computation · 368 › Append-only input changes · 379 › Inputs with deletions coming from retention
+  - 439 › Inputs with user deletions · 465 › Snapshot inputs · 552 › Changes to inputs · 563 › Outputs last built by same transform · 569 › Input and output datasets for transforms must be different · 573 › Summary of requirements for incremental computation
+- palantir/docs/foundry/transforms-python/lightweight-api-evolution.md · Documentation | Libraries > Single-node API evolution · copied 2026-12-05 · 147 lines
+  - 17 Legacy syntax: @lightweight decorator · 35 Updated syntax for single-node · 62 Updated syntax for Spark · 81 Updated syntax for Databricks Connect · 137 Troubleshoot version errors with @transform.using
+- palantir/docs/foundry/transforms-python/local-development.md · Documentation | Python > Set up local development · copied 2026-12-05 · 74 lines
+  - 13 Work with your Python transforms repository locally · 20 Option 1: Use the Palantir extension for Visual Studio Code \[Recommended] · 24 › Prerequisites · 31 › Benefits · 38 › Troubleshooting · 42 › Run unit tests locally · 52 Option 2: Clone the repository · 54 › Prerequisites · 60 › Clone the repository locally · 67 › Limitations · 72 Preview
+- palantir/docs/foundry/transforms-python/media-set-transforms-api.md · Documentation | Media and unstructured data > Media set transforms API reference · copied 2026-12-05 · 952 lines
+  - 13 Methods by schema type · 26 Getting started · 50 › transform() · 72 › Writing a `MediaSetInputTransform` to a media set output · 107 › write() · 147 API reference · 149 › ocr() · 179 › extract\_raw\_text() · 207 › resize() · 230 › convert\_document\_to\_images() · 254 › slice\_document() · 276 › tile() · 309 › encrypt() · 335 › decrypt() · 361 › crop() · 411 › binarize() · 432 › rotate()
+  - 453 › grayscale() · 473 › equalize() · 493 › rayleigh() · 514 › convert\_image\_to\_document() · 533 › transcode() · 553 › extract\_audio() · 573 › extract\_scene\_frames() · 594 › chunk() · 615 › extract\_first\_frame() · 637 › extract\_frames\_at\_timestamp() · 669 › render\_dicom\_layer() · 692 › extract\_form\_fields() · 714 › extract\_table\_of\_contents()
+  - 736 › get\_pdf\_page\_dimensions() · 758 › generate\_image\_embeddings() · 781 › get\_waveform() · 804 › transcribe() · 832 › get\_scene\_frame\_timestamps() · 855 › extract\_email\_body() · 878 › extract\_email\_attachments() · 898 › filter\_to() · 932 › extract\_content\_from\_spreadsheets()
+- palantir/docs/foundry/transforms-python/media-sets.md · Documentation | Media and unstructured data > Use media sets with Python transforms · copied 2026-12-05 · 526 lines
+  - 21 Import the transforms-media library into your repository · 25 Add a dependency on `transforms-media` in your code repository. · 42 Read from media sets · 149 Create a media set · 171 Write to media sets · 238 › Media set write modes · 268 Upload from a filesystem (Catalog) dataset · 270 › Using `put_dataset_files` · 289 › Using `put_media_item` · 311 Single-node support
+  - 335 › Add media item metadata to a listing · 369 Extract layout-aware content from a document · 442 Reference: Built-in transformations · 446 › Convert a PDF document to JPEG images · 470 › Transform a PDF document set into text with OCR · 500 › Transcribe audio to text
+- palantir/docs/foundry/transforms-python/metrics.md · Documentation | Basic transforms > Metrics · copied 2026-12-05 · 47 lines
+  - 13 Access metrics · 24 Memory utilization · 36 CPU utilization
+- palantir/docs/foundry/transforms-python/overview.md · Documentation | Python > Overview · copied 2026-12-05 · 33 lines
+- palantir/docs/foundry/transforms-python/pipelines.md · Documentation | Basic transforms > Pipelines · copied 2026-12-05 · 196 lines
+  - 18 › Add transforms to a pipeline · 26 › Automatic registration · 43 › Manual registration · 62 › Transform generation · 164 › Entry points
+- palantir/docs/foundry/transforms-python/polars-lazy.md · Documentation | Basic transforms > Polars lazy API · copied 2026-12-05 · 143 lines
+  - 33 Filter pushdown · 59 Debug lazy pipelines · 96 Use with incremental transforms on streaming datasets · 118 GPU acceleration · 130 When to use lazy APIs
+- palantir/docs/foundry/transforms-python/project-structure.md · Documentation | Basic transforms > Project structure · copied 2026-12-05 · 228 lines
+  - 13 Default bootstrapped repository · 41 Repository upgrade file changes · 57 `pipeline.py` · 72 `setup.py` · 99 `examples.py` · 121 `meta.yaml` · 165 › Supported Python 3 versions · 188 › Pinning run-time versions · 207 › Using pip-managed dependencies
+- palantir/docs/foundry/transforms-python/python-versions.md · Documentation | Python > Python version support · copied 2026-12-05 · 53 lines
+  - 13 Foundry and Python versioning · 17 How do I know if my workflows are using deprecated Python versions? · 21 Which Python versions are safe? · 43 Python version deprecations
+- palantir/docs/foundry/transforms-python/share-python-libraries.md · Documentation | Libraries > Share Python libraries · copied 2026-12-05 · 46 lines
+  - 13 Publish a Python library · 44 Find consumers of a Python library
+- palantir/docs/foundry/transforms-python/tables-api.md · Documentation | Virtual tables and compute pushdown > API reference · copied 2026-12-05 · 198 lines
+- palantir/docs/foundry/transforms-python/tables-bigquery.md · Documentation | Virtual tables and compute pushdown > BigQuery compute pushdown · copied 2026-12-05 · 44 lines
+- palantir/docs/foundry/transforms-python/tables-compute-pushdown.md · Documentation | Virtual tables and compute pushdown > Compute pushdown · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/transforms-python/tables-databricks.md · Documentation | Virtual tables and compute pushdown > Databricks compute pushdown · copied 2026-12-05 · 258 lines
+  - 15 Quick start · 77 Setup · 93 API highlights · 109 › Output table types · 174 › Compute configuration · 182 › User-defined functions (UDFs)
+- palantir/docs/foundry/transforms-python/tables-overview.md · Documentation | Virtual tables and compute pushdown > Overview · copied 2026-12-05 · 160 lines
+  - 22 Prerequisites · 44 API reference · 48 Quick start examples · 122 JDBC partitioning · 152 File template configuration wizard \[Beta]
+- palantir/docs/foundry/transforms-python/tables-snowflake.md · Documentation | Virtual tables and compute pushdown > Snowflake compute pushdown · copied 2026-12-05 · 189 lines
+  - 66 Compute configuration · 98 Use PySpark API with Spark Connect · 134 Convert data into a pandas DataFrame
+- palantir/docs/foundry/transforms-python/transforms.md · Documentation | Basic transforms > Transforms · copied 2026-12-05 · 320 lines
+  - 15 Define transforms · 115 › Single-node syntax options · 123 › Version requirements · 131 › Troubleshoot version errors with @transform.using · 143 Work with varied data formats · 164 Configure compute resources · 196 Transform context · 213 PySpark transforms · 221 › Define PySpark transforms · 284 › Configure PySpark transforms · 288 Iceberg tables · 294 Transform logic level versioning
+  - 318 Transactionality
+- palantir/docs/foundry/transforms-python/unit-tests.md · Documentation | Basic transforms > Unit tests · copied 2026-12-05 · 551 lines
+  - 17 CI tasks: condaPackRun · 40 Enable style checks · 69 Enable tests · 98 Run tests locally · 110 Write tests · 114 › Simple test example · 146 › DataFrame test example · 191 Create test inputs and expected outputs from a CSV · 195 › Example data transform · 269 › Example CSV files for validation · 291 › Example test with validation against CSV files · 476 View test output · 482 Test coverage
+  - 507 Parallelize tests · 531 Additional notes · 538 Spark-specific test guidance · 542 › Enable the Spark anti-pattern plugin
+- palantir/docs/foundry/transforms-python/unstructured-files.md · Documentation | Media and unstructured data > Unstructured files · copied 2026-12-05 · 690 lines
+  - 19 Import files · 25 Browse files · 99 Read files · 323 › Parse Excel files · 365 › Random access · 404 Write files · 530 Parallelized processing · 642 Parallelized processing with PySpark
+- palantir/docs/foundry/transforms-python/use-python-libraries.md · Documentation | Libraries > Discover and use Python libraries · copied 2026-12-05 · 178 lines
+  - 13 Discover Python libraries · 23 › Adding exceptional dependencies · 33 › Pinning specific library versions · 45 › Reviewing library changes · 55 Using libraries published to the shared channel \[Deprecated] · 69 Artifact repositories settings · 79 Task Runner · 96 Advanced settings · 102 › The `meta.yaml` file · 142 › Downloading a published Python library outside of the platform
+  - 159 › Run tasks in the Task Runner

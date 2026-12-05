@@ -1,0 +1,260 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/apollo/; do not edit it by hand.
+
+# Docs map: apollo/apollo-cli
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/apollo/apollo-cli/apollo-cli.md · Documentation | Apollo CLI > apollo-cli · copied 2026-12-05 · 60 lines
+  - 19 › Installation · 23 › Flags · 43 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_artifact-registry.md · Documentation | Apollo CLI > apollo-cli artifact-registry · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_artifact-registry_list.md · Documentation | Apollo CLI > apollo-cli artifact-registry list · copied 2026-12-05 · 46 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest.md · Documentation | Apollo CLI > apollo-cli changerequest · copied 2026-12-05 · 50 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_approve.md · Documentation | Apollo CLI > apollo-cli changerequest approve · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_cancel.md · Documentation | Apollo CLI > apollo-cli changerequest cancel · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_comment.md · Documentation | Apollo CLI > apollo-cli changerequest comment · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_get.md · Documentation | Apollo CLI > apollo-cli changerequest get · copied 2026-12-05 · 46 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_label.md · Documentation | Apollo CLI > apollo-cli changerequest label · copied 2026-12-05 · 44 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_label_add.md · Documentation | Apollo CLI > apollo-cli changerequest label add · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_label_remove.md · Documentation | Apollo CLI > apollo-cli changerequest label remove · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_list.md · Documentation | Apollo CLI > apollo-cli changerequest list · copied 2026-12-05 · 54 lines
+  - 23 › Flags · 35 › Flags inherited from parent commands · 52 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_reject.md · Documentation | Apollo CLI > apollo-cli changerequest reject · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_reopen.md · Documentation | Apollo CLI > apollo-cli changerequest reopen · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_configure.md · Documentation | Apollo CLI > apollo-cli configure · copied 2026-12-05 · 54 lines
+  - 27 › Flags · 34 › Flags inherited from parent commands · 52 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_cve.md · Documentation | Apollo CLI > apollo-cli cve · copied 2026-12-05 · 45 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_cve_check.md · Documentation | Apollo CLI > apollo-cli cve check · copied 2026-12-05 · 109 lines
+  - 76 › Flags · 89 › Flags inherited from parent commands · 107 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_cve_grype.md · Documentation | Apollo CLI > apollo-cli cve grype · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_cve_grype_scan.md · Documentation | Apollo CLI > apollo-cli cve grype scan · copied 2026-12-05 · 60 lines
+  - 32 › Flags · 39 › Flags inherited from parent commands · 58 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_cve_list.md · Documentation | Apollo CLI > apollo-cli cve list · copied 2026-12-05 · 78 lines
+  - 49 › Flags · 58 › Flags inherited from parent commands · 76 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity.md · Documentation | Apollo CLI > apollo-cli entity [Experimental] · copied 2026-12-05 · 52 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_aggregate.md · Documentation | Apollo CLI > apollo-cli entity aggregate [Experimental] · copied 2026-12-05 · 80 lines
+  - 49 › Flags · 59 › Flags inherited from parent commands · 78 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_enforce.md · Documentation | Apollo CLI > apollo-cli entity enforce [Experimental] · copied 2026-12-05 · 62 lines
+  - 32 › Flags · 41 › Flags inherited from parent commands · 60 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_get.md · Documentation | Apollo CLI > apollo-cli entity get [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_install.md · Documentation | Apollo CLI > apollo-cli entity install [Experimental] · copied 2026-12-05 · 52 lines
+  - 23 › Flags · 32 › Flags inherited from parent commands · 50 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_list.md · Documentation | Apollo CLI > apollo-cli entity list [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 30 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride.md · Documentation | Apollo CLI > apollo-cli entity maintenancewindowoverride [Experimental] · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride_create.md · Documentation | Apollo CLI > apollo-cli entity maintenancewindowoverride create [Experimental] · copied 2026-12-05 · 72 lines
+  - 33 › Examples · 40 › Flags · 51 › Flags inherited from parent commands · 70 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment.md · Documentation | Apollo CLI > apollo-cli environment · copied 2026-12-05 · 52 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry.md · Documentation | Apollo CLI > apollo-cli environment artifact-registry · copied 2026-12-05 · 45 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_assign.md · Documentation | Apollo CLI > apollo-cli environment artifact-registry assign · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_list.md · Documentation | Apollo CLI > apollo-cli environment artifact-registry list · copied 2026-12-05 · 46 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_unassign.md · Documentation | Apollo CLI > apollo-cli environment artifact-registry unassign · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_config.md · Documentation | Apollo CLI > apollo-cli environment config · copied 2026-12-05 · 44 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_config_apply.md · Documentation | Apollo CLI > apollo-cli environment config apply · copied 2026-12-05 · 55 lines
+  - 24 › Flags · 34 › Flags inherited from parent commands · 53 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_config_get.md · Documentation | Apollo CLI > apollo-cli environment config get · copied 2026-12-05 · 56 lines
+  - 28 › Flags · 35 › Flags inherited from parent commands · 54 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_create.md · Documentation | Apollo CLI > apollo-cli environment create · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_delete.md · Documentation | Apollo CLI > apollo-cli environment delete · copied 2026-12-05 · 46 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_get.md · Documentation | Apollo CLI > apollo-cli environment get · copied 2026-12-05 · 46 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_list.md · Documentation | Apollo CLI > apollo-cli environment list · copied 2026-12-05 · 48 lines
+  - 21 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_manifest.md · Documentation | Apollo CLI > apollo-cli environment manifest · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_manifest_generate.md · Documentation | Apollo CLI > apollo-cli environment manifest generate · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_release-channel.md · Documentation | Apollo CLI > apollo-cli environment release-channel · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_release-channel_set.md · Documentation | Apollo CLI > apollo-cli environment release-channel set · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_setting.md · Documentation | Apollo CLI > apollo-cli environment setting [Experimental] · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_setting_edit.md · Documentation | Apollo CLI > apollo-cli environment setting edit [Experimental] · copied 2026-12-05 · 56 lines
+  - 27 › Flags · 35 › Flags inherited from parent commands · 54 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_setting_get.md · Documentation | Apollo CLI > apollo-cli environment setting get [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_version.md · Documentation | Apollo CLI > apollo-cli environment version · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_environment_version_compare.md · Documentation | Apollo CLI > apollo-cli environment version compare · copied 2026-12-05 · 70 lines
+  - 41 › Flags · 49 › Flags inherited from parent commands · 68 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_helm-chart.md · Documentation | Apollo CLI > apollo-cli helm-chart [Experimental] · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_helm-chart_validate.md · Documentation | Apollo CLI > apollo-cli helm-chart validate [Experimental] · copied 2026-12-05 · 61 lines
+  - 23 › Flags · 40 › Flags inherited from parent commands · 59 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_interface.md · Documentation | Apollo CLI > apollo-cli interface [Experimental] · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_interface_list.md · Documentation | Apollo CLI > apollo-cli interface list [Experimental] · copied 2026-12-05 · 54 lines
+  - 25 › Flags · 33 › Flags inherited from parent commands · 52 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_interface_release.md · Documentation | Apollo CLI > apollo-cli interface release [Experimental] · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_create.md · Documentation | Apollo CLI > apollo-cli interface release create [Experimental] · copied 2026-12-05 · 54 lines
+  - 25 › Flags · 33 › Flags inherited from parent commands · 52 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_label.md · Documentation | Apollo CLI > apollo-cli label [Experimental] · copied 2026-12-05 · 62 lines
+  - 31 › Flags · 37 › Flags inherited from parent commands · 56 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_label_delete.md · Documentation | Apollo CLI > apollo-cli label delete [Experimental] · copied 2026-12-05 · 75 lines
+  - 46 › Flags · 54 › Flags inherited from parent commands · 73 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_label_get.md · Documentation | Apollo CLI > apollo-cli label get [Experimental] · copied 2026-12-05 · 75 lines
+  - 47 › Flags · 54 › Flags inherited from parent commands · 73 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_label_list.md · Documentation | Apollo CLI > apollo-cli label list [Experimental] · copied 2026-12-05 · 70 lines
+  - 43 › Flags · 49 › Flags inherited from parent commands · 68 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_label_set.md · Documentation | Apollo CLI > apollo-cli label set [Experimental] · copied 2026-12-05 · 79 lines
+  - 49 › Flags · 58 › Flags inherited from parent commands · 77 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module.md · Documentation | Apollo CLI > apollo-cli module · copied 2026-12-05 · 51 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_create.md · Documentation | Apollo CLI > apollo-cli module create · copied 2026-12-05 · 51 lines
+  - 21 › Flags · 30 › Flags inherited from parent commands · 49 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_diff.md · Documentation | Apollo CLI > apollo-cli module diff [Experimental] · copied 2026-12-05 · 53 lines
+  - 25 › Flags · 32 › Flags inherited from parent commands · 51 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_evaluate.md · Documentation | Apollo CLI > apollo-cli module evaluate [Experimental] · copied 2026-12-05 · 55 lines
+  - 26 › Flags · 34 › Flags inherited from parent commands · 53 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_flatten.md · Documentation | Apollo CLI > apollo-cli module flatten [Experimental] · copied 2026-12-05 · 51 lines
+  - 23 › Flags · 30 › Flags inherited from parent commands · 49 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_get.md · Documentation | Apollo CLI > apollo-cli module get [Experimental] · copied 2026-12-05 · 52 lines
+  - 25 › Flags · 31 › Flags inherited from parent commands · 50 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_install.md · Documentation | Apollo CLI > apollo-cli module install [Experimental] · copied 2026-12-05 · 56 lines
+  - 25 › Flags · 36 › Flags inherited from parent commands · 54 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_list.md · Documentation | Apollo CLI > apollo-cli module list [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_lock.md · Documentation | Apollo CLI > apollo-cli module lock · copied 2026-12-05 · 49 lines
+  - 19 › Flags · 28 › Flags inherited from parent commands · 47 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_module_update.md · Documentation | Apollo CLI > apollo-cli module update · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 26 › Flags inherited from parent commands · 45 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release.md · Documentation | Apollo CLI > apollo-cli product-release · copied 2026-12-05 · 51 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_asset.md · Documentation | Apollo CLI > apollo-cli product-release asset · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_asset_publish.md · Documentation | Apollo CLI > apollo-cli product-release asset publish · copied 2026-12-05 · 57 lines
+  - 21 › Flags · 36 › Flags inherited from parent commands · 55 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_create.md · Documentation | Apollo CLI > apollo-cli product-release create · copied 2026-12-05 · 52 lines
+  - 21 › Flags · 31 › Flags inherited from parent commands · 50 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_get.md · Documentation | Apollo CLI > apollo-cli product-release get · copied 2026-12-05 · 58 lines
+  - 31 › Flags · 37 › Flags inherited from parent commands · 56 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart.md · Documentation | Apollo CLI > apollo-cli product-release helm-chart · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart_init.md · Documentation | Apollo CLI > apollo-cli product-release helm-chart init · copied 2026-12-05 · 63 lines
+  - 19 › Flags · 42 › Flags inherited from parent commands · 61 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_init.md · Documentation | Apollo CLI > apollo-cli product-release init · copied 2026-12-05 · 48 lines
+  - 19 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_list.md · Documentation | Apollo CLI > apollo-cli product-release list · copied 2026-12-05 · 51 lines
+  - 21 › Flags · 30 › Flags inherited from parent commands · 49 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel.md · Documentation | Apollo CLI > apollo-cli product-release release-channel · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel_edit.md · Documentation | Apollo CLI > apollo-cli product-release release-channel edit · copied 2026-12-05 · 56 lines
+  - 27 › Flags · 35 › Flags inherited from parent commands · 54 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_terraform.md · Documentation | Apollo CLI > apollo-cli product-release terraform · copied 2026-12-05 · 43 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_terraform_init.md · Documentation | Apollo CLI > apollo-cli product-release terraform init · copied 2026-12-05 · 49 lines
+  - 19 › Flags · 28 › Flags inherited from parent commands · 47 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product-release_verify.md · Documentation | Apollo CLI > apollo-cli product-release verify · copied 2026-12-05 · 52 lines
+  - 22 › Flags · 31 › Flags inherited from parent commands · 50 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product.md · Documentation | Apollo CLI > apollo-cli product · copied 2026-12-05 · 44 lines
+  - 15 › Flags · 21 › Flags inherited from parent commands · 40 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_list.md · Documentation | Apollo CLI > apollo-cli product list · copied 2026-12-05 · 46 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion.md · Documentation | Apollo CLI > apollo-cli product promotion [Experimental] · copied 2026-12-05 · 56 lines
+  - 24 › Flags · 30 › Flags inherited from parent commands · 49 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_append.md · Documentation | Apollo CLI > apollo-cli product promotion append [Experimental] · copied 2026-12-05 · 100 lines
+  - 70 › Flags · 81 › Flags inherited from parent commands · 98 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_disable.md · Documentation | Apollo CLI > apollo-cli product promotion disable [Experimental] · copied 2026-12-05 · 65 lines
+  - 38 › Flags · 45 › Flags inherited from parent commands · 63 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_enable.md · Documentation | Apollo CLI > apollo-cli product promotion enable [Experimental] · copied 2026-12-05 · 65 lines
+  - 38 › Flags · 45 › Flags inherited from parent commands · 63 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_get.md · Documentation | Apollo CLI > apollo-cli product promotion get [Experimental] · copied 2026-12-05 · 66 lines
+  - 39 › Flags · 46 › Flags inherited from parent commands · 64 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_set.md · Documentation | Apollo CLI > apollo-cli product promotion set [Experimental] · copied 2026-12-05 · 111 lines
+  - 81 › Flags · 92 › Flags inherited from parent commands · 109 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile.md · Documentation | Apollo CLI > apollo-cli profile [Experimental] · copied 2026-12-05 · 77 lines
+  - 42 › Flags · 48 › Flags inherited from parent commands · 67 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_create.md · Documentation | Apollo CLI > apollo-cli profile create [Experimental] · copied 2026-12-05 · 57 lines
+  - 28 › Flags · 36 › Flags inherited from parent commands · 55 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_delete.md · Documentation | Apollo CLI > apollo-cli profile delete [Experimental] · copied 2026-12-05 · 56 lines
+  - 28 › Flags · 35 › Flags inherited from parent commands · 54 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_export.md · Documentation | Apollo CLI > apollo-cli profile export [Experimental] · copied 2026-12-05 · 59 lines
+  - 31 › Flags · 39 › Flags inherited from parent commands · 57 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_import.md · Documentation | Apollo CLI > apollo-cli profile import [Experimental] · copied 2026-12-05 · 58 lines
+  - 28 › Flags · 37 › Flags inherited from parent commands · 56 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_list.md · Documentation | Apollo CLI > apollo-cli profile list [Experimental] · copied 2026-12-05 · 52 lines
+  - 25 › Flags · 31 › Flags inherited from parent commands · 50 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_rename.md · Documentation | Apollo CLI > apollo-cli profile rename [Experimental] · copied 2026-12-05 · 54 lines
+  - 27 › Flags · 33 › Flags inherited from parent commands · 52 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_show.md · Documentation | Apollo CLI > apollo-cli profile show [Experimental] · copied 2026-12-05 · 53 lines
+  - 25 › Flags · 32 › Flags inherited from parent commands · 51 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_profile_use.md · Documentation | Apollo CLI > apollo-cli profile use [Experimental] · copied 2026-12-05 · 55 lines
+  - 28 › Flags · 34 › Flags inherited from parent commands · 53 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel.md · Documentation | Apollo CLI > apollo-cli release-channel [Experimental] · copied 2026-12-05 · 54 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_add.md · Documentation | Apollo CLI > apollo-cli release-channel add [Experimental] · copied 2026-12-05 · 80 lines
+  - 47 › Flags · 60 › Flags inherited from parent commands · 78 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_create.md · Documentation | Apollo CLI > apollo-cli release-channel create [Experimental] · copied 2026-12-05 · 76 lines
+  - 45 › Flags · 55 › Flags inherited from parent commands · 74 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_diff.md · Documentation | Apollo CLI > apollo-cli release-channel diff [Experimental] · copied 2026-12-05 · 72 lines
+  - 42 › Flags · 52 › Flags inherited from parent commands · 70 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_export.md · Documentation | Apollo CLI > apollo-cli release-channel export [Experimental] · copied 2026-12-05 · 77 lines
+  - 49 › Flags · 57 › Flags inherited from parent commands · 75 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_get.md · Documentation | Apollo CLI > apollo-cli release-channel get [Experimental] · copied 2026-12-05 · 66 lines
+  - 39 › Flags · 45 › Flags inherited from parent commands · 64 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_list.md · Documentation | Apollo CLI > apollo-cli release-channel list [Experimental] · copied 2026-12-05 · 76 lines
+  - 47 › Flags · 55 › Flags inherited from parent commands · 74 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_remove.md · Documentation | Apollo CLI > apollo-cli release-channel remove [Experimental] · copied 2026-12-05 · 72 lines
+  - 41 › Flags · 51 › Flags inherited from parent commands · 70 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_update.md · Documentation | Apollo CLI > apollo-cli release-channel update [Experimental] · copied 2026-12-05 · 95 lines
+  - 60 › Flags · 74 › Flags inherited from parent commands · 93 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_target-hub.md · Documentation | Apollo CLI > apollo-cli target-hub [Experimental] · copied 2026-12-05 · 49 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_get.md · Documentation | Apollo CLI > apollo-cli target-hub get [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_list.md · Documentation | Apollo CLI > apollo-cli target-hub list [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline.md · Documentation | Apollo CLI > apollo-cli target-hub pipeline [Experimental] · copied 2026-12-05 · 47 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline_list.md · Documentation | Apollo CLI > apollo-cli target-hub pipeline list [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal.md · Documentation | Apollo CLI > apollo-cli terminal [Experimental] · copied 2026-12-05 · 52 lines
+  - 21 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_grant.md · Documentation | Apollo CLI > apollo-cli terminal grant [Experimental] · copied 2026-12-05 · 50 lines
+  - 21 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_grant_list.md · Documentation | Apollo CLI > apollo-cli terminal grant list [Experimental] · copied 2026-12-05 · 56 lines
+  - 29 › Flags · 35 › Flags inherited from parent commands · 54 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_grant_request.md · Documentation | Apollo CLI > apollo-cli terminal grant request [Experimental] · copied 2026-12-05 · 63 lines
+  - 33 › Flags · 42 › Flags inherited from parent commands · 61 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_node.md · Documentation | Apollo CLI > apollo-cli terminal node [Experimental] · copied 2026-12-05 · 49 lines
+  - 21 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_node_list.md · Documentation | Apollo CLI > apollo-cli terminal node list [Experimental] · copied 2026-12-05 · 60 lines
+  - 33 › Flags · 39 › Flags inherited from parent commands · 58 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_policy.md · Documentation | Apollo CLI > apollo-cli terminal policy [Experimental] · copied 2026-12-05 · 49 lines
+  - 21 › Flags · 27 › Flags inherited from parent commands · 46 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_policy_list.md · Documentation | Apollo CLI > apollo-cli terminal policy list [Experimental] · copied 2026-12-05 · 55 lines
+  - 28 › Flags · 34 › Flags inherited from parent commands · 53 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session.md · Documentation | Apollo CLI > apollo-cli terminal session [Experimental] · copied 2026-12-05 · 49 lines
+  - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session_attach.md · Documentation | Apollo CLI > apollo-cli terminal session attach [Experimental] · copied 2026-12-05 · 50 lines
+  - 23 › Flags · 29 › Flags inherited from parent commands · 48 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session_create.md · Documentation | Apollo CLI > apollo-cli terminal session create [Experimental] · copied 2026-12-05 · 59 lines
+  - 29 › Flags · 38 › Flags inherited from parent commands · 57 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session_list.md · Documentation | Apollo CLI > apollo-cli terminal session list [Experimental] · copied 2026-12-05 · 55 lines
+  - 28 › Flags · 34 › Flags inherited from parent commands · 53 › See also

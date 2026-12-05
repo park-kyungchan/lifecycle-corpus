@@ -1,0 +1,107 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/slate
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/slate/applications-create.md · Documentation | Manage Slate applications > Create applications · copied 2026-12-05 · 41 lines
+  - 13 Create an integrated application · 19 Create a public application · 27 › Publish a public application · 35 › Unpublish a public application
+- palantir/docs/foundry/slate/applications-debug-problems.md · Documentation | Troubleshooting > Debug applications · copied 2026-12-05 · 77 lines
+  - 25 Health check dialog · 45 › OSDK errors · 49 › Platform SDK errors · 53 Debugger · 59 › Enable debugger · 65 › Set a breakpoint · 71 › Run and refresh nodes
+- palantir/docs/foundry/slate/applications-dependencies.md · Documentation | Logic > View application dependencies · copied 2026-12-05 · 40 lines
+  - 34 Performance Statistics
+- palantir/docs/foundry/slate/applications-import-export.md · Documentation | Manage Slate applications > Import, export, and duplicate applications · copied 2026-12-05 · 37 lines
+  - 15 Import Slate applications · 23 Export Slate applications · 27 Duplicate Slate applications · 31 › Duplicate Slate widgets · 35 › Overwrite Slate applications
+- palantir/docs/foundry/slate/applications-merging.md · Documentation | Manage Slate applications > Merge application changes · copied 2026-12-05 · 74 lines
+  - 20 Merge conflicts · 26 No conflicts · 30 Merging with conflicts · 42 Example of merging with conflicts
+- palantir/docs/foundry/slate/applications-pages.md · Documentation | Manage Slate applications > Pages · copied 2026-12-05 · 52 lines
+  - 15 Create a new page · 24 Delete a page · 30 Navigate between pages · 40 State sharing between pages
+- palantir/docs/foundry/slate/applications-style-text.md · Documentation | Styles > Custom styles on widgets · copied 2026-12-05 · 80 lines
+- palantir/docs/foundry/slate/applications-types.md · Documentation | Manage Slate applications > Application types · copied 2026-12-05 · 61 lines
+  - 18 Integrated applications · 24 Public applications · 34 › Limitations · 53 › Permissions
+- palantir/docs/foundry/slate/applications-versioning.md · Documentation | Manage Slate applications > Manage application versions · copied 2026-12-05 · 75 lines
+  - 29 Enable automatic publishing · 35 View versions · 45 Revert to a version · 53 Compare versions · 65 Manage tags
+- palantir/docs/foundry/slate/applications-writeback.md · Documentation | Read and write data > Write back data with Actions · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/slate/best-practices-app-functionality.md · Documentation | Logic > Understand dependencies · copied 2026-12-05 · 174 lines
+  - 11 Understanding "why things happen" in Slate · 17 Dependency graph · 25 Events · 37 › Custom event triggers · 55 › Conditional events · 69 › Passing event values · 88 Managing query execution · 119 › Conditional queries · 125 › Manual queries · 133 Best practices and common patterns for JavaScript functions · 137 › Avoid duplicate work by returning complex objects
+  - 145 › Generating display columns · 166 › Factoring code with custom libraries · 172 › Documenting your functions
+- palantir/docs/foundry/slate/best-practices-complex-layouts.md · Documentation | Styles > Build complex layouts · copied 2026-12-05 · 77 lines
+  - 15 Building Complex Layouts · 21 › Aligning widgets · 27 › Showing and Hiding Widgets · 67 › “Multi-Page” Applications · 75 Responsive Layouts
+- palantir/docs/foundry/slate/best-practices-user-interaction.md · Documentation | Manage Slate applications > Enable user interaction · copied 2026-12-05 · 267 lines
+  - 25 Maintain user selections between sessions · 31 Reset selections and manage default values · 97 Validating User Input · 203 “Dynamic Inputs” · 243 Shareable views · 254 › Create a shareable view · 260 › Limitations
+- palantir/docs/foundry/slate/concepts-events-and-actions-index.md · Documentation | Logic > Events and actions index · copied 2026-12-05 · 477 lines
+  - 13 Global events · 17 › slate.ready · 21 › slate.resize · 25 › slate.onNavigate\[`page_name`] · 29 › slate.onPrint · 33 › slate.userStorageChanged · 39 › slate.getMessage · 79 › slate.getBroadcast · 92 › slate.onCloseCheckpoint · 108 › slate.onChildWindowClosed · 120 › slate.viewSaved · 126 Query events · 130 › QUERY\_NAME.success · 134 › QUERY\_NAME.failure · 138 Function events
+  - 142 › FUNCTION\_NAME.ran · 146 Variable events · 150 › VARIABLE\_NAME.changed · 154 Widget events · 158 › WIDGET\_ID.cssClassesUpdated · 162 › WIDGET\_ID.transitionend · 174 › WIDGET\_ID.INTERACTION\_PROPERTY.changed · 178 Global actions · 182 › slate.navigateTo\[`page_name`] · 186 › slate.scrollToId · 190 › slate.setWindowTitle · 194 › slate.print · 198 › slate.downloadBlob
+  - 211 › slate.exportWidget · 231 › slate.sendMessage · 261 › slate.createBroadcastChannel · 275 › slate.closeBroadcastChannel · 287 › slate.broadcastMessage · 300 › slate.showCheckpoint · 338 › slate.openAppsPortal · 351 › slate.askAIPAssist · 361 › slate.logout · 365 › slate.copyToClipboard · 369 › slate.redirectToUrl · 407 › slate.saveView · 413 › slate.loadView · 423 Query actions
+  - 427 › QUERY\_NAME.run · 431 › QUERY\_NAME.export, QUERY\_NAME.exportXlsx, QUERY\_NAME.exportCsv · 443 › QUERY\_NAME.exportCsv, QUERY\_NAME.exportXlsx · 447 Function actions · 451 › FUNCTION\_NAME.run · 471 Variable actions · 475 › VARIABLE\_NAME.set
+- palantir/docs/foundry/slate/concepts-events.md · Documentation | Logic > Configure Events and Actions · copied 2026-12-05 · 107 lines
+  - 33 Examples · 35 › Example 1: Trigger a manual query on button click · 49 › Example 2: Set a variable to be double the value of a dropdown · 68 › Example 3: Keep track of a list of objects in a variable, accumulated over time · 87 › Example 4: Triggering a manual query on button click, conditionally
+- palantir/docs/foundry/slate/concepts-foundry-functions.md · Documentation | Read and write data > Use Foundry Functions in Slate · copied 2026-12-05 · 39 lines
+  - 22 Approaches for Slate · 35 Function Input and Output Types
+- palantir/docs/foundry/slate/concepts-functions.md · Documentation | Logic > Define and run Slate functions · copied 2026-12-05 · 120 lines
+  - 27 Per-document level function libraries · 33 Default JavaScript libraries available · 39 Upload custom external libraries · 46 Examples · 48 › Example 1: Add two widget properties · 66 › Example 2: Parse query results · 108 › Example 3: Create a pause using `setTimeout` and promises
+- palantir/docs/foundry/slate/concepts-handlebars.md · Documentation | Logic > Access values with Handlebars · copied 2026-12-05 · 220 lines
+  - 15 Which Slate objects can be referenced? · 17 › Variables · 22 › Queries · 30 › Functions · 34 › Widget properties · 72 Where can Handlebars be used? · 74 › Queries editor · 86 › Functions editor · 102 › Widget properties editor · 138 Where can Handlebars NOT be used? · 144 Tutorial: Link widgets
+- palantir/docs/foundry/slate/concepts-object-context.md · Documentation | Read and write data > Retrieve individual objects · copied 2026-12-05 · 28 lines
+  - 16 Constructing an Object Context
+- palantir/docs/foundry/slate/concepts-object-sets.md · Documentation | Read and write data > Create or retrieve object sets · copied 2026-12-05 · 72 lines
+  - 22 Object set filter builder mode · 42 Object set limit results · 48 Aggregations · 56 › Multi-dimensional aggregation · 64 Object set sort · 68 Object set RID mode
+- palantir/docs/foundry/slate/concepts-osdk.md · Documentation | Read and write data > Use the Ontology SDK (OSDK) in Slate · copied 2026-12-05 · 206 lines
+  - 15 Overview · 25 Getting started · 27 › Access the OSDK panel · 33 › Select your Ontology · 44 › Add data entities · 76 › Generate the OSDK · 89 Using the OSDK in Slate functions · 101 › Traverse links with pivotTo · 133 Managing your OSDK configuration · 135 › Viewing entity documentation · 143 › Tracking changes · 151 › Regenerating the OSDK · 158 › Viewing generation logs
+  - 165 › Troubleshooting OSDK loading errors · 175 › OSDK behavior when importing or duplicating applications · 182 › Deleting the OSDK · 194 Best practices · 202 Related documentation
+- palantir/docs/foundry/slate/concepts-psdk.md · Documentation | Read and write data > Use the Platform SDK (PSDK) in Slate · copied 2026-12-05 · 117 lines
+  - 17 Enable the Platform SDK · 33 Platform SDK versions · 39 Display a dataset name · 63 Adapt public API examples for Slate · 73 Supported operations · 87 Request errors · 111 Troubleshooting
+- palantir/docs/foundry/slate/concepts-queries.md · Documentation | Read and write data > Read and write to data systems · copied 2026-12-05 · 456 lines
+  - 15 Filtering queries by data source · 19 Query security overview · 35 API Gateway queries · 41 › Discover available endpoints · 54 › Common data endpoints · 75 › Configure the request · 87 Foundry queries · 107 SQL queries · 109 › Security considerations · 144 › When should I use which helper? · 150 › Writing SQL queries · 170 HTTP JSON queries · 172 › Security considerations
+  - 217 › Writing HTTP JSON queries · 252 › Elasticsearch · 284 Query result size limit · 292 Query partials · 306 Conditional queries · 312 › Example 1: all dependencies are not null · 324 › Example 2: only run when this returns true · 332 Troubleshoot API Gateway queries · 336 › Inspect the request · 340 › Inspect the raw response · 359 › Common causes by error type
+  - 370 › Isolate the failing input · 374 Tutorial: Make data available for Slate · 408 › Create a query
+- palantir/docs/foundry/slate/concepts-styles.md · Documentation | Styles > Configure and apply styles · copied 2026-12-05 · 97 lines
+  - 19 Widget styles · 25 Stylesheets · 29 › Local stylesheets · 33 Blueprint styles · 39 › Colors · 45 › Components · 51 › Icons · 63 Patterns for dynamic styles · 69 › Dynamic classes · 75 › `Style` attribute · 79 › Dark mode loading screen · 87 Custom fonts
+- palantir/docs/foundry/slate/concepts-variables.md · Documentation | Logic > Store values in variables · copied 2026-12-05 · 189 lines
+  - 15 Creating a variable · 40 Tabular variables · 44 › Create a tabular variable · 60 › Upload CSV files · 79 Updating a variable through events · 86 Variables in URLs · 97 Example: Using variables in a widget · 122 Slate system variables · 129 › Environment variable · 161 › User storage variable · 179 Marketplace parameter variables
+- palantir/docs/foundry/slate/faq.md · Documentation | Slate > FAQ · copied 2026-12-05 · 371 lines
+  - 45 Introduction to debugging slate · 53 › 1. Front-end web technology · 65 › 2. Postgres and SQL · 73 › 3. Slate-specific knowledge · 92 Queries · 94 › Failed queries · 137 › Postgres query times out · 168 › Cannot reference columns in my Postgres query · 186 › Phonograph queries and general Foundry writeback · 200 › Phonograph query truncates text on submit · 219 Functions
+  - 221 › My function does not work · 237 › My function is not running when expected · 253 Map widget · 255 › My GEOJSON is not rendering · 267 Styling · 269 › My style is not applied, or how do I override style `[x]`? · 281 Layout · 283 › Application rendering issues · 299 › My Slate app will not print / How do I export my App · 335 Performance
+  - 337 › My application is slow to load or sluggish in edit mode · 349 Configuration · 351 › The document is too large to save
+- palantir/docs/foundry/slate/logic-overview.md · Documentation | Logic > Overview · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/slate/marketplace-slate.md · Documentation | Slate > Add Slate application to a Marketplace product · copied 2026-12-05 · 96 lines
+  - 15 Add Slate applications to products · 19 Package Slate applications with Marketplace parameter variables · 35 Package Slate applications that use the Code Sandbox widget · 47 Package Slate applications that use the Ontology SDK · 53 › How OSDK packaging works · 57 › Repackage existing applications for faster installation · 69 › OSDK requirements · 90 Unsupported features
+- palantir/docs/foundry/slate/navigation.md · Documentation | Slate > Navigation · copied 2026-12-05 · 65 lines
+  - 37 Undo support · 43 Widget Editor
+- palantir/docs/foundry/slate/overview.md · Documentation | Slate > Overview · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/slate/public-applications-data-upload.md · Documentation | Read and write data > Upload data for public applications · copied 2026-12-05 · 229 lines
+  - 26 1. Create an empty dataset · 32 2. Create a channel · 91 3. Create a token · 138 4. Create query for data upload · 187 Stop data uploads
+- palantir/docs/foundry/slate/read-write-overview.md · Documentation | Read and write data > Overview · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/slate/references-convert-rows-columns.md · Documentation | Logic > Convert between row and column schemas · copied 2026-12-05 · 129 lines
+  - 16 Transforming rows to columns · 84 Transforming Columns to Rows
+- palantir/docs/foundry/slate/references-helpers.md · Documentation | Logic > Handlebar helpers · copied 2026-12-05 · 705 lines
+  - 23 Built-in helpers · 31 Core helpers · 63 › toString · 80 › toNumber · 97 › concat · 112 › substring · 125 › contains · 136 › jsonParse · 153 › jsonStringify · 163 › add · 174 › subtract · 185 › multiply · 196 › divide · 207 › max · 222 › min · 237 › eq · 259 › ne · 270 › lt · 281 › le · 292 › gt · 303 › ge · 314 › encodeURI · 325 › encodeURIComponent · 336 › getSelectedDisplayValue
+  - 349 › getSelectedDisplayValues · 362 › lookup · 370 › and · 378 › or · 386 › not · 394 Widget helpers · 401 › formatNumber · 415 › formatDate · 432 Foundry helpers · 438 › joinParams · 460 SQL helpers · 470 › alias · 509 › schema · 551 › table · 593 › column · 630 › param
+- palantir/docs/foundry/slate/references-indexes.md · Documentation | Troubleshooting > Optimize indexes and schema design · copied 2026-12-05 · 37 lines
+- palantir/docs/foundry/slate/references-query-perf.md · Documentation | Troubleshooting > Optimize queries in Postgres · copied 2026-12-05 · 241 lines
+  - 17 Performance Heuristics · 27 EXPLAIN... explained · 31 › EXPLAIN · 67 › EXPLAIN ANALYZE · 97 Understanding operations (plan nodes) · 99 › Scans · 121 › Joins · 143 › Aggregates · 150 › Miscellaneous · 164 Query tuning best practices · 166 › SELECT · 170 › DISTINCT · 175 › JOIN · 184 › WHERE clause · 190 › GROUP BY & GROUPING SET · 194 › UNION vs UNION ALL · 204 Indexes
+  - 212 › Identify missing indexes · 227 › Identify unused indexes · 239 › Index-only scans (covering index)
+- palantir/docs/foundry/slate/references-writeback.md · Documentation | Read and write data > Write back data to Phonograph · copied 2026-12-05 · 520 lines
+  - 22 Add the source dataset · 42 Query examples · 53 › Select rows · 104 › q\_getRows example · 168 › Edit data · 226 › Set the query to run manually · 264 › Add a new row · 272 › Delete a row · 288 › Search for rows · 403 Write back to Foundry · 413 Advanced · 415 › Bulk endpoint · 450 › Manage latency · 460 › Aggregations
+- palantir/docs/foundry/slate/style-overview.md · Documentation | Styles > Overview · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/slate/styles-global-stylesheet.md · Documentation | Styles > Global stylesheets · copied 2026-12-05 · 29 lines
+- palantir/docs/foundry/slate/widgets-advanced.md · Documentation | Widgets > Advanced · copied 2026-12-05 · 536 lines
+  - 17 Code Sandbox · 32 › Summary of interaction · 38 › JavaScript tab · 103 › HTML/CSS tab · 140 › Interactions tab · 189 › Slate functions · 443 › Load order · 456 › Security · 465 › Debugging tips · 474 › Third party code · 493 File Import · 497 › Properties · 511 Iframe · 519 › Properties
+- palantir/docs/foundry/slate/widgets-chart.md · Documentation | Widgets > Chart · copied 2026-12-05 · 1102 lines
+  - 27 Chart widget properties · 55 › IAxis · 74 › IAreaSelection · 84 › IDatasetModel · 94 › ILabelsModel · 100 › IRangeDatasetModel · 107 › IXYDatasetModel · 118 › IHover · 126 › IDataSelection · 134 › Actions · 140 Chart Widget Examples · 142 › Defaults · 179 › Bar Chart with Legend · 222 › Stacked Bar Chart · 265 › Horizontal Bar Chart · 304 › Multiple Series Chart · 341 › Scatter Plot
+  - 439 › Line Chart with X and Y Range · 497 Gantt chart · 503 › Properties · 521 › Defaults · 568 › Examples · 664 Heat Grid · 668 › Properties · 712 › Defaults · 740 Pie Chart · 744 › Properties · 785 › Examples · 814 › Defaults · 829 Tree map · 848 › Data Configuration · 861 › Color Configuration · 903 › Miscellaneous Configuration · 925 › Examples · 977 Common CSS · 979 › Line charts
+  - 1001 › Bar charts · 1026 › Area charts · 1056 › Pie charts
+- palantir/docs/foundry/slate/widgets-container.md · Documentation | Widgets > Container · copied 2026-12-05 · 247 lines
+  - 23 › Properties · 56 › Usage · 60 › Examples · 143 › Defaults · 164 Dialog widget · 168 › Properties · 192 Common CSS · 210 › Tabbed containers
+- palantir/docs/foundry/slate/widgets-control.md · Documentation | Widgets > Control · copied 2026-12-05 · 442 lines
+  - 26 Button widget · 30 › Properties · 38 › Examples · 46 › Defaults · 54 Checkbox widget · 58 › Properties · 81 Dropdown widget · 85 › Properties · 101 › Examples · 132 › Defaults · 146 Input Box widget · 150 › Properties · 159 › Examples · 172 › Actions · 178 › Defaults · 190 Multiselect Box widget · 194 › Properties · 210 › Examples · 250 › Defaults · 265 Radio button widget
+  - 269 › Properties · 293 Segmented Control widget · 297 › Properties · 322 Slider widget · 326 › Properties · 345 › Examples · 363 › Defaults · 378 Textarea widget · 382 › Properties · 395 › Examples · 414 › Defaults · 428 Toggle widget · 432 › Properties
+- palantir/docs/foundry/slate/widgets-platform.md · Documentation | Widgets > Platform · copied 2026-12-05 · 191 lines
+  - 20 Object Card · 26 › Table Format · 84 Resource Selector · 90 › Events · 95 › Actions · 105 Time Series · 115 Action · 135 Default Parameters · 139 › Object Locator Prefill · 185 › Date Prefill · 189 › Timestamp Prefill
+- palantir/docs/foundry/slate/widgets-text.md · Documentation | Widgets > Text · copied 2026-12-05 · 157 lines
+  - 23 Image widget · 29 Card widget · 42 › Common CSS · 72 List widget · 79 › Common CSS · 109 Text widget · 119 › Examples · 139 › Properties · 152 › ITextHover
+- palantir/docs/foundry/slate/widgets-time.md · Documentation | Widgets > Time · copied 2026-12-05 · 216 lines
+  - 20 Calendar widget · 24 › Properties · 44 Date Picker widget · 48 › Properties · 62 › Examples · 86 › Defaults · 99 Date Range Picker widget · 103 › Properties · 119 › Examples · 157 › Defaults · 173 Timeline widget · 177 › Properties · 186 › Examples · 207 › Defaults
+- palantir/docs/foundry/slate/widgets-visualization.md · Documentation | Widgets > Visualization · copied 2026-12-05 · 910 lines
+  - 22 Graph · 26 › Properties · 75 › Examples · 182 › Defaults · 206 Image Gallery · 210 › Properties · 219 Map · 227 Terminology · 236 Layer types · 247 › Location · 251 › Heat map and heat grid · 255 › Shape · 261 › Vector · 266 › Choropleth · 272 › Raven · 276 Base tiles · 284 Data scale on the map · 290 Disabling interactivity · 294 Examples · 296 › Location map layer
+  - 308 › Choropleth map layer · 312 › Vector map layer · 316 › Heat map layer · 320 › Properties · 508 Table · 512 › Properties · 580 › Examples · 664 › Defaults · 678 › Tutorial: Add a table widget · 818 Toast · 822 › Properties · 847 › Examples · 861 › Defaults · 875 Tree · 879 › Properties · 887 › Defaults

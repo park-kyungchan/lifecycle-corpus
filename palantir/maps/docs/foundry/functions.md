@@ -1,0 +1,157 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/functions
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/functions/add-dependencies.md · Documentation | TypeScript v1 > Add NPM dependencies · copied 2026-11-28 · 60 lines
+  - 19 Enable fetching dependencies from the public npm registry · 27 Add dependencies in Code Repositories · 43 Manually add dependencies
+- palantir/docs/foundry/functions/api-calls.md · Documentation | Language-agnostic features > Make API calls from functions · copied 2026-11-28 · 347 lines
+  - 17 Configure access to external APIs · 32 Use an external source in a function · 92 Access source attributes and credentials · 124 Use the pre-configured clients · 163 Use OAuth 2.0 with outbound applications · 169 › Limitations · 175 › Use the source's pre-configured client · 211 › Use a native HTTP client with manual token injection · 268 › Use OAuth-backed functions in actions
+  - 332 Troubleshoot common errors · 336 › HTTP 407: Proxy authentication required
+- palantir/docs/foundry/functions/api-object-sets.md · Documentation | Functions on objects > Object sets (TSv1) · copied 2026-11-28 · 364 lines
+  - 19 Object search · 48 Filtering · 71 › Combining filters · 100 › Filtering on string properties with fuzzy search · 126 Search Around · 147 K-nearest neighbors (KNN) · 176 Set operations · 186 Retrieving all objects · 199 › Paging consistency and snapshots · 214 Ordering and limiting · 247 Computing aggregations · 254 › Grouping objects by properties · 303 › Choosing an aggregation metric
+- palantir/docs/foundry/functions/api-objects-links.md · Documentation | Functions on objects > Objects and links (TSv1) · copied 2026-11-28 · 135 lines
+  - 15 › Properties · 42 › Link types · 98 › Ontology metadata
+- palantir/docs/foundry/functions/api-ontology-edits.md · Documentation | TypeScript v1 > Ontology edits · copied 2026-11-28 · 215 lines
+  - 23 Declaring an edit function · 31 Updating properties · 54 Updating links · 74 Creating objects · 97 Deleting objects · 108 How edits are captured · 154 Retrieving edited values · 165 The @Edits decorator
+- palantir/docs/foundry/functions/attachments.md · Documentation | Functions on objects > Attachments · copied 2026-11-28 · 223 lines
+  - 17 Attachments in functions · 38 Read attachment data · 62 › Parse Excel files from attachments · 130 › File parsing in TypeScript v1 · 140 Create attachments
+- palantir/docs/foundry/functions/branching-functions.md · Documentation | Functions > Branching functions · copied 2026-11-28 · 69 lines
+  - 13 Developing functions · 45 Direct model deployment functions · 55 Conflict resolution and rebasing functions · 63 Merging
+- palantir/docs/foundry/functions/configure-notifications.md · Documentation | Language-agnostic features > Configure notifications · copied 2026-11-28 · 335 lines
+  - 18 › Define a custom notification · 130 › Retrieve users and groups · 247 › Return recipients
+- palantir/docs/foundry/functions/create-custom-aggregation.md · Documentation | Functions on objects > Create a custom aggregation (TSv1) · copied 2026-11-28 · 125 lines
+  - 22 Loading an aggregation · 38 Manipulating aggregation results · 74 Returning the aggregation
+- palantir/docs/foundry/functions/custom-aliases.md · Documentation | Aliases > Custom aliases · copied 2026-11-28 · 72 lines
+  - 13 Define a custom alias · 23 Edit a custom alias · 29 Use a custom alias in code · 50 Use custom aliases with Marketplace · 56 › Set a description · 62 › Add presets · 68 › Installation experience
+- palantir/docs/foundry/functions/debug.md · Documentation | TypeScript v1 > Debug functions · copied 2026-11-28 · 110 lines
+  - 17 Authoring debugger · 23 Set breakpoints · 31 Run the debugger · 33 › During live preview · 39 › During testing · 45 Use the debugger · 62 Examine variables · 66 › Frames · 72 › Variables · 78 › Console · 84 Console logging · 100 › During testing · 106 › During live preview
+- palantir/docs/foundry/functions/decorators.md · Documentation | TypeScript v1 > Decorators · copied 2026-11-28 · 55 lines
+- palantir/docs/foundry/functions/edits-generate-id.md · Documentation | TypeScript v1 > Generate unique IDs for new objects · copied 2026-11-28 · 71 lines
+  - 13 TypeScript v2 · 17 › Install the package · 26 › Use the package in code · 37 TypeScript v1 · 45 › Import the package · 53 › Use the package in code
+- palantir/docs/foundry/functions/edits-overview.md · Documentation | Language-agnostic features > Ontology edits · copied 2026-11-28 · 178 lines
+  - 17 › Link type edits · 81 › When edits are applied · 89 › Caveats
+- palantir/docs/foundry/functions/foo-getting-started.md · Documentation | Functions on objects > Getting started · copied 2026-11-28 · 138 lines
+  - 13 › Prerequisites · 17 › Import Ontology types · 45 › Add an object-backed function · 104 › Test in live preview · 123 › Publish the new function · 131 › Next steps
+- palantir/docs/foundry/functions/function-interfaces.md · Documentation | Models > Function interfaces · copied 2026-11-28 · 84 lines
+  - 21 Palantir-provided function interfaces · 27 › `ChatCompletion` · 43 Type customization · 64 Troubleshooting · 68 › Error: `Function input name does not match the required input name of the function interface at the specific input position` · 74 › Error: `Function is missing input parameter of the function interface` · 80 › Error: `Type {type1} is not assignable to type {type2}`
+- palantir/docs/foundry/functions/function-metrics.md · Documentation | Function consumption > Function metrics · copied 2026-12-05 · 45 lines
+  - 24 Function failure types · 39 Set up monitoring alerts · 43 Permissions
+- palantir/docs/foundry/functions/functions-deployed.md · Documentation | Language-agnostic features > Deploy functions · copied 2026-11-28 · 89 lines
+  - 11 Prerequisites · 15 Choose between deployed and serverless execution modes · 34 Architecture · 50 Deploy a function
+- palantir/docs/foundry/functions/functions-on-models.md · Documentation | Models > Functions on models · copied 2026-11-28 · 222 lines
+  - 13 Overview · 24 Import a live deployment in a repository · 33 Ontology or space-bound functions · 43 Call a model function from Python or TypeScript v2 functions · 47 › Example code: Python · 70 › Example code: TypeScript v2 · 93 Write a model-backed TypeScript v1 function · 95 › If the model function is registered to a space · 177 › If the function is registered to an ontology
+  - 203 › Migrating model functions to ontology-bound functions · 217 Performance considerations
+- palantir/docs/foundry/functions/functions-on-objects.md · Functions on objects (FOO) · copied 2026-11-19 · 32 lines
+  - 21 Object APIs by language
+- palantir/docs/foundry/functions/functions-settings.md · Documentation | Language-agnostic features > Functions settings · copied 2026-12-05 · 38 lines
+  - 13 Extended function execution · 28 › Repositories allowed to publish extended functions · 32 › Functions allowed to execute with extended capabilities · 36 › Projects allowed for installing extended functions via Marketplace
+- palantir/docs/foundry/functions/functions-versioning.md · Documentation | Function management > Function versioning · copied 2026-11-28 · 106 lines
+  - 13 Backward compatible changes vs. breaking changes · 33 The semantic versioning system · 41 › Choosing a release version · 51 › Backward compatibility checks · 78 › Restrict stable version tags · 84 Frequently asked questions · 86 › Choosing release versions in the 0.y.z initial development phase · 90 › Accidentally releasing a backward incompatible change as a patch or minor version
+  - 101 › Checking backward compatibility when a release fails or has not yet been published
+- palantir/docs/foundry/functions/getting-started.md · Documentation | Functions > Getting started · copied 2026-11-28 · 83 lines
+  - 23 Create a functions repository · 35 Development environment options · 46 Test in live preview · 59 Publish your functions · 77 Run your function
+- palantir/docs/foundry/functions/instrumentation-telemetry.md · Documentation | Function management > Instrumentation and telemetry · copied 2026-11-28 · 128 lines
+  - 15 Supported telemetry types · 31 › Logs · 90 › Spans
+- palantir/docs/foundry/functions/language-feature-support.md · Documentation | Functions > Feature support by language · copied 2026-11-28 · 54 lines
+  - 33 Ontology SDK support · 37 TypeScript v1 vs. TypeScript v2 · 46 Serverless functions
+- palantir/docs/foundry/functions/language-models-legacy.md · Documentation | Models > Legacy language models in functions · copied 2026-11-28 · 96 lines
+  - 17 Prerequisites · 24 Import a language model · 46 Writing a function that uses a language model · 76 Embeddings · 90 Performance considerations
+- palantir/docs/foundry/functions/language-models-python-tsv2.md · Documentation | Models > Language models in TypeScript v2 and Python functions · copied 2026-11-28 · 110 lines
+  - 13 Prerequisites · 20 Import a language model · 42 Write a function that uses a language model
+- palantir/docs/foundry/functions/language-models.md · Documentation | Models > Language models in TypeScript v1 functions · copied 2026-11-28 · 171 lines
+  - 17 Prerequisites · 24 Import a language model · 44 Write a function that uses a language model · 126 Embeddings · 141 Upgrade from legacy language models within functions · 165 Performance considerations
+- palantir/docs/foundry/functions/local-sdks.md · Documentation | TypeScript v2 > Local Ontology SDKs · copied 2026-11-28 · 58 lines
+  - 13 Set up a new local SDK · 26 Generate the SDK from the command line · 50 Migrate an existing repository to a local SDK
+- palantir/docs/foundry/functions/manage-functions.md · Documentation | Function management > Manage published functions · copied 2026-11-28 · 115 lines
+  - 13 Searching for functions · 20 Function overview page · 26 Function configuration page · 40 › Configuration inheritance · 49 Consistent snapshots · 58 › Snapshot configuration · 70 Enforced limits · 74 › Time limit · 86 › Memory limit · 102 › Multithreading · 108 › Object set limits with TypeScript v1
+- palantir/docs/foundry/functions/marketplace-functions.md · Documentation | Function management > Functions in Marketplace · copied 2026-11-28 · 200 lines
+  - 13 Adding functions to products · 23 › Including model functions · 29 › Including source code for code repositories · 35 › Extended function execution requirements · 41 Version and API name resolution · 45 › Deduplication mode · 65 › Stable mode · 89 Deployed functions · 93 › How Marketplace packages function execution mode · 103 › How Marketplace applies configuration during installation
+  - 117 › Limitations of deployed functions in Marketplace · 136 Static function inputs · 170 Custom aliases · 182 Model aliases · 192 Known issues · 194 › Interface inputs in Marketplace functions
+- palantir/docs/foundry/functions/media.md · Documentation | Functions on objects > Media · copied 2026-11-28 · 1054 lines
+  - 15 TypeScript v2 and Python · 21 › Use as a function input or output type · 45 › Upload media · 102 › Upload media in Ontology edit functions · 156 › Passing a media reference parameter on action type · 164 › Media Ontology SDK operations · 274 › Transform media · 885 TypeScript v1 · 893 › Setting existing media on an object · 913 › Media item parameter on object types
+  - 921 › Read raw media data · 931 › Get media metadata · 939 › Type guards · 970 › Document-specific operations · 1020 › Audio-specific operations
+- palantir/docs/foundry/functions/model-aliases.md · Documentation | Aliases > Model aliases · copied 2026-11-28 · 53 lines
+  - 15 Define a model alias · 29 Use a model alias in code · 51 Related
+- palantir/docs/foundry/functions/monitoring.md · Documentation | Function management > Function monitoring · copied 2026-11-28 · 47 lines
+  - 15 Available monitoring rules · 26 Set up function monitoring · 37 › Dynamic scopes · 43 Related documentation
+- palantir/docs/foundry/functions/navigating-vscode.md · Documentation | Functions > Navigating VS Code · copied 2026-11-28 · 129 lines
+  - 13 Import resources into a functions repository · 17 › Import Ontology and platform resources · 29 › Import a source · 43 Develop and publish with the Palantir extension · 49 › Create or switch branches · 61 › Preview a function · 69 › Commit, propose, and tag changes · 83 › Upgrade the repository · 87 Tips and tricks for VS Code · 91 › Run npm commands from the functions project
+  - 102 › Format when you save · 108 › Use AI development tools · 114 › Use built-in navigation and editing shortcuts
+- palantir/docs/foundry/functions/object-identifiers.md · Documentation | Functions on objects > Object identifiers · copied 2026-11-28 · 67 lines
+  - 15 Types of identifiers · 17 › Object RIDs · 23 › Primary keys · 29 › Object specifiers · 33 Implications for code · 35 › Checking for equality · 63 › Object mappings
+- palantir/docs/foundry/functions/ontology-imports.md · Documentation | Functions on objects > Import object, interface, and link types · copied 2026-11-28 · 41 lines
+- palantir/docs/foundry/functions/optimize-performance.md · Documentation | Function consumption > Optimize performance · copied 2026-12-05 · 1109 lines
+  - 13 Understand function compute costs · 23 Use the Performance tab · 42 Choose efficient input types · 56 › Best practice: Object sets · 145 Load objects efficiently · 149 › Anti-pattern: Loading objects one by one · 313 › Best practice: Backend aggregations · 317 Prefer using the Objects API where possible · 434 Optimizing link traversals · 515 Understand async operations and resource usage
+  - 617 Write efficient ontology edits · 621 › Editing large set of objects · 743 Optimize derived column generation · 747 › Base implementation without optimization · 841 › Parallel execution optimization · 942 › Advanced: Ontology filtering within computation · 1065 › Converting to TwoDimensionalAggregation
+- palantir/docs/foundry/functions/overview.md · Documentation | Functions > Overview · copied 2026-12-05 · 36 lines
+- palantir/docs/foundry/functions/permissions.md · Documentation | Function management > Permissions · copied 2026-12-05 · 91 lines
+  - 13 Function authoring · 24 › Ontology entity permissions · 45 › Object loading permissions · 57 Published function execution · 61 › Function permissions · 71 › Object loading permissions · 79 Extended function execution
+- palantir/docs/foundry/functions/platform-sdk.md · Documentation | Language-agnostic features > Use platform APIs with the Foundry platform SDK · copied 2026-12-05 · 109 lines
+  - 17 Install the SDK · 25 › Python version compatibility · 29 Initialize your client · 35 Use platform APIs · 92 › Client permissions
+- palantir/docs/foundry/functions/python-functions-builder.md · Documentation | Python > Use Python functions in Pipeline Builder · copied 2026-11-28 · 115 lines
+  - 13 Prerequisites · 17 Architecture · 21 How Python functions process data · 41 › Return a struct · 60 Use your function in a Pipeline Builder pipeline · 96 External API calls in Pipeline Builder · 106 Ontology access in Pipeline Builder
+- palantir/docs/foundry/functions/python-functions-create-custom-aggregation.md · Documentation | Python > Create a custom aggregation · copied 2026-11-28 · 132 lines
+  - 21 Loading an aggregation · 36 Manipulating aggregation results · 67 Returning the aggregation
+- palantir/docs/foundry/functions/python-functions-local-development.md · Documentation | Python > Local development · copied 2026-11-28 · 86 lines
+  - 13 Setting up local development for Python functions repositories · 15 › Clone the repository · 23 › Limitations · 28 Set up the development environment · 30 › Prerequisites · 58 Visual Studio Code · 64 PyCharm
+- palantir/docs/foundry/functions/python-functions-on-objects.md · Documentation | Python > Functions on objects · copied 2026-11-28 · 99 lines
+  - 13 Generate a Python Ontology SDK · 58 Examples
+- palantir/docs/foundry/functions/python-functions-workshop.md · Documentation | Python > Use Python functions in Workshop · copied 2026-12-05 · 106 lines
+  - 11 Prerequisites · 15 Use the Python function in Workshop · 25 › Cut a new release · 35 › Debug errors · 51 Create a function-backed column
+- palantir/docs/foundry/functions/python-getting-started.md · Documentation | Python > Getting started · copied 2026-11-28 · 85 lines
+  - 13 Create a Python functions repository · 21 Explore the repository · 44 Test in live preview · 52 › Commit and publish a function · 71 Add another function
+- palantir/docs/foundry/functions/python-ontology-edits.md · Documentation | Python > Ontology edits · copied 2026-11-28 · 204 lines
+  - 25 Define an edit function · 33 Construct an Ontology edits container · 43 Update properties · 80 Edit struct properties · 121 Update links · 141 › Declare edited link types · 153 Create objects · 189 Delete objects
+- palantir/docs/foundry/functions/python-staged-writes.md · Documentation | Python > Staged writes · copied 2026-11-28 · 250 lines
+  - 23 Key differences from regular Ontology edit functions · 27 › Read-after-write guarantee · 31 › No requirement to return edits · 35 › Atomic execution · 39 › `WriteableClient` · 43 Define a staged-write function · 73 Create objects · 98 › Create objects with generated IDs · 121 Update objects · 136 Delete objects · 146 Create or delete links
+  - 159 Read-after-write within a staged-write function · 191 Call other functions from a staged-write function · 225 Execution lifecycle
+- palantir/docs/foundry/functions/query-functions.md · Documentation | Language-agnostic features > Publish and call query functions through API gateway · copied 2026-11-28 · 190 lines
+  - 13 Query decorator · 38 › Example: API-named query · 96 API name validations · 108 Version and update API-named queries · 119 Search and view queries · 135 Call a query function
+- palantir/docs/foundry/functions/resource-imports-sidebar.md · Documentation | TypeScript v1 > Import resources into Code Repositories · copied 2026-11-28 · 126 lines
+  - 19 Select an Ontology · 31 Import resources · 57 Manage imported resources · 71 Importing resources without API names · 77 Import resources with value type dependencies · 85 File-based repository imports · 106 Enable resource types
+- palantir/docs/foundry/functions/scoped-mode.md · Documentation | Language-agnostic features > Use scoped mode · copied 2026-12-05 · 334 lines
+  - 24 Choose an execution mode · 34 Enable scoped mode · 54 › Migrate an existing repository with the default scope · 60 Define a scope · 66 › Use the repository defaults · 119 › Declare an explicit scope · 270 Supported capabilities and limitations · 287 Troubleshoot scoped functions · 291 › Publishing fails · 307 › Token creation fails · 322 › Execution fails after the token is created
+- palantir/docs/foundry/functions/source-aliases.md · Documentation | Aliases > Source aliases · copied 2026-11-28 · 111 lines
+  - 13 Import a source · 25 Add a source alias · 37 Edit a source alias · 43 Use a source alias in code · 95 Use source aliases with Marketplace · 101 › Set a description · 107 › Installation experience
+- palantir/docs/foundry/functions/streaming-functions.md · Documentation | Language-agnostic features > Streaming functions · copied 2026-11-28 · 143 lines
+  - 13 Write a function with a streamed response · 113 Call streaming functions through the Ontology SDK
+- palantir/docs/foundry/functions/types-reference.md · Documentation | Functions > Types reference · copied 2026-11-28 · 1723 lines
+  - 59 Scalar types · 65 › Boolean · 96 › String · 125 › Short · 139 › Integer · 175 › Long · 211 › Float · 247 › Double · 283 › Decimal · 294 › Date · 328 › Timestamp · 363 › Binary · 375 › Byte · 389 › Mandatory marking · 447 › Classification marking · 505 Collection types · 509 › List · 540 › Map · 638 › Set · 659 › Optional · 735 › Struct/custom type · 811 Aggregation types · 828 › Range
+  - 870 › Two-dimensional aggregation · 919 › Three-dimensional aggregation · 1003 Ontology types · 1007 › Object · 1118 › Object set · 1168 › Interface · 1184 › Interface object set · 1204 › Ontology edit · 1277 › Attachment · 1308 › Notification · 1385 Media types · 1387 › Media · 1445 Users, groups, and principals · 1453 › User · 1489 › Group · 1525 › Principal · 1562 Geometry types
+  - 1571 › GeoPoint · 1610 › GeoShape
+- palantir/docs/foundry/functions/typescript-error-types.md · Documentation | TypeScript v1 > Error types · copied 2026-11-28 · 121 lines
+  - 17 Define an error type · 32 Declare an error type on a function · 59 Return outputs and errors in your function · 93 Handle errors from queries
+- palantir/docs/foundry/functions/typescript-v1-getting-started.md · Documentation | TypeScript v1 > Getting started · copied 2026-11-28 · 83 lines
+  - 15 Create a TypeScript v1 functions repository · 23 Write a function · 49 Test in live preview · 57 Publish a function · 75 Use a new function · 81 › Next steps
+- palantir/docs/foundry/functions/typescript-v2-getting-started.md · Documentation | TypeScript v2 > Getting started · copied 2026-12-05 · 84 lines
+  - 13 Create a TypeScript v2 functions repository · 25 Write a function · 44 Test in live preview · 50 Commit and publish a function · 72 Use a new function · 78 Next steps
+- palantir/docs/foundry/functions/typescript-v2-migration.md · Documentation | TypeScript v2 > Migrate from TypeScript v1 to TypeScript v2 · copied 2026-11-28 · 502 lines
+  - 13 Declare a function · 49 Use the `@osdk/functions` package · 85 Dates and timestamps · 91 Generate the Ontology SDK · 107 Query the Ontology · 152 › Filter operator mapping · 186 › Link traversal mapping · 200 › Group-by strategy mapping · 223 › Aggregation metric mapping · 243 › Capabilities with no TypeScript v2 equivalent · 308 Identify objects · 312 › Identifier reference
+  - 337 Edit the Ontology · 390 Generate unique IDs for objects · 437 Load objects into memory
+- palantir/docs/foundry/functions/typescript-v2-ontology-edits.md · Documentation | TypeScript v2 > Ontology edits · copied 2026-11-28 · 236 lines
+  - 25 Define an edit function · 44 Construct an Ontology edits batch · 64 Update properties · 66 › Object properties · 90 › Interface properties · 102 Update links · 138 Create objects · 140 › Objects · 174 › Interfaces · 186 Delete objects · 188 › Objects · 206 › Interfaces · 214 Edits on struct properties
+- palantir/docs/foundry/functions/typescript-v2-staged-writes.md · Staged writes [Beta] · copied 2026-11-20 · 547 lines
+  - 35 › Read-after-write guarantee · 39 › No requirement to return edits at the end of the function · 45 › Atomic execution · 49 › `WriteableClient` · 147 › Creating with generated IDs · 207 › Object properties
+- palantir/docs/foundry/functions/undefined-values.md · Documentation | TypeScript v1 > Handle undefined values · copied 2026-11-28 · 42 lines
+  - 17 › Explicit checks · 31 › Non-null assertion operator
+- palantir/docs/foundry/functions/unit-test-dates-timestamps.md · Documentation | Unit testing (TSv1) > Mock dates, timestamps, and UUIDs · copied 2026-11-28 · 197 lines
+  - 13 › UUID functions · 109 › Timestamp.now() functions · 154 › LocalDate.now() functions
+- palantir/docs/foundry/functions/unit-test-debugging.md · Documentation | Unit testing (TSv1) > Debug · copied 2026-11-28 · 15 lines
+- palantir/docs/foundry/functions/unit-test-getting-started.md · Documentation | Unit testing (TSv1) > Getting started · copied 2026-11-28 · 62 lines
+  - 15 Example · 46 Running tests · 56 Next steps
+- palantir/docs/foundry/functions/unit-test-object-searches.md · Documentation | Unit testing (TSv1) > Stub object searches and aggregations · copied 2026-11-28 · 81 lines
+- palantir/docs/foundry/functions/unit-test-ontology-edits.md · Documentation | Unit testing (TSv1) > Verify Ontology edits · copied 2026-11-28 · 428 lines
+  - 393 › Asynchronous ontology edits · 411 › Multiple verifications
+- palantir/docs/foundry/functions/unit-test-stub-objects.md · Documentation | Unit testing (TSv1) > Create stub objects · copied 2026-11-28 · 29 lines
+- palantir/docs/foundry/functions/unit-test-users-groups.md · Documentation | Unit testing (TSv1) > Mock users and groups · copied 2026-11-28 · 86 lines
+  - 11 › User mocks · 52 › Group mocks
+- palantir/docs/foundry/functions/use-functions.md · Documentation | Function consumption > Use functions in the platform · copied 2026-12-05 · 91 lines
+  - 13 Workshop · 17 › Variables · 37 › Object Table: Derived properties · 43 › Chart: Derived aggregations · 51 Actions · 55 › Function-backed Actions · 59 › Side effects: Notifications · 63 › Side effects: Webhooks · 67 Slate · 77 Quiver · 85 Automate
+- palantir/docs/foundry/functions/user-facing-error.md · Documentation | Language-agnostic features > User-facing errors · copied 2026-12-05 · 65 lines
+- palantir/docs/foundry/functions/version-range-dependencies-for-functions.md · Documentation | Function consumption > Version range dependencies · copied 2026-11-28 · 49 lines
+  - 19 Version ranges · 27 Version range resolution · 31 › Deployed functions · 35 Risks · 47 › Permissions and provenance in Actions
+- palantir/docs/foundry/functions/webhooks.md · Documentation | TypeScript v1 > Use webhooks · copied 2026-11-28 · 275 lines
+  - 21 Prerequisites · 28 Import sources into a functions repository · 44 Use webhooks in functions · 57 › Example: Make multiple calls from a Function · 109 Error handling · 159 › Example: Handle errors when making multiple webhook calls from a single Function · 208 Limitations · 229 › Unsupported webhook features · 233 Handle version changes in functions and webhooks · 247 Permissions
+  - 259 Monitoring, troubleshooting, and debugging · 268 Best practices

@@ -1,0 +1,205 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/quiver (part 2 of 2)
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+Part 2 of 2, listed in palantir/maps/docs/foundry/quiver.md; previous palantir/maps/docs/foundry/quiver-01.md.
+
+- palantir/docs/foundry/quiver/card-time-series-numeric-aggregation.md · Documentation | Detailed card index > Time series numeric aggregation · copied 2026-12-05 · 53 lines
+  - 31 Input type · 35 Output type · 39 Examples · 43 Usage information · 50 See also
+- palantir/docs/foundry/quiver/card-time-series-property.md · Documentation | Detailed card index > Time series property · copied 2026-12-05 · 37 lines
+  - 16 Input type · 20 Output type · 24 › Example · 28 Usage information
+- palantir/docs/foundry/quiver/card-time-series-regression-coefficients.md · Documentation | Detailed card index > Time series regression coefficients · copied 2026-12-05 · 35 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-time-series-regression.md · Documentation | Detailed card index > Time series regression · copied 2026-12-05 · 41 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information · 35 See also
+- palantir/docs/foundry/quiver/card-time-series-scatter-plot.md · Documentation | Detailed card index > Time series scatter plot · copied 2026-12-05 · 38 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information · 35 See also
+- palantir/docs/foundry/quiver/card-time-series-search.md · Documentation | Detailed card index > Time series search · copied 2026-12-05 · 77 lines
+  - 19 Search types · 21 › Threshold · 31 › Bounded · 37 › Formula · 49 Interpolation · 53 Performance considerations · 60 Alerting · 64 Input type · 68 Output type · 72 Usage information
+- palantir/docs/foundry/quiver/card-time-series-start-date.md · Documentation | Detailed card index > Time series start date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-time-series-sync.md · Documentation | Detailed card index > Time series sync · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 › Example · 25 Usage information
+- palantir/docs/foundry/quiver/card-time-series-unit.md · Documentation | Detailed card index > Time series unit · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information
+- palantir/docs/foundry/quiver/card-time-shift-event-set.md · Documentation | Detailed card index > Time shift event set · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-to-lower-case.md · Documentation | Detailed card index > To lower case · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-to-upper-case.md · Documentation | Detailed card index > To upper case · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-transform-table-aggregation.md · Documentation | Detailed card index > Transform table aggregation · copied 2026-12-05 · 40 lines
+  - 27 Input type · 31 Output type · 35 Usage information
+- palantir/docs/foundry/quiver/card-transform-table-column-values.md · Documentation | Detailed card index > Transform table column values · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-transform-table-plot.md · Documentation | Detailed card index > Categorical plot from transform table · copied 2026-12-05 · 32 lines
+  - 19 Input type · 23 Output type · 27 Usage information
+- palantir/docs/foundry/quiver/card-transform-table-row-selector.md · Documentation | Detailed card index > Transform table row selector · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-transform-table.md · Documentation | Detailed card index > Transform table · copied 2026-12-05 · 36 lines
+  - 23 Input type · 27 Output type · 31 Usage information
+- palantir/docs/foundry/quiver/card-union-transform-table.md · Documentation | Detailed card index > Union (transform table) · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-unique-column-values-dataset.md · Documentation | Detailed card index > Unique column values (dataset) · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-unique-property-values.md · Documentation | Detailed card index > Unique property values · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-unique-values.md · Documentation | Detailed card index > Unique values · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-value-at-index.md · Documentation | Detailed card index > Value at index · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-value-at-time.md · Documentation | Detailed card index > Value at time · copied 2026-12-05 · 39 lines
+  - 15 Input type · 19 Output type · 23 Examples · 27 Usage information · 34 See also
+- palantir/docs/foundry/quiver/card-vega-plot.md · Documentation | Detailed card index > Vega plot · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-visual-function-boolean.md · Documentation | Detailed card index > Visual function boolean · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-visual-function-datetime.md · Documentation | Detailed card index > Visual function date/time · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-visual-function-metric.md · Documentation | Detailed card index > Visual function metric · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-visual-function-property-select.md · Documentation | Detailed card index > Visual function property select · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-visual-function-string.md · Documentation | Detailed card index > Visual function string · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-visual-function-time-range.md · Documentation | Detailed card index > Visual function time range · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-waterfall-plot.md · Documentation | Detailed card index > Waterfall plot · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-week-to-date.md · Documentation | Detailed card index > Week to date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-xy-range-parameter.md · Documentation | Detailed card index > X/Y range parameter · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-year-to-date.md · Documentation | Detailed card index > Year to date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-year.md · Documentation | Detailed card index > Year · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/cards-formula-syntax.md · Documentation | Analysis > Formula syntax · copied 2026-12-05 · 161 lines
+  - 20 Values · 28 Output types · 37 Operators · 45 Built-in Functions · 81 Control Flow · 89 Language reference · 91 › Basic types and assignment · 107 › Expressions
+- palantir/docs/foundry/quiver/cards-formulas.md · Documentation | Analysis > Formulas · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/quiver/cards-index-array.md · Documentation | Card references > Array · copied 2026-12-05 · 35 lines
+- palantir/docs/foundry/quiver/cards-index-boolean.md · Documentation | Card references > Boolean · copied 2026-12-05 · 54 lines
+- palantir/docs/foundry/quiver/cards-index-charts.md · Documentation | Card references > Chart · copied 2026-12-05 · 53 lines
+- palantir/docs/foundry/quiver/cards-index-datasets.md · Documentation | Card references > Dataset · copied 2026-12-05 · 42 lines
+- palantir/docs/foundry/quiver/cards-index-datetime.md · Documentation | Card references > Date/Time · copied 2026-12-05 · 50 lines
+- palantir/docs/foundry/quiver/cards-index-display.md · Documentation | Card references > Display · copied 2026-12-05 · 21 lines
+  - 17 Text card
+- palantir/docs/foundry/quiver/cards-index-event-sets.md · Documentation | Card references > Event set · copied 2026-12-05 · 76 lines
+  - 40 Events plots · 50 › Display options · 67 Events timeline
+- palantir/docs/foundry/quiver/cards-index-numeric.md · Documentation | Card references > Numeric · copied 2026-12-05 · 63 lines
+- palantir/docs/foundry/quiver/cards-index-objects.md · Documentation | Card references > Object · copied 2026-12-05 · 49 lines
+  - 41 Browsing object set properties and linked sensors
+- palantir/docs/foundry/quiver/cards-index-string.md · Documentation | Card references > String · copied 2026-12-05 · 54 lines
+- palantir/docs/foundry/quiver/cards-index-tables.md · Documentation | Card references > Table · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/quiver/cards-index-time-series.md · Documentation | Card references > Time series · copied 2026-12-05 · 76 lines
+- palantir/docs/foundry/quiver/cards-index-writeback.md · Documentation | Card references > Writeback · copied 2026-12-05 · 92 lines
+  - 20 › Examples · 36 Add and configure an action button · 64 Invoke Ontology actions directly from a time series chart · 73 Use selection boundary values as input to Ontology actions · 88 Customize the button display
+- palantir/docs/foundry/quiver/cards-index.md · Documentation | Card references > Index of cards · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/quiver/cards-interpolation-usage.md · Documentation | Time series > Interpolation · copied 2026-12-05 · 144 lines
+  - 13 Interpolation in Quiver cards · 37 How interpolation affects data transformations · 41 How interpolation affects data visualization · 49 Quiver cards that use interpolation for data transformation · 61 › Value at time · 65 › Time series formula · 69 › Filter time series · 77 › Linear aggregation · 102 › Time series search · 128 › Sample · 142 › Combine time series
+- palantir/docs/foundry/quiver/cards-parameters.md · Documentation | Analysis > Parameters · copied 2026-12-05 · 121 lines
+  - 29 The parameters panel · 44 List of parameters · 63 Add a parameter · 73 › Add a parameter from the parameters panel · 83 › Add a parameter using card search · 93 › Add a parameter when configuring another card · 105 Example: Use parameters to dynamically filter object sets
+- palantir/docs/foundry/quiver/cards-transform-table-index-array-operations.md · Documentation | Transform references > Array operations · copied 2026-12-05 · 30 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons.md · Documentation | Transform references > Boolean comparisons · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-boolean-operations.md · Documentation | Transform references > Boolean operations · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-edit-columns.md · Documentation | Transform references > Edit columns · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-filter.md · Documentation | Transform references > Filter · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-functions.md · Documentation | Transform references > Functions · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-group.md · Documentation | Transform references > Group · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-join.md · Documentation | Transform references > Join · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-null-error-handling.md · Documentation | Transform references > Null/error handling · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-number-comparisons.md · Documentation | Transform references > Number comparisons · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-number-operations.md · Documentation | Transform references > Number operations · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-range-operations.md · Documentation | Transform references > Range operations · copied 2026-12-05 · 18 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-string-comparisons.md · Documentation | Transform references > String comparisons · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-string-operations.md · Documentation | Transform references > String operations · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-time-comparisons.md · Documentation | Transform references > Time comparisons · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-time-operations.md · Documentation | Transform references > Time operations · copied 2026-12-05 · 30 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-timeseries-operations.md · Documentation | Transform references > Time series operations · copied 2026-12-05 · 52 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index-user-info.md · Documentation | Transform references > User information · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/quiver/cards-transform-table-index.md · Documentation | Transform references > Index of transform table transformations · copied 2026-12-05 · 34 lines
+- palantir/docs/foundry/quiver/cards-transform-table.md · Documentation | Quiver > Transform tables · copied 2026-12-05 · 366 lines
+  - 25 Add a transformation · 39 Transform table inputs · 47 › Input: Object sets · 65 › Input: Categorical charts · 69 › Input: Time series plots · 95 › Input: Time series charts · 103 › Input: Pivot Tables and other transform tables · 109 › Input: Manual entry transform tables · 139 › Input: Ontology SQL · 147 Transform table outputs · 154 › Output: Time series · 174 › Output: Charts
+  - 178 › Output: Table · 182 › Output: Pivot Transform Table · 186 › Output: Values · 190 Compute new columns · 198 Joining · 200 › Join to Linked Objects · 216 › Join · 230 › Cross join · 234 Grouping · 241 › Group By · 253 › Joined Group By · 261 Time series · 273 › Showing a time series line plot (sparkline) from an object set of time series objects
+  - 277 › Adding a sensor object from a root object · 281 › Creating a time series from a group of timestamps and values · 292 Formatting a transform table · 296 › Column formatting · 306 › Conditional formatting of values · 317 › Formatting time series columns · 338 FAQ · 340 › Can I use a transform table to create group-by time series? · 346 › Can I format a transform table?
+  - 352 › What are the scale limits of the transform table? · 356 › Can I plot the values in a transform table? · 361 › Are object sets the only allowed inputs to a transform table?
+- palantir/docs/foundry/quiver/cards-vega-plot.md · Documentation | Quiver > Vega plots · copied 2026-12-05 · 323 lines
+  - 13 What is Vega? · 30 Configure a Vega plot · 49 › Configure data inputs · 93 › Use variables from the analysis · 104 › Preview resolved Vega specification · 112 › Embed a Vega plot in other applications · 121 Using AIP to configure Vega plots · 125 › Describe the desired Vega plot · 137 › Build on top of existing plots · 149 › Create Vega plots using AIP Generate · 155 Vega-Lite selection
+  - 157 › Configure selection for Vega-Lite plots · 191 › Examples of customized selection parameters · 259 › Construct a drill-down workflow · 281 › FAQ and limitations
+- palantir/docs/foundry/quiver/core-concepts.md · Documentation | Quiver > Core concepts · copied 2026-12-05 · 81 lines
+  - 21 Cards · 29 Canvas and graph · 45 Objects · 53 Time series · 63 Dashboards · 69 Parameters · 75 Saving and versioning
+- palantir/docs/foundry/quiver/dashboards-carbon.md · Documentation | Dashboards > Add to a Carbon workspace · copied 2026-12-05 · 55 lines
+  - 13 Add a dashboard as a module · 31 Add input parameters · 53 Set version
+- palantir/docs/foundry/quiver/dashboards-create.md · Documentation | Dashboards > Create a dashboard · copied 2026-12-05 · 209 lines
+  - 11 Getting started · 21 Rename your dashboard · 35 Add documentation · 41 Add content to your dashboard · 43 › Add cards to dashboard with drag-and-drop · 63 › Filtering cards by name or output type · 69 › Add content to dashboard from analysis mode · 75 Edit layout and annotate your dashboard · 77 › Create parameters and metrics cells · 84 › Attach sidebars · 90 › Add tabs
+  - 116 › Add sections · 126 › Add text · 140 › Add tooltips · 146 › (Advanced) Add containers · 158 Choose your dashboard view style · 168 › Default · 174 › Compact · 180 › Stretch · 186 Define your dashboard inputs and outputs
+- palantir/docs/foundry/quiver/dashboards-in-analysis.md · Documentation | Dashboards > Use a dashboard within an analysis · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/quiver/dashboards-marketplace.md · Documentation | Dashboards > Add Quiver dashboard to a Marketplace product · copied 2026-12-05 · 104 lines
+  - 13 Supported features · 23 How to package dashboards · 32 › Linter errors · 50 › Inputs required for Marketplace installation · 60 Create an analysis from an installed dashboard · 72 Feature usage considerations · 76 › Unsupported cards and configurations · 80 › Time series · 93 › Pivot tables · 102 › Datasets
+- palantir/docs/foundry/quiver/dashboards-notepad.md · Documentation | Dashboards > Add to a Notepad document · copied 2026-12-05 · 52 lines
+  - 13 Copy-paste to Notepad from a dashboard · 21 Embed a dashboard in a Notepad document
+- palantir/docs/foundry/quiver/dashboards-object-view.md · Documentation | Dashboards > Embed in an Object View · copied 2026-12-05 · 51 lines
+  - 15 Add Quiver dashboard widget · 27 Configure Quiver dashboard widget
+- palantir/docs/foundry/quiver/dashboards-overview.md · Documentation | Dashboards > Overview · copied 2026-12-05 · 21 lines
+  - 13 Key features
+- palantir/docs/foundry/quiver/dashboards-publish-share.md · Documentation | Dashboards > Publish and share a dashboard · copied 2026-12-05 · 51 lines
+  - 11 Preview your dashboard · 21 Publish your dashboard · 35 Share your dashboard · 49 Open a published dashboard
+- palantir/docs/foundry/quiver/dashboards-workshop.md · Documentation | Dashboards > Embed in a Workshop module · copied 2026-12-05 · 50 lines
+  - 20 Embedding a dashboard · 30 Configuring inputs and outputs
+- palantir/docs/foundry/quiver/getting-started.md · Documentation | Quiver > Getting started · copied 2026-12-05 · 79 lines
+  - 13 Create a Quiver analysis · 25 Add objects data · 37 › Filter objects · 45 › Build a chart · 55 Add time series data · 63 › Derive time series · 71 › Format time series
+- palantir/docs/foundry/quiver/objects-chart-drilldown.md · Documentation | Objects > Visualize objects with charts · copied 2026-12-05 · 128 lines
+  - 24 Add and configure a chart · 46 Accuracy limitations · 59 Filter with chart selections · 69 › Cross filtering · 75 Combine charts with the overlay chart · 83 Use chart formulas · 104 Use advanced aggregations in categorical charts · 112 › Code function categorical plot · 116 › Transform tables · 120 › Datasets · 124 Vega charts
+- palantir/docs/foundry/quiver/objects-filter.md · Documentation | Objects > Filter object sets · copied 2026-12-05 · 53 lines
+  - 21 Viewing filter results · 27 Filtering on linked properties · 39 Nesting filters · 47 Filtering on derived properties
+- palantir/docs/foundry/quiver/objects-import-export.md · Documentation | Objects > Export an object set · copied 2026-12-05 · 35 lines
+  - 28 Open an object set in Foundry applications
+- palantir/docs/foundry/quiver/objects-import-linked.md · Documentation | Objects > Search around to linked objects · copied 2026-12-05 · 39 lines
+  - 13 Switch to linked object set · 27 Join to linked objects · 37 Join datasets
+- palantir/docs/foundry/quiver/objects-overview.md · Documentation | Objects > Add objects · copied 2026-12-05 · 57 lines
+  - 17 Add an object type · 31 Add a single object · 39 Open objects from Object Explorer · 45 Import a saved object set · 51 Preload objects using the URL
+- palantir/docs/foundry/quiver/objects-property-drilldown.md · Documentation | Objects > Drill down to objects and properties · copied 2026-12-05 · 37 lines
+  - 13 Specific objects · 21 Time series columns · 31 Object metrics
+- palantir/docs/foundry/quiver/overview.md · Documentation | Quiver > Overview · copied 2026-12-05 · 51 lines
+  - 15 Key features · 37 When to use Quiver
+- palantir/docs/foundry/quiver/quiver-aip.md · Documentation | Analysis > AIP features · copied 2026-12-05 · 104 lines
+  - 20 Generate analysis · 66 › How AIP uses Ontology data · 76 Configure cards · 98 › Time Series
+- palantir/docs/foundry/quiver/quiver-best-practices.md · Documentation | Quiver > Best practices · copied 2026-12-05 · 93 lines
+  - 13 Analysis structure · 23 › Graph mode · 29 Transform tables · 37 › Transform table computation · 41 › Sparklines · 47 › Datasets · 55 Object set search around · 61 Time series · 71 › Point sets · 83 › Streaming · 87 Dashboards · 91 › Notepad integration
+- palantir/docs/foundry/quiver/templates-convert-to-dashboard.md · Documentation | Dashboards > Convert a canvas template [Deprecated] to a dashboard · copied 2026-12-05 · 44 lines
+  - 15 Key differences between dashboards and templates
+- palantir/docs/foundry/quiver/timeseries-aggregations.md · Documentation | Time series > Time series aggregations · copied 2026-12-05 · 129 lines
+  - 13 Single series aggregate · 17 › Supported aggregation options · 35 › Quiver cards using this aggregate · 44 Multi-series aggregate · 48 › Supported aggregation options · 59 › Quiver cards using this aggregate · 65 Interval aggregate · 69 › Supported aggregation options · 89 › Quiver cards using this aggregate · 94 Time-weighted aggregates · 107 › Integration method
+  - 117 › Bounds interpolation
+- palantir/docs/foundry/quiver/timeseries-analyze-events-data.md · Documentation | Time series > Analyze events data · copied 2026-12-05 · 87 lines
+  - 22 Add events data · 26 › Ontology-based event sets · 32 › Other methods for creating event sets · 40 Display options · 51 Transform events data · 73 Use event sets for time series analysis · 82 Related topics
+- palantir/docs/foundry/quiver/timeseries-batch-analyze.md · Documentation | Time series > Batch analyze time series · copied 2026-12-05 · 124 lines
+  - 13 Transform table workflows · 17 › Time series columns · 35 Grouped time series plots · 61 › Time series from time series charts · 77 Multi-time-series searches · 89 Linear aggregations · 107 Best practices · 118 Related topics
+- palantir/docs/foundry/quiver/timeseries-metric-cards.md · Documentation | Time series > Time series metrics · copied 2026-12-05 · 37 lines
+  - 13 Computing metrics · 25 Using computed metrics
+- palantir/docs/foundry/quiver/timeseries-overview.md · Documentation | Time series > Add time series · copied 2026-12-05 · 89 lines
+  - 19 Adding a time series property · 27 Adding from a chart · 39 Adding from an object set card · 47 Adding from a single object · 55 Adding a time series sync · 61 Add a function-backed time series · 69 Adding from tabular objects data · 75 › Tabular time series · 83 › Categorical time series
+- palantir/docs/foundry/quiver/timeseries-parameterize-pivot.md · Documentation | Time series > Parameterize and pivot time series · copied 2026-12-05 · 101 lines
+  - 15 Parameterize all existing time series · 29 Grouping plots by data · 49 › Example workflow: Weather station analytics · 65 Pivoting values with the manual entry transform table · 69 › Example workflow: Temperature thresholds
+- palantir/docs/foundry/quiver/timeseries-ranges.md · Documentation | Time series > Time and value ranges · copied 2026-12-05 · 96 lines
+  - 20 Save a new range · 33 Control a range using parameters · 42 Use the same range with multiple charts · 56 Contextualize ranges · 66 Use a range to compute range statistics · 86 Use ranges to compare series over multiple periods of time
+- palantir/docs/foundry/quiver/timeseries-reference-profiles.md · Documentation | Time series > Reference profiles · copied 2026-12-05 · 81 lines
+  - 19 Reference profiles in Quiver · 29 › Event comparison card · 35 › Transform table · 50 Reference profiles in derived series · 54 › Recommended Ontology structure · 70 › Derived series logic
+- palantir/docs/foundry/quiver/timeseries-relative-time.md · Documentation | Time series > Compare series in relative time · copied 2026-12-05 · 100 lines
+  - 28 How to display time series in relative time · 32 › Relative time toggle · 38 › Relative time plot · 52 › Time range filter · 70 › Event comparison plot · 78 › Advanced: Using a transform table
+- palantir/docs/foundry/quiver/timeseries-search-anomalies.md · Documentation | Time series > Search for anomalies · copied 2026-12-05 · 81 lines
+  - 13 Example workflow: Detecting extreme weather events · 17 › Add time series data · 21 › Basic threshold search · 30 › Use time series as threshold · 40 › Bounded time series search · 50 › Custom formula search · 59 Multi time series search · 69 Convert to automation
+- palantir/docs/foundry/quiver/timeseries-transform.md · Documentation | Time series > Transform time series · copied 2026-12-05 · 41 lines
+  - 24 Apply a time series transform · 34 › Transform time series in batch
+- palantir/docs/foundry/quiver/timeseries-visualize.md · Documentation | Time series > Visualize time series · copied 2026-12-05 · 194 lines
+  - 25 Panning and zooming · 35 Moving plots between charts · 49 Formatting plots · 68 View backing object properties · 77 Formatting charts · 87 Analysis time series settings · 95 Configuring axes · 136 Linking and sharing axes · 146 Time and values ranges · 152 Date markers · 179 Annotate ranges with action buttons · 185 Shade areas with bounded time series
+- palantir/docs/foundry/quiver/transform-table-computation-differences.md · Documentation | Transform references > Transform table computation differences · copied 2026-12-05 · 35 lines
+  - 13 Property types treated as strings · 25 Categorical Charts · 29 Pivot Table
+- palantir/docs/foundry/quiver/visual-functions-create.md · Documentation | Visual functions > Create and use visual functions · copied 2026-12-05 · 151 lines
+  - 17 Create a function · 57 Preview a function · 67 Publish a function · 75 Use a function · 99 Update a function · 123 Share a function · 131 FAQ · 133 › How many outputs can a function have? · 137 › How many inputs can a function have? · 141 › What output types are supported? · 147 › What is the difference between a visual function and a code function?
+- palantir/docs/foundry/quiver/visual-functions-overview.md · Documentation | Visual functions > Overview · copied 2026-12-05 · 36 lines
+  - 20 Inputs · 24 Output · 32 Logic
+- palantir/docs/foundry/quiver/xy-plots.md · Documentation | Time series > Time series X/Y plots · copied 2026-12-05 · 87 lines
+  - 21 Example workflow: Exploring trends in stock data · 25 › Adding a scatter plot · 36 › Plotting a scatter plot regression · 52 › Marking plot averages · 69 › Distributions and heat grids

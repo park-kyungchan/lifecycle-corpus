@@ -1,0 +1,61 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/vertex
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/vertex/chained-models.md · Documentation | Scenarios > Configure chained models [Sunset] · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/vertex/configure-events.md · Documentation | Events and time series > Configure events · copied 2026-12-05 · 43 lines
+  - 19 Legacy type classes · 32 Event color and severity
+- palantir/docs/foundry/vertex/configure-thresholds.md · Documentation | Events and time series > Configure thresholds · copied 2026-12-05 · 13 lines
+- palantir/docs/foundry/vertex/derive-property-functions.md · Documentation | Graphs > Derive properties using Functions · copied 2026-12-05 · 78 lines
+- palantir/docs/foundry/vertex/diagrams.md · Documentation | Graphs > Create and edit diagrams · copied 2026-12-05 · 41 lines
+  - 17 Add diagram elements · 27 Style and organize elements · 33 Connect objects · 39 Save a diagram
+- palantir/docs/foundry/vertex/embed-graph-workshop.md · Documentation | Graphs > Embed a graph in a Workshop module · copied 2026-12-05 · 236 lines
+  - 21 Add a Vertex graph widget in Workshop · 27 Choose a resource · 31 Configure the widget · 35 › Input · 63 › Interaction · 94 › Time Configuration · 122 › Capabilities · 159 › Interface · 208 Patterns · 210 › Graph template parameterization · 214 › Save and share graph explorations
+- palantir/docs/foundry/vertex/events-overview.md · Documentation | Events and time series > Overview · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/vertex/example-use-cases.md · Documentation | Vertex > Example use cases · copied 2026-12-05 · 66 lines
+  - 13 Simulation, dynamic analysis, and decision optimization · 21 Predictive maintenance · 31 Open-ended graph investigation · 41 Point-and-click process flow diagramming \[Beta]
+- palantir/docs/foundry/vertex/explore-object-relationships.md · Documentation | Graphs > Explore object relationships · copied 2026-12-05 · 75 lines
+  - 13 Start a new exploration · 21 › Object selection panel · 31 Explore related objects · 35 › Search Around · 51 › Types of Search Around · 59 Navigate the current graph selection · 71 Histogram filters
+- palantir/docs/foundry/vertex/explore-related-events.md · Documentation | Events and time series > Explore related events · copied 2026-12-05 · 41 lines
+  - 15 View events · 21 Event badges · 27 Event objects · 37 Events in the series panel
+- palantir/docs/foundry/vertex/explore-time-series.md · Documentation | Events and time series > Explore related time series · copied 2026-12-05 · 41 lines
+  - 25 Manage series in the time series view · 33 Open series in other views
+- palantir/docs/foundry/vertex/generate-graph-apps.md · Documentation | Graphs > Generate a graph from other applications · copied 2026-12-05 · 42 lines
+  - 13 Using URL parameters to generate a graph · 38 Generate a Vertex graph from other applications
+- palantir/docs/foundry/vertex/generate-graph-functions.md · Documentation | Graphs > Generate graphs using Functions · copied 2026-12-05 · 229 lines
+  - 19 › Search Around functions · 62 Tips & troubleshooting · 71 Reference Examples:
+- palantir/docs/foundry/vertex/graphs-display-options.md · Documentation | Graphs > Object and edge display options · copied 2026-12-05 · 263 lines
+  - 13 Graph layout · 15 › Automatic layout options · 66 › Group nodes by object type · 74 › Group by a property of the object type · 80 › Group nodes into edge · 90 Quick edit menus · 94 › Object nodes · 106 › Shapes, text, and editable edges · 120 › Edit multiple items · 126 Layer styling options · 132 › Manage styled layers · 138 › Edit a selection · 144 › Object styling · 184 › Edge styling
+  - 237 › Saved styles · 243 Saved selections
+- palantir/docs/foundry/vertex/graphs-explore.md · Documentation | Graphs > Explore existing graphs · copied 2026-12-05 · 74 lines
+  - 11 Object exploration · 19 Associated events · 25 › Understand current state and changes over time · 38 › Filter and explore object properties · 48 Exploring object relationships · 60 › Explore relationships · 66 › Object and edge node styling
+- palantir/docs/foundry/vertex/graphs-template.md · Documentation | Graphs > Create a graph template · copied 2026-12-05 · 66 lines
+  - 47 Edit a graph template · 53 Use a graph template
+- palantir/docs/foundry/vertex/link-merging.md · Documentation | Configuration > Configure link merging · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/vertex/marketplace-vertex.md · Documentation | Vertex > Add Vertex graph templates to a Marketplace product · copied 2026-12-05 · 26 lines
+  - 13 Supported features · 24 Adding Vertex graph templates to products
+- palantir/docs/foundry/vertex/media-layers.md · Documentation | Graphs > Media layers and image annotations · copied 2026-12-05 · 157 lines
+  - 19 Configuration · 21 › Pipeline Builder configuration · 55 › Ontology Manager configuration · 77 Add objects as media layers · 95 Style and explore media layers · 119 Create image annotations · 141 Modify existing annotations
+- palantir/docs/foundry/vertex/overview.md · Documentation | Vertex > Overview · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/vertex/read-only-mode.md · Documentation | Graphs > Read-only mode · copied 2026-12-05 · 24 lines
+  - 18 When are Vertex graphs opened in read-only mode?
+- palantir/docs/foundry/vertex/save-share.md · Documentation | Graphs > Save, share, and collaborate · copied 2026-12-05 · 41 lines
+  - 13 Save a draft · 23 Duplicate existing graphs · 31 Version control
+- palantir/docs/foundry/vertex/saved-search-around-v1.md · Documentation | Graphs > Saved Search Around V1 · copied 2026-12-05 · 65 lines
+  - 15 Build multi-step Search Arounds · 25 Find related objects · 43 Add parameters · 57 Save and load
+- palantir/docs/foundry/vertex/saved-search-around-v2.md · Documentation | Graphs > Saved Search Around V2 · copied 2026-12-05 · 227 lines
+  - 24 How Saved Search Arounds work · 28 › Path planning · 38 › Path execution · 56 Build a Search Around · 64 › Define starting and ending objects · 78 › Add steps · 92 › Filter results · 102 › Restrict results to specific objects · 110 › Repeat and skip steps · 126 Example: Find connecting flights · 149 Additional capabilities · 151 › Parameters · 167 › Save and load · 179 › Marketplace
+  - 183 Search Arounds saved in an earlier version · 197 Limits · 203 › Path planning limits · 217 › Path execution limits
+- palantir/docs/foundry/vertex/scenarios-getting-started.md · Documentation | Scenarios > Getting started · copied 2026-12-05 · 93 lines
+  - 13 Add Actions · 17 › Select Actions · 31 Select models \[Sunset] · 39 › New model selection · 49 › Default model selection · 59 Select input/output parameters · 69 Run a scenario · 75 Build your "what if" case study · 91 Chained models
+- palantir/docs/foundry/vertex/scenarios-options.md · Documentation | Scenarios > Scenario options · copied 2026-12-05 · 47 lines
+  - 17 Time window selection · 23 Advanced options · 29 Scope · 35 Run baseline scenario · 39 Select input/output parameters
+- palantir/docs/foundry/vertex/scenarios-overview.md · Documentation | Scenarios > Overview · copied 2026-12-05 · 35 lines
+  - 19 Business logic and models in Foundry · 31 Time series for scenarios
+- palantir/docs/foundry/vertex/timeline.md · Documentation | Events and time series > View and filter events on a timeline · copied 2026-12-05 · 88 lines
+  - 15 View time events · 30 Filter time events · 38 Manage time series · 44 Change cursor position · 54 Expand the timeline · 60 Style the timeline · 80 Timeline playback
+- palantir/docs/foundry/vertex/use-time-selection.md · Documentation | Events and time series > Use time selection · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/vertex/vertex-settings-control-panel.md · Documentation | Configuration > Configure settings in Control Panel · copied 2026-12-05 · 38 lines
+  - 15 Graph defaults · 25 Data loading · 35 Model configurations

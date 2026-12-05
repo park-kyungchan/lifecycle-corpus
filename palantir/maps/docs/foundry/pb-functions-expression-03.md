@@ -1,0 +1,227 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/pb-functions-expression (part 3 of 4)
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+Part 3 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; previous palantir/maps/docs/foundry/pb-functions-expression-02.md; next palantir/maps/docs/foundry/pb-functions-expression-04.md.
+
+- palantir/docs/foundry/pb-functions-expression/maxByV1.md · Documentation | Pipeline Builder Expressions > Max by · copied 2026-12-05 · 65 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 47 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/maxV1.md · Documentation | Pipeline Builder Expressions > Max · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/meanV1.md · Documentation | Pipeline Builder Expressions > Mean · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/medianV1.md · Documentation | Pipeline Builder Expressions > Median · copied 2026-12-05 · 184 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Base case · 63 › Example 3: Base case · 82 › Example 4: Null case · 100 › Example 5: Null case · 118 › Example 6: Edge case · 138 › Example 7: Edge case · 155 › Example 8: Edge case · 170 › Example 9: Edge case
+- palantir/docs/foundry/pb-functions-expression/mgrsToGeoPointV1.md · Documentation | Pipeline Builder Expressions > Convert MGRS to GeoPoint · copied 2026-12-05 · 61 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 37 › Example 2: Base case · 51 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-expression/minByV1.md · Documentation | Pipeline Builder Expressions > Min by · copied 2026-12-05 · 65 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 47 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/minV1.md · Documentation | Pipeline Builder Expressions > Min · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/modeV1.md · Documentation | Pipeline Builder Expressions > Mode · copied 2026-12-05 · 106 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 49 › Example 2: Base case · 71 › Example 3: Null case · 86 › Example 4: Null case
+- palantir/docs/foundry/pb-functions-expression/moduloV1.md · Documentation | Pipeline Builder Expressions > Modulo · copied 2026-12-05 · 57 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Null case · 48 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/multiplyV2.md · Documentation | Pipeline Builder Expressions > Multiply numbers · copied 2026-12-05 · 71 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 37 › Example 2: Null case · 49 › Example 3: Null case · 61 › Example 4: Null case
+- palantir/docs/foundry/pb-functions-expression/naturalRandomV1.md · Documentation | Pipeline Builder Expressions > Natural random number · copied 2026-12-05 · 53 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 41 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/negateV1.md · Documentation | Pipeline Builder Expressions > Negate · copied 2026-12-05 · 81 lines
+  - 15 Declared arguments · 21 Examples · 23 › Example 1: Base case · 35 › Example 2: Base case · 47 › Example 3: Base case · 59 › Example 4: Base case · 71 › Example 5: Base case
+- palantir/docs/foundry/pb-functions-expression/nextDayV1.md · Documentation | Pipeline Builder Expressions > Next day · copied 2026-12-05 · 115 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 39 › Example 2: Base case · 52 › Example 3: Base case · 65 › Example 4: Base case · 78 › Example 5: Base case · 91 › Example 6: Base case · 104 › Example 7: Null case
+- palantir/docs/foundry/pb-functions-expression/normalRandomV1.md · Documentation | Pipeline Builder Expressions > Normal random number · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-expression/normalizeGeometryV4.md · Documentation | Pipeline Builder Expressions > Prepare geometry · copied 2026-12-05 · 182 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 49 › Example 2: Base case · 65 › Example 3: Base case · 81 › Example 4: Null case · 102 › Example 5: Null case · 115 › Example 6: Edge case · 128 › Example 7: Edge case · 141 › Example 8: Edge case · 154 › Example 9: Edge case · 168 › Example 10: Edge case
+- palantir/docs/foundry/pb-functions-expression/notAnyV1.md · Documentation | Pipeline Builder Expressions > Not any · copied 2026-12-05 · 70 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 40 › Example 2: Null case (ANSI mode on) · 56 › Example 3: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/notV1.md · Documentation | Pipeline Builder Expressions > Not · copied 2026-12-05 · 46 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 38 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/nullifyEmptyStringV1.md · Documentation | Pipeline Builder Expressions > Nullify empty string · copied 2026-12-05 · 53 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Base case · 45 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-expression/octalV1.md · Documentation | Pipeline Builder Expressions > Convert to octal · copied 2026-12-05 · 63 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Base case · 45 › Example 3: Base case · 55 › Example 4: Null case
+- palantir/docs/foundry/pb-functions-expression/ontologyGeopointToGeopointV1.md · Documentation | Pipeline Builder Expressions > Convert from Ontology GeoPoint · copied 2026-12-05 · 52 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 39 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/orV1.md · Documentation | Pipeline Builder Expressions > Or · copied 2026-12-05 · 70 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 40 › Example 2: Null case (ANSI mode on) · 56 › Example 3: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/parseDurationV1.md · Documentation | Pipeline Builder Expressions > Parse duration · copied 2026-12-05 · 97 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Base case · 51 › Example 3: Base case · 63 › Example 4: Null case · 75 › Example 5: Null case · 87 › Example 6: Edge case
+- palantir/docs/foundry/pb-functions-expression/parseGeoJsonAsGeometryV1.md · Documentation | Pipeline Builder Expressions > Parse GeoJSON from a non-WGS 84 coordinate system · copied 2026-12-05 · 65 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 41 › Example 2: Null case · 54 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/parseJsonAsSchemaV3.md · Documentation | Pipeline Builder Expressions > Parse JSON string · copied 2026-12-05 · 327 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 41 › Example 2: Base case · 55 › Example 3: Base case · 73 › Example 4: Null case · 89 › Example 5: Null case · 103 › Example 6: Null case · 117 › Example 7: Null case · 133 › Example 8: Null case · 149 › Example 9: Null case · 165 › Example 10: Null case · 181 › Example 11: Null case · 197 › Example 12: Null case
+  - 213 › Example 13: Null case · 229 › Example 14: Null case · 245 › Example 15: Null case · 261 › Example 16: Edge case · 275 › Example 17: Edge case · 300 › Example 18: Edge case · 315 › Example 19: Edge case
+- palantir/docs/foundry/pb-functions-expression/parseKmlAsGeometryListV1.md · Documentation | Pipeline Builder Expressions > Parse KML string as geometry list · copied 2026-12-05 · 137 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 41 › Example 2: Base case · 55 › Example 3: Base case · 69 › Example 4: Base case · 83 › Example 5: Base case · 97 › Example 6: Base case · 111 › Example 7: Null case · 125 › Example 8: Null case
+- palantir/docs/foundry/pb-functions-expression/parseKmlAsGeometryV1.md · Documentation | Pipeline Builder Expressions > Parse KML string as geometry · copied 2026-12-05 · 148 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 47 › Example 2: Base case · 67 › Example 3: Base case · 83 › Example 4: Null case · 100 › Example 5: Edge case · 118 › Example 6: Edge case · 134 › Example 7: Edge case
+- palantir/docs/foundry/pb-functions-expression/parsePhoneNumberV2.md · Documentation | Pipeline Builder Expressions > Parse phone number · copied 2026-12-05 · 176 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 41 › Example 2: Base case · 55 › Example 3: Base case · 69 › Example 4: Base case · 83 › Example 5: Base case · 97 › Example 6: Base case · 116 › Example 7: Null case · 134 › Example 8: Edge case · 155 › Example 9: Edge case
+- palantir/docs/foundry/pb-functions-expression/parseSemanticVersionV1.md · Documentation | Pipeline Builder Expressions > Parse semantic version · copied 2026-12-05 · 78 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 40 › Example 2: Base case · 54 › Example 3: Null case · 66 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-expression/parseWellKnownBinaryAsGeometryV1.md · Documentation | Pipeline Builder Expressions > Parse well known binary as geometry · copied 2026-12-05 · 70 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 42 › Example 2: Base case · 58 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-expression/parseWellKnownTextAsGeometryV1.md · Documentation | Pipeline Builder Expressions > Parse well known text as geometry · copied 2026-12-05 · 54 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 41 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/parseXmlAsSchemaV2.md · Documentation | Pipeline Builder Expressions > Parse XML as schema · copied 2026-12-05 · 121 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 47 › Example 2: Base case · 66 › Example 3: Null case · 85 › Example 4: Null case · 104 › Example 5: Null case
+- palantir/docs/foundry/pb-functions-expression/pdfLayoutAwareContentExtractionV2.md · Documentation | Pipeline Builder Expressions > Extract layout-aware content from PDF · copied 2026-12-05 · 49 lines
+  - 17 Declared arguments · 30 Examples · 32 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-expression/pdfOcrV2.md · Documentation | Pipeline Builder Expressions > Extract text from PDF (using OCR) · copied 2026-12-05 · 49 lines
+  - 17 Declared arguments · 30 Examples · 32 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-expression/pdfTableOfContentsV1.md · Documentation | Pipeline Builder Expressions > Extract table of contents from PDF · copied 2026-12-05 · 35 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-expression/pdfTextExtractionV2.md · Documentation | Pipeline Builder Expressions > Extract text from PDF · copied 2026-12-05 · 43 lines
+  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-expression/percentRankV1.md · Documentation | Pipeline Builder Expressions > Percent rank · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-expression/perimeterV1.md · Documentation | Pipeline Builder Expressions > Perimeter · copied 2026-12-05 · 119 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 37 › Example 2: Base case · 49 › Example 3: Base case · 61 › Example 4: Null case · 73 › Example 5: Edge case · 85 › Example 6: Edge case · 97 › Example 7: Edge case · 109 › Example 8: Edge case
+- palantir/docs/foundry/pb-functions-expression/piV1.md · Documentation | Pipeline Builder Expressions > Pi · copied 2026-12-05 · 31 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-expression/pivotExpressionV1.md · Documentation | Pipeline Builder Expressions > Pivot · copied 2026-12-05 · 64 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 47 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/polygonToH3V1.md · Documentation | Pipeline Builder Expressions > Get H3 indices covering a geometry · copied 2026-12-05 · 315 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 47 › Example 2: Base case · 62 › Example 3: Base case · 77 › Example 4: Base case · 92 › Example 5: Base case · 106 › Example 6: Base case · 126 › Example 7: Base case · 141 › Example 8: Base case · 156 › Example 9: Base case · 171 › Example 10: Base case · 191 › Example 11: Base case · 205 › Example 12: Base case
+  - 219 › Example 13: Base case · 233 › Example 14: Base case · 247 › Example 15: Base case · 261 › Example 16: Base case · 275 › Example 17: Base case · 289 › Example 18: Base case · 303 › Example 19: Base case
+- palantir/docs/foundry/pb-functions-expression/positiveModuloV1.md · Documentation | Pipeline Builder Expressions > Positive modulo · copied 2026-12-05 · 114 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 39 › Example 2: Base case · 50 › Example 3: Base case · 61 › Example 4: Base case · 72 › Example 5: Null case · 83 › Example 6: Null case · 94 › Example 7: Edge case · 105 › Example 8: Edge case
+- palantir/docs/foundry/pb-functions-expression/powerOfV1.md · Documentation | Pipeline Builder Expressions > Power of · copied 2026-12-05 · 72 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Null case · 61 › Example 4: Null case
+- palantir/docs/foundry/pb-functions-expression/productV1.md · Documentation | Pipeline Builder Expressions > Product · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/rankV1.md · Documentation | Pipeline Builder Expressions > Rank · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-expression/reduceArrayElementsV1.md · Documentation | Pipeline Builder Expressions > Reduce array elements · copied 2026-12-05 · 103 lines
+  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case · 43 › Example 2: Base case · 59 › Example 3: Base case · 73 › Example 4: Null case · 89 › Example 5: Edge case
+- palantir/docs/foundry/pb-functions-expression/regexExtractAllV1.md · Documentation | Pipeline Builder Expressions > Extract all regex matches · copied 2026-12-05 · 151 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 41 › Example 2: Base case · 55 › Example 3: Base case · 69 › Example 4: Base case · 83 › Example 5: Base case · 97 › Example 6: Base case · 111 › Example 7: Base case · 125 › Example 8: Base case · 139 › Example 9: Null case
+- palantir/docs/foundry/pb-functions-expression/regexExtractV1.md · Documentation | Pipeline Builder Expressions > Regex extract · copied 2026-12-05 · 89 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 41 › Example 2: Base case · 53 › Example 3: Base case · 65 › Example 4: Base case · 77 › Example 5: Null case
+- palantir/docs/foundry/pb-functions-expression/regexFindV1.md · Documentation | Pipeline Builder Expressions > Regex find · copied 2026-12-05 · 173 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 39 › Example 2: Base case · 52 › Example 3: Base case · 65 › Example 4: Null case (ANSI mode on) · 78 › Example 5: Null case (ANSI mode on) · 91 › Example 6: Null case (ANSI mode on) · 107 › Example 7: Null case · 120 › Example 8: Null case · 133 › Example 9: Null case (ANSI mode off)
+  - 146 › Example 10: Null case (ANSI mode off) · 159 › Example 11: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/regexIndexV2.md · Documentation | Pipeline Builder Expressions > Regex index · copied 2026-12-05 · 137 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 39 › Example 2: Base case · 52 › Example 3: Base case · 65 › Example 4: Base case · 81 › Example 5: Null case · 97 › Example 6: Null case · 110 › Example 7: Null case · 123 › Example 8: Null case
+- palantir/docs/foundry/pb-functions-expression/regexMatchV2.md · Documentation | Pipeline Builder Expressions > Regex match · copied 2026-12-05 · 160 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 39 › Example 2: Base case · 52 › Example 3: Base case · 65 › Example 4: Base case · 78 › Example 5: Null case (ANSI mode on) · 91 › Example 6: Null case (ANSI mode on) · 104 › Example 7: Null case (ANSI mode on) · 120 › Example 8: Null case (ANSI mode off) · 133 › Example 9: Null case (ANSI mode off)
+  - 146 › Example 10: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/regexReplaceV1.md · Documentation | Pipeline Builder Expressions > Regex replace · copied 2026-12-05 · 205 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 43 › Example 2: Base case · 57 › Example 3: Base case · 72 › Example 4: Base case · 87 › Example 5: Base case · 102 › Example 6: Base case · 118 › Example 7: Base case · 133 › Example 8: Base case · 149 › Example 9: Base case · 165 › Example 10: Null case · 179 › Example 11: Null case · 193 › Example 12: Null case
+- palantir/docs/foundry/pb-functions-expression/removeMapEntryByKeyV1.md · Documentation | Pipeline Builder Expressions > Remove map entry by key · copied 2026-12-05 · 91 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 41 › Example 2: Base case · 54 › Example 3: Null case (ANSI mode on) · 67 › Example 4: Null case · 80 › Example 5: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/renameStructFieldV1.md · Documentation | Pipeline Builder Expressions > Rename struct field · copied 2026-12-05 · 51 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 40 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/repeatStringV1.md · Documentation | Pipeline Builder Expressions > Repeat string · copied 2026-12-05 · 68 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Null case · 52 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/replaceNanV1.md · Documentation | Pipeline Builder Expressions > Replace NaN · copied 2026-12-05 · 71 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 40 › Example 2: Base case · 56 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-expression/reverseV1.md · Documentation | Pipeline Builder Expressions > Reverse · copied 2026-12-05 · 90 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 37 › Example 2: Base case · 47 › Example 3: Base case · 57 › Example 4: Null case · 70 › Example 5: Null case · 82 › Example 6: Edge case
+- palantir/docs/foundry/pb-functions-expression/rightPadV1.md · Documentation | Pipeline Builder Expressions > Right pad string · copied 2026-12-05 · 99 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Null case (ANSI mode on) · 56 › Example 3: Null case (ANSI mode off) · 73 › Example 4: Edge case · 87 › Example 5: Edge case
+- palantir/docs/foundry/pb-functions-expression/rightStringV1.md · Documentation | Pipeline Builder Expressions > Right of string · copied 2026-12-05 · 63 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Null case · 52 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/rightTrimV1.md · Documentation | Pipeline Builder Expressions > Right trim string · copied 2026-12-05 · 81 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Null case · 63 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-expression/rougeScoreV1.md · Documentation | Pipeline Builder Expressions > ROUGE score · copied 2026-12-05 · 202 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 48 › Example 2: Base case · 65 › Example 3: Base case · 80 › Example 4: Base case · 97 › Example 5: Base case · 115 › Example 6: Base case · 132 › Example 7: Base case · 149 › Example 8: Base case · 167 › Example 9: Base case · 185 › Example 10: Null case
+- palantir/docs/foundry/pb-functions-expression/roundToEvenV1.md · Documentation | Pipeline Builder Expressions > Round to even · copied 2026-12-05 · 50 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 40 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/roundV1.md · Documentation | Pipeline Builder Expressions > Round number · copied 2026-12-05 · 98 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 61 › Example 4: Base case · 74 › Example 5: Base case · 87 › Example 6: Base case
+- palantir/docs/foundry/pb-functions-expression/rowCountV1.md · Documentation | Pipeline Builder Expressions > Row count · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/rowNumberV1.md · Documentation | Pipeline Builder Expressions > Row number · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-expression/sampleCovarianceV1.md · Documentation | Pipeline Builder Expressions > Sample covariance · copied 2026-12-05 · 64 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 47 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/sampleVarianceV1.md · Documentation | Pipeline Builder Expressions > Sample variance · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/secantV1.md · Documentation | Pipeline Builder Expressions > Secant · copied 2026-12-05 · 50 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 41 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/sentenceCaseV1.md · Documentation | Pipeline Builder Expressions > Sentence case · copied 2026-12-05 · 103 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Base case · 45 › Example 3: Base case · 55 › Example 4: Base case · 65 › Example 5: Base case · 75 › Example 6: Base case · 85 › Example 7: Base case · 95 › Example 8: Null case
+- palantir/docs/foundry/pb-functions-expression/sequenceV2.md · Documentation | Pipeline Builder Expressions > Sequence · copied 2026-12-05 · 139 lines
+  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case · 43 › Example 2: Base case · 57 › Example 3: Base case · 71 › Example 4: Base case · 85 › Example 5: Base case · 99 › Example 6: Base case · 113 › Example 7: Base case · 127 › Example 8: Edge case
+- palantir/docs/foundry/pb-functions-expression/sha256V1.md · Documentation | Pipeline Builder Expressions > Hash sha256 · copied 2026-12-05 · 45 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/signV1.md · Documentation | Pipeline Builder Expressions > Sign · copied 2026-12-05 · 48 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 38 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/similarityScoreV1.md · Documentation | Pipeline Builder Expressions > Similarity score · copied 2026-12-05 · 191 lines
+  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case · 45 › Example 2: Base case · 61 › Example 3: Base case · 77 › Example 4: Base case · 93 › Example 5: Base case · 109 › Example 6: Base case · 125 › Example 7: Null case · 141 › Example 8: Null case · 157 › Example 9: Null case · 173 › Example 10: Edge case
+- palantir/docs/foundry/pb-functions-expression/simplifyGeometryV1.md · Documentation | Pipeline Builder Expressions > Simplify geometry · copied 2026-12-05 · 91 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 44 › Example 2: Base case · 60 › Example 3: Null case · 74 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-expression/sineV1.md · Documentation | Pipeline Builder Expressions > Sine · copied 2026-12-05 · 50 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 41 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/skipBytesV1.md · Documentation | Pipeline Builder Expressions > Skip bytes · copied 2026-12-05 · 68 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Null case · 48 › Example 3: Null case · 59 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-expression/soundexV1.md · Documentation | Pipeline Builder Expressions > Soundex · copied 2026-12-05 · 58 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 47 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/splitStringV2.md · Documentation | Pipeline Builder Expressions > Split string · copied 2026-12-05 · 113 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 43 › Example 2: Base case · 55 › Example 3: Base case · 67 › Example 4: Null case · 79 › Example 5: Edge case · 91 › Example 6: Edge case · 103 › Example 7: Edge case
+- palantir/docs/foundry/pb-functions-expression/spreadsheetJsonExtractionV1.md · Documentation | Pipeline Builder Expressions > Extract content from spreadsheets in JSON · copied 2026-12-05 · 23 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-expression/sqrtV1.md · Documentation | Pipeline Builder Expressions > Square root · copied 2026-12-05 · 55 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Base case · 45 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-expression/standardDeviationV1.md · Documentation | Pipeline Builder Expressions > Standard deviation · copied 2026-12-05 · 59 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/startsWithV1.md · Documentation | Pipeline Builder Expressions > Starts with · copied 2026-12-05 · 131 lines
+  - 15 Declared arguments · 23 Examples · 25 › Example 1: Base case · 37 › Example 2: Base case · 49 › Example 3: Base case · 61 › Example 4: Null case (ANSI mode off) · 73 › Example 5: Null case (ANSI mode on) · 85 › Example 6: Null case (ANSI mode on) · 97 › Example 7: Null case (ANSI mode on) · 109 › Example 8: Null case (ANSI mode off) · 121 › Example 9: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/stringAfterDelimiterV1.md · Documentation | Pipeline Builder Expressions > String after delimiter · copied 2026-12-05 · 85 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Base case · 51 › Example 3: Base case · 63 › Example 4: Null case · 75 › Example 5: Edge case
+- palantir/docs/foundry/pb-functions-expression/stringBeforeDelimiterV1.md · Documentation | Pipeline Builder Expressions > String before delimiter · copied 2026-12-05 · 73 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Base case · 51 › Example 3: Base case · 63 › Example 4: Null case
+- palantir/docs/foundry/pb-functions-expression/stringContainsV1.md · Documentation | Pipeline Builder Expressions > String contains · copied 2026-12-05 · 91 lines
+  - 15 Declared arguments · 23 Examples · 25 › Example 1: Base case · 37 › Example 2: Base case · 49 › Example 3: Base case · 61 › Example 4: Null case (ANSI mode on) · 77 › Example 5: Null case (ANSI mode off)
+- palantir/docs/foundry/pb-functions-expression/stringToDateV3.md · Documentation | Pipeline Builder Expressions > Convert a string to date · copied 2026-12-05 · 262 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 39 › Example 2: Base case · 52 › Example 3: Base case · 65 › Example 4: Base case · 78 › Example 5: Base case · 95 › Example 6: Base case · 108 › Example 7: Base case · 121 › Example 8: Null case · 134 › Example 9: Edge case · 147 › Example 10: Edge case · 160 › Example 11: Edge case · 173 › Example 12: Edge case
+  - 186 › Example 13: Edge case · 199 › Example 14: Edge case · 212 › Example 15: Edge case · 225 › Example 16: Edge case · 238 › Example 17: Edge case · 251 › Example 18: Edge case
+- palantir/docs/foundry/pb-functions-expression/stringToTimestampV3.md · Documentation | Pipeline Builder Expressions > Convert a string to timestamp · copied 2026-12-05 · 612 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 43 › Example 2: Base case · 58 › Example 3: Base case · 73 › Example 4: Base case · 89 › Example 5: Base case · 104 › Example 6: Base case · 119 › Example 7: Base case · 134 › Example 8: Base case · 149 › Example 9: Base case · 164 › Example 10: Base case · 179 › Example 11: Base case · 194 › Example 12: Base case
+  - 209 › Example 13: Base case · 224 › Example 14: Base case · 239 › Example 15: Base case · 254 › Example 16: Base case · 269 › Example 17: Base case · 284 › Example 18: Base case · 299 › Example 19: Base case · 314 › Example 20: Null case · 329 › Example 21: Edge case · 344 › Example 22: Edge case · 359 › Example 23: Edge case · 374 › Example 24: Edge case · 389 › Example 25: Edge case
+  - 404 › Example 26: Edge case · 419 › Example 27: Edge case · 434 › Example 28: Edge case · 449 › Example 29: Edge case · 464 › Example 30: Edge case · 479 › Example 31: Edge case · 494 › Example 32: Edge case · 509 › Example 33: Edge case · 524 › Example 34: Edge case · 539 › Example 35: Edge case · 554 › Example 36: Edge case · 569 › Example 37: Edge case · 584 › Example 38: Edge case
+  - 599 › Example 39: Edge case
+- palantir/docs/foundry/pb-functions-expression/substringV1.md · Documentation | Pipeline Builder Expressions > Substring · copied 2026-12-05 · 99 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 43 › Example 2: Base case · 61 › Example 3: Null case · 80 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-expression/subtractManyV1.md · Documentation | Pipeline Builder Expressions > Subtract multiple expressions · copied 2026-12-05 · 54 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 41 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-expression/subtractV1.md · Documentation | Pipeline Builder Expressions > Subtract numbers · copied 2026-12-05 · 38 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-expression/sumV1.md · Documentation | Pipeline Builder Expressions > Sum · copied 2026-12-05 · 76 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 43 › Example 2: Null case · 61 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/tangentV1.md · Documentation | Pipeline Builder Expressions > Tangent · copied 2026-12-05 · 50 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 41 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/textSegmentationV1.md · Documentation | Pipeline Builder Expressions > Text segmentation · copied 2026-12-05 · 153 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 43 › Example 2: Base case · 59 › Example 3: Base case · 75 › Example 4: Base case · 91 › Example 5: Base case · 107 › Example 6: Null case · 123 › Example 7: Null case · 139 › Example 8: Null case
+- palantir/docs/foundry/pb-functions-expression/textToEmbeddingsV2.md · Documentation | Pipeline Builder Expressions > Text to embeddings · copied 2026-12-05 · 121 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 43 › Example 2: Base case · 59 › Example 3: Null case · 75 › Example 4: Edge case · 91 › Example 5: Edge case · 107 › Example 6: Edge case
+- palantir/docs/foundry/pb-functions-expression/timestampAddV1.md · Documentation | Pipeline Builder Expressions > Timestamp add · copied 2026-12-05 · 137 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Base case · 51 › Example 3: Base case · 63 › Example 4: Base case · 75 › Example 5: Base case · 87 › Example 6: Base case · 99 › Example 7: Base case · 111 › Example 8: Base case · 123 › Example 9: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampDiffV1.md · Documentation | Pipeline Builder Expressions > Timestamp difference · copied 2026-12-05 · 53 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampFromUtcV1.md · Documentation | Pipeline Builder Expressions > Convert timestamp from UTC · copied 2026-12-05 · 101 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 59 › Example 4: Base case · 70 › Example 5: Base case · 81 › Example 6: Base case · 92 › Example 7: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampPartV1.md · Documentation | Pipeline Builder Expressions > Extract timestamp part · copied 2026-12-05 · 136 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 59 › Example 4: Base case · 70 › Example 5: Base case · 81 › Example 6: Base case · 92 › Example 7: Base case · 103 › Example 8: Base case · 114 › Example 9: Base case · 125 › Example 10: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampSequenceV1.md · Documentation | Pipeline Builder Expressions > Timestamp sequence · copied 2026-12-05 · 151 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 44 › Example 2: Base case · 59 › Example 3: Base case · 75 › Example 4: Null case · 91 › Example 5: Null case · 107 › Example 6: Null case · 122 › Example 7: Edge case · 138 › Example 8: Edge case
+- palantir/docs/foundry/pb-functions-expression/timestampSubtractV1.md · Documentation | Pipeline Builder Expressions > Timestamp subtract · copied 2026-12-05 · 137 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Base case · 51 › Example 3: Base case · 63 › Example 4: Base case · 75 › Example 5: Base case · 87 › Example 6: Base case · 99 › Example 7: Base case · 111 › Example 8: Base case · 123 › Example 9: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampToEpochMillisV1.md · Documentation | Pipeline Builder Expressions > Timestamp to epoch millis · copied 2026-12-05 · 53 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Null case · 45 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/timestampToEpochSecondsV1.md · Documentation | Pipeline Builder Expressions > Timestamp to epoch seconds · copied 2026-12-05 · 43 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampToStringV2.md · Documentation | Pipeline Builder Expressions > Format timestamp as string · copied 2026-12-05 · 289 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Base case · 51 › Example 3: Base case · 63 › Example 4: Base case · 75 › Example 5: Base case · 87 › Example 6: Base case · 99 › Example 7: Null case · 111 › Example 8: Edge case · 123 › Example 9: Edge case · 135 › Example 10: Edge case · 147 › Example 11: Edge case · 159 › Example 12: Edge case
+  - 171 › Example 13: Edge case · 183 › Example 14: Edge case · 195 › Example 15: Edge case · 207 › Example 16: Edge case · 219 › Example 17: Edge case · 231 › Example 18: Edge case · 243 › Example 19: Edge case · 255 › Example 20: Edge case · 267 › Example 21: Edge case · 279 › Example 22: Edge case
+- palantir/docs/foundry/pb-functions-expression/timestampToUtcV1.md · Documentation | Pipeline Builder Expressions > Convert timestamp to UTC · copied 2026-12-05 · 90 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 59 › Example 4: Base case · 70 › Example 5: Base case · 81 › Example 6: Null case
+- palantir/docs/foundry/pb-functions-expression/timestampTruncateV1.md · Documentation | Pipeline Builder Expressions > Truncate timestamp · copied 2026-12-05 · 123 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 59 › Example 4: Base case · 70 › Example 5: Base case · 81 › Example 6: Base case · 92 › Example 7: Base case · 103 › Example 8: Base case · 114 › Example 9: Null case
+- palantir/docs/foundry/pb-functions-expression/titleCaseV1.md · Documentation | Pipeline Builder Expressions > Title case · copied 2026-12-05 · 53 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Null case · 45 › Example 3: Edge case

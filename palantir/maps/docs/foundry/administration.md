@@ -1,0 +1,93 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/administration
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/administration/analyze-user-activity-metrics.md · Documentation | Control Panel > Analyze user activity metrics · copied 2026-12-05 · 89 lines
+  - 17 Permission and navigation · 32 Platform usage · 40 › Grouping usage metrics · 53 › Filtering usage metrics · 67 › Examples of using the platform user activity dashboard view · 72 Resource usage · 87 Exporting user activity metrics
+- palantir/docs/foundry/administration/configure-application-access.md · Documentation | Organization settings > Configure application access · copied 2026-12-05 · 99 lines
+  - 27 Change requests · 33 Configure approval policy · 49 Restrict platform access · 66 Customize application access · 86 Lifecycle stage updates
+- palantir/docs/foundry/administration/configure-cloud-identities.md · Documentation | Enrollment settings > Configure cloud identities · copied 2026-12-05 · 121 lines
+  - 24 Cloud identity for AWS · 34 › Enable AWS cloud identity for your enrollment · 110 › Use cloud identity when configuring an S3 source
+- palantir/docs/foundry/administration/configure-code-workbook-profiles.md · Documentation | Enrollment settings > Configure Code Workbook profiles · copied 2026-12-05 · 87 lines
+  - 17 Artifacts profiles · 27 Configuring Code Workbook profiles · 29 › Conda environment · 44 › Spark settings · 52 › Prewarming · 60 › Permissions · 68 FAQ · 70 › Who can configure Code Workbook profiles? · 77 › Who can configure warm module queues? · 81 › Which profile is used by default for all users? · 85 › What profiles can I see in Control Panel?
+- palantir/docs/foundry/administration/configure-code-workspaces-profiles.md · Documentation | Enrollment settings > Configure Code Workspaces compute profiles · copied 2026-12-05 · 61 lines
+  - 15 Enable compute profile management · 26 How compute profiles affect users · 34 › Select a compute profile · 41 › Allocate compute for the workspace · 45 Grant larger compute for a project · 49 Remove a compute profile from a project · 59 Permissions
+- palantir/docs/foundry/administration/configure-cors.md · Documentation | Enrollment settings > Configure CORS (cross-origin resource sharing) · copied 2026-12-05 · 33 lines
+- palantir/docs/foundry/administration/configure-documentation-provider.md · Documentation | Enrollment settings > Configure documentation provider · copied 2026-12-05 · 30 lines
+  - 18 › Public documentation website · 26 › In-platform mirror
+- palantir/docs/foundry/administration/configure-domains-and-certificates.md · Documentation | Enrollment settings > Configure domains and certificates · copied 2026-12-05 · 183 lines
+  - 23 Create a new custom domain · 27 › 1. Generate a certificate signing request (CSR) · 34 › 2. Sign the certificate · 49 › 3. Upload the signed certificate · 55 › 4. Configure a domain · 62 › 5. Update the domain name server (DNS) · 70 › 6. Create the domain using the new certificate · 79 › Common errors · 88 Copy an existing domain configuration · 111 Renew expiring certificates
+  - 123 Create a new custom certificate · 127 Edit the active certificate · 137 Delete a domain · 149 Glossary · 157 Frequently asked questions · 161 › Can I change my Palantir-owned domain? · 165 › Can I only have my certificate signed by an intermediate CA rather than the root CA? · 178 › Can I host Foundry on a subdomain?
+- palantir/docs/foundry/administration/configure-egress-certificates.md · Documentation | Enrollment settings > Configure egress certificates · copied 2026-12-05 · 48 lines
+  - 20 Configure client certificate signing requests · 33 Configure client certificates · 42 Configure server certificate bundles
+- palantir/docs/foundry/administration/configure-egress.md · Documentation | Enrollment settings > Configure egress · copied 2026-12-05 · 410 lines
+  - 17 Network egress overview · 44 Direct connection egress policies · 56 › Server Name Indication (SNI) verification · 62 › Wildcard egress policies · 87 Agent proxy egress policies · 113 Secure tunnel egress policies · 128 Private link egress policies · 148 Bucket endpoint egress policies · 156 › AWS S3 bucket endpoint policies · 196 Using a policy · 200 › Permissions · 226 › Policy states
+  - 237 › Apply a policy · 252 Limits · 256 Observability · 260 Advanced settings · 262 › TCP-level allowlisting · 268 Common edge cases · 270 › What happens when there are two identical policies, and one is paused/revoked while the other is active? · 274 › What happens if policies are overlapping, and one is paused/revoked and the other is active?
+  - 280 › What happens if I propose a policy that already exists? · 288 Which IPs do connections from Foundry come from? · 298 Cloud provider egress · 300 › Amazon S3 bucket policies · 360 › Microsoft Azure Storage policies · 406 › Google Cloud Platform (GCP) egress
+- palantir/docs/foundry/administration/configure-ingress.md · Documentation | Enrollment settings > Configure ingress · copied 2026-12-05 · 71 lines
+  - 19 Configure network ingress in Control Panel · 32 › Considerations: Country-based allowlisting · 49 › Make a change request · 63 › Advanced settings
+- palantir/docs/foundry/administration/configure-logging.md · Documentation | Organization settings > Configure logging · copied 2026-12-05 · 232 lines
+  - 38 Export Foundry logs · 44 › Export permissions · 50 › Requirements and limitations · 68 › Define an export configuration · 99 › Disable log exporting · 103 › Analyze log data · 109 › Log schema · 124 › Log attribution · 132 › Log guarantees · 138 In platform log access for Ontology and AIP workflows · 160 Configure log access from Control Panel
+  - 178 Configure log access from Workflow Lineage · 194 › Update project attribution · 202 › Configure resource overrides for legacy Ontology permissions · 216 › Acknowledge changes · 222 › Delete log history
+- palantir/docs/foundry/administration/configure-outbound-applications.md · Documentation | Organization settings > Configure outbound applications · copied 2026-12-05 · 186 lines
+  - 23 Create an outbound application · 33 › Configuration options · 57 › (Legacy) Custom webhook-based OAuth 2.0 handshakes · 136 Test authorization · 140 Manage outbound applications · 144 › Delete an outbound application · 148 › Reset an outbound application · 152 › Enable an outbound application · 160 Use outbound applications in Data Connection · 178 Supported workflows
+- palantir/docs/foundry/administration/configure-platform-experience.md · Documentation | Organization settings > Configure platform experience · copied 2026-12-05 · 147 lines
+  - 19 Configure the home page URL · 34 Configure available languages · 47 Configure the platform logo · 66 Configure the platform title · 81 Configure platform version · 87 › Platform versions · 103 › Platform version switcher · 113 › Restricting access to the platform version switcher · 127 › Configuring users' default platform version · 141 Configure the static banner
+- palantir/docs/foundry/administration/configure-private-link-egress-aws.md · Documentation | Enrollment settings > Configure private link egress for AWS · copied 2026-12-05 · 203 lines
+  - 15 Configure a private link · 28 › Create an endpoint service for your target resource · 52 › Allow the Palantir platform to access the target resource · 62 › Provide the target resource endpoint service name · 97 › Create private link egress policies · 116 Manage private links · 124 › Update a private link · 130 › Delete a private link · 134 › Share network egress policies
+  - 140 Use a private link · 142 › Data Connection source · 146 › Snowflake source
+- palantir/docs/foundry/administration/configure-private-link-egress-azure.md · Documentation | Enrollment settings > Configure private link egress for Azure · copied 2026-12-05 · 133 lines
+  - 15 Configure a private link · 28 › Create a private link service for your target resource · 36 › Allow the Palantir platform to access the target resource · 63 › Provide the target resource details · 106 › Create private link egress policies · 117 Manage private links · 125 › Update a private link · 131 › Delete a private link
+- palantir/docs/foundry/administration/configure-private-link-egress.md · Documentation | Enrollment settings > Configure private link egress · copied 2026-12-05 · 34 lines
+  - 22 Limits · 29 Configure a private link
+- palantir/docs/foundry/administration/configure-remote-marketplace-stores.md · Documentation | Organization settings > Configure remote Marketplace stores · copied 2026-12-05 · 27 lines
+  - 15 Remote store permissions
+- palantir/docs/foundry/administration/configure-rstudio-license.md · Documentation | Organization settings > Configure RStudio® license · copied 2026-12-05 · 39 lines
+  - 17 Add RStudio® license
+- palantir/docs/foundry/administration/configure-scoped-sessions.md · Documentation | Organization settings > Configure scoped sessions · copied 2026-12-05 · 94 lines
+  - 25 Review your Marking setup · 40 Create scoped sessions · 54 Review scoped session settings · 64 › Show scoped session selector at login · 74 › Allow unscoped marking access · 78 › Allow scoped group access · 84 Example usage
+- palantir/docs/foundry/administration/configure-security-presets.md · Documentation | Organization settings > Configure security presets · copied 2026-12-05 · 63 lines
+  - 23 Create a session preset · 29 Create a file access preset · 41 › Set a default preset selection ordering · 47 File preset visibility · 53 Apply a file preset · 59 › Configure file security without a preset
+- palantir/docs/foundry/administration/configure-support-teams.md · Documentation | Enrollment settings > Configure support teams · copied 2026-12-05 · 21 lines
+  - 15 Status automation
+- palantir/docs/foundry/administration/configure-support-types.md · Documentation | Enrollment settings > Configure support types · copied 2026-12-05 · 27 lines
+  - 21 Create a link to the Submit Issue modal with the support type pre-populated
+- palantir/docs/foundry/administration/configure-user-and-group-visibility.md · Documentation | Organization settings > Configure user and group visibility · copied 2026-12-05 · 67 lines
+  - 23 Configure member discovery settings · 36 Consumer mode benefits · 40 › User privacy · 44 › Group isolation · 48 › Security enhancement · 52 › Expected behavior · 56 Impact on functionality
+- palantir/docs/foundry/administration/configure-vpn-ingress.md · Documentation | Enrollment settings > Configure VPN ingress · copied 2026-12-05 · 115 lines
+  - 17 Ingress limits · 21 Configure a VPN · 29 › 1. Enter configuration details for the VPN to connect to Foundry · 41 › 2. Select a CIDR range for Foundry to use · 47 › 3. Configure tunnels · 59 › 4. Configure your gateway device · 71 › 5. Connect to Foundry · 101 Manage a VPN · 103 › Manage VPN state · 111 › Access and review VPN logs
+- palantir/docs/foundry/administration/configure-workshop.md · Documentation | Organization settings > Configure Workshop · copied 2026-12-05 · 25 lines
+  - 11 Kiosk mode
+- palantir/docs/foundry/administration/configure-workspaces.md · Documentation | Organization settings > Configure workspaces · copied 2026-12-05 · 68 lines
+  - 17 Platform access · 23 Workspaces · 30 › Foundry Suite · 38 › Restrict platform access · 44 › Configure a workspace · 50 › Configure more granular access to workspaces and applications · 60 › Disable access to workspaces and applications
+- palantir/docs/foundry/administration/connected-hubs.md · Documentation | Enrollment settings > Connected hubs · copied 2026-12-05 · 115 lines
+  - 17 Prerequisites · 21 Connect an Apollo hub · 57 Verify a hub connection · 63 Publish products to a connected Apollo hub · 71 › Add Marketplace stores to the publishing whitelist · 83 › Publishing workflow · 90 Install products from a connected Apollo hub · 95 Configure installation settings
+- palantir/docs/foundry/administration/container-governance.md · Documentation | Enrollment settings > Container governance · copied 2026-12-05 · 37 lines
+  - 21 Enable container workflows · 27 Vulnerability scanning · 33 › Recall vulnerabilities
+- palantir/docs/foundry/administration/container-restrictions.md · Documentation | Enrollment settings > Container restrictions · copied 2026-12-05 · 86 lines
+- palantir/docs/foundry/administration/control-panel-approvals.md · Documentation | Control Panel > Approvals in Control Panel · copied 2026-12-05 · 32 lines
+  - 13 Approvals inbox · 19 Supported workflows
+- palantir/docs/foundry/administration/control-panel.md · Documentation | Control Panel > Control Panel · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/administration/embed-foundry-externally.md · Documentation | Organization settings > Embed resources externally · copied 2026-12-05 · 49 lines
+  - 17 Using workflows · 21 › Embed a Foundry resource externally · 39 › Embed external resources in Foundry · 45 Manual configuration
+- palantir/docs/foundry/administration/enrollments-and-organizations-access.md · Documentation | Enrollments and organizations > Managing access · copied 2026-12-05 · 59 lines
+  - 11 › Who can manage permissions in Control Panel? · 15 › Why do I not see a certain settings tab in Control Panel? · 31 Managing Organization access · 35 › Primary Organization · 45 › Guest access to Organizations
+- palantir/docs/foundry/administration/enrollments-and-organizations-permissions.md · Documentation | Enrollments and organizations > Permissions · copied 2026-12-05 · 51 lines
+  - 11 Levels of permissions · 25 Roles · 36 › Technical Compliance Officer Role · 47 Custom roles
+- palantir/docs/foundry/administration/enrollments-and-organizations-retention.md · Documentation | Enrollments and organizations > Retention policies · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/administration/enrollments-and-organizations.md · Documentation | Enrollments and organizations > Overview · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/administration/internal-dataset-export.md · Documentation | Enrollment settings > Internal dataset export · copied 2026-12-05 · 57 lines
+  - 17 Setting up an export · 25 Exportable datasets · 29 › Resource Management: Granular Usage Data · 33 › Resource Management: AIP Token Usage · 37 › User Activity: Processed user activity metrics · 41 › User Activity: Raw event logs · 45 FAQ · 47 › Who pays for the build of this exported dataset? · 51 › Why are resource names not present in the exported datasets?
+  - 55 › Why is there no data in my exported dataset?
+- palantir/docs/foundry/administration/network-egress-observability.md · Documentation | Enrollment settings > Network egress observability · copied 2026-12-05 · 115 lines
+  - 11 Observability in Control Panel · 19 Observability in Builds · 25 Log definition · 29 › `connectivity-sidecar` origin · 66 › `egress-proxy` origin · 70 › `on-prem-proxy` origin · 74 › `agent-proxy` origin · 78 Direct connection · 82 › Successful egress · 86 › Failed egress · 95 Agent proxy · 99 › Successful egress · 103 › Failed egress · 113 Limits
+- palantir/docs/foundry/administration/overview.md · Documentation | Management & enablement > Overview · copied 2026-12-05 · 50 lines
+  - 15 Control Panel · 19 Configure and manage enrollments · 25 Authentication · 31 Resource management · 37 Platform experience · 46 Platform announcements
+- palantir/docs/foundry/administration/platform-communications.md · Documentation | Control Panel > Configure contact information · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/administration/secure-tunnels-ingress.md · Documentation | Enrollment settings > Configure secure tunnel ingress · copied 2026-12-05 · 107 lines
+  - 19 How secure tunnel ingress works · 39 › Gateway ports · 48 Prerequisites · 56 Limitations · 63 Configure the ingress allowlist · 82 › Data Connection agent configuration · 86 › Apollo configuration · 90 Connect a client · 97 Troubleshooting
+- palantir/docs/foundry/administration/secure-tunnels.md · Documentation | Enrollment settings > Configure secure tunnels · copied 2026-12-05 · 189 lines
+  - 17 How secure tunnels work · 33 Secure tunnels initiator · 39 Secure tunnel cluster · 45 Deployment models · 54 › Managed by a Data Connection agent · 60 › Helm chart managed by Apollo · 70 Create a cluster and initiator · 107 Configure the egress allowlist · 126 › Data Connection agent configuration · 139 › Apollo configuration · 143 › Always-denied destinations · 147 DNS overrides
+  - 162 Durable mode · 185 Next steps

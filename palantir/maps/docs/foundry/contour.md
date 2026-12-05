@@ -1,0 +1,71 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/contour
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/contour/analysis-create-path.md · Documentation | Analysis > Create a path · copied 2026-12-05 · 46 lines
+  - 18 Starting an analysis from datasets in Foundry · 32 Using resulting datasets to begin a new path
+- palantir/docs/foundry/contour/analysis-parameterize.md · Documentation | Analysis > Parameterize your analysis · copied 2026-12-05 · 105 lines
+  - 13 Creating parameters · 23 › Multi-value parameters · 29 Using parameters in transformations · 43 Editing parameters · 51 › Suggested values · 69 › Cross-filter groups · 85 Overriding parameter values · 95 Parameters in Contour dashboards · 103 Parameters in Foundry Reports
+- palantir/docs/foundry/contour/analysis-share-collaborate.md · Documentation | Analysis > Share and collaborate on an analysis · copied 2026-12-05 · 62 lines
+  - 11 Sharing a Contour analysis · 27 Collaborate on a Contour Analysis
+- palantir/docs/foundry/contour/analysis-share-results.md · Documentation | Analysis > Share results · copied 2026-12-05 · 37 lines
+  - 11 Share in Contour Dashboard Mode · 19 Share in Notepad · 29 Share as a Report
+- palantir/docs/foundry/contour/analysis-switch-aggregated.md · Documentation | Analysis > Switch to aggregated data · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/contour/boards-add.md · Documentation | Boards > Add a board · copied 2026-12-05 · 63 lines
+  - 17 Category mode · 33 Search mode · 41 Actions mode · 49 Inserting boards · 59 Remove or copy boards in bulk
+- palantir/docs/foundry/contour/boards-descriptions.md · Documentation | Boards > Board descriptions · copied 2026-12-05 · 749 lines
+  - 45 Summary · 53 Filter · 59 › Configuration · 73 › Text filter details · 85 Expression · 98 Table · 111 › Conditional formatting · 121 › Table board vs. table panel · 135 Histogram · 145 › SQL Equivalent · 156 › Configuration · 170 › Switch to Pivoted Data · 178 › Sorting · 184 › Filtering · 201 Distribution · 209 › SQL Equivalent · 219 › Configuration · 230 › Filtering · 244 Time series
+  - 258 › Configuration · 272 › Filtering · 282 Edit columns · 294 Transform data · 298 › Obfuscate · 328 › Find and replace · 332 › Parse dates · 363 Chart · 367 › Configuration · 459 › Result limit · 475 › Filtering · 483 Grid · 489 › SQL Equivalent · 500 › Configuration · 512 › Filtering · 522 Heatmap · 527 › Configuration · 538 › Filtering · 552 Pivot table · 560 › Important note on sampling
+  - 572 › Configuration · 595 › Pivot (switch to aggregated data) · 605 Column editor · 609 › Add new column · 625 › Existing columns · 629 › Remove duplicate rows · 646 Multi-column editor · 665 Enrich · 673 Link · 681 Set math · 689 Join · 697 Export · 709 Reorder columns · 717 Macro · 723 Sort · 729 Calculation · 747 Unpivot
+- palantir/docs/foundry/contour/boards-filter.md · Documentation | Boards > Filter data · copied 2026-12-05 · 96 lines
+  - 17 Histogram board · 33 Filter board · 51 › Advanced comparisons · 61 › Multiple data filters · 68 › Adjusting filters · 72 › Wildcards in string filters · 88 Chart board
+- palantir/docs/foundry/contour/boards-join.md · Documentation | Boards > Join datasets · copied 2026-12-05 · 294 lines
+  - 15 Join board · 21 › Example · 55 › Configuration of the join board · 67 Union board · 100 › Example: Add rows · 138 › Example: Keep rows · 154 › Example: Remove rows · 179 › Configuration of the union board · 194 SQL equivalencies · 204 › Join · 215 › Union · 236 Data Types · 287 Performance considerations · 292 Checking the results
+- palantir/docs/foundry/contour/boards-map.md · Documentation | Boards > Map board · copied 2026-12-05 · 278 lines
+  - 22 Overlay layer types · 33 › Point · 43 › Cluster · 57 › Choropleth · 67 › Line segment · 77 Configuration · 88 › Data tab · 175 › Format tab · 205 Map filtering and drawings · 207 › Filtering · 243 › Map drawings
+- palantir/docs/foundry/contour/boards-overview.md · Documentation | Boards > Overview · copied 2026-12-05 · 31 lines
+- palantir/docs/foundry/contour/boards-verify-results.md · Documentation | Boards > Verify results · copied 2026-12-05 · 43 lines
+  - 19 Using the Table board · 27 Using the Table panel · 39 Using the Histogram board
+- palantir/docs/foundry/contour/change-dataset-version.md · Documentation | Datasets > Change input dataset version · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/contour/compute-usage.md · Documentation | Administration > Compute Usage · copied 2026-12-05 · 95 lines
+  - 17 How Compute is measured · 29 › Interactive Contour usage · 39 › Batch Contour usage · 45 Investigating Contour usage · 51 Understanding drivers of usage · 63 Managing usage with contour · 67 Calculating usage
+- palantir/docs/foundry/contour/convert-to-pipeline-builder.md · Documentation | Datasets > Export logic to Pipeline Builder · copied 2026-12-05 · 71 lines
+  - 19 Considerations · 23 › Benefits · 33 › Unsupported features · 47 Convert a Contour analysis to Pipeline Builder · 61 Troubleshooting · 63 › Analysis fails to convert
+- palantir/docs/foundry/contour/core-concepts.md · Documentation | Contour > Core concepts · copied 2026-12-05 · 31 lines
+  - 11 Paths · 21 Boards · 25 Dashboards · 29 Parameters
+- palantir/docs/foundry/contour/correctness-non-determinism.md · Documentation | Performance and correctness > Non-determinism in Contour · copied 2026-12-05 · 95 lines
+  - 11 › Non-deterministic window functions · 65 › Other non-deterministic functions · 71 › Aggregation over double columns · 93 › Diagnosing non-determinism
+- palantir/docs/foundry/contour/correctness-timezones.md · Documentation | Performance and correctness > Timezones in Contour · copied 2026-12-05 · 32 lines
+  - 13 Time zone configurations · 28 DateTime type in Contour
+- palantir/docs/foundry/contour/dashboards-getting-started.md · Documentation | Dashboards > Getting started · copied 2026-12-05 · 94 lines
+  - 11 Creating a dashboard · 27 Editing a dashboard · 36 › Tabs · 44 › Board reordering · 50 › Adding text · 60 › Resizing boards and text · 64 Viewing a dashboard · 68 › Parameter overrides · 72 › Chart to chart filtering · 80 › Share links · 84 › Boards fullscreen · 90 Exporting a dashboard
+- palantir/docs/foundry/contour/dashboards-overview.md · Documentation | Dashboards > Overview · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/contour/datasets-save.md · Documentation | Datasets > Save as dataset · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/contour/expressions-arrays.md · Documentation | Expressions > Array functions · copied 2026-12-05 · 104 lines
+  - 15 About arrays in Contour · 21 Array length · 30 Joining values · 85 Exploding arrays
+- palantir/docs/foundry/contour/expressions-overview.md · Documentation | Expressions > Overview · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/contour/expressions-relative-dates.md · Documentation | Expressions > Derive relative dates · copied 2026-12-05 · 118 lines
+  - 29 Deriving relative dates · 40 › departure\_week · 65 › departure\_year\_week\_as\_integer · 76 › latest\_calendar\_week · 88 › within\_last\_8\_weeks · 101 › departure\_week\_label · 111 Using relative dates in charts
+- palantir/docs/foundry/contour/expressions-syntax.md · Documentation | Expressions > Syntax and supported functions · copied 2026-12-05 · 346 lines
+  - 15 Data types · 25 › String · 47 › Integer · 53 › Double · 59 › Boolean · 63 › Date · 83 Operations · 97 › Arithmetic · 104 › Comparison · 121 › Equality comparison · 142 › Boolean comparison · 148 › Casting · 156 › Case/When/End · 176 › Like · 180 › Null Checks · 184 › Precedence · 201 Functions · 213 › Math & numerical functions · 234 › String functions · 255 › Date/time functions
+  - 284 › Array functions · 299 › Window functions · 316 › Aggregate functions · 334 › Misc functions
+- palantir/docs/foundry/contour/expressions-use-board.md · Documentation | Expressions > Use the expression board · copied 2026-12-05 · 257 lines
+  - 17 Adding an expression board · 27 Configuring the expression board · 31 › Library · 37 › Editor · 50 Adding a new column · 58 Replacing a column · 64 Filtering data with expressions · 78 › Common examples · 132 › Search patterns using LIKE · 144 › Filter on multiple conditions · 158 › Find row of MIN or MAX · 178 Aggregating data with expressions · 227 Saved Expressions
+- palantir/docs/foundry/contour/expressions-window-functions.md · Documentation | Expressions > Window functions · copied 2026-12-05 · 189 lines
+  - 22 Basic syntax · 38 PARTITION BY · 48 ORDER BY · 94 Putting it all together · 107 More examples · 126 Examples with meteorites data · 185 Non-determinism
+- palantir/docs/foundry/contour/faq.md · Documentation | Contour > FAQ · copied 2026-12-05 · 392 lines
+  - 38 How do I start a new analysis? · 52 How do I look for relevant data in the platform? · 64 How do I share an analysis with a coworker? · 72 How do I create an initial dataset on which to perform an analysis? · 95 How do I change the view of my analysis? · 113 › How do I apply a calculation? · 121 What are common Microsoft Excel analysis equivalents in Foundry?
+  - 189 › Enriched dataset example · 203 How do I create a pivot table? · 213 How do I apply a function across an entire series of data? · 227 What are common Microsoft Excel aggregate equivalents in Foundry? · 264 What are some ways to check my analysis? · 276 What is the difference between saving a dataset in Contour and creating one in Code Repositories or Code Workbook?
+  - 284 When I attempt to export it gives me a 100,000 row limit. Is this correct? · 294 Can I automatically update a Contour analysis path? · 302 Can I revert changes to my Contour analysis? · 312 When I try to duplicate my analysis, I just see a spinner and nothing happens. What do I do? · 322 Unable to build dataset from Contour · 332 Pivot table not showing all data
+  - 347 Duplicate column found in pivot table · 360 General performance issues · 386 `count_distinct()` fails in a window function in the expression board
+- palantir/docs/foundry/contour/getting-started.md · Documentation | Contour > Getting started · copied 2026-12-05 · 107 lines
+  - 13 About the dataset · 23 Building a chart · 35 Adding an overlay · 47 Formatting the chart · 65 Segmenting your data · 75 Other tips for working with charts · 77 › Overlays · 81 › Sorting the segments in your series · 89 › Advanced: Line chart series sort
+- palantir/docs/foundry/contour/overview.md · Documentation | Contour > Overview · copied 2026-12-05 · 34 lines
+  - 15 Key features · 26 When to use Contour
+- palantir/docs/foundry/contour/performance-optimize.md · Documentation | Performance and correctness > Optimizing your analysis · copied 2026-12-05 · 108 lines
+  - 15 Structuring your analysis · 17 › Minimizing duplicated logic · 21 › Joining · 25 › Joining on multiple conditions with "any match" · 29 › Saving as a dataset · 33 › Using parameters · 37 › Frontend performance · 43 Using filters · 45 › Use specific filters as much as possible · 53 › Apply the correct filters for the column types · 63 Input datasets · 65 › Partitioning · 84 › Projections
+  - 96 Maintaining and sharing your analysis · 100 › Scheduling builds · 104 › Limiting parameters
+- palantir/docs/foundry/contour/project-references.md · Documentation | Datasets > Project references · copied 2026-12-05 · 43 lines
+  - 13 Referencing a resource · 26 Project-scoped analyses · 41 Enabling project scoping on your analysis

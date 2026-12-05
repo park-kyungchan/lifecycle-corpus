@@ -1,0 +1,124 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/workshop
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/workshop/actions-use.md · Documentation | Capabilities > Use actions in Workshop · copied 2026-12-05 · 143 lines
+  - 26 Prerequisites · 36 Define an action in the Ontology Manager · 70 Use an action within Workshop · 78 › Configure an action in a Button Group · 102 › Apply an action from a Button Group · 129 › Trigger actions from the Media Uploader widget
+- palantir/docs/foundry/workshop/application-design-best-practices.md · Documentation | Application design best practices > Application design best practices · copied 2026-12-05 · 124 lines
+  - 13 Core design principles · 18 Create intuitive user interfaces · 30 › Configure a logical layout structure · 46 › Write descriptive headers · 58 › Set section spacing and alignment · 78 › Apply border and elevation styles · 84 Build unified applications · 94 › Scrolling best practices · 102 › Overlay usage best practices · 112 › Set module typography · 116 › Validate your design
+- palantir/docs/foundry/workshop/application-design-components.md · Documentation | Application design best practices > Component-specific best practices · copied 2026-12-05 · 73 lines
+  - 13 Tables and lists · 24 Button groups · 65 Searching and filtering
+- palantir/docs/foundry/workshop/application-design-faqs.md · Documentation | Application design best practices > FAQs · copied 2026-12-05 · 47 lines
+  - 11 When should I embed other modules in my Workshop module? · 15 When should I use a centered pop-up window versus a drawer popover that renders on one side of a user's screen? · 21 When should I use an Object Table versus an Object List? · 27 When should I use a collapsible section versus a completely hidden section that a user opens by selecting a button?
+  - 35 When should I show the side panel by default? · 45 When should I create a page overlay?
+- palantir/docs/foundry/workshop/auto-refresh.md · Documentation | Settings > Auto-refresh · copied 2026-12-05 · 119 lines
+  - 29 Settings · 35 › Minimum seconds between refresh · 45 › Disable in edit mode · 49 Control auto-refresh updates with events · 58 Limitations · 60 › Object Storage v2 (OSv2) · 68 › Widgets or variables involving user input are reset · 76 › Linked object types do not auto-refresh · 86 › Unsupported filters · 96 › Object sets in non-visible widgets will not be watched
+  - 104 › No inheritance of auto-refresh configuration from embedded modules · 110 Troubleshooting
+- palantir/docs/foundry/workshop/branching-integration.md · Documentation | Manage changes > Branching Workshop modules · copied 2026-12-05 · 148 lines
+  - 15 Adding Workshop modules to a branch · 21 Resource protection · 31 Merge requirements · 33 › Approval process · 41 Rebasing and conflict resolution · 49 › Start the rebase · 67 › No conflicts found · 75 › Resolve a merge conflict · 128 › Finish rebase · 134 › Example
+- palantir/docs/foundry/workshop/capabilities-embedded-resources.md · Documentation | Capabilities > Embedded resources · copied 2026-12-05 · 30 lines
+  - 13 Embed other Workshop modules or custom widgets · 24 Embed other Foundry applications
+- palantir/docs/foundry/workshop/changelog.md · Documentation | Manage changes > Changelog panel · copied 2026-12-05 · 66 lines
+  - 13 › Understanding the changelog · 40 › Module selection · 48 › Using the Changelog panel during rebasing
+- palantir/docs/foundry/workshop/commands.md · Documentation | Cross-application interactivity > Commands · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/workshop/concepts-events.md · Documentation | Concepts > Events · copied 2026-12-05 · 191 lines
+  - 13 Event execution order · 17 › Key behavior · 27 › Limitations · 33 Types of events · 35 › Layers · 46 › Layout · 86 › Variables · 94 Recompute {variable name} · 123 › AIP Assist · 159 › Applications · 172 › Data staleness · 176 › Module state · 189 › Module appearance
+- palantir/docs/foundry/workshop/concepts-layouts.md · Documentation | Concepts > Layouts · copied 2026-12-05 · 218 lines
+  - 13 Header · 21 › Configuration options · 63 Pages · 69 › Add a page · 87 › Switching pages with Layout events · 91 Sections · 95 › Section layouts · 110 › Section drop zones · 116 › Conditional visibility indicators · 120 › Duplicating sections · 131 Overlays · 139 › Configuration options · 150 › Overlay types · 165 Style formatting · 169 › Header formatting · 179 › Background colors
+  - 193 › Border styles · 206 › Padding controls
+- palantir/docs/foundry/workshop/concepts-permissions.md · Documentation | Concepts > Permissions · copied 2026-12-05 · 25 lines
+  - 21 Checking permissions
+- palantir/docs/foundry/workshop/concepts-variables.md · Documentation | Concepts > Variables · copied 2026-12-05 · 107 lines
+  - 52 Lazy variable loading · 56 Variable loading indicator · 60 Variable types · 77 Recompute variable value · 81 Variable lineage graph · 91 › Expanding the graph · 101 › Pages and overlays · 105 › Computation time
+- palantir/docs/foundry/workshop/concepts-widgets.md · Documentation | Concepts > Widgets · copied 2026-12-05 · 106 lines
+  - 21 Widget configuration · 25 › Widget setup · 44 › Metadata · 52 › Display · 62 Reuse widgets · 70 Input and output variables · 80 Types of widgets · 86 Formatting · 90 › Value formatting · 100 › Conditional formatting
+- palantir/docs/foundry/workshop/derived-properties.md · Documentation | Capabilities > Derived properties · copied 2026-12-05 · 65 lines
+  - 17 Configuration · 23 › Derived property types · 37 Performance considerations · 43 Limitations · 47 › Supported widgets · 55 › Link traversal · 59 › Sorting · 63 › Saved states
+- palantir/docs/foundry/workshop/drag-and-drop.md · Documentation | Cross-application interactivity > Drag and drop · copied 2026-12-05 · 85 lines
+  - 15 Workshop drop zones · 19 › Section drop zone · 49 Drag zones · 55 › Object set title drag zone · 65 › Object table cell drag zone · 69 › Object view drag zone · 75 Reordering within widgets
+- palantir/docs/foundry/workshop/embedding-workshop-modules-overview.md · Documentation | Embed modules and widgets > Overview · copied 2026-12-05 · 111 lines
+  - 15 Use cases · 25 › Reuse across many modules · 34 › Reuse within a single module · 41 › Maintainability · 45 › Marketplace customization · 49 › In-place replacement of a Workshop module · 53 Communicating across embedded modules · 61 Limitations · 63 › No module settings inheritance of child modules · 69 › Event passing · 75 › Derived properties with map templates
+  - 81 › Embedded module provenance · 85 › Self-referential embedded modules · 93 › Permission of embedded modules · 97 › Performance · 109 › Mobile mode
+- palantir/docs/foundry/workshop/example-applications.md · Documentation | Workshop > Example applications · copied 2026-12-05 · 75 lines
+  - 11 Workshop Design Hub · 21 › Supported Workshop applications · 32 Access sample modules · 38 Usage recommendations · 42 › Inboxes · 54 › Common operating pictures · 62 Workshop home page
+- palantir/docs/foundry/workshop/functions-use.md · Documentation | Capabilities > Use functions in Workshop · copied 2026-12-05 · 110 lines
+  - 15 Function-backed actions in Workshop · 21 Function-backed variables in Workshop · 104 Metric Card with functions
+- palantir/docs/foundry/workshop/getting-started.md · Documentation | Workshop > Getting started · copied 2026-12-05 · 100 lines
+  - 21 Part I: Initial setup · 28 Part II: Configure your initial view · 40 Part III: Configure filtering · 64 Part IV: Configure a collapsible panel for the Object View · 80 Part V: Enable writeback with Actions · 93 Part VI: Polish your inbox and add headers
+- palantir/docs/foundry/workshop/kiosk-mode.md · Documentation | Settings > Kiosk mode · copied 2026-12-05 · 51 lines
+  - 19 Configure kiosk mode for a Workshop module · 33 Kiosk mode session scope · 46 Limitations
+- palantir/docs/foundry/workshop/loop-layouts.md · Documentation | Embed modules and widgets > Loop layouts · copied 2026-12-05 · 117 lines
+  - 23 Configuration · 27 › Loop over an object set · 43 › Loop over an array · 53 › Paging style · 58 › Display · 65 › Module selection · 89 › Layout settings · 99 › Performance · 105 Share variables · 109 Limitations · 111 › Loop layout paging limit · 115 › Dynamic values
+- palantir/docs/foundry/workshop/marketplace-workshop.md · Documentation | Settings > Add Workshop application to a Marketplace product · copied 2026-12-05 · 67 lines
+  - 13 Supported features · 17 Adding Workshop applications to products · 23 Installation configuration · 29 Packaging error linter · 51 Installation parameters
+- palantir/docs/foundry/workshop/mobile-access.md · Documentation | Mobile > Network access and authentication · copied 2026-12-05 · 69 lines
+  - 20 Ensure network access · 30 › Use an enterprise web browser · 40 › Use a mobile VPN · 48 › Allowlist an IP region · 54 Ensure users can authenticate · 58 › Ensure users have accounts · 65 › Validate the end user authentication flow
+- palantir/docs/foundry/workshop/mobile-app-launcher.md · Documentation | Mobile > Application launcher · copied 2026-12-05 · 28 lines
+- palantir/docs/foundry/workshop/mobile-design.md · Documentation | Mobile > Design best practices · copied 2026-12-05 · 85 lines
+  - 23 Favor scrollable content · 37 Ensure mobile-friendly tap targets · 49 Data entry in drawers · 61 Use subpages for multi-step interactions · 71 Scale your application using the Navigation Bar
+- palantir/docs/foundry/workshop/mobile-getting-started.md · Documentation | Mobile > Getting started · copied 2026-12-05 · 148 lines
+  - 18 Part 1: Initial setup · 40 Part 2: Add filtering · 78 Part 3: Add selected object view · 120 Part 4: View and use module · 142 Next steps
+- palantir/docs/foundry/workshop/mobile-overview.md · Documentation | Mobile > Overview · copied 2026-12-05 · 31 lines
+- palantir/docs/foundry/workshop/module-interface.md · Documentation | Variable types and usage > Module interface · copied 2026-12-05 · 55 lines
+  - 19 Embedded module interface · 25 Open Workshop module event · 31 Create a URL with module interface variables · 51 Carbon navigation
+- palantir/docs/foundry/workshop/object-set-filter-variables.md · Documentation | Variable types and usage > Object set filter variables · copied 2026-12-05 · 81 lines
+  - 13 Create an object set filter variable · 29 Supported starting filters · 37 Filter value extraction · 62 › Apply extracted values to a different property · 73 › Limitations
+- palantir/docs/foundry/workshop/ontology-interfaces.md · Documentation | Concepts > Ontology interfaces · copied 2026-12-05 · 72 lines
+  - 15 Create an interface-based object set · 29 Cast as an interface or object type · 51 Use interface-based object sets in widgets · 66 › Unsupported widgets
+- palantir/docs/foundry/workshop/overview.md · Documentation | Workshop > Overview · copied 2026-12-05 · 38 lines
+  - 32 Cross-application interactivity
+- palantir/docs/foundry/workshop/performance-profiler.md · Documentation | Settings > Performance and compute profiling · copied 2026-12-05 · 69 lines
+  - 13 Performance monitoring · 37 Compute monitoring · 57 Exit profiler mode · 61 Investigate expensive loads and repeated queries
+- palantir/docs/foundry/workshop/read-only-dashboard.md · Documentation | Use cases > Set up a read-only dashboard · copied 2026-12-05 · 51 lines
+  - 15 1. Configure administrative changes · 19 › Configure an Organization · 37 › Configure authentication · 47 Configure Workshop and object data sources
+- palantir/docs/foundry/workshop/redact-mode.md · Documentation | Settings > Redact mode · copied 2026-12-05 · 31 lines
+  - 19 Enable redact mode · 23 What redact mode changes
+- palantir/docs/foundry/workshop/routing.md · Documentation | Settings > Routing · copied 2026-12-05 · 64 lines
+  - 15 Enable routing · 25 Routing for pages · 35 Routing for variables · 51 Limitations · 53 › Unsupported variables types in the URL · 62 › No inheritance of routing configuration from embedded modules
+- palantir/docs/foundry/workshop/scenarios-apply.md · Documentation | Scenarios [Legacy] > Apply scenarios · copied 2026-12-05 · 31 lines
+- palantir/docs/foundry/workshop/scenarios-concepts.md · Documentation | Scenarios [Legacy] > Core concepts · copied 2026-12-05 · 49 lines
+  - 11 Scenarios · 19 Models · 25 Domains · 40 Limitations
+- palantir/docs/foundry/workshop/scenarios-configure-domain.md · Documentation | Scenarios [Legacy] > Configure a domain · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/workshop/scenarios-getting-started.md · Documentation | Scenarios [Legacy] > Getting started · copied 2026-12-05 · 138 lines
+  - 101 Set a different color for each scenario
+- palantir/docs/foundry/workshop/scenarios-load.md · Documentation | Scenarios [Legacy] > Load scenarios · copied 2026-12-05 · 29 lines
+- palantir/docs/foundry/workshop/scenarios-overview.md · Documentation | Scenarios [Legacy] > Overview · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/workshop/scenarios-save.md · Documentation | Scenarios [Legacy] > Save scenarios · copied 2026-12-05 · 151 lines
+  - 19 Object scenario capabilities · 41 Scenario Actions · 45 › Create scenario Action · 75 › Update scenario Action · 93 Configure a Save Scenario button · 119 Saving scenarios as a user · 143 Save scenarios without the editor role
+- palantir/docs/foundry/workshop/sql-query-variables.md · Documentation | Variable types and usage > SQL query variables · copied 2026-12-05 · 220 lines
+  - 17 When to use SQL query variables · 27 Supported variable types · 40 Create a SQL query variable · 46 › Add tables · 78 › Add parameters · 86 › Write and run the query · 92 Result shapes · 96 › Scalar variables · 100 › Array variables · 118 › Struct variables · 178 Generate SQL with AIP · 182 Example: Rank objects with a window function · 197 Example: Return a summary as a struct
+  - 209 Example: Return a ranked list as a struct array
+- palantir/docs/foundry/workshop/state-saving.md · Documentation | Settings > State saving · copied 2026-12-05 · 135 lines
+  - 31 How to enable state saving · 39 › Toggle on state saving · 45 › Configure state saving for variables · 58 › Configure optional settings · 62 Setting a default saved state · 78 Configuration options · 94 Supported variable types and widgets · 119 Limitations · 121 › No inheritance of state saving configuration from embedded modules
+  - 125 › State saving is only available for users with platform access · 129 › Module header visibility required · 133 › State saving does not automatically persist per-user preferences
+- palantir/docs/foundry/workshop/struct-variables.md · Documentation | Variable types and usage > Struct variables · copied 2026-12-05 · 41 lines
+  - 13 Create a struct variable · 21 › Create a struct array variable · 31 Extract a field from a struct · 37 Use structs as function inputs
+- palantir/docs/foundry/workshop/time-series-properties.md · Documentation | Variable types and usage > Time series properties · copied 2026-12-05 · 146 lines
+  - 25 Time series transforms · 31 › Aggregate · 48 › Derivative · 56 › Formula · 62 › Integral · 68 › Time range · 74 › Time shift · 80 Time series summarizers · 110 Time ranges · 130 Baselines
+- palantir/docs/foundry/workshop/translations.md · Documentation | Settings > Translations · copied 2026-12-05 · 58 lines
+  - 19 Translatable content · 34 Translation methods · 38 › Manual translation · 42 › Automatic translation with AIP · 54 Preview translations
+- palantir/docs/foundry/workshop/typography.md · Documentation | Settings > Typography · copied 2026-12-05 · 32 lines
+  - 13 Select a font · 21 Adjust font size · 27 Use a custom typeface
+- palantir/docs/foundry/workshop/unsupported-object-properties.md · Documentation | Variable types and usage > Unsupported object properties · copied 2026-12-05 · 44 lines
+  - 18 Widgets that display unsupported property types · 42 Related concepts
+- palantir/docs/foundry/workshop/usage-metrics.md · Documentation | Settings > Usage metrics · copied 2026-12-05 · 54 lines
+  - 13 Action metrics · 23 Layout view metrics · 31 › Enable layout view tracking · 46 Time period · 52 Embedded modules
+- palantir/docs/foundry/workshop/used-colors.md · Documentation | Settings > Used colors · copied 2026-12-05 · 27 lines
+  - 19 › Saved colors · 25 › Unsaved colors
+- palantir/docs/foundry/workshop/variable-backed-layouts.md · Documentation | Variable types and usage > Variable-backed layouts · copied 2026-12-05 · 93 lines
+  - 20 Variable-backed page selection · 38 Variable-backed section conditional visibility · 52 Variable-backed section collapse state · 66 Variable-backed overlay open state · 80 Variable-backed selected tab
+- palantir/docs/foundry/workshop/variable-folders.md · Documentation | Variable types and usage > Variable folders · copied 2026-12-05 · 51 lines
+  - 13 Create a folder from the Variables panel · 26 Create a folder from a variable · 33 Assign variables to folders · 41 Expand and collapse folders · 49 Delete a folder
+- palantir/docs/foundry/workshop/variable-recompute.md · Documentation | Variable types and usage > Variable recompute behavior · copied 2026-12-05 · 58 lines
+  - 13 Choose a recompute behavior · 25 › Trigger a recompute · 31 Supported variable definition types · 42 Loading and data refresh · 52 Known limitations
+- palantir/docs/foundry/workshop/variable-transformations.md · Documentation | Variable types and usage > Variable transformations · copied 2026-12-05 · 135 lines
+  - 13 Execution context · 17 Transformation types · 19 › General operations · 33 › Object set transforms · 41 › Math operations · 55 › Date/time math · 63 › Date comparisons · 71 › Time comparisons · 79 › Numeric comparisons · 88 › String comparison · 97 › Boolean comparisons · 104 › Geospatial · 111 › Array operations · 119 › Array checks · 129 › Struct transforms · 133 › Loading state
+- palantir/docs/foundry/workshop/versions.md · Documentation | Concepts > Publishing and versioning · copied 2026-12-05 · 58 lines
+  - 17 Version history and settings · 43 Viewing changes between versions · 52 Branching and rebasing
+- palantir/docs/foundry/workshop/widget-display-optimization.md · Documentation | Settings > Widget display optimization · copied 2026-12-05 · 102 lines
+  - 19 When to adjust display behavior · 23 › Keep a custom widget alive across tab switches · 29 › Preload a widget in a hidden overlay or tab · 35 › Preserve scroll position and form state · 41 › Optimize a long scrolling page · 47 › Virtualize a long scrolling page · 53 Configuration options · 57 › Mount behavior · 65 › Unmount behavior · 75 Configure widget display behavior
+  - 85 Performance considerations · 95 Limitations
+- palantir/docs/foundry/workshop/widgets-app-pairing.md · Documentation | Cross-application interactivity > App pairing · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/workshop/workshop-cross-app-interactivity.md · Documentation | Cross-application interactivity > Overview · copied 2026-12-05 · 17 lines

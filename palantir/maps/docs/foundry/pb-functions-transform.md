@@ -1,0 +1,184 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/pb-functions-transform
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/pb-functions-transform/aggregateOnConditionV1.md · Documentation | Pipeline Builder Transforms > Aggregate on condition · copied 2026-12-05 · 131 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Edge case · 53 › Example 2: Edge case · 80 › Example 3: Edge case · 107 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-transform/aggregateOverWindowV2.md · Documentation | Pipeline Builder Transforms > Aggregate over window · copied 2026-12-05 · 24 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/aggregateV1.md · Documentation | Pipeline Builder Transforms > Aggregate · copied 2026-12-05 · 52 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/applyExpressionV1.md · Documentation | Pipeline Builder Transforms > Apply expression · copied 2026-12-05 · 45 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/applyOverWindowV1.md · Documentation | Pipeline Builder Transforms > Apply over window · copied 2026-12-05 · 22 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/arrayToColumnsV1.md · Documentation | Pipeline Builder Transforms > Array elements to columns · copied 2026-12-05 · 137 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 47 › Example 2: Base case · 71 › Example 3: Base case · 93 › Example 4: Base case · 115 › Example 5: Null case
+- palantir/docs/foundry/pb-functions-transform/assignTimestampsAndWatermarksV1.md · Documentation | Pipeline Builder Transforms > Assign timestamps and watermarks · copied 2026-12-05 · 79 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 55 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-transform/coalesceV1.md · Documentation | Pipeline Builder Transforms > Coalesce data · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/complexAntiJoinV1.md · Documentation | Pipeline Builder Transforms > Anti join · copied 2026-12-05 · 195 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 66 › Example 2: Base case · 113 › Example 3: Base case · 157 › Example 4: Base case
+- palantir/docs/foundry/pb-functions-transform/complexCrossJoinV1.md · Documentation | Pipeline Builder Transforms > Cross join · copied 2026-12-05 · 121 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 75 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/complexInnerJoinV1.md · Documentation | Pipeline Builder Transforms > Inner join · copied 2026-12-05 · 218 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 75 › Example 2: Base case · 130 › Example 3: Base case · 173 › Example 4: Base case
+- palantir/docs/foundry/pb-functions-transform/complexKnnJoinV1.md · Documentation | Pipeline Builder Transforms > KNN join · copied 2026-12-05 · 217 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 77 › Example 2: Base case · 124 › Example 3: Base case · 172 › Example 4: Base case
+- palantir/docs/foundry/pb-functions-transform/complexLeftJoinV1.md · Documentation | Pipeline Builder Transforms > Left join · copied 2026-12-05 · 263 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 76 › Example 2: Base case · 131 › Example 3: Base case · 169 › Example 4: Base case · 217 › Example 5: Base case
+- palantir/docs/foundry/pb-functions-transform/complexOuterJoinV1.md · Documentation | Pipeline Builder Transforms > Outer join · copied 2026-12-05 · 233 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 77 › Example 2: Base case · 133 › Example 3: Base case · 184 › Example 4: Base case
+- palantir/docs/foundry/pb-functions-transform/complexSemiJoinV1.md · Documentation | Pipeline Builder Transforms > Semi join · copied 2026-12-05 · 197 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 71 › Example 2: Base case · 113 › Example 3: Base case · 154 › Example 4: Base case
+- palantir/docs/foundry/pb-functions-transform/computeExpressionIfAbsentV1.md · Documentation | Pipeline Builder Transforms > Compute if expression absent · copied 2026-12-05 · 25 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/dateDistributionV1.md · Documentation | Pipeline Builder Transforms > Date distribution · copied 2026-12-05 · 23 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/dropDuplicatesV1.md · Documentation | Pipeline Builder Transforms > Drop duplicates · copied 2026-12-05 · 78 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case · 52 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/dropV1.md · Documentation | Pipeline Builder Transforms > Drop columns · copied 2026-12-05 · 43 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/emptyFileV1.md · Documentation | Pipeline Builder Transforms > Empty file · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/emptyMediaSetFileV1.md · Documentation | Pipeline Builder Transforms > Empty media set file · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/emptyTableV1.md · Documentation | Pipeline Builder Transforms > Empty table · copied 2026-12-05 · 38 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/extractEmailDataAsRowsV1.md · Documentation | Pipeline Builder Transforms > Extract rows from a dataset of email files · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/extractFileMetadataAsRowsV1.md · Documentation | Pipeline Builder Transforms > Extract file metadata from dataset as rows · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/filterFilesV1.md · Documentation | Pipeline Builder Transforms > Filter files · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/filterV1.md · Documentation | Pipeline Builder Transforms > Filter · copied 2026-12-05 · 70 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case · 48 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/firstUnionByNameV1.md · Documentation | Pipeline Builder Transforms > First union by name · copied 2026-12-05 · 215 lines
+  - 17 Declared arguments · 21 Examples · 23 › Example 1: Base case · 60 › Example 2: Base case · 108 › Example 3: Base case · 139 › Example 4: Null case · 168 › Example 5: Edge case · 193 › Example 6: Edge case
+- palantir/docs/foundry/pb-functions-transform/flattenStructV2.md · Documentation | Pipeline Builder Transforms > Flatten struct · copied 2026-12-05 · 105 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 53 › Example 2: Base case · 79 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-transform/fpGrowthV1.md · Documentation | Pipeline Builder Transforms > Frequent pattern growth · copied 2026-12-05 · 132 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 50 › Example 2: Null case · 71 › Example 3: Null case · 101 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-transform/frontendOuterCachingJoinV3.md · Documentation | Pipeline Builder Transforms > Outer caching join · copied 2026-12-05 · 27 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/geoDistanceInnerJoinV1.md · Documentation | Pipeline Builder Transforms > Geo distance inner join · copied 2026-12-05 · 254 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 69 › Example 2: Base case · 106 › Example 3: Base case · 143 › Example 4: Base case · 180 › Example 5: Base case · 217 › Example 6: Null case
+- palantir/docs/foundry/pb-functions-transform/geoDistanceLeftJoinV1.md · Documentation | Pipeline Builder Transforms > Geo distance left join · copied 2026-12-05 · 230 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 68 › Example 2: Base case · 117 › Example 3: Base case · 155 › Example 4: Base case · 193 › Example 5: Null case
+- palantir/docs/foundry/pb-functions-transform/geoIntersectionAntiJoinV1.md · Documentation | Pipeline Builder Transforms > Geo intersection left anti join · copied 2026-12-05 · 427 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 65 › Example 2: Base case · 99 › Example 3: Base case · 133 › Example 4: Base case · 166 › Example 5: Base case · 204 › Example 6: Base case · 246 › Example 7: Base case · 285 › Example 8: Base case · 322 › Example 9: Base case · 356 › Example 10: Null case · 395 › Example 11: Null case
+- palantir/docs/foundry/pb-functions-transform/geoIntersectionInnerJoinV1.md · Documentation | Pipeline Builder Transforms > Geo intersection inner join · copied 2026-12-05 · 445 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 74 › Example 2: Base case · 108 › Example 3: Base case · 141 › Example 4: Base case · 174 › Example 5: Null case · 211 › Example 6: Null case · 245 › Example 7: Edge case · 278 › Example 8: Edge case · 311 › Example 9: Edge case · 345 › Example 10: Edge case · 379 › Example 11: Edge case · 413 › Example 12: Edge case
+- palantir/docs/foundry/pb-functions-transform/geoIntersectionJoinV1.md · Documentation | Pipeline Builder Transforms > Geometry intersection join · copied 2026-12-05 · 316 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 68 › Example 2: Base case · 99 › Example 3: Null case · 133 › Example 4: Null case · 164 › Example 5: Edge case · 194 › Example 6: Edge case · 225 › Example 7: Edge case · 256 › Example 8: Edge case · 287 › Example 9: Edge case
+- palantir/docs/foundry/pb-functions-transform/geoIntersectionLeftJoinV1.md · Documentation | Pipeline Builder Transforms > Geo intersection left join · copied 2026-12-05 · 219 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 76 › Example 2: Base case · 111 › Example 3: Base case · 147 › Example 4: Base case · 186 › Example 5: Null case
+- palantir/docs/foundry/pb-functions-transform/geoKnnInnerJoinV1.md · Documentation | Pipeline Builder Transforms > Geometry knn inner join · copied 2026-12-05 · 452 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 68 › Example 2: Base case · 100 › Example 3: Base case · 141 › Example 4: Base case · 182 › Example 5: Base case · 217 › Example 6: Base case · 251 › Example 7: Base case · 290 › Example 8: Base case · 328 › Example 9: Base case · 367 › Example 10: Base case · 406 › Example 11: Base case
+- palantir/docs/foundry/pb-functions-transform/geoKnnLeftJoinV1.md · Documentation | Pipeline Builder Transforms > Geometry knn left join · copied 2026-12-05 · 455 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 68 › Example 2: Base case · 100 › Example 3: Base case · 141 › Example 4: Base case · 182 › Example 5: Base case · 217 › Example 6: Base case · 253 › Example 7: Base case · 292 › Example 8: Base case · 331 › Example 9: Base case · 370 › Example 10: Base case · 409 › Example 11: Base case
+- palantir/docs/foundry/pb-functions-transform/geoPointToPoint3dDistanceInnerJoinV1.md · Documentation | Pipeline Builder Transforms > GeoPoint-to-GeoPoint 3d distance inner join · copied 2026-12-05 · 270 lines
+  - 17 Declared arguments · 29 Examples · 31 › Example 1: Base case · 75 › Example 2: Base case · 118 › Example 3: Base case · 156 › Example 4: Base case · 193 › Example 5: Base case · 230 › Example 6: Null case
+- palantir/docs/foundry/pb-functions-transform/getManyStructFieldsV1.md · Documentation | Pipeline Builder Transforms > Extract many struct fields · copied 2026-12-05 · 47 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/heartbeatDetectionV2.md · Documentation | Pipeline Builder Transforms > Heartbeat detection · copied 2026-12-05 · 84 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 55 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/joinV2.md · Documentation | Pipeline Builder Transforms > Join · copied 2026-12-05 · 22 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/keepDuplicatesV1.md · Documentation | Pipeline Builder Transforms > Keeps duplicates · copied 2026-12-05 · 109 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case · 54 › Example 2: Base case · 83 › Example 3: Null case
+- palantir/docs/foundry/pb-functions-transform/keyByV3.md · Documentation | Pipeline Builder Transforms > Key by · copied 2026-12-05 · 23 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/kmeansV1.md · Documentation | Pipeline Builder Transforms > K-means clustering · copied 2026-12-05 · 114 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 57 › Example 2: Null case · 88 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-transform/leftLookupJoinV2.md · Documentation | Pipeline Builder Transforms > Left lookup join · copied 2026-12-05 · 178 lines
+  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case · 78 › Example 2: Base case · 127 › Example 3: Base case
+- palantir/docs/foundry/pb-functions-transform/loadMediaReferencesV1.md · Documentation | Pipeline Builder Transforms > Get media references (datasets) · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/loadMediaSetReferencesV2.md · Documentation | Pipeline Builder Transforms > Convert media set to table rows · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/manuallyEnteredTableV1.md · Documentation | Pipeline Builder Transforms > Manually entered table · copied 2026-12-05 · 41 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/mappingJoinV1.md · Documentation | Pipeline Builder Transforms > Mapping join · copied 2026-12-05 · 69 lines
+  - 17 Declared arguments · 29 Examples · 31 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/narrowUnionByNameV1.md · Documentation | Pipeline Builder Transforms > Narrow union by name · copied 2026-12-05 · 58 lines
+  - 17 Declared arguments · 21 Examples · 23 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/newOperatorChainV1.md · Documentation | Pipeline Builder Transforms > New operator chain · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/normalizeColumnNamesV1.md · Documentation | Pipeline Builder Transforms > Normalize column names · copied 2026-12-05 · 95 lines
+  - 19 Declared arguments · 24 Examples · 26 › Example 1: Base case · 51 › Example 2: Base case · 76 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-transform/numericDistributionV2.md · Documentation | Pipeline Builder Transforms > Numeric distribution · copied 2026-12-05 · 141 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 57 › Example 2: Base case · 86 › Example 3: Edge case · 114 › Example 4: Edge case
+- palantir/docs/foundry/pb-functions-transform/outerCachingJoinV3.md · Documentation | Pipeline Builder Transforms > Outer caching join · copied 2026-12-05 · 24 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseCsvV1.md · Documentation | Pipeline Builder Transforms > Extract rows from a CSV file · copied 2026-12-05 · 27 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseExcelV2.md · Documentation | Pipeline Builder Transforms > Extract rows from an Excel file · copied 2026-12-05 · 39 lines
+  - 21 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseGeoJsonV1.md · Documentation | Pipeline Builder Transforms > Extract rows from a GeoJSON file · copied 2026-12-05 · 24 lines
+  - 19 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseJsonV1.md · Documentation | Pipeline Builder Transforms > Extract rows from a JSON file · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseKmlFilesV1.md · Documentation | Pipeline Builder Transforms > Parse KML files into geometry lists · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseShapefileV1.md · Documentation | Pipeline Builder Transforms > Extract rows from shapefile · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/parseTextFileV1.md · Documentation | Pipeline Builder Transforms > Extract rows from a dataset of text files · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/pivotV1.md · Documentation | Pipeline Builder Transforms > Pivot · copied 2026-12-05 · 90 lines
+  - 17 Declared arguments · 28 Examples · 30 › Example 1: Base case · 61 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/projectOnConditionV1.md · Documentation | Pipeline Builder Transforms > Apply to multiple columns · copied 2026-12-05 · 181 lines
+  - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 53 › Example 2: Edge case · 79 › Example 3: Edge case · 105 › Example 4: Edge case · 131 › Example 5: Edge case · 157 › Example 6: Edge case
+- palantir/docs/foundry/pb-functions-transform/projectV1.md · Documentation | Pipeline Builder Transforms > Apply multiple expressions · copied 2026-12-05 · 69 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 49 › Example 2: Edge case
+- palantir/docs/foundry/pb-functions-transform/rangeV1.md · Documentation | Pipeline Builder Transforms > Range · copied 2026-12-05 · 43 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/renameColumnsV1.md · Documentation | Pipeline Builder Transforms > Rename columns · copied 2026-12-05 · 47 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/repartitionV1.md · Documentation | Pipeline Builder Transforms > Repartition data · copied 2026-12-05 · 22 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/rollUpV1.md · Documentation | Pipeline Builder Transforms > Rollup · copied 2026-12-05 · 224 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 60 › Example 2: Base case · 99 › Example 3: Base case · 134 › Example 4: Null case · 173 › Example 5: Edge case · 206 › Example 6: Edge case
+- palantir/docs/foundry/pb-functions-transform/rowSizeV1.md · Documentation | Pipeline Builder Transforms > Row size · copied 2026-12-05 · 43 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/selectV1.md · Documentation | Pipeline Builder Transforms > Select columns · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/sortV2.md · Documentation | Pipeline Builder Transforms > Sort · copied 2026-12-05 · 74 lines
+  - 17 Declared arguments · 22 Examples · 24 › Example 1: Base case · 49 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/splitOnConditionV1.md · Documentation | Pipeline Builder Transforms > Split on condition · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/textBlockV1.md · Documentation | Pipeline Builder Transforms > Text block · copied 2026-12-05 · 20 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/timeBoundedDropDuplicatesV3.md · Documentation | Pipeline Builder Transforms > Time bounded drop duplicates · copied 2026-12-05 · 86 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 58 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/timeBoundedDropOutOfOrderTransformV1.md · Documentation | Pipeline Builder Transforms > Time bounded drop out of order · copied 2026-12-05 · 23 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/timeBoundedEventTimeSortV1.md · Documentation | Pipeline Builder Transforms > Time bounded event time sort · copied 2026-12-05 · 22 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/topRowV2.md · Documentation | Pipeline Builder Transforms > Top rows · copied 2026-12-05 · 133 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 55 › Example 2: Base case · 84 › Example 3: Base case · 112 › Example 4: Base case
+- palantir/docs/foundry/pb-functions-transform/ungzipFilesV1.md · Documentation | Pipeline Builder Transforms > Decompress gzip files · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/unionByNameV1.md · Documentation | Pipeline Builder Transforms > Union by name · copied 2026-12-05 · 58 lines
+  - 17 Declared arguments · 21 Examples · 23 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/unionFilesV1.md · Documentation | Pipeline Builder Transforms > Union files · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/unpivotV1.md · Documentation | Pipeline Builder Transforms > Unpivot · copied 2026-12-05 · 80 lines
+  - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 55 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/untarFilesV1.md · Documentation | Pipeline Builder Transforms > Decompress tar files · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/unzipFilesV1.md · Documentation | Pipeline Builder Transforms > Unzip files · copied 2026-12-05 · 19 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/uppercaseColumnNamesV1.md · Documentation | Pipeline Builder Transforms > Uppercase column names · copied 2026-12-05 · 67 lines
+  - 17 Declared arguments · 21 Examples · 23 › Example 1: Base case · 47 › Example 2: Base case
+- palantir/docs/foundry/pb-functions-transform/wideUnionByNameV1.md · Documentation | Pipeline Builder Transforms > Wide union by name · copied 2026-12-05 · 58 lines
+  - 17 Declared arguments · 21 Examples · 23 › Example 1: Base case
+- palantir/docs/foundry/pb-functions-transform/windowV1.md · Documentation | Pipeline Builder Transforms > Window · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/windowedProjectV1.md · Documentation | Pipeline Builder Transforms > Project over window · copied 2026-12-05 · 21 lines
+  - 17 Declared arguments
+- palantir/docs/foundry/pb-functions-transform/xmlTagExtractV1.md · Documentation | Pipeline Builder Transforms > Extract rows from an XML file · copied 2026-12-05 · 24 lines
+  - 17 Declared arguments

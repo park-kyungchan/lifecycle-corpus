@@ -1,0 +1,91 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/time-series
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/time-series/advanced-setup.md · Documentation | Time series setup > Advanced setup · copied 2026-12-05 · 187 lines
+  - 25 1. Create and optimize the time series input data · 31 › Dataset time series · 132 › Streaming time series · 165 2. Set up a time series sync · 179 3. Create the time series object type backing dataset · 185 4. Set up the time series object type
+- palantir/docs/foundry/time-series/alerting-additional-configurations.md · Documentation | Time series alerting > Additional configurations · copied 2026-12-05 · 86 lines
+  - 18 Job-level configurations · 22 › Batch job configuration · 46 › Streaming job configuration · 76 Monitor-level configurations · 80 › Streaming monitor configuration
+- palantir/docs/foundry/time-series/alerting-common-questions.md · Documentation | Time series alerting > FAQ · copied 2026-12-05 · 118 lines
+  - 11 Does the automation check the entire time series every time, or only new data? · 15 Is there a way to force an automation to check the entire time series if the job it maps to has already run? · 19 How often will my automation run? · 28 What is the difference between time series alerting automations and [time series Foundry Rules](/docs/foundry/foundry-rules/timeseries-concepts/)?
+  - 32 Which Quiver cards are supported in time series alerting logic? · 60 Why did I receive an error about needing a single root object type? · 68 Can I apply the same time series alerting template to different objects? · 72 Can I use time series backed by streams? · 76 What happens to an alert that is ongoing when the logic runs? · 80 What happens to historical alerts when the logic changes?
+  - 84 What happens to ongoing alerts when the logic changes? · 88 Can I modify the configuration of my evaluation job? · 92 Why is my streaming alerting job not emitting events? · 96 › Out-of-order points · 100 › Duplicate timestamps · 104 › Upstream ingestion issues · 108 › Monitoring job health and evaluation status · 112 How can I reduce costs for streaming alerting jobs?
+- palantir/docs/foundry/time-series/alerting-overview.md · Documentation | Time series alerting > Overview · copied 2026-12-05 · 84 lines
+  - 15 Alerting types · 19 › Batch alerting · 31 › Streaming alerting · 41 Monitoring and observability · 49 Requirements · 53 › Time series object types · 57 › Logic requirements · 73 › Automation · 78 › Permission requirements · 82 Considerations
+- palantir/docs/foundry/time-series/alerting-setup.md · Documentation | Time series alerting > Set up a time series alerting automation · copied 2026-12-05 · 145 lines
+  - 13 1. Create a new time series condition in Automate · 23 › Select time series alert output type · 36 2. Select time series alert object type · 59 3. Select a root object type · 71 4. Select time series properties as inputs · 83 5. Apply time series transforms (optional) · 91 6. Apply a time series search · 110 7. Modify the automation scope (optional)
+  - 118 8. Save the time series search logic as an automation · 126 9. Modify evaluation frequency as desired · 139 10. Modify remaining fields as desired · 143 11. Create your automation
+- palantir/docs/foundry/time-series/compute-usage.md · Documentation | Time series > Compute usage · copied 2026-12-05 · 160 lines
+  - 20 How compute is measured · 39 Investigate time series query usage · 49 Understand drivers of usage · 63 Manage usage with time series · 72 Calculate usage · 91 Examples of query complexity
+- palantir/docs/foundry/time-series/create-or-select-ts-ot.md · Documentation | Time series setup > Create or select a time series object type · copied 2026-12-05 · 95 lines
+  - 17 Prepare time series object type backing dataset · 30 › Multiple datasets (manual creation of new series ID columns) · 44 › Single dataset or large number of series · 68 › Multiple datasets for a single measurement type · 89 Create a new time series object type
+- palantir/docs/foundry/time-series/create-sensor-ot.md · Documentation | Time series setup > Sensor object type setup · copied 2026-12-05 · 95 lines
+  - 15 Prerequisites: Time series object type backing dataset · 29 Set up sensor object type · 39 Sensor object type configuration options · 70 Migrate from Measures
+- palantir/docs/foundry/time-series/derived-series-common-questions.md · Documentation | Derived series > FAQ · copied 2026-12-05 · 73 lines
+  - 11 Which Quiver cards are supported in derived series logic? · 37 Why did I receive an error for multiple root objects? · 43 Can I apply the same derived series template to different objects? · 47 What is the difference between the codex template RID and the derived series RID in the URL? · 51 How can I reference a specific version of derived series logic in a TSP?
+  - 59 If my input series changes, does the derived series update accordingly? · 63 Can I use my derived series as an input to another derived series? · 67 When I update the logic of a derived series, will applications that consume that derived series also update accordingly? · 71 Can a TSP contain both derived series and non-derived time series?
+- palantir/docs/foundry/time-series/derived-series-create.md · Documentation | Derived series > Create derived series · copied 2026-12-05 · 131 lines
+  - 15 1. Select derived series type · 31 2. Add time series data · 49 3. Apply transforms · 61 4. Select output · 67 5. Save · 71 6. Configure Ontology saving options · 99 7. Select a resource location · 105 8. Review
+- palantir/docs/foundry/time-series/derived-series-overview.md · Documentation | Derived series > Overview · copied 2026-12-05 · 108 lines
+  - 19 Derived series types · 23 › Templated derived series · 27 › Single derived series · 31 Requirements · 35 › Time series object types · 39 › Logic requirements · 57 › Permission requirements · 61 Automatic saving requirements · 65 › Sensor object type requirements for automatic Ontology saving · 72 › Action type requirements for automatic Ontology saving · 104 › Permission requirements
+- palantir/docs/foundry/time-series/derived-series-permissions.md · Documentation | Derived series > Derived series permissions · copied 2026-12-05 · 37 lines
+  - 17 Create and update the derived series resource · 21 View time series properties containing derived series · 25 Manage Ontology saving of the derived series · 29 › Automatic Ontology saving · 35 › Manual Ontology saving
+- palantir/docs/foundry/time-series/derived-series-widget.md · Documentation | Derived series > Embed in a Workshop module · copied 2026-12-05 · 99 lines
+  - 17 Widget configuration · 21 Restrictions · 25 Construct the widget · 31 › Ontology options · 49 › Resource options · 79 › Display and formatting
+- palantir/docs/foundry/time-series/faqs.md · Documentation | Time series > FAQ · copied 2026-12-05 · 72 lines
+  - 11 How do I set up a unit and interpolation for a time series property (TSP)? · 15 What are Measures? When should they be used? · 22 Can I set up time series using Code Repositories? · 26 Is time series data indexed? · 34 What is the time series projection? · 38 Why is my time series failing to load? · 47 Why is my time series taking a long time to load?
+  - 65 Why is my time series missing data?
+- palantir/docs/foundry/time-series/foundryts.md · Documentation | Using time series > Work with time series in FoundryTS · copied 2026-12-05 · 141 lines
+  - 19 Get started in Code Repositories · 33 › Import resources · 46 Get started in Code Workbook · 56 › Set up workbook inputs · 66 Example: Stock data
+- palantir/docs/foundry/time-series/function-backed-time-series-getting-started.md · Documentation | Function-backed time series > Getting started · copied 2026-12-05 · 76 lines
+  - 13 Prerequisites · 20 Set up a function-backed time series in Quiver
+- palantir/docs/foundry/time-series/function-backed-time-series-overview.md · Documentation | Function-backed time series > Overview · copied 2026-12-05 · 66 lines
+  - 13 Capabilities · 25 How it works · 31 Example use cases · 37 Example: Use Prophet for forecasting
+- palantir/docs/foundry/time-series/geospatial-time-series-ontology.md · Documentation | Geospatial time series use case > Create geospatial time series objects with Ontology Manager · copied 2026-12-05 · 50 lines
+  - 15 Part I: Create a `Ship` object type in Ontology Manager · 29 Part II: Configure the time series properties on the `Ship` object type · 44 Part III: Ensure each time series property represents a geospatial feature
+- palantir/docs/foundry/time-series/geospatial-time-series-pipeline.md · Documentation | Geospatial time series use case > Create geospatial time series properties with Pipeline Builder · copied 2026-12-05 · 153 lines
+  - 73 Part I: Transform time series data · 77 › 1. Unpivot latitude and longitude columns · 83 › 2. Create a `series_id` column using the Concatenate strings transform · 89 › 3. Create the object backing dataset · 129 › 4. Drop `ship_id` and `series_name` before casting `series_value` to `Double` · 139 Part II: Create the time series sync
+- palantir/docs/foundry/time-series/geospatial-time-series-use-case-map.md · Documentation | Geospatial time series use case > Visualize geospatial time series objects on a map · copied 2026-12-05 · 38 lines
+  - 13 Part I: Add `Ship` objects to a new map · 28 Part II: Add an object's time series properties to the map's timeline
+- palantir/docs/foundry/time-series/geospatial-time-series-use-case.md · Documentation | Geospatial time series use case > Overview · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/time-series/interpolation-overview.md · Documentation | Time series setup > Time series interpolation · copied 2026-12-05 · 68 lines
+  - 13 What is interpolation? · 17 Types of interpolation · 34 Specifying interpolation · 38 The role of interpolation in time series calculations
+- palantir/docs/foundry/time-series/manage-derived-series.md · Documentation | Derived series > Manage derived series · copied 2026-12-05 · 68 lines
+  - 15 Overview · 23 Logic · 33 Ontology · 41 › Ontology status · 64 › Delete from Ontology
+- palantir/docs/foundry/time-series/manual-ontology-saving.md · Documentation | Derived series > Manually save derived series to the Ontology · copied 2026-12-05 · 75 lines
+  - 19 1. Access the codex template RID · 29 2. Bind derived series to an object type in the Ontology · 53 › Option 1: Bind to a root object type · 61 › Option 2: Bind to a sensor object type · 69 Derived series property data sources
+- palantir/docs/foundry/time-series/sensor-object-end-to-end-ontology.md · Documentation | Sensor object types use case > Create sensor object types with Ontology Manager · copied 2026-12-05 · 75 lines
+  - 13 Part I: Create the sensor object type · 36 Part II: Configure the time series property for the sensor object type · 46 Part III: Link the sensor object type to a root object type · 59 Part IV: Configure the sensor object type
+- palantir/docs/foundry/time-series/sensor-object-end-to-end-operational.md · Documentation | Sensor object types use case > Use sensor object type time series data in Workshop and Quiver · copied 2026-12-05 · 191 lines
+  - 17 Part I: Set up initial widgets in a Workshop module · 21 › Filter flights by route ID · 33 › Configure Object Table widgets to select flights for comparison · 47 Part II: Add sensor object type time series data from a root object type · 49 › Create sensor name selector · 61 › Create flight ID variables · 73 Part III: Create a Quiver dashboard
+  - 79 › 1. Create a Quiver analysis using the `Flight Sensor` object type · 154 › 2. Configure the new dashboard · 182 Part IV: Embed your dashboard in Workshop
+- palantir/docs/foundry/time-series/sensor-object-end-to-end-pipeline.md · Documentation | Sensor object types use case > Create sensor object type data in Pipeline Builder · copied 2026-12-05 · 191 lines
+  - 25 Part I: Enrich sensor reading data · 29 › 1. Apply transforms to reformat sensor readings · 69 › 2. Add units to the dataset · 100 Part II: Create a sensor object type backing dataset · 104 › 1. Drop duplicates to create one row per sensor · 117 › 2. Hash the series ID to create a primary key · 130 › 3. Concatenate strings to create title properties for objects
+  - 143 › 4. Drop unnecessary columns · 158 › 5. Add a dataset output to back sensor object type · 162 Part III: Create the sensor object type time series sync · 164 › 1. Transform the sensor readings to a time series sync format · 177 › 2. Configure the time series sync · 189 › 3. Use a time series sync to add properties to sensor object types
+- palantir/docs/foundry/time-series/sensor-object-end-to-end.md · Documentation | Sensor object types use case > Overview · copied 2026-12-05 · 29 lines
+- palantir/docs/foundry/time-series/time-series-concepts-glossary.md · Documentation | Time series > Concepts glossary · copied 2026-12-05 · 72 lines
+  - 13 Time series · 17 Time series object type · 21 Time series object type backing dataset · 32 Series ID · 36 Time series property (TSP) · 40 Time series sync · 54 Qualified series ID · 58 Sensor object type · 62 Derived series · 66 Bound object type · 70 Codex template
+- palantir/docs/foundry/time-series/time-series-in-functions.md · Documentation | Using time series > Use time series in Functions · copied 2026-12-05 · 226 lines
+  - 13 Initial set up · 21 Working with time series in Functions · 25 › Python functions · 105 › TypeScript functions · 182 › TypeScript V2 functions · 186 Loading time series points
+- palantir/docs/foundry/time-series/time-series-overview.md · Documentation | Time series > Overview · copied 2026-12-05 · 75 lines
+  - 13 What is time series data? · 25 Process overview · 33 Store time series in the Ontology · 59 › Sensor object types
+- palantir/docs/foundry/time-series/time-series-permissions.md · Documentation | Time series setup > Time series permissions · copied 2026-12-05 · 59 lines
+  - 13 Time series property permissions · 19 › Object permissions · 23 › Time series property backing data source permissions · 31 Granular time series property permissions · 39 › Time series sync markings · 55 › Restricted view object type data source
+- palantir/docs/foundry/time-series/time-series-properties-use-case-ontology.md · Documentation | Time series property use case > Add time series properties to objects with Ontology Manager · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/time-series/time-series-properties-use-case-operational.md · Documentation | Time series property use case > Use time series properties on objects in a Workshop module and Quiver analysis · copied 2026-12-05 · 155 lines
+  - 13 Select objects in Workshop · 17 › Part I: Add the Filter List widget · 28 › Part II: Add the Object Table widget · 49 TSPs in Workshop · 55 › Part I: Add a Chart XY widget · 70 › Part II. Add a metric card next to the Chart XY widget · 82 TSPs in Quiver · 92 › Part I: Set up a time series comparison in a Quiver analysis · 137 › Part II: Set up Quiver dashboard
+  - 147 › Part IV: Embed your dashboard in Workshop
+- palantir/docs/foundry/time-series/time-series-properties-use-case-pipeline.md · Documentation | Time series property use case > Create time series properties with Pipeline Builder · copied 2026-12-05 · 253 lines
+  - 28 Part I: Generate time series data · 32 › 1. Apply transforms to `Carrier` and `Route` object types · 100 › 2. Add a transform to aggregate and generate data for origin and destination airports · 122 › 3. Create a join to combine destination and origin airports · 138 › 4. Apply transforms to format data for a time series sync · 216 › 5. Union the time series properties into a backing dataset
+  - 232 Part II: Create the time series sync · 234 › 1. Remove null values · 240 › 2. Configure the time series sync · 251 › 3. Use a time series sync to add properties to object types
+- palantir/docs/foundry/time-series/time-series-properties-use-case.md · Documentation | Time series property use case > Overview · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/time-series/time-series-properties.md · Documentation | Time series setup > Time series properties · copied 2026-12-05 · 76 lines
+  - 19 Time series property setup · 54 Time series formatting · 66 Default time series property
+- palantir/docs/foundry/time-series/time-series-setup.md · Documentation | Time series setup > Set up a time series · copied 2026-12-05 · 66 lines
+  - 19 Get started · 31 Setup checkpoints
+- palantir/docs/foundry/time-series/time-series-syncs.md · Documentation | Time series setup > Time series syncs · copied 2026-12-05 · 121 lines
+  - 29 Create a time series sync · 31 › Create using Time Series Catalog · 45 › Create using Pipeline Builder · 61 Manage a time series sync · 75 › Time series sync advanced settings
+- palantir/docs/foundry/time-series/time-series-time-series-catalog.md · Documentation | Time series > Time Series Catalog · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/time-series/time-series-usage.md · Documentation | Using time series > Use time series in Foundry · copied 2026-12-05 · 39 lines

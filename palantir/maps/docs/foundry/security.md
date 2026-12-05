@@ -1,0 +1,97 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/security
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/security/access-control-propagation.md · Documentation | Concepts > Access control propagation · copied 2026-12-05 · 99 lines
+  - 17 Mandatory controls · 33 Discretionary controls · 46 › Where discretionary controls stop · 60 Choosing a control · 70 Frequently asked questions · 74 › Do read-only restricted views protect data after it has been read? · 78 › Can I remove a marking if a granular policy is already in place? · 82 › Does respecting Foundry's security model guarantee policy enforcement downstream?
+  - 86 › Are projects a security boundary? · 90 See also
+- palantir/docs/foundry/security/audit-explorer-log-details.md · Documentation | Security auditing > View audit log details · copied 2026-12-05 · 130 lines
+  - 17 Open log details · 25 Overview tab · 29 › Summary card · 42 › Request and result cards · 48 › Remaining columns · 54 Advanced tab · 74 Session tab · 78 Event summaries · 82 › Action log · 93 › Ontology search and load · 103 › Function execution · 107 › Audit log searches · 122 › Group membership change · 126 Name resolution and raw values
+- palantir/docs/foundry/security/audit-explorer-overview.md · Documentation | Security auditing > Audit Explorer [Beta] · copied 2026-12-05 · 121 lines
+  - 23 How Audit Explorer works · 33 Key features · 41 Access Audit Explorer · 51 Searches are logged · 79 Best practices and limitations · 83 › Keep searches narrow · 92 › Time zones · 100 › Counts include duplicate rows · 104 › Limits · 118 Next steps
+- palantir/docs/foundry/security/audit-explorer-review-results.md · Documentation | Security auditing > Review audit log results · copied 2026-12-05 · 119 lines
+  - 17 Charts · 21 › Log frequency · 31 › Event types · 39 Logs table · 53 Preview column · 64 Configure columns panel · 76 Column options · 89 Cell actions · 93 › Value actions · 110 › Time actions · 117 Log details
+- palantir/docs/foundry/security/audit-explorer-search.md · Documentation | Security auditing > Search and filter audit logs · copied 2026-12-05 · 173 lines
+  - 17 The sidebar · 30 Add a filter · 42 › Operators by field type · 58 › Value suggestions · 70 Edit or remove filters · 83 Combine filters · 87 Filter by event type · 98 Filter by Ontology resources · 113 Search with free text · 127 Set the time range · 140 Refine a search from results · 150 Use search tabs · 159 Share a search · 171 Reuse recent searches
+- palantir/docs/foundry/security/audit-explorer-sessions.md · Documentation | Security auditing > Explore user sessions · copied 2026-12-05 · 94 lines
+  - 15 Open a session explorer tab · 23 Filter sessions · 33 Review the sessions table · 62 View session details · 72 Review checkpoint justifications
+- palantir/docs/foundry/security/audit-explorer-set-up.md · Documentation | Security auditing > Set up Audit Explorer · copied 2026-12-05 · 130 lines
+  - 15 Prerequisites · 22 Permissions · 34 Acknowledge the usage guidance · 48 Create an Iceberg audit export · 65 Change export settings · 83 Select an audit table · 98 Check data freshness · 106 Troubleshooting · 117 › Table does not match the expected schema
+- palantir/docs/foundry/security/audit-log-categories.md · Documentation | Security auditing > Audit log categories · copied 2026-12-05 · 180 lines
+  - 13 Why categories matter · 24 Audit.2 vs audit.3 schemas · 38 Example workflow · 73 Available categories
+- palantir/docs/foundry/security/audit-logs-overview.md · Documentation | Security auditing > Audit logs · copied 2026-12-05 · 470 lines
+  - 13 What audit logs capture · 44 Audit delivery · 48 › Compare delivery methods · 72 › Audit ingest directly to SIEM · 137 › Audit export to Foundry · 190 Audit schema · 200 › Audit log categories · 222 › Audit log attribution · 228 › Audit.3 logs · 290 › Audit.2 logs · 313 Migrate from audit.2 to audit.3 · 317 › Differences between audit.2 and audit.3 · 352 › Migration path
+  - 427 › Common migration challenges · 464 Additional resources
+- palantir/docs/foundry/security/branching-restricted-views.md · Documentation | Concepts > Branching restricted views · copied 2026-12-05 · 102 lines
+  - 15 Add, view, and remove resources · 17 › Add a restricted view to a branch · 27 › View a branched restricted view · 35 › Remove a restricted view from a branch · 45 Propagate changes · 49 Merge requirements · 56 › Protected restricted views · 68 › Reviewer experience · 84 Rebasing and conflict resolution · 98 Known limitations
+- palantir/docs/foundry/security/checking-permissions.md · Documentation | Getting started > Checking permissions · copied 2026-12-05 · 83 lines
+  - 13 Check access panel · 19 › Access requirements and additional data requirements · 31 › Check access examples · 41 Data Lineage · 59 › Data Lineage example · 71 Access graph · 79 › Access graph example
+- palantir/docs/foundry/security/classification-based-access-controls.md · Documentation | Concepts > Classification-based Access Controls · copied 2026-12-05 · 88 lines
+  - 19 Key characteristics of classification markings · 27 Key concepts · 29 › Classification markings · 49 › File and data classification · 68 › Project classification · 78 › Project maximum classification
+- palantir/docs/foundry/security/code-scanning-overview.md · Documentation | Code scanning > Code scanning overview · copied 2026-12-05 · 34 lines
+  - 13 Key features · 20 How it works · 28 Access scan results
+- palantir/docs/foundry/security/cover-pages.md · Documentation | Concepts > Cover pages · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/security/cross-organization-collaboration.md · Documentation | Getting started > Cross-Organization collaboration · copied 2026-12-05 · 97 lines
+  - 19 Create an Organization · 29 › Configure collaborations · 37 › Create a private space and Ontology · 41 Configure an identity provider · 51 › Grant administrative permissions · 55 Create a shared space and Ontology · 65 Create a shared Project · 75 Remove inherited organizations
+- palantir/docs/foundry/security/data-protection-and-governance.md · Documentation | Security & governance > Data protection and governance · copied 2026-12-05 · 192 lines
+  - 22 Data protection principles · 26 › Fair Information Practice Principles (FIPPs) · 59 › Beyond FIPPs · 63 Sensitive data classification · 84 › EU General Data Protection Regulation (GDPR) · 96 › US Health Insurance Portability and Accountability Act (HIPAA) · 110 › Other · 123 Data governance oversight · 160 Best practices and tips · 162 › Ensure data minimization
+  - 168 › Ensure accountable data usage · 176 › Review audit logs · 180 › Scan for sensitive datasets · 184 › Configure data retention and deletion
+- palantir/docs/foundry/security/disaster-recovery.md · Documentation | Security & governance > Disaster recovery · copied 2026-12-05 · 46 lines
+  - 20 High availability · 28 Automated backups · 34 › Platform metadata and configuration · 40 › Customer data in object storage · 44 Shared responsibility
+- palantir/docs/foundry/security/download-controls.md · Documentation | Security & governance > Download controls · copied 2026-12-05 · 72 lines
+  - 15 Understand download controls · 19 › What is a download? · 23 › When is it helpful to restrict downloads? · 27 › Why is restricting downloads not comprehensive? · 33 Implement download controls · 42 › Grant users roles that limit download operations · 54 › Use Checkpoints to remind users downloads are sensitive actions · 64 › Use Cipher to obfuscate data by default
+  - 70 › Review audit logs to understand where downloads occurred
+- palantir/docs/foundry/security/emulation-mode.md · Documentation | Concepts > Emulation mode · copied 2026-12-05 · 65 lines
+  - 17 Configuration · 27 › Select groups · 35 › Select markings · 41 Experience while in emulation mode · 49 Exit emulation mode · 55 Example emulation mode configuration
+- palantir/docs/foundry/security/enable-code-scanning.md · Documentation | Code scanning > Enable code scanning · copied 2026-12-05 · 62 lines
+  - 27 Scanning overrides · 39 › Project scanning overrides · 47 › Repository scanning overrides · 55 Scan modes
+- palantir/docs/foundry/security/manage-code-scanning-rules.md · Documentation | Code scanning > Manage code scanning rules · copied 2026-12-05 · 102 lines
+  - 15 Rule types · 24 Find the rule list · 35 Enable or disable a rule · 43 Add a custom rule · 53 › Rule file requirements · 76 Duplicate a rule · 80 Edit a custom rule · 88 Upload and download rule definitions · 94 Delete a custom rule · 98 Rules and scanning settings
+- palantir/docs/foundry/security/markings.md · Documentation | Concepts > Markings · copied 2026-12-05 · 129 lines
+  - 23 › Inheritance · 58 Use markings · 81 › Example: Protect healthcare data · 95 › Example: Protect investigation data · 104 › Example: Protect banking data · 115 Use scoped sessions
+- palantir/docs/foundry/security/monitor-audit-logs.md · Documentation | Security auditing > Monitor audit logs · copied 2026-12-05 · 181 lines
+  - 13 Overview · 24 Audit log delivery · 28 › Choose your delivery method · 38 › Data integrity · 42 Common monitoring use cases · 46 › Security monitoring and incident response · 67 › Accountability and compliance · 85 Work with audit categories · 107 › Build category-based queries · 133 Best practices for audit monitoring · 135 › Establish baseline behavior · 146 › Implement defense in depth
+  - 155 › Optimize for performance · 163 › Coordinate with Palantir CIRT · 169 Getting started
+- palantir/docs/foundry/security/monitor-for-vulnerabilities.md · Documentation | Security & governance > Monitoring for vulnerabilities · copied 2026-12-05 · 33 lines
+  - 11 Vulnerability Management · 15 Palantir Security Bulletins · 27 Vulnerabilities in User-authored Code
+- palantir/docs/foundry/security/orgs-and-spaces.md · Documentation | Concepts > Organizations and spaces · copied 2026-12-05 · 51 lines
+  - 13 Organizations · 27 › Creating new organizations · 33 Spaces · 41 Multi-organization spaces
+- palantir/docs/foundry/security/overview.md · Documentation | Security & governance > Overview · copied 2026-12-05 · 68 lines
+  - 21 Platform security · 38 Enterprise security · 48 Infrastructure security · 60 Additional security resources · 66 Conclusion
+- palantir/docs/foundry/security/portfolios.md · Documentation | Concepts > Portfolios · copied 2026-12-05 · 51 lines
+  - 15 Create Portfolios · 19 Edit Portfolio metadata · 27 Curate Portfolios · 37 › Additional Portfolio curators · 43 Portfolio catalogs · 49 Project sidebar
+- palantir/docs/foundry/security/project-constraints.md · Documentation | Concepts > Project constraints · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/security/projects-and-roles.md · Documentation | Concepts > Projects and roles · copied 2026-12-05 · 123 lines
+  - 15 Projects and resources · 27 Create projects · 35 Request access to a project · 63 › File and folder access requests · 69 Sharing and moving resources · 75 References · 95 › Central data governance via Markings · 99 Roles · 111 › Role grants on folders and files
+- palantir/docs/foundry/security/property-security-markings.md · Documentation | Concepts > Property security markings · copied 2026-12-05 · 78 lines
+  - 27 View property security markings in Workshop · 47 Expected property base type behavior · 59 › Unsupported property base types
+- palantir/docs/foundry/security/protect-data-connector-installation.md · Documentation | Security & governance > Protecting your on-premise Foundry Data Connector · copied 2026-12-05 · 82 lines
+  - 13 Physical access · 19 Data encryption · 23 › Data in transit · 27 Network security · 29 › Network segmentation · 40 › Egress controls · 47 › Network security controls · 55 Infrastructure security · 57 › Server hardening · 65 › Host security · 73 › Privileged access · 80 › Application patching
+- palantir/docs/foundry/security/protect-foundry-installation.md · Documentation | Security & governance > Protecting your self-hosted Foundry installation · copied 2026-12-05 · 130 lines
+  - 13 Physical access · 19 Data encryption · 23 › Data at rest · 31 › Data in transit · 40 Identity security · 42 › Single sign-on · 49 › Credential hygiene · 57 › Zero trust · 64 Network security · 66 › Network segmentation · 75 › Egress controls · 83 › Network security · 92 Infrastructure security · 94 › Server hardening · 101 › Host security · 109 › Privileged access · 116 › Backups
+  - 125 › Application patching
+- palantir/docs/foundry/security/protect-malicious-files.md · Documentation | Security & governance > Protecting against malicious files · copied 2026-12-05 · 33 lines
+  - 15 Foundry controls · 25 Additional recommendations
+- palantir/docs/foundry/security/protect-phishing.md · Documentation | Security & governance > Protecting against phishing · copied 2026-12-05 · 41 lines
+  - 13 Multi-factor authentication (MFA) · 17 Ingress Controls · 23 Conditional Access · 27 Single Sign-On (SSO) · 31 Operational Security · 39 Ask a Trusted Source
+- palantir/docs/foundry/security/protect-tokens-api-keys.md · Documentation | Security & governance > Protecting tokens and API keys · copied 2026-12-05 · 69 lines
+  - 13 Tokens · 21 › User-generated tokens · 27 › Session token · 31 › Data connector coordinator token · 39 Best practices for tokens · 53 Token spills · 57 › Revoke user-generated tokens · 61 › Revoke session tokens · 65 GitHub token revocation service
+- palantir/docs/foundry/security/protecting-sensitive-data.md · Documentation | Getting started > Protecting sensitive data · copied 2026-12-05 · 53 lines
+  - 21 Create a marking · 27 Simulate our marking change · 37 Remove soon-to-be inherited marking · 45 Apply the marking
+- palantir/docs/foundry/security/report-security-concerns.md · Documentation | Security & governance > Reporting security concerns · copied 2026-12-05 · 45 lines
+  - 11 Reporting security incidents · 23 Reporting Product Security Vulnerabilities · 25 › Palantir customers · 31 › Bug bounty researchers · 43 Security concerns
+- palantir/docs/foundry/security/requesting-justification-for-sensitive-actions.md · Documentation | Getting started > Requesting justification for sensitive actions · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/security/restricted-views.md · Documentation | Concepts > Restricted views · copied 2026-12-05 · 130 lines
+  - 19 Restricted view policies · 43 Create restricted views · 56 › Save as · 62 › Compose a granular policy · 68 › Review access requirements · 74 › Summary · 84 Create marking-backed restricted views · 102 › Expected format of the upstream dataset · 118 Add restricted view to a Marketplace product · 122 › Supported features · 126 › Add restricted views to products
+- palantir/docs/foundry/security/securing-a-business-application.md · Documentation | Getting started > Securing a business application · copied 2026-12-05 · 88 lines
+  - 13 Object data inherit dataset permissions · 33 Editing the ontology · 41 Restricting instances of objects · 74 Giving users access to your application
+- palantir/docs/foundry/security/securing-a-data-foundation.md · Documentation | Getting started > Securing a data foundation · copied 2026-12-05 · 53 lines
+  - 13 Creating projects · 25 Project references · 51 Sharing data
+- palantir/docs/foundry/security/security-glossary.md · Documentation | Security & governance > Security glossary · copied 2026-12-05 · 66 lines
+- palantir/docs/foundry/security/shared-security-responsibility-model.md · Documentation | Security & governance > Shared security responsibility model · copied 2026-12-05 · 37 lines
+- palantir/docs/foundry/security/single-sign-on-security.md · Documentation | Security & governance > Protecting identity · copied 2026-12-05 · 92 lines
+  - 11 Identity Security Best Practices · 15 › Use Strong Multi-Factor Authentication (MFA) · 31 › Require Periodic Re-Authentication · 37 › Implement Zero Trust Security Principles · 49 › Strictly Manage Service Accounts · 72 › Monitor Audit Logs · 78 Central Auth · 84 › Central Auth Security
+- palantir/docs/foundry/security/users-and-groups.md · Documentation | Concepts > Users and groups · copied 2026-12-05 · 27 lines
+  - 11 Users · 21 Groups

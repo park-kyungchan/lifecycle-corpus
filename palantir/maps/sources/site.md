@@ -1,0 +1,163 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/sources.jsonl; do not edit it by hand.
+
+# Other publications: site
+
+Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
+
+- 2026-11-17 · 2026 Wisdom of Crowds® ModelOps Market Study · palantir/writing/site/2026-wisdom-of-crowds-r-modelops-market-study.md · https://www.palantir.com/2026-wisdom-of-crowds-r-modelops-market-study/
+- 2026-11-06 · Foundry · palantir/writing/site/platforms/foundry.md · https://www.palantir.com/platforms/foundry/
+- 2026-11-05 · AIP Support · palantir/writing/site/aip/support.md · https://www.palantir.com/aip/support/
+- 2026-11-03 · 2026 AI Development Platforms Market Study · palantir/writing/site/2026-ai-development-platforms-market-study.md · https://www.palantir.com/2026-ai-development-platforms-market-study/
+- 2026-10-23 · Palantir's Privacy Statement · palantir/writing/site/privacy-and-security.md · https://www.palantir.com/privacy-and-security/
+- 2026-10-22 · DORA: Disconnected Ontology; Resilient Architecture · palantir/writing/site/dora.md · https://www.palantir.com/dora/
+- 2026-10-22 · Palantir International Partners · palantir/writing/site/partners/international.md · https://www.palantir.com/partners/international/
+- 2026-10-22 · Palantir Technical Partners · palantir/writing/site/partners/technical.md · https://www.palantir.com/partners/technical/
+- 2026-10-22 · Partnership Vanguard · palantir/writing/site/partnership-vanguard.md · https://www.palantir.com/partnership-vanguard/
+- 2026-10-21 · AIP for Developers · palantir/writing/site/aip/developers.md · https://www.palantir.com/aip/developers/
+- 2026-10-21 · Palantir for Developers · palantir/writing/site/developers.md · https://www.palantir.com/developers/
+- 2026-09-29 · Army Vantage · palantir/writing/site/army-vantage.md · https://www.palantir.com/army-vantage/
+- 2026-09-09 · Palantir Sovereign AI OS Reference Architecture with NVIDIA · palantir/writing/site/sovereignaios.md · https://www.palantir.com/sovereignaios/
+- 2026-08-26 · ShipOS · palantir/writing/site/shipos.md · https://www.palantir.com/shipos/
+- 2026-07-24 · DevCon Archive · palantir/writing/site/devcon-archive.md · https://www.palantir.com/devcon-archive/
+- 2026-07-24 · DevCon · palantir/writing/site/devcon.md · https://www.palantir.com/devcon/
+- 2026-07-07 · AI Sovereignty Is Your Alpha · palantir/writing/site/ai-sovereignty-is-your-alpha.md · https://www.palantir.com/ai-sovereignty-is-your-alpha/
+- 2026-07-06 · PalVets · palantir/writing/site/veterans.md · https://www.palantir.com/veterans/
+- 2026-06-29 · Open Model Engine · palantir/writing/site/sovereignaios-modelengine.md · https://www.palantir.com/sovereignaios-modelengine/
+- 2026-06-15 · Sovereign AI · palantir/writing/site/protect-your-sovereignty.md · https://www.palantir.com/protect-your-sovereignty/
+- 2026-06-12 · Security Forge · palantir/writing/site/security-forge.md · https://www.palantir.com/security-forge/
+- 2026-05-12 · DevCon5 · palantir/writing/site/devcon5.md · https://www.palantir.com/devcon5/
+- 2026-03-26 · DevCon4 · palantir/writing/site/devcon4.md · https://www.palantir.com/devcon4/
+- 2026-03-09 · USG Recruitment Initiative · palantir/writing/site/usg-recruitment.md · https://www.palantir.com/usg-recruitment/
+- 2026-03-06 · American Tech Fellowship · palantir/writing/site/american-tech-fellowship.md · https://www.palantir.com/american-tech-fellowship/
+- 2026-02-24 · AIP AgentCamp · palantir/writing/site/platforms/aip/agentcamp.md · https://www.palantir.com/platforms/aip/agentcamp/
+- 2026-02-10 · US Public Policy Positions · palantir/writing/site/us-public-policy-positions.md · https://www.palantir.com/us-public-policy-positions/
+- 2026-02-05 · Accelerate Enterprise Data Migration With Palantir AIP · palantir/writing/site/migration.md · https://www.palantir.com/migration/
+- 2026-01-22 · ShipOS - American Tech Fellowship · palantir/writing/site/shipos-atf.md · https://www.palantir.com/shipos-atf/
+- 2026-01-12 · Ontology · palantir/writing/site/platforms/foundry/foundry-ontology.md · https://www.palantir.com/platforms/foundry/foundry-ontology/
+- 2026-01-12 · Ontology · palantir/writing/site/platforms/ontology.md · https://www.palantir.com/platforms/ontology/
+- 2025-12-18 · Impact | Disaster Response JPN · palantir/writing/site/impact-or-disaster-response-jpn.md · https://www.palantir.com/impact-or-disaster-response-jpn/
+- 2025-12-04 · Palantir | Chain Reaction · palantir/writing/site/chain-reaction.md · https://www.palantir.com/chain-reaction/
+- 2025-11-26 · Defense OSDK · palantir/writing/site/defense/sdk.md · https://www.palantir.com/defense/sdk/
+- 2025-10-15 · TITAN · palantir/writing/site/titan.md · https://www.palantir.com/titan/
+- 2025-10-07 · 2025 Wisdom of Crowds Agentic AI Market Study · palantir/writing/site/2025-wisdom-of-crowds-agentic-ai-market-study.md · https://www.palantir.com/2025-wisdom-of-crowds-agentic-ai-market-study/
+- 2025-10-03 · AIPCon · palantir/writing/site/aipcon.md · https://www.palantir.com/aipcon/
+- 2025-10-02 · DevCon2 · palantir/writing/site/devcon/dc2.md · https://www.palantir.com/devcon/dc2/
+- 2025-10-02 · DevCon3 · palantir/writing/site/devcon3.md · https://www.palantir.com/devcon3/
+- 2025-09-19 · Army Intelligence Data Platform (AIDP) · palantir/writing/site/army-intelligence-data-platform.md · https://www.palantir.com/army-intelligence-data-platform/
+- 2025-06-17 · AIP Now Privacy Statement · palantir/writing/site/aip-now-statement.md · https://www.palantir.com/aip-now-statement/
+- 2025-06-17 · Send a Data Request · palantir/writing/site/privacy-and-security/data-request.md · https://www.palantir.com/privacy-and-security/data-request/
+- 2025-06-06 · Beyond Anonymization (Palantir Explained, #3) · palantir/writing/site/beyond-anonymization.md · https://www.palantir.com/beyond-anonymization/
+- 2025-06-06 · Designing for Deletion (Palantir Explained, #6) · palantir/writing/site/designing-for-deletion.md · https://www.palantir.com/designing-for-deletion/
+- 2025-06-06 · Palantir Explained · palantir/writing/site/palantir-explained.md · https://www.palantir.com/palantir-explained/
+- 2025-06-06 · Palantir is Not a Data Company (Palantir Explained, #1) · palantir/writing/site/palantir-is-not-a-data-company.md · https://www.palantir.com/palantir-is-not-a-data-company/
+- 2025-06-06 · Palantir Is Still Not a Data Company (Palantir Explained, #7) · palantir/writing/site/palantir-is-still-not-a-data-company.md · https://www.palantir.com/palantir-is-still-not-a-data-company/
+- 2025-06-06 · Privacy & Civil Liberties Engineering (Palantir Explained, #5) · palantir/writing/site/privacy-and-civil-liberties-engineering.md · https://www.palantir.com/privacy-and-civil-liberties-engineering/
+- 2025-06-06 · Purpose-based Access Controls at Palantir (Palantir Explained, #2) · palantir/writing/site/purpose-based-access-controls.md · https://www.palantir.com/purpose-based-access-controls/
+- 2025-06-06 · Trust in Data (Palantir Explained, #4) · palantir/writing/site/trust-in-data.md · https://www.palantir.com/trust-in-data/
+- 2025-06-03 · DevCon Fellowship · palantir/writing/site/devcon-on-your-mark.md · https://www.palantir.com/devcon-on-your-mark/
+- 2025-06-03 · DevCon Fellowship · palantir/writing/site/devcon-submit.md · https://www.palantir.com/devcon-submit/
+- 2025-06-03 · DevCon Fellowship · palantir/writing/site/devcon/fellowship.md · https://www.palantir.com/devcon/fellowship/
+- 2025-05-29 · Next-Gen Interoperability · palantir/writing/site/interoperability.md · https://www.palantir.com/interoperability/
+- 2025-05-08 · PCL · palantir/writing/site/pcl.md · https://www.palantir.com/pcl/
+- 2025-05-07 · Palantir PCL | Thought Leadership · palantir/writing/site/pcl/thought-leadership.md · https://www.palantir.com/pcl/thought-leadership/
+- 2025-05-02 · PCL | Team · palantir/writing/site/pcl/team.md · https://www.palantir.com/pcl/team/
+- 2025-04-18 · Palantir Fraud Detection · palantir/writing/site/palantir-fraud-detection.md · https://www.palantir.com/palantir-fraud-detection/
+- 2025-04-10 · Foundry Entity Resolution · palantir/writing/site/foundry-entity-resolution.md · https://www.palantir.com/foundry-entity-resolution/
+- 2025-04-10 · Rubix Technical Requirements · palantir/writing/site/rubix-specs.md · https://www.palantir.com/rubix-specs/
+- 2025-04-10 · Rubix · palantir/writing/site/rubix.md · https://www.palantir.com/rubix/
+- 2025-03-31 · Fabrice Brégier: «Palantir Veut être un acteur majeur de la tech Française » · palantir/writing/site/fabrice-bregier-palantir-veut-etre-un-acteur-majeur-de-la-tech-francaise.md · https://www.palantir.com/fabrice-bregier-palantir-veut-etre-un-acteur-majeur-de-la-tech-francaise/
+- 2025-03-31 · Interview with Fabrice Brégier, President of Palantir France · palantir/writing/site/interview-with-fabrice-bregier-president-of-palantir-france.md · https://www.palantir.com/interview-with-fabrice-bregier-president-of-palantir-france/
+- 2025-03-31 · Palantir Blog | Kelly Explains His Decision to Join Palantir · palantir/writing/site/kelly-explains-his-decision-to-join-palantir.md · https://www.palantir.com/kelly-explains-his-decision-to-join-palantir/
+- 2025-03-31 · UK vaccine rollout success built on NHS determination and military precision · palantir/writing/site/nhs-vaccine-rollout-success-built-on-nhs-determination-and-military.md · https://www.palantir.com/nhs-vaccine-rollout-success-built-on-nhs-determination-and-military/
+- 2025-03-31 · Palantir Blog | Palantir Mourns the Loss of Sergio Marchionne · palantir/writing/site/palantir-mourns-the-loss-of-sergio-marchionne.md · https://www.palantir.com/palantir-mourns-the-loss-of-sergio-marchionne/
+- 2025-03-11 · Palantir | First Breakfast · palantir/writing/site/first-breakfast.md · https://www.palantir.com/first-breakfast/
+- 2025-03-06 · Mission Manager · palantir/writing/site/mission-manager.md · https://www.palantir.com/mission-manager/
+- 2025-01-15 · DevCon1 · palantir/writing/site/devcon/dc1.md · https://www.palantir.com/devcon/dc1/
+- 2025-01-07 · Titanium · palantir/writing/site/titanium.md · https://www.palantir.com/titanium/
+- 2024-11-01 · Warp Speed · palantir/writing/site/warpspeed.md · https://www.palantir.com/warpspeed/
+- 2024-10-16 · Thank You | 2024 Wisdom of Crowds ModelOps Market Study · palantir/writing/site/2024-modelops-market-study/download.md · https://www.palantir.com/2024-modelops-market-study/download/
+- 2024-10-01 · Responsible Business & Sustainability · palantir/writing/site/responsible-business-and-sustainability.md · https://www.palantir.com/responsible-business-and-sustainability/
+- 2024-09-23 · Thank You | 2024 Wisdom of Crowds AI / DS / ML Market Study · palantir/writing/site/2024-ai-ds-ml-market-study/download.md · https://www.palantir.com/2024-ai-ds-ml-market-study/download/
+- 2024-06-06 · AIP for Asset Maintenance Scheduling · palantir/writing/site/aip-for-asset-maintenance-scheduling.md · https://www.palantir.com/aip-for-asset-maintenance-scheduling/
+- 2024-06-06 · AIP for EHS Risk Management · palantir/writing/site/aip-for-ehs-risk-management.md · https://www.palantir.com/aip-for-ehs-risk-management/
+- 2024-06-06 · AIP for Maintenance Assistance · palantir/writing/site/aip-for-maintenance-assistance.md · https://www.palantir.com/aip-for-maintenance-assistance/
+- 2024-06-06 · AIP for Program Knowledge Management · palantir/writing/site/aip-for-program-knowledge-management.md · https://www.palantir.com/aip-for-program-knowledge-management/
+- 2024-06-06 · AIP for Public Consultation Analysis · palantir/writing/site/aip-for-public-consultation-analysis.md · https://www.palantir.com/aip-for-public-consultation-analysis/
+- 2024-06-06 · AIP for Sustainable Solutions · palantir/writing/site/aip-for-sustainable-solutions.md · https://www.palantir.com/aip-for-sustainable-solutions/
+- 2024-06-06 · AIP for Wastewater System Optimization · palantir/writing/site/aip-for-wastewater-system-optimization.md · https://www.palantir.com/aip-for-wastewater-system-optimization/
+- 2024-06-06 · AIP for Work Breakdown Structure Creator · palantir/writing/site/aip-for-work-breakdown-structure-creator.md · https://www.palantir.com/aip-for-work-breakdown-structure-creator/
+- 2024-06-06 · AIP Sensor Integration for Wastewater Management · palantir/writing/site/aip-sensor-integration-for-wastewater-management.md · https://www.palantir.com/aip-sensor-integration-for-wastewater-management/
+- 2024-04-23 · Cookies at Palantir.com · palantir/writing/site/cookie-statement.md · https://www.palantir.com/cookie-statement/
+- 2024-04-18 · AIP for Defense · palantir/writing/site/platforms/aip/defense.md · https://www.palantir.com/platforms/aip/defense/
+- 2024-03-21 · Homepage · palantir/writing/site/index.md · https://www.palantir.com/
+- 2024-03-21 · Homepage · palantir/writing/site/new-homepage.md · https://www.palantir.com/new-homepage/
+- 2024-03-21 · AIP | Artificial Intelligence Platform · palantir/writing/site/platforms/aip.md · https://www.palantir.com/platforms/aip/
+- 2024-02-20 · Palantir Human Rights Policy · palantir/writing/site/human-rights.md · https://www.palantir.com/human-rights/
+- 2024-01-25 · Palantir Blog · palantir/writing/site/blog.md · https://www.palantir.com/blog/
+- 2023-12-08 · Attributes | Security | Website Content Accessibility Guidelines (WCAG) · palantir/writing/site/attributes/security/wcag.md · https://www.palantir.com/attributes/security/wcag/
+- 2023-11-16 · Master Classes · palantir/writing/site/master-classes.md · https://www.palantir.com/master-classes/
+- 2023-10-26 · AIP Bootcamp Program · palantir/writing/site/platforms/aip/bootcamp.md · https://www.palantir.com/platforms/aip/bootcamp/
+- 2023-08-31 · Palantir JP | Home Page · palantir/writing/site/japan.md · https://www.palantir.com/japan/
+- 2023-08-22 · Gotham · palantir/writing/site/platforms/gotham.md · https://www.palantir.com/platforms/gotham/
+- 2023-06-08 · Apollo · palantir/writing/site/platforms/apollo.md · https://www.palantir.com/platforms/apollo/
+- 2023-05-18 · Apollo | Solutions · palantir/writing/site/platforms/apollo/solutions.md · https://www.palantir.com/platforms/apollo/solutions/
+- 2023-05-02 · Foundry Process Mining & Automation · palantir/writing/site/platforms/foundry/process-mining.md · https://www.palantir.com/platforms/foundry/process-mining/
+- 2023-04-14 · Apollo | Product · palantir/writing/site/platforms/apollo/product.md · https://www.palantir.com/platforms/apollo/product/
+- 2023-04-11 · BI / Analytics Integrations · palantir/writing/site/platforms/foundry/integrations/bi-analytics.md · https://www.palantir.com/platforms/foundry/integrations/bi-analytics/
+- 2023-04-11 · Data Platform / Data Warehouse / Data Lake Integrations · palantir/writing/site/platforms/foundry/integrations/data-platforms.md · https://www.palantir.com/platforms/foundry/integrations/data-platforms/
+- 2023-04-06 · Palantir Customer Success Services · palantir/writing/site/customer-success-services.md · https://www.palantir.com/customer-success-services/
+- 2023-03-14 · Foundry Dynamic Scheduling · palantir/writing/site/platforms/foundry/dynamic-scheduling.md · https://www.palantir.com/platforms/foundry/dynamic-scheduling/
+- 2023-03-10 · Palantir AI Policy Contributions · palantir/writing/site/pcl/palantir-ai-policy-contributions.md · https://www.palantir.com/pcl/palantir-ai-policy-contributions/
+- 2023-03-07 · Foundry Streaming · palantir/writing/site/platforms/foundry/streaming.md · https://www.palantir.com/platforms/foundry/streaming/
+- 2023-03-03 · Foundry Marketplace · palantir/writing/site/platforms/foundry/marketplace.md · https://www.palantir.com/platforms/foundry/marketplace/
+- 2023-03-02 · PCL | AI Ethics · palantir/writing/site/pcl/palantir-ai-ethics.md · https://www.palantir.com/pcl/palantir-ai-ethics/
+- 2023-03-02 · PCL | Principles · palantir/writing/site/pcl/principles.md · https://www.palantir.com/pcl/principles/
+- 2023-03-02 · Foundry Rules & Real-Time Alerting · palantir/writing/site/platforms/foundry/foundry-rules.md · https://www.palantir.com/platforms/foundry/foundry-rules/
+- 2023-02-24 · Palantir Information Security · palantir/writing/site/information-security.md · https://www.palantir.com/information-security/
+- 2023-01-17 · Generate Alpha · palantir/writing/site/alpha.md · https://www.palantir.com/alpha/
+- 2022-12-18 · End of Year Message from Palantir CEO Alex Karp · palantir/writing/site/end-of-year-message-from-alex-karp/2022.md · https://www.palantir.com/end-of-year-message-from-alex-karp/2022/
+- 2022-12-16 · Explore | Vertex for Energy · palantir/writing/site/vertex-for-energy.md · https://www.palantir.com/vertex-for-energy/
+- 2022-12-03 · Foundry Pipeline Builder · palantir/writing/site/platforms/foundry/data-integration/pipeline-builder.md · https://www.palantir.com/platforms/foundry/data-integration/pipeline-builder/
+- 2022-12-03 · Palantir Foundry | Digital Twin · palantir/writing/site/platforms/foundry/digital-twin.md · https://www.palantir.com/platforms/foundry/digital-twin/
+- 2022-11-22 · Palantir Climate Pledge · palantir/writing/site/climate-pledge.md · https://www.palantir.com/climate-pledge/
+- 2022-11-17 · Contact · palantir/writing/site/contact.md · https://www.palantir.com/contact/
+- 2022-11-10 · About · palantir/writing/site/about.md · https://www.palantir.com/about/
+- 2022-11-08 · Palantir Foundry | Data Integration (Spotlight) · palantir/writing/site/platforms/foundry/data-integration.md · https://www.palantir.com/platforms/foundry/data-integration/
+- 2022-11-01 · Insights & Resources · palantir/writing/site/insights.md · https://www.palantir.com/insights/
+- 2022-11-01 · Foundry Open Architecture · palantir/writing/site/platforms/foundry/open-architecture.md · https://www.palantir.com/platforms/foundry/open-architecture/
+- 2022-10-20 · Palantir HyperAuto · palantir/writing/site/unlock.md · https://www.palantir.com/unlock/
+- 2022-10-06 · Apollo | Content Hub · palantir/writing/site/platforms/apollo/content-hub.md · https://www.palantir.com/platforms/apollo/content-hub/
+- 2022-10-06 · Apollo | Get Started · palantir/writing/site/platforms/apollo/get-started.md · https://www.palantir.com/platforms/apollo/get-started/
+- 2022-10-04 · Palantir Gotham Europa · palantir/writing/site/platforms/gotham/europa.md · https://www.palantir.com/platforms/gotham/europa/
+- 2022-09-22 · PCL Data Protection | Data Lineage and Deletion · palantir/writing/site/pcl/data-protection/deletion.md · https://www.palantir.com/pcl/data-protection/deletion/
+- 2022-09-20 · Palantir Foundry | Integrations Offering · palantir/writing/site/platforms/foundry/integrations.md · https://www.palantir.com/platforms/foundry/integrations/
+- 2022-09-20 · Palantir Foundry | Integration Types · palantir/writing/site/platforms/foundry/integrations/integration-types.md · https://www.palantir.com/platforms/foundry/integrations/integration-types/
+- 2022-09-15 · Whitepaper |  Moving Beyond Customer Analytics · palantir/writing/site/insights/moving-beyond-customer-analytics-whitepaper.md · https://www.palantir.com/insights/moving-beyond-customer-analytics-whitepaper/
+- 2022-09-15 · Thank You | Moving Beyond Customer Analytics Whitepaper · palantir/writing/site/thank-you-or-moving-beyond-customer-analytics-whitepaper.md · https://www.palantir.com/thank-you-or-moving-beyond-customer-analytics-whitepaper/
+- 2022-08-08 · 2022 Annual Letter · palantir/writing/site/2022-annual-letter.md · https://www.palantir.com/2022-annual-letter/
+- 2022-08-08 · In Defense of Europe · palantir/writing/site/in-defense-of-europe/en.md · https://www.palantir.com/in-defense-of-europe/en/
+- 2022-08-08 · In Defense of Europe (Français) · palantir/writing/site/in-defense-of-europe/fr.md · https://www.palantir.com/in-defense-of-europe/fr/
+- 2022-07-05 · Explore | Foundry Explained - Conversion · palantir/writing/site/foundry-explained-get-demo.md · https://www.palantir.com/foundry-explained-get-demo/
+- 2022-05-26 · Hannover Messe · palantir/writing/site/hannover.md · https://www.palantir.com/hannover/
+- 2022-05-19 · Data Science / AI, ML, OTP Integrations · palantir/writing/site/platforms/foundry/integrations/data-science.md · https://www.palantir.com/platforms/foundry/integrations/data-science/
+- 2022-03-25 · Responsible Disclosure · palantir/writing/site/responsible-disclosure.md · https://www.palantir.com/responsible-disclosure/
+- 2022-02-08 · Get Started · palantir/writing/site/contact/get-started.md · https://www.palantir.com/contact/get-started/
+- 2021-11-11 · PCL | Advisors · palantir/writing/site/pcl/advisors.md · https://www.palantir.com/pcl/advisors/
+- 2021-11-11 · PCL | Technologies · palantir/writing/site/pcl/technologies.md · https://www.palantir.com/pcl/technologies/
+- 2021-08-08 · Palantir & NCMEC · palantir/writing/site/ncmec.md · https://www.palantir.com/ncmec/
+- 2021-08-05 · Foundry | Plans · palantir/writing/site/platforms/foundry/plans.md · https://www.palantir.com/platforms/foundry/plans/
+- 2021-08-04 · Attributes | Security · palantir/writing/site/attributes/security.md · https://www.palantir.com/attributes/security/
+- 2021-08-03 · Attributes · palantir/writing/site/attributes.md · https://www.palantir.com/attributes/
+- 2021-08-03 · Attributes | Interoperable · palantir/writing/site/attributes/interoperable.md · https://www.palantir.com/attributes/interoperable/
+- 2021-07-28 · Sitemap · palantir/writing/site/sitemap.md · https://www.palantir.com/sitemap/
+- 2021-07-26 · Modern Slavery Statement · palantir/writing/site/modern-slavery-statement.md · https://www.palantir.com/modern-slavery-statement/
+- 2021-07-26 · Terms and Conditions of Website Use · palantir/writing/site/terms-and-conditions.md · https://www.palantir.com/terms-and-conditions/
+- undated · 2025-ai-ds-ml-market-study (404 on 2026-12-05) · not copied · https://www.palantir.com/2025-ai-ds-ml-market-study/
+- undated · 2025-market-studies (404 on 2026-12-05) · not copied · https://www.palantir.com/2025-market-studies/
+- undated · 2025-modelops-market-study (404 on 2026-12-05) · not copied · https://www.palantir.com/2025-modelops-market-study/
+- undated · 500 (error page) · not copied · https://www.palantir.com/500/
+- undated · pagenotfound (error page) · not copied · https://www.palantir.com/pagenotfound/
+- undated · Palantir Platforms · palantir/writing/site/platforms.md · https://www.palantir.com/platforms/
+- undated · search (site search, no content) · not copied · https://www.palantir.com/search/
+- undated · security-advisories/log4j-vulnerability (Cloudflare challenge on 2026-12-05; not bypassed) · not copied · https://www.palantir.com/security-advisories/log4j-vulnerability/
+- undated · sovereign (redirects to /404 on 2026-12-05) · not copied · https://www.palantir.com/sovereign/

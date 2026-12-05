@@ -1,0 +1,92 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/notepad
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/notepad/aip-features.md · Documentation | Notepad > AIP features · copied 2026-12-05 · 33 lines
+  - 25 Activate AIP features
+- palantir/docs/foundry/notepad/custom-functions.md · Documentation | Documents > Custom functions · copied 2026-12-05 · 39 lines
+  - 17 Use custom functions in Notepad
+- palantir/docs/foundry/notepad/document-outline.md · Documentation | Documents > Document outline · copied 2026-12-05 · 19 lines
+  - 15 Embedded outline
+- palantir/docs/foundry/notepad/embed-widgets.md · Documentation | Documents > Embed widgets · copied 2026-12-05 · 69 lines
+  - 13 Supported integrations · 45 Add a widget · 49 › From a document · 59 › From a resource · 65 Widget links
+- palantir/docs/foundry/notepad/envelope-security.md · Documentation | Notepad > Envelope security · copied 2026-12-05 · 100 lines
+  - 17 When to use envelope security · 27 Create an envelope-secured document · 47 Banner display · 57 Supported widgets · 76 Unsupported functionality · 87 Edit an envelope-secured document · 96 Duplicate and move envelope-secured documents
+- palantir/docs/foundry/notepad/export.md · Documentation | Documents > Export · copied 2026-12-05 · 124 lines
+  - 13 Export a document · 23 Specific page settings · 29 › Page size · 42 › Page orientation · 46 › Page headers and footers · 50 › Page break widget · 54 › Widget printing configuration · 76 Export as PDF · 82 Export as DOCX · 107 › Automatic adjustments · 115 › Unsupported content
+- palantir/docs/foundry/notepad/getting-started.md · Documentation | Notepad > Getting started · copied 2026-12-05 · 47 lines
+  - 13 Create a Notepad document · 33 Export a Notepad document · 39 Search for a Notepad document
+- palantir/docs/foundry/notepad/markdown-features.md · Documentation | Notepad > Markdown features · copied 2026-12-05 · 42 lines
+  - 19 Supported Markdown elements
+- palantir/docs/foundry/notepad/marketplace-notepad.md · Documentation | Notepad > Add documents and templates to a Marketplace product · copied 2026-12-05 · 49 lines
+  - 13 Supported features · 39 Add Notepad documents and templates to products · 47 Add embedded resources to products
+- palantir/docs/foundry/notepad/overview.md · Documentation | Notepad > Overview · copied 2026-12-05 · 37 lines
+  - 15 Features · 25 Use cases
+- palantir/docs/foundry/notepad/snapshot-widgets.md · Documentation | Documents > Lock widget data · copied 2026-12-05 · 34 lines
+  - 30 Lock or unlock all widgets
+- palantir/docs/foundry/notepad/templates-configuration.md · Documentation | Templates > Configure space template generation limits · copied 2026-12-05 · 34 lines
+  - 13 Configuration · 22 Safeguards · 26 › Prevent degrading Notepad or upstream services · 30 › Limits on large documents
+- palantir/docs/foundry/notepad/templates-connect-inputs.md · Documentation | Templates > Connect inputs to widget · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/notepad/templates-create.md · Documentation | Templates > Create a template · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/notepad/templates-inputs.md · Documentation | Templates > Add template inputs · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/notepad/templates-overview.md · Documentation | Templates > Notepad templates · copied 2026-12-05 · 49 lines
+  - 25 Generate documents from templates · 29 › From the Notepad home page · 37 › From the Notepad application header · 45 › From Workshop
+- palantir/docs/foundry/notepad/templates-publish.md · Documentation | Templates > Publish a template · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/notepad/version-history.md · Documentation | Documents > Version history · copied 2026-12-05 · 46 lines
+  - 15 Autosave versions · 19 User-created versions · 27 Rollback to a previous version · 33 Show changes
+- palantir/docs/foundry/notepad/widgets-anchor-link.md · Documentation | Widgets > Anchor link · copied 2026-12-05 · 21 lines
+  - 17 Display text
+- palantir/docs/foundry/notepad/widgets-code-workbook-chart.md · Documentation | Widgets > Code Workbook chart · copied 2026-12-05 · 19 lines
+  - 17 Widget properties
+- palantir/docs/foundry/notepad/widgets-command.md · Documentation | Widgets > Command · copied 2026-12-05 · 52 lines
+  - 15 Widget properties · 21 Example: Build a briefing workflow with a paired Gaia map
+- palantir/docs/foundry/notepad/widgets-conditional-section.md · Documentation | Widgets > Conditional section · copied 2026-12-05 · 41 lines
+  - 19 Add a conditional section · 37 Template configuration
+- palantir/docs/foundry/notepad/widgets-contour-chart.md · Documentation | Widgets > Contour chart · copied 2026-12-05 · 67 lines
+  - 22 › Widget properties · 28 › Template configuration
+- palantir/docs/foundry/notepad/widgets-current-date.md · Documentation | Widgets > Current date · copied 2026-12-05 · 31 lines
+  - 17 Widget properties · 29 Template configuration
+- palantir/docs/foundry/notepad/widgets-functions.md · Documentation | Widgets > Functions · copied 2026-12-05 · 126 lines
+  - 17 Batched functions · 33 › Writing batched functions · 78 › Batch function generator object set limits · 82 Accepted function inputs and outputs · 84 › Required outputs for unbatched functions · 96 › Required inputs and outputs for batched functions · 112 Widget properties · 122 Template configuration
+- palantir/docs/foundry/notepad/widgets-horizontal-rule.md · Documentation | Widgets > Horizontal rule · copied 2026-12-05 · 13 lines
+- palantir/docs/foundry/notepad/widgets-image.md · Documentation | Widgets > Image · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/notepad/widgets-latex.md · Documentation | Widgets > LaTeX · copied 2026-12-05 · 21 lines
+  - 15 Widget properties · 19 Template configuration
+- palantir/docs/foundry/notepad/widgets-map.md · Documentation | Widgets > Map · copied 2026-12-05 · 25 lines
+  - 17 Widget properties
+- palantir/docs/foundry/notepad/widgets-object-card.md · Documentation | Widgets > Object card · copied 2026-12-05 · 26 lines
+  - 15 Widget properties · 20 Template configuration · 24 Ontology Actions
+- palantir/docs/foundry/notepad/widgets-object-image.md · Documentation | Widgets > Object media preview · copied 2026-12-05 · 49 lines
+  - 13 Supported media sources · 42 Widget properties · 47 Template configuration
+- palantir/docs/foundry/notepad/widgets-object-property-markdown-editor.md · Documentation | Widgets > Object property Markdown editor · copied 2026-12-05 · 36 lines
+  - 20 Widget properties · 26 Editing
+- palantir/docs/foundry/notepad/widgets-object-property.md · Documentation | Widgets > Object property · copied 2026-12-05 · 34 lines
+  - 17 Widget properties · 28 Template configuration · 32 Ontology Actions
+- palantir/docs/foundry/notepad/widgets-page-break.md · Documentation | Widgets > Page break · copied 2026-12-05 · 13 lines
+- palantir/docs/foundry/notepad/widgets-quiver-chart.md · Documentation | Widgets > Quiver chart · copied 2026-12-05 · 30 lines
+  - 27 Widget properties
+- palantir/docs/foundry/notepad/widgets-quiver-dashboard.md · Documentation | Widgets > Quiver dashboard · copied 2026-12-05 · 43 lines
+  - 18 Widget properties · 25 Template configuration
+- palantir/docs/foundry/notepad/widgets-resource-link.md · Documentation | Widgets > Resource link · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/notepad/widgets-section-generator.md · Documentation | Widgets > Section generator · copied 2026-12-05 · 51 lines
+  - 23 › Connect embedded sections with generator · 31 Sort objects with the Section generator · 39 Template configuration · 43 Nested generators · 49 Section generator object limits
+- palantir/docs/foundry/notepad/widgets-solution-designer-diagram.md · Documentation | Widgets > Solution Designer Diagram · copied 2026-12-05 · 21 lines
+  - 19 Widget properties
+- palantir/docs/foundry/notepad/widgets-table-row-generator.md · Documentation | Widgets > Table row generator · copied 2026-12-05 · 49 lines
+  - 21 Connect embedded widgets with the Table row generator · 29 Sort objects with the Table row generator · 37 Template configuration · 41 Nested table row generators · 47 Table row generator object limits
+- palantir/docs/foundry/notepad/widgets-table.md · Documentation | Widgets > Table · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/notepad/widgets-user-mention.md · Documentation | Widgets > User mention · copied 2026-12-05 · 13 lines
+- palantir/docs/foundry/notepad/widgets-value-embed.md · Documentation | Widgets > Value embed · copied 2026-12-05 · 25 lines
+  - 23 Template configuration
+- palantir/docs/foundry/notepad/widgets-vertex-graph.md · Documentation | Widgets > Vertex graph · copied 2026-12-05 · 34 lines
+  - 32 Widget properties
+- palantir/docs/foundry/notepad/workshop-embed.md · Documentation | Integrate with Workshop > Embed a document · copied 2026-12-05 · 25 lines
+  - 13 Notepad: Embedded document widget
+- palantir/docs/foundry/notepad/workshop-export.md · Documentation | Integrate with Workshop > Export existing Notepad documents · copied 2026-12-05 · 26 lines
+  - 13 Notepad: Export Button widget · 17 › Options · 24 › Notepad: New Notepad Button widget
+- palantir/docs/foundry/notepad/workshop-objects.md · Documentation | Integrate with Workshop > Show documents linked to objects · copied 2026-12-05 · 23 lines
+  - 13 Notepad: Linked documents widget
+- palantir/docs/foundry/notepad/workshop-templates.md · Documentation | Integrate with Workshop > Generate and export documents · copied 2026-12-05 · 62 lines
+  - 13 Notepad: New Notepad Button widget · 17 › Generate a document from a template · 26 › Template inputs · 34 › Create a document from a string variable · 40 › Save options · 48 › On-click options · 58 › Use a generated Notepad RID in an action

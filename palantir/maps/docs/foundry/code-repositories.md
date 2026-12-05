@@ -1,0 +1,71 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/code-repositories
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/code-repositories/admin-overview.md · Documentation | Administer repositories > Overview · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/code-repositories/advanced-settings.md · Documentation | Administer repositories > Advanced repository settings · copied 2026-12-05 · 77 lines
+  - 13 Custom tag name validation · 28 Pull request description template · 36 Output dataset path for new transforms · 46 Pull request validation rules · 54 Example: `repoSettings.json`
+- palantir/docs/foundry/code-repositories/aip-features.md · Documentation | Code Repositories > AIP features · copied 2026-12-05 · 88 lines
+  - 13 AIP Assist · 19 › Code explanation · 25 › Find bugs · 31 › Translate · 37 › Context-aware attachments · 43 › Inline code assistance \[Beta] · 55 AI error enhancer · 59 › Code Repositories · 65 › Builds · 71 Code autocomplete
+- palantir/docs/foundry/code-repositories/anaconda.md · Documentation | Code Repositories > Anaconda · copied 2026-12-05 · 43 lines
+  - 29 Getting started
+- palantir/docs/foundry/code-repositories/analyze-impact.md · Documentation | Transforms > Analyze the impact of changes · copied 2026-12-05 · 60 lines
+  - 13 Stale datasets · 28 Impact analysis · 46 › View impact on derived datasets · 52 Pipeline review
+- palantir/docs/foundry/code-repositories/artifact-repositories-nav.md · Documentation | Artifact repositories > Navigation · copied 2026-12-05 · 35 lines
+  - 19 Search · 25 Publish · 31 Overview
+- palantir/docs/foundry/code-repositories/artifact-repositories-overview.md · Documentation | Artifact repositories > Overview · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/code-repositories/artifact-settings.md · Documentation | Administer repositories > Artifact settings · copied 2026-12-05 · 52 lines
+  - 21 › Add a new artifact to your Code Repository · 38 Beta OSDK generator versions toggle
+- palantir/docs/foundry/code-repositories/branch-settings.md · Documentation | Administer repositories > Branch settings · copied 2026-12-05 · 111 lines
+  - 18 Default branch · 24 Merge modes · 34 Protected branches · 50 › Require ci/foundry-publish to run successfully · 54 › Require code reviews · 63 › Require specific reviewers · 71 › Configure advanced approval policies · 81 › Require security approval · 85 › Restrict stable version tags · 99 Unprotect branches · 103 Fallback branches
+- palantir/docs/foundry/code-repositories/compute-usage.md · Documentation | Administer repositories > Compute Usage · copied 2026-12-05 · 208 lines
+  - 17 Measuring Foundry Compute · 43 Investigating Foundry Compute usage from Code Repositories · 51 Understanding drivers of Foundry Compute usage · 59 Managing Foundry Compute usage with Code Repositories · 69 › Optimizing code to manage usage · 81 Calculating Foundry Compute usage · 83 › Usage example 1: Standard memory · 113 › Usage example 2: Large memory
+  - 143 › Usage example 3: Dynamic executor counts · 184 › Usage example 4: GPU compute
+- palantir/docs/foundry/code-repositories/configure-repositories-in-control-panel.md · Documentation | Configuration > Configure Code Repositories settings in Control Panel · copied 2026-12-05 · 25 lines
+  - 15 Available settings
+- palantir/docs/foundry/code-repositories/create-artifact-repository.md · Documentation | Artifact repositories > Create an Artifact repository · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/code-repositories/create-transforms.md · Documentation | Transforms > Create transforms · copied 2026-12-05 · 34 lines
+- palantir/docs/foundry/code-repositories/custom-ci.md · Documentation | Advanced workflows > Custom CI · copied 2026-12-05 · 165 lines
+  - 13 Add custom CI jobs \[Beta] · 31 › Create a custom CI job · 56 › File reference · 83 › Use sources in jobs · 121 › Available tools · 132 Create custom Gradle tasks
+- palantir/docs/foundry/code-repositories/debug-transforms.md · Documentation | Transforms > Debug transforms · copied 2026-12-05 · 111 lines
+  - 19 Setting breakpoints · 31 Running the debugger · 54 Previewing dataframes · 68 Examining variables · 72 › Frames · 78 › Variables · 88 › Console · 101 Configuring the debugger
+- palantir/docs/foundry/code-repositories/delete-artifact-repository.md · Documentation | Artifact repositories > Delete an Artifact repository · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/code-repositories/faq.md · Documentation | Code Repositories > FAQ · copied 2026-12-05 · 115 lines
+  - 26 Can I publish a Python package from the latest commit on a branch without requiring tagging? · 38 How do I restore previously deleted code in my code repository? · 46 Can I duplicate my code repository? · 54 How do I know if I need to upgrade my branch? · 64 Can my transform dynamically select inputs and outputs whenever a build starts? · 72 In Code Preview, code works but builds fail
+  - 85 Code running in Code Workbook but not in Code Repositories · 103 Checks are failing due to a missing Python library, in a code repository where that library was previously working
+- palantir/docs/foundry/code-repositories/legacy-editing.md · Documentation | Code Repositories > Python transforms [Legacy] · copied 2026-12-05 · 24 lines
+  - 22 Available transforms in Code Repositories
+- palantir/docs/foundry/code-repositories/libraries.md · Documentation | Code Repositories > Libraries · copied 2026-12-05 · 20 lines
+  - 13 › Python · 18 › Java
+- palantir/docs/foundry/code-repositories/manage-permissions.md · Documentation | Artifact repositories > Manage permissions · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/code-repositories/marketplace-dataset-transformation.md · Documentation | Code Repositories > Add dataset transformation to a Marketplace product · copied 2026-12-05 · 48 lines
+  - 13 Supported features · 34 Adding dataset transformations to products · 42 › Repository packaging options
+- palantir/docs/foundry/code-repositories/module-pinning.md · Documentation | Code Repositories > Pin Spark modules in-platform · copied 2026-12-05 · 101 lines
+  - 17 How to pin a Spark module · 23 › Create a pin · 55 Edit existing pins · 65 View your pin · 71 Use pins to control transforms versions in Code Repositories CI · 75 FAQ · 77 › 1. Why does the pin expire in 90 days? Why can I not use it for longer periods? · 83 › 2. Can I get notifications via the UI when my pin is about to expire? · 87 › 3. Can I pin individual builds via the Job Tracker UI?
+  - 91 › 4. Do I have to upgrade or make changes on my side to use this feature? · 95 › 5. Is this feature available for new builds, or can I apply it to existing builds? · 99 › 6. What happens if my job is already pinned in cdconfig?
+- palantir/docs/foundry/code-repositories/navigation.md · Documentation | Code Repositories > Navigation · copied 2026-12-05 · 179 lines
+  - 20 Code tab · 31 › In-App help · 39 › Branch options · 49 › Code editor options · 63 › File editor · 67 › Helper panels · 109 › Status bar · 118 Branches tab · 135 Tags tab · 145 Pull requests tab · 151 › Filtering pull requests · 157 › Reviewing pull requests · 163 Checks tab · 175 Settings tab
+- palantir/docs/foundry/code-repositories/ontology-imports.md · Documentation | Administer repositories > Ontology imports · copied 2026-12-05 · 11 lines
+- palantir/docs/foundry/code-repositories/overview.md · Documentation | Code Repositories > Overview · copied 2026-12-05 · 47 lines
+  - 21 Repository types · 29 Clone a repository locally
+- palantir/docs/foundry/code-repositories/prepare-datasets-download.md · Documentation | Advanced workflows > Prepare datasets for download · copied 2026-12-05 · 95 lines
+  - 17 Prepare data · 47 Reduce to one partition and set output format · 55 › Pipeline Builder · 65 › Python · 79 › SQL · 91 Access the file for download
+- palantir/docs/foundry/code-repositories/preview-transforms.md · Documentation | Transforms > Preview transforms · copied 2026-12-05 · 84 lines
+  - 17 Running Preview · 35 Configuring Preview with files · 45 Configuring Preview with models · 47 › Model Assets · 55 Previewing transforms created in transforms generator
+- palantir/docs/foundry/code-repositories/publish-artifact.md · Documentation | Artifact repositories > Publish an Artifact · copied 2026-12-05 · 44 lines
+  - 34 Find consumers of a Conda artifact
+- palantir/docs/foundry/code-repositories/readme.md · Documentation | Code Repositories > Documentation · copied 2026-12-05 · 66 lines
+  - 17 Features · 21 › Inline image previews · 29 › Mentioning Foundry users · 35 › Referencing Foundry resources · 41 › Linking to files in the repository · 45 › Syntax highlighting · 54 › Tables · 64 › Links
+- palantir/docs/foundry/code-repositories/recall-artifact.md · Documentation | Artifact repositories > Recall an Artifact · copied 2026-12-05 · 35 lines
+  - 25 Unrecall · 33 Delete
+- palantir/docs/foundry/code-repositories/repository-settings.md · Documentation | Administer repositories > Repository settings · copied 2026-12-05 · 38 lines
+  - 19 Commit message settings · 23 Repository upgrades · 27 Dataset aliases · 36 External systems
+- palantir/docs/foundry/code-repositories/repository-upgrades.md · Documentation | Administer repositories > Repository upgrades · copied 2026-12-05 · 50 lines
+  - 13 Automatic upgrades · 32 File overwrites · 38 Impact analysis · 42 Manual branch upgrade
+- palantir/docs/foundry/code-repositories/spark-profiles.md · Documentation | Administer repositories > Spark profiles · copied 2026-12-05 · 37 lines
+  - 20 › Importing Spark Profiles · 35 › Spark Profiles enabled
+- palantir/docs/foundry/code-repositories/unit-tests.md · Documentation | Code Repositories > Unit tests · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/code-repositories/use-project-references.md · Documentation | Transforms > Use project references · copied 2026-12-05 · 29 lines
+  - 15 Instructions · 25 Project references and permissions

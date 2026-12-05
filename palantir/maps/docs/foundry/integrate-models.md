@@ -1,0 +1,100 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/integrate-models
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/integrate-models/auto-serialization-reference.md · Documentation | API References > API: Model save and load · copied 2026-12-05 · 345 lines
+  - 13 How to write a model serializer · 25 Implementation of provided serializers · 29 › palantir\_models.serializers.CloudPickleSerializer · 57 › palantir\_models.serializers.DillSerializer · 85 › palantir\_models.serializers.HfAutoModelSerializer · 115 › palantir\_models.serializers.HfAutoTokenizerSerializer · 141 › palantir\_models.serializers.HfPipelineSerializer
+  - 170 › palantir\_models.serializers.JsonSerializer · 198 › palantir\_models.serializers.PytorchStateSerializer · 228 › palantir\_models.serializers.TensorflowKerasSerializer · 295 › palantir\_models.serializers.XGBoostSerializer · 319 › palantir\_models.serializers.YamlSerializer
+- palantir/docs/foundry/integrate-models/container-model-adapter-example.md · Documentation | Container models > Example: Implement a container model adapter · copied 2026-12-05 · 55 lines
+- palantir/docs/foundry/integrate-models/container-models-faq.md · Documentation | Container models > FAQ · copied 2026-12-05 · 53 lines
+  - 11 › Is there a central place to view all user uploaded images within Foundry? · 15 › Are container-backed models compatible with live deployments? · 19 › Is there a particular base image that should be used when creating images to push to Foundry? · 23 › Is there a standard API that the image must expose? · 27 › What is the maximum image size for containerized models?
+  - 31 › Does Foundry support the execution of Windows-based containers? · 35 › Can I use multiple containers within my model? · 39 › Are container-backed models supported on all Foundry instances? · 43 › How do I enable telemetry on my model? · 47 › Will telemetry work for all types of models? · 51 › How can I test if my container has the necessary commands and settings for telemetry?
+- palantir/docs/foundry/integrate-models/container-overview.md · Documentation | Container models > Overview · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/integrate-models/evaluation-reference.md · Documentation | API References > API: Model evaluations · copied 2026-12-05 · 206 lines
+  - 13 `palantir_models.transforms.evaluation` · 35 › Parameters · 42 `ModelInput.create_evaluation` · 55 › Parameters · 62 `palantir_models.evaluations.Evaluation` · 80 `Evaluation.log_metric` · 92 › Parameters · 101 `Evaluation.log_metrics` · 115 › Parameters · 122 `Evaluation.log_image` · 138 › Parameters · 149 `Evaluation.log_plot` · 167 › Parameters · 178 `Evaluation.log_table`
+  - 197 › Parameters
+- palantir/docs/foundry/integrate-models/evaluations-builtin.md · Documentation | Model evaluations > Built-in evaluators · copied 2026-12-05 · 151 lines
+  - 15 The `evaluate` function · 45 › Inputs, targets, and predictions · 51 › Model requirements · 60 Regression · 86 Classification · 106 › Configuration options · 131 Group built-in metrics into subsets
+- palantir/docs/foundry/integrate-models/evaluations-faq.md · Documentation | Model evaluations > FAQ · copied 2026-12-05 · 53 lines
+  - 11 How is an evaluation different from an experiment? · 15 Where can I author evaluations? · 19 Why does writing an evaluation fail with a permission error? · 23 Which model version does an evaluation apply to? · 27 How do I evaluate a new model version that was just created? · 31 Do evaluation names need to be unique? · 35 What happens to an evaluation if my build fails?
+  - 39 How do I evaluate the same model in more than one way? · 43 How do I compare evaluations across model versions? · 47 What types of data can I log to an evaluation? · 51 Do I need scikit-learn to write evaluations?
+- palantir/docs/foundry/integrate-models/evaluations-overview.md · Documentation | Model evaluations > Overview · copied 2026-12-05 · 176 lines
+  - 17 Evaluation sets · 28 Create evaluations · 54 Logging · 58 › Subsets · 91 › Log metrics · 103 › Log images · 129 › Log plots · 145 › Log tables · 161 Limits
+- palantir/docs/foundry/integrate-models/evaluations-visualize.md · Documentation | Model evaluations > Visualize evaluations · copied 2026-12-05 · 93 lines
+  - 19 Select an evaluation · 31 Navigate back to a model version · 39 Running an evaluation · 47 Create a schedule · 53 Tabs · 57 › Metrics tab · 67 › Images tab · 77 › Plots tab · 87 › Tables tab
+- palantir/docs/foundry/integrate-models/evaluations-writing.md · Documentation | Model evaluations > Author and run evaluations · copied 2026-12-05 · 116 lines
+  - 17 A complete example · 59 Determine which model version is evaluated · 75 Construct subsets · 98 Evaluate versions on other branches · 112 Run built-in evaluators
+- palantir/docs/foundry/integrate-models/experiment-reference.md · Documentation | API References > API: Model experiments · copied 2026-12-05 · 242 lines
+  - 13 `palantir_models.experiments.Experiment` · 30 `palantir_models.experiments.ErrorHandlerType` · 52 `Experiment.log_param` · 63 › Parameters · 72 `Experiment.log_params` · 85 › Parameters · 92 `Experiment.log_metric` · 106 › Parameters · 117 `Experiment.log_metrics` · 134 › Parameters · 143 `Experiment.log_image` · 157 › Parameters · 170 `Experiment.log_plot` · 187 › Parameters
+  - 200 `Experiment.log_table` · 219 › Parameters · 230 `Experiment.as_mlflow_run`
+- palantir/docs/foundry/integrate-models/experiments-overview.md · Documentation | Model experiments > Overview · copied 2026-12-05 · 248 lines
+  - 13 Why use experiments? · 19 Create experiments · 61 Publish experiments · 71 Logging · 75 › Log hyperparameters · 96 › Log metrics · 111 › Log images · 137 › Log plots · 157 › Log tables · 173 MLflow · 226 › Limitations of MLflow integration · 235 Limits
+- palantir/docs/foundry/integrate-models/experiments-visualize.md · Documentation | Model experiments > Visualize experiments · copied 2026-12-05 · 77 lines
+  - 17 Select experiments · 25 Expand charts · 35 Parallel coordinate plot · 49 Images · 63 Plots · 71 Tables
+- palantir/docs/foundry/integrate-models/external-model-connection-databricks.md · Documentation | Externally hosted models > Example: Integrate a Databricks model · copied 2026-12-05 · 193 lines
+  - 21 Publish and tag a Databricks tabular model adapter · 25 › Example Databricks tabular model adapter · 95 Configure the Databricks tabular model · 101 › Select an egress policy · 107 › Configure model adapter · 113 › Configure connection URL · 119 › Configure credential configuration · 129 Use the Databricks tabular model · 133 › Use the Databricks tabular model in a live deployment
+  - 139 › Use the Databricks tabular model in a transform
+- palantir/docs/foundry/integrate-models/external-model-connection-open-ai.md · Documentation | Externally hosted models > Example: Integrate an Open AI model · copied 2026-12-05 · 154 lines
+  - 15 Example Open AI model adapter · 106 Open AI model configuration · 112 › Select an egress policy · 118 › Configure model adapter · 124 › Configure URL and connection configuration · 138 › Configure credential configuration · 148 Open AI model usage
+- palantir/docs/foundry/integrate-models/external-model-connection-sagemaker.md · Documentation | Externally hosted models > Example: Integrate a SageMaker model · copied 2026-12-05 · 149 lines
+  - 15 Example Amazon SageMaker tabular model adapter · 103 Amazon SageMaker tabular model configuration · 109 › Select an egress policy · 115 › Configure model adapter · 121 › Configure connection configuration · 132 › Configure credential configuration · 143 Amazon SageMaker tabular model usage
+- palantir/docs/foundry/integrate-models/external-model-connection-vertex-ai.md · Documentation | Externally hosted models > Example: Integrate a Vertex AI model · copied 2026-12-05 · 150 lines
+  - 15 Example Vertex AI tabular model adapter · 104 Vertex AI tabular model configuration · 110 › Select an egress policy · 116 › Configure model adapter · 122 › Configure connection configuration · 134 › Configure credential configuration · 144 Vertex AI tabular model usage
+- palantir/docs/foundry/integrate-models/external-model-connection.md · Documentation | Externally hosted models > Integrate an externally hosted model · copied 2026-12-05 · 248 lines
+  - 15 Benefits of wrapping an externally hosted model in Foundry · 30 Additional considerations for language models · 34 Create a custom connection to an externally hosted model · 44 › 1. Create a new model · 56 › 2. Select method of adding a model · 62 › 3. Set egress policy · 70 › 4. Configure model adapter · 76 › 5. Configure model connection · 85 › 6. Configure credentials
+  - 93 › 7. Configure details and submit model · 103 › View externally hosted models · 113 Test and operationalize an externally hosted model · 120 › Live deployment in modeling objectives · 126 › Batch pipelines in modeling objectives · 130 › Python transforms · 188 Example model adapter structure
+- palantir/docs/foundry/integrate-models/import-huggingface-models.md · Documentation | Models uploaded as files > Import a Hugging Face model · copied 2026-12-05 · 122 lines
+  - 20 Hugging Face · 27 › Import the model files as a dataset · 69 › Allowlist Hugging Face domains · 118 › Usage in Foundry
+- palantir/docs/foundry/integrate-models/instrumentation-telemetry.md · Documentation | Models > Instrumentation and telemetry · copied 2026-12-05 · 73 lines
+  - 17 Supported telemetry types · 23 Environment dependencies · 30 › Logs · 51 › Spans
+- palantir/docs/foundry/integrate-models/integrate-overview.md · Documentation | Models > Overview · copied 2026-12-05 · 29 lines
+  - 22 Model adapters
+- palantir/docs/foundry/integrate-models/language-models-adapters.md · Documentation | API References > API: Language model adapters · copied 2026-12-05 · 1188 lines
+  - 21 Seq2SeqLMModelAdapter · 23 › Usage · 31 › Model API · 36 NerAdapter · 38 › Usage · 46 › Model API · 57 EmbeddingAdapter · 59 › Usage · 67 › Model API · 72 TextClassificationAdapter · 74 › Usage · 82 › Model API · 89 ZeroShotClassificationAdapter · 91 › Usage · 99 › Model API · 108 Model adapter source code · 110 › foundry-huggingface-adapters/python/huggingface\_adapters/utils/\_hf.py
+  - 141 › foundry-huggingface-adapters/python/huggingface\_adapters/utils/\_io.py · 160 › foundry-huggingface-adapters/python/huggingface\_adapters/utils/device\_mixin.py · 201 › foundry-huggingface-adapters/python/huggingface\_adapters/utils/rouge.py · 381 › foundry-huggingface-adapters/python/huggingface\_adapters/causal\_lm\_adapter.py
+  - 464 › foundry-huggingface-adapters/python/huggingface\_adapters/embedding\_adapter.py · 573 › foundry-huggingface-adapters/python/huggingface\_adapters/ner\_adapter.py · 640 › foundry-huggingface-adapters/python/huggingface\_adapters/s2slm\_adapter.py · 890 › foundry-huggingface-adapters/python/huggingface\_adapters/text\_classification\_adapter.py
+  - 1007 › foundry-huggingface-adapters/python/huggingface\_adapters/zeroshot\_adapter.py · 1158 › foundry-huggingface-adapters/conda\_recipe/meta.yaml
+- palantir/docs/foundry/integrate-models/language-models-generic-chat-completion.md · Documentation | API References > API: Generic chat completion · copied 2026-12-05 · 116 lines
+  - 15 Example · 55 `GenericChatCompletionRequest` · 72 Message structure · 90 `GenericChatCompletionResponse` · 103 Model selection and custom models
+- palantir/docs/foundry/integrate-models/language-models-transforms-inputs.md · Documentation | API References > API: Language model transform inputs · copied 2026-12-05 · 112 lines
+  - 24 `OpenAiGptChatLanguageModelInput` · 33 `GenericChatCompletionLanguageModelInput` · 44 `GenericCompletionLanguageModelInput` · 53 `GenericEmbeddingModelInput` · 62 `OpenAiGptChatLanguageModel` · 75 `GenericChatCompletionLanguageModel` · 90 `GenericCompletionLanguageModel` · 103 `GenericEmbeddingModel`
+- palantir/docs/foundry/integrate-models/model-adapter-api.md · Documentation | Model adapters > Model API definition · copied 2026-12-05 · 388 lines
+  - 15 Example `api()` implementation · 62 API types · 134 Specifying tabular columns · 138 › Column types · 158 Parameter types · 175 NDArray Type · 179 › Supported dtypes · 193 › Shape specification · 197 › Example usage · 225 › Using models with NDArray in transforms · 241 › Using NDArray in Functions · 256 Object and ObjectSet types · 284 Example `predict()` implementation
+  - 313 API definition requirements · 315 › Requirements for Objectives batch deployment · 319 › Requirements for Objectives evaluation · 377 › Requirements for Direct Function Publishing and Model use in Functions
+- palantir/docs/foundry/integrate-models/model-adapter-creation.md · Documentation | Model adapters > Creating model adapters · copied 2026-12-05 · 69 lines
+  - 37 Model Adapter Library template · 53 Model Training template · 63 Code Workspaces
+- palantir/docs/foundry/integrate-models/model-adapter-overview.md · Documentation | Model adapters > Overview · copied 2026-12-05 · 53 lines
+  - 23 Adapter components · 27 › Initialization · 39 › API · 45 › Inference
+- palantir/docs/foundry/integrate-models/model-adapter-reference.md · Documentation | API References > API: ModelAdapter reference · copied 2026-12-05 · 789 lines
+  - 15 ModelAdapter implementation · 94 Define adapter runtime configuration · 129 Model `save()` and `load()` · 137 `Save` · 139 › ModelStateWriter · 171 › Example: ModelStateWriter · 191 `Load` · 193 › ModelStateReader · 222 › Example: ModelStateReader · 244 › ContainerizedApplicationContext · 272 › Example: ContainerizedApplicationContext · 294 › ExternalModelContext
+  - 327 › Example: ExternalApplicationContext · 363 Model API · 367 › Example `api()` · 388 › Model inputs · 462 › Tabular inputs · 490 › Parameter inputs · 507 › FileSystem inputs · 511 › MediaReference inputs · 515 › Object and ObjectSet inputs · 521 › API enforcement · 541 › Model outputs · 570 Model inference · 572 › The `predict()` method · 576 › `predict()` method example
+  - 599 › The `run_inference()` method · 603 › Inputs · 607 › Example: Input · 653 › Outputs · 657 › Example: Output · 707 Media references · 762 › Example: MediaReference adapter
+- palantir/docs/foundry/integrate-models/model-asset-code-repositories-sklearn.md · Documentation | Models trained in Foundry > Example: Binary classification with scikit-learn · copied 2026-12-05 · 205 lines
+  - 15 1. Author a model adapter · 76 2. Write a Python transform to train a model · 126 3. Consume the Model · 128 › Run inference in a Python transform · 158 › Perform live inference in a modeling objective
+- palantir/docs/foundry/integrate-models/model-asset-code-repositories.md · Documentation | Models trained in Foundry > Train in Code Repositories · copied 2026-12-05 · 188 lines
+  - 21 1. Author a model adapter · 31 › Model adapter implementation · 39 2. Write a Python transform to train a model · 72 › (Optional) Log metrics and hyperparameters to a model experiment · 78 3. Preview your Python transform to test your logic · 82 › ModelOutput preview · 88 › ModelInput preview · 94 4. Build your Python transform to publish the trained model · 102 5. Consume the model
+  - 104 › Submit to a Modeling Objective · 112 › Run inference in Python Transforms · 149 ModelInput and ModelOutput APIs · 153 › ModelInput · 173 › ModelOutput
+- palantir/docs/foundry/integrate-models/model-asset-code-workspaces.md · Documentation | Models trained in Foundry > Train in a Jupyter® notebook · copied 2026-12-05 · 192 lines
+  - 25 Create a Jupyter® code workspace · 34 Import data and write model training code · 40 › Import data into the workspace · 57 › Write model training code · 100 Add a model output and implement the model adapter · 150 › (Optional) Log metrics and hyperparameters to a model experiment · 156 Publish the model to Foundry · 178 Consume the model
+- palantir/docs/foundry/integrate-models/model-asset-files-iris.md · Documentation | Models uploaded as files > Example: Upload a scikit-learn model · copied 2026-12-05 · 129 lines
+  - 13 Create the model from model files · 42 › 1. Upload the model files to an unstructured dataset · 48 2. Create a repository for model adapter logic · 52 › 3. Publish your model files as a model · 105 › 4. Consume the published model
+- palantir/docs/foundry/integrate-models/model-asset-files.md · Documentation | Models uploaded as files > Upload a model from pre-trained files · copied 2026-12-05 · 121 lines
+  - 20 Create a model from model files · 27 › 1. Upload model files to an unstructured dataset · 43 › 2. Create a model training repository to define model adapter logic · 51 › 3. Publish weights to a model · 115 › 4. Consume the published model
+- palantir/docs/foundry/integrate-models/model-asset-osdk.md · Documentation | Model adapters > Model adapters in the Ontology · copied 2026-12-05 · 59 lines
+  - 13 Object and object set inputs in model adapters · 43 Use the Platform SDK in a model adapter
+- palantir/docs/foundry/integrate-models/serialization.md · Documentation | Model adapters > Model serialization · copied 2026-12-05 · 246 lines
+  - 13 Auto serialization · 27 › How to use a default serializer · 35 › Example model definition using `auto_serialization` · 90 › Example model definition using multiple `auto_serialization` · 119 Default serializers · 121 › Dill · 127 › Cloudpickle · 133 › JSON · 137 › YAML · 141 › Hugging Face · 222 › PyTorch · 226 › TensorFlow · 230 › XGBoost · 234 › Spark MLlib
+  - 238 › Writing your own AutoSerializer · 244 Custom Serialization
+- palantir/docs/foundry/integrate-models/spark-distributed-model-training.md · Documentation | Models trained in Foundry > Spark distributed model training · copied 2026-12-05 · 166 lines
+  - 22 1. Configure your Spark environment · 26 › Required Spark profile · 45 2. Set up distributed training libraries · 47 › Set up an XGBoost Spark estimator · 68 › Set up GPU support for distributed model training · 96 3. Distributed hyperparameter optimization · 103 4. Use SparkXGBClassifier or SparkXGBRegressor with a model adapter · 114 › Example model adapter
+  - 134 › Training and adapter initialization
+- palantir/docs/foundry/integrate-models/spark-models.md · Documentation | Models trained in Foundry > Spark ML models · copied 2026-12-05 · 123 lines
+  - 17 Spark Model training & batch inference · 121 › Live inference
+- palantir/docs/foundry/integrate-models/transform-model-input.md · Documentation | API References > API: ModelInput in transforms · copied 2026-12-05 · 215 lines
+  - 13 Class definition · 26 Parameters · 35 Examples · 39 › Model inference in single-node transforms (recommended) · 69 › Distributed inference in Spark transforms · 91 Usage notes · 93 › Importing the adapter code when not using a sidecar container · 99 › Specifying a version · 108 › Running models as sidecar containers · 172 › Distributed inference using Spark executors
+- palantir/docs/foundry/integrate-models/upgrade-model-adapter.md · Documentation | Models trained in Foundry > Upgrade Model Adapter Without Retraining · copied 2026-12-05 · 47 lines
+  - 34 Upgrade Model Adapter from Models App
+- palantir/docs/foundry/integrate-models/upload-image-container-model.md · Documentation | Container models > Upload images with a container model · copied 2026-12-05 · 96 lines
+  - 13 1. Create a model · 23 2. Push an image to the model · 60 3. Configure the model version · 76 4. View model versions
