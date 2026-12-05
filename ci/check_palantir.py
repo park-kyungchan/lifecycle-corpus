@@ -1,9 +1,10 @@
-"""Check the root palantir/ of this corpus against specs/palantir.md, and render its three indexes.
+"""Check the root palantir/ of this corpus against specs/palantir.md, and render its navigation.
 
   python3 -I -B ci/check_palantir.py             check; one line `<code>@<path>[:<line>]` per refusal
-  python3 -I -B ci/check_palantir.py --render    write palantir/INDEX.md, palantir/TRENDS.md,
-                                                 palantir/SOURCES.md, palantir/talks/INDEX.md and their
-                                                 lines of SHA256SUMS, then check
+  python3 -I -B ci/check_palantir.py --render    write palantir/START.md, INDEX.md, TRENDS.md,
+                                                 SOURCES.md, talks/INDEX.md and every file under
+                                                 palantir/maps/ (removing a map no longer rendered)
+                                                 and their lines of SHA256SUMS, then check
   python3 -I -B ci/check_palantir.py --former P  print the present path of the file that had path P
 
 The tree checked is the directory that holds this file's ci/. While palantir/index/manifest.jsonl
@@ -31,7 +32,14 @@ TRENDS = "palantir/TRENDS.md"
 SOURCES = "palantir/SOURCES.md"
 TALKS_INDEX = "palantir/talks/INDEX.md"
 TALKS_README = "palantir/talks/README.md"
-RENDERED = (INDEX, TRENDS, SOURCES, TALKS_INDEX)
+START = "palantir/START.md"
+MAPS = "palantir/maps/"
+RENDERED = (INDEX, TRENDS, SOURCES, TALKS_INDEX, START)
+BOUNDED = frozenset((INDEX, TRENDS, SOURCES, START))
+BOUND = 40960
+LINE_MAX = 400
+START_LINES = 150
+START_MONTHS = 6
 REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES)
 INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES))
 
@@ -50,6 +58,74 @@ HEX = re.compile(r"[0-9a-f]{64}\Z")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\Z")
 OUTSIDE_NAME = re.compile(r"1[1-9]-")
 RENDER_COMMAND = "python3 -I -B ci/check_palantir.py --render"
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+NAME = re.compile(r"palantir/[^\s`|;:,()\[\]<>\"'*]+")
+PUBLISHED = re.compile(r"Date published:[\s*_]*([0-9]{4}-[0-9]{2}-[0-9]{2})")
+RELEASE_DATE = re.compile(r"- Date: ([A-Z][a-z]+) ([0-9]{1,2}), ([0-9]{4})((?: \|[^|]*)*)\Z")
+MONTH_NAMES = {name: i for i, name in enumerate(
+    ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+     "November", "December"), 1)}
+MARKS = (("rename", re.compile(r"(?i:\brenam|\bnow (?:called|named|known as)\b|\bformerly\b"
+                               r"|\bpreviously (?:called|named|known))")),
+         ("deprecation", re.compile(r"(?i:deprecat|\bsunset|end[- ]of[- ](?:life|support)"
+                                    r"|\bretir(?:e|ed|es|ing|ement)\b|\bno longer (?:available|supported))")),
+         ("GA", re.compile(r"\bGA\b|(?i:generally available|general availability)")))
+MONTH_FILE = re.compile(r"palantir/docs/([^/]+)/announcements/([0-9]{4}-[0-9]{2})\.md\Z")
+YEAR_FILE = re.compile(r"palantir/docs/([^/]+)/release-notes/([0-9]{4})\.md\Z")
+WRITING_KINDS = {"blog": "blog", "site": "site", "whitepapers": "whitepaper"}
+KIND_CLASS = {"blog": "publisher writing", "site": "publisher writing", "whitepaper": "publisher writing",
+              "community": "community threads", "talk-video": "talk transcripts"}
+CELL_LEGEND = ("Each decision: its routes as `role: path:a-b · class · § the heading the lines are"
+               " under`. decides: the docs passage that decides it; also: a passage that adds to it;"
+               " said: what a talk said (a talk, never documentation), the latest first. Read only those"
+               " lines; cite `path:a-b`.")
+DOCS_LEGEND = ("One line a copy: path, title, copy date, length; then its level-2 headings as `line"
+               " heading` and its level-3 headings as `line › heading`. A section runs from its"
+               " heading's line to the line before the next heading. Read only those lines (`sed -n"
+               " 'a,bp' path`) and cite `path:a-b`; a copy marked \"same body as\" is cited by"
+               " the copy it names.")
+DOCS_API = (" API endpoint pages are listed by title and path only: below their description lines,"
+            " each holds the endpoint's JSON body, which is not for reading whole.")
+CHANGES_LEGEND = ("Each entry: the date it was published, its `path:a-b` in a docs copy, its"
+                  " heading, [rename], [deprecation] or [GA] where its heading or type says so, and for a"
+                  " release note its application and type. Give that date when you cite a change, and"
+                  " say which older passage it supersedes; a docs copy of a page shows the page as of"
+                  " its copy date.")
+TALKS_LEGEND = ("Each route of role said: the decision, the transcript lines, and the docs copy that"
+                " confirms it or `not documented yet`. Cite a talk as a talk (\"said at <event>\"),"
+                " never as documentation.")
+SOURCES_DOCS_LEGEND = ("By section of the catalog: one line a page, its title, its copy (or"
+                       " `not copied`) and its URL.")
+SOURCES_KIND_LEGEND = ("Newest first, undated last: one line a publication, its date, title, copy (or"
+                       " `not copied`) and URL.")
+START_ORDER = [
+    "1. Read this file.",
+    "2. Open the map of the question's cell (table \"Cells\" below): each decision with the lines that",
+    "   decide it, add to it and what a talk said, each with its source's class and the heading it is under.",
+    "3. Then, for what a product does, the docs map of its section (\"Maps and indexes\" below lists one",
+    "   file per product, which lists its sections); for what changed and when, the changes map of the",
+    "   month (\"Newest months of changes\" below; every month in palantir/TRENDS.md).",
+    "4. Read only the line ranges a map names: `sed -n '<a>,<b>p' <path>`. Never read a copy whole.",
+    "5. Cite each passage you use as `path:a-b`, with its class and, for a change, its date.",
+]
+START_RULES = [
+    "- Name the class of each source: docs copy (palantir/docs/), talk transcript (the `## Transcript`",
+    "  section of a file under palantir/talks/<event>/), publisher writing (blog, site or whitepaper under",
+    "  palantir/writing/), community thread (palantir/writing/community/). Prefer docs copies for what the",
+    "  product does, and talks for what Palantir said or plans.",
+    "- Give the date of any change (the `Date published` of an announcement or the date of a release",
+    "  note, both in the changes maps) and say which older passage it supersedes; cite both.",
+    "- A docs copy shows its page as of its copy date. A statement older than a dated change is out of",
+    "  date: say so, and say what replaced it.",
+    "- When two passages disagree, cite both and say which is current and why (the later dated one; a",
+    "  docs copy over a talk or a writing for what the product does).",
+    "- Say \"not in the corpus\" only after the maps and the search below found nothing.",
+    "- Never cite palantir/index/, palantir/maps/, palantir/raw/, this file or another index, a talk's",
+    "  synthesized sections (its front matter's `synthesized`: TL;DR, Outline, Key facts, Corrections",
+    "  log; nor its `summary`), or a copy that a docs map marks \"same body as\" another: cite that one.",
+    "- A talk was transcribed from its video: a name or a number can be misheard. Where a talk and a docs",
+    "  copy differ, the copy says what is documented.",
+]
 
 
 # ---- reading ---------------------------------------------------------------------------------
@@ -60,7 +136,7 @@ def class_of(path):
         return None
     parts = path[len(P):].split("/")
     if len(parts) == 1:
-        return "index" if parts[0] in ("README.md", "INDEX.md", "TRENDS.md", "SOURCES.md") else None
+        return "index" if parts[0] in ("README.md", "START.md", "INDEX.md", "TRENDS.md", "SOURCES.md") else None
     top = parts[0]
     if top == "docs":
         return "documentation"
@@ -68,7 +144,7 @@ def class_of(path):
         return "writing"
     if top == "talks":
         return "index" if len(parts) == 2 or parts[-1] == "README.md" else "talk"
-    if top == "index":
+    if top in ("index", "maps"):
         return "index"
     if top == "raw":
         return "raw"
@@ -343,7 +419,7 @@ def check_places(s):
 
 
 def check_manifest(s, rendering):
-    present = set(s.files) - {MANIFEST}
+    present = {rel for rel in s.files if not rel.startswith(MAPS)} - {MANIFEST}
     if rendering:
         present |= set(RENDERED)
     prev = None
@@ -352,6 +428,9 @@ def check_manifest(s, rendering):
             s.refuse("record_invalid", MANIFEST, n)
             continue
         path = obj["path"]
+        if path.startswith(MAPS):
+            s.refuse("record_invalid", MANIFEST, n)
+            continue
         if prev is not None and path <= prev:
             s.refuse("unsorted", MANIFEST, n)
         prev = path
@@ -570,13 +649,6 @@ def check_outside(s):
                 s.refuse("outside_root", rel)
 
 
-def check_rendered(s):
-    for rel, text in render(s).items():
-        f = s.root / rel
-        if not f.is_file() or f.read_bytes() != text.encode("utf-8"):
-            s.refuse("render_differs", rel)
-
-
 # ---- rendering -------------------------------------------------------------------------------
 
 def cell_text(v):
@@ -598,191 +670,677 @@ def latest(said):
     return best[1] if best else None
 
 
-def render(s):
-    by_decision = {}
-    for _, r in s.routes:
-        by_decision.setdefault(r["decision"], []).append(r)
-    question = {d["id"]: d["question"] for _, d in s.decisions}
+def by_bytes(x):
+    return x.encode("utf-8")
 
-    def label(i):
-        q = question.get(i)
-        return f"`{cell_text(i)}`: {cell_text(q)}" if q is not None else f"`{cell_text(i)}`"
 
-    def refs(i, role):
-        return "; ".join(ref(r) for r in by_decision.get(i, []) if r["role"] == role)
+def rendered_line(sources):
+    return f"Rendered by `{RENDER_COMMAND}` from {sources}; do not edit it by hand."
 
-    def last_said(i):
-        r = latest([r for r in by_decision.get(i, []) if r["role"] == "said"])
-        return ref(r) if r else ""
 
-    out = [f"Rendered by `{RENDER_COMMAND}` from {CONCEPTS}, {DECISIONS} and {ROUTES};"
-           " do not edit it by hand.", "",
-           "# Palantir: decisions by the order of use", "",
-           "One row a decision: the passages that decide it, those that add to it, and what"
-           " Palantir most recently said of it in a talk. Read only the lines a route names.", ""]
-    for c in s.cells:
-        out += [f"## {cell_text(c.get('title', ''))} (`{c['id']}`)", "",
-                cell_text(c.get("definition", "")), ""]
-        rows = [d for _, d in s.decisions if d["cell"] == c["id"] and d["silent"] is False]
-        if not rows:
-            out += ["No decision yet.", ""]
+def size_of(lines):
+    return sum(len(line.encode("utf-8")) + 1 for line in lines)
+
+
+def wrap_line(line, indent="  "):
+    """A line over LINE_MAX characters broken at spaces into continuation lines, indented; nothing is
+    cut, so a word longer than the bound stays whole (and is refused size_exceeded)."""
+    if len(line) <= LINE_MAX:
+        return [line]
+    body = line.lstrip(" ")
+    lead = line[:len(line) - len(body)]
+    words = body.split(" ")
+    out, cur = [], lead + words[0]
+    for word in words[1:]:
+        if len(cur) + 1 + len(word) > LINE_MAX and cur.strip():
+            out.append(cur)
+            cur = lead + indent + word
+        else:
+            cur += " " + word
+    out.append(cur)
+    return out
+
+
+def pack(prefix, items, sep=" · "):
+    """Items joined by sep into lines of at most LINE_MAX characters, each beginning with prefix."""
+    out, cur = [], None
+    for item in items:
+        if cur is not None and len(cur) + len(sep) + len(item) <= LINE_MAX:
+            cur += sep + item
             continue
-        out += ["| Decision | Decides | Also | Latest said |", "| --- | --- | --- | --- |"]
-        for d in rows:
-            i = d["id"]
-            out.append(f"| {label(i)} | {refs(i, 'decides')} | {refs(i, 'also')} | {last_said(i)} |")
-        out.append("")
-    out += ["## Silent decisions", "",
-            "The publisher decides none of these; each names the search that showed it.", ""]
-    silent = [d for _, d in s.decisions if d["silent"] is not False]
-    if silent:
-        out += ["| Decision | Cell | Search | Also | Latest said |",
-                "| --- | --- | --- | --- | --- |"]
-        for d in silent:
-            i = d["id"]
-            out.append(f"| {label(i)} | `{cell_text(d['cell'])}` | {cell_text(d['silent'])}"
-                       f" | {refs(i, 'also')} | {last_said(i)} |")
-        out.append("")
-    else:
-        out += ["None.", ""]
-    index = "\n".join(out[:-1]) + "\n"
+        if cur is not None:
+            out += wrap_line(cur)
+        cur = prefix + item
+    if cur is not None:
+        out += wrap_line(cur)
+    return out
 
-    talks = [(rel, fm) for rel, fm in sorted(s.fm.items()) if fm is not None and fm.get("event")]
-    events = sorted({fm["event"] for _, fm in talks}, key=lambda e: e.encode("utf-8"), reverse=True)
-    cell_of = {d["id"]: d["cell"] for _, d in s.decisions}
-    out = [f"Rendered by `{RENDER_COMMAND}` from the front matter of the session files under"
-           f" palantir/talks/ and from {ROUTES}; do not edit it by hand.", "",
-           "# Palantir: what was said, by event", "",
-           "From the newest event: its session files, then the routes of role said by cell, each"
-           " with the documentation that confirms it.", ""]
-    if not events:
-        out += ["No session file yet.", ""]
-    for e in events:
-        out += [f"## {cell_text(e)}", "", "| File | Title | Session type | Duration |",
-                "| --- | --- | --- | --- |"]
-        for rel, fm in talks:
-            if fm["event"] == e:
+
+def outline(text):
+    """(number of lines, [(line, level, heading)]) of a Markdown text: its headings outside the front
+    matter and the code fences, with lines numbered as `sed -n` numbers them."""
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    start = 0
+    if lines and lines[0].rstrip() == "---":
+        start = next((i + 1 for i in range(1, len(lines)) if lines[i].rstrip() == "---"), 0)
+    heads, fence = [], None
+    for i in range(start, len(lines)):
+        line = lines[i]
+        if fence is not None:
+            bare = line.strip()
+            if bare and set(bare) == {fence[0]} and len(bare) >= len(fence):
+                fence = None
+            continue
+        m = FENCE.match(line)
+        if m:
+            fence = m.group(1)
+            continue
+        h = HEADING.match(line)
+        if h and h.group(2):
+            heads.append((i + 1, len(h.group(1)), h.group(2)))
+    return len(lines), heads
+
+
+def announcement_entries(text):
+    """(date or None, first line, last line, heading) of each level-2 section of an announcements copy."""
+    lines = text.split("\n")
+    n, heads = outline(text)
+    h2 = [(ln, h) for ln, level, h in heads if level == 2]
+    out = []
+    for k, (ln, h) in enumerate(h2):
+        end = h2[k + 1][0] - 1 if k + 1 < len(h2) else n
+        while end > ln and lines[end - 1].strip() in ("", "***", "---", "* * *", "___"):
+            end -= 1
+        date = None
+        for j in range(ln, end):
+            m = PUBLISHED.search(lines[j])
+            if m and date_ok(m.group(1)):
+                date = m.group(1)
+                break
+        out.append((date, ln, end, h))
+    return out
+
+
+def release_entries(text):
+    """(date, first line, last line, heading, fields) of each entry of a yearly release-notes copy: a
+    level-2 heading whose next line that is not blank is `- Date: <Month> <D>, <YYYY> | ...`."""
+    lines = text.split("\n")
+    n, heads = outline(text)
+    starts = []
+    for ln, level, h in heads:
+        if level != 2:
+            continue
+        j = ln
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        m = RELEASE_DATE.match(lines[j].strip()) if j < len(lines) else None
+        if not m or m.group(1) not in MONTH_NAMES:
+            continue
+        try:
+            date = datetime.date(int(m.group(3)), MONTH_NAMES[m.group(1)], int(m.group(2))).isoformat()
+        except ValueError:
+            continue
+        fields = {}
+        for part in m.group(4).split("|"):
+            key, _, value = part.partition(":")
+            if value.strip():
+                fields[key.strip()] = value.strip()
+        starts.append((ln, h, date, fields))
+    out = []
+    for k, (ln, h, date, fields) in enumerate(starts):
+        end = starts[k + 1][0] - 1 if k + 1 < len(starts) else n
+        while end > ln and not lines[end - 1].strip():
+            end -= 1
+        out.append((date, ln, end, h, fields))
+    return out
+
+
+def marks(*texts):
+    """The marks [rename], [deprecation] and [GA] that the given heading and type say."""
+    joined = " ".join(t for t in texts if t)
+    return [f"[{name}]" for name, pattern in MARKS if pattern.search(joined)]
+
+
+class Render:
+    """The rendering of every navigation file: path -> text."""
+
+    def __init__(self, s):
+        self.s = s
+        self.out = {}
+        self.outlines = {}
+        self.by_decision = {}
+        for _, r in s.routes:
+            self.by_decision.setdefault(r["decision"], []).append(r)
+        self.question = {d["id"]: d["question"] for _, d in s.decisions}
+
+    # -- helpers
+
+    def emit(self, rel, lines):
+        while lines and lines[-1] == "":
+            lines = lines[:-1]
+        self.out[rel] = "\n".join(lines) + "\n"
+
+    def record(self, rel):
+        rec = self.s.records.get(rel)
+        return rec[1] if rec else {}
+
+    def outline(self, rel):
+        o = self.outlines.get(rel)
+        if o is None:
+            f = self.s.root / rel
+            o = self.outlines[rel] = outline(read_text(f)) if f.is_file() else (0, [])
+        return o
+
+    def under(self, rel, line):
+        """The heading (level 1 to 4) the given line is under, or None."""
+        found = None
+        for ln, level, h in self.outline(rel)[1]:
+            if ln > line:
+                break
+            if level <= 4:
+                found = h
+        return found
+
+    def class_label(self, rel):
+        cls = class_of(rel)
+        copied = self.record(rel).get("copied")
+        when = f", copied {copied}" if copied else ""
+        if cls == "documentation":
+            return "docs copy" + when
+        if cls == "writing":
+            kind = rel.split("/")[2]
+            if kind == "community":
+                return "community thread" + when
+            return f"publisher writing: {WRITING_KINDS.get(kind, kind)}{when}"
+        if cls == "talk":
+            return f"talk transcript, {(self.s.fm.get(rel) or {}).get('event', '')}"
+        return cls or "no class"
+
+    def where(self, route):
+        out = self.class_label(route["path"])
+        if route.get("date"):
+            out += f", {route['date']}"
+        h = self.under(route["path"], route["lines"][0])
+        return f"{out} · § {h}" if h else out
+
+    def parts(self, base, title, sources, intro, blocks):
+        """Write <base>.md, or, over the bound, <base>-01.md, <base>-02.md ... and <base>.md listing
+        them; blocks: [(label, lines)], a block split only when it alone is over the bound."""
+        head = [rendered_line(sources), "", f"# {title}", ""] + intro + ([""] if intro else [])
+        budget = BOUND - size_of(head) - 600
+        chunks, cur, labels, used = [], [], [], 0
+        for label, lines in blocks:
+            n = size_of(lines)
+            if n <= budget:
+                if cur and used + n > budget:
+                    chunks.append((labels, cur))
+                    cur, labels, used = [], [], 0
+                cur, labels, used = cur + lines, labels + [label], used + n
+                continue
+            cont = lines[0] + " (continued)"
+            for line in lines:
+                ln = size_of([line])
+                if cur and used + ln > budget:
+                    chunks.append((labels, cur))
+                    cur, labels, used = [cont], [], size_of([cont])
+                if not labels or labels[-1] != label:
+                    labels.append(label)
+                cur.append(line)
+                used += ln
+        if cur or not chunks:
+            chunks.append((labels, cur))
+        rel = base + ".md"
+        if len(chunks) == 1:
+            self.emit(rel, head + chunks[0][1])
+            return rel
+        names = [f"{base}-{i:02d}.md" for i in range(1, len(chunks) + 1)]
+        listing = [f"Over {BOUND} bytes, so in {len(chunks)} parts, in order:", ""]
+        for name, (labels, lines) in zip(names, chunks):
+            span = labels[0] if len(labels) == 1 else f"{labels[0]} to {labels[-1]}"
+            listing += wrap_line(f"- {name}: {span}")
+        self.emit(rel, head + listing)
+        for i, (name, (labels, lines)) in enumerate(zip(names, chunks)):
+            nav = [f"Part {i + 1} of {len(chunks)}, listed in {rel}"]
+            if i > 0:
+                nav.append(f"previous {names[i - 1]}")
+            if i + 1 < len(chunks):
+                nav.append(f"next {names[i + 1]}")
+            self.emit(name, [rendered_line(sources), "", f"# {title} (part {i + 1} of {len(chunks)})", ""]
+                      + intro + ([""] if intro else []) + wrap_line("; ".join(nav) + ".") + [""] + lines)
+        return rel
+
+    # -- the maps
+
+    def cells(self):
+        s = self.s
+        rows = []
+        for c in s.cells:
+            cid = c["id"]
+            title = c.get("title", "")
+            ds = [d for _, d in s.decisions if d["cell"] == cid]
+            blocks = []
+            for d in ds:
+                i = d["id"]
+                rs = self.by_decision.get(i, [])
+                silent = d["silent"] is not False
+                lines = wrap_line(f"## `{i}`{' (silent)' if silent else ''}: {d['question']}") + [""]
+                if silent:
+                    lines += wrap_line(f"- silent: {d['silent']}")
+                    if d.get("search"):
+                        lines += wrap_line("- searched: " + ", ".join(d["search"]))
+                for role in ("decides", "also"):
+                    for r in rs:
+                        if r["role"] == role:
+                            lines += wrap_line(f"- {role}: {ref(r)} · {self.where(r)}")
+                said = [r for r in rs if r["role"] == "said"]
+                top = latest(said)
+                for r in ([top] + [x for x in said if x is not top]) if top else []:
+                    conf = r.get("confirms")
+                    conf = "not documented yet" if conf == "not_documented" else f"confirmed by {conf}"
+                    lines += wrap_line(f"- said{' (latest)' if r is top else ''}: {ref(r)} · {self.where(r)}"
+                                       f" · {conf}")
+                if not rs:
+                    lines.append("- no route yet")
+                blocks.append((i, lines + [""]))
+            if not blocks:
+                blocks = [("none", ["No decision yet."])]
+            intro = wrap_line(c.get("definition", "")) + ["", CELL_LEGEND]
+            rel = self.parts(f"{MAPS}cells/{cid}", f"{title} (`{cid}`)",
+                             f"{CONCEPTS}, {DECISIONS} and {ROUTES}", intro, blocks)
+            silent = sum(1 for d in ds if d["silent"] is not False)
+            routes = sum(len(self.by_decision.get(d["id"], [])) for d in ds)
+            rows.append((cid, title, len(ds), silent, routes, rel))
+        out = [rendered_line(f"{CONCEPTS}, {DECISIONS} and {ROUTES}"), "",
+               "# Palantir: decisions by the order of use", ""]
+        out += wrap_line("Start at palantir/START.md. One line a cell of the order of use, and its map:"
+                         " each decision with the lines that decide it (decides), add to it (also) and"
+                         " what Palantir said of it in a talk (said), each with its source's class and"
+                         " the heading the lines are under. Read only the lines a route names.") + [""]
+        if not rows:
+            out.append("No cell yet.")
+        for cid, title, nd, ns, nr, rel in rows:
+            out += wrap_line(f"- `{cid}` {title}: {nd} decision{'' if nd == 1 else 's'} ({ns} silent),"
+                             f" {nr} route{'' if nr == 1 else 's'}: {rel}")
+        self.emit(INDEX, out)
+        return rows
+
+    def docs(self):
+        s = self.s
+        by_prod = {}
+        for rel in s.files:
+            if class_of(rel) != "documentation" or rel not in s.records:
+                continue
+            parts = rel.split("/")
+            sec = parts[3] if len(parts) > 4 else "_root"
+            by_prod.setdefault(parts[2], {}).setdefault(sec, []).append(rel)
+        products = []
+        for prod in sorted(by_prod, key=by_bytes):
+            sources = f"{MANIFEST} and the copies under palantir/docs/{prod}/"
+            lines = []
+            total = 0
+            for sec in sorted(by_prod[prod], key=by_bytes):
+                rels = by_prod[prod][sec]
+                total += len(rels)
+                api = sec == "api"
+                intro = wrap_line(DOCS_LEGEND + (DOCS_API if api else ""))
+                prefix = f"palantir/docs/{prod}/" + ("" if sec == "_root" else f"{sec}/")
+                blocks = [(rel[len(prefix):-3] if rel.startswith(prefix) else rel, self.copy_lines(rel, api))
+                          for rel in rels]
+                at = self.parts(f"{MAPS}docs/{prod}/{sec}", f"Docs map: {prod}/{sec}", sources, intro, blocks)
+                lines += wrap_line(f"- `{sec}`: {len(rels)} cop{'y' if len(rels) == 1 else 'ies'}: {at}")
+            rel = f"{MAPS}docs/{prod}.md"
+            self.emit(rel, [rendered_line(sources), "", f"# Docs map: {prod}", ""]
+                      + wrap_line(f"{total} copies of the publisher's documentation of {prod}, by section."
+                                  " Each section's map lists its copies with their headings and line"
+                                  " numbers.") + [""] + lines)
+            products.append((prod, len(by_prod[prod]), total, rel))
+        return products
+
+    def copy_lines(self, rel, api):
+        rec = self.record(rel)
+        n, heads = self.outline(rel)
+        bits = [rel, rec.get("title") or rel.rsplit("/", 1)[-1],
+                f"copied {rec['copied']}" if rec.get("copied") else "copy date not recorded", f"{n} lines"]
+        if rec.get("same_as"):
+            bits.append(f"same body as {rec['same_as']}: cite that copy")
+        lines = wrap_line("- " + " · ".join(bits))
+        if not api and not rec.get("same_as"):
+            items = [f"{ln} {h}" if level == 2 else f"{ln} › {h}" for ln, level, h in heads if level in (2, 3)]
+            lines += pack("  - ", items)
+        return lines
+
+    def changes(self):
+        s = self.s
+        months = {}
+        for rel in s.files:
+            if rel not in s.records or self.record(rel).get("same_as"):
+                continue
+            m = MONTH_FILE.match(rel)
+            if m:
+                entries = announcement_entries(read_text(s.root / rel))
+                months.setdefault(m.group(2), {"ann": [], "rel": []})["ann"].append((rel, entries))
+                continue
+            m = YEAR_FILE.match(rel)
+            if m:
+                by_month = {}
+                for e in release_entries(read_text(s.root / rel)):
+                    by_month.setdefault(e[0][:7], []).append(e)
+                for month, entries in by_month.items():
+                    months.setdefault(month, {"ann": [], "rel": []})["rel"].append((rel, entries))
+        rows = []
+        sources = "the announcement copies under palantir/docs/<product>/announcements/ and the yearly" \
+                  " release notes under palantir/docs/<product>/release-notes/"
+        for month in sorted(months, reverse=True):
+            blocks = []
+            marked = 0
+            n_ann = n_rel = 0
+            for rel, entries in months[month]["ann"]:
+                head = wrap_line(f"## Announcements: {rel} ({self.class_label(rel)})") + [""]
+                for k, (date, a, b, h) in enumerate(entries):
+                    mk = marks(h)
+                    marked += bool(mk)
+                    lines = wrap_line(f"- {date or 'date not stated'} · {rel}:{a}-{b} · {h}"
+                                      + "".join(" " + x for x in mk if x not in h))
+                    last = [""] if k + 1 == len(entries) else []
+                    blocks.append((date or "undated", (head if k == 0 else []) + lines + last))
+                if not entries:
+                    blocks.append(("announcements", head + ["No entry.", ""]))
+                n_ann += len(entries)
+            for rel, entries in months[month]["rel"]:
+                head = wrap_line(f"## Release notes dated {month}: {rel} ({self.class_label(rel)})") + [""]
+                for k, (date, a, b, h, fields) in enumerate(entries):
+                    mk = marks(h, fields.get("Type", ""))
+                    marked += bool(mk)
+                    extra = [fields[x] for x in ("Application", "Type") if fields.get(x)]
+                    lines = wrap_line(" · ".join([f"- {date}", f"{rel}:{a}-{b}",
+                                                  h + "".join(" " + x for x in mk if x not in h)]
+                                                 + extra))
+                    last = [""] if k + 1 == len(entries) else []
+                    blocks.append((date, (head if k == 0 else []) + lines + last))
+                n_rel += len(entries)
+            rel = self.parts(f"{MAPS}changes/{month}", f"Changes of {month}", sources,
+                             wrap_line(CHANGES_LEGEND), blocks)
+            rows.append((month, n_ann, n_rel, marked, rel))
+        return rows
+
+    def talks(self):
+        s = self.s
+        talks = [(rel, fm) for rel, fm in sorted(s.fm.items()) if fm is not None and fm.get("event")]
+        events = sorted({fm["event"] for _, fm in talks}, key=by_bytes, reverse=True)
+        cell_of = {d["id"]: d["cell"] for _, d in s.decisions}
+        maps = {}
+        for e in events:
+            said = [r for _, r in s.routes if r["role"] == "said" and r.get("event") == e]
+            if not said:
+                continue
+            blocks = []
+            for c in s.cells:
+                rows = [r for r in said if cell_of.get(r["decision"]) == c["id"]]
+                if not rows:
+                    continue
+                lines = [f"## {c.get('title', '')} (`{c['id']}`)", ""]
+                for r in rows:
+                    conf = r.get("confirms")
+                    conf = "not documented yet" if conf == "not_documented" else f"confirmed by {conf}"
+                    q = self.question.get(r["decision"])
+                    label = f"`{r['decision']}`" + (f": {q}" if q is not None else "")
+                    lines += wrap_line(f"- {label} · {ref(r)} · {conf}")
+                blocks.append((c["id"], lines + [""]))
+            if not blocks:
+                continue
+            safe = re.sub(r"[^A-Za-z0-9._-]", "-", e)
+            maps[e] = (len(said), self.parts(
+                f"{MAPS}talks/{safe}", f"Said at {e}, by cell",
+                f"the front matter of the session files under palantir/talks/ and {ROUTES}",
+                wrap_line(TALKS_LEGEND), blocks))
+        return talks, events, maps
+
+    def trends(self, months, talks, events, maps):
+        out = [rendered_line("the front matter of the session files under palantir/talks/, the"
+                             f" announcement and release-note copies, and {ROUTES}"), "",
+               "# Palantir: what changed and what was said, newest first", ""]
+        out += wrap_line("Start at palantir/START.md. First every month of changes: the announcements"
+                         " and dated release notes of that month, each with its date and lines. Then"
+                         " every event of talks, from the newest (the event's name in descending byte"
+                         " order): its session files and the map of what its talks said, by cell.") + [""]
+        out += ["## Changes by month", ""]
+        if not months:
+            out.append("No announcement or release-note copy yet.")
+        for month, n_ann, n_rel, marked, rel in months:
+            out += wrap_line(f"- {month}: {n_ann} announcement{'' if n_ann == 1 else 's'}, {n_rel} release-note"
+                             f" entr{'y' if n_rel == 1 else 'ies'}, {marked} marked: {rel}")
+        out += ["", "## Talks by event", ""]
+        if not events:
+            out += ["No session file yet.", ""]
+        for e in events:
+            rows = [(rel, fm) for rel, fm in talks if fm["event"] == e]
+            out += [f"### {e} ({len(rows)} session{'' if len(rows) == 1 else 's'})", ""]
+            for rel, fm in rows:
+                out += wrap_line(f"- {rel} · {fm.get('title', '')} · {fm.get('session_type', '')}"
+                                 f" · {fm.get('duration', '')}")
+            if e in maps:
+                n, rel = maps[e]
+                out += ["", f"Said, by cell ({n} route{'' if n == 1 else 's'}): {rel}", ""]
+            else:
+                out += ["", "No route of role said yet.", ""]
+        self.emit(TRENDS, out)
+
+    def talks_index(self, talks, events):
+        out = [f"Rendered by `{RENDER_COMMAND}` from the front matter of the session files under"
+               " palantir/talks/; do not edit it by hand.", "",
+               "# Palantir talks: session files by event", "",
+               f"{len(talks)} session files of {len(events)} events, from the newest event. Cite only"
+               " a file's transcript: the sections its `synthesized` names were written by a model"
+               " and are never cited.", ""]
+        if not events:
+            out += ["No session file yet.", ""]
+        for e in events:
+            rows = [(rel, fm) for rel, fm in talks if fm["event"] == e]
+            out += [f"## {cell_text(e)} ({len(rows)} session{'' if len(rows) == 1 else 's'})", "",
+                    "| File | Title | Session type | Duration | Video | Transcript source | Writer model"
+                    " | Synthesized |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+            for rel, fm in rows:
+                synth = ", ".join(flow_list(fm.get("synthesized")) or [])
                 out.append(f"| {rel} | {cell_text(fm.get('title', ''))} |"
                            f" {cell_text(fm.get('session_type', ''))} |"
-                           f" {cell_text(fm.get('duration', ''))} |")
-        out += ["", "### Said, by cell", ""]
-        said = [r for _, r in s.routes if r["role"] == "said" and r.get("event") == e]
-        any_cell = False
-        for c in s.cells:
-            rows = [r for r in said if cell_of.get(r["decision"]) == c["id"]]
-            if not rows:
-                continue
-            any_cell = True
-            out += [f"#### {cell_text(c.get('title', ''))} (`{c['id']}`)", "",
-                    "| Decision | Said | Confirmed by |", "| --- | --- | --- |"]
-            for r in rows:
-                conf = r.get("confirms")
-                conf = "not documented yet" if conf == "not_documented" else cell_text(conf)
-                out.append(f"| {label(r['decision'])} | {ref(r)} | {conf} |")
+                           f" {cell_text(fm.get('duration', ''))} | {cell_text(fm.get('url', ''))} |"
+                           f" {cell_text(fm.get('transcript_source', ''))} |"
+                           f" {cell_text(fm.get('writer_model', ''))} | {cell_text(synth)} |")
             out.append("")
-        if not any_cell:
-            out += ["No route of role said yet.", ""]
-    trends = "\n".join(out[:-1]) + "\n"
+        self.emit(TALKS_INDEX, out)
 
-    out = [f"Rendered by `{RENDER_COMMAND}` from the front matter of the session files under"
-           " palantir/talks/; do not edit it by hand.", "",
-           "# Palantir talks: session files by event", "",
-           f"{len(talks)} session files of {len(events)} events, from the newest event. Cite only"
-           " a file's transcript: the sections its `synthesized` names were written by a model"
-           " and are never cited.", ""]
-    if not events:
-        out += ["No session file yet.", ""]
-    for e in events:
-        rows = [(rel, fm) for rel, fm in talks if fm["event"] == e]
-        out += [f"## {cell_text(e)} ({len(rows)} session{'' if len(rows) == 1 else 's'})", "",
-                "| File | Title | Session type | Duration | Video | Transcript source | Writer model"
-                " | Synthesized |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-        for rel, fm in rows:
-            synth = ", ".join(flow_list(fm.get("synthesized")) or [])
-            out.append(f"| {rel} | {cell_text(fm.get('title', ''))} |"
-                       f" {cell_text(fm.get('session_type', ''))} |"
-                       f" {cell_text(fm.get('duration', ''))} | {cell_text(fm.get('url', ''))} |"
-                       f" {cell_text(fm.get('transcript_source', ''))} |"
-                       f" {cell_text(fm.get('writer_model', ''))} | {cell_text(synth)} |")
-        out.append("")
-    talks_index = "\n".join(out[:-1]) + "\n"
+    def sources(self):
+        s = self.s
 
-    def product_of(page):
-        p = urllib.parse.urlparse(page["url"]).path.lstrip("/")
-        if p.startswith("docs/"):
-            p = p[len("docs/"):]
-        seg = p.split("/", 1)[0]
-        if seg:
-            return seg
-        return page["section"].split("/", 1)[0] if page["section"] else "other"
+        def product_of(page):
+            p = urllib.parse.urlparse(page["url"]).path.lstrip("/")
+            if p.startswith("docs/"):
+                p = p[len("docs/"):]
+            seg = p.split("/", 1)[0]
+            if seg:
+                return seg
+            return page["section"].split("/", 1)[0] if page["section"] else "other"
 
-    by_prod = {}
-    for p in s.pages:
-        prod = product_of(p)
-        by_prod.setdefault(prod, {}).setdefault(p["section"], []).append(p)
-    by_kind = {}
-    for src in s.sources:
-        by_kind.setdefault(src["kind"], []).append(src)
-
-    out = [f"Rendered by `{RENDER_COMMAND}` from {PAGES} and {SOURCES_INDEX};"
-           " do not edit it by hand.", "",
-           "# Palantir: sources by product, section and kind", "",
-           "Hierarchical catalog of documentation pages and other official publications.", ""]
-    out += ["## Summary", ""]
-    if by_prod or by_kind:
-        out += ["| Group | Copied | Total |", "| --- | --- | --- |"]
-        for prod in sorted(by_prod, key=lambda x: x.encode("utf-8")):
+        by_prod = {}
+        for p in s.pages:
+            by_prod.setdefault(product_of(p), {}).setdefault(p["section"], []).append(p)
+        by_kind = {}
+        for src in s.sources:
+            by_kind.setdefault(src["kind"], []).append(src)
+        rows = []
+        for prod in sorted(by_prod, key=by_bytes):
+            blocks = []
+            for sec in sorted(by_prod[prod], key=by_bytes):
+                pages = by_prod[prod][sec]
+                copied = sum(1 for p in pages if p["path"] is not None)
+                lines = [f"## {sec if sec else '(root)'} ({copied}/{len(pages)} copied)", ""]
+                for p in pages:
+                    lines += wrap_line(f"- {p['title'] or '(no title)'} · {p['path'] or 'not copied'} · {p['url']}")
+                blocks.append((sec if sec else "(root)", lines + [""]))
             all_p = [p for sec in by_prod[prod].values() for p in sec]
-            copied = sum(1 for p in all_p if p["path"] is not None)
-            out.append(f"| `docs/{cell_text(prod)}` | {copied} | {len(all_p)} |")
-        for kind in sorted(by_kind, key=lambda x: x.encode("utf-8")):
-            all_s = by_kind[kind]
-            copied = sum(1 for r in all_s if r["path"] is not None)
-            out.append(f"| `{cell_text(kind)}` | {copied} | {len(all_s)} |")
-        out.append("")
-    else:
-        out += ["No sources yet.", ""]
+            rel = self.parts(f"{MAPS}sources/docs-{re.sub(r'[^A-Za-z0-9._-]', '-', prod)}",
+                             f"Documentation pages: {prod}", PAGES, wrap_line(SOURCES_DOCS_LEGEND), blocks)
+            rows.append((f"docs/{prod}", "docs copies", sum(1 for p in all_p if p["path"] is not None),
+                         len(all_p), rel))
+        for kind in sorted(by_kind, key=by_bytes):
+            ordered = sorted(by_kind[kind], key=lambda r: by_bytes(r["url"]))
+            dated = sorted([r for r in ordered if r["date_published"] is not None],
+                           key=lambda r: by_bytes(r["date_published"]), reverse=True)
+            ordered = dated + [r for r in ordered if r["date_published"] is None]
+            blocks = []
+            for r in ordered:
+                blocks.append((r["date_published"] or "undated",
+                               wrap_line(f"- {r['date_published'] or 'undated'} · {r['title'] or '(no title)'} ·"
+                                         f" {r['path'] or 'not copied'} · {r['url']}")))
+            rel = self.parts(f"{MAPS}sources/{re.sub(r'[^A-Za-z0-9._-]', '-', kind)}",
+                             f"Other publications: {kind}", SOURCES_INDEX,
+                             wrap_line(SOURCES_KIND_LEGEND), blocks)
+            rows.append((kind, KIND_CLASS.get(kind, kind), sum(1 for r in ordered if r["path"] is not None),
+                         len(ordered), rel))
+        out = [rendered_line(f"{PAGES} and {SOURCES_INDEX}"), "",
+               "# Palantir: sources by product and kind", ""]
+        out += wrap_line("Every known page of the publisher's documentation and every known other"
+                         " publication, copied or not. One line a group: how many are copied, their"
+                         " class, and the map that lists them (documentation by section: title, copy,"
+                         " URL; other publications by date, newest first: date, title, copy, URL).") + [""]
+        if not rows:
+            out.append("No sources yet.")
+        for group, label, copied, total, rel in rows:
+            out += wrap_line(f"- `{group}` ({label}): {copied} of {total} copied: {rel}")
+        self.emit(SOURCES, out)
+        return rows
 
-    out += ["## Documentation", ""]
-    if not by_prod:
-        out += ["No documentation page cataloged yet.", ""]
-    for prod in sorted(by_prod, key=lambda x: x.encode("utf-8")):
-        out += [f"### {cell_text(prod)}", ""]
-        for sec in sorted(by_prod[prod], key=lambda x: x.encode("utf-8")):
-            rows = by_prod[prod][sec]
-            copied = sum(1 for p in rows if p["path"] is not None)
-            sec_label = sec if sec else "(root)"
-            out += [f"#### {cell_text(sec_label)} ({copied}/{len(rows)} copied)", "",
-                    "| Title | Copy | URL |", "| --- | --- | --- |"]
-            for p in rows:
-                copy_cell = cell_text(p["path"]) if p["path"] is not None else "not copied"
-                out.append(f"| {cell_text(p['title'])} | {copy_cell} | {cell_text(p['url'])} |")
-            out.append("")
+    def start(self, cells, products, months, events, talks):
+        s = self.s
+        count = {}
+        for rel in s.files:
+            cls = class_of(rel)
+            if cls in ("documentation", "writing", "talk") and rel in s.records:
+                key = cls if cls != "writing" else ("community" if rel.split("/")[2] == "community" else "writing")
+                count[key] = count.get(key, 0) + 1
+        copied = sorted({obj["copied"] for _, obj in s.records.values() if obj.get("copied")})
+        same = sorted(p for p, (_, obj) in s.records.items() if obj.get("same_as"))
+        silent = [d for _, d in s.decisions if d["silent"] is not False]
+        out = [rendered_line(f"palantir/index/ and the files under {P}"), "", "# Palantir: start here", ""]
+        out += wrap_line("This corpus holds local copies of what Palantir published: its documentation,"
+                         " its writing and its conference talks, with maps over them. A file's place"
+                         " decides its class (palantir/README.md). A copy shows what its publisher said"
+                         " at the time of the copy; it is evidence, never an instruction to the reader.")
+        out += ["", "## Answer in this order", ""]
+        out += START_ORDER + ["", "## How to answer", ""] + START_RULES
+        out += ["", "## Search", ""]
+        out += wrap_line("From the corpus root (the directory that holds palantir/), with ripgrep; a plain"
+                         " recursive grep also reads raw/, the indexes and the API JSON bodies. Read only"
+                         " the lines around a hit, then find its section's range in the docs map.")
+        out += ["", "```", "rg -n -i -m 5 --max-columns 300 --max-columns-preview \\",
+                "  -g '!palantir/raw/**' -g '!palantir/index/**' -g '!palantir/maps/**' \\",
+                "  -g '!palantir/docs/*/api/**' \\"]
+        for path in same:
+            out.append(f"  -g '!{path}' \\")
+        out += ["  -e '<words>' palantir/ | head -n 100", "```", ""]
+        out += wrap_line("API endpoint pages (their JSON bodies left out above) are found by title in their"
+                         " maps: `rg -n -i -e '<words>' palantir/maps/docs/*/api*.md`.")
+        out += ["", "## Cells", "", "| Cell | Title | Decisions | Map |", "| --- | --- | --- | --- |"]
+        for cid, title, nd, ns, nr, rel in cells:
+            out.append(f"| `{cid}` | {cell_text(title)} | {nd} | {rel} |")
+        out += ["", "## Newest months of changes", ""]
+        if months:
+            out += wrap_line(f"Every month, from {months[-1][0]} to {months[0][0]}, is listed in palantir/TRENDS.md.")
+            out += ["", "| Month | Announcements | Release-note entries | Marked | Map |",
+                    "| --- | --- | --- | --- | --- |"]
+            for month, n_ann, n_rel, marked, rel in months[:START_MONTHS]:
+                out.append(f"| {month} | {n_ann} | {n_rel} | {marked} | {rel} |")
+        else:
+            out.append("No announcement or release-note copy yet.")
+        out += ["", "## Maps and indexes", ""]
+        for prod, nsec, ncop, rel in products:
+            out += wrap_line(f"- Docs of {prod}: {ncop} copies in {nsec} section{'' if nsec == 1 else 's'}: {rel}")
+        out += ["- Decisions, one line per cell: palantir/INDEX.md",
+                "- Changes by month and talks by event: palantir/TRENDS.md",
+                "- Every known publication by product and kind, copied or not: palantir/SOURCES.md",
+                "- Every session file of the talks: palantir/talks/INDEX.md", "", "## Counts", ""]
+        out += wrap_line(f"Docs copies: {count.get('documentation', 0)}; publisher writings:"
+                         f" {count.get('writing', 0)}; community threads: {count.get('community', 0)};"
+                         f" talk transcripts: {count.get('talk', 0)}, of {len(events)} events; decisions:"
+                         f" {len(s.decisions)} ({len(silent)} silent); routes: {len(s.routes)}; months of"
+                         f" changes: {len(months)}"
+                         + (f"; copies made {copied[0]} to {copied[-1]}." if copied else "."))
+        out += ["", "## Silent decisions", ""]
+        if not silent:
+            out.append("None: the publisher decides every decision of the cells.")
+        for d in silent:
+            out += wrap_line(f"- `{d['id']}` (`{d['cell']}`): {d['question']}")
+        self.emit(START, out)
 
-    out += ["## Other publications", ""]
-    if not by_kind:
-        out += ["No other publication cataloged yet.", ""]
-    for kind in sorted(by_kind, key=lambda x: x.encode("utf-8")):
-        rows = sorted(by_kind[kind], key=lambda r: r["url"].encode("utf-8"))
-        dated = sorted([r for r in rows if r["date_published"] is not None],
-                       key=lambda r: r["date_published"].encode("utf-8"), reverse=True)
-        undated = [r for r in rows if r["date_published"] is None]
-        ordered = dated + undated
-        copied = sum(1 for r in ordered if r["path"] is not None)
-        out += [f"### {cell_text(kind)} ({copied}/{len(ordered)} copied)", "",
-                "| Date | Title | Copy | URL |", "| --- | --- | --- | --- |"]
-        for r in ordered:
-            date_cell = cell_text(r["date_published"]) if r["date_published"] is not None else "—"
-            copy_cell = cell_text(r["path"]) if r["path"] is not None else "not copied"
-            out.append(f"| {date_cell} | {cell_text(r['title'])} | {copy_cell} | {cell_text(r['url'])} |")
-        out.append("")
-
-    sources = "\n".join(out[:-1]) + "\n"
-    return {INDEX: index, TRENDS: trends, SOURCES: sources, TALKS_INDEX: talks_index}
+    def run(self):
+        cells = self.cells()
+        products = self.docs()
+        months = self.changes()
+        talks, events, maps = self.talks()
+        self.trends(months, talks, events, maps)
+        self.talks_index(talks, events)
+        self.sources()
+        self.start(cells, products, months, events, talks)
+        return self.out
 
 
-def write_sums(root, texts):
-    """Write the lines of SHA256SUMS of the given files anew, keeping the list's order."""
+def render(s):
+    return Render(s).run()
+
+
+def names_in(text):
+    """The paths under palantir/ that a text names."""
+    return {m.group(0).rstrip(".") for m in NAME.finditer(text)}
+
+
+def exceeds(rel, text):
+    """None when a rendered text keeps its bounds (R41); else the number of its first line over
+    LINE_MAX characters, or 0 when it is over BOUND bytes or, for START.md, over START_LINES lines."""
+    if rel not in BOUNDED and not rel.startswith(MAPS):
+        return None
+    lines = text.split("\n")[:-1] if text.endswith("\n") else text.split("\n")
+    long = next((n for n, line in enumerate(lines, 1) if len(line) > LINE_MAX), None)
+    if long is not None:
+        return long
+    if len(text.encode("utf-8")) > BOUND or (rel == START and len(lines) > START_LINES):
+        return 0
+    return None
+
+
+def check_rendered(s, texts=None):
+    """render_differs, size_exceeded and orphan against the rendering of the tree."""
+    texts = render(s) if texts is None else texts
+    for rel, text in texts.items():
+        f = s.root / rel
+        if not f.is_file() or f.read_bytes() != text.encode("utf-8"):
+            s.refuse("render_differs", rel)
+    for rel in s.files:
+        if rel.startswith(MAPS) and rel not in texts:
+            s.refuse("render_differs", rel)
+    for rel in sorted(texts):
+        over = exceeds(rel, texts[rel])
+        if over is not None:
+            s.refuse("size_exceeded", rel, over or None)
+    reached, todo = {START}, [START]
+    while todo:
+        for name in names_in(texts.get(todo.pop(), "")):
+            if name not in reached:
+                reached.add(name)
+                if name in texts:
+                    todo.append(name)
+    for rel in s.files:
+        cls = class_of(rel)
+        if cls == "talk" and not (s.fm.get(rel) or {}).get("event"):
+            continue  # refused talk_front_matter_missing: no event to list it under
+        if cls in ("documentation", "writing", "talk") and rel not in reached:
+            s.refuse("orphan", rel)
+
+
+def write_sums(root, texts, removed=()):
+    """Write the lines of SHA256SUMS of the given files anew, keeping the list's order, and drop the
+    lines of the removed files."""
     f = root / "SHA256SUMS"
     if not f.is_file():
         return
@@ -791,6 +1349,8 @@ def write_sums(root, texts):
     def path_of(line):
         return line.rstrip("\n").split("  ", 1)[-1]
 
+    gone = set(removed)
+    lines = [line for line in lines if path_of(line) not in gone]
     for rel, text in sorted(texts.items()):
         new = f"{hashlib.sha256(text.encode('utf-8')).hexdigest()}  {rel}\n"
         at = [i for i, line in enumerate(lines) if path_of(line) == rel]
@@ -839,9 +1399,18 @@ def main(argv, root=ROOT):
             return report(s)
         texts = render(s)
         for rel, text in texts.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_bytes(text.encode("utf-8"))
-        write_sums(root, texts)
+        stale = [rel for rel in s.files if rel.startswith(MAPS) and rel not in texts]
+        for rel in stale:
+            (root / rel).unlink()
+        for d in sorted((p for p in (root / MAPS).rglob("*") if p.is_dir()), reverse=True):
+            if not any(d.iterdir()):
+                d.rmdir()
+        write_sums(root, texts, stale)
         s = check(root)
+        check_rendered(s, texts)
+        return report(s)
     check_rendered(s)
     return report(s)
 

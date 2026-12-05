@@ -1,45 +1,24 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from the front matter of the session files under palantir/talks/ and from palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from the front matter of the session files under palantir/talks/, the announcement and release-note copies, and palantir/index/routes.jsonl; do not edit it by hand.
 
-# Palantir: what was said, by event
+# Palantir: what changed and what was said, newest first
 
-From the newest event: its session files, then the routes of role said by cell, each with the documentation that confirms it.
+Start at palantir/START.md. First every month of changes: the announcements and dated release notes of that month, each with its date and lines. Then every event of talks, from the newest (the event's name in descending byte order): its session files and the map of what its talks said, by cell.
 
-## fair2
+## Changes by month
 
-| File | Title | Session type | Duration |
-| --- | --- | --- | --- |
-| palantir/talks/fair2/fair2-01.md | Stamps and rules | demo | 8:05 |
+- 2026-02: 0 announcements, 1 release-note entry, 1 marked: palantir/maps/changes/2026-02.md
+- 2026-01: 2 announcements, 1 release-note entry, 2 marked: palantir/maps/changes/2026-01.md
 
-### Said, by cell
+## Talks by event
 
-#### Why (`why`)
+### fair2 (1 session)
 
-| Decision | Said | Confirmed by |
-| --- | --- | --- |
-| `crate-color`: Which color is a crate painted? | palantir/talks/fair2/fair2-01.md:21-21 | not documented yet |
+- palantir/talks/fair2/fair2-01.md · Stamps and rules · demo · 8:05
 
-#### Language: data (`language-data`)
+Said, by cell (3 routes): palantir/maps/talks/fair2.md
 
-| Decision | Said | Confirmed by |
-| --- | --- | --- |
-| `crate-key`: How is the key of a crate chosen, and may it be reused? | palantir/talks/fair2/fair2-01.md:22-22 | palantir/docs/widgetry/ledger/overview.md |
+### fair1 (1 session)
 
-#### Engine: action (`engine-action`)
+- palantir/talks/fair1/fair1-01.md · Keys | the first fair · keynote · 12:30
 
-| Decision | Said | Confirmed by |
-| --- | --- | --- |
-| `rule-before-write`: When is a rule of the ledger checked? | palantir/talks/fair2/fair2-01.md:20-20 | not documented yet |
-
-## fair1
-
-| File | Title | Session type | Duration |
-| --- | --- | --- | --- |
-| palantir/talks/fair1/fair1-01.md | Keys \| the first fair | keynote | 12:30 |
-
-### Said, by cell
-
-#### Language: data (`language-data`)
-
-| Decision | Said | Confirmed by |
-| --- | --- | --- |
-| `crate-key`: How is the key of a crate chosen, and may it be reused? | palantir/talks/fair1/fair1-01.md:20-21 | palantir/docs/widgetry/ledger/overview.md |
+Said, by cell (1 route): palantir/maps/talks/fair1.md
