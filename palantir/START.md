@@ -38,23 +38,14 @@ This corpus holds local copies of what Palantir published: its documentation, it
 
 ## Search
 
-From the corpus root (the directory that holds palantir/), with ripgrep; a plain recursive grep also reads raw/, the indexes and the API JSON bodies. Read only the lines around a hit, then find its section's range in the docs map.
+When no map names the passage, search from the corpus root (the directory that holds palantir/) with the documented search; never a plain recursive grep, which also reads raw/, the indexes and the API JSON bodies.
 
 ```
-rg -n -i -m 5 --max-columns 300 --max-columns-preview \
-  -g '!palantir/raw/**' -g '!palantir/index/**' -g '!palantir/maps/**' \
-  -g '!palantir/docs/*/api/**' \
-  -g '!palantir/docs/foundry/announcements/release-notes.md' \
-  -g '!palantir/docs/foundry/api/v2/ontologies-v2-resources/query-types/query-type-basics.md' \
-  -g '!palantir/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository.md' \
-  -g '!palantir/writing/site/devcon-on-your-mark.md' \
-  -g '!palantir/writing/site/devcon-submit.md' \
-  -g '!palantir/writing/site/new-homepage.md' \
-  -g '!palantir/writing/site/platforms/foundry/foundry-ontology.md' \
-  -e '<words>' palantir/ | head -n 100
+python3 -I -B tools/find.py <words...> [--max N]
+python3 -I -B tools/find.py "Search Around" limit
 ```
 
-API endpoint pages (their JSON bodies left out above) are found by title in their maps: `rg -n -i -e '<words>' palantir/maps/docs/*/api*.md`.
+Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names of a rename find each other. Each hit gives path:a-b (its section), class, copy or talk date and heading path: read that range, then cite it. Exit 1 means no hits; try an earlier name or fewer words before calling a fact absent.
 
 ## Cells
 

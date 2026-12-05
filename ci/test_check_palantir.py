@@ -424,11 +424,9 @@ class Passing(Base):
                      " palantir/raw/", "synthesized"):
             self.assertIn(rule, flat)
         search = start.split("```\n", 1)[1].split("```", 1)[0]
-        for glob in ("!palantir/raw/**", "!palantir/index/**", "!palantir/maps/**", "!palantir/docs/*/api/**",
-                     f"!{twin}"):
-            self.assertIn(f"-g '{glob}'", search)
-        self.assertTrue(search.startswith("rg -n -i -m 5 "), search)
-        self.assertIn("| head -n 100", search)
+        self.assertTrue(search.startswith("python3 -I -B tools/find.py <words...>"), search)
+        self.assertNotIn("rg ", search)
+        self.assertIn("never a plain recursive grep", flat)
         cells = [line for line in lines if line.startswith("| `")]
         ids = [c["id"] for c in json.loads(self.read(cp.CONCEPTS))]
         self.assertEqual([line.split("`")[1] for line in cells], ids)

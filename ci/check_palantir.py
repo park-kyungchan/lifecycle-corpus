@@ -1592,17 +1592,15 @@ class Render:
         out += ["", "## Answer in this order", ""]
         out += START_ORDER + ["", "## How to answer", ""] + START_RULES
         out += ["", "## Search", ""]
-        out += wrap_line("From the corpus root (the directory that holds palantir/), with ripgrep; a plain"
-                         " recursive grep also reads raw/, the indexes and the API JSON bodies. Read only"
-                         " the lines around a hit, then find its section's range in the docs map.")
-        out += ["", "```", "rg -n -i -m 5 --max-columns 300 --max-columns-preview \\",
-                "  -g '!palantir/raw/**' -g '!palantir/index/**' -g '!palantir/maps/**' \\",
-                "  -g '!palantir/docs/*/api/**' \\"]
-        for path in same:
-            out.append(f"  -g '!{path}' \\")
-        out += ["  -e '<words>' palantir/ | head -n 100", "```", ""]
-        out += wrap_line("API endpoint pages (their JSON bodies left out above) are found by title in their"
-                         " maps: `rg -n -i -e '<words>' palantir/maps/docs/*/api*.md`.")
+        out += wrap_line("When no map names the passage, search from the corpus root (the directory that"
+                         " holds palantir/) with the documented search; never a plain recursive grep, which"
+                         " also reads raw/, the indexes and the API JSON bodies.")
+        out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N]",
+                "python3 -I -B tools/find.py \"Search Around\" limit", "```", ""]
+        out += wrap_line("Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names"
+                         " of a rename find each other. Each hit gives path:a-b (its section), class, copy"
+                         " or talk date and heading path: read that range, then cite it. Exit 1 means no"
+                         " hits; try an earlier name or fewer words before calling a fact absent.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Map |", "| --- | --- | --- | --- |"]
         for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {cell_text(title)} | {nd} | {rel} |")
@@ -1718,6 +1716,8 @@ def check_rendered(s, texts=None):
         cls = class_of(rel)
         if cls == "talk" and not (s.fm.get(rel) or {}).get("event"):
             continue  # refused talk_front_matter_missing: no event to list it under
+        if (s.records.get(rel) or ({}, {}))[1].get("same_as"):
+            continue  # never cited (R47): its primary is the one a map names
         if cls in ("documentation", "writing", "talk") and rel not in reached:
             s.refuse("orphan", rel)
 
