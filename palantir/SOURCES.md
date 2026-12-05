@@ -12,7 +12,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | `docs/foundry` | 951 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
-| `community` | 347 | 347 |
+| `community` | 691 | 691 |
 | `site` | 46 | 47 |
 | `whitepaper` | 18 | 22 |
 
@@ -4501,13 +4501,355 @@ Hierarchical catalog of documentation pages and other official publications.
 | Apr 28, 2026 | Connecting Agents to Decisions | palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md | https://blog.palantir.com/connecting-agents-to-decisions-277dee8ddb40 |
 | — | evaluating-generative-ai-a-field-manual-0cdaf574a9e1 | not copied | https://blog.palantir.com/evaluating-generative-ai-a-field-manual-0cdaf574a9e1 |
 
-### community (347/347 copied)
+### community (691/691 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
 | 2025-11-19 | Ontology and Pipeline Design Principles | palantir/writing/community/5481-ontology-and-pipeline-design-principles.md | https://community.palantir.com/t/5481 |
 | 2025-02-11 | [Worksheet] Evals Field Manual | palantir/writing/community/2855-worksheet-evals-field-manual.md | https://community.palantir.com/t/2855 |
 | 2025-02-11 | [Guide] Writing Effective Evals | palantir/writing/community/2856-guide-writing-effective-evals.md | https://community.palantir.com/t/2856 |
+| 2024-11-21 | Creating link types between Pipeline Builder owned object types and object types not owned by Pipeline Builder | palantir/writing/community/1958-creating-link-types-between-pipeline-builder-owned-object-types-and-object-types.md | https://community.palantir.com/t/1958 |
+| 2024-11-20 | How to see everywhere a specific property is being used? | palantir/writing/community/1943-how-to-see-everywhere-a-specific-property-is-being-used.md | https://community.palantir.com/t/1943 |
+| 2024-11-20 | Limit of choropleth in the Map widget in Workshop | palantir/writing/community/1944-limit-of-choropleth-in-the-map-widget-in-workshop.md | https://community.palantir.com/t/1944 |
+| 2024-11-20 | Can object table column names automatically update when the underlying ontology property updates? | palantir/writing/community/1949-can-object-table-column-names-automatically-update-when-the-underlying-ontology-.md | https://community.palantir.com/t/1949 |
+| 2024-11-20 | Is there an easy way to check the submission criteria on multiple actions at once? | palantir/writing/community/1950-is-there-an-easy-way-to-check-the-submission-criteria-on-multiple-actions-at-onc.md | https://community.palantir.com/t/1950 |
+| 2024-11-19 | Which are more up-to-date; www.palantir.com/docs/foundry or <my-enrollment-domain>/docs/foundry? | palantir/writing/community/1921-which-are-more-up-to-date-www-palantir-com-docs-foundry-or-my-enrollment-domain-.md | https://community.palantir.com/t/1921 |
+| 2024-11-19 | What version of the documentation does AIP Assist access? | palantir/writing/community/1922-what-version-of-the-documentation-does-aip-assist-access.md | https://community.palantir.com/t/1922 |
+| 2024-11-19 | LLM translation failed during build - any tips? | palantir/writing/community/1927-llm-translation-failed-during-build-any-tips.md | https://community.palantir.com/t/1927 |
+| 2024-11-19 | Will Foundry repartition my dataset automatically? | palantir/writing/community/1936-will-foundry-repartition-my-dataset-automatically.md | https://community.palantir.com/t/1936 |
+| 2024-11-19 | Casing in a Rolling Window Function | palantir/writing/community/1938-casing-in-a-rolling-window-function.md | https://community.palantir.com/t/1938 |
+| 2024-11-18 | Data Connection Agent - Automatic Fingerprint Refresh | palantir/writing/community/1911-data-connection-agent-automatic-fingerprint-refresh.md | https://community.palantir.com/t/1911 |
+| 2024-11-18 | Streaming Window Aggregation - Only use lastest value for a property | palantir/writing/community/1915-streaming-window-aggregation-only-use-lastest-value-for-a-property.md | https://community.palantir.com/t/1915 |
+| 2024-11-18 | "Convert media set to table rows" support in streaming pipelines | palantir/writing/community/1918-convert-media-set-to-table-rows-support-in-streaming-pipelines.md | https://community.palantir.com/t/1918 |
+| 2024-11-18 | All or nothing permission in the ontology | palantir/writing/community/1919-all-or-nothing-permission-in-the-ontology.md | https://community.palantir.com/t/1919 |
+| 2024-11-16 | Automatically Link New Objects to Existing Nodes on Vertex Graph | palantir/writing/community/1897-automatically-link-new-objects-to-existing-nodes-on-vertex-graph.md | https://community.palantir.com/t/1897 |
+| 2024-11-16 | How to Customize Right-Click Menu in Vertex to Run a Custom Action | palantir/writing/community/1898-how-to-customize-right-click-menu-in-vertex-to-run-a-custom-action.md | https://community.palantir.com/t/1898 |
+| 2024-11-15 | Save vs Deploy in Pipeline Builder (how to commit logic changes) | palantir/writing/community/1884-save-vs-deploy-in-pipeline-builder-how-to-commit-logic-changes.md | https://community.palantir.com/t/1884 |
+| 2024-11-15 | Unable to switch schedule to Project scoped | palantir/writing/community/1888-unable-to-switch-schedule-to-project-scoped.md | https://community.palantir.com/t/1888 |
+| 2024-11-15 | Retrieve the saved state name as a string variable | palantir/writing/community/1890-retrieve-the-saved-state-name-as-a-string-variable.md | https://community.palantir.com/t/1890 |
+| 2024-11-15 | Can you create logs for AIP Logic? | palantir/writing/community/1893-can-you-create-logs-for-aip-logic.md | https://community.palantir.com/t/1893 |
+| 2024-11-15 | Pipeline transform - binary column to struct? | palantir/writing/community/1894-pipeline-transform-binary-column-to-struct.md | https://community.palantir.com/t/1894 |
+| 2024-11-15 | Generate an Auto-Incrementing ID Column | palantir/writing/community/1895-generate-an-auto-incrementing-id-column.md | https://community.palantir.com/t/1895 |
+| 2024-11-15 | How can I bulk update actions backed by functions? | palantir/writing/community/1896-how-can-i-bulk-update-actions-backed-by-functions.md | https://community.palantir.com/t/1896 |
+| 2024-11-14 | How can I preview a single tabular file in a dataset? | palantir/writing/community/1875-how-can-i-preview-a-single-tabular-file-in-a-dataset.md | https://community.palantir.com/t/1875 |
+| 2024-11-14 | How to use OSDK in a simple Node Application? | palantir/writing/community/1876-how-to-use-osdk-in-a-simple-node-application.md | https://community.palantir.com/t/1876 |
+| 2024-11-14 | Is it possible to set the dark theme on Workshop per user preference? | palantir/writing/community/1879-is-it-possible-to-set-the-dark-theme-on-workshop-per-user-preference.md | https://community.palantir.com/t/1879 |
+| 2024-11-14 | Adding new orgs to Marking Categories | palantir/writing/community/1880-adding-new-orgs-to-marking-categories.md | https://community.palantir.com/t/1880 |
+| 2024-11-14 | Secure Code Scanning | palantir/writing/community/1881-secure-code-scanning.md | https://community.palantir.com/t/1881 |
+| 2024-11-13 | How to trace back which Modeling Objective is exposing a live model? | palantir/writing/community/1863-how-to-trace-back-which-modeling-objective-is-exposing-a-live-model.md | https://community.palantir.com/t/1863 |
+| 2024-11-13 | Introducing Badges and the Leaderboard | palantir/writing/community/1864-introducing-badges-and-the-leaderboard.md | https://community.palantir.com/t/1864 |
+| 2024-11-13 | Selecting Order of Partition Columns in Pipeline Builder | palantir/writing/community/1865-selecting-order-of-partition-columns-in-pipeline-builder.md | https://community.palantir.com/t/1865 |
+| 2024-11-13 | Can I auto-apply schema on file based sync? | palantir/writing/community/1868-can-i-auto-apply-schema-on-file-based-sync.md | https://community.palantir.com/t/1868 |
+| 2024-11-13 | Can you create a struct with a dynamic key in pipeline builder? | palantir/writing/community/1869-can-you-create-a-struct-with-a-dynamic-key-in-pipeline-builder.md | https://community.palantir.com/t/1869 |
+| 2024-11-13 | Best way to view to create a log of a snapshot dataset from a source system? | palantir/writing/community/1873-best-way-to-view-to-create-a-log-of-a-snapshot-dataset-from-a-source-system.md | https://community.palantir.com/t/1873 |
+| 2024-11-12 | How to compute the max latency of a batch pipeline in Foundry? | palantir/writing/community/1845-how-to-compute-the-max-latency-of-a-batch-pipeline-in-foundry.md | https://community.palantir.com/t/1845 |
+| 2024-11-12 | Auto-increment Integer Primary Keys in Ontology | palantir/writing/community/1849-auto-increment-integer-primary-keys-in-ontology.md | https://community.palantir.com/t/1849 |
+| 2024-11-12 | Efficiently Preserving Partitioning After Transformation | palantir/writing/community/1851-efficiently-preserving-partitioning-after-transformation.md | https://community.palantir.com/t/1851 |
+| 2024-11-12 | Resolving merge conflicts and prepping merge | palantir/writing/community/1854-resolving-merge-conflicts-and-prepping-merge.md | https://community.palantir.com/t/1854 |
+| 2024-11-12 | How to cluster objects and store it for later? | palantir/writing/community/1855-how-to-cluster-objects-and-store-it-for-later.md | https://community.palantir.com/t/1855 |
+| 2024-11-12 | Adding new columns to incremental dataset schema | palantir/writing/community/1857-adding-new-columns-to-incremental-dataset-schema.md | https://community.palantir.com/t/1857 |
+| 2024-11-11 | Checking partition columns in Code Authoring | palantir/writing/community/1835-checking-partition-columns-in-code-authoring.md | https://community.palantir.com/t/1835 |
+| 2024-11-08 | How can I validate that my user has the permission to execute an Action? | palantir/writing/community/1805-how-can-i-validate-that-my-user-has-the-permission-to-execute-an-action.md | https://community.palantir.com/t/1805 |
+| 2024-11-08 | User analytics from Workshop to a third-party? | palantir/writing/community/1810-user-analytics-from-workshop-to-a-third-party.md | https://community.palantir.com/t/1810 |
+| 2024-11-08 | Configure Notepad -> Automate Email | palantir/writing/community/1811-configure-notepad-automate-email.md | https://community.palantir.com/t/1811 |
+| 2024-11-07 | How can I use the "time stepper" in Workshop Map? | palantir/writing/community/1784-how-can-i-use-the-time-stepper-in-workshop-map.md | https://community.palantir.com/t/1784 |
+| 2024-11-07 | How to autosize a Vega chart in the Workshop Vega chart? | palantir/writing/community/1785-how-to-autosize-a-vega-chart-in-the-workshop-vega-chart.md | https://community.palantir.com/t/1785 |
+| 2024-11-07 | How to access existing filters on ObjecSet? | palantir/writing/community/1787-how-to-access-existing-filters-on-objecset.md | https://community.palantir.com/t/1787 |
+| 2024-11-07 | How to make a lot of API Calls efficiently from a Transform in Foundry? | palantir/writing/community/1788-how-to-make-a-lot-of-api-calls-efficiently-from-a-transform-in-foundry.md | https://community.palantir.com/t/1788 |
+| 2024-11-07 | Incremental pipeline LLM calls work for force snapshot builds, not incremental builds | palantir/writing/community/1790-incremental-pipeline-llm-calls-work-for-force-snapshot-builds-not-incremental-bu.md | https://community.palantir.com/t/1790 |
+| 2024-11-07 | How can I expose a dashboard to users that are not onboarded on Foundry? | palantir/writing/community/1792-how-can-i-expose-a-dashboard-to-users-that-are-not-onboarded-on-foundry.md | https://community.palantir.com/t/1792 |
+| 2024-11-07 | What is the advantage of making a property of an Object as "Low cardinality"? | palantir/writing/community/1794-what-is-the-advantage-of-making-a-property-of-an-object-as-low-cardinality.md | https://community.palantir.com/t/1794 |
+| 2024-11-07 | How does 'automatic' variable value recomputation work? | palantir/writing/community/1795-how-does-automatic-variable-value-recomputation-work.md | https://community.palantir.com/t/1795 |
+| 2024-11-07 | How to deploy Timeseries Syncs via Marketplace? | palantir/writing/community/1796-how-to-deploy-timeseries-syncs-via-marketplace.md | https://community.palantir.com/t/1796 |
+| 2024-11-06 | How to extract data from tabular data, charts, and text from PDFs? | palantir/writing/community/1770-how-to-extract-data-from-tabular-data-charts-and-text-from-pdfs.md | https://community.palantir.com/t/1770 |
+| 2024-11-06 | Can I use External Transform with a Generic Source with an Agent Proxy? | palantir/writing/community/1772-can-i-use-external-transform-with-a-generic-source-with-an-agent-proxy.md | https://community.palantir.com/t/1772 |
+| 2024-11-06 | How does LLM caching work in Pipeline Builder? | palantir/writing/community/1773-how-does-llm-caching-work-in-pipeline-builder.md | https://community.palantir.com/t/1773 |
+| 2024-11-06 | How to see how many LLM tokens were used in a dataset build in Pipeline Builder? | palantir/writing/community/1774-how-to-see-how-many-llm-tokens-were-used-in-a-dataset-build-in-pipeline-builder.md | https://community.palantir.com/t/1774 |
+| 2024-11-05 | How can I make a webhook successful even if I hit a HTTP error code? | palantir/writing/community/1750-how-can-i-make-a-webhook-successful-even-if-i-hit-a-http-error-code.md | https://community.palantir.com/t/1750 |
+| 2024-11-05 | Changing Id datatype for Object Locator Prefill in Slate | palantir/writing/community/1752-changing-id-datatype-for-object-locator-prefill-in-slate.md | https://community.palantir.com/t/1752 |
+| 2024-11-05 | Pull in input dataset name as column value | palantir/writing/community/1753-pull-in-input-dataset-name-as-column-value.md | https://community.palantir.com/t/1753 |
+| 2024-11-05 | Top justify long text in an object table? | palantir/writing/community/1755-top-justify-long-text-in-an-object-table.md | https://community.palantir.com/t/1755 |
+| 2024-11-05 | Object Type Pipeline fails to verify deployability | palantir/writing/community/1756-object-type-pipeline-fails-to-verify-deployability.md | https://community.palantir.com/t/1756 |
+| 2024-11-05 | Periodically snapshot pipeline builder that uses append only new rows write type | palantir/writing/community/1763-periodically-snapshot-pipeline-builder-that-uses-append-only-new-rows-write-type.md | https://community.palantir.com/t/1763 |
+| 2024-11-04 | Connection to HTTP REST Source or/and TCP source | palantir/writing/community/1742-connection-to-http-rest-source-or-and-tcp-source.md | https://community.palantir.com/t/1742 |
+| 2024-11-04 | Is filter is in with a string the same as filter OR = | palantir/writing/community/1744-is-filter-is-in-with-a-string-the-same-as-filter-or.md | https://community.palantir.com/t/1744 |
+| 2024-11-04 | Best practice for Java Transforms | palantir/writing/community/1745-best-practice-for-java-transforms.md | https://community.palantir.com/t/1745 |
+| 2024-11-04 | Replace Backing Dataset of Object Created In Pipeline Builder | palantir/writing/community/1746-replace-backing-dataset-of-object-created-in-pipeline-builder.md | https://community.palantir.com/t/1746 |
+| 2024-11-04 | Changes to Pipeline Builder pipeline leading to breakage of unit tests | palantir/writing/community/1747-changes-to-pipeline-builder-pipeline-leading-to-breakage-of-unit-tests.md | https://community.palantir.com/t/1747 |
+| 2024-11-04 | How to delete all object edits programmatically / automatically | palantir/writing/community/1749-how-to-delete-all-object-edits-programmatically-automatically.md | https://community.palantir.com/t/1749 |
+| 2024-11-01 | How to effectively preview PB transformations on large datasets? | palantir/writing/community/1727-how-to-effectively-preview-pb-transformations-on-large-datasets.md | https://community.palantir.com/t/1727 |
+| 2024-10-31 | Configure Streaming Resources for Data Ingestion | palantir/writing/community/1699-configure-streaming-resources-for-data-ingestion.md | https://community.palantir.com/t/1699 |
+| 2024-10-31 | Hyperauto - Migrating from ECC6 to SAP S/4 HANA | palantir/writing/community/1706-hyperauto-migrating-from-ecc6-to-sap-s-4-hana.md | https://community.palantir.com/t/1706 |
+| 2024-10-31 | Hyperauto - Can it generate Ontology? | palantir/writing/community/1707-hyperauto-can-it-generate-ontology.md | https://community.palantir.com/t/1707 |
+| 2024-10-31 | What is the difference between Job Grouping and Scheduling? | palantir/writing/community/1715-what-is-the-difference-between-job-grouping-and-scheduling.md | https://community.palantir.com/t/1715 |
+| 2024-10-31 | AngularJS with OSDK | palantir/writing/community/1717-angularjs-with-osdk.md | https://community.palantir.com/t/1717 |
+| 2024-10-31 | Can a link that's effectively many-to-many be implemented by a many-to-one link that uses an array of pks to link? | palantir/writing/community/1718-can-a-link-thats-effectively-many-to-many-be-implemented-by-a-many-to-one-link-t.md | https://community.palantir.com/t/1718 |
+| 2024-10-31 | How can I live Explore/Query a MS SQL DB | palantir/writing/community/1720-how-can-i-live-explore-query-a-ms-sql-db.md | https://community.palantir.com/t/1720 |
+| 2024-10-31 | DateTime column in dataset turns to struct in Pipeline Builder, builds fail | palantir/writing/community/1721-datetime-column-in-dataset-turns-to-struct-in-pipeline-builder-builds-fail.md | https://community.palantir.com/t/1721 |
+| 2024-10-31 | How to programmatically get the current branch in Python transforms? | palantir/writing/community/1724-how-to-programmatically-get-the-current-branch-in-python-transforms.md | https://community.palantir.com/t/1724 |
+| 2024-10-30 | Do Many to Many Writeback Datasets remove stale links, i.e. ones where one of the objects is deleted? | palantir/writing/community/1688-do-many-to-many-writeback-datasets-remove-stale-links-i-e-ones-where-one-of-the-.md | https://community.palantir.com/t/1688 |
+| 2024-10-30 | Preview from LLM nodes | palantir/writing/community/1690-preview-from-llm-nodes.md | https://community.palantir.com/t/1690 |
+| 2024-10-30 | Can i copy a file within a transforms FileSystem? | palantir/writing/community/1691-can-i-copy-a-file-within-a-transforms-filesystem.md | https://community.palantir.com/t/1691 |
+| 2024-10-30 | Preserving unedited fields in a bulk-edit action | palantir/writing/community/1692-preserving-unedited-fields-in-a-bulk-edit-action.md | https://community.palantir.com/t/1692 |
+| 2024-10-30 | Can I delete a file in the FileSystem? | palantir/writing/community/1693-can-i-delete-a-file-in-the-filesystem.md | https://community.palantir.com/t/1693 |
+| 2024-10-30 | Variable Action Notification Recipients | palantir/writing/community/1694-variable-action-notification-recipients.md | https://community.palantir.com/t/1694 |
+| 2024-10-30 | How to resolve iframe CSP directive issue | palantir/writing/community/1695-how-to-resolve-iframe-csp-directive-issue.md | https://community.palantir.com/t/1695 |
+| 2024-10-30 | Build run time for pipeline builder has increased from 2 minutes to 2 hours with minimal changes | palantir/writing/community/1696-build-run-time-for-pipeline-builder-has-increased-from-2-minutes-to-2-hours-with.md | https://community.palantir.com/t/1696 |
+| 2024-10-30 | Email notifications for Pipeline Builder Proposals | palantir/writing/community/1697-email-notifications-for-pipeline-builder-proposals.md | https://community.palantir.com/t/1697 |
+| 2024-10-29 | How can I make a user to select a project folder in my application? | palantir/writing/community/1670-how-can-i-make-a-user-to-select-a-project-folder-in-my-application.md | https://community.palantir.com/t/1670 |
+| 2024-10-29 | Is it possible to use native acceleration with single core compute? | palantir/writing/community/1671-is-it-possible-to-use-native-acceleration-with-single-core-compute.md | https://community.palantir.com/t/1671 |
+| 2024-10-29 | Can I send email from Functions? | palantir/writing/community/1672-can-i-send-email-from-functions.md | https://community.palantir.com/t/1672 |
+| 2024-10-29 | How can I check if any link exist between 2 objects? | palantir/writing/community/1673-how-can-i-check-if-any-link-exist-between-2-objects.md | https://community.palantir.com/t/1673 |
+| 2024-10-29 | How can I get the top N objects per some aggregation? | palantir/writing/community/1674-how-can-i-get-the-top-n-objects-per-some-aggregation.md | https://community.palantir.com/t/1674 |
+| 2024-10-29 | Can I edit (writeback, via Action) Objects that are backed by a stream? | palantir/writing/community/1675-can-i-edit-writeback-via-action-objects-that-are-backed-by-a-stream.md | https://community.palantir.com/t/1675 |
+| 2024-10-29 | How can I stop marking propagation in a Java transforms? | palantir/writing/community/1676-how-can-i-stop-marking-propagation-in-a-java-transforms.md | https://community.palantir.com/t/1676 |
+| 2024-10-29 | How can i see the past failures of monitors? | palantir/writing/community/1677-how-can-i-see-the-past-failures-of-monitors.md | https://community.palantir.com/t/1677 |
+| 2024-10-29 | Branch named the same as an archived branch | palantir/writing/community/1678-branch-named-the-same-as-an-archived-branch.md | https://community.palantir.com/t/1678 |
+| 2024-10-29 | How to rebase a branch in Pipeline Builder? | palantir/writing/community/1679-how-to-rebase-a-branch-in-pipeline-builder.md | https://community.palantir.com/t/1679 |
+| 2024-10-29 | How do I trigger a snapshot when using changelog write mode in pipeline builder? | palantir/writing/community/1680-how-do-i-trigger-a-snapshot-when-using-changelog-write-mode-in-pipeline-builder.md | https://community.palantir.com/t/1680 |
+| 2024-10-28 | How can I convert a dataset of files to a mediaset easily? | palantir/writing/community/1667-how-can-i-convert-a-dataset-of-files-to-a-mediaset-easily.md | https://community.palantir.com/t/1667 |
+| 2024-10-28 | Automate email notifications -- 50 recipient limit? | palantir/writing/community/1668-automate-email-notifications-50-recipient-limit.md | https://community.palantir.com/t/1668 |
+| 2024-10-25 | Workshop dependency persistence on objects in data lineage | palantir/writing/community/1641-workshop-dependency-persistence-on-objects-in-data-lineage.md | https://community.palantir.com/t/1641 |
+| 2024-10-25 | `list_media_items_by_path` fails for incremental transform preview | palantir/writing/community/1648-list-media-items-by-path-fails-for-incremental-transform-preview.md | https://community.palantir.com/t/1648 |
+| 2024-10-24 | Filling gaps in a timeline (days, weeks, week number, etc.) | palantir/writing/community/1636-filling-gaps-in-a-timeline-days-weeks-week-number-etc.md | https://community.palantir.com/t/1636 |
+| 2024-10-24 | How can I move the current view to a specific bounding box in Maps? | palantir/writing/community/1637-how-can-i-move-the-current-view-to-a-specific-bounding-box-in-maps.md | https://community.palantir.com/t/1637 |
+| 2024-10-24 | Track Workshop App user interactions | palantir/writing/community/1639-track-workshop-app-user-interactions.md | https://community.palantir.com/t/1639 |
+| 2024-10-23 | What's the FoundryAPI rate limit? | palantir/writing/community/1611-whats-the-foundryapi-rate-limit.md | https://community.palantir.com/t/1611 |
+| 2024-10-23 | What is the difference between 'experimental' and 'beta' data sources? | palantir/writing/community/1614-what-is-the-difference-between-experimental-and-beta-data-sources.md | https://community.palantir.com/t/1614 |
+| 2024-10-23 | How can I delete a marking category? | palantir/writing/community/1616-how-can-i-delete-a-marking-category.md | https://community.palantir.com/t/1616 |
+| 2024-10-22 | Greenplum Incremental '?' placeholder not working | palantir/writing/community/1601-greenplum-incremental-placeholder-not-working.md | https://community.palantir.com/t/1601 |
+| 2024-10-22 | How can I call LLM from unit test in Typescript function? | palantir/writing/community/1603-how-can-i-call-llm-from-unit-test-in-typescript-function.md | https://community.palantir.com/t/1603 |
+| 2024-10-22 | Can I stop automatic builds following deployment/upgrade? | palantir/writing/community/1604-can-i-stop-automatic-builds-following-deployment-upgrade.md | https://community.palantir.com/t/1604 |
+| 2024-10-22 | Specifying Existing Dataset for Output in PipelineBuilder | palantir/writing/community/1606-specifying-existing-dataset-for-output-in-pipelinebuilder.md | https://community.palantir.com/t/1606 |
+| 2024-10-22 | Show warning to user in ontology edit function | palantir/writing/community/1607-show-warning-to-user-in-ontology-edit-function.md | https://community.palantir.com/t/1607 |
+| 2024-10-21 | Deduplication of records in streaming pipeline, keeping newest records | palantir/writing/community/1592-deduplication-of-records-in-streaming-pipeline-keeping-newest-records.md | https://community.palantir.com/t/1592 |
+| 2024-10-21 | Is it possible to pin Transforms version? | palantir/writing/community/1596-is-it-possible-to-pin-transforms-version.md | https://community.palantir.com/t/1596 |
+| 2024-10-18 | In Stream synced as Object Type, how does CDC changes the behavior? | palantir/writing/community/1574-in-stream-synced-as-object-type-how-does-cdc-changes-the-behavior.md | https://community.palantir.com/t/1574 |
+| 2024-10-18 | Dataset too big to manually upload | palantir/writing/community/1576-dataset-too-big-to-manually-upload.md | https://community.palantir.com/t/1576 |
+| 2024-10-17 | How do I perform an aggregation in Functions over an entire object set? ie with no groupby property | palantir/writing/community/1562-how-do-i-perform-an-aggregation-in-functions-over-an-entire-object-set-ie-with-n.md | https://community.palantir.com/t/1562 |
+| 2024-10-17 | How to force a snapshot pipeline in PB? | palantir/writing/community/1569-how-to-force-a-snapshot-pipeline-in-pb.md | https://community.palantir.com/t/1569 |
+| 2024-10-17 | Introducing the Community Leaderboard | palantir/writing/community/1570-introducing-the-community-leaderboard.md | https://community.palantir.com/t/1570 |
+| 2024-10-16 | Do stream backed objects support edit only properties? | palantir/writing/community/1556-do-stream-backed-objects-support-edit-only-properties.md | https://community.palantir.com/t/1556 |
+| 2024-10-16 | Does Contour output gets refreshed when Automate sends Notepad (containing Contour outputs)? | palantir/writing/community/1557-does-contour-output-gets-refreshed-when-automate-sends-notepad-containing-contou.md | https://community.palantir.com/t/1557 |
+| 2024-10-16 | Best practice to ingesting multiple Excel files added daily to Foundry Compass Folder via Pipeline Builder | palantir/writing/community/1561-best-practice-to-ingesting-multiple-excel-files-added-daily-to-foundry-compass-f.md | https://community.palantir.com/t/1561 |
+| 2024-10-15 | How to group by on a Relation? | palantir/writing/community/1539-how-to-group-by-on-a-relation.md | https://community.palantir.com/t/1539 |
+| 2024-10-15 | How to create a quick and dirty dataset manually? | palantir/writing/community/1543-how-to-create-a-quick-and-dirty-dataset-manually.md | https://community.palantir.com/t/1543 |
+| 2024-10-15 | How can I filter a string array object property in typescript function? | palantir/writing/community/1544-how-can-i-filter-a-string-array-object-property-in-typescript-function.md | https://community.palantir.com/t/1544 |
+| 2024-10-15 | Slate Table Widget: set selectedRowKeys property | palantir/writing/community/1553-slate-table-widget-set-selectedrowkeys-property.md | https://community.palantir.com/t/1553 |
+| 2024-10-14 | Agent sending data through URL or IP? | palantir/writing/community/1531-agent-sending-data-through-url-or-ip.md | https://community.palantir.com/t/1531 |
+| 2024-10-14 | Full list of Type classes in Ontology Manager? | palantir/writing/community/1533-full-list-of-type-classes-in-ontology-manager.md | https://community.palantir.com/t/1533 |
+| 2024-10-14 | Multiple Column PDF Document Parsing | palantir/writing/community/1534-multiple-column-pdf-document-parsing.md | https://community.palantir.com/t/1534 |
+| 2024-10-14 | Filter on regex match column in Pipeline Builder | palantir/writing/community/1537-filter-on-regex-match-column-in-pipeline-builder.md | https://community.palantir.com/t/1537 |
+| 2024-10-12 | Join the Fellowship // Palantir is Growing | palantir/writing/community/1525-join-the-fellowship-palantir-is-growing.md | https://community.palantir.com/t/1525 |
+| 2024-10-11 | JDBC vs Directory for large ingestion? | palantir/writing/community/1515-jdbc-vs-directory-for-large-ingestion.md | https://community.palantir.com/t/1515 |
+| 2024-10-11 | Why are checkpoints not default on pipeline forks? | palantir/writing/community/1522-why-are-checkpoints-not-default-on-pipeline-forks.md | https://community.palantir.com/t/1522 |
+| 2024-10-11 | How do I get a Slate to take the full screen space? | palantir/writing/community/1524-how-do-i-get-a-slate-to-take-the-full-screen-space.md | https://community.palantir.com/t/1524 |
+| 2024-10-10 | What would be the most efficient way to handle conditional paths in pipeline builder? | palantir/writing/community/1504-what-would-be-the-most-efficient-way-to-handle-conditional-paths-in-pipeline-bui.md | https://community.palantir.com/t/1504 |
+| 2024-10-10 | Materialize an Object Type to a Dataset if backed by a Restricted View? | palantir/writing/community/1507-materialize-an-object-type-to-a-dataset-if-backed-by-a-restricted-view.md | https://community.palantir.com/t/1507 |
+| 2024-10-10 | What permission does a user need to enable external transforms in a code repo? | palantir/writing/community/1509-what-permission-does-a-user-need-to-enable-external-transforms-in-a-code-repo.md | https://community.palantir.com/t/1509 |
+| 2024-10-10 | "Create Links" Action vs. Modify Action to establish links between objects | palantir/writing/community/1510-create-links-action-vs-modify-action-to-establish-links-between-objects.md | https://community.palantir.com/t/1510 |
+| 2024-10-10 | How can I configure on additional X Axis on Workshop Chart XY Widgets? | palantir/writing/community/1511-how-can-i-configure-on-additional-x-axis-on-workshop-chart-xy-widgets.md | https://community.palantir.com/t/1511 |
+| 2024-10-10 | Multiple Output AIP Logic Function | palantir/writing/community/1514-multiple-output-aip-logic-function.md | https://community.palantir.com/t/1514 |
+| 2024-10-09 | How to properly set Active Object shared by multiple object lists? | palantir/writing/community/1500-how-to-properly-set-active-object-shared-by-multiple-object-lists.md | https://community.palantir.com/t/1500 |
+| 2024-10-09 | Make regex non-case sensitive | palantir/writing/community/1501-make-regex-non-case-sensitive.md | https://community.palantir.com/t/1501 |
+| 2024-10-09 | Snapshot input but still be able to use 'added'? Or always be able to read output's 'previous' view? | palantir/writing/community/1502-snapshot-input-but-still-be-able-to-use-added-or-always-be-able-to-read-outputs-.md | https://community.palantir.com/t/1502 |
+| 2024-10-08 | Dataset doesn't load in Builder | palantir/writing/community/1478-dataset-doesnt-load-in-builder.md | https://community.palantir.com/t/1478 |
+| 2024-10-08 | How can I export high resolution visualisations from Code Workspaces? | palantir/writing/community/1480-how-can-i-export-high-resolution-visualisations-from-code-workspaces.md | https://community.palantir.com/t/1480 |
+| 2024-10-08 | Is the "Aggregate Runtime" the same as the Compute-Hours cost? | palantir/writing/community/1481-is-the-aggregate-runtime-the-same-as-the-compute-hours-cost.md | https://community.palantir.com/t/1481 |
+| 2024-10-07 | How to have a clock in Slate or Workshop? | palantir/writing/community/1466-how-to-have-a-clock-in-slate-or-workshop.md | https://community.palantir.com/t/1466 |
+| 2024-10-07 | Can I pre-register users in bulk? | palantir/writing/community/1468-can-i-pre-register-users-in-bulk.md | https://community.palantir.com/t/1468 |
+| 2024-10-07 | Prepare geometry in code repos | palantir/writing/community/1469-prepare-geometry-in-code-repos.md | https://community.palantir.com/t/1469 |
+| 2024-10-04 | Does Pipeline Builder currently support packaging & installing branches for pipelines using Marketplace? | palantir/writing/community/1448-does-pipeline-builder-currently-support-packaging-installing-branches-for-pipeli.md | https://community.palantir.com/t/1448 |
+| 2024-10-04 | Conditional Formatting on Linked Property | palantir/writing/community/1449-conditional-formatting-on-linked-property.md | https://community.palantir.com/t/1449 |
+| 2024-10-04 | Pipeline Builder - Struct column that I need to cast to string for Geometry cleaning | palantir/writing/community/1453-pipeline-builder-struct-column-that-i-need-to-cast-to-string-for-geometry-cleani.md | https://community.palantir.com/t/1453 |
+| 2024-10-03 | What does a winning DevCon Fellowship submission look like? | palantir/writing/community/1437-what-does-a-winning-devcon-fellowship-submission-look-like.md | https://community.palantir.com/t/1437 |
+| 2024-10-03 | Right clicking on a table to open overlay | palantir/writing/community/1440-right-clicking-on-a-table-to-open-overlay.md | https://community.palantir.com/t/1440 |
+| 2024-10-02 | Iframing a Foundry application outside of Foundry? | palantir/writing/community/1426-iframing-a-foundry-application-outside-of-foundry.md | https://community.palantir.com/t/1426 |
+| 2024-10-01 | Sharing Knowledge - How can I make my Foundry Rules build faster and cheaper? Is it possible to make it incremental? | palantir/writing/community/1407-sharing-knowledge-how-can-i-make-my-foundry-rules-build-faster-and-cheaper-is-it.md | https://community.palantir.com/t/1407 |
+| 2024-10-01 | Getting "No allowed parameters defined" error when there are parameters defined | palantir/writing/community/1410-getting-no-allowed-parameters-defined-error-when-there-are-parameters-defined.md | https://community.palantir.com/t/1410 |
+| 2024-10-01 | How can I display base64 encoded media in Media Preview widget in Workshop? | palantir/writing/community/1411-how-can-i-display-base64-encoded-media-in-media-preview-widget-in-workshop.md | https://community.palantir.com/t/1411 |
+| 2024-09-30 | Streaming from on-prem dashboard/service | palantir/writing/community/1402-streaming-from-on-prem-dashboard-service.md | https://community.palantir.com/t/1402 |
+| 2024-09-30 | How to query Foundry datasets locally using SQL? | palantir/writing/community/1403-how-to-query-foundry-datasets-locally-using-sql.md | https://community.palantir.com/t/1403 |
+| 2024-09-30 | Duplicate Data Connection Settings | palantir/writing/community/1405-duplicate-data-connection-settings.md | https://community.palantir.com/t/1405 |
+| 2024-09-30 | Ingesting timestamps without time zones as longs | palantir/writing/community/1406-ingesting-timestamps-without-time-zones-as-longs.md | https://community.palantir.com/t/1406 |
+| 2024-09-27 | How can I execute SQL in Pyspark in Code repository? | palantir/writing/community/1387-how-can-i-execute-sql-in-pyspark-in-code-repository.md | https://community.palantir.com/t/1387 |
+| 2024-09-27 | How to extract information from unstructured Excel in Code Repos? | palantir/writing/community/1388-how-to-extract-information-from-unstructured-excel-in-code-repos.md | https://community.palantir.com/t/1388 |
+| 2024-09-26 | How can I mock incremental behavior in Code Repository? | palantir/writing/community/1381-how-can-i-mock-incremental-behavior-in-code-repository.md | https://community.palantir.com/t/1381 |
+| 2024-09-26 | How can I archive data in Transforms? | palantir/writing/community/1382-how-can-i-archive-data-in-transforms.md | https://community.palantir.com/t/1382 |
+| 2024-09-25 | Get a FoO's version tag during its execution | palantir/writing/community/1362-get-a-foos-version-tag-during-its-execution.md | https://community.palantir.com/t/1362 |
+| 2024-09-25 | Special Values for Inline Actions | palantir/writing/community/1372-special-values-for-inline-actions.md | https://community.palantir.com/t/1372 |
+| 2024-09-24 | Loading objects by resource ID in OSDK | palantir/writing/community/1357-loading-objects-by-resource-id-in-osdk.md | https://community.palantir.com/t/1357 |
+| 2024-09-24 | How can I pass an object from workshop to an embedded iFrame? | palantir/writing/community/1358-how-can-i-pass-an-object-from-workshop-to-an-embedded-iframe.md | https://community.palantir.com/t/1358 |
+| 2024-09-24 | How to reformat slate button to fit in iFrame widget? | palantir/writing/community/1360-how-to-reformat-slate-button-to-fit-in-iframe-widget.md | https://community.palantir.com/t/1360 |
+| 2024-09-23 | Sort and Limit Functionality in Pipeline Builder | palantir/writing/community/1346-sort-and-limit-functionality-in-pipeline-builder.md | https://community.palantir.com/t/1346 |
+| 2024-09-23 | What determines which organization is associated with an audit log? | palantir/writing/community/1351-what-determines-which-organization-is-associated-with-an-audit-log.md | https://community.palantir.com/t/1351 |
+| 2024-09-23 | Pipeline Builder Changelog Timestamp Columns | palantir/writing/community/1352-pipeline-builder-changelog-timestamp-columns.md | https://community.palantir.com/t/1352 |
+| 2024-09-23 | Effective object set filtering in functions | palantir/writing/community/1353-effective-object-set-filtering-in-functions.md | https://community.palantir.com/t/1353 |
+| 2024-09-20 | Join the Fellowship: DevCon 2024 Competition | palantir/writing/community/1333-join-the-fellowship-devcon-2024-competition.md | https://community.palantir.com/t/1333 |
+| 2024-09-20 | Modify Foundry Schema in Code | palantir/writing/community/1335-modify-foundry-schema-in-code.md | https://community.palantir.com/t/1335 |
+| 2024-09-19 | Moving properties to new backing dataset | palantir/writing/community/1316-moving-properties-to-new-backing-dataset.md | https://community.palantir.com/t/1316 |
+| 2024-09-19 | How can I track user adoption of my Workshop application? | palantir/writing/community/1318-how-can-i-track-user-adoption-of-my-workshop-application.md | https://community.palantir.com/t/1318 |
+| 2024-09-19 | Rename files of my output in place in Transforms | palantir/writing/community/1319-rename-files-of-my-output-in-place-in-transforms.md | https://community.palantir.com/t/1319 |
+| 2024-09-19 | How do I specify larger spark profiles for my sync in S3 data connector? | palantir/writing/community/1321-how-do-i-specify-larger-spark-profiles-for-my-sync-in-s3-data-connector.md | https://community.palantir.com/t/1321 |
+| 2024-09-19 | Do NetSuite syncs need a NetSuite user license? | palantir/writing/community/1322-do-netsuite-syncs-need-a-netsuite-user-license.md | https://community.palantir.com/t/1322 |
+| 2024-09-19 | My incremental pipeline ran as a snapshot and now the build is too big | palantir/writing/community/1327-my-incremental-pipeline-ran-as-a-snapshot-and-now-the-build-is-too-big.md | https://community.palantir.com/t/1327 |
+| 2024-09-17 | Export the output of a function as Excel? | palantir/writing/community/1293-export-the-output-of-a-function-as-excel.md | https://community.palantir.com/t/1293 |
+| 2024-09-17 | What is better between Agents and Direct Connection ? How can I scale vertically, horizontally, etc.? | palantir/writing/community/1297-what-is-better-between-agents-and-direct-connection-how-can-i-scale-vertically-h.md | https://community.palantir.com/t/1297 |
+| 2024-09-17 | Token Authentication in Webhooks | palantir/writing/community/1301-token-authentication-in-webhooks.md | https://community.palantir.com/t/1301 |
+| 2024-09-16 | How many vCPUs does Pipeline Builder preview use? And more generally | palantir/writing/community/1286-how-many-vcpus-does-pipeline-builder-preview-use-and-more-generally.md | https://community.palantir.com/t/1286 |
+| 2024-09-16 | Max Retry in LLM Board | palantir/writing/community/1288-max-retry-in-llm-board.md | https://community.palantir.com/t/1288 |
+| 2024-09-13 | Pipeline builder incremental mediasets pdf extraction | palantir/writing/community/1279-pipeline-builder-incremental-mediasets-pdf-extraction.md | https://community.palantir.com/t/1279 |
+| 2024-09-12 | Unable to delete other user's object type as an Ontology Owner | palantir/writing/community/1269-unable-to-delete-other-users-object-type-as-an-ontology-owner.md | https://community.palantir.com/t/1269 |
+| 2024-09-11 | On upgrade, will Marketplace snapshot my datasets/pipeline? | palantir/writing/community/1257-on-upgrade-will-marketplace-snapshot-my-datasets-pipeline.md | https://community.palantir.com/t/1257 |
+| 2024-09-11 | How can I open a URL in a new tab from Slate Code Sandbox? | palantir/writing/community/1258-how-can-i-open-a-url-in-a-new-tab-from-slate-code-sandbox.md | https://community.palantir.com/t/1258 |
+| 2024-09-11 | How can I map a Array<Float> column to embedded vector in Pipeline Builder? | palantir/writing/community/1261-how-can-i-map-a-array-float-column-to-embedded-vector-in-pipeline-builder.md | https://community.palantir.com/t/1261 |
+| 2024-09-11 | Action to create Many to many link - Not enough permissions? | palantir/writing/community/1263-action-to-create-many-to-many-link-not-enough-permissions.md | https://community.palantir.com/t/1263 |
+| 2024-09-10 | Authentication Providers Domain Name Case Sensitivity | palantir/writing/community/1250-authentication-providers-domain-name-case-sensitivity.md | https://community.palantir.com/t/1250 |
+| 2024-09-09 | Data export options | palantir/writing/community/1248-data-export-options.md | https://community.palantir.com/t/1248 |
+| 2024-09-09 | Identity Transform Build Fails - Module died. Exit reason: MODULE_UNREACHABLE | palantir/writing/community/1249-identity-transform-build-fails-module-died-exit-reason-module-unreachable.md | https://community.palantir.com/t/1249 |
+| 2024-09-06 | How do I edit an object type created in Pipeline builder using Ontology Manager when it has been removed from the pipeline | palantir/writing/community/1233-how-do-i-edit-an-object-type-created-in-pipeline-builder-using-ontology-manager-.md | https://community.palantir.com/t/1233 |
+| 2024-09-05 | What permissions are need for someone to approve an ontology proposal? How do I figure out who can approve? | palantir/writing/community/1228-what-permissions-are-need-for-someone-to-approve-an-ontology-proposal-how-do-i-f.md | https://community.palantir.com/t/1228 |
+| 2024-09-03 | ColumnTypesNotSupported when using readTable | palantir/writing/community/1200-columntypesnotsupported-when-using-readtable.md | https://community.palantir.com/t/1200 |
+| 2024-09-03 | Object set: Failed to execute query with an error: ObjectSet:EntityTypesNotInitialized | palantir/writing/community/1202-object-set-failed-to-execute-query-with-an-error-objectset-entitytypesnotinitial.md | https://community.palantir.com/t/1202 |
+| 2024-09-03 | Inconsistent Answers from LLM Blocks | palantir/writing/community/1210-inconsistent-answers-from-llm-blocks.md | https://community.palantir.com/t/1210 |
+| 2024-09-03 | Sliding Count Window Ordering | palantir/writing/community/1213-sliding-count-window-ordering.md | https://community.palantir.com/t/1213 |
+| 2024-09-02 | How to convert timestamp to UTC? | palantir/writing/community/1196-how-to-convert-timestamp-to-utc.md | https://community.palantir.com/t/1196 |
+| 2024-09-02 | Enabling DevOps | palantir/writing/community/1198-enabling-devops.md | https://community.palantir.com/t/1198 |
+| 2024-08-30 | Inplace Convert Dataset Views to Concrete Dataset | palantir/writing/community/1180-inplace-convert-dataset-views-to-concrete-dataset.md | https://community.palantir.com/t/1180 |
+| 2024-08-30 | (Workshop) Why can only 2 inline action tables be open at the same time? | palantir/writing/community/1183-workshop-why-can-only-2-inline-action-tables-be-open-at-the-same-time.md | https://community.palantir.com/t/1183 |
+| 2024-08-30 | How to trigger an event on filter / selection change in Workshop? | palantir/writing/community/1184-how-to-trigger-an-event-on-filter-selection-change-in-workshop.md | https://community.palantir.com/t/1184 |
+| 2024-08-30 | Are Object Set loads slower in Scenarios? | palantir/writing/community/1187-are-object-set-loads-slower-in-scenarios.md | https://community.palantir.com/t/1187 |
+| 2024-08-30 | Can I reduce the cluster size for streaming objects? | palantir/writing/community/1189-can-i-reduce-the-cluster-size-for-streaming-objects.md | https://community.palantir.com/t/1189 |
+| 2024-08-30 | Can my filter list histogram be an "AND" filter instead of "OR" | palantir/writing/community/1190-can-my-filter-list-histogram-be-an-and-filter-instead-of-or.md | https://community.palantir.com/t/1190 |
+| 2024-08-30 | Lists of similarity functions | palantir/writing/community/1191-lists-of-similarity-functions.md | https://community.palantir.com/t/1191 |
+| 2024-08-30 | What is the maximum length of a String property in the ontology? | palantir/writing/community/1192-what-is-the-maximum-length-of-a-string-property-in-the-ontology.md | https://community.palantir.com/t/1192 |
+| 2024-08-29 | Pipeline Builder Case Transform Based on Substring in Array | palantir/writing/community/1174-pipeline-builder-case-transform-based-on-substring-in-array.md | https://community.palantir.com/t/1174 |
+| 2024-08-29 | Batching and Grouped Execution Limits | palantir/writing/community/1176-batching-and-grouped-execution-limits.md | https://community.palantir.com/t/1176 |
+| 2024-08-29 | Customise colours used in Quiver bar charts | palantir/writing/community/1177-customise-colours-used-in-quiver-bar-charts.md | https://community.palantir.com/t/1177 |
+| 2024-08-29 | Concat all columns in Pipeline Builder | palantir/writing/community/1178-concat-all-columns-in-pipeline-builder.md | https://community.palantir.com/t/1178 |
+| 2024-08-28 | Can I add a URL column in a Workshop Table, that shows the URL stored in a linked object? | palantir/writing/community/1168-can-i-add-a-url-column-in-a-workshop-table-that-shows-the-url-stored-in-a-linked.md | https://community.palantir.com/t/1168 |
+| 2024-08-27 | How can I create new objects, and link them in the same AIP Logic? | palantir/writing/community/1151-how-can-i-create-new-objects-and-link-them-in-the-same-aip-logic.md | https://community.palantir.com/t/1151 |
+| 2024-08-27 | Introducing Local Logins for Developer Community | palantir/writing/community/1152-introducing-local-logins-for-developer-community.md | https://community.palantir.com/t/1152 |
+| 2024-08-27 | Low (<10 min) latency method of maintaining only the latest month of a Timestamp column on an extremely large incremental input dataset using pipeline builder | palantir/writing/community/1163-low-10-min-latency-method-of-maintaining-only-the-latest-month-of-a-timestamp-co.md | https://community.palantir.com/t/1163 |
+| 2024-08-26 | Consolidating Row Pairs using Activate / Deactivate Flags | palantir/writing/community/1148-consolidating-row-pairs-using-activate-deactivate-flags.md | https://community.palantir.com/t/1148 |
+| 2024-08-26 | Handling shared resources in an ecosystem | palantir/writing/community/1149-handling-shared-resources-in-an-ecosystem.md | https://community.palantir.com/t/1149 |
+| 2024-08-23 | Moving Pipeline Builder Dataset to Different Project | palantir/writing/community/1123-moving-pipeline-builder-dataset-to-different-project.md | https://community.palantir.com/t/1123 |
+| 2024-08-23 | Developer FAQ: Product Team Insights For Data Connection | palantir/writing/community/1125-developer-faq-product-team-insights-for-data-connection.md | https://community.palantir.com/t/1125 |
+| 2024-08-23 | How do I know which Ontology an Object Type belongs to? | palantir/writing/community/1127-how-do-i-know-which-ontology-an-object-type-belongs-to.md | https://community.palantir.com/t/1127 |
+| 2024-08-22 | Data Connection - which format are supported for incremental ingest with a timestamp? | palantir/writing/community/1110-data-connection-which-format-are-supported-for-incremental-ingest-with-a-timesta.md | https://community.palantir.com/t/1110 |
+| 2024-08-22 | Navigate to different object view tab with button | palantir/writing/community/1111-navigate-to-different-object-view-tab-with-button.md | https://community.palantir.com/t/1111 |
+| 2024-08-22 | No one has administrative permissions to manage aspects of this category | palantir/writing/community/1112-no-one-has-administrative-permissions-to-manage-aspects-of-this-category.md | https://community.palantir.com/t/1112 |
+| 2024-08-22 | Publishing a Typescript library | palantir/writing/community/1113-publishing-a-typescript-library.md | https://community.palantir.com/t/1113 |
+| 2024-08-22 | How do I create a code block in pipeline builder? | palantir/writing/community/1114-how-do-i-create-a-code-block-in-pipeline-builder.md | https://community.palantir.com/t/1114 |
+| 2024-08-22 | How do I track how much of a stream has been replayed? | palantir/writing/community/1115-how-do-i-track-how-much-of-a-stream-has-been-replayed.md | https://community.palantir.com/t/1115 |
+| 2024-08-22 | Can UDFs in pipeline builder return null? | palantir/writing/community/1116-can-udfs-in-pipeline-builder-return-null.md | https://community.palantir.com/t/1116 |
+| 2024-08-22 | How to enable "Use LLM to transform your data" and "Generate transforms" buttons in pipeline builder | palantir/writing/community/1117-how-to-enable-use-llm-to-transform-your-data-and-generate-transforms-buttons-in-.md | https://community.palantir.com/t/1117 |
+| 2024-08-21 | Displaying timestamp in Workshop using year only | palantir/writing/community/1090-displaying-timestamp-in-workshop-using-year-only.md | https://community.palantir.com/t/1090 |
+| 2024-08-21 | Displaying date of last time series value | palantir/writing/community/1091-displaying-date-of-last-time-series-value.md | https://community.palantir.com/t/1091 |
+| 2024-08-21 | Convert DOCX, PPTX, XLSX to PDF in Foundry? | palantir/writing/community/1092-convert-docx-pptx-xlsx-to-pdf-in-foundry.md | https://community.palantir.com/t/1092 |
+| 2024-08-21 | Can I be notified each time a dataset is building successfully? | palantir/writing/community/1093-can-i-be-notified-each-time-a-dataset-is-building-successfully.md | https://community.palantir.com/t/1093 |
+| 2024-08-21 | Can I prevent my users to build a dataset on master but let them build on a branch? | palantir/writing/community/1094-can-i-prevent-my-users-to-build-a-dataset-on-master-but-let-them-build-on-a-bran.md | https://community.palantir.com/t/1094 |
+| 2024-08-21 | Is there a way to programmatically get the list of all datasets that are in a compass folder, in code repo, and store this list in a list? | palantir/writing/community/1095-is-there-a-way-to-programmatically-get-the-list-of-all-datasets-that-are-in-a-co.md | https://community.palantir.com/t/1095 |
+| 2024-08-21 | How to show action submit success message in Slate? | palantir/writing/community/1098-how-to-show-action-submit-success-message-in-slate.md | https://community.palantir.com/t/1098 |
+| 2024-08-21 | How to enforce the property id for a Geotime Observation output in pipeline builder? | palantir/writing/community/1100-how-to-enforce-the-property-id-for-a-geotime-observation-output-in-pipeline-buil.md | https://community.palantir.com/t/1100 |
+| 2024-08-21 | Automate Grouped Executions and Other Execution Modes | palantir/writing/community/1104-automate-grouped-executions-and-other-execution-modes.md | https://community.palantir.com/t/1104 |
+| 2024-08-21 | How to explode and aggregate a stream in pipeline builder | palantir/writing/community/1105-how-to-explode-and-aggregate-a-stream-in-pipeline-builder.md | https://community.palantir.com/t/1105 |
+| 2024-08-20 | Can I create users manually for temporary access or demos? | palantir/writing/community/1075-can-i-create-users-manually-for-temporary-access-or-demos.md | https://community.palantir.com/t/1075 |
+| 2024-08-20 | Alert Workflow for Token Expiration | palantir/writing/community/1084-alert-workflow-for-token-expiration.md | https://community.palantir.com/t/1084 |
+| 2024-08-20 | Finding Nearest Geoshape to a Point in Pipeline Builder | palantir/writing/community/1086-finding-nearest-geoshape-to-a-point-in-pipeline-builder.md | https://community.palantir.com/t/1086 |
+| 2024-08-20 | Is it possible to include module interface variables in notifications? | palantir/writing/community/1087-is-it-possible-to-include-module-interface-variables-in-notifications.md | https://community.palantir.com/t/1087 |
+| 2024-08-19 | PDF text extraction transform failing | palantir/writing/community/1063-pdf-text-extraction-transform-failing.md | https://community.palantir.com/t/1063 |
+| 2024-08-19 | Username collisions by realm | palantir/writing/community/1064-username-collisions-by-realm.md | https://community.palantir.com/t/1064 |
+| 2024-08-19 | Public Slate App secure-upload authentication | palantir/writing/community/1066-public-slate-app-secure-upload-authentication.md | https://community.palantir.com/t/1066 |
+| 2024-08-19 | What is the best way to gradually release existing projects to new users? | palantir/writing/community/1067-what-is-the-best-way-to-gradually-release-existing-projects-to-new-users.md | https://community.palantir.com/t/1067 |
+| 2024-08-19 | Using object set defined in embedded module | palantir/writing/community/1069-using-object-set-defined-in-embedded-module.md | https://community.palantir.com/t/1069 |
+| 2024-08-16 | Where to find and add SSL certificates to the agent? | palantir/writing/community/1047-where-to-find-and-add-ssl-certificates-to-the-agent.md | https://community.palantir.com/t/1047 |
+| 2024-08-16 | What are the character/byte limits for group names and descriptions? | palantir/writing/community/1051-what-are-the-character-byte-limits-for-group-names-and-descriptions.md | https://community.palantir.com/t/1051 |
+| 2024-08-16 | SOAP Connections | palantir/writing/community/1054-soap-connections.md | https://community.palantir.com/t/1054 |
+| 2024-08-16 | Function-generated Email Body for Notification from Automation or Action | palantir/writing/community/1055-function-generated-email-body-for-notification-from-automation-or-action.md | https://community.palantir.com/t/1055 |
+| 2024-08-16 | Undestanding why incremental transformation ran as a snapshot | palantir/writing/community/1056-undestanding-why-incremental-transformation-ran-as-a-snapshot.md | https://community.palantir.com/t/1056 |
+| 2024-08-16 | Editor access on Pipeline, but not being recognized as approver | palantir/writing/community/1057-editor-access-on-pipeline-but-not-being-recognized-as-approver.md | https://community.palantir.com/t/1057 |
+| 2024-08-15 | Expected behaviour of a schedule with a trashed dataset | palantir/writing/community/1039-expected-behaviour-of-a-schedule-with-a-trashed-dataset.md | https://community.palantir.com/t/1039 |
+| 2024-08-15 | Can you create an outside object with an inline edit? | palantir/writing/community/1040-can-you-create-an-outside-object-with-an-inline-edit.md | https://community.palantir.com/t/1040 |
+| 2024-08-15 | How do I remove custom documentation from AIP Assist Control Panel? | palantir/writing/community/1042-how-do-i-remove-custom-documentation-from-aip-assist-control-panel.md | https://community.palantir.com/t/1042 |
+| 2024-08-15 | Earn your Foundry & AIP Builder Foundations Badge! | palantir/writing/community/1043-earn-your-foundry-aip-builder-foundations-badge.md | https://community.palantir.com/t/1043 |
+| 2024-08-14 | Joining to the closest row | palantir/writing/community/1031-joining-to-the-closest-row.md | https://community.palantir.com/t/1031 |
+| 2024-08-13 | Checks don't trigger on my Code repository - Why? | palantir/writing/community/1012-checks-dont-trigger-on-my-code-repository-why.md | https://community.palantir.com/t/1012 |
+| 2024-08-12 | How can I recall a version of my product in devops and marketplace? | palantir/writing/community/1003-how-can-i-recall-a-version-of-my-product-in-devops-and-marketplace.md | https://community.palantir.com/t/1003 |
+| 2024-08-12 | What are the different ways to pull Foundry logs in QRadar ? Splunk? | palantir/writing/community/1004-what-are-the-different-ways-to-pull-foundry-logs-in-qradar-splunk.md | https://community.palantir.com/t/1004 |
+| 2024-08-12 | Distribution analysis | palantir/writing/community/1005-distribution-analysis.md | https://community.palantir.com/t/1005 |
+| 2024-08-12 | Is there a way to enable the module header conditionally based on a variable? | palantir/writing/community/1011-is-there-a-way-to-enable-the-module-header-conditionally-based-on-a-variable.md | https://community.palantir.com/t/1011 |
+| 2024-08-12 | How do you recall python function UDFs (for pipeline builder) once published? | palantir/writing/community/992-how-do-you-recall-python-function-udfs-for-pipeline-builder-once-published.md | https://community.palantir.com/t/992 |
+| 2024-08-12 | How to temporary flush the content of an Object Type? | palantir/writing/community/997-how-to-temporary-flush-the-content-of-an-object-type.md | https://community.palantir.com/t/997 |
+| 2024-08-12 | What determines ability to view group membership? | palantir/writing/community/998-what-determines-ability-to-view-group-membership.md | https://community.palantir.com/t/998 |
+| 2024-08-09 | How to coalesce files in pipeline builder? | palantir/writing/community/981-how-to-coalesce-files-in-pipeline-builder.md | https://community.palantir.com/t/981 |
+| 2024-08-09 | Can you copy portions/aspects of form fields you've set up in actions so you don't need to do the same work over? | palantir/writing/community/987-can-you-copy-portions-aspects-of-form-fields-youve-set-up-in-actions-so-you-dont.md | https://community.palantir.com/t/987 |
+| 2024-08-09 | Are there interactive checkboxes I can use in widgets or potentially action forms? | palantir/writing/community/988-are-there-interactive-checkboxes-i-can-use-in-widgets-or-potentially-action-form.md | https://community.palantir.com/t/988 |
+| 2024-08-08 | How to bulk apply an action/function to all existing objects | palantir/writing/community/963-how-to-bulk-apply-an-action-function-to-all-existing-objects.md | https://community.palantir.com/t/963 |
+| 2024-08-08 | How can I know which Code Workspace is producing a given Streamlit application? | palantir/writing/community/967-how-can-i-know-which-code-workspace-is-producing-a-given-streamlit-application.md | https://community.palantir.com/t/967 |
+| 2024-08-08 | Active Sessions via Data Connection | palantir/writing/community/968-active-sessions-via-data-connection.md | https://community.palantir.com/t/968 |
+| 2024-08-08 | Take the Build with AIP Survey | palantir/writing/community/973-take-the-build-with-aip-survey.md | https://community.palantir.com/t/973 |
+| 2024-08-07 | How can I edit the default value of a Static Object Set? | palantir/writing/community/952-how-can-i-edit-the-default-value-of-a-static-object-set.md | https://community.palantir.com/t/952 |
+| 2024-08-07 | FileNotFound error when reading file from dataset | palantir/writing/community/962-filenotfound-error-when-reading-file-from-dataset.md | https://community.palantir.com/t/962 |
+| 2024-08-06 | Pipeline Builder - How to handle `deleted and added` records from upstream? | palantir/writing/community/942-pipeline-builder-how-to-handle-deleted-and-added-records-from-upstream.md | https://community.palantir.com/t/942 |
+| 2024-08-05 | Resource Usage in Code Workspace Published Dashboards | palantir/writing/community/925-resource-usage-in-code-workspace-published-dashboards.md | https://community.palantir.com/t/925 |
+| 2024-08-05 | Using PyGWalker in Jupyter Code Workspaces | palantir/writing/community/927-using-pygwalker-in-jupyter-code-workspaces.md | https://community.palantir.com/t/927 |
+| 2024-08-05 | Can I format date to make to EU friendly in OMA? | palantir/writing/community/932-can-i-format-date-to-make-to-eu-friendly-in-oma.md | https://community.palantir.com/t/932 |
+| 2024-08-05 | Access to automation run history | palantir/writing/community/934-access-to-automation-run-history.md | https://community.palantir.com/t/934 |
+| 2024-08-05 | Limits on file attachments to Objects (size or quantity) | palantir/writing/community/936-limits-on-file-attachments-to-objects-size-or-quantity.md | https://community.palantir.com/t/936 |
+| 2024-08-05 | Unzipping files in Pipeline Builder | palantir/writing/community/939-unzipping-files-in-pipeline-builder.md | https://community.palantir.com/t/939 |
+| 2024-08-05 | Set parseUnescapedQuotes to true in CSV parser | palantir/writing/community/940-set-parseunescapedquotes-to-true-in-csv-parser.md | https://community.palantir.com/t/940 |
+| 2024-08-03 | Can I restrict an edits-only object based on a UserID properties? | palantir/writing/community/921-can-i-restrict-an-edits-only-object-based-on-a-userid-properties.md | https://community.palantir.com/t/921 |
+| 2024-08-02 | Can Data expectations be set to WARN instead of FAIL? | palantir/writing/community/904-can-data-expectations-be-set-to-warn-instead-of-fail.md | https://community.palantir.com/t/904 |
+| 2024-08-02 | Can AIP Logic query timeseries? | palantir/writing/community/906-can-aip-logic-query-timeseries.md | https://community.palantir.com/t/906 |
+| 2024-08-02 | Applying a schema to an already structured dataset of Parquet files? | palantir/writing/community/915-applying-a-schema-to-an-already-structured-dataset-of-parquet-files.md | https://community.palantir.com/t/915 |
+| 2024-08-02 | Embedding a big dataset of descriptions | palantir/writing/community/916-embedding-a-big-dataset-of-descriptions.md | https://community.palantir.com/t/916 |
+| 2024-08-02 | How can I avoid users loosing access when new markings are added upstream my pipeline? | palantir/writing/community/918-how-can-i-avoid-users-loosing-access-when-new-markings-are-added-upstream-my-pip.md | https://community.palantir.com/t/918 |
+| 2024-08-01 | Can third party applications using OAuth 2.0 access compass and data-proxy APIs? | palantir/writing/community/897-can-third-party-applications-using-oauth-2-0-access-compass-and-data-proxy-apis.md | https://community.palantir.com/t/897 |
+| 2024-08-01 | Action string input set from multiple choices in a string array variable | palantir/writing/community/902-action-string-input-set-from-multiple-choices-in-a-string-array-variable.md | https://community.palantir.com/t/902 |
+| 2024-08-01 | How to use XGBoost as a model while leveraging Spark to perform inference at scale? | palantir/writing/community/903-how-to-use-xgboost-as-a-model-while-leveraging-spark-to-perform-inference-at-sca.md | https://community.palantir.com/t/903 |
+| 2024-07-31 | Agent Version Stale Time Alerts | palantir/writing/community/887-agent-version-stale-time-alerts.md | https://community.palantir.com/t/887 |
+| 2024-07-31 | Is it possible to rate limit AIP blocks in pipeline | palantir/writing/community/895-is-it-possible-to-rate-limit-aip-blocks-in-pipeline.md | https://community.palantir.com/t/895 |
+| 2024-07-30 | What is the deal with Data Connection Tasks? | palantir/writing/community/882-what-is-the-deal-with-data-connection-tasks.md | https://community.palantir.com/t/882 |
+| 2024-07-30 | Can I trigger a dataset build from a function in Workshop? | palantir/writing/community/884-can-i-trigger-a-dataset-build-from-a-function-in-workshop.md | https://community.palantir.com/t/884 |
+| 2024-07-29 | What's the best-practise way to set [eventName]OccuredAt Timestamp Properties in Ontology Edit Functions | palantir/writing/community/851-whats-the-best-practise-way-to-set-eventname-occuredat-timestamp-properties-in-o.md | https://community.palantir.com/t/851 |
+| 2024-07-29 | Aligning date formats in Workshop across timestamp and date properties | palantir/writing/community/853-aligning-date-formats-in-workshop-across-timestamp-and-date-properties.md | https://community.palantir.com/t/853 |
+| 2024-07-29 | Bulk Rename Ontology | palantir/writing/community/859-bulk-rename-ontology.md | https://community.palantir.com/t/859 |
+| 2024-07-29 | Create Object and Link in Automate | palantir/writing/community/860-create-object-and-link-in-automate.md | https://community.palantir.com/t/860 |
+| 2024-07-29 | How do I convert Pipeline Builder object types to generic object types? | palantir/writing/community/865-how-do-i-convert-pipeline-builder-object-types-to-generic-object-types.md | https://community.palantir.com/t/865 |
+| 2024-07-25 | Objects.search().all() returns undefined in tests | palantir/writing/community/834-objects-search-all-returns-undefined-in-tests.md | https://community.palantir.com/t/834 |
+| 2024-07-25 | Can Notepad templates be shared across Namespaces and Orgs? | palantir/writing/community/835-can-notepad-templates-be-shared-across-namespaces-and-orgs.md | https://community.palantir.com/t/835 |
+| 2024-07-24 | What happens to the data in a branch when I delete the branch in Code Repositories? | palantir/writing/community/823-what-happens-to-the-data-in-a-branch-when-i-delete-the-branch-in-code-repositori.md | https://community.palantir.com/t/823 |
+| 2024-07-24 | Help us make Foundry great for Developers! | palantir/writing/community/826-help-us-make-foundry-great-for-developers.md | https://community.palantir.com/t/826 |
+| 2024-07-23 | Can I see the full prompt in Use LLM? | palantir/writing/community/809-can-i-see-the-full-prompt-in-use-llm.md | https://community.palantir.com/t/809 |
+| 2024-07-23 | Pipeline Builder relative date | palantir/writing/community/810-pipeline-builder-relative-date.md | https://community.palantir.com/t/810 |
+| 2024-07-23 | Examples and explanations for restricted view user attributes | palantir/writing/community/817-examples-and-explanations-for-restricted-view-user-attributes.md | https://community.palantir.com/t/817 |
+| 2024-07-23 | From an Action Type, how do I call a function that uses a custom type? | palantir/writing/community/818-from-an-action-type-how-do-i-call-a-function-that-uses-a-custom-type.md | https://community.palantir.com/t/818 |
+| 2024-07-22 | Allow Upstream Retention in Pipeline Builder | palantir/writing/community/793-allow-upstream-retention-in-pipeline-builder.md | https://community.palantir.com/t/793 |
+| 2024-07-19 | Merge pipeline into master even if schemas are mismatching | palantir/writing/community/770-merge-pipeline-into-master-even-if-schemas-are-mismatching.md | https://community.palantir.com/t/770 |
+| 2024-07-19 | Tracking row updates in builder | palantir/writing/community/771-tracking-row-updates-in-builder.md | https://community.palantir.com/t/771 |
+| 2024-07-19 | SOAP webhook integration | palantir/writing/community/773-soap-webhook-integration.md | https://community.palantir.com/t/773 |
+| 2024-07-19 | Enabling proposals in multi-organization Ontologies | palantir/writing/community/774-enabling-proposals-in-multi-organization-ontologies.md | https://community.palantir.com/t/774 |
+| 2024-07-18 | Custom on-disk configuration for CData based Data Connections | palantir/writing/community/756-custom-on-disk-configuration-for-cdata-based-data-connections.md | https://community.palantir.com/t/756 |
+| 2024-07-18 | Agent Monitoring Polling Frequency | palantir/writing/community/757-agent-monitoring-polling-frequency.md | https://community.palantir.com/t/757 |
+| 2024-07-18 | Extracting rows from CSV file in Builder | palantir/writing/community/758-extracting-rows-from-csv-file-in-builder.md | https://community.palantir.com/t/758 |
+| 2024-07-18 | Extract Text from PDF in Pipeline Builder | palantir/writing/community/760-extract-text-from-pdf-in-pipeline-builder.md | https://community.palantir.com/t/760 |
+| 2024-07-18 | Pipeline Builder Spark Module Reuse | palantir/writing/community/763-pipeline-builder-spark-module-reuse.md | https://community.palantir.com/t/763 |
+| 2024-07-17 | Reset button in code repositories | palantir/writing/community/744-reset-button-in-code-repositories.md | https://community.palantir.com/t/744 |
+| 2024-07-17 | Ontology object view - configure pdf download button | palantir/writing/community/751-ontology-object-view-configure-pdf-download-button.md | https://community.palantir.com/t/751 |
+| 2024-07-17 | Pause audit log ingestion into Foundry | palantir/writing/community/753-pause-audit-log-ingestion-into-foundry.md | https://community.palantir.com/t/753 |
+| 2024-07-17 | Streaming Bad Records | palantir/writing/community/755-streaming-bad-records.md | https://community.palantir.com/t/755 |
+| 2024-07-16 | Pipeline builder "join array" - multiple new lines | palantir/writing/community/740-pipeline-builder-join-array-multiple-new-lines.md | https://community.palantir.com/t/740 |
+| 2024-07-16 | Looking up values in one dataset using another dataset | palantir/writing/community/742-looking-up-values-in-one-dataset-using-another-dataset.md | https://community.palantir.com/t/742 |
+| 2024-07-15 | Function execution security criteria | palantir/writing/community/716-function-execution-security-criteria.md | https://community.palantir.com/t/716 |
+| 2024-07-15 | Unable to import 'foundry' on Code Workspaces (Jupyter) | palantir/writing/community/721-unable-to-import-foundry-on-code-workspaces-jupyter.md | https://community.palantir.com/t/721 |
+| 2024-07-12 | Lingering Alerts in Monitoring View | palantir/writing/community/709-lingering-alerts-in-monitoring-view.md | https://community.palantir.com/t/709 |
+| 2024-07-11 | Getting Input File Metadata in Pipeline Builder for non-CSV Inputs | palantir/writing/community/693-getting-input-file-metadata-in-pipeline-builder-for-non-csv-inputs.md | https://community.palantir.com/t/693 |
+| 2024-07-11 | Marketplace - How can I upgrade a deployed product which include datasets without flushing the target pipeline? | palantir/writing/community/699-marketplace-how-can-i-upgrade-a-deployed-product-which-include-datasets-without-.md | https://community.palantir.com/t/699 |
+| 2024-07-11 | Dealing with dynamic schema's in pipeline builder | palantir/writing/community/700-dealing-with-dynamic-schemas-in-pipeline-builder.md | https://community.palantir.com/t/700 |
+| 2024-07-11 | Data Connection Source Creation Perms | palantir/writing/community/702-data-connection-source-creation-perms.md | https://community.palantir.com/t/702 |
+| 2024-07-10 | Can you call an ontology action from typescript? | palantir/writing/community/687-can-you-call-an-ontology-action-from-typescript.md | https://community.palantir.com/t/687 |
+| 2024-07-10 | Edit ontology objects from Pyspark transform | palantir/writing/community/689-edit-ontology-objects-from-pyspark-transform.md | https://community.palantir.com/t/689 |
 | 2024-07-09 | How can I tweak the resources allocated to a HyperAuto Pipeline? | palantir/writing/community/655-how-can-i-tweak-the-resources-allocated-to-a-hyperauto-pipeline.md | https://community.palantir.com/t/655 |
 | 2024-07-09 | Using String Array in Metric Cards | palantir/writing/community/660-using-string-array-in-metric-cards.md | https://community.palantir.com/t/660 |
 | 2024-07-09 | What (if any) changes are "safe" for upgrade when unlocking a marketplace installation? | palantir/writing/community/662-what-if-any-changes-are-safe-for-upgrade-when-unlocking-a-marketplace-installati.md | https://community.palantir.com/t/662 |
@@ -4517,6 +4859,8 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2024-07-09 | Render hints for OSv2 | palantir/writing/community/671-render-hints-for-osv2.md | https://community.palantir.com/t/671 |
 | 2024-07-09 | How to check if a user has logged into Palantir before? | palantir/writing/community/673-how-to-check-if-a-user-has-logged-into-palantir-before.md | https://community.palantir.com/t/673 |
 | 2024-07-09 | How to pass additional parameter to LowLevelManualFunction in Java transforms? | palantir/writing/community/674-how-to-pass-additional-parameter-to-lowlevelmanualfunction-in-java-transforms.md | https://community.palantir.com/t/674 |
+| 2024-07-09 | Programmatically Adding Column Descriptions in Pipeline Builder | palantir/writing/community/677-programmatically-adding-column-descriptions-in-pipeline-builder.md | https://community.palantir.com/t/677 |
+| 2024-07-09 | More complex string cleaning operations | palantir/writing/community/678-more-complex-string-cleaning-operations.md | https://community.palantir.com/t/678 |
 | 2024-07-08 | How can I make my markdown (or other widget) scrollable in Workshop? | palantir/writing/community/641-how-can-i-make-my-markdown-or-other-widget-scrollable-in-workshop.md | https://community.palantir.com/t/641 |
 | 2024-07-08 | How can I PGP decrypt ingested files in Foundry? | palantir/writing/community/642-how-can-i-pgp-decrypt-ingested-files-in-foundry.md | https://community.palantir.com/t/642 |
 | 2024-07-08 | AIP Logic and Action Block - How to edit the Ontology? | palantir/writing/community/644-aip-logic-and-action-block-how-to-edit-the-ontology.md | https://community.palantir.com/t/644 |
