@@ -143,7 +143,7 @@ class Passing(Base):
         got, _ = self.codes()
         self.assertEqual(got, set())
         _, out, _ = self.run_program()
-        self.assertEqual(out.strip().splitlines()[-1], "palantir: 16 files, 7 routes, 0 errors")
+        self.assertEqual(out.strip().splitlines()[-1], "palantir: 18 files, 7 routes, 0 errors")
 
     def test_sealed_fixture_is_unchanged(self):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -205,6 +205,24 @@ class Passing(Base):
             self.assertTrue(first.startswith("Rendered by `python3 -I -B ci/check_palantir.py"
                                              " --render` from "), first)
 
+    def test_sources_rendering_order(self):
+        rows = self.rows(cp.SOURCES_INDEX) + [
+            {"url": "https://www.example.org/assets/older.pdf", "kind": "whitepaper",
+             "title": "Older", "date_published": "2025-05-01", "path": None},
+            {"url": "https://www.example.org/assets/undated.pdf", "kind": "whitepaper",
+             "title": "Undated", "date_published": None, "path": None},
+            {"url": "https://www.example.org/assets/newer.pdf", "kind": "whitepaper",
+             "title": "Newer", "date_published": "2026-06-01", "path": None},
+        ]
+        self.put(cp.SOURCES_INDEX, rows, key=lambda r: r["url"])
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        text = self.path(cp.SOURCES).read_text(encoding="utf-8")
+        wp_sec = text.split("### whitepaper", 1)[1]
+        self.assertLess(wp_sec.index("Newer"), wp_sec.index("Widgetry Crate Guide"))
+        self.assertLess(wp_sec.index("Widgetry Crate Guide"), wp_sec.index("Older"))
+        self.assertLess(wp_sec.index("Older"), wp_sec.index("Undated"))
+
     def test_render_writes_the_indexes_and_their_sums(self):
         want = {rel: self.path(rel).read_bytes() for rel in cp.RENDERED}
         for rel in cp.RENDERED:
@@ -218,6 +236,7 @@ class Passing(Base):
         sha = {rel: hashlib.sha256(data).hexdigest() for rel, data in want.items()}
         self.assertEqual(self.path("SHA256SUMS").read_text(encoding="utf-8"),
                          f"{'a' * 64}  a.md\n{sha[cp.INDEX]}  palantir/INDEX.md\n"
+                         f"{sha[cp.SOURCES]}  palantir/SOURCES.md\n"
                          f"{sha[cp.TRENDS]}  palantir/TRENDS.md\n"
                          f"{'c' * 64}  palantir/raw/notes.txt\n{'d' * 64}  z.md\n")
 
@@ -306,6 +325,11 @@ class Refusals(Base):
             rows = self.decisions() + [{"id": "zz", "cell": "why", "question": "Q?", "silent": True}]
             self.put(cp.DECISIONS, rows)
             self.refused("record_invalid")
+        with self.subTest("sources record invalid"):
+            self.fresh()
+            bad = json.dumps({"url": "https://www.example.org/z", "kind": "blog", "title": "Z"})
+            self.write(cp.SOURCES_INDEX, self.path(cp.SOURCES_INDEX).read_text(encoding="utf-8") + bad + "\n")
+            self.refused("record_invalid")
         for path, val in ((BLOG, "a" * 64), (RAW, "a" * 64), (TALK1, "a" * 64),
                           (DOC, None), (DOC, 5)):
             with self.subTest(("markdown_sha256", path, val)):
@@ -324,6 +348,11 @@ class Refusals(Base):
     def test_unsorted_pages(self):
         rows = self.rows(cp.PAGES)
         self.put(cp.PAGES, rows[::-1])
+        self.refused("unsorted")
+
+    def test_unsorted_sources(self):
+        rows = self.rows(cp.SOURCES_INDEX)
+        self.put(cp.SOURCES_INDEX, rows[::-1])
         self.refused("unsorted")
 
     def test_unsorted_decisions(self):
@@ -351,7 +380,7 @@ class Refusals(Base):
         self.assertEqual(lines, [f"checksum_differs@{RAW}"])
 
     def test_sha256_invalid(self):
-        for path, value in ((cp.INDEX, "0" * 64), (RAW, None), (RAW, "XYZ"), (RAW, "A" * 64)):
+        for path, value in ((cp.INDEX, "0" * 64), (cp.SOURCES, "0" * 64), (RAW, None), (RAW, "XYZ"), (RAW, "A" * 64)):
             with self.subTest((path, value)):
                 self.fresh()
                 self.set_record(path, sha256=value)
@@ -372,6 +401,8 @@ class Refusals(Base):
 
     def test_source_duplicate(self):
         self.set_record(BLOG, source=self.record(DOC)["source"])
+        self.put(cp.SOURCES_INDEX, [dict(r, path=None) if r["path"] == BLOG else r
+                                    for r in self.rows(cp.SOURCES_INDEX)])
         self.refused("source_duplicate")
 
     def test_source_shared_outside_documentation_and_writing_passes(self):
@@ -419,6 +450,22 @@ class Refusals(Base):
                 self.put(cp.PAGES, rows)
                 self.refused("page_path_invalid")
 
+    def test_source_kind_unknown(self):
+        rows = [dict(r, kind="podcast") if r["kind"] == "whitepaper" else r
+                for r in self.rows(cp.SOURCES_INDEX)]
+        self.put(cp.SOURCES_INDEX, rows)
+        self.refused("source_kind_unknown")
+
+    def test_source_path_invalid(self):
+        for url_end, path in (("crate-keys/", DOC), ("widgetry-guide.pdf", "palantir/writing/whitepapers/none.md"),
+                              ("widgetry-guide.pdf", BLOG)):
+            with self.subTest((url_end, path)):
+                self.fresh()
+                rows = [dict(r, path=path) if r["url"].endswith(url_end) else r
+                        for r in self.rows(cp.SOURCES_INDEX)]
+                self.put(cp.SOURCES_INDEX, rows)
+                self.refused("source_path_invalid")
+
     # R4: the concepts
 
     def test_concepts_invalid(self):
@@ -444,7 +491,7 @@ class Refusals(Base):
                 self.assertEqual(got, {"concepts_invalid", "cell_unknown"})
 
     def test_index_file_missing(self):
-        for rel in (cp.PAGES, cp.CONCEPTS, cp.ROUTES, cp.DECISIONS, "palantir/README.md"):
+        for rel in (cp.PAGES, cp.SOURCES_INDEX, cp.CONCEPTS, cp.ROUTES, cp.DECISIONS, "palantir/README.md"):
             with self.subTest(rel):
                 self.fresh()
                 self.path(rel).unlink()

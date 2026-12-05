@@ -12,7 +12,8 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOL = ROOT / "tools" / "pages.py"
-SITE = ROOT / "ci" / "fixtures" / "pages" / "site"
+FIXTURES = ROOT / "ci" / "fixtures" / "pages"
+SITE = FIXTURES / "site"
 BASE = "https://www.palantir.com/docs/"
 
 FAKE = """#!{python}
@@ -313,6 +314,28 @@ class CompareTest(Scratch):
             ("empty.md", "gone"), ("absent.md", "not_fetched"), ("missing.md", "not_comparable")])
         self.assertEqual((self.tree(corpus), self.tree(raw)), before)
 
+    def test_compare_reads_releases_copies(self):
+        raw = self.tmp / "raw"
+        dst = raw / "palantir" / "raw" / "pages" / "widgetry" / "release-notes" / "2026.html"
+        dst.parent.mkdir(parents=True)
+        shutil.copy2(FIXTURES / "releases.html", dst)
+        corpus = self.tmp / "corpus"
+        r = pages("releases", "--raw", str(raw), "--out", str(corpus), "--date", "2026-12-04")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rec = {"path": "palantir/docs/widgetry/release-notes/2026.md", "sha256": None,
+               "class": "documentation",
+               "source": f"{BASE}widgetry/release-notes/2026/",
+               "copied": "2026-12-04", "title": "Widgetry Release Notes (2026)", "former": []}
+        manifest = self.manifest(corpus, [rec])
+        c = pages("compare", "--manifest", str(manifest), "--raw", str(raw))
+        self.assertEqual(c.returncode, 0, c.stderr)
+        self.assertEqual(json.loads(c.stdout)["state"], "same")
+        # Modify copy body -> differs
+        md = corpus / rec["path"]
+        md.write_text(md.read_text(encoding="utf-8") + "extra\n", encoding="utf-8")
+        c2 = pages("compare", "--manifest", str(manifest), "--raw", str(raw))
+        self.assertEqual(json.loads(c2.stdout)["state"], "differs")
+
     def test_fetch_extract_compare_end_to_end(self):
         urls = self.tmp / "urls.txt"
         urls.write_text(f"{BASE}widgetry/ledger/overview/\n{BASE}widgetry/ledger/rules/\n", encoding="utf-8")
@@ -324,6 +347,99 @@ class CompareTest(Scratch):
         manifest = self.manifest(run, [self.record("overview"), self.record("rules")])
         r = pages("compare", "--manifest", str(manifest), "--raw", str(run))
         self.assertEqual([json.loads(x)["state"] for x in r.stdout.splitlines()], ["same", "same"])
+
+
+class ReleasesSiteCommunityTest(Scratch):
+    def test_releases_renders_entries_in_order_and_is_byte_stable(self):
+        raw = self.tmp / "raw"
+        dst = raw / "palantir" / "raw" / "pages" / "widgetry" / "release-notes" / "2026.html"
+        dst.parent.mkdir(parents=True)
+        shutil.copy2(FIXTURES / "releases.html", dst)
+        out1 = self.tmp / "out1"
+        out2 = self.tmp / "out2"
+        r1 = pages("releases", "--raw", str(raw), "--out", str(out1), "--date", "2026-12-04")
+        r2 = pages("releases", "--raw", str(raw), "--out", str(out2), "--date", "2026-12-04")
+        self.assertEqual((r1.returncode, r1.stdout), (0, ""), r1.stderr)
+        self.assertEqual((r2.returncode, r2.stdout), (0, ""), r2.stderr)
+        p1 = out1 / "palantir" / "docs" / "widgetry" / "release-notes" / "2026.md"
+        p2 = out2 / "palantir" / "docs" / "widgetry" / "release-notes" / "2026.md"
+        self.assertEqual(p1.read_bytes(), p2.read_bytes())
+        text = p1.read_text(encoding="utf-8")
+        self.assertIn('source_url: "https://www.palantir.com/docs/widgetry/release-notes/2026/"', text)
+        self.assertIn("## Fast crate indexing", text)
+        self.assertIn("Crate keys now index in constant time.", text)
+        self.assertIn("Stamps verify without logging noise.", text)
+        self.assertLess(text.index("Fast crate indexing"), text.index("Quiet stamp check"))
+        self.assertLess(text.index("Quiet stamp check"), text.index("Initial ledger schema"))
+
+    def test_releases_leaves_existing_and_skips_non_releases(self):
+        raw = self.raw_from_site("overview.html")
+        dst = raw / "palantir" / "raw" / "pages" / "widgetry" / "release-notes" / "2026.html"
+        dst.parent.mkdir(parents=True)
+        shutil.copy2(FIXTURES / "releases.html", dst)
+        out = self.tmp / "out"
+        existing = out / "palantir" / "docs" / "widgetry" / "release-notes" / "2026.md"
+        existing.parent.mkdir(parents=True)
+        existing.write_bytes(b"keep me\n")
+        r = pages("releases", "--raw", str(raw), "--out", str(out), "--date", "2026-12-04")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        lines = sorted(r.stdout.splitlines())
+        self.assertEqual(lines, [
+            "exists palantir/docs/widgetry/release-notes/2026.md",
+            "no_releases palantir/raw/pages/widgetry/ledger/overview.html",
+        ])
+        self.assertEqual(existing.read_bytes(), b"keep me\n")
+
+    def test_site_renders_contentful_page_and_preserves_existing(self):
+        out = self.tmp / "site.md"
+        r = pages("site", "--input", str(FIXTURES / "site_page.html"),
+                  "--url", "https://www.palantir.com/widgetry-yard/",
+                  "--out", str(out), "--date", "2026-12-04")
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn('title: "Widgetry Yard"', text)
+        self.assertIn('kind: "site"', text)
+        self.assertIn("Contentful space yardspace1", text)
+        self.assertIn("## How the yard works", text)
+        self.assertIn("Every crate carries a **durable** key.", text)
+        self.assertIn("[Read PDF](https://www.palantir.com/assets/yardspace1/crate-manual.pdf)", text)
+        before = out.read_bytes()
+        r2 = pages("site", "--input", str(FIXTURES / "site_page.html"),
+                   "--url", "https://www.palantir.com/widgetry-yard/",
+                   "--out", str(out), "--date", "2026-12-05")
+        self.assertEqual(r2.returncode, 0)
+        self.assertIn("exists ", r2.stdout)
+        self.assertEqual(out.read_bytes(), before)
+        r3 = pages("site", "--input", str(SITE / "widgetry/ledger/plain.html"),
+                   "--url", "https://www.palantir.com/missing/",
+                   "--out", str(self.tmp / "missing.md"), "--date", "2026-12-04")
+        self.assertEqual(r3.returncode, 0)
+        self.assertTrue(r3.stdout.startswith("no_page "))
+        self.assertFalse((self.tmp / "missing.md").exists())
+
+    def test_community_renders_staff_posts_without_usernames_and_refuses_non_staff(self):
+        out = self.tmp / "t99.md"
+        r = pages("community", "--input", str(FIXTURES / "community_staff.json"),
+                  "--out", str(out), "--date", "2026-12-04")
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn('source_url: "https://community.palantir.com/t/99"', text)
+        self.assertIn('kind: "community"', text)
+        self.assertIn("primary_group_name=Palantirians", text)
+        self.assertIn("Always stamp **every** crate.", text)
+        self.assertIn("| 1 | Assign key |", text)
+        self.assertIn("Follow-up note from staff with [guide](https://example.org/guide).", text)
+        self.assertNotIn("Unverified community reply", text)
+        self.assertNotIn("Topic closed automatically", text)
+        for forbidden in ("secret_staff_user", "Alice Hidden", "random_buyer", "Bob Public",
+                          "secret_mod_user", "Carol Hidden"):
+            self.assertNotIn(forbidden, text)
+        out_user = self.tmp / "t100.md"
+        r2 = pages("community", "--input", str(FIXTURES / "community_user.json"),
+                   "--out", str(out_user), "--date", "2026-12-04")
+        self.assertEqual(r2.returncode, 0)
+        self.assertTrue(r2.stdout.startswith("not_staff "))
+        self.assertFalse(out_user.exists())
 
 
 class SourceTest(unittest.TestCase):
