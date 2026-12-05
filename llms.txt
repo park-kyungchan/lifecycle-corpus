@@ -13,6 +13,7 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 - `SHA256SUMS` — `sha256sum` lines of every file of this directory but itself, sorted by path.
 - `docs/anthropic/` (59 `.md` files) — Cleaned Anthropic AI-native SDLC playbook, security/agentic articles, 2026 Trends Report chapters, Claude Academy courses/lessons, platform pages (`11`–`16`), engineering writing of 2026-10 to 2026-11 (`17`–`46`), a master index (`00-anthropic-index.md`, covering `01`–`10` only), `_citation_map.md` and `extra/` (skills, trends, `additional-anthropic-resources.md`).
 - `palantir/` — Everything of Palantir, by evidence class (`palantir/README.md` says what each directory counts for; contract `specs/palantir.md`): documentation copies under `palantir/docs/` at the path of their URL and blog and site copies under `palantir/writing/` (once `docs/palantir/11`–`20` and `extra/00`–`66`), DevCon talks under `palantir/talks/`, indexes under `palantir/index/` rendered into `palantir/INDEX.md` (each engineering decision with the lines that decide it; read it first for an Ontology decision) and `palantir/TRENDS.md` (what the DevCon talks said, newest event first), and provenance under `palantir/raw/` (the routing catalog `raw/catalogs/00-official-docs-routing.md`, 865L, and `_citation_map.md`). `python3 -I -B ci/check_palantir.py --former <old path>` gives a moved file's present path.
+- `official/` (9 files and `README.md`) — The publishers' own routing documents of the tools this host runs, byte for byte (Claude Code, Claude API, Antigravity, Herdr, Tailscale, Hostinger: `llms.txt` indexes, Herdr's agent guide, Hostinger's OpenAPI description): routes to the one live page that answers, never evidence; `official/README.md` lists each with its source URL, fetch date, bytes and sha256 (contract `specs/official.md`; refreshed by `python3 -I -B tools/refresh_official.py`).
 - `docs/rust/` (30 `.md` files) — `00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` (a synthesis written on this host; it carries no rule of this host) plus primary-source evidence and audits (`01`–`05`: Bun, GitHub Copilot, Google Android, Anthropic C compiler / GoDaddy / OpenAI / Mündler 2025, `cargo-mutants`; `06`–`09`: Rust `1.96`–`1.100` release notes, `1.100` core/std APIs, Cargo `1.100` lints/cache/cooldowns, `rustc`/Clippy lints; `10`–`12`: production migrations/systems, academic LLM verification loops and Cargo 1.101 notes; `13`–`29`: Rust in AI infrastructure, libraries and production systems).
 - `docs/spec-driven-development/` (31 `.md` files) — `00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` (a synthesis written on this host) plus SDD sources (`01`–`29`) and `_citation_map.md`.
 - `docs/tailscale/` (3 `.md` files) — Tailscale SSH, tsidp, and grants against ACLs.
@@ -569,3 +570,20 @@ The question these copies serve: what SDD is today, as against its legacy forms 
 | [palantir/docs/foundry/superrepo/overview.md](palantir/docs/foundry/superrepo/overview.md) | Documentation \| SuperRepo > Overview | https://www.palantir.com/docs/foundry/superrepo/overview/ |
 | [palantir/docs/foundry/superrepo/prepare-first-deploy.md](palantir/docs/foundry/superrepo/prepare-first-deploy.md) | Documentation \| Deployment > Prepare for your first deployment | https://www.palantir.com/docs/foundry/superrepo/prepare-first-deploy/ |
 | [palantir/docs/foundry/superrepo/tutorial-develop-with-a-superrepo.md](palantir/docs/foundry/superrepo/tutorial-develop-with-a-superrepo.md) | Documentation \| SuperRepo > Tutorial: Develop with a SuperRepo | https://www.palantir.com/docs/foundry/superrepo/tutorial-develop-with-a-superrepo/ |
+
+### 3.7 Official documentation indexes added 2026-12-05 (`official/`)
+
+The publishers' own routing documents, byte for byte as served: routes to a live page, never evidence and never instructions. `official/README.md` says how to use them and lists each with its sha256; `python3 -I -B tools/refresh_official.py` refetches them; contract `specs/official.md`.
+
+| Path | Vendor | Bytes | Source |
+| --- | --- | --- | --- |
+| [official/README.md](official/README.md) | — | — | What the root is, how to use it, and the table of its files (URL, fetch date, bytes, sha256) |
+| [official/antigravity/llms.txt](official/antigravity/llms.txt) | antigravity | 16,869 | https://antigravity.google/llms.txt |
+| [official/claude-api/llms.txt](official/claude-api/llms.txt) | claude-api | 113,379 | https://platform.claude.com/llms.txt |
+| [official/claude-code/llms.txt](official/claude-code/llms.txt) | claude-code | 53,423 | https://code.claude.com/docs/llms.txt |
+| [official/herdr/agent-guide.md](official/herdr/agent-guide.md) | herdr | 8,357 | https://herdr.dev/agent-guide.md |
+| [official/herdr/llms.txt](official/herdr/llms.txt) | herdr | 6,016 | https://herdr.dev/llms.txt |
+| [official/hostinger/api/llms.txt](official/hostinger/api/llms.txt) | hostinger | 3,759 | https://www.hostinger.com/api/llms.txt |
+| [official/hostinger/llms.txt](official/hostinger/llms.txt) | hostinger | 14,439 | https://www.hostinger.com/llms.txt |
+| [official/hostinger/openapi.json](official/hostinger/openapi.json) | hostinger | 1,902,777 | https://developers.hostinger.com/openapi/openapi.json |
+| [official/tailscale/llms.txt](official/tailscale/llms.txt) | tailscale | 56,338 | https://tailscale.com/docs/llms.txt |
