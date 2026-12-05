@@ -1,0 +1,68 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/iceberg
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/iceberg/advanced-apis.md · Documentation | Python transforms > Advanced Iceberg APIs · copied 2026-12-05 · 176 lines
+  - 28 Row edits in PySpark · 74 Partitioned incremental writes in PySpark · 102 Row edits in PyIceberg · 145 Comparing snapshots with PyIceberg
+- palantir/docs/foundry/iceberg/authentication.md · Documentation | Connecting external clients > Authenticating Iceberg clients · copied 2026-12-05 · 187 lines
+  - 29 Using an API token · 58 Using OAuth2 · 98 Access delegation & credential vending · 108 › Credential vending · 125 Troubleshooting authentication · 129 › Verify connectivity with a bearer token · 154 › Verify OAuth2 credentials
+- palantir/docs/foundry/iceberg/branching.md · Documentation | Catalog behavior > Branching · copied 2026-12-05 · 210 lines
+  - 17 Branch isolation in Foundry · 23 › Standard Iceberg behavior · 29 › Foundry's behavior · 46 › How branch context is established · 50 Examples · 54 › Example: Creating a new table on a branch · 88 › Example: Evolving the schema of an existing table on a branch · 126 Query branches with SQL Studio · 130 Using branches with external clients · 148 › Setting the `X-PLTR-Branch` header externally
+  - 179 Limitations and considerations · 183 › A single branch applies to all tables in a job · 187 › Schemas and partition specs referenced by a branch are protected · 191 › Iceberg branch merge procedures do not respect branch isolation · 195 › Excluded REST endpoints · 208 › Version compatibility
+- palantir/docs/foundry/iceberg/changelog-primer.md · Documentation | Incremental and CDC > Changelog API technical primer · copied 2026-12-05 · 260 lines
+  - 20 Changelog read range · 30 Identifier changelog (has identifier columns) · 40 › Source identifier uniqueness · 76 › How updates are represented · 88 Net changes changelog (no identifier columns) · 106 Changelog columns · 118 Example changelog evolution · 122 › Example table evolution across snapshots · 135 › Identifier changelog example evolution
+  - 163 › Net changes changelog example evolution · 228 Applying changes to an output table · 244 › Output identifier uniqueness · 250 › Schema requirements · 256 › Stable output identifiers
+- palantir/docs/foundry/iceberg/changelogs.md · Documentation | Incremental and CDC > Changelogs and CDC · copied 2026-12-05 · 226 lines
+  - 22 Construct an incremental transform with the `changelog` table read mode · 32 Generate a changelog from your input table · 56 › Primary key enforcement · 76 Apply the changelog to your output table · 107 Handle the non-incremental build case · 115 Quick start
+- palantir/docs/foundry/iceberg/code-examples.md · Documentation | Python transforms > Code examples · copied 2026-12-05 · 250 lines
+  - 13 Example: Generate a simple Iceberg table · 72 Example: Iceberg table output, Iceberg table input · 133 Example: Iceberg table output, dataset input · 192 Example: Dataset output, Iceberg table input
+- palantir/docs/foundry/iceberg/data-pipelines.md · Documentation | Working with Iceberg in Foundry > Data pipelines · copied 2026-12-05 · 74 lines
+  - 13 Choose a pipeline authoring experience · 37 Build pipelines with Python transforms · 49 Build pipelines with Pipeline Builder · 68 Build pipelines with SQL
+- palantir/docs/foundry/iceberg/databricks-iceberg-integration.md · Documentation | Connecting external clients > Databricks catalog integration · copied 2026-12-05 · 13 lines
+- palantir/docs/foundry/iceberg/external-client-ingress.md · Documentation | Connecting external clients > Configuring network access · copied 2026-12-05 · 101 lines
+  - 20 Iceberg REST catalog network ingress · 28 Storage bucket network ingress · 35 › Identify the storage bucket details · 52 › Configure storage bucket access · 62 Verify connectivity
+- palantir/docs/foundry/iceberg/iceberg-byob.md · Documentation | Iceberg storage architecture & settings > BYOB storage setup · copied 2026-12-05 · 96 lines
+  - 15 Step 1: Create your storage bucket · 21 › AWS S3 · 44 › Azure ABFS · 56 › Google GCS · 72 Step 2: Create a Data Connection source · 94 Step 3: Add the bucket in Control Panel
+- palantir/docs/foundry/iceberg/iceberg-settings.md · Documentation | Iceberg storage architecture & settings > Configuring Iceberg settings in Control Panel · copied 2026-12-05 · 70 lines
+  - 15 Required permissions · 19 Verifying Iceberg is enabled · 25 Configuring Iceberg encryption settings · 36 Configuring storage locations · 47 Configuring Iceberg storage and encryption defaults · 51 › Enrollment-wide defaults · 59 › Project-level or namespace-level overrides · 68 Modifying existing settings
+- palantir/docs/foundry/iceberg/iceberg-vs-datasets.md · Documentation | Iceberg tables > Iceberg tables & Foundry datasets · copied 2026-12-05 · 67 lines
+  - 13 Benefits of Iceberg tables · 27 Foundry functionality not available for Iceberg tables · 38 Granular access controls · 47 Marketplace support · 51 Notable differences between Iceberg tables and Foundry datasets · 60 Iceberg terminology disambiguation
+- palantir/docs/foundry/iceberg/incremental-code-examples.md · Documentation | Incremental and CDC > Incremental code examples · copied 2026-12-05 · 273 lines
+  - 13 Append-only incremental using Foundry APIs · 85 Append-only incremental using native Iceberg write APIs · 148 Changelog incremental using Foundry APIs · 191 Changelog incremental using Iceberg APIs
+- palantir/docs/foundry/iceberg/incremental-overview.md · Documentation | Incremental and CDC > Incremental Iceberg processing · copied 2026-12-05 · 83 lines
+  - 15 Incremental build support with Iceberg · 26 Incremental indexing of Ontology object types · 37 Reading and writing changes · 39 › Reading changes · 47 › Writing changes · 62 Copy-on-write and merge-on-read
+- palantir/docs/foundry/iceberg/incremental-transforms.md · Documentation | Incremental and CDC > Incremental Iceberg transforms · copied 2026-12-05 · 71 lines
+  - 21 Incremental decorator and read mode · 43 Incremental runtime objects · 50 Incremental compute logic
+- palantir/docs/foundry/iceberg/jupyter.md · Documentation | Working with Iceberg in Foundry > Jupyter® in Code Workspaces · copied 2026-12-05 · 133 lines
+  - 15 PyIceberg · 26 SQL · 34 Spark (advanced usage) · 38 › Set up Code Workspaces to use Iceberg · 44 › Example Jupyter® notebook code
+- palantir/docs/foundry/iceberg/local-jupyter.md · Documentation | Connecting external clients > Jupyter® in local notebooks · copied 2026-12-05 · 54 lines
+- palantir/docs/foundry/iceberg/maintenance-page.md · Documentation | Working with Iceberg in Foundry > Maintenance procedures · copied 2026-12-05 · 58 lines
+  - 13 Access and use the maintenance page · 19 › Maintenance tab overview · 27 › Add a maintenance task · 37 › Edit and delete tasks · 41 Task types
+- palantir/docs/foundry/iceberg/markings.md · Documentation | Governance > Markings · copied 2026-12-05 · 47 lines
+  - 13 Markings on Iceberg are table-scoped · 28 Removing an inherited marking · 32 › Option 1: Stop propagating markings · 38 › Option 2: Remove obsolete marked history
+- palantir/docs/foundry/iceberg/overview.md · Documentation | Iceberg tables > Overview · copied 2026-12-05 · 61 lines
+  - 13 What is Iceberg? · 21 Foundry Iceberg REST catalog · 31 Managed vs. virtual Iceberg tables · 40 When to consider Iceberg tables · 51 Getting started
+- palantir/docs/foundry/iceberg/permissions.md · Documentation | Governance > Permissions · copied 2026-12-05 · 72 lines
+  - 17 Reading and writing Iceberg tables · 21 Main branch protection · 39 Maintenance task operations · 55 › Maintenance operations in practice · 65 › Combining branch protection with maintenance operations
+- palantir/docs/foundry/iceberg/properties.md · Documentation | Catalog behavior > Properties · copied 2026-12-05 · 122 lines
+  - 13 Foundry-specific properties · 25 › Migration status · 33 Iceberg specification properties · 60 Set specific table properties in transforms
+- palantir/docs/foundry/iceberg/python-transform-basics.md · Documentation | Python transforms > Transforms with Iceberg · copied 2026-12-05 · 129 lines
+  - 21 Input and output declaration · 32 Runtime object definition · 43 Compute logic · 127 › Advanced: Accessing the underlying Iceberg tables
+- palantir/docs/foundry/iceberg/resource-usage.md · Documentation | Governance > Resource usage · copied 2026-12-05 · 51 lines
+  - 13 Usage reported in Resource Management · 20 Foundry compute · 30 Iceberg storage · 43 › Manage storage usage
+- palantir/docs/foundry/iceberg/retention.md · Documentation | Governance > Table retention · copied 2026-12-05 · 66 lines
+  - 13 Expire snapshots · 33 Remove orphan files · 41 Deferred file deletion and disaster recovery · 52 Examples and guidance
+- palantir/docs/foundry/iceberg/snapshots.md · Documentation | Working with Iceberg in Foundry > Snapshots · copied 2026-12-05 · 104 lines
+  - 15 How snapshots work · 27 Query snapshots with SQL · 41 View snapshots in Foundry · 71 Snapshot types · 75 › Append · 83 › Overwrite · 87 › Delete · 91 › Replace · 95 How snapshots map to Foundry dataset transactions
+- palantir/docs/foundry/iceberg/snowflake-iceberg-integration.md · Documentation | Connecting external clients > Snowflake catalog integration · copied 2026-12-05 · 112 lines
+  - 19 1. Create a catalog integration · 49 2. Verify the integration · 72 3. Register and read a table · 86 4. Optionally write to a table · 97 5. Optionally link the integration to a database
+- palantir/docs/foundry/iceberg/storage.md · Documentation | Iceberg storage architecture & settings > Overview · copied 2026-12-05 · 73 lines
+  - 15 Architecture · 31 Storage configuration options · 47 Support and features · 55 Encryption settings · 59 › Server-side encryption (SSE) · 63 › Client-side encryption (CSE) · 71 Per-project storage settings
+- palantir/docs/foundry/iceberg/syncs.md · Documentation | Working with Iceberg in Foundry > Data Connection syncs · copied 2026-12-05 · 43 lines
+  - 15 Supported sources · 29 Write modes
+- palantir/docs/foundry/iceberg/transactions.md · Documentation | Catalog behavior > Transactions · copied 2026-12-05 · 46 lines
+  - 15 Foundry Iceberg transaction semantics · 28 › Example: incremental join pipeline · 40 › Job queuing and optimistic concurrency
+- palantir/docs/foundry/iceberg/versions.md · Documentation | Iceberg storage architecture & settings > Format versions · copied 2026-12-05 · 77 lines
+  - 15 Format version defaults · 23 Override format versions · 61 Column type support

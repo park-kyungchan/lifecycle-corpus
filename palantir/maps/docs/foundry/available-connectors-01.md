@@ -1,0 +1,259 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/available-connectors (part 1 of 2)
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+Part 1 of 2, listed in palantir/maps/docs/foundry/available-connectors.md; next palantir/maps/docs/foundry/available-connectors-02.md.
+
+- palantir/docs/foundry/available-connectors/act!-crm.md · Documentation | Available connectors > Act! CRM · copied 2026-12-05 · 77 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 73 Table exports
+- palantir/docs/foundry/available-connectors/act-on.md · Documentation | Available connectors > Act-On · copied 2026-12-05 · 81 lines
+  - 25 Supported capabilities · 39 Configuration · 55 Networking · 69 OAuth 2.0 authentication · 77 Table exports
+- palantir/docs/foundry/available-connectors/activecampaign.md · Documentation | Available connectors > ActiveCampaign · copied 2026-12-05 · 65 lines
+  - 21 Supported capabilities · 34 Configuration · 47 Networking · 61 Table exports
+- palantir/docs/foundry/available-connectors/acumatica.md · Documentation | Available connectors > Acumatica · copied 2026-12-05 · 69 lines
+  - 21 Supported capabilities · 34 Configuration · 51 Networking · 65 Table exports
+- palantir/docs/foundry/available-connectors/adobe-analytics.md · Documentation | Available connectors > Adobe Analytics · copied 2026-12-05 · 78 lines
+  - 25 Supported capabilities · 38 Configuration · 59 Networking · 74 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/adobe-commerce.md · Documentation | Available connectors > Adobe Commerce · copied 2026-12-05 · 67 lines
+  - 21 Supported capabilities · 34 Configuration · 49 Networking · 63 Table exports
+- palantir/docs/foundry/available-connectors/adp.md · Documentation | Available connectors > ADP · copied 2026-12-05 · 84 lines
+  - 21 Supported capabilities · 35 Configuration · 55 Networking · 72 OAuth 2.0 authentication · 80 Table exports
+- palantir/docs/foundry/available-connectors/airtable.md · Documentation | Available connectors > Airtable · copied 2026-12-05 · 83 lines
+  - 21 Supported capabilities · 35 Configuration · 56 Networking · 71 OAuth 2.0 authentication · 79 Table exports
+- palantir/docs/foundry/available-connectors/alloydb.md · Documentation | Available connectors > AlloyDB · copied 2026-12-05 · 74 lines
+  - 25 Supported capabilities · 38 Configuration · 56 Networking · 70 Table exports
+- palantir/docs/foundry/available-connectors/amazon-dynamodb.md · Documentation | Available connectors > Amazon DynamoDB · copied 2026-12-05 · 74 lines
+  - 21 Supported capabilities · 34 Configuration · 50 Networking · 70 Table exports
+- palantir/docs/foundry/available-connectors/amazon-kinesis.md · Documentation | Available connectors > Amazon Kinesis · copied 2026-12-05 · 146 lines
+  - 13 Supported capabilities · 21 Data model · 34 Performance and limitations · 45 Message ordering · 49 Setup · 57 › Connection settings · 63 › Authentication · 113 › STS Role · 124 › Networking · 131 Sync data from Kinesis · 135 Export data to Kinesis · 141 › Export configuration options
+- palantir/docs/foundry/available-connectors/amazon-marketplace.md · Documentation | Available connectors > Amazon Marketplace · copied 2026-12-05 · 92 lines
+  - 25 Supported capabilities · 38 Configuration · 56 Networking · 76 OAuth 2.0 authentication · 82 Extracting files
+- palantir/docs/foundry/available-connectors/amazon-s3.md · Documentation | Available connectors > Amazon S3 · copied 2026-12-05 · 381 lines
+  - 13 Supported capabilities · 24 Setup · 32 Connection details · 55 Required read and sync permissions for S3 · 79 S3 proxy configuration (agent-based connections) · 96 STS role configuration · 107 Cloud identity configuration · 120 Virtual tables · 137 › Source configuration requirements · 148 › Delta · 152 › Iceberg · 168 › Parquet · 172 Export data to S3
+  - 176 Required export permissions for S3 · 190 Required permissions for Iceberg BYOB storage · 226 › Export configuration options · 233 Export tasks (legacy) · 239 › S3 export task configuration · 294 Use S3 sources in code · 298 › Write file to S3 bucket
+- palantir/docs/foundry/available-connectors/apache-couchdb.md · Documentation | Available connectors > Apache CouchDB · copied 2026-12-05 · 58 lines
+  - 21 Supported capabilities · 33 Configuration · 48 Networking
+- palantir/docs/foundry/available-connectors/apache-hbase.md · Documentation | Available connectors > Apache HBase · copied 2026-12-05 · 74 lines
+  - 25 Supported capabilities · 38 Configuration · 54 Networking · 70 Table exports
+- palantir/docs/foundry/available-connectors/apache-hive.md · Documentation | Available connectors > Apache Hive · copied 2026-12-05 · 78 lines
+  - 25 Supported capabilities · 38 Configuration · 58 Networking · 74 Table exports
+- palantir/docs/foundry/available-connectors/apache-phoenix.md · Documentation | Available connectors > Apache Phoenix · copied 2026-12-05 · 66 lines
+  - 25 Supported capabilities · 37 Configuration · 54 Networking
+- palantir/docs/foundry/available-connectors/asana.md · Documentation | Available connectors > Asana · copied 2026-12-05 · 179 lines
+  - 13 Supported capabilities · 21 Data model · 25 Setup · 33 › Authentication · 44 › Networking · 56 Configuration options · 67 › Log settings · 75 Sync data from Asana · 81 Configure Asana syncs · 95 › Incremental · 138 › Column selection · 156 › Row filters
+- palantir/docs/foundry/available-connectors/authorize-net.md · Documentation | Available connectors > Authorize.Net · copied 2026-12-05 · 71 lines
+  - 25 Supported capabilities · 38 Configuration · 52 Networking · 67 Table exports
+- palantir/docs/foundry/available-connectors/avalara.md · Documentation | Available connectors > Avalara · copied 2026-12-05 · 71 lines
+  - 25 Supported capabilities · 38 Configuration · 52 Networking · 67 Table exports
+- palantir/docs/foundry/available-connectors/aws-redshift.md · Documentation | Available connectors > AWS Redshift · copied 2026-12-05 · 72 lines
+  - 13 Supported capabilities · 22 Data model · 26 Performance and limitations · 34 Setup · 42 Configuration options · 55 › JDBC properties · 59 Cloud identity configuration · 70 Table export configuration options
+- palantir/docs/foundry/available-connectors/azure-active-directory.md · Documentation | Available connectors > Azure Active Directory · copied 2026-12-05 · 72 lines
+  - 21 Supported capabilities · 34 Configuration · 54 Networking · 68 Table exports
+- palantir/docs/foundry/available-connectors/azure-cosmos-db.md · Documentation | Available connectors > Azure Cosmos DB · copied 2026-12-05 · 82 lines
+  - 21 Supported capabilities · 35 Configuration · 53 Networking · 70 OAuth 2.0 authentication · 78 Table exports
+- palantir/docs/foundry/available-connectors/azure-data-catalog.md · Documentation | Available connectors > Azure Data Catalog · copied 2026-12-05 · 77 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 73 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/azure-devops.md · Documentation | Available connectors > Azure DevOps · copied 2026-12-05 · 87 lines
+  - 21 Supported capabilities · 35 Configuration · 56 Networking · 75 OAuth 2.0 authentication · 83 Table exports
+- palantir/docs/foundry/available-connectors/azure-synapse.md · Documentation | Available connectors > Azure Synapse · copied 2026-12-05 · 86 lines
+  - 21 Supported capabilities · 35 Configuration · 56 Networking · 74 OAuth 2.0 authentication · 82 Table exports
+- palantir/docs/foundry/available-connectors/azure-table-storage.md · Documentation | Available connectors > Azure Table Storage · copied 2026-12-05 · 86 lines
+  - 21 Supported capabilities · 35 Configuration · 55 Networking · 74 OAuth 2.0 authentication · 82 Table exports
+- palantir/docs/foundry/available-connectors/basecamp.md · Documentation | Available connectors > Basecamp · copied 2026-12-05 · 86 lines
+  - 25 Supported capabilities · 39 Configuration · 58 Networking · 74 OAuth 2.0 authentication · 82 Table exports
+- palantir/docs/foundry/available-connectors/bigcommerce.md · Documentation | Available connectors > BigCommerce · copied 2026-12-05 · 84 lines
+  - 25 Supported capabilities · 39 Configuration · 56 Networking · 72 OAuth 2.0 authentication · 80 Table exports
+- palantir/docs/foundry/available-connectors/bigquery.md · Documentation | Available connectors > BigQuery · copied 2026-12-05 · 470 lines
+  - 13 Supported capabilities · 24 Setup · 36 Authentication · 69 › Networking · 85 Connection details · 104 Sync data from BigQuery · 114 › Data model · 120 › Import settings · 138 › Incremental syncs · 166 › Incremental syncs for custom queries · 172 › Temporary tables · 185 Export data to BigQuery · 196 › Task configuration · 250 › Export via Cloud Storage (recommended)
+  - 256 › Export via BigQuery APIs · 272 Use BigQuery sources in code · 280 › Read from BigQuery with an external transform · 330 › Write to BigQuery with an external transform · 405 Virtual tables · 428 › Source configuration requirements · 441 Compute pushdown · 447 Troubleshooting · 449 › Not found: Dataset `<dataset>` was not found in location `<location>`
+  - 453 › gRPC message exceeds maximum size · 461 › Preview fails to load for a dataset or virtual table based on a BigQuery view
+- palantir/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt.md · Documentation | Available connectors > Blackbaud Raisers Edge NXT · copied 2026-12-05 · 72 lines
+  - 25 Supported capabilities · 38 Configuration · 53 Networking · 68 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/bugzilla.md · Documentation | Available connectors > Bugzilla · copied 2026-12-05 · 60 lines
+  - 25 Supported capabilities · 37 Configuration · 50 Networking
+- palantir/docs/foundry/available-connectors/bullhorn-crm.md · Documentation | Available connectors > Bullhorn CRM · copied 2026-12-05 · 83 lines
+  - 25 Supported capabilities · 39 Configuration · 56 Networking · 71 OAuth 2.0 authentication · 79 Table exports
+- palantir/docs/foundry/available-connectors/cassandra.md · Documentation | Available connectors > Cassandra · copied 2026-12-05 · 79 lines
+  - 25 Supported capabilities · 38 Configuration · 57 Networking · 75 Table exports
+- palantir/docs/foundry/available-connectors/certinia.md · Documentation | Available connectors > Certinia · copied 2026-12-05 · 94 lines
+  - 25 Supported capabilities · 39 Configuration · 60 Networking · 82 OAuth 2.0 authentication · 90 Table exports
+- palantir/docs/foundry/available-connectors/cloudant.md · Documentation | Available connectors > Cloudant · copied 2026-12-05 · 71 lines
+  - 25 Supported capabilities · 38 Configuration · 52 Networking · 67 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/cockroachdb.md · Documentation | Available connectors > CockroachDB · copied 2026-12-05 · 74 lines
+  - 25 Supported capabilities · 38 Configuration · 56 Networking · 70 Table exports
+- palantir/docs/foundry/available-connectors/confluence.md · Documentation | Available connectors > Confluence · copied 2026-12-05 · 76 lines
+  - 21 Supported capabilities · 34 Configuration · 55 Networking · 72 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/couchbase.md · Documentation | Available connectors > Couchbase · copied 2026-12-05 · 77 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 73 Table exports
+- palantir/docs/foundry/available-connectors/custom-jdbc-sources.md · Documentation | Available connectors > JDBC (custom) · copied 2026-12-05 · 423 lines
+  - 15 Setup · 21 Configuration options · 31 › JDBC drivers · 67 › JDBC properties · 71 › Output overrides: Source · 100 Sync data from JDBC sources · 106 Configure JDBC syncs · 108 › Pre-queries · 112 › SQL queries · 118 › Output overrides: Sync · 126 Optimize JDBC syncs · 132 › Incremental JDBC syncs · 156 › Parallelize the SQL query · 194 Iceberg syncs · 198 Export data to JDBC sources
+  - 204 › Export configuration options for JDBC sources · 224 Health checks · 228 Export tasks (legacy) · 234 › Supported databases · 247 › Task configuration · 344 › Incremental exports · 368 › Database-specific considerations · 407 › Performance optimization · 415 › Troubleshooting
+- palantir/docs/foundry/available-connectors/databricks.md · Documentation | Available connectors > Databricks · copied 2026-12-05 · 415 lines
+  - 13 Supported capabilities · 26 Setup · 34 › Connection details · 46 › Authentication · 83 › Networking · 126 › More options: SSL and hostname validation · 148 Virtual tables · 185 › Table format and storage locations · 200 › Privileges on source credentials · 219 › Source configuration requirements · 230 Compute pushdown · 234 Use Databricks sources in code
+  - 254 › Example: Validate access and query a catalog · 408 External models
+- palantir/docs/foundry/available-connectors/db2.md · Documentation | Available connectors > Db2 · copied 2026-12-05 · 63 lines
+  - 13 Supported capabilities · 23 Setup · 31 Configuration options · 39 › JDBC properties · 45 Configure Db2 syncs · 47 › SQL queries · 53 Table Exports · 57 Change data capture
+- palantir/docs/foundry/available-connectors/directory.md · Documentation | Available connectors > Directory · copied 2026-12-05 · 190 lines
+  - 18 Supported capabilities · 26 Data model · 30 Setup · 39 › Configuration options · 45 Sync data from Directory · 49 Ingest files from agent hosts using external transforms · 53 › Prerequisites · 70 › Example: Read files from an agent host via SSH · 126 › Example: Delete files from an agent host via SSH
+- palantir/docs/foundry/available-connectors/docusign.md · Documentation | Available connectors > DocuSign · copied 2026-12-05 · 82 lines
+  - 21 Supported capabilities · 35 Configuration · 55 Networking · 70 OAuth 2.0 authentication · 78 Table exports
+- palantir/docs/foundry/available-connectors/domino.md · Documentation | Available connectors > Domino · copied 2026-12-05 · 76 lines
+  - 25 Supported capabilities · 38 Configuration · 58 Networking · 72 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/ebay-analytics.md · Documentation | Available connectors > eBay Analytics · copied 2026-12-05 · 76 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 72 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/ebay.md · Documentation | Available connectors > eBay · copied 2026-12-05 · 90 lines
+  - 25 Supported capabilities · 39 Configuration · 57 Networking · 78 OAuth 2.0 authentication · 86 Table exports
+- palantir/docs/foundry/available-connectors/enterprisedb.md · Documentation | Available connectors > EnterpriseDB · copied 2026-12-05 · 73 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 69 Table exports
+- palantir/docs/foundry/available-connectors/epicor-kinetic.md · Documentation | Available connectors > Epicor Kinetic · copied 2026-12-05 · 83 lines
+  - 21 Supported capabilities · 35 Configuration · 56 Networking · 71 OAuth 2.0 authentication · 79 Table exports
+- palantir/docs/foundry/available-connectors/exact-online.md · Documentation | Available connectors > Exact Online · copied 2026-12-05 · 94 lines
+  - 25 Supported capabilities · 39 Configuration · 55 Networking · 65 › Region mappings · 82 OAuth 2.0 authentication · 90 Table exports
+- palantir/docs/foundry/available-connectors/facebook-ads.md · Documentation | Available connectors > Facebook Ads · copied 2026-12-05 · 67 lines
+  - 21 Supported capabilities · 34 Configuration · 49 Networking · 63 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/facebook.md · Documentation | Available connectors > Facebook · copied 2026-12-05 · 80 lines
+  - 25 Supported capabilities · 39 Configuration · 54 Networking · 68 OAuth 2.0 authentication · 76 Table exports
+- palantir/docs/foundry/available-connectors/filesystem.md · Documentation | Available connectors > Agent-level filesystem · copied 2026-12-05 · 41 lines
+  - 15 Supported capabilities · 24 Configuration
+- palantir/docs/foundry/available-connectors/foundry.md · Documentation | Available connectors > Foundry · copied 2026-12-05 · 293 lines
+  - 17 Supported capabilities · 30 Setup · 55 Authentication · 92 Networking · 104 Sync data from Foundry · 108 › Permissions and markings · 116 › Incremental syncs · 120 › Incremental option 1: Ingest all data, then updates only · 124 › Incremental option 2: Ingest all data after a specific date · 128 Create streaming syncs · 132 › Streaming offset options · 136 Virtual tables
+  - 159 Call the Foundry API from code · 167 › Foundry token endpoint · 179 › Foundry scopes · 191 › Create a client · 197 › Example: List project children · 271 Troubleshooting · 273 › Preview or sync fails with authentication errors · 288 › Related documentation
+- palantir/docs/foundry/available-connectors/freshbooks.md · Documentation | Available connectors > FreshBooks · copied 2026-12-05 · 82 lines
+  - 25 Supported capabilities · 39 Configuration · 55 Networking · 70 OAuth 2.0 authentication · 78 Table exports
+- palantir/docs/foundry/available-connectors/freshdesk.md · Documentation | Available connectors > Freshdesk · copied 2026-12-05 · 69 lines
+  - 25 Supported capabilities · 38 Configuration · 51 Networking · 65 Table exports
+- palantir/docs/foundry/available-connectors/ftps.md · Documentation | Available connectors > FTP/FTPS · copied 2026-12-05 · 134 lines
+  - 13 Supported capabilities · 21 Data model · 25 Performance and limitations · 29 Setup · 41 › Authentication · 50 › Networking · 60 › Certificates and private keys · 78 › Connection requirements · 94 › Active and passive mode · 100 Configuration options · 118 Sync data from FTP · 122 Troubleshooting · 124 › Agent connections · 130 › SSL and FTPS
+- palantir/docs/foundry/available-connectors/generic.md · Documentation | Available connectors > Generic connector · copied 2026-12-05 · 84 lines
+  - 15 Supported capabilities · 21 Setup · 27 Networking · 33 Configuration options · 49 Using a generic connector in code · 60 › Python external transforms · 66 › Compute modules · 70 › TypeScript functions · 74 › Python functions · 78 Conversion of generic connectors
+- palantir/docs/foundry/available-connectors/github.md · Documentation | Available connectors > GitHub · copied 2026-12-05 · 560 lines
+  - 21 Supported capabilities · 33 Introduction · 41 Authentication · 47 › Create the application · 57 › Add your GitHub client ID and secret to the source · 65 Configuration · 79 Networking · 94 OAuth 2.0 authentication · 102 Table exports · 108 Use GitHub sources in code · 114 › Read GitHub issues · 353 › Update GitHub issues
+- palantir/docs/foundry/available-connectors/gmail.md · Documentation | Available connectors > Gmail · copied 2026-12-05 · 81 lines
+  - 21 Supported capabilities · 35 Configuration · 54 Networking · 69 OAuth 2.0 authentication · 77 Table exports
+- palantir/docs/foundry/available-connectors/google-campaign-manager.md · Documentation | Available connectors > Google Campaign Manager · copied 2026-12-05 · 77 lines
+  - 25 Supported capabilities · 38 Configuration · 57 Networking · 73 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/google-cloud-storage.md · Documentation | Available connectors > Google Cloud Storage · copied 2026-12-05 · 223 lines
+  - 13 Supported capabilities · 26 Data model · 30 Performance and limitations · 34 Setup · 46 › Authentication · 67 › Networking · 78 Configuration options · 90 Sync data from Google Cloud Storage · 94 Virtual tables · 111 › Source configuration requirements · 120 › Delta · 124 › Iceberg · 173 › Parquet · 177 Bring-your-own-bucket storage for Iceberg tables
+  - 181 Export data to Google Cloud Storage
+- palantir/docs/foundry/available-connectors/google-contacts.md · Documentation | Available connectors > Google Contacts · copied 2026-12-05 · 85 lines
+  - 25 Supported capabilities · 39 Configuration · 57 Networking · 73 OAuth 2.0 authentication · 81 Table exports
+- palantir/docs/foundry/available-connectors/google-data-catalog.md · Documentation | Available connectors > Google Data Catalog · copied 2026-12-05 · 74 lines
+  - 21 Supported capabilities · 34 Configuration · 54 Networking · 70 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/google-directory.md · Documentation | Available connectors > Google Directory · copied 2026-12-05 · 75 lines
+  - 25 Supported capabilities · 38 Configuration · 56 Networking · 71 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/google-drive.md · Documentation | Available connectors > Google Drive · copied 2026-12-05 · 358 lines
+  - 19 Choose a Google Drive operation · 34 Supported capabilities · 48 Configuration · 66 Networking · 81 OAuth 2.0 authentication · 87 › Use a service account for metadata sync · 104 Table exports · 110 Extract a file with a batch sync · 120 Read and write blob files with the Drive API · 138 › Read one blob file · 198 › Create a blob file · 289 › Replace an editable blob file
+- palantir/docs/foundry/available-connectors/google-search.md · Documentation | Available connectors > Google Search · copied 2026-12-05 · 60 lines
+  - 25 Supported capabilities · 37 Configuration · 50 Networking
+- palantir/docs/foundry/available-connectors/google-sheets.md · Documentation | Available connectors > Google Sheets · copied 2026-12-05 · 321 lines
+  - 17 Supported capabilities · 25 Networking · 38 Use Google Sheets from code · 45 › Prepare a service-account source for a Python pipeline · 53 › Prepare delegated OAuth for Functions · 59 › Read a fixed range · 173 › Update one cell
+- palantir/docs/foundry/available-connectors/google-spanner.md · Documentation | Available connectors > Google Spanner · copied 2026-12-05 · 89 lines
+  - 25 Supported capabilities · 39 Configuration · 61 Networking · 77 OAuth 2.0 authentication · 85 Table exports
+- palantir/docs/foundry/available-connectors/graphql.md · Documentation | Available connectors > GraphQL · copied 2026-12-05 · 85 lines
+  - 21 Supported capabilities · 35 Configuration · 53 Networking · 73 OAuth 2.0 authentication · 81 Table exports
+- palantir/docs/foundry/available-connectors/greenplum.md · Documentation | Available connectors > Greenplum · copied 2026-12-05 · 71 lines
+  - 21 Supported capabilities · 34 Configuration · 51 Networking · 67 Table exports
+- palantir/docs/foundry/available-connectors/hdfs.md · Documentation | Available connectors > HDFS · copied 2026-12-05 · 114 lines
+  - 13 Supported capabilities · 20 Data model · 24 Performance and limitations · 28 Setup · 36 › Networking · 48 › Certificates and private keys · 52 Configuration options · 61 › Advanced options · 70 Sync data from HDFS · 74 HDFS export task (legacy) · 80 › Basic configuration · 87 › Complete configuration options · 96 › Incremental exports · 106 › Connection retries
+- palantir/docs/foundry/available-connectors/highrise.md · Documentation | Available connectors > Highrise · copied 2026-12-05 · 83 lines
+  - 25 Supported capabilities · 39 Configuration · 56 Networking · 71 OAuth 2.0 authentication · 79 Table exports
+- palantir/docs/foundry/available-connectors/hubspot.md · Documentation | Available connectors > HubSpot · copied 2026-12-05 · 59 lines
+  - 13 Setup · 21 › Authentication · 36 › Networking · 48 › Connection details · 54 Migration
+- palantir/docs/foundry/available-connectors/ibm-cloud-data-engine.md · Documentation | Available connectors > IBM Cloud Data Engine · copied 2026-12-05 · 382 lines
+  - 25 Supported capabilities · 38 Configuration · 53 Networking · 67 › Region mappings · 378 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/ibm-cloud-object-storage.md · Documentation | Available connectors > IBM Cloud Object Storage · copied 2026-12-05 · 72 lines
+  - 25 Supported capabilities · 38 Configuration · 52 Networking · 68 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/instagram.md · Documentation | Available connectors > Instagram · copied 2026-12-05 · 81 lines
+  - 25 Supported capabilities · 39 Configuration · 55 Networking · 69 OAuth 2.0 authentication · 77 Table exports
+- palantir/docs/foundry/available-connectors/jira-service-management.md · Documentation | Available connectors > Jira Service Management · copied 2026-12-05 · 86 lines
+  - 25 Supported capabilities · 39 Configuration · 57 Networking · 74 OAuth 2.0 authentication · 82 Table exports
+- palantir/docs/foundry/available-connectors/kafka.md · Documentation | Available connectors > Kafka · copied 2026-12-05 · 555 lines
+  - 13 Supported capabilities · 21 Data model · 30 Performance and limitations · 43 Setup · 55 › Bootstrap servers · 61 › Authentication · 132 › Networking · 136 › Certificates and private keys · 142 › SSL · 170 Sync data from Kafka · 174 Schema Registry integration · 190 Export data to Kafka · 196 › Export configuration options · 207 › Export task configuration (legacy)
+  - 263 Use Kafka sources in code · 267 › Read from Kafka with an external transform · 327 › Read from Kafka with incremental offset tracking · 488 › Write to Kafka with an external transform
+- palantir/docs/foundry/available-connectors/kintone.md · Documentation | Available connectors > Kintone · copied 2026-12-05 · 68 lines
+  - 21 Supported capabilities · 34 Configuration · 50 Networking · 64 Table exports
+- palantir/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog.md · Documentation | Available connectors > Lakehouse Iceberg REST catalog · copied 2026-12-05 · 37 lines
+  - 13 Supported capabilities · 25 Setup · 35 Register virtual tables
+- palantir/docs/foundry/available-connectors/ldap.md · Documentation | Available connectors > LDAP · copied 2026-12-05 · 69 lines
+  - 21 Supported capabilities · 34 Configuration · 51 Networking · 65 Table exports
+- palantir/docs/foundry/available-connectors/linkedin-marketing-solutions.md · Documentation | Available connectors > LinkedIn Marketing Solutions · copied 2026-12-05 · 71 lines
+  - 25 Supported capabilities · 38 Configuration · 52 Networking · 67 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/linkedin.md · Documentation | Available connectors > LinkedIn · copied 2026-12-05 · 81 lines
+  - 25 Supported capabilities · 39 Configuration · 54 Networking · 69 OAuth 2.0 authentication · 77 Table exports
+- palantir/docs/foundry/available-connectors/magritte-rest-v2.md · Documentation | Available connectors > REST API plugin (legacy) · copied 2026-12-05 · 1529 lines
+  - 21 Architecture · 34 Create a custom `magritte-rest-v2` source · 55 › Authentication · 242 › Proxy · 267 › Server certificate issues · 299 Create a sync · 319 › Common Scenarios · 608 › Incremental syncs · 654 Detailed documentation · 658 › Syncs · 701 › Calls · 842 › Extractors · 1251 › Conditions · 1361 › Expressions · 1410 Process JSON in Foundry
+- palantir/docs/foundry/available-connectors/mailchimp.md · Documentation | Available connectors > Mailchimp · copied 2026-12-05 · 84 lines
+  - 25 Supported capabilities · 39 Configuration · 56 Networking · 72 OAuth 2.0 authentication · 80 Table exports
+- palantir/docs/foundry/available-connectors/marketo.md · Documentation | Available connectors > Marketo · copied 2026-12-05 · 82 lines
+  - 25 Supported capabilities · 39 Configuration · 55 Networking · 70 OAuth 2.0 authentication · 78 Table exports
+- palantir/docs/foundry/available-connectors/marklogic.md · Documentation | Available connectors > MarkLogic · copied 2026-12-05 · 65 lines
+  - 25 Supported capabilities · 37 Configuration · 55 Networking
+- palantir/docs/foundry/available-connectors/microsoft-access.md · Documentation | Available connectors > Microsoft Access · copied 2026-12-05 · 627 lines
+  - 23 Supported capabilities · 35 Configuration · 46 Connect to a database file · 52 › Configure an Azure file share · 66 Read database tables · 70 › Read database tables in code · 421 Update one row in a Python pipeline · 624 Code example scope
+- palantir/docs/foundry/available-connectors/microsoft-ads.md · Documentation | Available connectors > Microsoft Ads · copied 2026-12-05 · 84 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 80 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/microsoft-bing.md · Documentation | Available connectors > Microsoft Bing · copied 2026-12-05 · 61 lines
+  - 25 Supported capabilities · 37 Configuration · 51 Networking
+- palantir/docs/foundry/available-connectors/microsoft-dataverse.md · Documentation | Available connectors > Microsoft Dataverse · copied 2026-12-05 · 57 lines
+  - 21 Supported capabilities · 34 Configuration · 53 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-dynamics-365-business-central.md · Documentation | Available connectors > Microsoft Dynamics 365 Business Central · copied 2026-12-05 · 73 lines
+  - 21 Supported capabilities · 34 Configuration · 51 Networking · 69 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/microsoft-dynamics-365.md · Documentation | Available connectors > Microsoft Dynamics 365 · copied 2026-12-05 · 84 lines
+  - 21 Supported capabilities · 35 Configuration · 54 Networking · 72 OAuth 2.0 authentication · 80 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-dynamics-crm.md · Documentation | Available connectors > Microsoft Dynamics CRM · copied 2026-12-05 · 88 lines
+  - 21 Supported capabilities · 35 Configuration · 58 Networking · 76 OAuth 2.0 authentication · 84 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-dynamics-gp.md · Documentation | Available connectors > Microsoft Dynamics GP · copied 2026-12-05 · 74 lines
+  - 25 Supported capabilities · 38 Configuration · 54 Networking · 70 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-dynamics-nav.md · Documentation | Available connectors > Microsoft Dynamics NAV · copied 2026-12-05 · 73 lines
+  - 25 Supported capabilities · 38 Configuration · 55 Networking · 69 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-excel-online.md · Documentation | Available connectors > Microsoft Excel Online · copied 2026-12-05 · 658 lines
+  - 21 Supported capabilities · 33 Introduction · 39 › Choose an Excel connector · 53 Authentication · 57 › Delegated user sign-in (`AzureAD`) · 78 Configuration · 96 Networking · 119 OAuth 2.0 authentication · 127 Table exports · 133 Read and write data · 135 › Read worksheet tables · 143 › Append rows with table exports · 147 Use Microsoft Excel Online in code · 160 › Download a workbook
+  - 240 › Insert a row · 368 › Update a row · 519 › Delete a row
+- palantir/docs/foundry/available-connectors/microsoft-excel.md · Documentation | Available connectors > Microsoft Excel · copied 2026-12-05 · 216 lines
+  - 25 Supported capabilities · 37 Introduction · 53 › Choose an Excel connector · 67 Authentication · 73 Reading data · 85 Configuration · 101 Networking · 109 OAuth 2.0 authentication · 117 Table exports · 123 Writing data · 135 Use Microsoft Excel workbooks in code · 141 › Read worksheet rows · 181 › Update a workbook cell · 212 Limitations
+- palantir/docs/foundry/available-connectors/microsoft-exchange.md · Documentation | Available connectors > Microsoft Exchange · copied 2026-12-05 · 90 lines
+  - 21 Supported capabilities · 35 Configuration · 59 Networking · 78 OAuth 2.0 authentication · 86 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-office-365.md · Documentation | Available connectors > Microsoft Office 365 · copied 2026-12-05 · 88 lines
+  - 21 Supported capabilities · 35 Configuration · 56 Networking · 76 OAuth 2.0 authentication · 84 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-onedrive.md · Documentation | Available connectors > Microsoft OneDrive · copied 2026-12-05 · 682 lines
+  - 25 Supported capabilities · 36 Introduction · 42 Authentication · 46 › Delegated user authentication (`AzureAD`) · 55 Reading data · 59 › Download files · 77 Configuration · 93 Networking · 113 OAuth 2.0 authentication · 119 Writing data · 125 Use Microsoft OneDrive sources in code · 144 › Read data · 422 › Write data
+- palantir/docs/foundry/available-connectors/microsoft-onenote.md · Documentation | Available connectors > Microsoft OneNote · copied 2026-12-05 · 74 lines
+  - 21 Supported capabilities · 34 Configuration · 50 Networking · 70 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/microsoft-planner.md · Documentation | Available connectors > Microsoft Planner · copied 2026-12-05 · 84 lines
+  - 21 Supported capabilities · 35 Configuration · 52 Networking · 72 OAuth 2.0 authentication · 80 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-power-bi-xmla.md · Documentation | Available connectors > Microsoft Power BI® XMLA · copied 2026-12-05 · 82 lines
+  - 25 Supported capabilities · 38 Configuration · 56 Networking · 78 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/microsoft-project.md · Documentation | Available connectors > Microsoft Project · copied 2026-12-05 · 76 lines
+  - 21 Supported capabilities · 34 Configuration · 53 Networking · 72 OAuth 2.0 authentication
+- palantir/docs/foundry/available-connectors/microsoft-sharepoint-excel.md · Documentation | Available connectors > Microsoft SharePoint Excel · copied 2026-12-05 · 81 lines
+  - 25 Supported capabilities · 37 Choose an Excel connector · 48 Configuration · 68 Networking
+- palantir/docs/foundry/available-connectors/microsoft-sharepoint.md · Documentation | Available connectors > Microsoft SharePoint · copied 2026-12-05 · 89 lines
+  - 25 Supported capabilities · 39 Configuration · 57 Networking · 77 OAuth 2.0 authentication · 85 Table exports
+- palantir/docs/foundry/available-connectors/microsoft-sql-server-analysis-services.md · Documentation | Available connectors > Microsoft SQL Server Analysis Services · copied 2026-12-05 · 60 lines
+  - 21 Supported capabilities · 33 Configuration · 48 Networking
+- palantir/docs/foundry/available-connectors/microsoft-sql-server.md · Documentation | Available connectors > Microsoft SQL Server · copied 2026-12-05 · 278 lines
+  - 13 Supported capabilities · 24 Setup · 32 Authentication · 45 Networking · 64 Connection details · 76 Batch sync consistency · 84 › Read a consistent snapshot · 103 Change data capture · 135 › Change Data Capture permissioning · 142 Troubleshooting · 144 › Login failed when using Active Directory Password authentication · 152 Use Microsoft SQL Server sources in code
+  - 166 › Read from MSSQL with an external transform · 216 › Write to MSSQL with an external transform
+- palantir/docs/foundry/available-connectors/microsoft-teams.md · Documentation | Available connectors > Microsoft Teams · copied 2026-12-05 · 444 lines
+  - 21 Supported capabilities · 33 Introduction · 41 Authentication · 51 › Delegated user authentication (`AzureAD`) · 69 › Service principal authentication (`AzureServicePrincipal`) · 87 › Permissions by capability · 99 Reading data · 103 › Rate limits · 109 Configuration · 125 Networking · 145 OAuth 2.0 authentication · 153 Table exports · 159 Use Microsoft Teams sources in code
+  - 163 › Read channel messages (service principal) · 372 › Send a channel message (delegated user)
+- palantir/docs/foundry/available-connectors/monday.md · Documentation | Available connectors > Monday · copied 2026-12-05 · 82 lines
+  - 21 Supported capabilities · 35 Configuration · 54 Networking · 70 OAuth 2.0 authentication · 78 Table exports
+- palantir/docs/foundry/available-connectors/myob.md · Documentation | Available connectors > MYOB · copied 2026-12-05 · 86 lines
+  - 25 Supported capabilities · 39 Configuration · 58 Networking · 74 OAuth 2.0 authentication · 82 Table exports
+- palantir/docs/foundry/available-connectors/netsuite-overview.md · Documentation | Oracle NetSuite > Overview · copied 2026-12-05 · 15 lines
+- palantir/docs/foundry/available-connectors/netsuite-suiteanalytics.md · Documentation | Oracle NetSuite > NetSuite SuiteAnalytics · copied 2026-12-05 · 92 lines
+  - 13 Supported capabilities · 21 Setup · 31 Authentication · 35 › Configure user roles and permissions in NetSuite · 52 Networking · 56 › Foundry worker connection · 77 Connection details · 89 Creating a sync
+- palantir/docs/foundry/available-connectors/netsuite-suiteql-jdbc.md · Documentation | Oracle NetSuite > NetSuite SuiteQL (JDBC) · copied 2026-12-05 · 129 lines
+  - 13 Supported capabilities · 21 Setup · 29 › Authentication · 86 › Networking · 98 › Connection details · 108 Creating a sync · 113 Notes · 115 › Schema definition of SuiteQL tables
+- palantir/docs/foundry/available-connectors/netsuite-suitetalk-jdbc.md · Documentation | Oracle NetSuite > NetSuite SuiteTalk (JDBC) · copied 2026-12-05 · 110 lines
+  - 13 Supported capabilities · 21 Setup · 29 › Authentication · 84 › Networking · 97 › Connection details · 107 Creating a sync
+- palantir/docs/foundry/available-connectors/nfs.md · Documentation | Available connectors > NFS · copied 2026-12-05 · 182 lines
+  - 17 Supported capabilities · 26 Data model · 30 Performance and limitations · 34 Setup · 46 › Configuration options · 58 › NFSv4.1 settings · 70 › NFSv3 settings · 96 › Authentication · 132 › TLS · 140 › Networking · 149 Sync data from NFS · 153 › Sync configuration options · 170 › Incremental syncs · 180 › Media sets
+- palantir/docs/foundry/available-connectors/nosql-stores.md · Documentation | Available connectors > NoSQL stores · copied 2026-12-05 · 32 lines
+- palantir/docs/foundry/available-connectors/odata.md · Documentation | Available connectors > OData · copied 2026-12-05 · 86 lines
+  - 21 Supported capabilities · 35 Configuration · 51 Networking · 74 OAuth 2.0 authentication · 82 Table exports
+- palantir/docs/foundry/available-connectors/odoo.md · Documentation | Available connectors > Odoo · copied 2026-12-05 · 69 lines
+  - 21 Supported capabilities · 34 Configuration · 51 Networking · 65 Table exports

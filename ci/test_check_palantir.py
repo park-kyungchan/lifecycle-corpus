@@ -1,8 +1,8 @@
 """ci/check_palantir.py on scratch copies of ci/fixtures/palantir/valid: one test for each refusal.
 
 Each test copies the invented fixture tree and the program into a scratch tree, makes one fault,
-seals the tree (the manifest's checksums and the two renderings made anew, so that only the
-fault remains) and runs the program there.
+seals the tree (the manifest's checksums and the renderings made anew, so that only the fault
+remains) and runs the program there.
 """
 import hashlib
 import importlib.util
@@ -28,6 +28,9 @@ TALK1 = "palantir/talks/fair1/fair1-01.md"
 TALK2 = "palantir/talks/fair2/fair2-01.md"
 RAW = "palantir/raw/notes.txt"
 DOC_FORMER = "docs/widgetry/01-ledger-overview.md"
+ANNOUNCE = "palantir/docs/widgetry/announcements/2026-01.md"
+NOTES = "palantir/docs/widgetry/release-notes/2026.md"
+API = "palantir/docs/widgetry/api/v2/get-crate.md"
 REFUSAL = re.compile(r"[a-z_]+@[^\s:]+(:[0-9]+)?\Z")
 SUMMARY = re.compile(r"palantir: ([0-9]+) files, ([0-9]+) routes, ([0-9]+) errors\Z")
 
@@ -63,7 +66,14 @@ class Base(unittest.TestCase):
 
     def write(self, rel, text):
         self.path(rel).parent.mkdir(parents=True, exist_ok=True)
-        self.path(rel).write_text(text, encoding="utf-8")
+        self.path(rel).write_bytes(text.encode("utf-8"))
+
+    def read(self, rel):
+        return self.path(rel).read_text(encoding="utf-8")
+
+    def maps(self):
+        return sorted(p.relative_to(self.root).as_posix() for p in self.path(cp.MAPS).rglob("*")
+                      if p.is_file())
 
     def rows(self, rel):
         return [json.loads(line) for line in self.path(rel).read_text(encoding="utf-8").splitlines()]
@@ -106,8 +116,12 @@ class Base(unittest.TestCase):
     def seal(self):
         """The renderings and the manifest's checksums made anew from the tree as it is."""
         s = cp.check(self.root, rendering=True)
-        for rel, text in cp.render(s).items():
-            self.path(rel).write_bytes(text.encode("utf-8"))
+        texts = cp.render(s)
+        for rel, text in texts.items():
+            self.write(rel, text)
+        for p in sorted(self.path(cp.MAPS).rglob("*")):
+            if p.is_file() and p.relative_to(self.root).as_posix() not in texts:
+                p.unlink()
         out = []
         for line in self.path(cp.MANIFEST).read_text(encoding="utf-8").splitlines():
             try:
@@ -153,7 +167,7 @@ class Passing(Base):
         got, _ = self.codes()
         self.assertEqual(got, set())
         _, out, _ = self.run_program()
-        self.assertEqual(out.strip().splitlines()[-1], "palantir: 19 files, 7 routes, 0 errors")
+        self.assertEqual(out.strip().splitlines()[-1], "palantir: 51 files, 7 routes, 0 errors")
 
     def test_sealed_fixture_is_unchanged(self):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -190,9 +204,10 @@ class Passing(Base):
         self.assertEqual(self.codes()[0], set())
 
     def test_latest_said_is_the_greatest_event_then_date(self):
-        index = self.path(cp.INDEX).read_text(encoding="utf-8")
-        row = next(line for line in index.splitlines() if line.startswith("| `crate-key`"))
-        self.assertTrue(row.endswith(f"| {TALK2}:22-22 |"), row)
+        cell = self.read("palantir/maps/cells/language-data.md")
+        said = [line for line in cell.splitlines() if line.startswith("- said")]
+        self.assertTrue(said[0].startswith(f"- said (latest): {TALK2}:22-22 · talk transcript, fair2"), said)
+        self.assertTrue(said[1].startswith(f"- said: {TALK1}:20-21 · talk transcript, fair1, 2025-03-01"), said)
         said = lambda e, d, n: {"event": e, "date": d, "path": "p", "lines": [n, n]}
         self.assertEqual(cp.latest([said("e1", "2025-01-01", 1), said("e1", None, 2)])["lines"], [1, 1])
         self.assertEqual(cp.latest([said("e1", None, 1), said("e1", "2025-01-02", 2),
@@ -205,8 +220,14 @@ class Passing(Base):
         self.seal()
         self.assertEqual(self.codes()[0], set())
         heads = [line for line in self.path(cp.TRENDS).read_text(encoding="utf-8").splitlines()
-                 if line.startswith("## ")]
-        self.assertEqual(heads, ["## fair2", "## fair10", "## fair1"])
+                 if line.startswith("### ")]
+        self.assertEqual(heads, ["### fair2 (1 session)", "### fair10 (1 session)", "### fair1 (1 session)"])
+        trends = self.read(cp.TRENDS)
+        self.assertIn("- palantir/talks/fair10/fair10-01.md · T · panel · 1:00\n\nNo route of role said yet.",
+                      trends)
+        self.assertIn("Said, by cell (3 routes): palantir/maps/talks/fair2.md", trends)
+        self.assertIn("- 2026-02: 0 announcements, 1 release-note entry, 1 marked:"
+                      " palantir/maps/changes/2026-02.md\n- 2026-01:", trends)
         heads = [line for line in self.path(cp.TALKS_INDEX).read_text(encoding="utf-8").splitlines()
                  if line.startswith("## ")]
         self.assertEqual(heads, ["## fair2 (1 session)", "## fair10 (1 session)", "## fair1 (1 session)"])
@@ -250,7 +271,7 @@ class Passing(Base):
         self.assertEqual(self.codes()[0], set())
 
     def test_rendered_files_say_so_on_their_first_line(self):
-        for rel in cp.RENDERED:
+        for rel in cp.RENDERED + tuple(self.maps()):
             first = self.path(rel).read_text(encoding="utf-8").splitlines()[0]
             self.assertTrue(first.startswith("Rendered by `python3 -I -B ci/check_palantir.py"
                                              " --render` from "), first)
@@ -267,29 +288,33 @@ class Passing(Base):
         self.put(cp.SOURCES_INDEX, rows, key=lambda r: r["url"])
         self.seal()
         self.assertEqual(self.codes()[0], set())
-        text = self.path(cp.SOURCES).read_text(encoding="utf-8")
-        wp_sec = text.split("### whitepaper", 1)[1]
+        self.assertIn("- `whitepaper` (publisher writing): 0 of 4 copied: palantir/maps/sources/whitepaper.md",
+                      self.read(cp.SOURCES))
+        wp_sec = self.read("palantir/maps/sources/whitepaper.md")
         self.assertLess(wp_sec.index("Newer"), wp_sec.index("Widgetry Crate Guide"))
         self.assertLess(wp_sec.index("Widgetry Crate Guide"), wp_sec.index("Older"))
         self.assertLess(wp_sec.index("Older"), wp_sec.index("Undated"))
 
     def test_render_writes_the_indexes_and_their_sums(self):
-        want = {rel: self.path(rel).read_bytes() for rel in cp.RENDERED}
-        for rel in cp.RENDERED:
+        written = list(cp.RENDERED) + self.maps()
+        want = {rel: self.path(rel).read_bytes() for rel in written}
+        for rel in written:
             self.path(rel).unlink()
+        self.write("palantir/maps/cells/gone.md", "a map no longer rendered\n")
         self.write("SHA256SUMS", f"{'a' * 64}  a.md\n{'b' * 64}  palantir/INDEX.md\n"
+                                 f"{'e' * 64}  palantir/maps/cells/gone.md\n"
                                  f"{'c' * 64}  palantir/raw/notes.txt\n{'d' * 64}  z.md\n")
         got, _ = self.codes("--render")
         self.assertEqual(got, set())
         for rel, data in want.items():
             self.assertEqual(self.path(rel).read_bytes(), data)
-        sha = {rel: hashlib.sha256(data).hexdigest() for rel, data in want.items()}
+        self.assertFalse(self.path("palantir/maps/cells/gone.md").exists())
+        self.assertEqual(self.maps(), sorted(rel for rel in written if rel.startswith(cp.MAPS)))
+        sums = {rel: f"{hashlib.sha256(data).hexdigest()}  {rel}\n" for rel, data in want.items()}
+        sums.update({"a.md": f"{'a' * 64}  a.md\n", "palantir/raw/notes.txt": f"{'c' * 64}  palantir/raw/notes.txt\n",
+                     "z.md": f"{'d' * 64}  z.md\n"})
         self.assertEqual(self.path("SHA256SUMS").read_text(encoding="utf-8"),
-                         f"{'a' * 64}  a.md\n{sha[cp.INDEX]}  palantir/INDEX.md\n"
-                         f"{sha[cp.SOURCES]}  palantir/SOURCES.md\n"
-                         f"{sha[cp.TRENDS]}  palantir/TRENDS.md\n"
-                         f"{'c' * 64}  palantir/raw/notes.txt\n"
-                         f"{sha[cp.TALKS_INDEX]}  palantir/talks/INDEX.md\n{'d' * 64}  z.md\n")
+                         "".join(sums[rel] for rel in sorted(sums)))
 
     def test_render_refuses_to_write_on_an_error(self):
         self.put(cp.DECISIONS, [dict(d, cell="nowhere") if d["id"] == "crate-key" else d
@@ -310,6 +335,167 @@ class Passing(Base):
         self.seal()
         self.assertEqual(self.codes()[0], set())
         self.assertEqual(self.run_program("--former", DOC_FORMER)[:2], (0, DOC + "\n"))
+
+    # R40 to R43: the navigation
+
+    def test_start_says_the_answer_order_the_rules_and_the_search(self):
+        twin = "palantir/docs/widgetry/ledger/overview-again.md"
+        self.write(twin, self.read(DOC))
+        self.add_record(twin, "documentation", source="https://docs.example.org/widgetry/ledger/again/",
+                        same_as=DOC)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        start = self.read(cp.START)
+        lines = start.splitlines()
+        self.assertLessEqual(len(lines), cp.START_LINES)
+        self.assertEqual(self.record(cp.START)["sha256"], None)
+        for step in ("1. Read this file.", "2. Open the map of the question's cell",
+                     "3. Then, for what a product does, the docs map", "4. Read only the line ranges",
+                     "5. Cite each passage you use as `path:a-b`"):
+            self.assertTrue(any(line.startswith(step) for line in lines), step)
+        flat = " ".join(line.strip() for line in lines)
+        for rule in ("Name the class of each source: docs copy", "talk transcript", "publisher writing",
+                     "community thread", "Prefer docs copies for what the product does, and talks for"
+                     " what Palantir said or plans", "Give the date of any change",
+                     "say which older passage it supersedes", "is out of date",
+                     "When two passages disagree, cite both and say which is current and why",
+                     "Say \"not in the corpus\" only after", "Never cite palantir/index/, palantir/maps/,"
+                     " palantir/raw/", "synthesized"):
+            self.assertIn(rule, flat)
+        search = start.split("```\n", 1)[1].split("```", 1)[0]
+        for glob in ("!palantir/raw/**", "!palantir/index/**", "!palantir/maps/**", "!palantir/docs/*/api/**",
+                     f"!{twin}"):
+            self.assertIn(f"-g '{glob}'", search)
+        self.assertTrue(search.startswith("rg -n -i -m 5 "), search)
+        self.assertIn("| head -n 100", search)
+        cells = [line for line in lines if line.startswith("| `")]
+        ids = [c["id"] for c in json.loads(self.read(cp.CONCEPTS))]
+        self.assertEqual([line.split("`")[1] for line in cells], ids)
+        for cid, line in zip(ids, cells):
+            self.assertTrue(line.endswith(f"| palantir/maps/cells/{cid}.md |"), line)
+        months = [line for line in lines if line.startswith("| 2026-")]
+        self.assertEqual(months, ["| 2026-02 | 0 | 1 | 1 | palantir/maps/changes/2026-02.md |",
+                                  "| 2026-01 | 2 | 1 | 2 | palantir/maps/changes/2026-01.md |"])
+        self.assertIn("- Docs of widgetry: 6 copies in 4 sections: palantir/maps/docs/widgetry.md", lines)
+        self.assertIn("Docs copies: 6; publisher writings: 1; community threads: 0; talk transcripts: 2,"
+                      " of 2 events; decisions: 3 (1 silent); routes: 7; months of changes: 2;", flat)
+        self.assertIn("- `crate-color` (`why`): Which color is a crate painted?", lines)
+
+    def test_index_and_sources_point_to_maps(self):
+        index = [line for line in self.read(cp.INDEX).splitlines() if line.startswith("- ")]
+        ids = [c["id"] for c in json.loads(self.read(cp.CONCEPTS))]
+        self.assertEqual(len(index), len(ids))
+        for cid, line in zip(ids, index):
+            self.assertTrue(line.startswith(f"- `{cid}` ") and line.endswith(f": palantir/maps/cells/{cid}.md"),
+                            line)
+        self.assertIn("- `language-data` Language: data: 1 decision (0 silent), 4 routes:"
+                      " palantir/maps/cells/language-data.md", index)
+        cell = self.read("palantir/maps/cells/why.md")
+        self.assertIn("## `crate-color` (silent): Which color is a crate painted?\n\n- silent: searched"
+                      " 'color' and 'paint' in palantir/docs/widgetry: no page decides it\n", cell)
+        cell = self.read("palantir/maps/cells/language-data.md")
+        self.assertIn(f"- decides: {DOC}:3-4 · docs copy, copied 2026-01-15 · § Ledger overview\n", cell)
+        self.assertIn(f"- also: {BLOG}:3-4 · publisher writing: blog, copied 2026-02-01", cell)
+        sources = [line for line in self.read(cp.SOURCES).splitlines() if line.startswith("- ")]
+        self.assertEqual(sources, [
+            "- `docs/widgetry` (docs copies): 5 of 6 copied: palantir/maps/sources/docs-widgetry.md",
+            "- `blog` (publisher writing): 1 of 1 copied: palantir/maps/sources/blog.md",
+            "- `community` (community threads): 0 of 1 copied: palantir/maps/sources/community.md",
+            "- `whitepaper` (publisher writing): 0 of 1 copied: palantir/maps/sources/whitepaper.md"])
+        docs = self.read("palantir/maps/sources/docs-widgetry.md")
+        self.assertIn("## ledger (2/3 copied)\n\n- Ledger overview · palantir/docs/widgetry/ledger/overview.md"
+                      " · https://docs.example.org/widgetry/ledger/overview/\n", docs)
+        self.assertIn("- Ledger stamps · not copied · https://docs.example.org/widgetry/ledger/stamps/", docs)
+
+    def test_docs_map_lists_copies_with_their_headings(self):
+        twin = "palantir/docs/widgetry/ledger/overview-again.md"
+        self.write(twin, self.read(DOC))
+        self.add_record(twin, "documentation", source="https://docs.example.org/widgetry/ledger/again/",
+                        same_as=DOC, title="Ledger overview, again")
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        ledger = self.read("palantir/maps/docs/widgetry/ledger.md").splitlines()
+        at = ledger.index(f"- {DOC} · Ledger overview · copied 2026-01-15 · 9 lines")
+        self.assertEqual(ledger[at + 1], "  - 7 Fields")
+        at = ledger.index(f"- {twin} · Ledger overview, again · copy date not recorded · 9 lines"
+                          f" · same body as {DOC}: cite that copy")
+        self.assertTrue(ledger[at + 1].startswith("- "), ledger[at + 1])
+        self.assertIn(f"- {RULES} · Ledger rules · copied 2026-01-15 · 100 lines", ledger)
+        announce = self.read("palantir/maps/docs/widgetry/announcements.md")
+        self.assertIn("  - 6 Crate keys renamed to yard keys · 14 Stamp service now generally available [GA]"
+                      " · 18 › Details\n", announce)
+        self.assertNotIn("a line of a code block", announce)
+        api = self.read("palantir/maps/docs/widgetry/api.md")
+        self.assertTrue(api.endswith(f"\n- {API} · Get Crate · copied 2026-02-01 · 17 lines\n"), api)
+        self.assertIn("API endpoint pages are listed by title and path only", api)
+        product = self.read("palantir/maps/docs/widgetry.md")
+        self.assertIn("- `ledger`: 3 copies: palantir/maps/docs/widgetry/ledger.md\n", product)
+        self.assertIn("- `api`: 1 copy: palantir/maps/docs/widgetry/api.md\n", product)
+
+    def test_changes_map_dates_lines_and_marks(self):
+        jan = self.read("palantir/maps/changes/2026-01.md")
+        self.assertIn(f"## Announcements: {ANNOUNCE} (docs copy, copied 2026-02-01)\n\n"
+                      f"- 2026-01-20 · {ANNOUNCE}:6-10 · Crate keys renamed to yard keys [rename]\n"
+                      f"- 2026-01-05 · {ANNOUNCE}:14-24 · Stamp service now generally available [GA]\n", jan)
+        self.assertIn(f"## Release notes dated 2026-01: {NOTES} (docs copy, copied 2026-02-03)\n\n"
+                      f"- 2026-01-12 · {NOTES}:14-18 · Faster ledger search · Search · ENHANCEMENT\n", jan)
+        feb = self.read("palantir/maps/changes/2026-02.md")
+        self.assertIn(f"- 2026-02-02 · {NOTES}:6-12 · Legacy ledger export deprecated [deprecation] · Ledger"
+                      " · DEPRECATION\n", feb)
+        self.assertNotIn("Announcements:", feb)
+        self.assertEqual(cp.marks("Object Sets renamed; legacy view deprecated (GA)"),
+                         ["[rename]", "[deprecation]", "[GA]"])
+        self.assertEqual(cp.marks("Gauge widget now available"), [])
+
+    def test_a_same_as_copy_is_left_out_of_the_changes(self):
+        twin = "palantir/docs/widgetry/announcements/2026-03.md"
+        self.write(twin, self.read(ANNOUNCE).replace("January", "March"))
+        self.add_record(twin, "documentation", source="https://docs.example.org/widgetry/announcements/2026-03/",
+                        same_as=ANNOUNCE)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        self.assertFalse(self.path("palantir/maps/changes/2026-03.md").exists())
+
+    def test_a_map_over_the_bound_is_split_into_parts(self):
+        heads = "".join(f"## Section {k:03d} of the crate handbook, in its long form\n\nText.\n\n"
+                        for k in range(40))
+        rows = self.manifest()
+        for n in range(30):
+            rel = f"palantir/docs/widgetry/handbook/page-{n:02d}.md"
+            self.write(rel, f"# Page {n}\n\n{heads}")
+            rows.append({"path": rel, "sha256": "0" * 64, "class": "documentation",
+                         "source": f"https://docs.example.org/widgetry/handbook/page-{n:02d}/",
+                         "copied": "2026-01-15", "title": f"Page {n}", "former": []})
+        self.put_manifest(rows)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        parts = [rel for rel in self.maps() if rel.startswith("palantir/maps/docs/widgetry/handbook")]
+        self.assertGreater(len(parts), 2)
+        base = "palantir/maps/docs/widgetry/handbook.md"
+        self.assertEqual(parts, [f"palantir/maps/docs/widgetry/handbook-{i:02d}.md"
+                                 for i in range(1, len(parts))] + [base])
+        listing = self.read(base)
+        self.assertIn("- palantir/maps/docs/widgetry/handbook-01.md: page-00 to page-", listing)
+        for rel in parts:
+            data = self.path(rel).read_bytes()
+            self.assertLessEqual(len(data), cp.BOUND)
+            self.assertTrue(all(len(line) <= cp.LINE_MAX for line in data.decode().splitlines()))
+        joined = "".join(self.read(rel) for rel in parts[:-1])
+        for n in range(30):
+            self.assertEqual(joined.count(f"- palantir/docs/widgetry/handbook/page-{n:02d}.md · Page {n} ·"), 1)
+        self.assertIn("- `handbook`: 30 copies: " + base, self.read("palantir/maps/docs/widgetry.md"))
+        before = {rel: self.path(rel).read_bytes() for rel in self.maps()}
+        self.seal()
+        self.assertEqual(before, {rel: self.path(rel).read_bytes() for rel in self.maps()})
+
+    def test_a_long_line_is_wrapped_not_cut(self):
+        title = " ".join(["long"] * 150)
+        self.set_record(RULES, title=title)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        ledger = self.read("palantir/maps/docs/widgetry/ledger.md")
+        self.assertTrue(all(len(line) <= cp.LINE_MAX for line in ledger.splitlines()))
+        self.assertEqual(" ".join(ledger.split()).count(f"{RULES} · {title} · copied"), 1)
 
     def test_files_outside_that_do_not_name_the_root_pass(self):
         self.write("sources/10-a.html", "x\n")
@@ -410,6 +596,10 @@ class Refusals(Base):
                 self.seal()
                 got, lines = self.codes()
                 self.assertEqual(got, {"record_invalid", "route_decision_unknown"}, lines)
+        with self.subTest("a record of a rendered map"):
+            self.fresh()
+            self.add_record("palantir/maps/cells/why.md", "index", sha256=None)
+            self.refused("record_invalid")
         for path, val in ((BLOG, "a" * 64), (RAW, "a" * 64), (TALK1, "a" * 64),
                           (DOC, None), (DOC, 5)):
             with self.subTest(("markdown_sha256", path, val)):
@@ -792,6 +982,9 @@ class Refusals(Base):
             self.fresh()
             self.write(blog, self.path(BLOG).read_text(encoding="utf-8").replace(" ", "  "))
             self.add_record(blog, "writing", source="https://www.example.org/blog/crate-keys-again/")
+            self.put(cp.SOURCES_INDEX, self.rows(cp.SOURCES_INDEX) + [
+                {"url": "https://www.example.org/blog/crate-keys-again/", "kind": "blog", "title": "Again",
+                 "date_published": None, "path": blog}], key=lambda r: r["url"])
             self.refused("duplicate_body")
 
     def test_hand_index(self):
@@ -803,15 +996,52 @@ class Refusals(Base):
                 lines = self.refused("hand_index")
                 self.assertEqual(lines, [f"hand_index@{rel}"])
 
+    # R41 and R44: bounds and reach
+
+    def test_size_exceeded(self):
+        with self.subTest("a word longer than a line"):
+            self.set_record(RULES, title="x" * (cp.LINE_MAX + 1))
+            lines = self.refused("size_exceeded")
+            self.assertEqual(len(lines), 1)
+            self.assertRegex(lines[0], r"\Asize_exceeded@palantir/maps/docs/widgetry/ledger\.md:[0-9]+\Z")
+        self.assertEqual(cp.exceeds(cp.INDEX, "a\n" + "b" * cp.LINE_MAX + "\n"), None)
+        self.assertEqual(cp.exceeds(cp.INDEX, "a\n" + "b" * (cp.LINE_MAX + 1) + "\n"), 2)
+        full = ("y" * 99 + "\n") * 409 + "y" * 59 + "\n"
+        self.assertEqual(len(full.encode("utf-8")), cp.BOUND)
+        self.assertEqual(cp.exceeds("palantir/maps/x.md", full), None)
+        self.assertEqual(cp.exceeds("palantir/maps/x.md", full + "z"), 0)
+        self.assertEqual(cp.exceeds(cp.START, "s\n" * cp.START_LINES), None)
+        self.assertEqual(cp.exceeds(cp.START, "s\n" * (cp.START_LINES + 1)), 0)
+        self.assertEqual(cp.exceeds(cp.TALKS_INDEX, "t" * (cp.BOUND + 1)), None)
+
+    def test_orphan(self):
+        rel = "palantir/writing/blog/uncatalogued.md"
+        self.write(rel, "# A copy no catalog names\n")
+        self.add_record(rel, "writing", source="https://www.example.org/blog/uncatalogued/")
+        lines = self.refused("orphan")
+        self.assertEqual(lines, [f"orphan@{rel}"])
+
     # R6: the rendering
 
     def test_render_differs(self):
-        for rel in cp.RENDERED:
+        for rel in cp.RENDERED + ("palantir/maps/cells/why.md", "palantir/maps/docs/widgetry/ledger.md",
+                                  "palantir/maps/changes/2026-01.md", "palantir/maps/sources/blog.md"):
             with self.subTest(rel):
                 self.fresh()
                 self.write(rel, self.path(rel).read_text(encoding="utf-8") + "by hand\n")
                 lines = self.refused("render_differs", seal=False)
                 self.assertEqual(lines, [f"render_differs@{rel}"])
+        for rel in ("palantir/maps/cells/old.md", "palantir/maps/notes.txt"):
+            with self.subTest(("a map no longer rendered", rel)):
+                self.fresh()
+                self.write(rel, "by hand\n")
+                lines = self.refused("render_differs", seal=False)
+                self.assertEqual(lines, [f"render_differs@{rel}"])
+        with self.subTest("a map missing"):
+            self.fresh()
+            self.path("palantir/maps/talks/fair1.md").unlink()
+            lines = self.refused("render_differs", seal=False)
+            self.assertEqual(lines, ["render_differs@palantir/maps/talks/fair1.md"])
 
     # R8: outside the root
 

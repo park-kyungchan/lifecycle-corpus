@@ -1,0 +1,82 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/action-types
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/action-types/action-log.md · Documentation | Action types > Action log · copied 2026-12-05 · 151 lines
+  - 18 Background · 22 When to use the action log · 39 Where to configure the action log · 51 Action log Ontology · 61 › Action log schema · 94 › Action log timestamps · 104 › Limits and constraints · 118 Action log on function-backed action types · 122 Action log timeline · 132 Troubleshooting · 146 Next steps
+- palantir/docs/foundry/action-types/action-metrics.md · Documentation | Action types > Action metrics · copied 2026-12-05 · 41 lines
+  - 24 Action failure types · 39 Permissions
+- palantir/docs/foundry/action-types/action-reverts.md · Revert or undo actions · copied 2026-11-20 · 67 lines
+  - 62 › Undoing a delete action without the revert action toast
+- palantir/docs/foundry/action-types/actions-on-interfaces.md · Documentation | Action types > Actions on interfaces · copied 2026-11-28 · 119 lines
+  - 26 Using action on interface rules · 32 › Creating a new interface action type · 43 › “Create” actions on interfaces · 53 › “Modify” actions on interfaces · 63 › "Delete" actions on interfaces · 67 › "Create link" actions on interfaces · 83 › "Delete link" actions on interfaces · 96 › Executing actions on interfaces · 100 Permissions · 106 Level of support
+  - 110 › Supported applications and services · 115 › Limitations of interface action rules
+- palantir/docs/foundry/action-types/actions-on-structs.md · Documentation | Action types > Actions on structs · copied 2026-11-28 · 62 lines
+  - 13 Struct parameters · 21 Defining actions on struct properties · 29 › Struct parameters in an action form · 35 Default values for struct parameter fields · 45 Constraints on struct parameter fields · 55 Limitations
+- palantir/docs/foundry/action-types/branching-action-types.md · Documentation | Action types > Branching action types · copied 2026-11-28 · 108 lines
+  - 15 Running actions on a branch · 19 › Prerequisites · 37 › Working with function-backed actions on a branch · 41 › Uploading media on a branch · 45 Managing side effects on branches · 51 › Webhooks · 69 › Functions with external calls · 85 › Notifications · 104 Known limitations
+- palantir/docs/foundry/action-types/configure-sections.md · Documentation | Action types > Configure sections · copied 2026-11-28 · 31 lines
+  - 15 Adding a section to an action form · 25 Adding parameters to a section
+- palantir/docs/foundry/action-types/consistency-guarantees.md · Documentation | Action types > Consistency and isolation · copied 2026-12-05 · 242 lines
+  - 15 ACID guarantees · 29 How writes work · 31 › What counts as a write to a property · 43 › Write modes · 52 › How conflict checks work · 69 Isolation levels · 101 › Legacy · 116 › Snapshot isolation · 150 › Read committed · 177 Current staged writes behavior · 191 Retry mode on transient errors · 217 Review properties mapped through logic rules
+  - 229 Run concurrent actions with different isolation modes · 238 Choose an isolation level
+- palantir/docs/foundry/action-types/debug-conflict-errors.md · Documentation | Action types > Debug conflict errors · copied 2026-12-05 · 125 lines
+  - 13 Common causes · 15 › Another action edits the same object · 32 › The backing datasource updates · 44 › The object database performs maintenance · 52 Configure automatic retries for the action · 54 › Enable retries on the action type · 70 Coordinate updates to the same objects · 74 › Find the error details · 92 › Investigate conflict sources
+  - 98 › Run actions on the same object one at a time · 108 › Combine actions that update the same object · 120 Avoid patterns that cause conflicts
+- palantir/docs/foundry/action-types/dropdown-security.md · Documentation | Parameters > Object dropdown security considerations · copied 2026-11-28 · 36 lines
+  - 13 Example: Data privacy issue · 30 Technical details
+- palantir/docs/foundry/action-types/explore-action-types.md · Documentation | Action types > Explore other action types · copied 2026-11-28 · 145 lines
+  - 15 Prerequisites · 20 Where to configure rules · 34 Choose a rule · 52 Create and delete objects · 67 Manage links between objects · 77 Run custom logic with a function · 85 Call an external system with a webhook · 96 Notify users when an action is applied · 102 Trigger a build · 108 Merge scenario edits · 123 Act on interfaces · 135 Map a struct property in a rule · 139 Next steps
+- palantir/docs/foundry/action-types/function-actions-batched-execution.md · Documentation | Function-backed actions > Batched execution · copied 2026-12-05 · 46 lines
+  - 22 › Example
+- palantir/docs/foundry/action-types/function-actions-getting-started.md · Documentation | Function-backed actions > Getting started · copied 2026-11-28 · 89 lines
+  - 13 Prerequisites · 47 Creating a function-backed action · 61 Changing function version · 67 › Auto upgrades
+- palantir/docs/foundry/action-types/function-actions-overview.md · Function-backed actions · copied 2026-11-20 · 27 lines
+- palantir/docs/foundry/action-types/getting-started.md · Documentation | Action types > Getting started · copied 2026-11-28 · 109 lines
+  - 15 Prerequisites · 35 Create a new action type · 45 Edit parameters · 55 Add submission criteria · 63 Add the action to an Object View · 80 Apply the action · 92 Resolve conflicting user edits (actions) and datasource updates · 103 Next steps
+- palantir/docs/foundry/action-types/inline-edits.md · Documentation | Action types > Inline edits · copied 2026-12-05 · 86 lines
+  - 15 Object Explorer inline edits · 19 › Configuration · 37 › Delete an action type used for inline edits · 45 Workshop inline edits · 49 › Background · 60 › Valid inline Actions · 68 › Invalid inline Actions
+- palantir/docs/foundry/action-types/marketplace-action-types.md · Documentation | Action types > Add action types to a Marketplace product · copied 2026-11-28 · 29 lines
+  - 13 Supported features · 17 Adding action types to products
+- palantir/docs/foundry/action-types/monitoring.md · Documentation | Action types > Monitoring · copied 2026-11-28 · 44 lines
+  - 13 Available monitoring rules · 22 Set up action monitoring · 33 › Dynamic scopes · 39 Related documentation
+- palantir/docs/foundry/action-types/notifications.md · Documentation | Side effects > Notifications · copied 2026-11-28 · 153 lines
+  - 17 Recipients · 41 Content · 47 › Content components · 81 Example configuration · 98 Other key information · 100 › Maximum recipient limits · 107 › Content length limits · 114 › Strict redaction · 120 › Recipient user accounts · 127 › Links to newly-created objects · 137 › Required data access for recipients · 145 › Override and disable email content redaction
+- palantir/docs/foundry/action-types/overview.md · Action types · copied 2026-11-20 · 34 lines
+- palantir/docs/foundry/action-types/parameter-overview.md · Documentation | Parameters > Overview · copied 2026-11-28 · 19 lines
+- palantir/docs/foundry/action-types/parameter-performance-considerations.md · Documentation | Parameters > Performance considerations · copied 2026-11-28 · 23 lines
+- palantir/docs/foundry/action-types/parameters-default-value.md · Documentation | Parameters > Set parameter default value · copied 2026-11-28 · 49 lines
+  - 15 Default value interaction with local variables · 19 Configuring default values · 23 › Static default value · 33 › Object property default values · 43 › Type class prefills
+- palantir/docs/foundry/action-types/parameters-filter.md · Documentation | Parameters > Filter results of a parameter dropdown · copied 2026-11-28 · 61 lines
+  - 13 Multiple choice parameter dropdown menus · 19 Object dropdown menus · 31 › Properties displayed in dropdown menu options · 37 › Data privacy implications · 41 Supported operations · 43 › Filtering on a property · 51 › Changing the starting object set · 57 › Search Arounds
+- palantir/docs/foundry/action-types/parameters-override.md · Documentation | Parameters > Override parameter configurations · copied 2026-11-28 · 41 lines
+  - 15 Add and edit overrides · 25 Override block · 31 › "If" and conditions · 35 › "Then" and overrides · 39 › Multiple override blocks
+- palantir/docs/foundry/action-types/permissions.md · Documentation | Action types > Permissions · copied 2026-11-28 · 71 lines
+  - 17 Apply action · 27 › Submission criteria · 31 › Read and write authorizations · 35 › Action log permissions · 39 › Object edits permissions · 57 Side effect permissions
+- palantir/docs/foundry/action-types/read-write-authorizations.md · Documentation | Action types > Read and write authorizations · copied 2026-11-28 · 81 lines
+  - 17 Read authorization · 23 Write authorization · 31 Mandatory marking guarantees · 43 Authorization rules by marking category · 55 Configure read and write authorizations
+- palantir/docs/foundry/action-types/rules.md · Rules · copied 2026-11-20 · 70 lines
+  - 37 › Values and parameters · 46 › Creating an object & many-to-many link · 52 › Invalid combinations
+- palantir/docs/foundry/action-types/scale-property-limits.md · Documentation | Action types > Scale and property limits · copied 2026-11-28 · 101 lines
+  - 13 Configuration limits · 23 Edit limits · 31 Batch call limits · 39 Supported property types · 43 › Single property types · 69 › Array property types · 95 Supported properties · 99 Notification recipients
+- palantir/docs/foundry/action-types/set-up-notification.md · Documentation | Side effects > Set up a notification · copied 2026-11-28 · 83 lines
+  - 20 Prerequisites · 22 › Complete the Getting Started tutorial · 26 › Add the assignee property to your object type · 30 Add a notification · 36 Configure recipients · 48 Configure notification content · 62 Configure a link · 72 Send a test notification · 80 Next steps
+- palantir/docs/foundry/action-types/set-up-webhook.md · Documentation | Side effects > Set up a webhook · copied 2026-11-28 · 52 lines
+  - 11 Prerequisites · 16 Steps · 46 Next steps
+- palantir/docs/foundry/action-types/side-effects-overview.md · Documentation | Side effects > Overview · copied 2026-11-28 · 24 lines
+- palantir/docs/foundry/action-types/submission-criteria.md · Submission criteria · copied 2026-11-20 · 121 lines
+  - 36 › Current user · 46 › Parameter · 52 › Execution context · 67 › Select a value · 75 › Operators · 103 › Value
+- palantir/docs/foundry/action-types/test-run.md · Documentation | Action types > Test run · copied 2026-12-05 · 84 lines
+  - 21 Run a test · 37 Interpret the results · 41 › Proposed changes · 47 › Details · 62 What is skipped during a test run · 70 External calls · 80 Limitations
+- palantir/docs/foundry/action-types/trigger-schedule-build.md · Documentation | Action types > Trigger schedule build · copied 2026-11-28 · 41 lines
+  - 15 Configure a schedule rule · 25 Permissions · 33 Track build progress
+- palantir/docs/foundry/action-types/upload-attachments.md · Documentation | Action types > Upload attachments · copied 2026-11-28 · 33 lines
+  - 15 Configuring action types · 21 Configuring object types · 27 Architecture and limits
+- palantir/docs/foundry/action-types/upload-media.md · Documentation | Action types > Upload media · copied 2026-11-28 · 36 lines
+  - 26 Configuration · 30 Permissions
+- palantir/docs/foundry/action-types/use-actions.md · Documentation | Action types > Use actions in the platform · copied 2026-12-05 · 72 lines
+  - 17 Object views · 34 Object Explorer · 56 Workshop
+- palantir/docs/foundry/action-types/webhooks.md · Webhooks (action types) · copied 2026-11-20 · 211 lines
+  - 35 › Writeback webhooks · 45 › Side effect webhooks

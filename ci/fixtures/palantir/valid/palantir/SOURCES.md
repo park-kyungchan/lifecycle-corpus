@@ -1,46 +1,10 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl and palantir/index/sources.jsonl; do not edit it by hand.
 
-# Palantir: sources by product, section and kind
+# Palantir: sources by product and kind
 
-Hierarchical catalog of documentation pages and other official publications.
+Every known page of the publisher's documentation and every known other publication, copied or not. One line a group: how many are copied, their class, and the map that lists them (documentation by section: title, copy, URL; other publications by date, newest first: date, title, copy, URL).
 
-## Summary
-
-| Group | Copied | Total |
-| --- | --- | --- |
-| `docs/widgetry` | 2 | 3 |
-| `blog` | 1 | 1 |
-| `community` | 0 | 1 |
-| `whitepaper` | 0 | 1 |
-
-## Documentation
-
-### widgetry
-
-#### ledger (2/3 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Ledger overview | palantir/docs/widgetry/ledger/overview.md | https://docs.example.org/widgetry/ledger/overview/ |
-| Ledger rules | palantir/docs/widgetry/ledger/rules.md | https://docs.example.org/widgetry/ledger/rules/ |
-| Ledger stamps | not copied | https://docs.example.org/widgetry/ledger/stamps/ |
-
-## Other publications
-
-### blog (1/1 copied)
-
-| Date | Title | Copy | URL |
-| --- | --- | --- | --- |
-| 2026-02-01 | Why our crates keep their keys | palantir/writing/blog/crate-keys.md | https://www.example.org/blog/crate-keys/ |
-
-### community (0/1 copied)
-
-| Date | Title | Copy | URL |
-| --- | --- | --- | --- |
-| — | Yard ledger tips | not copied | https://www.example.org/community/t/99 |
-
-### whitepaper (0/1 copied)
-
-| Date | Title | Copy | URL |
-| --- | --- | --- | --- |
-| 2026-01-10 | Widgetry Crate Guide | not copied | https://www.example.org/assets/widgetry-guide.pdf |
+- `docs/widgetry` (docs copies): 5 of 6 copied: palantir/maps/sources/docs-widgetry.md
+- `blog` (publisher writing): 1 of 1 copied: palantir/maps/sources/blog.md
+- `community` (community threads): 0 of 1 copied: palantir/maps/sources/community.md
+- `whitepaper` (publisher writing): 0 of 1 copied: palantir/maps/sources/whitepaper.md

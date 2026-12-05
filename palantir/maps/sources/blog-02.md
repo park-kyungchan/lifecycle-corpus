@@ -1,0 +1,83 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/sources.jsonl; do not edit it by hand.
+
+# Other publications: blog (part 2 of 2)
+
+Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
+
+Part 2 of 2, listed in palantir/maps/sources/blog.md; previous palantir/maps/sources/blog-01.md.
+
+- undated · privacy-enhancing-technologies-pets-an-adoption-guide-palantir-rfx-blog-series-6-b02dad56e9da · not copied · https://blog.palantir.com/privacy-enhancing-technologies-pets-an-adoption-guide-palantir-rfx-blog-series-6-b02dad56e9da
+- undated · product-design-at-palantir-q-a-with-the-team-e93a82e9c74 · not copied · https://blog.palantir.com/product-design-at-palantir-q-a-with-the-team-e93a82e9c74
+- undated · product-reliability-at-palantir-life-on-the-prx-team-19440fb5affc · not copied · https://blog.palantir.com/product-reliability-at-palantir-life-on-the-prx-team-19440fb5affc
+- undated · product-reliability-incident-management-at-palantir-66320301de7a · not copied · https://blog.palantir.com/product-reliability-incident-management-at-palantir-66320301de7a
+- undated · production-infrastructure-at-palantir-user-minded-api-design-714d6017122d · not copied · https://blog.palantir.com/production-infrastructure-at-palantir-user-minded-api-design-714d6017122d
+- undated · products-with-purpose-foundry-archetypes-27a8538df12a · not copied · https://blog.palantir.com/products-with-purpose-foundry-archetypes-27a8538df12a
+- undated · protección-de-datos-en-palantir-foundry-2cc04ac0a9c8 · not copied · https://blog.palantir.com/protección-de-datos-en-palantir-foundry-2cc04ac0a9c8
+- undated · protecting-data-with-privacy-first-principles-f76f20d8e63 · not copied · https://blog.palantir.com/protecting-data-with-privacy-first-principles-f76f20d8e63
+- undated · publikacja-fałszywych-twierdzeń-nt-a7aaa3baa42c · not copied · https://blog.palantir.com/publikacja-fałszywych-twierdzeń-nt-a7aaa3baa42c
+- undated · purpose-based-access-controls-at-palantir-f419faa400b3 · not copied · https://blog.palantir.com/purpose-based-access-controls-at-palantir-f419faa400b3
+- undated · raising-kids-while-raising-a-career-in-tech-69f333a7b0e7 · not copied · https://blog.palantir.com/raising-kids-while-raising-a-career-in-tech-69f333a7b0e7
+- undated · ready-set-build-with-the-nhs-federated-data-platform-41405fa4c226 · not copied · https://blog.palantir.com/ready-set-build-with-the-nhs-federated-data-platform-41405fa4c226
+- undated · real-work-real-connections-learning-and-growing-as-a-palantir-intern-4907a1623cce · not copied · https://blog.palantir.com/real-work-real-connections-learning-and-growing-as-a-palantir-intern-4907a1623cce
+- undated · reducing-hallucinations-with-the-ontology-in-palantir-aip-288552477383 · not copied · https://blog.palantir.com/reducing-hallucinations-with-the-ontology-in-palantir-aip-288552477383
+- undated · reflections-and-lessons-from-the-covid-19-crisis-b406c03fbb4e · not copied · https://blog.palantir.com/reflections-and-lessons-from-the-covid-19-crisis-b406c03fbb4e
+- undated · remote-life-at-palantir-65a4905c51cc · not copied · https://blog.palantir.com/remote-life-at-palantir-65a4905c51cc
+- undated · requirements-for-ai-in-production-in-insurance-underwriting-04f7c1eed13d · not copied · https://blog.palantir.com/requirements-for-ai-in-production-in-insurance-underwriting-04f7c1eed13d
+- undated · rethinking-crud-for-rest-api-designs-a2a8287dc2af · not copied · https://blog.palantir.com/rethinking-crud-for-rest-api-designs-a2a8287dc2af
+- undated · revolutionizing-construction-e37cba735796 · not copied · https://blog.palantir.com/revolutionizing-construction-e37cba735796
+- undated · revolutionizing-edge-ai-c94742175ce1 · not copied · https://blog.palantir.com/revolutionizing-edge-ai-c94742175ce1
+- undated · safeguarding-freedom-87080c30a712 · not copied · https://blog.palantir.com/safeguarding-freedom-87080c30a712
+- undated · safeguarding-privacy-in-healthcare-through-systematic-data-deletion-d3051f1c5b1a · not copied · https://blog.palantir.com/safeguarding-privacy-in-healthcare-through-systematic-data-deletion-d3051f1c5b1a
+- undated · safely-modernize-legacy-systems-with-palantir-foundry-container-engine-fce-d8900464da7c · not copied · https://blog.palantir.com/safely-modernize-legacy-systems-with-palantir-foundry-container-engine-fce-d8900464da7c
+- undated · sarcos-palantir-24a54593db51 · not copied · https://blog.palantir.com/sarcos-palantir-24a54593db51
+- undated · scalable-and-rapid-erp-analytics-with-palantir-hyperauto-on-aws-211b3d4cfce9 · not copied · https://blog.palantir.com/scalable-and-rapid-erp-analytics-with-palantir-hyperauto-on-aws-211b3d4cfce9
+- undated · scaling-on-prem-security-at-palantir-a333327d69a5 · not copied · https://blog.palantir.com/scaling-on-prem-security-at-palantir-a333327d69a5
+- undated · scientific-research-with-palantir-6f53a6c2373a · not copied · https://blog.palantir.com/scientific-research-with-palantir-6f53a6c2373a
+- undated · secure-data-sharing-charting-a-course-for-the-eus-digital-future-102f6f58f03a · not copied · https://blog.palantir.com/secure-data-sharing-charting-a-course-for-the-eus-digital-future-102f6f58f03a
+- undated · securing-agents-in-production-agentic-runtime-1-5191a0715240 · not copied · https://blog.palantir.com/securing-agents-in-production-agentic-runtime-1-5191a0715240
+- undated · securing-americas-defense-industrial-base-a603ff39dc92 · not copied · https://blog.palantir.com/securing-americas-defense-industrial-base-a603ff39dc92
+- undated · securing-software-at-the-speed-of-ai-0b1d7ddd2bf0 · not copied · https://blog.palantir.com/securing-software-at-the-speed-of-ai-0b1d7ddd2bf0
+- undated · slow-down-to-go-faster-56f1b5aa04ae · not copied · https://blog.palantir.com/slow-down-to-go-faster-56f1b5aa04ae
+- undated · stopping-modern-financial-crimes-requires-a-modern-approach-216956397fd8 · not copied · https://blog.palantir.com/stopping-modern-financial-crimes-requires-a-modern-approach-216956397fd8
+- undated · supercharging-your-bi-analytics-f360c0791935 · not copied · https://blog.palantir.com/supercharging-your-bi-analytics-f360c0791935
+- undated · swiss-re-palantir-scaling-data-operations-with-foundry-35d2e167de91 · not copied · https://blog.palantir.com/swiss-re-palantir-scaling-data-operations-with-foundry-35d2e167de91
+- undated · taking-your-data-science-models-to-the-next-level-149d9c4269ec · not copied · https://blog.palantir.com/taking-your-data-science-models-to-the-next-level-149d9c4269ec
+- undated · technical-controls-rollout-and-edge-cases-passwordless-authentication-series-2-c9b6dcd349e · not copied · https://blog.palantir.com/technical-controls-rollout-and-edge-cases-passwordless-authentication-series-2-c9b6dcd349e
+- undated · technologie-données-transition-écologique-2cb5d645aeb3 · not copied · https://blog.palantir.com/technologie-données-transition-écologique-2cb5d645aeb3
+- undated · testing-in-depth-also-please-dont-use-undeclared-dependencies-1a46101a9e72 · not copied · https://blog.palantir.com/testing-in-depth-also-please-dont-use-undeclared-dependencies-1a46101a9e72
+- undated · the-baseline-team-and-forward-deployed-infrastructure-engineering-at-palantir-efd84e72e40b · not copied · https://blog.palantir.com/the-baseline-team-and-forward-deployed-infrastructure-engineering-at-palantir-efd84e72e40b
+- undated · the-benefits-of-remote-ephemeral-workspaces-1a1251ed6e53 · not copied · https://blog.palantir.com/the-benefits-of-remote-ephemeral-workspaces-1a1251ed6e53
+- undated · the-benefits-of-running-kubernetes-on-ephemeral-compute-436e5acf13fb · not copied · https://blog.palantir.com/the-benefits-of-running-kubernetes-on-ephemeral-compute-436e5acf13fb
+- undated · the-challenges-of-building-an-architecture-from-scratch-e4610acb908d · not copied · https://blog.palantir.com/the-challenges-of-building-an-architecture-from-scratch-e4610acb908d
+- undated · the-code-base-knowledge-singularity-3a5e2afe280d · not copied · https://blog.palantir.com/the-code-base-knowledge-singularity-3a5e2afe280d
+- undated · the-cybernetic-enterprise-62f2072c39fa · not copied · https://blog.palantir.com/the-cybernetic-enterprise-62f2072c39fa
+- undated · the-efficacy-and-ethics-of-ai-must-move-beyond-the-performative-to-the-operational-1792e933b34 · not copied · https://blog.palantir.com/the-efficacy-and-ethics-of-ai-must-move-beyond-the-performative-to-the-operational-1792e933b34
+- undated · the-future-of-drone-navigation-7236075fdedf · not copied · https://blog.palantir.com/the-future-of-drone-navigation-7236075fdedf
+- undated · the-ontology-operating-at-optimum-complexity-as-simply-as-possible-39f4a9724fdf · not copied · https://blog.palantir.com/the-ontology-operating-at-optimum-complexity-as-simply-as-possible-39f4a9724fdf
+- undated · the-ontology-resilience-in-crisis-7833bb5e15e7 · not copied · https://blog.palantir.com/the-ontology-resilience-in-crisis-7833bb5e15e7
+- undated · the-open-standard-that-ensures-your-drone-is-a-major-player-on-the-battlefield-138e7e6158c4 · not copied · https://blog.palantir.com/the-open-standard-that-ensures-your-drone-is-a-major-player-on-the-battlefield-138e7e6158c4
+- undated · thinking-outside-the-black-box-24d0c87ec8a5 · not copied · https://blog.palantir.com/thinking-outside-the-black-box-24d0c87ec8a5
+- undated · transfer-learning-5c9f9f9b076f · not copied · https://blog.palantir.com/transfer-learning-5c9f9f9b076f
+- undated · transforming-the-newsroom-ringier-and-palantir-7c0ded02315c · not copied · https://blog.palantir.com/transforming-the-newsroom-ringier-and-palantir-7c0ded02315c
+- undated · transforming-veteran-outreach-d129e0c23ca3 · not copied · https://blog.palantir.com/transforming-veteran-outreach-d129e0c23ca3
+- undated · trust-in-data-palantir-explained-4-c2adcdc31325 · not copied · https://blog.palantir.com/trust-in-data-palantir-explained-4-c2adcdc31325
+- undated · turning-conversation-into-action-c6bc4ed8c8be · not copied · https://blog.palantir.com/turning-conversation-into-action-c6bc4ed8c8be
+- undated · understanding-our-work-with-the-nhs-6d451beea022 · not copied · https://blog.palantir.com/understanding-our-work-with-the-nhs-6d451beea022
+- undated · understanding-roi-with-palantir-foundry-51cc53d77511 · not copied · https://blog.palantir.com/understanding-roi-with-palantir-foundry-51cc53d77511
+- undated · updates-from-palantir-edge-ai-in-space-1b4d8b8f97a0 · not copied · https://blog.palantir.com/updates-from-palantir-edge-ai-in-space-1b4d8b8f97a0
+- undated · user-centered-machine-learning-0514adb4c98b · not copied · https://blog.palantir.com/user-centered-machine-learning-0514adb4c98b
+- undated · user-centered-machine-learning-for-visual-search-348f4eb696a1 · not copied · https://blog.palantir.com/user-centered-machine-learning-for-visual-search-348f4eb696a1
+- undated · using-envoy-for-egress-traffic-8524d10b5ee2 · not copied · https://blog.palantir.com/using-envoy-for-egress-traffic-8524d10b5ee2
+- undated · using-static-analysis-to-prevent-java-class-initialization-deadlocks-c2f31ca967d6 · not copied · https://blog.palantir.com/using-static-analysis-to-prevent-java-class-initialization-deadlocks-c2f31ca967d6
+- undated · vernetzte-versorgungsunternehme-der-weg-zu-einer-nachhaltigen-wasserwirtschaft-71a8e5f33df1 · not copied · https://blog.palantir.com/vernetzte-versorgungsunternehme-der-weg-zu-einer-nachhaltigen-wasserwirtschaft-71a8e5f33df1
+- undated · veterans-affairs-palantir-b8637966e982 · not copied · https://blog.palantir.com/veterans-affairs-palantir-b8637966e982
+- undated · who-wants-to-be-a-delta-8d2ea948035 · not copied · https://blog.palantir.com/who-wants-to-be-a-delta-8d2ea948035
+- undated · why-fast-and-effective-data-integration-is-essential-for-supply-chain-resilience-88c2a962b0eb · not copied · https://blog.palantir.com/why-fast-and-effective-data-integration-is-essential-for-supply-chain-resilience-88c2a962b0eb
+- undated · why-palantir-is-the-health-tech-startup-youve-never-heard-of-eb3e1037d816 · not copied · https://blog.palantir.com/why-palantir-is-the-health-tech-startup-youve-never-heard-of-eb3e1037d816
+- undated · why-traditional-approaches-to-continuous-deployment-dont-work-today-b5a6c33cc754 · not copied · https://blog.palantir.com/why-traditional-approaches-to-continuous-deployment-dont-work-today-b5a6c33cc754
+- undated · why-we-serve-palantirians-reflect-on-duty-honor-innovation-bae457d939d3 · not copied · https://blog.palantir.com/why-we-serve-palantirians-reflect-on-duty-honor-innovation-bae457d939d3
+- undated · wie-palantir-die-digitalisierung-deutscher-polizeien-unterstützt-3791d65bccb6 · not copied · https://blog.palantir.com/wie-palantir-die-digitalisierung-deutscher-polizeien-unterstützt-3791d65bccb6
+- undated · working-in-the-mile-high-city-palantirian-perspectives-on-denver-319a931afbd5 · not copied · https://blog.palantir.com/working-in-the-mile-high-city-palantirian-perspectives-on-denver-319a931afbd5
+- undated · zero-to-fedramp-in-months-09299d2ccba9 · not copied · https://blog.palantir.com/zero-to-fedramp-in-months-09299d2ccba9
+- undated · zrozumieć-palantir-fakty-i-mity-afa49bcfb8ab · not copied · https://blog.palantir.com/zrozumieć-palantir-fakty-i-mity-afa49bcfb8ab
+- undated · à-propos-de-palantir-5db49a75466b · not copied · https://blog.palantir.com/à-propos-de-palantir-5db49a75466b

@@ -1,0 +1,127 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/data-connection
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/data-connection/agent-configuration-reference.md · Documentation | Agents > Agent configuration reference · copied 2026-12-05 · 512 lines
+  - 35 Agent permissions · 60 Certificates · 71 › Add certificates to an agent · 127 › Certificates to allow agent communication with Foundry · 146 › Certificates to allow agent communication with your systems · 158 › Agents in TLS-inspected environments · 171 Proxy configuration · 177 › Agent Manager proxy configuration · 195 › Bootstrapper proxy configuration · 213 › Source proxy configuration
+  - 243 Agent metrics and health monitoring · 247 › Metrics · 302 › Health monitoring · 322 Automatic upgrade windows · 326 › Upgrade windows · 338 › Stagger upgrades · 342 › Schedule dataset syncs · 346 Reinstall an agent · 379 Move an agent to a new directory · 405 Move an agent to a new host · 424 Install on a Windows host · 461 Backups and caches · 477 Configure host overrides
+  - 481 › How to configure host overrides for an agent · 504 › When to use host overrides
+- palantir/docs/foundry/data-connection/agent-proxy.md · Documentation | Agents > Agent proxy configuration reference · copied 2026-12-05 · 111 lines
+  - 18 Use an agent as a proxy with a Data Connection source · 24 Security controls specific to agent proxy · 39 › Source configuration enforcement · 47 › Agent allowlist (Foundry) · 65 › Agent allowlist (local file) · 88 › Agent host firewall · 92 Connection pool configuration
+- palantir/docs/foundry/data-connection/agent-worker.md · Documentation | Agents > Agent worker configuration reference · copied 2026-12-05 · 196 lines
+  - 19 Set up an agent · 23 Capability execution · 27 Networking · 31 Memory allocation and usage · 49 Load balancing · 59 Direct vs. data proxy upload strategy · 63 › Data proxy mode · 76 › Direct mode \[Sunset] · 93 Custom JDBC drivers · 99 Credentials · 112 Certificates · 118 Add a private key · 190 Known limitations
+- palantir/docs/foundry/data-connection/agents-troubleshooting.md · Documentation | Agents > Troubleshooting reference · copied 2026-12-05 · 337 lines
+  - 46 Recover agent connectivity after a certificate expires · 54 › Update the truststore on the host · 85 › Reinstall with the current certificates · 93 Common issues with agent configuration · 276 › Agent configuration reference
+- palantir/docs/foundry/data-connection/architecture.md · Documentation | Data Connection > Architecture · copied 2026-12-05 · 76 lines
+  - 11 Foundry worker with direct connection policies · 24 Foundry worker with agent proxy policy · 48 Legacy architecture: Agent worker · 70 Summary
+- palantir/docs/foundry/data-connection/compute-modes.md · Documentation | Data Connection > Compute modes · copied 2026-12-05 · 67 lines
+  - 16 Continuous compute · 24 › Supported sync types · 34 › Enable continuous compute · 52 › Compute management · 58 › Monitor and troubleshoot
+- palantir/docs/foundry/data-connection/connection-security.md · Documentation | Data Connection > Connection security · copied 2026-12-05 · 71 lines
+  - 13 Supported suites · 17 › TLS 1.3 · 25 › TLS 1.2 · 57 › Verify your external system accepts a supported cipher suite · 61 Vulnerability scan findings on agent hosts
+- palantir/docs/foundry/data-connection/core-concepts.md · Documentation | Data Connection > Core concepts · copied 2026-12-05 · 212 lines
+  - 13 Sources · 22 › Credentials · 28 Workers · 34 › Foundry worker · 42 › Agent worker · 50 Networking and egress policies · 67 Agents · 73 Capabilities · 102 › Batch syncs · 113 › Iceberg syncs · 117 › Streaming syncs · 123 › Change data capture syncs · 127 › Media syncs · 131 › HyperAuto · 135 › File exports · 139 › Table exports · 143 › Streaming exports · 147 › Webhooks
+  - 151 › Virtual tables · 159 › Virtual media · 165 › Exploration · 171 › Use in code · 192 Other concepts · 196 › Syncs · 202 › Tasks \[Sunset] · 210 › Direct connection
+- palantir/docs/foundry/data-connection/export-overview.md · Documentation | Exports > Overview · copied 2026-12-05 · 324 lines
+  - 27 Export types · 37 › File exports · 47 › Streaming exports · 70 › Table exports · 189 Prepare data for export · 195 › Controlling output file structure · 221 Set up an export · 223 › Enable exports for source · 252 › Create a new export · 279 Scheduling exports · 289 Export history · 295 Exports vs. export tasks · 299 › Migrating from export tasks to table exports
+  - 305 › Feature comparison between exports and export tasks
+- palantir/docs/foundry/data-connection/export-tasks.md · Documentation | Exports > Export tasks [Legacy] · copied 2026-12-05 · 99 lines
+  - 16 Overview · 25 Known export task limitations · 32 Getting started · 50 Supported export types · 69 Common configuration options · 71 › Incremental exports · 85 › Path rewriting
+- palantir/docs/foundry/data-connection/external-functions.md · Documentation | External connections from code > External functions · copied 2026-12-05 · 91 lines
+  - 28 Concepts · 35 Setup guide · 43 › Create a Data Connection source · 65 › Create a webhook on a Data Connection source · 89 › Next Steps
+- palantir/docs/foundry/data-connection/external-transforms-legacy.md · Documentation | External connections from code > Legacy external transforms · copied 2026-12-05 · 342 lines
+  - 25 Allow Code Repositories to set up external connections · 33 › Enable external system interaction · 41 › Enable dataset inputs · 51 › Add the `transforms-external-systems` library · 59 › Configure egress and credentials · 67 Use network egress policies and credentials · 69 › Add egress policies · 85 › Add credentials · 97 Write external transforms logic · 167 Add Foundry dataset inputs
+  - 208 Add Foundry media set outputs · 236 More ways to connect to external systems · 238 › Interact with API services · 267 › Interact with dataset files · 271 › Incremental processing
+- palantir/docs/foundry/data-connection/external-transforms.md · Documentation | External connections from code > External transforms · copied 2026-12-05 · 618 lines
+  - 33 Setup guide · 41 › Prerequisite: Create a Python transforms repository · 45 › Prerequisite: Create a Data Connection source · 90 › Prerequisite: Import the `transforms-external-systems` library in your repository · 98 › Prerequisite: Import a source into code · 117 Write external transforms · 121 › Import and configure the `@external_systems` decorator
+  - 139 › Access source attributes and credentials · 161 › Use the built-in HTTP client · 180 › Example: Import data from the Dictionary API · 220 Use Foundry inputs in external transforms · 226 › Configure export controls on the source · 243 › Example: Use Foundry imports alongside data from the Dictionary API · 297 End-to-end examples · 322 Permissions · 326 Capabilities
+  - 328 › `lightweight` external transforms · 345 › Sources using agent proxy policies · 448 Advanced patterns · 450 › Write data to Parquet files with memory-aware buffering · 552 › Export a dataset as CSV · 581 Migrate from legacy external transforms · 585 › Differences between legacy and source-based external transforms
+  - 605 › How to migrate from legacy external transforms to source-based external transforms
+- palantir/docs/foundry/data-connection/faq.md · Documentation | Data Connection > FAQ · copied 2026-12-05 · 184 lines
+  - 27 Scheduled build never ran · 43 Ingestion led to duplicate rows in a dataset when running a `SNAPSHOT` transaction · 55 Incremental load run time info · 73 Column type is not consistent between database and dataset · 86 `TIME` type columns lose sub-second precision between database and dataset · 100 Status of running query · 114 Sync is failing with a schema mismatch
+  - 148 Permission error when re-adding a deleted sync job spec · 160 Bootvisor status is `Unknown` · 180 Common TLS/SSL issues
+- palantir/docs/foundry/data-connection/file-based-syncs.md · Documentation | Syncs > File-based syncs · copied 2026-12-05 · 197 lines
+  - 13 Conceptual file-based ingestion modes · 17 › Batch mirror with `SNAPSHOT` (default) · 33 › Incremental mirror with `APPEND` · 45 › Incremental mirror with `UPDATE` · 59 › Trailing window with `SNAPSHOT` · 78 Sync failure behavior · 86 Configure file-based syncs · 101 › Filters · 125 › Transformers · 148 › Completion strategies · 185 Optimize file-based syncs
+  - 193 › Configure incremental `APPEND` syncs
+- palantir/docs/foundry/data-connection/foundry-worker-vs-agent-worker.md · Documentation | Data Connection > Foundry worker vs. agent worker · copied 2026-12-05 · 67 lines
+  - 15 Context · 21 Benefits of Foundry worker · 23 › Scalability and isolation · 27 › Stability and release cadence · 31 › Access to all capabilities and new development · 35 › Lower operational burden · 39 › Cleaner credential lifecycle · 43 Common questions · 45 › Is Foundry worker as secure as agent worker? · 49 › Is Foundry worker as performant as agent worker?
+  - 53 › Does this change my network connectivity model? · 57 › What happens to my existing agent worker sources? · 61 › What about agent proxy? · 65 Switch source from agent worker to Foundry worker
+- palantir/docs/foundry/data-connection/initial-setup-overview.md · Documentation | Data Connection > Initial setup overview · copied 2026-12-05 · 72 lines
+  - 15 Conceptual overview · 19 › 1. Configure networking connectivity · 35 › 2. Source configuration · 39 › 3. Capability configuration · 45 Roles and workflows · 57 High availability · 70 Next steps
+- palantir/docs/foundry/data-connection/listeners-email-security.md · Documentation | Email listeners > Security · copied 2026-12-05 · 48 lines
+  - 13 Email authentication · 27 Sender allowlist · 38 Attachment restrictions · 46 Size limits
+- palantir/docs/foundry/data-connection/listeners-email.md · Documentation | Email listeners > Overview · copied 2026-12-05 · 78 lines
+  - 19 Configure a listener · 25 › 1. Create a new listener · 31 › 2. Configure connection · 49 › 3. Activate the listener · 55 › 4. Test the listener · 61 Listener states · 74 Limitations
+- palantir/docs/foundry/data-connection/listeners-event-processing.md · Documentation | HTTPS listeners > Event processing · copied 2026-12-05 · 42 lines
+  - 13 Stream processing with Automate · 30 Streaming pipelines · 36 Batch pipelines
+- palantir/docs/foundry/data-connection/listeners-generic.md · Documentation | Generic listeners > Overview · copied 2026-12-05 · 129 lines
+  - 21 Core concepts · 31 Prerequisites · 38 Limitations · 45 Create a generic listener · 61 Request an inbound connection policy · 75 › Policy ports · 86 › Inbound connection policy permissions · 90 Approve an inbound connection policy · 102 › View inbound connection policies · 110 Configure the compute module · 119 Exportable marking validation · 127 Next steps
+- palantir/docs/foundry/data-connection/listeners-google-pub-sub.md · Documentation | HTTPS listeners > Set up a Google Pub/Sub listener · copied 2026-12-05 · 63 lines
+  - 17 Prerequisites · 25 Instructions
+- palantir/docs/foundry/data-connection/listeners-https-security.md · Documentation | HTTPS listeners > Security · copied 2026-12-05 · 35 lines
+  - 13 Request authorization · 23 Redaction and data security · 29 Subdomains · 33 Endpoint rotation
+- palantir/docs/foundry/data-connection/listeners-https.md · Documentation | HTTPS listeners > Overview · copied 2026-12-05 · 72 lines
+  - 13 When to use HTTPS listeners · 21 Configure a listener · 27 Throughput and limitations · 35 Supported HTTPS listeners
+- palantir/docs/foundry/data-connection/listeners-jira.md · Documentation | HTTPS listeners > Set up a Jira listener · copied 2026-12-05 · 51 lines
+  - 15 Prerequisites · 23 Instructions
+- palantir/docs/foundry/data-connection/listeners-overview.md · Documentation | Listeners > Overview · copied 2026-12-05 · 80 lines
+  - 17 Types of listeners · 28 › HTTPS listeners · 34 › WebSocket listeners \[Beta] · 44 › Email listeners · 54 › Generic listeners \[Beta] · 64 When to use listeners · 68 › For inbound connections · 72 › When the external system cannot be customized
+- palantir/docs/foundry/data-connection/listeners-slack-bot.md · Documentation | HTTPS listeners > Create an AI-powered Slack bot · copied 2026-12-05 · 181 lines
+  - 13 Overview · 25 Step 1: Set up Slack listener · 47 Step 2: Set up Slack source · 63 Step 3: Set up AIP Chatbot · 67 › Specify chatbot instructions · 79 › Provide retrieval context · 95 Step 4: Import your source and chatbot function into a code repository · 101 Step 5: Set up listener event payload processing · 152 Step 6: Set up function-backed action
+  - 158 Step 7: Set up automation to execute function-backed actions · 164 Step 8: Test the bot · 170 Optional extensions and improvements
+- palantir/docs/foundry/data-connection/listeners-slack.md · Documentation | HTTPS listeners > Set up a Slack listener · copied 2026-12-05 · 61 lines
+  - 15 Prerequisites · 23 Instructions
+- palantir/docs/foundry/data-connection/listeners-subdomains.md · Documentation | Listeners > Listener subdomains · copied 2026-12-05 · 102 lines
+  - 19 Creating a listener subdomain · 29 Ingress allowlisting · 33 › Custom ingress · 46 › Inherited ingress · 52 Using a listener subdomain · 64 › Changing the subdomain for a listener · 70 › Migration to subdomains · 76 Endpoint rotation
+- palantir/docs/foundry/data-connection/listeners-websocket-foundry-auth.md · Documentation | WebSocket listeners > Set up Foundry authentication · copied 2026-12-05 · 41 lines
+  - 13 Create and enable the listener · 21 Server address · 27 Connect a client
+- palantir/docs/foundry/data-connection/listeners-websocket-security.md · Documentation | WebSocket listeners > Security · copied 2026-12-05 · 39 lines
+  - 13 Request authorization · 23 Exportable marking validation · 31 Subdomains · 37 Endpoint rotation
+- palantir/docs/foundry/data-connection/listeners-websocket.md · Documentation | WebSocket listeners > Overview · copied 2026-12-05 · 85 lines
+  - 19 When to use WebSocket listeners · 29 Set up a WebSocket listener · 31 › 1. Create a WebSocket listener · 42 › 2. Configure an endpoint · 54 › 3. Configure security · 62 › 4. Configure a compute module · 74 Supported WebSocket listeners
+- palantir/docs/foundry/data-connection/marketplace-data-connection.md · Documentation | Data Connection > Add sync to a Marketplace product · copied 2026-12-05 · 21 lines
+  - 13 Supported features · 17 Adding Data Connection syncs and exports to products
+- palantir/docs/foundry/data-connection/marketplace-virtual-tables.md · Documentation | Data Connection > Add virtual tables to a Marketplace product · copied 2026-12-05 · 27 lines
+  - 13 Supported features · 21 Adding virtual tables to products
+- palantir/docs/foundry/data-connection/media-set-sync.md · Documentation | Syncs > Set up a media set sync · copied 2026-12-05 · 52 lines
+  - 20 Set up a media set source and sync
+- palantir/docs/foundry/data-connection/migrate-to-foundry-worker.md · Documentation | Data Connection > Migrate to Foundry worker · copied 2026-12-05 · 114 lines
+  - 21 Prerequisites · 28 Migration steps · 69 Switch manually · 73 Revert to agent worker · 86 Troubleshooting · 90 › `Could not resolve type id as a subtype of 'com.palantir.magritte.api.Source'` · 96 › `UnknownHostException` · 103 › `Driver class not found` · 109 › `PKIX path building failed`
+- palantir/docs/foundry/data-connection/oidc.md · Documentation | Data Connection > OpenID Connect (OIDC) authentication · copied 2026-12-05 · 62 lines
+  - 15 Supported sources · 26 OIDC identity token · 53 Use identity tokens in code
+- palantir/docs/foundry/data-connection/optimize-jdbc-syncs.md · Documentation | Syncs > Optimize JDBC syncs · copied 2026-12-05 · 250 lines
+  - 22 Incremental syncs · 56 › Example · 103 Parallelize the SQL query · 135 › Example · 220 › Parallelisms with a WHERE clause that contains an OR condition
+- palantir/docs/foundry/data-connection/overview.md · Documentation | Data Connection > Overview · copied 2026-12-05 · 51 lines
+  - 29 Robustness · 37 Extensibility · 47 Ease of use
+- palantir/docs/foundry/data-connection/permissions.md · Documentation | Data Connection > Permissions reference · copied 2026-12-05 · 228 lines
+  - 24 Resource permissions · 28 › Agents · 57 › Sources · 110 › Syncs · 119 › Plugins and JDBC Drivers · 136 › Webhooks · 149 › External connections from code · 170 Marking propagation · 178 Best practices · 182 › Agent best practices · 202 › Source best practices · 210 › Plugins and JDBC drivers
+- palantir/docs/foundry/data-connection/push-based-ingestion.md · Documentation | Data Connection > Push data into a stream · copied 2026-12-05 · 183 lines
+  - 32 Part 1. Initial setup · 71 Part 2. Push records into the stream · 115 Part 3: Share the stream · 131 Part 4: Test the stream · 135 › Push records with the generated code · 161 › Submit a record from the setup form · 177 › Return to the push guidance later · 181 Next  steps
+- palantir/docs/foundry/data-connection/set-up-agent.md · Documentation | Agents > Set up an agent · copied 2026-12-05 · 128 lines
+  - 25 Setup · 27 › Create agent host · 63 › Configure agent network access · 92 › Secure an agent host with firewall · 96 › Set up automatic restarts · 104 › Save agent resource in a Project · 116 › Download and install the agent · 124 Next steps
+- palantir/docs/foundry/data-connection/set-up-direct-connection.md · Documentation | Legacy documentation > Set up a direct connection · copied 2026-12-05 · 92 lines
+  - 31 Configure a network policy · 49 Provision credentials · 55 Create the Source in Data Connection · 67 › Save the Source in a Project · 73 › Choose your network policy · 80 › Configure Source and add drivers · 86 › Add credentials · 90 › Save and continue
+- palantir/docs/foundry/data-connection/set-up-source.md · Documentation | Sources > Set up a source · copied 2026-12-05 · 133 lines
+  - 22 Configure network access · 29 › (Optional) Set up an agent and configure agent connectivity · 43 › Configure a network policy · 58 Provision credentials · 64 Create the source in Data Connection · 76 › Save the source in a Project · 84 › Choose your network policy \[Foundry worker] · 92 › Configure source · 121 › Add credentials · 125 › Save and continue · 129 Troubleshooting
+- palantir/docs/foundry/data-connection/set-up-streaming-sync.md · Documentation | Syncs > Set up a streaming sync · copied 2026-12-05 · 90 lines
+  - 24 Part 1. Define data · 33 › Explore and create syncs · 45 Part 2. Define the sync location · 53 Part 3. Configure the streaming sync · 76 Part 4. Run the sync · 88 Next steps
+- palantir/docs/foundry/data-connection/set-up-sync.md · Documentation | Syncs > Set up a sync · copied 2026-12-05 · 117 lines
+  - 17 Create a new batch sync · 25 Specify output location · 37 Configure batch sync · 48 › File batch sync example · 56 › Table batch sync example · 64 › Additional options · 78 › Preview your sync output · 93 Build or schedule your batch sync · 111 Next steps
+- palantir/docs/foundry/data-connection/source-exploration.md · Documentation | Sources > Source exploration · copied 2026-12-05 · 37 lines
+  - 20 Table-based data · 31 File-based data
+- palantir/docs/foundry/data-connection/sources-in-python.md · Documentation | External connections from code > Sources in Python environments · copied 2026-12-05 · 195 lines
+  - 15 HTTPS client · 46 Secrets · 58 › Session credentials · 120 On-premises connectivity with agent-proxy egress policies · 124 › Socket connections · 161 › Authenticated proxy URI · 185 Source properties
+- palantir/docs/foundry/data-connection/syncs-troubleshooting.md · Documentation | Syncs > Troubleshooting reference · copied 2026-12-05 · 212 lines
+  - 22 PKIX and SSL exceptions · 28 Egress proxy issues · 30 › FTP syncs · 38 › S3 syncs · 69 Incremental JDBC sync issues · 109 Intermittent sync failures or hangs · 194 A sync started failing · 202 Unexpected data was synced
+- palantir/docs/foundry/data-connection/troubleshooting.md · Documentation | Data Connection > Troubleshooting · copied 2026-12-05 · 347 lines
+  - 15 Where to start · 28 Troubleshooting tools · 32 › Debug with AI FDE · 48 › Source terminal · 163 › Network egress logs and metrics · 170 › Source preview and exploration · 177 › Job tracker · 181 Connectivity and egress · 193 Optimize network throughput · 210 › Enable the BBR congestion control algorithm · 258 › Increase the TCP send-buffer limit · 282 Certificates and TLS
+  - 286 › PKIX and SSL exceptions · 295 › Server and client certificates · 305 › Common certificate errors · 319 OAuth and outbound applications · 323 › Common OAuth errors · 341 Capability-specific issues
+- palantir/docs/foundry/data-connection/webhooks-microsoft-graph-api.md · Documentation | Webhooks > Set up a webhook for the Microsoft Graph API · copied 2026-12-05 · 38 lines
+  - 15 Prerequisites · 22 Instructions
+- palantir/docs/foundry/data-connection/webhooks-overview.md · Documentation | Webhooks > Overview · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/data-connection/webhooks-reference.md · Documentation | Webhooks > Configuration reference · copied 2026-12-05 · 441 lines
+  - 13 Configuring inputs and outputs · 17 › Input parameters · 38 › Output parameters · 88 › Task body · 94 Webhook types · 98 › REST API · 117 › REST API (legacy) · 217 › Salesforce · 309 › SAP · 313 Limits · 323 Webhook functions · 337 Permissions · 343 Webhook history · 351 Other options · 353 › Store responses · 359 OAuth 2.0 with Webhooks · 361 › Authorization code grant
+  - 383 › Client credentials grant
+- palantir/docs/foundry/data-connection/webhooks-setup.md · Documentation | Webhooks > Set up a webhook · copied 2026-12-05 · 87 lines
+  - 13 Prerequisites · 25 Tutorial · 29 › Create a source · 45 › Create a webhook · 59 › Configuration options · 73 › Test the webhook · 79 › Next steps

@@ -1,0 +1,93 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/building-pipelines
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/building-pipelines/branching-release-process.md · Documentation | Best practices > Branching and release process · copied 2026-12-05 · 200 lines
+  - 15 Scope of release · 29 Product branch management · 39 › Common branches · 60 › Other special branches · 70 › Branch management workflow · 98 › Repository upgrades · 117 › Maintenance windows · 129 Feature testing and end user verification · 170 › Foundry Issues feature review workflow
+- palantir/docs/foundry/building-pipelines/building-production-pipeline.md · Documentation | Best practices > Building a production pipeline · copied 2026-12-05 · 83 lines
+  - 15 Pipeline definition and expectations · 44 Principles for production pipelines · 60 Development process and infrastructure setup · 79 Start monitoring early
+- palantir/docs/foundry/building-pipelines/common-schedules.md · Documentation | Scheduling > Common scheduling configurations · copied 2026-12-05 · 60 lines
+  - 18 Build datasets regularly · 24 Build datasets when new data is available · 32 Advanced (multiple) trigger configurations · 39 Update a dataset at a specific time *only* if its parent has been updated
+- palantir/docs/foundry/building-pipelines/compass-file-lister.md · Documentation | Logic Flows [Sunset] > Compass File Lister · copied 2026-12-05 · 26 lines
+  - 13 Configuration options · 19 › Configuration example
+- palantir/docs/foundry/building-pipelines/considerations-pb-cr.md · Documentation | Building pipelines > Considerations: Pipeline Builder and Code Repositories · copied 2026-12-05 · 67 lines
+  - 13 Pipeline Builder · 17 Code Repositories · 21 Best practices · 36 Feature summary
+- palantir/docs/foundry/building-pipelines/create-a-connected-flow.md · Documentation | Logic Flows [Sunset] > Create a connected flow · copied 2026-12-05 · 37 lines
+- palantir/docs/foundry/building-pipelines/create-batch-pipeline-cr-media-sets.md · Documentation | Getting started > Create a media set batch pipeline with Code Repositories · copied 2026-12-05 · 164 lines
+  - 13 1. Create a repository · 21 2. Import your data · 25 3. Import the `transforms-media` library · 37 4. Edit code · 39 › Create a new file · 46 › Import the correct libraries into your file · 59 › Ensure output file exists · 67 › Use `get_media_item()`, `get_media_item_by_path()`, or `list_media_items_by_path_with_media_reference()`
+  - 114 › Example: Turn a PDF media set into a new PNG media set · 148 4. Test your changes · 154 5. Commit your changes · 162 6. Merge and build your changes
+- palantir/docs/foundry/building-pipelines/create-batch-pipeline-cr.md · Documentation | Getting started > Create a dataset batch pipeline with Code Repositories · copied 2026-12-05 · 213 lines
+  - 13 1. Create a repository · 21 2. Import your data · 31 3. Create a branch · 45 4. Edit code · 47 › Creating a new file · 59 › Edit your file · 79 5. Test your changes · 85 › Use preview to iterate on your changes · 102 › Commit your changes · 114 › Build your dataset on your branch · 126 › Preview your dataset · 136 6. Propose your changes for review
+  - 167 7. Merge your changes into the `master` branch · 169 › Finalizing your changes · 177 › Validating that your changes are on master · 181 › Deleting your branch · 195 8. Build your dataset on the `master` branch · 207 9. Revert changes
+- palantir/docs/foundry/building-pipelines/create-batch-pipeline-pb-media-set.md · Documentation | Getting started > Create a media set batch pipeline with Pipeline Builder · copied 2026-12-05 · 148 lines
+  - 21 Part 1: Initial setup · 46 Part 2: Add media sets · 66 Part 3: Media set transformations · 70 › Extract text from PDF · 101 Part 4: Add an output · 117 Part 5: Build the pipeline · 129 (Optional) Part 6: North of the Ontology · 137 FAQ · 139 › Can I transform media before extracting data from it?
+- palantir/docs/foundry/building-pipelines/create-batch-pipeline-pb.md · Documentation | Getting started > Create a dataset batch pipeline with Pipeline Builder · copied 2026-12-05 · 296 lines
+  - 21 Part 1: Initial setup · 40 Part 2: Add datasets · 58 Part 3: Clean data · 62 › Dataset 1 · 104 › Dataset 2 · 153 › Dataset 3 · 187 Part 4: Join datasets · 191 › Join 1 · 229 › Join 2 · 268 Part 5: Add an output · 278 Part 6: Build the pipeline
+- palantir/docs/foundry/building-pipelines/create-external-pipeline-pb.md · Documentation | Getting started > External pipelines with Pipeline Builder · copied 2026-12-05 · 75 lines
+  - 19 Supported external compute engines for Pipeline Builder · 29 Create a new external pipeline · 46 Configuring build settings · 60 Known limitations
+- palantir/docs/foundry/building-pipelines/create-faster-pipeline-pb.md · Documentation | Getting started > Faster pipelines with Pipeline Builder · copied 2026-12-05 · 91 lines
+  - 19 Create a new faster pipeline · 29 Convert between faster and standard batch pipelines · 51 Known limitations · 71 Pipeline type support comparison
+- palantir/docs/foundry/building-pipelines/create-incremental-pipeline-pb.md · Documentation | Getting started > Create an incremental pipeline with Pipeline Builder · copied 2026-12-05 · 80 lines
+  - 17 Part 1: Problem statement · 29 Part 2: Validate incremental requirements · 44 Part 3: Create your pipeline · 66 Part 4: Deploy output dataset · 72 › Replay on deploy
+- palantir/docs/foundry/building-pipelines/create-incremental-syncs.md · Documentation | Incremental pipelines > Creating incremental syncs · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/building-pipelines/create-schedule.md · Documentation | Scheduling > Create a schedule · copied 2026-12-05 · 177 lines
+  - 13 Navigate to the schedule editor · 28 Define the schedule · 34 › Target dataset(s) · 46 › Excluded datasets · 52 › When to build · 82 › Build type · 118 › Build scope · 145 › Advanced settings · 173 Save the schedule
+- palantir/docs/foundry/building-pipelines/create-stream-pipeline-pb.md · Documentation | Getting started > Create a streaming pipeline with Pipeline Builder · copied 2026-12-05 · 90 lines
+  - 13 Part 1. Initial setup · 25 Part 2. Push records into the stream · 41 Part 3. Transform a stream · 88 Next steps
+- palantir/docs/foundry/building-pipelines/development-best-practices.md · Documentation | Best practices > Development best practices · copied 2026-12-05 · 162 lines
+  - 13 General best practices · 29 › Anti-patterns · 38 Project folder structure · 42 › Best practices · 48 › Anti-patterns · 52 Naming · 54 › Best practices · 59 › Anti-patterns · 64 Data types · 66 › Best practices · 70 › Patterns · 74 › Anti-patterns · 86 Code comments · 88 › Anti-patterns · 96 Repository practices · 98 › Best practices · 113 › Patterns · 129 Unit testing · 137 › Best practices
+  - 146 Health checks · 148 › Best practices · 152 › Patterns · 158 Scheduling · 160 › Best practices
+- palantir/docs/foundry/building-pipelines/find-manage-schedules.md · Documentation | Scheduling > Find and manage schedules · copied 2026-12-05 · 51 lines
+  - 19 Adding search criteria · 29 Further filtering and options · 33 Schedule information · 43 Schedule actions
+- palantir/docs/foundry/building-pipelines/incremental-overview.md · Documentation | Incremental pipelines > Overview · copied 2026-12-05 · 29 lines
+  - 15 Background · 23 Getting started
+- palantir/docs/foundry/building-pipelines/infer-schema.md · Documentation | Pipelines on unstructured data > Infer a schema for CSV or JSON files · copied 2026-12-05 · 73 lines
+  - 25 › CSV · 51 › JSON
+- palantir/docs/foundry/building-pipelines/logic-flows-overview.md · Documentation | Logic Flows [Sunset] > Overview · copied 2026-12-05 · 40 lines
+  - 20 Core concepts · 38 Available automations
+- palantir/docs/foundry/building-pipelines/maintaining-incremental-performance.md · Documentation | Incremental pipelines > Maintaining high performance · copied 2026-12-05 · 86 lines
+  - 15 Possible causes · 17 › Large file counts · 25 › Large transaction counts · 31 Possible solutions · 33 › Regular snapshotting · 47 › Dataset projections · 61 › Retention policies · 70 Additional options to consider · 72 › Aborting transactions · 82 › Changelog datasets
+- palantir/docs/foundry/building-pipelines/marketplace-schedules.md · Documentation | Scheduling > Add schedule to a Marketplace product · copied 2026-12-05 · 41 lines
+  - 13 Supported features · 24 Adding schedules to products · 36 Project scope of installed schedules
+- palantir/docs/foundry/building-pipelines/overview.md · Documentation | Building pipelines > Overview · copied 2026-12-05 · 34 lines
+  - 15 Initial steps · 26 Incremental pipelines · 32 Streaming pipelines
+- palantir/docs/foundry/building-pipelines/parameterization.md · Documentation | Scheduling > Parameterization · copied 2026-12-05 · 176 lines
+  - 17 Define parameters in Python transforms · 48 Enable parameterization in the schedule editor · 54 Standard mode · 64 › Example use case: Periodic snapshot jobs for an incremental transform · 96 Parallelized mode (advanced) · 100 › Run setups · 149 › Union view outputs · 157 › Use action types for parallelized schedules · 165 Limitations
+- palantir/docs/foundry/building-pipelines/pipeline-types.md · Documentation | Building pipelines > Types of pipelines · copied 2026-12-05 · 99 lines
+  - 35 Batch · 56 Faster · 64 Incremental · 82 Streaming
+- palantir/docs/foundry/building-pipelines/recommended-project-structure.md · Documentation | Best practices > Recommended Project and team structure · copied 2026-12-05 · 225 lines
+  - 21 Project boundaries · 32 Pipeline stages · 48 › 1. Data Connection · 66 › 2. Datasource project · 121 › 3. Transform project · 136 › 4. Ontology project · 166 › 5. Workflow project · 199 Pipeline management roles · 207 › Primary roles · 219 › Other roles
+- palantir/docs/foundry/building-pipelines/remove-inherited-markings.md · Documentation | Pipeline security > Remove inherited markings and organizations · copied 2026-12-05 · 257 lines
+  - 18 Terminology · 24 Important to know · 32 Basic workflow · 38 › Steps · 51 Input transform property · 61 › Python · 82 › Java · 134 › SQL · 151 Removal permissions · 165 Approval modes · 172 › Example 1 · 186 › Example 2 · 200 › Example 3 · 221 Detailed workflow · 233 › Steps
+- palantir/docs/foundry/building-pipelines/remove-markings.md · Documentation | Pipeline security > Guidance on removing markings · copied 2026-12-05 · 193 lines
+  - 20 Scenarios · 24 › Scenario 1: Replacing severing by Marking removal · 40 › Scenario 2: Apply a Marking followed by Marking removal to disable "Propagate View Requirements" · 83 › Scenario 3: Applying a new Marking followed by Marking removal at the dataset level · 135 Best practices · 165 FAQs
+  - 167 › Do we need an approval for the Marking removal every time there are any logic changes in the code? · 171 › The Marking removal workflow and the “one repo per Project” recommendations do not go very well together. How many repositories should we set up per Project for the Marking removal workflow?
+  - 175 › Can I add the Marking removal properties (*stop\_propagating* and *stop\_requiring*) on an output in my transforms? · 179 › Which languages support Marking removal? · 187 › Why is Marking removal preferred over severing? · 191 › We are transitioning repos to use Marking removal instead of severing. How can we disable severing for new transforms?
+- palantir/docs/foundry/building-pipelines/schedule-troubleshooting.md · Documentation | Scheduling > Troubleshooting reference · copied 2026-12-05 · 99 lines
+  - 13 Scheduled build issues · 15 › Schedule metrics page · 25 › Scheduled builds are failing · 33 › Scheduled builds were ignored · 43 › Schedule builds a subset of job specs · 51 › Schedule was not triggered · 62 › Schedule retries differ from configured · 73 › Schedule is failing with JobSpecInputsTrashed or JobSpecOutputsTrashed, or Data Lineage warns that some datasets are trashed
+  - 82 Schedule editor issues · 84 › Schedule permissions · 90 › Schedule compute information is unavailable
+- palantir/docs/foundry/building-pipelines/scheduling-best-practices.md · Documentation | Best practices > Scheduling best practices · copied 2026-12-05 · 107 lines
+  - 23 Examples · 35 Best practices · 37 › One schedule per pipeline · 49 › Project-scoped schedules · 59 › One owner per schedule for user-scoped schedules · 69 › Using retries · 77 › No multi-dataset force builds · 81 › What to include and what to exclude in a schedule · 97 › Fail fast · 101 › Name schedules
+- palantir/docs/foundry/building-pipelines/scheduling-overview.md · Documentation | Scheduling > Overview · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/building-pipelines/security-overview.md · Documentation | Pipeline security > Overview · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/building-pipelines/stream-vs-batch.md · Documentation | Streaming pipelines > Comparison: Streaming vs. batch · copied 2026-12-05 · 66 lines
+  - 15 Feature considerations · 34 Front-end tools · 38 Performance considerations · 42 Technical considerations · 46 › State management · 50 › Low latency · 54 › Downtime impact · 58 › Consumption layer latency · 62 Cost considerations
+- palantir/docs/foundry/building-pipelines/streaming-compute-usage.md · Documentation | Streaming pipelines > Streaming compute usage · copied 2026-12-05 · 101 lines
+  - 15 How compute is measured · 51 Investigate Foundry Streaming usage · 63 Understand drivers of usage · 71 Manage usage with Foundry Streaming · 79 Calculating usage
+- palantir/docs/foundry/building-pipelines/streaming-keys.md · Documentation | Streaming pipelines > Keys · copied 2026-12-05 · 142 lines
+  - 13 Partition keys · 21 Primary keys: Change data capture (CDC) mode · 53 Key propagation · 67 Use a streaming key · 75 Check current keys · 79 › Check partition keys · 99 › Check primary keys · 136 Streaming key best practices
+- palantir/docs/foundry/building-pipelines/streaming-overview.md · Documentation | Streaming pipelines > Overview · copied 2026-12-05 · 26 lines
+  - 15 Best practices · 24 Get started
+- palantir/docs/foundry/building-pipelines/streaming-performance-considerations.md · Documentation | Streaming pipelines > Performance considerations · copied 2026-12-05 · 61 lines
+  - 13 Latency · 17 › Latency factors · 30 › End-to-end latency of a streaming pipeline · 44 Throughput · 57 Advanced
+- palantir/docs/foundry/building-pipelines/streaming-stateful-transforms.md · Documentation | Streaming pipelines > Streaming stateful transforms · copied 2026-12-05 · 125 lines
+  - 13 What is state? · 37 Why is state powerful in data streaming? · 49 Keyed state · 67 Event time and watermarks · 81 State expiry · 89 Windows and triggers · 93 › Windows · 111 › Triggers · 119 Stateful streaming best practices
+- palantir/docs/foundry/building-pipelines/supported-languages.md · Documentation | Building pipelines > Supported languages · copied 2026-12-05 · 49 lines
+  - 24 SQL · 33 Python · 43 Java
+- palantir/docs/foundry/building-pipelines/triggers-reference.md · Documentation | Scheduling > Trigger types reference · copied 2026-12-05 · 192 lines
+  - 13 Time trigger · 17 › Cron expression · 142 › Time changes · 154 Event trigger · 158 › Event types · 170 Compound trigger
+- palantir/docs/foundry/building-pipelines/unstructured-overview.md · Documentation | Pipelines on unstructured data > Overview · copied 2026-12-05 · 32 lines
+- palantir/docs/foundry/building-pipelines/view-modify-schedules.md · Documentation | Scheduling > View and modify schedules · copied 2026-12-05 · 97 lines
+  - 11 View metrics · 21 View schedule edit history · 36 Edit a schedule · 51 Pause a schedule · 60 Resume a schedule · 69 Automatically paused schedules · 79 Delete a schedule

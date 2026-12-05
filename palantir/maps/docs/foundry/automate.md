@@ -1,0 +1,79 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/automate
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/automate/automation-administrators.md · Documentation | Settings > Automation administrators · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/automate/automation-dependencies.md · Documentation | Condition > Automation dependencies · copied 2026-12-05 · 58 lines
+  - 20 Set up an automation dependency · 31 Always trigger effects when automation completes · 43 Considerations · 52 Known limitations
+- palantir/docs/foundry/automate/automations-on-ontology-scenarios.md · Documentation | Automate > Automations on Ontology scenarios · copied 2026-12-05 · 82 lines
+  - 13 Use automations on Ontology scenarios · 26 Expected behavior · 34 › Effect execution on scenarios · 46 Supported conditions and effects · 73 Permissions · 77 Known limitations
+- palantir/docs/foundry/automate/branching-automations.md · Documentation | Automate > Branching automations · copied 2026-12-05 · 139 lines
+  - 17 Adding, removing, and modifying resources · 19 › Add an automation to a branch · 28 › Remove an automation from a branch · 34 › Modify an automation · 42 Supported conditions and effects · 72 Cross-application compatibility · 80 Merge requirements · 88 › Protected automations · 103 › Reviewer experience · 121 Rebasing and conflict resolution · 136 Known limitations
+- palantir/docs/foundry/automate/condition-dataset.md · Documentation | Condition > Dataset condition · copied 2026-12-05 · 44 lines
+  - 13 Configuration · 40 Evaluation behavior
+- palantir/docs/foundry/automate/condition-objects.md · Documentation | Condition > Object set conditions · copied 2026-12-05 · 213 lines
+  - 19 Available conditions · 30 Object set definition · 45 › Function-generated object sets · 65 Condition types · 67 › Objects added to set · 84 › Objects removed from set · 99 › Objects modified in set · 129 › Run on all objects · 142 › Threshold crossed · 194 › Metric changed \[Sunset]
+- palantir/docs/foundry/automate/condition-settings.md · Documentation | Condition > Condition settings · copied 2026-12-05 · 77 lines
+  - 15 Cycles · 23 Dropped objects · 33 Queue effect executions · 50 Skip peering events · 65 › Enable this option
+- palantir/docs/foundry/automate/condition-time.md · Documentation | Condition > Time condition · copied 2026-12-05 · 71 lines
+  - 19 Configuration · 23 › User interface · 27 › Cron expression · 56 › Multiple cron schedules · 67 Execution behavior
+- palantir/docs/foundry/automate/effect-actions.md · Documentation | Effects > Action effects · copied 2026-12-05 · 98 lines
+  - 13 Configuration · 23 › Use condition effect inputs · 64 › Error handling · 76 › Error handling with retries · 80 › Fallback effects · 86 Action visibility settings · 92 Permissions
+- palantir/docs/foundry/automate/effect-fallback.md · Documentation | Effects > Fallback effects · copied 2026-12-05 · 89 lines
+  - 15 Configuration · 23 › Access error information · 38 › Fallback action · 48 › Use condition effect inputs · 60 Error handling · 69 Use cases · 71 › Error reporting and logging · 75 › Graceful degradation · 79 › Multi-stage retry with different parameters · 83 Permissions
+- palantir/docs/foundry/automate/effect-function.md · Documentation | Effects > Function effects · copied 2026-12-05 · 49 lines
+  - 13 Configuration · 23 › Asynchronous execution · 29 › Error handling · 43 Permissions
+- palantir/docs/foundry/automate/effect-logic.md · Documentation | Effects > Logic effects · copied 2026-12-05 · 70 lines
+  - 17 Configuration · 25 › Logic function · 37 › Execution mode · 51 › Error handling · 64 Permissions
+- palantir/docs/foundry/automate/effect-notification.md · Documentation | Effects > Notification effects · copied 2026-12-05 · 154 lines
+  - 17 Object grouping · 27 › Execute once for all objects · 35 › Execute once for each group of objects · 49 › Execute once for each object · 57 Recipients · 74 › Static recipient list · 78 › Dynamic recipient definition via object properties · 88 Content · 94 › Plain notification · 110 › Function-generated notification · 131 Attachments · 142 › Notepad template
+- palantir/docs/foundry/automate/effect-settings.md · Documentation | Effects > Effect settings · copied 2026-12-05 · 65 lines
+  - 13 Concurrency · 35 › Failure behavior · 43 Object edits · 55 Execution guarantees
+- palantir/docs/foundry/automate/effects.md · Effects · copied 2026-11-20 · 49 lines
+- palantir/docs/foundry/automate/errors.md · Documentation | Automate > Error reference · copied 2026-12-05 · 81 lines
+  - 13 Evaluation errors · 17 › Automation out of sync · 23 › Snapshot expiration errors · 37 › Permissions · 43 Effect failures and fallback effects · 47 › Failure propagation · 54 › Action effect errors · 66 › Cycle detection · 79 › Notification effect errors
+- palantir/docs/foundry/automate/evaluation-frequency.md · Documentation | Settings > Evaluation frequency · copied 2026-12-05 · 88 lines
+  - 13 Evaluation frequency support · 29 Live monitoring · 55 Scheduled monitoring · 71 › Example use case: Digest emails · 82 Automation-dependent
+- palantir/docs/foundry/automate/example-dynamic-contract-owner.md · Documentation | Examples > Notify contract owner when status changes · copied 2026-12-05 · 81 lines
+  - 13 Condition · 19 Effect · 71 Settings · 77 Summary
+- palantir/docs/foundry/automate/example-relative-time-condition.md · Documentation | Examples > Close tickets after a specified time · copied 2026-12-05 · 35 lines
+  - 13 Condition · 21 Effect · 31 Summary
+- palantir/docs/foundry/automate/example-weekly-report.md · Documentation | Examples > Send a weekly report · copied 2026-12-05 · 55 lines
+  - 13 Condition · 23 Effect · 37 › Attaching a Notepad document to a notification · 51 Summary
+- palantir/docs/foundry/automate/execution-settings.md · Documentation | Settings > Execution settings · copied 2026-12-05 · 14 lines
+- palantir/docs/foundry/automate/getting-started.md · Documentation | Automate > Getting started · copied 2026-12-05 · 58 lines
+  - 13 Create from the Automate application
+- palantir/docs/foundry/automate/history-visibility-and-scope.md · Documentation | Security and permissions > History visibility and scope · copied 2026-12-05 · 54 lines
+  - 24 Project-scoped automations (recommended) · 32 › Limitations · 50 User-scoped automations
+- palantir/docs/foundry/automate/history.md · Documentation | Security and permissions > Automation history · copied 2026-12-05 · 60 lines
+  - 19 View event details · 27 History visibility · 39 Event types · 54 Retention
+- palantir/docs/foundry/automate/integrations.md · Documentation | Automate > Integrations · copied 2026-12-05 · 86 lines
+  - 21 AIP Logic · 32 Autopilot · 40 Contour · 44 Notepad · 58 Object Explorer · 72 Ontology Manager · 82 Time series (Quiver)
+- palantir/docs/foundry/automate/limits.md · Documentation | Automate > Limits · copied 2026-12-05 · 43 lines
+  - 13 Automation scale limits · 26 Automation runtime limits · 39 Automatic pausing due to excessive activity
+- palantir/docs/foundry/automate/manual-execution.md · Documentation | Automate > Manual executions · copied 2026-12-05 · 60 lines
+  - 25 Example: Remediate with manual execution · 35 Execution settings · 55 Monitoring execution results
+- palantir/docs/foundry/automate/marketplace-automate.md · Documentation | Automate > Add an automation to a Marketplace product · copied 2026-12-05 · 37 lines
+  - 22 Add automations to products · 26 Upgrade automations
+- palantir/docs/foundry/automate/muting-pausing-expiration.md · Documentation | Settings > Muting, pausing, and expiration · copied 2026-12-05 · 39 lines
+  - 13 Muting an automation · 17 › Auto-mute · 23 Pausing an automation · 33 Automation expiration
+- palantir/docs/foundry/automate/notification-settings.md · Documentation | Settings > Notification settings · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/automate/overview.md · Automate · copied 2026-11-20 · 59 lines
+- palantir/docs/foundry/automate/performance-best-practices.md · Documentation | Performance and troubleshooting > Performance best practices · copied 2026-12-05 · 109 lines
+  - 15 Overview · 19 › Before creating an automation · 26 › Understanding Automate's cost levers · 39 Condition configuration (Lever 1) · 48 › Example scenario · 54 Execution mode (Lever 2) · 66 Effect design (Lever 3) · 88 Monitoring your automations · 99 › Tools for monitoring
+- palantir/docs/foundry/automate/permissions.md · Documentation | Security and permissions > Permissions · copied 2026-12-05 · 62 lines
+  - 13 Permissions for executions · 43 › Example use case permissions · 52 Third-party application ownership
+- palantir/docs/foundry/automate/retries.md · Documentation | Settings > Manual and automatic retries · copied 2026-12-05 · 102 lines
+  - 17 Configure per-effect automatic retries · 35 Manually retry failures · 55 › Manual execution failures · 69 Event retries · 75 › Configuration · 84 › Retry mechanism · 98 › Example
+- palantir/docs/foundry/automate/security.md · Documentation | Security and permissions > Security · copied 2026-12-05 · 54 lines
+  - 13 Key security concepts · 17 › Execution permissions · 31 › Automation scoping · 40 › Third-party application ownership · 46 › History and activity tracking
+- palantir/docs/foundry/automate/streaming.md · Documentation | Condition > Streaming · copied 2026-12-05 · 51 lines
+  - 13 Automation on stream-backed objects · 29 › Example use case · 33 Automation on streaming datasets · 45 › Example use case · 49 Streaming time series conditions
+- palantir/docs/foundry/automate/third-party-app-ownership.md · Documentation | Security and permissions > Third-party application ownership · copied 2026-12-05 · 124 lines
+  - 15 Understanding third-party application ownership · 24 Permissions for automations owned by third-party applications · 35 Set up a third-party application · 39 › Prerequisites · 46 › Create a new third-party application and obtain credentials · 65 Manage ownership · 80 › Add third-party application ownership when creating a new automation · 94 › Transfer ownership to a service user
+  - 105 › Transfer ownership from a service user · 119 Additional resources
+- palantir/docs/foundry/automate/troubleshooting-performance.md · Documentation | Performance and troubleshooting > Troubleshooting performance · copied 2026-12-05 · 141 lines
+  - 15 Common performance spike patterns · 19 › Pattern 1: Active automation on frequently updating objects · 32 › Pattern 2: Chained automations snowball · 50 › Pattern 3: Inefficient function operations · 64 › Pattern 4: Function self-calling loop · 76 Diagnostic process · 105 Immediate mitigation steps · 127 Tools and resources · 131 › For execution history and cost breakdowns
+  - 138 › Automation workflow overview

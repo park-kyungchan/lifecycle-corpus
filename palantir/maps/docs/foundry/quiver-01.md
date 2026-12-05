@@ -1,0 +1,365 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/quiver (part 1 of 2)
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+Part 1 of 2, listed in palantir/maps/docs/foundry/quiver.md; next palantir/maps/docs/foundry/quiver-02.md.
+
+- palantir/docs/foundry/quiver/analysis-canvas.md · Documentation | Analysis > Canvas mode · copied 2026-12-05 · 102 lines
+  - 23 Add cards to a canvas · 37 Create and rename a canvas · 47 Resize and rearrange cards on the canvas · 53 Move cards between canvases · 63 Copy cards and canvases to other analyses · 69 Hide cards · 75 Delete cards · 84 › Delete unused cards · 96 Card dependencies
+- palantir/docs/foundry/quiver/analysis-data-model.md · Documentation | Analysis > Data model · copied 2026-12-05 · 82 lines
+  - 11 Card input and output types · 35 List of input and output types · 70 View input and output type information
+- palantir/docs/foundry/quiver/analysis-global-identifiers.md · Documentation | Analysis > Global identifiers · copied 2026-12-05 · 28 lines
+  - 13 Identify global IDs · 26 Use global IDs
+- palantir/docs/foundry/quiver/analysis-graph-color-groups.md · Documentation | Analysis > Graph color groups · copied 2026-12-05 · 49 lines
+  - 17 Create and assign color groups · 27 Collapse and expand color groups · 35 Hide color groups · 41 Modify color groups · 43 › Remove a node from a color group · 47 › Edit or delete color groups
+- palantir/docs/foundry/quiver/analysis-graph-organization.md · Documentation | Analysis > Organize and filter the graph · copied 2026-12-05 · 46 lines
+  - 13 Hide nodes · 25 Filter nodes · 38 Dependency view
+- palantir/docs/foundry/quiver/analysis-graph.md · Documentation | Analysis > Graph mode · copied 2026-12-05 · 102 lines
+  - 17 Compact node design · 23 Preview panel · 29 Graph and canvas isolation · 35 Card deletion · 42 View cards on the graph · 49 Dependency view · 59 Node interactions · 68 Select inputs from graph · 72 Bulk actions · 88 Graph navigation · 100 Organize your graph
+- palantir/docs/foundry/quiver/analysis-save-share.md · Documentation | Analysis > Saving and sharing · copied 2026-12-05 · 59 lines
+  - 11 Save an analysis · 17 Access historical versions of analysis · 27 Analysis permissions · 31 Share an analysis · 39 › Link sharing · 49 › Roles
+- palantir/docs/foundry/quiver/analysis-settings.md · Documentation | Analysis > Settings · copied 2026-12-05 · 91 lines
+  - 17 Personal default settings · 25 Global settings · 37 Categorical charts overrides · 47 Time series tooltips settings · 57 Time series axes and legends · 75 Time series date/number formatting · 81 Additional settings · 83 › View mode settings
+- palantir/docs/foundry/quiver/analysis-toolbars.md · Documentation | Analysis > Analysis toolbars · copied 2026-12-05 · 135 lines
+  - 26 Analysis workspace header · 36 Analysis top bar · 43 Next actions menu · 57 Search bar · 77 Side panels · 87 › Analysis Contents panel · 121 › Parameters panel · 125 › Visual Functions panel · 129 › Dashboards panel · 133 › Settings panel
+- palantir/docs/foundry/quiver/analysis-types.md · Documentation | Quiver > Analysis types · copied 2026-12-05 · 86 lines
+  - 13 Comparison · 27 Quiver analysis · 48 Time series analysis · 68 Object set path analysis
+- palantir/docs/foundry/quiver/card-action-button.md · Documentation | Detailed card index > Action button · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-after.md · Documentation | Detailed card index > After · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-align-series-to-event-set.md · Documentation | Detailed card index > Align series to event set · copied 2026-12-05 · 23 lines
+  - 13 Usage information · 20 See also
+- palantir/docs/foundry/quiver/card-align-to-date.md · Documentation | Detailed card index > Align to date · copied 2026-12-05 · 35 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-array-contains.md · Documentation | Detailed card index > Array contains · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-array-end.md · Documentation | Detailed card index > Array end · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-array-join.md · Documentation | Detailed card index > Array join · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-array-length.md · Documentation | Detailed card index > Array length · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-array-sort.md · Documentation | Detailed card index > Array sort · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-array-start.md · Documentation | Detailed card index > Array start · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-backing-object-from-time-series.md · Documentation | Detailed card index > Backing object from time series · copied 2026-12-05 · 22 lines
+  - 13 Transform equivalent · 17 Usage information
+- palantir/docs/foundry/quiver/card-bar-chart.md · Documentation | Detailed card index > Bar chart · copied 2026-12-05 · 35 lines
+  - 16 Input type · 20 Output type · 24 Usage information · 31 See also
+- palantir/docs/foundry/quiver/card-before.md · Documentation | Detailed card index > Before · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-between-inclusive.md · Documentation | Detailed card index > Between (inclusive) · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-bollinger-bands.md · Documentation | Detailed card index > Bollinger bands · copied 2026-12-05 · 39 lines
+  - 22 Input type · 26 Output type · 30 Usage information · 37 See also
+- palantir/docs/foundry/quiver/card-boolean-formula.md · Documentation | Detailed card index > Boolean formula · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-boolean-parameter.md · Documentation | Detailed card index > Boolean parameter · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-categorical-formula-plot.md · Documentation | Detailed card index > Categorical formula plot · copied 2026-12-05 · 32 lines
+  - 13 Input type · 17 Output type · 21 Examples · 27 Usage information
+- palantir/docs/foundry/quiver/card-categorical-plot-dataset.md · Documentation | Detailed card index > Categorical plot from dataset · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-categorical-scatter-plot.md · Documentation | Detailed card index > Categorical scatter plot · copied 2026-12-05 · 36 lines
+  - 16 Input type · 20 Output type · 24 Usage information · 31 See also
+- palantir/docs/foundry/quiver/card-ceiling.md · Documentation | Detailed card index > Ceiling · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-coalesce-time-series.md · Documentation | Detailed card index > Coalesce time series · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-coalesce.md · Documentation | Detailed card index > Coalesce · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-code-function-object-set.md · Documentation | Detailed card index > Code function object set · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-code-function-timeseries.md · Documentation | Detailed card index > Code function time series · copied 2026-12-05 · 27 lines
+  - 21 Input type · 25 Output type
+- palantir/docs/foundry/quiver/card-code-function-value.md · Documentation | Detailed card index > Code function value · copied 2026-12-05 · 30 lines
+  - 17 Input type · 21 Output type · 25 Usage information
+- palantir/docs/foundry/quiver/card-combine-time-series.md · Documentation | Detailed card index > Combine time series · copied 2026-12-05 · 38 lines
+  - 15 Input type · 19 Output type · 23 Examples · 27 Usage information · 36 See also
+- palantir/docs/foundry/quiver/card-concatenate.md · Documentation | Detailed card index > Concatenate · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-contains.md · Documentation | Detailed card index > Contains · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-correlation-matrix.md · Documentation | Detailed card index > Correlation matrix · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-create-array.md · Documentation | Detailed card index > Create array · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-create-range.md · Documentation | Detailed card index > Create range · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-create-values.md · Documentation | Detailed card index > Create values · copied 2026-12-05 · 31 lines
+  - 13 Input type · 17 Output type · 21 Usage information · 28 See also
+- palantir/docs/foundry/quiver/card-cross-filter.md · Documentation | Detailed card index > Cross filter · copied 2026-12-05 · 53 lines
+  - 13 Input type · 17 Output type · 21 Example · 29 › Cross filtering configuration · 48 Usage information
+- palantir/docs/foundry/quiver/card-cross-join-transform-tables.md · Documentation | Detailed card index > Cross join transform tables · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-cumulative-aggregate.md · Documentation | Detailed card index > Cumulative aggregate · copied 2026-12-05 · 36 lines
+  - 15 Input type · 19 Output type · 23 Examples · 27 Usage information · 34 See also
+- palantir/docs/foundry/quiver/card-custom-plot.md · Documentation | Detailed card index > Custom plot (transform table) · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-dataset-sql.md · Documentation | Detailed card index > Dataset SQL · copied 2026-12-05 · 32 lines
+  - 19 Input type · 23 Output type · 27 Usage information
+- palantir/docs/foundry/quiver/card-date-difference.md · Documentation | Detailed card index > Date difference · copied 2026-12-05 · 35 lines
+  - 22 Input type · 26 Output type · 30 Usage information
+- palantir/docs/foundry/quiver/card-date-to-string.md · Documentation | Detailed card index > Date to string · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-datetime-parameter.md · Documentation | Detailed card index > Date/time parameter · copied 2026-12-05 · 32 lines
+  - 19 Input type · 23 Output type · 27 Usage information
+- palantir/docs/foundry/quiver/card-datetime-range-parameter.md · Documentation | Detailed card index > Date/time range parameter · copied 2026-12-05 · 32 lines
+  - 19 Input type · 23 Output type · 27 Usage information
+- palantir/docs/foundry/quiver/card-day-of-month.md · Documentation | Detailed card index > Day of month · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-day-of-week.md · Documentation | Detailed card index > Day of week · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-day-of-year.md · Documentation | Detailed card index > Day of year · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-day-to-date.md · Documentation | Detailed card index > Day to date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-deduplicate-event-set.md · Documentation | Detailed card index > Deduplicate event set · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information
+- palantir/docs/foundry/quiver/card-defined-by-property.md · Documentation | Detailed card index > Defined by property · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-derivative.md · Documentation | Detailed card index > Derivative · copied 2026-12-05 · 33 lines
+  - 16 Input type · 20 Output type · 24 › Example · 28 Usage information
+- palantir/docs/foundry/quiver/card-derived-property-from-function-on-objects.md · Documentation | Detailed card index > Derived property from function on objects · copied 2026-12-05 · 39 lines
+  - 26 Input type · 30 Output type · 34 Usage information
+- palantir/docs/foundry/quiver/card-does-not-contain.md · Documentation | Detailed card index > Does not contain · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-dsp-filter.md · Documentation | Detailed card index > DSP filter · copied 2026-12-05 · 43 lines
+  - 26 Input type · 30 Output type · 34 › Example · 38 Usage information
+- palantir/docs/foundry/quiver/card-duration-unit-parameter.md · Documentation | Detailed card index > Duration unit parameter · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-edit-values.md · Documentation | Detailed card index > Edit values · copied 2026-12-05 · 31 lines
+  - 13 Input type · 17 Output type · 21 Usage information · 28 See also
+- palantir/docs/foundry/quiver/card-ends-with.md · Documentation | Detailed card index > Ends with · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-enum-value-at-time.md · Documentation | Detailed card index > Enum value at time · copied 2026-12-05 · 37 lines
+  - 15 Input type · 19 Output type · 23 Examples · 27 Usage information · 34 See also
+- palantir/docs/foundry/quiver/card-equal-to.md · Documentation | Detailed card index > Equal to · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-event-comparison-plot.md · Documentation | Detailed card index > Event comparison plot · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-event-indicator-series.md · Documentation | Detailed card index > Event indicator series · copied 2026-12-05 · 33 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information
+- palantir/docs/foundry/quiver/card-event-set-from-ranges.md · Documentation | Detailed card index > Event set from ranges · copied 2026-12-05 · 35 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-event-set-from-tabular-data.md · Documentation | Detailed card index > Event set from tabular data · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-event-statistics.md · Documentation | Detailed card index > Event statistics · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-expression.md · Documentation | Detailed card index > Expression · copied 2026-12-05 · 49 lines
+  - 36 Input type · 40 Output type · 44 Usage information
+- palantir/docs/foundry/quiver/card-extract-time-series-bound.md · Documentation | Detailed card index > Extract time series bound · copied 2026-12-05 · 36 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-filter-dataset.md · Documentation | Detailed card index > Filter dataset · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-filter-object-set.md · Documentation | Detailed card index > Filter object set · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-filter-time-series.md · Documentation | Detailed card index > Filter time series · copied 2026-12-05 · 41 lines
+  - 22 Input type · 26 Output type · 30 Examples · 36 Usage information
+- palantir/docs/foundry/quiver/card-filter-transform-table.md · Documentation | Detailed card index > Filter transform table · copied 2026-12-05 · 53 lines
+  - 15 › Filter using a visual editor · 30 › Filter using a formula · 40 Input type · 44 Output type · 48 Usage information
+- palantir/docs/foundry/quiver/card-find-and-replace.md · Documentation | Detailed card index > Find and replace · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-floor.md · Documentation | Detailed card index > Floor · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-foundry-dataset-beta.md · Documentation | Detailed card index > Foundry dataset · copied 2026-12-05 · 30 lines
+  - 17 Input type · 21 Output type · 25 Usage information
+- palantir/docs/foundry/quiver/card-function-on-objects-plot.md · Documentation | Detailed card index > Code function categorical plot · copied 2026-12-05 · 34 lines
+  - 17 Input type · 21 Output type · 25 See also · 29 Usage information
+- palantir/docs/foundry/quiver/card-greater-than-or-equal-to.md · Documentation | Detailed card index > Greater than or equal to · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-greater-than.md · Documentation | Detailed card index > Greater than · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-group-by.md · Documentation | Detailed card index > Group by · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-grouped-time-series-plot.md · Documentation | Detailed card index > Grouped time series plot · copied 2026-12-05 · 24 lines
+  - 13 Usage information · 20 See also
+- palantir/docs/foundry/quiver/card-heat-grid.md · Documentation | Detailed card index > Heat grid · copied 2026-12-05 · 29 lines
+  - 16 Input type · 20 Output type · 24 Usage information
+- palantir/docs/foundry/quiver/card-hour-of-day.md · Documentation | Detailed card index > Hour of day · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-import-saved-object-set.md · Documentation | Detailed card index > Import saved object set · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-integral.md · Documentation | Detailed card index > Integral · copied 2026-12-05 · 34 lines
+  - 17 Input type · 21 Output type · 25 › Example · 29 Usage information
+- palantir/docs/foundry/quiver/card-is-not.md · Documentation | Detailed card index > Is not · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Usage information · 28 See also
+- palantir/docs/foundry/quiver/card-is.md · Documentation | Detailed card index > Is · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Usage information · 28 See also
+- palantir/docs/foundry/quiver/card-join-datasets.md · Documentation | Detailed card index > Join datasets · copied 2026-12-05 · 37 lines
+  - 19 Input type · 23 Output type · 27 Usage information · 34 See also
+- palantir/docs/foundry/quiver/card-join-to-linked-objects.md · Documentation | Detailed card index > Join to linked objects · copied 2026-12-05 · 35 lines
+  - 17 Input type · 21 Output type · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-join-to-transform-table.md · Documentation | Detailed card index > Join to transform table · copied 2026-12-05 · 30 lines
+  - 17 Input type · 21 Output type · 25 Usage information
+- palantir/docs/foundry/quiver/card-joined-group-by.md · Documentation | Detailed card index > Joined group by · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-latest-value-for-enum-time-series.md · Documentation | Detailed card index > Latest value for enum time series · copied 2026-12-05 · 35 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-less-than-or-equal-to.md · Documentation | Detailed card index > Less than or equal to · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-less-than.md · Documentation | Detailed card index > Less than · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-line-chart.md · Documentation | Detailed card index > Line chart · copied 2026-12-05 · 35 lines
+  - 16 Input type · 20 Output type · 24 Usage information · 31 See also
+- palantir/docs/foundry/quiver/card-linear-aggregation.md · Documentation | Detailed card index > Linear aggregation · copied 2026-12-05 · 41 lines
+  - 17 Input type · 21 Output type · 25 Examples · 29 Usage information · 38 See also
+- palantir/docs/foundry/quiver/card-linked-event-set.md · Documentation | Detailed card index > Linked event set · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information
+- palantir/docs/foundry/quiver/card-linked-series-aggregation.md · Documentation | Detailed card index > Linked series aggregation · copied 2026-12-05 · 46 lines
+  - 13 Event options · 17 Input type · 21 Output type · 25 › Example · 35 Usage information · 42 See also
+- palantir/docs/foundry/quiver/card-list.md · Documentation | Detailed card index > List · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Usage information · 28 See also
+- palantir/docs/foundry/quiver/card-manual-entry-transform-table.md · Documentation | Detailed card index > Manual entry transform table · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-map.md · Documentation | Detailed card index > Map · copied 2026-12-05 · 31 lines
+  - 18 Input type · 22 Output type · 26 Usage information
+- palantir/docs/foundry/quiver/card-media-property.md · Documentation | Detailed card index > Media property · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-month-to-date.md · Documentation | Detailed card index > Month to date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-month.md · Documentation | Detailed card index > Month · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-multi-chart-time-series.md · Documentation | Detailed card index > Multi chart time series · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-multipass-attribute.md · Documentation | Detailed card index > Multipass attribute · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-not-equal-to.md · Documentation | Detailed card index > Not equal to · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-not-on.md · Documentation | Detailed card index > Not on · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-number-array-aggregation.md · Documentation | Detailed card index > Number array aggregation · copied 2026-12-05 · 39 lines
+  - 26 Input type · 30 Output type · 34 Usage information
+- palantir/docs/foundry/quiver/card-number-to-date.md · Documentation | Detailed card index > Number to date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-numeric-aggregation-dataset.md · Documentation | Detailed card index > Numeric aggregation (dataset) · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-numeric-aggregation.md · Documentation | Detailed card index > Numeric aggregation · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-numeric-formula.md · Documentation | Detailed card index > Numeric formula · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-numeric-parameter.md · Documentation | Detailed card index > Numeric parameter · copied 2026-12-05 · 32 lines
+  - 19 Input type · 23 Output type · 27 Usage information
+- palantir/docs/foundry/quiver/card-numeric-range-parameter.md · Documentation | Detailed card index > Numeric range parameter · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-numeric-range-to-date-range.md · Documentation | Detailed card index > Numeric range to date range · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-numeric-series-formula.md · Documentation | Detailed card index > Numeric series formula · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-numerical-scatter-plot.md · Documentation | Detailed card index > Numerical scatter plot · copied 2026-12-05 · 34 lines
+  - 17 Input type · 21 Output type · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-object-property.md · Documentation | Detailed card index > Object property · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-object-selector.md · Documentation | Detailed card index > Object selector · copied 2026-12-05 · 32 lines
+  - 15 Input type · 19 Output type · 23 Examples · 27 Usage information
+- palantir/docs/foundry/quiver/card-object-set-dataset.md · Documentation | Detailed card index > Object set dataset · copied 2026-12-05 · 30 lines
+  - 17 Input type · 21 Output type · 25 Usage information
+- palantir/docs/foundry/quiver/card-object-view.md · Documentation | Detailed card index > Object view · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-on-or-after.md · Documentation | Detailed card index > On or after · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-on-or-before.md · Documentation | Detailed card index > On or before · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-on.md · Documentation | Detailed card index > On · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-ontology-sql.md · Documentation | Detailed card index > Ontology SQL · copied 2026-12-05 · 47 lines
+  - 27 Input type · 31 Output type · 35 Usage information · 42 See also
+- palantir/docs/foundry/quiver/card-overlay-chart.md · Documentation | Detailed card index > Overlay chart · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-periodic-aggregate.md · Documentation | Detailed card index > Periodic aggregate · copied 2026-12-05 · 37 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information · 35 See also
+- palantir/docs/foundry/quiver/card-pie-chart.md · Documentation | Detailed card index > Pie chart · copied 2026-12-05 · 35 lines
+  - 16 Input type · 20 Output type · 24 Usage information · 31 See also
+- palantir/docs/foundry/quiver/card-pivot-table.md · Documentation | Detailed card index > Pivot table · copied 2026-12-05 · 56 lines
+  - 43 Input type · 47 Output type · 51 Usage information
+- palantir/docs/foundry/quiver/card-pivot-transform-table.md · Documentation | Detailed card index > Pivot transform table · copied 2026-12-05 · 52 lines
+  - 39 Input type · 43 Output type · 47 Usage information
+- palantir/docs/foundry/quiver/card-property-value-select-parameter.md · Documentation | Detailed card index > Property value select parameter · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-range-end.md · Documentation | Detailed card index > Range end · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-range-start.md · Documentation | Detailed card index > Range start · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-reference-profile-bounds.md · Documentation | Detailed card index > Reference profile bounds · copied 2026-12-05 · 41 lines
+  - 19 Input type · 23 Output type · 27 Examples · 31 Usage information · 38 See also
+- palantir/docs/foundry/quiver/card-relative-time-series.md · Documentation | Detailed card index > Relative time [Sunset] · copied 2026-12-05 · 43 lines
+  - 22 Input type · 26 Output type · 30 Examples · 34 Usage information · 41 See also
+- palantir/docs/foundry/quiver/card-rename-columns.md · Documentation | Detailed card index > Rename columns · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-rolling-aggregate.md · Documentation | Detailed card index > Rolling aggregate · copied 2026-12-05 · 34 lines
+  - 17 Input type · 21 Output type · 25 › Example · 29 Usage information
+- palantir/docs/foundry/quiver/card-row-number.md · Documentation | Detailed card index > Row number · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-sample.md · Documentation | Detailed card index > Sample · copied 2026-12-05 · 35 lines
+  - 18 Input type · 22 Output type · 26 › Example · 30 Usage information
+- palantir/docs/foundry/quiver/card-scatter-plot-regression-coefficients.md · Documentation | Detailed card index > Scatter plot regression coefficients · copied 2026-12-05 · 30 lines
+  - 13 Input type · 17 Output type · 21 Usage information · 28 See also
+- palantir/docs/foundry/quiver/card-scatter-plot-regression.md · Documentation | Detailed card index > Scatter plot regression · copied 2026-12-05 · 38 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information · 35 See also
+- palantir/docs/foundry/quiver/card-segment-formula-plot.md · Documentation | Detailed card index > Segment formula plot · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-segment-statistics.md · Documentation | Detailed card index > Segment statistics [Sunset] · copied 2026-12-05 · 36 lines
+  - 19 Input type · 23 Output type · 27 Examples · 31 Usage information
+- palantir/docs/foundry/quiver/card-select-columns.md · Documentation | Detailed card index > Select columns · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-set-math-dataset.md · Documentation | Detailed card index > Set math (dataset) · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-set-math.md · Documentation | Detailed card index > Set math · copied 2026-12-05 · 44 lines
+  - 13 Input type · 17 Output type · 21 Examples · 29 Usage information · 36 Troubleshooting · 38 › A Set math card does not recognize another object set
+- palantir/docs/foundry/quiver/card-shift-datetime.md · Documentation | Detailed card index > Shift date/time · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-shift-time-series.md · Documentation | Detailed card index > Shift time series · copied 2026-12-05 · 38 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information · 35 See also
+- palantir/docs/foundry/quiver/card-split.md · Documentation | Detailed card index > Split · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-starts-with.md · Documentation | Detailed card index > Starts with · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-static-time.md · Documentation | Detailed card index > Static time · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-status-filter.md · Documentation | Detailed card index > Status filter · copied 2026-12-05 · 40 lines
+  - 21 Input type · 25 Output type · 29 Examples · 35 Usage information
+- palantir/docs/foundry/quiver/card-stepped-array.md · Documentation | Detailed card index > Stepped array · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-string-array-parameter.md · Documentation | Detailed card index > String array parameter · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-string-parameter.md · Documentation | Detailed card index > String parameter · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-string-selector.md · Documentation | Detailed card index > String selector · copied 2026-12-05 · 28 lines
+  - 15 Input type · 19 Output type · 23 Usage information
+- palantir/docs/foundry/quiver/card-string-to-boolean.md · Documentation | Detailed card index > String to Boolean · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-string-to-date.md · Documentation | Detailed card index > String to date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-string-to-number.md · Documentation | Detailed card index > String to number · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-strings-to-booleans.md · Documentation | Detailed card index > Strings to booleans · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-strings-to-dates.md · Documentation | Detailed card index > Strings to dates · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-strings-to-numbers.md · Documentation | Detailed card index > Strings to numbers · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-substring.md · Documentation | Detailed card index > Substring · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-switch-to-linked-object-set.md · Documentation | Detailed card index > Switch to linked object set · copied 2026-12-05 · 35 lines
+  - 17 Input type · 21 Output type · 25 Usage information · 32 See also
+- palantir/docs/foundry/quiver/card-table.md · Documentation | Detailed card index > Table · copied 2026-12-05 · 32 lines
+  - 15 Input type · 19 Output type · 23 Usage information · 30 See also
+- palantir/docs/foundry/quiver/card-tabular-time-series.md · Documentation | Detailed card index > Tabular time series · copied 2026-12-05 · 28 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-time-series-bounds.md · Documentation | Detailed card index > Time series bounds · copied 2026-12-05 · 34 lines
+  - 15 Input type · 19 Output type · 23 Usage information · 30 See also
+- palantir/docs/foundry/quiver/card-time-series-distribution.md · Documentation | Detailed card index > Time series distribution · copied 2026-12-05 · 33 lines
+  - 16 Input type · 20 Output type · 24 Examples · 28 Usage information
+- palantir/docs/foundry/quiver/card-time-series-end-date.md · Documentation | Detailed card index > Time series end date · copied 2026-12-05 · 26 lines
+  - 13 Input type · 17 Output type · 21 Usage information
+- palantir/docs/foundry/quiver/card-time-series-forecast.md · Documentation | Detailed card index > Time series forecast · copied 2026-12-05 · 211 lines
+  - 15 Input type · 19 Output type · 23 Usage information · 30 Create a forecast · 54 › Optional steps · 70 The different types of forecasts · 74 › Constant · 84 › Linear · 94 › Formula · 118 › ODE (Ordinary differential equation) · 154 › ARIMA (Autoregressive integrated moving average) · 191 The different types of losses · 195 › Sum of squared differences (default)
+  - 201 › Sum of absolute differences · 207 › Maximum absolute difference
+- palantir/docs/foundry/quiver/card-time-series-formula.md · Documentation | Detailed card index > Time series formula · copied 2026-12-05 · 37 lines
+  - 20 Input type · 24 Output type · 28 Examples · 32 Usage information
+- palantir/docs/foundry/quiver/card-time-series-heat-grid.md · Documentation | Detailed card index > Time series heat grid · copied 2026-12-05 · 34 lines
+  - 13 Input type · 17 Output type · 21 Examples · 25 Usage information · 32 See also

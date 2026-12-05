@@ -1,0 +1,89 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/foundryts
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/foundryts/foundryts.md · Documentation | API Reference > FoundryTS · copied 2026-12-05 · 37 lines
+  - 11 *class* foundryts.FoundryTS(\*args, \*\*kwargs) · 18 Examples · 31 Examples
+- palantir/docs/foundry/foundryts/functions-cumulative-aggregate.md · Documentation | API Reference > functions.cumulative_aggregate · copied 2026-12-05 · 85 lines
+  - 11 foundryts.functions.cumulative\_aggregate(aggregate) · 44 Dataframe schema · 59 Examples
+- palantir/docs/foundry/foundryts/functions-derivative.md · Documentation | API Reference > functions.derivative · copied 2026-12-05 · 62 lines
+  - 11 foundryts.functions.derivative() · 24 Dataframe schema · 39 Examples
+- palantir/docs/foundry/foundryts/functions-distribution.md · Documentation | API Reference > functions.distribution · copied 2026-12-05 · 130 lines
+  - 11 foundryts.functions.distribution(start=None, end=None, start\_value=None, end\_value=None, bins=None) · 41 Dataframe schema · 62 Examples
+- palantir/docs/foundry/foundryts/functions-dsl.md · Documentation | API Reference > functions.dsl · copied 2026-12-05 · 183 lines
+  - 11 foundryts.functions.dsl(program, return\_type=None, labels=None, before='nearest', internal='default', after='nearest') · 43 Dataframe schema · 54 Examples
+- palantir/docs/foundry/foundryts/functions-exponential-regression.md · Documentation | API Reference > functions.exponential_regression · copied 2026-12-05 · 71 lines
+  - 11 foundryts.functions.exponential\_regression(include\_multiple=True, time\_unit='ns', start=None, end=None) · 32 Dataframe schema · 51 Examples
+- palantir/docs/foundry/foundryts/functions-first-point.md · Documentation | API Reference > functions.first_point · copied 2026-12-05 · 57 lines
+  - 11 foundryts.functions.first\_point() · 24 Dataframe schema · 35 Examples
+- palantir/docs/foundry/foundryts/functions-integral.md · Documentation | API Reference > functions.integral · copied 2026-12-05 · 97 lines
+  - 11 foundryts.functions.integral(method='LINEAR') · 35 Dataframe schema · 50 Examples
+- palantir/docs/foundry/foundryts/functions-interpolate.md · Documentation | API Reference > functions.interpolate · copied 2026-12-05 · 258 lines
+  - 11 foundryts.functions.interpolate(before=None, internal=None, after=None, frequency=None, rename\_columns\_by=None, static\_column\_name=None) · 78 Dataframe schema · 95 Examples
+- palantir/docs/foundry/foundryts/functions-last-point.md · Documentation | API Reference > functions.last_point · copied 2026-12-05 · 57 lines
+  - 11 foundryts.functions.last\_point() · 24 Dataframe schema · 35 Examples
+- palantir/docs/foundry/foundryts/functions-linear-regression.md · Documentation | API Reference > functions.linear_regression · copied 2026-12-05 · 71 lines
+  - 11 foundryts.functions.linear\_regression(include\_intercept=True, time\_unit='ns', start=None, end=None) · 31 Dataframe schema · 51 Examples
+- palantir/docs/foundry/foundryts/functions-mean.md · Documentation | API Reference > functions.mean · copied 2026-12-05 · 84 lines
+  - 11 foundryts.functions.mean() · 24 Dataframe schema · 39 Examples
+- palantir/docs/foundry/foundryts/functions-periodic-aggregate.md · Documentation | API Reference > functions.periodic_aggregate · copied 2026-12-05 · 199 lines
+  - 11 foundryts.functions.periodic\_aggregate(aggregate, window, window\_type='end', alignment\_timestamp=0) · 60 Dataframe schema · 75 Examples
+- palantir/docs/foundry/foundryts/functions-points.md · Documentation | API Reference > functions.points · copied 2026-12-05 · 71 lines
+  - 11 foundryts.functions.points(\*list\_of\_points, name='point-set') · 26 Dataframe schema · 41 Examples
+- palantir/docs/foundry/foundryts/functions-polynomial-regression.md · Documentation | API Reference > functions.polynomial_regression · copied 2026-12-05 · 76 lines
+  - 11 foundryts.functions.polynomial\_regression(max\_degree=0, time\_unit='ns', start=None, end=None) · 34 Dataframe schema · 53 Examples
+- palantir/docs/foundry/foundryts/functions-rolling-aggregate.md · Documentation | API Reference > functions.rolling_aggregate · copied 2026-12-05 · 106 lines
+  - 11 foundryts.functions.rolling\_aggregate(aggregate, window) · 50 Dataframe schema · 65 Examples
+- palantir/docs/foundry/foundryts/functions-scale.md · Documentation | API Reference > functions.scale · copied 2026-12-05 · 66 lines
+  - 11 foundryts.functions.scale(factor) · 25 Dataframe schema · 40 Examples
+- palantir/docs/foundry/foundryts/functions-scatter.md · Documentation | API Reference > functions.scatter · copied 2026-12-05 · 108 lines
+  - 11 foundryts.functions.scatter(start=None, end=None, before='NONE', internal='LINEAR', after='NONE', regression=None, regression\_fit=None) · 41 Dataframe schema · 59 Examples
+- palantir/docs/foundry/foundryts/functions-series.md · Documentation | API Reference > functions.series · copied 2026-12-05 · 57 lines
+  - 11 foundryts.functions.series(\*args) · 25 Dataframe schema · 37 Examples
+- palantir/docs/foundry/foundryts/functions-skip-nonfinite.md · Documentation | API Reference > functions.skip_nonfinite · copied 2026-12-05 · 66 lines
+  - 11 foundryts.functions.skip\_nonfinite() · 22 Dataframe schema · 37 Examples
+- palantir/docs/foundry/foundryts/functions-statistics.md · Documentation | API Reference > functions.statistics · copied 2026-12-05 · 123 lines
+  - 11 foundryts.functions.statistics(start=None, end=None, window=None, \*\*kwargs) · 40 Dataframe schema · 61 Notes · 70 Examples
+- palantir/docs/foundry/foundryts/functions-sum.md · Documentation | API Reference > functions.sum · copied 2026-12-05 · 84 lines
+  - 11 foundryts.functions.sum() · 24 Dataframe schema · 39 Examples
+- palantir/docs/foundry/foundryts/functions-time-extent.md · Documentation | API Reference > functions.time_extent · copied 2026-12-05 · 53 lines
+  - 11 foundryts.functions.time\_extent() · 24 Dataframe schema · 31 Examples
+- palantir/docs/foundry/foundryts/functions-time-range.md · Documentation | API Reference > functions.time_range · copied 2026-12-05 · 83 lines
+  - 11 foundryts.functions.time\_range(start=None, end=None) · 33 Dataframe schema · 40 Examples
+- palantir/docs/foundry/foundryts/functions-time-series-search.md · Documentation | API Reference > functions.time_series_search · copied 2026-12-05 · 227 lines
+  - 11 foundryts.functions.time\_series\_search(predicate, labels=None, start=None, end=None, interval\_values=None, before='nearest', internal='default', after='nearest', min\_duration=None, max\_duration=None) · 53 Dataframe schema · 77 Examples
+- palantir/docs/foundry/foundryts/functions-time-shift.md · Documentation | API Reference > functions.time_shift · copied 2026-12-05 · 69 lines
+  - 11 foundryts.functions.time\_shift(duration) · 32 Dataframe schema · 43 Examples
+- palantir/docs/foundry/foundryts/functions-time-weighted.md · Documentation | API Reference > functions.time_weighted · copied 2026-12-05 · 121 lines
+  - 11 foundryts.functions.time\_weighted(aggregate, method='linear', bounds\_interpolation=None) · 73 Examples
+- palantir/docs/foundry/foundryts/functions-timestamp-scale.md · Documentation | API Reference > functions.timestamp_scale · copied 2026-12-05 · 70 lines
+  - 11 foundryts.functions.timestamp\_scale(factor) · 26 Dataframe schema · 44 Examples
+- palantir/docs/foundry/foundryts/functions-udf.md · Documentation | API Reference > functions.udf · copied 2026-12-05 · 56 lines
+  - 11 foundryts.functions.udf(func, columns=None, types=None) · 33 Examples
+- palantir/docs/foundry/foundryts/functions-unit-conversion.md · Documentation | API Reference > functions.unit_conversion · copied 2026-12-05 · 139 lines
+  - 11 foundryts.functions.unit\_conversion(from\_unit, to\_unit) · 93 Dataframe schema · 104 Examples
+- palantir/docs/foundry/foundryts/functions-value-shift.md · Documentation | API Reference > functions.value_shift · copied 2026-12-05 · 76 lines
+  - 11 foundryts.functions.value\_shift(delta) · 25 Dataframe schema · 40 Examples
+- palantir/docs/foundry/foundryts/functions-where.md · Documentation | API Reference > functions.where · copied 2026-12-05 · 60 lines
+  - 11 foundryts.functions.where(true=None, false=None) · 26 Dataframe schema · 37 Examples
+- palantir/docs/foundry/foundryts/interval.md · Documentation | API Reference > Interval · copied 2026-12-05 · 80 lines
+  - 11 *class* foundryts.Interval(start=None, end=None, name=None, metadata=None) · 27 Examples
+- palantir/docs/foundry/foundryts/node-collection.md · Documentation | API Reference > NodeCollection · copied 2026-12-05 · 441 lines
+  - 11 *class* foundryts.NodeCollection(\*nodes, \*\*kwargs) · 29 Examples · 95 Examples · 142 Examples · 208 Examples · 291 Examples · 351 Examples · 410 Examples
+- palantir/docs/foundry/foundryts/nodes-function-node.md · Documentation | API Reference > nodes.FunctionNode · copied 2026-12-05 · 260 lines
+  - 11 *class* foundryts.nodes.FunctionNode(children) · 22 Examples · 68 Examples · 176 Examples · 207 Examples · 231 Examples
+- palantir/docs/foundry/foundryts/nodes-summarizer-node.md · Documentation | API Reference > nodes.SummarizerNode · copied 2026-12-05 · 261 lines
+  - 11 *class* foundryts.nodes.SummarizerNode(children) · 20 Examples · 57 Examples · 89 Examples · 120 Examples · 177 Examples · 219 Examples · 252 Examples
+- palantir/docs/foundry/foundryts/objects-foundry-object.md · Documentation | API Reference > objects.FoundryObject · copied 2026-12-05 · 75 lines
+  - 11 *class* foundryts.objects.FoundryObject(object\_type\_id, object\_primary\_key) · 25 Examples · 54 Examples
+- palantir/docs/foundry/foundryts/objects-object.md · Documentation | API Reference > objects.Object · copied 2026-12-05 · 81 lines
+  - 11 *class* foundryts.objects.Object(object\_type\_id) · 26 Examples · 46 Examples
+- palantir/docs/foundry/foundryts/overview.md · Documentation | FoundryTS > Overview · copied 2026-12-05 · 13 lines
+- palantir/docs/foundry/foundryts/search-ontology.md · Documentation | API Reference > search.ontology · copied 2026-12-05 · 38 lines
+  - 11 foundryts.search.ontology(name, should\_normalize=False, force\_analyze=False) · 30 Examples
+- palantir/docs/foundry/foundryts/search-property.md · Documentation | API Reference > search.Property · copied 2026-12-05 · 23 lines
+  - 11 *class* foundryts.search.Property(name, property\_type, field, should\_normalize=False, force\_analyze=False)
+- palantir/docs/foundry/foundryts/search-search.md · Documentation | API Reference > search.Search · copied 2026-12-05 · 135 lines
+  - 11 *class* foundryts.search.Search · 94 Examples

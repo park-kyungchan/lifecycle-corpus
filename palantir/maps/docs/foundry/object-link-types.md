@@ -1,0 +1,90 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/object-link-types
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/object-link-types/allow-editing.md · Documentation | Object and link types > Allow users to edit objects and links · copied 2026-11-28 · 41 lines
+  - 11 Editing data from Foundry object applications · 21 Editing data from external applications · 25 Set up the prerequisites
+- palantir/docs/foundry/object-link-types/base-types.md · Documentation | Properties > Base types · copied 2026-11-28 · 75 lines
+  - 29 Complex property base types · 36 › Media references · 73 › Structs
+- palantir/docs/foundry/object-link-types/conditional-formatting.md · Documentation | Properties > Add conditional formatting · copied 2026-11-28 · 82 lines
+  - 25 Add conditional formatting · 39 Edit rules using the Rule editor · 54 Copy rules · 74 FAQ · 76 › Will this work with existing type classes? · 80 › Will this work with editable properties in Object Views?
+- palantir/docs/foundry/object-link-types/create-link-type.md · Documentation | Link types > Create a link type · copied 2026-11-28 · 177 lines
+  - 13 Access the link type creation helper · 24 Configure a new link type · 37 › Choose the relationship type · 56 › Define link resources · 102 › Define link type names · 118 › Save location · 124 › Save change to ontology · 128 Object-backed links · 136 › Prerequisites for creating an object-backed link type · 157 › Convert existing links to object-backed link types
+  - 169 › Use object-backed link types · 173 Troubleshooting · 175 › Error: `Phonograph2:DatasetAndBranchAlreadyRegistered`
+- palantir/docs/foundry/object-link-types/create-object-type.md · Documentation | Object types > Create an object type · copied 2026-11-28 · 340 lines
+  - 19 Create a new object type with the helper · 32 › Create a new object type · 42 › Choosing a backing datasource · 54 › Create an object type without a backing datasource · 65 › Object type metadata · 77 › Create properties for the object type · 87 › Configure the primary key and title key · 105 › Generate actions · 115 › Save location · 121 › Configure security policies
+  - 129 › Save change to ontology · 133 Create a new object type manually · 146 › Add metadata for a new object type · 165 › Add a group to an object type · 185 › Add a backing datasource to a new object type · 195 › Add a new property · 201 › Map a single property to data · 225 › Map all unmapped columns as new properties · 233 › Configure the primary key and title key · 252 Configure API names
+  - 261 › Naming guidelines · 281 Troubleshooting · 283 › Mandatory object type fields · 302 › Valid ID checklist · 336 › Errors
+- palantir/docs/foundry/object-link-types/create-ontology-objects-from-gaia.md · Documentation | Object types > Create Ontology objects from Gaia · copied 2026-11-28 · 560 lines
+  - 37 Install prerequisite Marketplace products · 51 › Core Property Types from the Core Ontology Store · 55 › `Gaia Geoshape Creatable` interface from the Gaia App Store · 79 › `Gaia Geopoint Creatable` interface from the Gaia App Store · 85 Create an object type that implements the `Gaia Geoshape Creatable` interface · 94 › Create an object type-backing dataset or restricted view
+  - 161 › Create an object type and ensure it integrates with Gotham · 199 › Create and configure an action type to enable object creation in Gaia · 237 › Implement the `Gaia Geoshape Creatable` interface · 248 Create an object type that implements the `Gaia Geopoint Creatable` interface · 262 Create an object type that implements the `MILSTD 2525C Symbol` interface
+  - 301 Use interface action type constraints to enable automatic discovery of object types supporting object creation · 311 › Fulfill an interface action type constraint on your object type · 330 › Choose your action type configuration · 338 Register your ontology and its types · 371 Entry points to create objects on your Gaia map
+  - 383 › Draw a new shape on your Gaia map and tag it to an object type · 418 › Drop a new point on your Gaia map and tag it to an object type · 438 › Configure a tactical graphic on your Gaia map and tag it to an object type · 458 › Create new objects in bulk · 482 › Promote an annotation to an object · 520 › Troubleshoot bulk object creation and promotion
+- palantir/docs/foundry/object-link-types/create-shared-property.md · Documentation | Shared properties > Create shared properties · copied 2026-11-28 · 37 lines
+- palantir/docs/foundry/object-link-types/create-struct-type.md · Documentation | Structs > Create a struct type · copied 2026-11-28 · 31 lines
+- palantir/docs/foundry/object-link-types/create-value-type.md · Documentation | Value types > Create a value type · copied 2026-11-28 · 31 lines
+- palantir/docs/foundry/object-link-types/derived-properties.md · Documentation | Properties > Derived properties · copied 2026-11-28 · 113 lines
+  - 19 Configure a derived property · 23 › 1. Open the property configuration panel · 29 › 2. Navigate to the Source tab · 33 › 3. Select the Linked objects source type · 37 › 4. Select a link type · 47 › 5. Configure an aggregation · 67 › 6. Select the property to derive · 74 › 7. Configure a collection limit · 86 Multi-hop derived properties · 105 Identify a derived property · 111 Limitations
+- palantir/docs/foundry/object-link-types/edit-link-types.md · Documentation | Link types > Edit link types · copied 2026-11-28 · 102 lines
+  - 15 Potential breaking changes · 17 › Link type without writeback · 38 › Link type with writeback · 54 Edit an existing link type · 61 › Navigate to an existing link type · 65 › Delete a link type · 74 › Change a backing datasource · 87 › Edit a link type’s metadata
+- palantir/docs/foundry/object-link-types/edit-object-type.md · Documentation | Object types > Edit object types · copied 2026-11-28 · 159 lines
+  - 15 Potential breaking changes · 19 › Object type without writeback · 39 › Object type with writeback · 64 Edit an existing object type · 72 › Navigate to an existing object type · 76 › Delete an object type · 85 › Add or remove a backing datasource · 98 › Change a backing datasource · 111 › Edit an object type’s metadata · 129 Troubleshooting
+- palantir/docs/foundry/object-link-types/edit-only-properties.md · Documentation | Properties > Edit-only properties · copied 2026-11-28 · 42 lines
+  - 16 Summary of edit-only properties · 24 › Creating edit-only properties · 34 › Mapping edit-only properties to dataset columns
+- palantir/docs/foundry/object-link-types/edit-properties.md · Documentation | Properties > Edit object type properties · copied 2026-11-28 · 75 lines
+  - 11 › Delete a property · 19 › Change the column backing a property · 25 › Edit a property type’s metadata · 63 › Bulk edit multiple properties
+- palantir/docs/foundry/object-link-types/edit-shared-property.md · Documentation | Shared properties > Edit shared properties · copied 2026-11-28 · 46 lines
+  - 11 › Edit shared property metadata · 29 › Delete a shared property
+- palantir/docs/foundry/object-link-types/edit-struct-type.md · Documentation | Structs > Edit struct types · copied 2026-11-28 · 23 lines
+- palantir/docs/foundry/object-link-types/enable-gotham-integration.md · Documentation | Object types > Enable Gotham integration · copied 2026-11-28 · 97 lines
+  - 15 How to check if your enrollment contains MRS · 28 Use type mapping to create a unified representation of your ontology · 36 › When to type map object types in your ontology · 43 Toggle on type mapping in Foundry's Ontology Manager · 58 Configure an object type's parent category and Gotham property types
+- palantir/docs/foundry/object-link-types/link-type-metadata.md · Documentation | Link types > Metadata reference · copied 2026-11-28 · 29 lines
+- palantir/docs/foundry/object-link-types/link-types-overview.md · Documentation | Link types > Overview · copied 2026-11-28 · 33 lines
+  - 21 Directionality
+- palantir/docs/foundry/object-link-types/mandatory-control-properties.md · Documentation | Properties > Mandatory control properties · copied 2026-12-05 · 136 lines
+  - 15 How to use mandatory control properties · 26 › Use mandatory control properties with object security policies · 39 › Use mandatory control properties with restricted views · 52 Types of mandatory control properties · 60 › Markings · 66 › Organizations · 74 › Classifications · 84 Datasource-level permissioning · 96 Validations · 114 Mandatory controls in actions · 124 Marketplace usage
+- palantir/docs/foundry/object-link-types/marketplace-ontology-types.md · Documentation | Object and link types > Add Ontology types to a Marketplace product · copied 2026-11-28 · 61 lines
+  - 13 Unsupported features · 27 Add object types to products · 35 Add link types to products · 47 Add shared properties to products · 55 Add interface types to products
+- palantir/docs/foundry/object-link-types/metadata-render-hints.md · Documentation | Metadata > Render hints · copied 2026-11-28 · 41 lines
+- palantir/docs/foundry/object-link-types/metadata-statuses.md · Documentation | Metadata > Statuses · copied 2026-11-28 · 118 lines
+  - 17 Available Status Values · 29 › `Promoted` status (object types only) · 45 Operations that are not allowed · 52 Edit a status · 92 Bulk edit statuses · 94 › Properties · 104 › Object types · 110 Troubleshooting · 112 › Conflicts between property status and link type status · 116 › Conflicts between object type status and link type status
+- palantir/docs/foundry/object-link-types/metadata-typeclasses.md · Documentation | Metadata > Type classes · copied 2026-11-28 · 90 lines
+- palantir/docs/foundry/object-link-types/object-type-metadata.md · Documentation | Object types > Metadata reference · copied 2026-11-28 · 28 lines
+- palantir/docs/foundry/object-link-types/object-types-overview.md · Documentation | Object types > Overview · copied 2026-11-28 · 23 lines
+- palantir/docs/foundry/object-link-types/properties-overview.md · Documentation | Properties > Overview · copied 2026-11-28 · 38 lines
+  - 21 Supported property types
+- palantir/docs/foundry/object-link-types/property-metadata.md · Documentation | Properties > Metadata reference · copied 2026-11-28 · 45 lines
+  - 31 Property base types with limited support
+- palantir/docs/foundry/object-link-types/property-reducers.md · Documentation | Properties > Property reducers · copied 2026-11-28 · 207 lines
+  - 21 When to use property reducers · 29 Supported and unsupported base types · 33 › Supported base types · 45 › Unsupported base types · 59 › Support for struct arrays · 63 Configure a property reducer · 80 Configure a property reducer for struct arrays · 84 › Example: Customer review history · 101 › Configure a single reducer · 110 › Configure multiple reducers
+  - 122 How reducers appear in applications · 128 Use property reducers with interfaces · 132 › Example: Render the most recent equipment maintenance date through an interface implementation · 153 Combine property reducers with struct main fields · 186 Limitations and considerations · 191 FAQs · 193 › Can I change or remove a reducer after configuration?
+  - 197 › What happens if multiple items tie for the reducer criteria? · 201 › Can I use reducers with edit-only properties? · 205 › Do reducers function across all applications?
+- palantir/docs/foundry/object-link-types/required-properties.md · Documentation | Properties > Required properties · copied 2026-11-28 · 97 lines
+  - 13 Summary of required properties · 22 › Create a required property · 34 › Required properties that allow empty arrays · 42 › Required properties for object types with multiple backing datasources
+- palantir/docs/foundry/object-link-types/shared-property-metadata.md · Documentation | Shared properties > Metadata reference · copied 2026-11-28 · 21 lines
+- palantir/docs/foundry/object-link-types/shared-property-overview.md · Documentation | Shared properties > Overview · copied 2026-11-28 · 19 lines
+- palantir/docs/foundry/object-link-types/struct-automapping.md · Documentation | Structs > Automapping struct types · copied 2026-11-28 · 37 lines
+  - 13 Automap struct types in Ontology Manager · 24 Automap struct types in Pipeline Builder
+- palantir/docs/foundry/object-link-types/struct-main-fields.md · Documentation | Structs > Designate struct main fields · copied 2026-12-05 · 96 lines
+  - 21 When to use struct main fields · 29 Configure struct main fields · 46 How struct main fields appear in applications · 56 Use struct fields with interfaces · 70 Combine main fields with property reducers · 76 Limitations and considerations · 80 FAQs · 82 › Can I change which fields are main fields later? · 86 › Do main fields affect how Foundry stores data?
+  - 90 › Can I use main fields with struct arrays? · 94 › Do I need to configure main fields to use struct fields with interfaces?
+- palantir/docs/foundry/object-link-types/struct-shared-properties.md · Documentation | Structs > Structs and shared properties · copied 2026-11-28 · 52 lines
+  - 13 Create a struct type shared property · 36 Attach a struct type shared property · 45 Convert a struct property type into a shared property
+- palantir/docs/foundry/object-link-types/structs-overview.md · Documentation | Structs > Overview · copied 2026-11-28 · 55 lines
+  - 15 Struct configuration · 36 Query semantics · 42 Current levels of support
+- palantir/docs/foundry/object-link-types/type-groups.md · Documentation | Object and link types > Object type groups · copied 2026-11-28 · 49 lines
+  - 13 Group configuration · 23 Group search and discovery · 29 Group permissions · 33 Legacy group migration · 39 › Group name visibility · 43 › Migration of partially visible groups
+- palantir/docs/foundry/object-link-types/type-reference.md · Documentation | Object and link types > Types reference · copied 2026-11-28 · 83 lines
+  - 16 Ontology resources · 20 › Object type · 35 › Shared property · 41 › Link type · 47 › Action type · 53 › Object type groups · 59 › Interfaces · 65 Difference between object types and objects · 69 › Object type definitions · 73 › Object instances · 77 Value types
+- palantir/docs/foundry/object-link-types/use-shared-property.md · Documentation | Shared properties > Use shared properties on object types · copied 2026-11-28 · 32 lines
+  - 26 › Detach a shared property from an object
+- palantir/docs/foundry/object-link-types/use-value-type.md · Documentation | Value types > Use value types · copied 2026-11-28 · 40 lines
+  - 18 Assign a value type to a property · 28 Constrain an action parameter with a value type
+- palantir/docs/foundry/object-link-types/value-formatting.md · Documentation | Properties > Add value formatting · copied 2026-11-28 · 88 lines
+  - 15 Supported value formatting · 25 Add value formatting · 39 › Numeric formatting options · 55 › Date and time formatting options · 76 › User ID formatting · 80 FAQ · 82 › Will this work with existing type classes? · 86 › Will this work with editable properties in Object Views?
+- palantir/docs/foundry/object-link-types/value-type-constraints.md · Documentation | Value types > Value type constraints · copied 2026-11-28 · 31 lines
+- palantir/docs/foundry/object-link-types/value-types-overview.md · Documentation | Value types > Overview · copied 2026-11-28 · 19 lines
+- palantir/docs/foundry/object-link-types/value-types-permissions.md · Documentation | Value types > Value type permissions · copied 2026-11-28 · 13 lines
+- palantir/docs/foundry/object-link-types/value-types-versions.md · Documentation | Value types > Value type versions · copied 2026-11-28 · 17 lines

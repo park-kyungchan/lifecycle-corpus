@@ -7,7 +7,7 @@ Question → the lines to read. A change of a route is a commit of this reposito
 - Paths below are under `/root/workspace/external/reference-docs/`, written in full; `:a-b` alone is the same file as the path before it. Read only the lines a row names: `sed -n '<a>,<b>p' /root/workspace/external/reference-docs/<path>`. "Start" answers most questions; "Also" adds a second view. Cite what you use as `path:line`.
 - Never read a file of the corpus whole, and never read `text/` or `sources/` (the same text with other line numbers, and raw downloads).
 - To design or review the whole life cycle, read `docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md` first: the passages of every area by design decision (its section 1 is the index), with where the sources agree, disagree and fall silent; an independent session checked its quotations against the lines. It and `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` and `docs/spec-driven-development/00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` are syntheses written on this host: use them as maps and cite the primary lines they cite, never the synthesis. Sections written before the copies of 2026-11-20 — the life-cycle playbook's sections 2–11 (checked result and evals in sections 2.5 and 3.3, instruction files, skills and context in sections 5–6, security in section 7, runtime and long runs in section 8, the Ontology in section 9, Rust in section 10 and SDD in section 11), the Rust playbook's sections 1–5 (built on `docs/rust/01`–`11` only) and the SDD playbook's sections 1–4 (built on `docs/spec-driven-development/01`–`10` only) — predate `docs/anthropic/17`–`46`, the Palantir copies of 2026-11-20 (once `docs/palantir/extra/21`–`66`, now under `palantir/docs/` and `palantir/writing/`), `docs/spec-driven-development/15`–`29` and `docs/rust/13`–`29`, so a playbook's silence on those areas is not the corpus's silence.
-- A question no row answers: the catalog `/root/workspace/external/reference-docs/llms.txt` (one line per file), then `grep -rn '<words>' /root/workspace/external/reference-docs/docs/` (for Palantir, `/root/workspace/external/reference-docs/palantir/README.md` says where to look). A route you had to find that way is reported to the Lead, who adds it here.
+- A question no row answers: the catalog `/root/workspace/external/reference-docs/llms.txt` (one line per file), then `grep -rn '<words>' /root/workspace/external/reference-docs/docs/` (for Palantir, start at `/root/workspace/external/reference-docs/palantir/START.md`: its maps and its bounded search replace a recursive grep, which also reads `palantir/raw/` and the API JSON bodies). A route you had to find that way is reported to the Lead, who adds it here.
 
 
 ### Context governance: which context an agent loads, from which one source, in what order
@@ -163,8 +163,10 @@ Question → the lines to read. A change of a route is a commit of this reposito
 
 ### The Ontology in Palantir's sense
 
-- Decisions: `palantir/INDEX.md`, by cell of the order of use, each engineering decision with the lines that decide it, the lines that add to it and what Palantir most recently said of it; read only the lines a row names.
-- What Palantir said most recently: `palantir/TRENDS.md`, by event from the newest, each talk's routes with the documentation that confirms them, or `not documented yet`.
+- Start at `palantir/START.md` (at most 150 lines): the order of an answer, the rules of the source classes (docs copy, talk transcript, publisher writing, community thread), the bounded search, and the map of each cell and of the newest months of changes. Never cite `START.md`, `palantir/maps/` or `palantir/index/`; cite the lines they name.
+- Decisions: `palantir/INDEX.md`, one line per cell of the order of use, pointing to `palantir/maps/cells/<cell>.md`: each engineering decision with the lines that decide it, the lines that add to it and what Palantir said of it in talks; read only the lines a route names.
+- What a product does: `palantir/maps/docs/<product>.md`, then the section's map, each copy with its headings and their line numbers.
+- What changed and when: `palantir/maps/changes/<YYYY-MM>.md`, each dated announcement and release note with its lines; every month and every event of talks in `palantir/TRENDS.md`.
 
 ### Rust
 

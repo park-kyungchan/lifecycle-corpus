@@ -1,0 +1,85 @@
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
+
+# Docs map: foundry/code-workbook
+
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
+
+- palantir/docs/foundry/code-workbook/available-fonts.md · Documentation | Code Workbook [Legacy] > Available fonts · copied 2026-12-05 · 63 lines
+- palantir/docs/foundry/code-workbook/branching-getting-started.md · Documentation | Branching > Getting started · copied 2026-12-05 · 99 lines
+  - 23 Creating a branch · 45 Previewing a merge · 71 Completing a merge · 83 Resolving merge conflicts
+- palantir/docs/foundry/code-workbook/branching-imported-datasets.md · Documentation | Branching > Choose imported dataset branch · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/code-workbook/branching-merging.md · Documentation | Branching > Merging branches · copied 2026-12-05 · 55 lines
+  - 15 Previewing merges · 25 Resolving merge conflicts · 39 Managing merges · 45 Completing a merge
+- palantir/docs/foundry/code-workbook/branching-overview.md · Documentation | Branching > Overview · copied 2026-12-05 · 50 lines
+  - 15 Branches · 21 › Creating branches · 35 › Deleting branches · 39 › Merging branches · 43 › Branch settings
+- palantir/docs/foundry/code-workbook/code-products-comparison.md · Documentation | Code repositories > Comparison: Code Repositories vs. Code Workbook vs. Code Workspaces · copied 2026-12-05 · 165 lines
+  - 30 Comparison summary
+- palantir/docs/foundry/code-workbook/code-repositories-export.md · Documentation | Code repositories > Exporting to a Code Repository · copied 2026-12-05 · 77 lines
+  - 19 › Supported Types · 29 › How to Export · 69 › Writing to the same datasets
+- palantir/docs/foundry/code-workbook/core-concepts.md · Documentation | Code Workbook [Legacy] > Core concepts · copied 2026-12-05 · 44 lines
+  - 11 Workbooks · 22 Transforms · 28 Templates · 34 Environment · 40 Branching
+- palantir/docs/foundry/code-workbook/environment-batch-interactive.md · Documentation | Environment > Batch builds and interactive builds · copied 2026-12-05 · 36 lines
+- palantir/docs/foundry/code-workbook/environment-creation-overview.md · Documentation | Environment > Environment creation overview · copied 2026-12-05 · 147 lines
+  - 19 Important Terms · 25 › Package · 31 › Channel · 39 › Environment · 43 Performance · 50 › Creating an Environment · 71 › Limitations · 107 Environment optimizations · 115 › Solve step optimization: Spec files · 125 › Initialization optimization: Conda Docker · 141 › Prewarming
+- palantir/docs/foundry/code-workbook/environment-overview.md · Documentation | Environment > Overview · copied 2026-12-05 · 46 lines
+  - 15 › Select a profile · 23 › Modify a profile · 37 › Add a profile · 41 › Custom Conda Versions
+- palantir/docs/foundry/code-workbook/environment-profiles.md · Documentation | Environment > Code Workbook profiles · copied 2026-12-05 · 39 lines
+  - 19 Artifacts profiles · 23 › Using an Artifacts profile · 31 › Customizing an Artifacts profile · 37 › Future plans
+- palantir/docs/foundry/code-workbook/environment-troubleshooting.md · Documentation | Environment > Troubleshooting guide · copied 2026-12-05 · 145 lines
+  - 22 My custom environment initializes slowly · 34 Environment fails to initialize · 42 › Code 1 - Environment Resolution Error · 116 › Code 137 - Module ran out of memory · 125 › Other codes · 129 Default environment initialization speed is inconsistent · 133 Packages which require both a Conda package and a JAR · 143 Other issues
+- palantir/docs/foundry/code-workbook/environment-view-resolved.md · Documentation | Environment > View resolved environment · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/code-workbook/faq.md · Documentation | Code Workbook [Legacy] > FAQ · copied 2026-12-05 · 305 lines
+  - 39 Can I easily move all of my work from one workbook to another? · 51 Can I set a transformation node to be a variable? · 59 Why does each transformation node need to return a table or a dataframe? · 67 Can Code Workbook handle merging and merge conflicts? · 75 How long does it take to initialize my environment? · 87 How do I restore code I previously deleted from my Code Workbook?
+  - 97 Spark environment and custom libraries · 99 › Cannot find required Python library · 115 › Trouble importing Python libraries · 130 › Failed to create environment · 145 Python code is failing · 153 › Retryer error · 167 Failed to save as dataset · 187 Workbook not automatically recomputing after updating input dataset preview · 205 Unable to merge my branch into master
+  - 226 Make cell computation faster · 232 › 1. Refactoring · 278 › 2. Caching · 286 › 3. Function calls · 290 › 4. Downsampling · 296 › 5. Summary
+- palantir/docs/foundry/code-workbook/getting-started.md · Documentation | Code Workbook [Legacy] > Getting started · copied 2026-12-05 · 79 lines
+  - 11 Set up the dataset · 17 Set up a Code Workbook · 21 Import a dataset · 27 Transforming data using Python · 37 Using a Pandas dataframe · 53 Using Console
+- palantir/docs/foundry/code-workbook/hidden-repository.md · Documentation | Code repositories > Hidden code repositories · copied 2026-12-05 · 53 lines
+  - 17 Special properties · 29 Code conversion · 51 Recover lost code
+- palantir/docs/foundry/code-workbook/keyboard-shortcuts.md · Documentation | Code Workbook [Legacy] > Keyboard shortcuts · copied 2026-12-05 · 79 lines
+  - 15 macOS shortcuts · 17 › Editor · 24 › Execute · 29 › Graph · 41 › Workbook · 48 Windows shortcuts · 50 › Editor · 57 › Execute · 62 › Graph · 74 › Workbook
+- palantir/docs/foundry/code-workbook/optional-data-persistence.md · Documentation | Datasets > Optional data persistence · copied 2026-12-05 · 93 lines
+  - 13 Choose whether to save as a dataset · 29 Execution Model · 47 FAQ · 49 › When should I save a transform as a dataset? · 61 › When should I preview a node? · 65 › Why don't my unsaved transforms appear in Data Lineage? · 77 › What are the performance and resource usage effects of optional data persistence?
+- palantir/docs/foundry/code-workbook/overview.md · Documentation | Code Workbook [Legacy] > Overview · copied 2026-12-05 · 37 lines
+  - 19 Goals · 28 Features
+- palantir/docs/foundry/code-workbook/present-visualizations.md · Documentation | Transforms > Present visualizations · copied 2026-12-05 · 27 lines
+  - 13 Add Visualizations to Notepad · 21 Adding Visualizations to Reports
+- palantir/docs/foundry/code-workbook/project-references.md · Documentation | Datasets > Project references · copied 2026-12-05 · 48 lines
+  - 13 Referencing a resource · 24 Project-scoped Workbooks · 42 Enabling project scoping on your workbook
+- palantir/docs/foundry/code-workbook/pyspark-reference.md · Documentation | Code Workbook [Legacy] > PySpark reference · copied 2026-12-05 · 28 lines
+- palantir/docs/foundry/code-workbook/r-filesystem.md · Documentation | Code Workbook [Legacy] > R Filesystem API · copied 2026-12-05 · 164 lines
+  - 11 R `TransformInput` object · 27 R `TransformOutput` object · 56 R `FileSystem` object · 138 Advanced topic: `disk_optimal` setting
+- palantir/docs/foundry/code-workbook/session-history-pinning.md · Documentation | Environment > Session history and session pinning · copied 2026-12-05 · 113 lines
+  - 11 Sessions · 17 Session history · 27 › Compute information · 40 › Requested environment · 49 › Resolved environment · 53 Compare sessions · 73 Session pinning · 77 › How to pin a session · 85 Restrictions of session pinning · 97 Troubleshooting environments using session history
+- palantir/docs/foundry/code-workbook/sparkr-reference.md · Documentation | Code Workbook [Legacy] > SparkR reference · copied 2026-12-05 · 69 lines
+  - 11 Introduction to SparkR · 15 Common SparkR operations · 19 › Filtering · 39 › Column operations · 62 › Aggregations
+- palantir/docs/foundry/code-workbook/templates-getting-started.md · Documentation | Templates > Getting started · copied 2026-12-05 · 128 lines
+  - 17 Creating a chart · 77 Creating a Template · 108 Using Templates · 124 Editing Templates
+- palantir/docs/foundry/code-workbook/templates-multi-node.md · Documentation | Templates > Multi-node templates · copied 2026-12-05 · 67 lines
+  - 19 Creating Templates · 33 Creating Multi-Node Templates · 45 Using Multi-Node Templates
+- palantir/docs/foundry/code-workbook/templates-overview.md · Documentation | Templates > Overview · copied 2026-12-05 · 70 lines
+  - 15 Search and discovery · 25 Using code templates · 31 › Input types · 46 Creating and editing templates · 66 Best practices
+- palantir/docs/foundry/code-workbook/templates-suggested.md · Documentation | Templates > Suggested templates · copied 2026-12-05 · 37 lines
+  - 15 Configuring input tags in a template · 23 Adding tags to a dataset · 29 Configuring output tags in a multi-node template
+- palantir/docs/foundry/code-workbook/transforms-faq.md · Documentation | Transforms > Transforms FAQ · copied 2026-12-05 · 244 lines
+  - 22 Is it possible to save a CSV file in `transforms-python` rather than saving Parquet? · 64 Can I build multiple output datasets from one Python transform? · 148 How can I open a GZIP file with transforms? · 186 How can I unzip a file as part of a Foundry pipeline? In parallel?
+- palantir/docs/foundry/code-workbook/transforms-overview.md · Documentation | Transforms > Overview · copied 2026-12-05 · 183 lines
+  - 19 Adding transforms · 31 Editing transforms · 33 › Editing names · 49 › Adding inputs · 57 › Code · 61 › Global code · 65 › Templates · 73 › Manual entry · 85 › Running transforms · 102 Tabs · 106 › Inputs · 139 › Preview · 143 › Visualizations · 159 › Logs · 165 › Description · 171 › Models · 175 › Non-deterministic transforms
+- palantir/docs/foundry/code-workbook/transforms-spark.md · Documentation | Transforms > Spark · copied 2026-12-05 · 16 lines
+- palantir/docs/foundry/code-workbook/transforms-unstructured.md · Documentation | Transforms > Access unstructured files · copied 2026-12-05 · 256 lines
+  - 13 Unstructured files in Python · 15 › Reading files · 63 › Writing Files · 96 Unstructured files in R · 98 › Reading files · 155 › Writing files
+- palantir/docs/foundry/code-workbook/transforms-visualize.md · Documentation | Transforms > Visualize data · copied 2026-12-05 · 310 lines
+  - 13 Python Visualizations · 17 › Using Matplotlib and Seaborn · 90 Plotting with different languages and fonts using Matplotlib · 130 › Using Plotly · 175 R Visualizations · 181 › Using ggplot2 · 257 › Using Plotly · 275 Plotly limitations · 282 Matplotlib limitations
+- palantir/docs/foundry/code-workbook/workbooks-console.md · Documentation | Workbooks > Console · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/code-workbook/workbooks-duplicate-nodes.md · Documentation | Workbooks > Duplicate nodes · copied 2026-12-05 · 27 lines
+  - 15 Copy/paste nodes
+- palantir/docs/foundry/code-workbook/workbooks-global-code.md · Documentation | Workbooks > Global code · copied 2026-12-05 · 95 lines
+  - 13 Example · 79 Note on reproducibility
+- palantir/docs/foundry/code-workbook/workbooks-input-output-types.md · Documentation | Workbooks > Inputs and outputs · copied 2026-12-05 · 77 lines
+  - 11 Input types and conversions · 25 Input and output restrictions · 27 › Output types · 45 › Python input types · 60 › R input types · 75 › SQL input and output types
+- palantir/docs/foundry/code-workbook/workbooks-languages.md · Documentation | Workbooks > Supported languages · copied 2026-12-05 · 184 lines
+  - 11 Supported languages and versions · 23 › Enable languages in a workbook · 59 Introduction to Python · 61 › Python transforms · 73 › Conversion between Spark and Pandas in Python · 113 Introduction to R · 115 › R Transforms · 129 › Conversion between Spark and R dataframes · 161 › R troubleshooting · 172 Introduction to SQL
+- palantir/docs/foundry/code-workbook/workbooks-overview.md · Documentation | Workbooks > Overview · copied 2026-12-05 · 110 lines
+  - 18 Graph · 32 › Navigating the graph · 40 › Interacting with transforms · 52 Paths · 70 Full Screen Editor · 82 Panes · 88 › Contents · 96 › Global Code · 100 › Console
+- palantir/docs/foundry/code-workbook/workbooks-production.md · Documentation | Workbooks > Moving to production · copied 2026-12-05 · 106 lines
+  - 25 Protecting branches · 45 Using batch builds · 60 Data health checks · 68 Organizing outputs · 86 Organizing the graph · 98 Exporting to Code Repository
