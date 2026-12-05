@@ -10,5 +10,5 @@ Every known page of the publisher's documentation and every known other publicat
 - `blog` (publisher writing): 283 of 283 copied: palantir/maps/sources/blog.md
 - `community` (community threads): 1382 of 1382 copied: palantir/maps/sources/community.md
 - `site` (publisher writing): 149 of 157 copied: palantir/maps/sources/site.md
-- `talk-video` (talk transcripts): 104 of 142 copied: palantir/maps/sources/talk-video.md
+- `talk-video` (talk transcripts): 134 of 142 copied: palantir/maps/sources/talk-video.md
 - `whitepaper` (publisher writing): 43 of 49 copied: palantir/maps/sources/whitepaper.md
