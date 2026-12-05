@@ -95,12 +95,12 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-agent-session.md · Get Agent Session · copied 2026-12-05 · 190 lines
 - palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-session-state.md · Get Session State · copied 2026-12-05 · 479 lines
 - palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/send-event.md · Send Event · copied 2026-12-05 · 249 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/agent-version-basics.md · Chatbot Studio Agent Version basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/get-agent-version.md · Get Chatbot Studio Agent Version · copied 2026-12-05 · 197 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/list-agent-versions.md · List Chatbot Studio Agent Versions · copied 2026-12-05 · 233 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/agent-basics.md · Chatbot Studio Agent basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/get-agent.md · Get Chatbot Studio Agent · copied 2026-12-05 · 430 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/list-sessions-for-agents.md · List Sessions For Chatbot Studio Agents · copied 2026-12-05 · 300 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/agent-version-basics.md · Chatbot Studio Agent Version basics (formerly Agent Studio) · copied 2026-12-05 · 9 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/get-agent-version.md · Get Chatbot Studio Agent Version (formerly Agent Studio) · copied 2026-12-05 · 197 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/list-agent-versions.md · List Chatbot Studio Agent Versions (formerly Agent Studio) · copied 2026-12-05 · 233 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/agent-basics.md · Chatbot Studio Agent basics (formerly Agent Studio) · copied 2026-12-05 · 10 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/get-agent.md · Get Chatbot Studio Agent (formerly Agent Studio) · copied 2026-12-05 · 430 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/list-sessions-for-agents.md · List Sessions For Chatbot Studio Agents (formerly Agent Studio) · copied 2026-12-05 · 300 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/content-basics.md · Content basics · copied 2026-12-05 · 9 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/get-content.md · Get Content · copied 2026-12-05 · 593 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/get-session-trace.md · Get Session Trace · copied 2026-12-05 · 811 lines
@@ -277,4 +277,3 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md · Disable Live Deployment · copied 2026-12-05 · 98 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 560 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 600 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md · Live Deployment basics · copied 2026-12-05 · 9 lines

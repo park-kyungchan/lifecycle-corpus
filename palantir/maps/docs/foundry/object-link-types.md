@@ -10,7 +10,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 29 Complex property base types · 36 › Media references · 73 › Structs
 - palantir/docs/foundry/object-link-types/conditional-formatting.md · Documentation | Properties > Add conditional formatting · copied 2026-11-28 · 82 lines
   - 25 Add conditional formatting · 39 Edit rules using the Rule editor · 54 Copy rules · 74 FAQ · 76 › Will this work with existing type classes? · 80 › Will this work with editable properties in Object Views?
-- palantir/docs/foundry/object-link-types/create-link-type.md · Documentation | Link types > Create a link type · copied 2026-11-28 · 177 lines
+- palantir/docs/foundry/object-link-types/create-link-type.md · Documentation | Link types > Create a link type (formerly relation) · copied 2026-11-28 · 177 lines
   - 13 Access the link type creation helper · 24 Configure a new link type · 37 › Choose the relationship type · 56 › Define link resources · 102 › Define link type names · 118 › Save location · 124 › Save change to ontology · 128 Object-backed links · 136 › Prerequisites for creating an object-backed link type · 157 › Convert existing links to object-backed link types
   - 169 › Use object-backed link types · 173 Troubleshooting · 175 › Error: `Phonograph2:DatasetAndBranchAlreadyRegistered`
 - palantir/docs/foundry/object-link-types/create-object-type.md · Documentation | Object types > Create an object type · copied 2026-11-28 · 340 lines

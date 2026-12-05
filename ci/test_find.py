@@ -149,6 +149,7 @@ class Find(Base):
         self.assertEqual([h[0] for h in self.hits("one crate by its key")], [API])
 
     def test_aliases_find_the_old_and_the_new_name(self):
+        (self.root / "palantir/index/aliases.jsonl").unlink(missing_ok=True)
         self.assertEqual({h[0] for h in self.hits("yard key")}, {"palantir/docs/widgetry/announcements/2026-01.md"})
         self.write("palantir/index/aliases.jsonl", json.dumps(
             {"old": "crate key", "new": "yard key", "path": "palantir/docs/widgetry/announcements/2026-01.md",

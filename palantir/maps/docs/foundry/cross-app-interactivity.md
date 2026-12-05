@@ -16,9 +16,9 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 23 Increase cross-application interactivity with data enrichment · 39 Context and guidelines · 43 › Where to add data enrichment · 51 › Requesting enriched data
 - palantir/docs/foundry/cross-app-interactivity/enrichment-tutorial.md · Documentation | Drag and drop > Implement drag and drop between Foundry and Gotham · copied 2026-12-05 · 304 lines
   - 17 Drag and drop enrichment tutorial · 29 Verify that Data Bank Service returns synonymous data · 33 › Supported media types · 42 › Required data structure · 111 Create enrichment utility functions · 194 Add enrichment to a drag zone · 249 Add enrichment to a drop zone · 302 › Conclusion
-- palantir/docs/foundry/cross-app-interactivity/object-sets.md · Documentation | Media types reference > Object sets · copied 2026-12-05 · 47 lines
+- palantir/docs/foundry/cross-app-interactivity/object-sets.md · Documentation | Media types reference > Object sets (formerly MIME types) · copied 2026-12-05 · 47 lines
   - 13 Foundry · 17 › Foundry object set
-- palantir/docs/foundry/cross-app-interactivity/objects.md · Documentation | Media types reference > Objects · copied 2026-12-05 · 83 lines
+- palantir/docs/foundry/cross-app-interactivity/objects.md · Documentation | Media types reference > Objects (formerly MIME types) · copied 2026-12-05 · 83 lines
   - 13 Foundry · 17 › Foundry object resource identifiers · 49 Gotham · 53 › Gotham object identifiers
 - palantir/docs/foundry/cross-app-interactivity/osdk-drag-and-drop.md · Documentation | Drag and drop > Drag and drop between Ontology SDK applications · copied 2026-12-05 · 209 lines
   - 15 Core library features and key concepts · 26 Add the library to Code Workspaces · 38 › Example: Create a drag zone · 71 › Example: Create a drop zone

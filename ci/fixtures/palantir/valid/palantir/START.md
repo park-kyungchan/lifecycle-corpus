@@ -27,6 +27,8 @@ This corpus holds local copies of what Palantir published: its documentation, it
   date: say so, and say what replaced it.
 - When two passages disagree, cite both and say which is current and why (the later dated one; a
   docs copy over a talk or a writing for what the product does).
+- A fact under "Known conflicts" below has passages that disagree: cite the current one and name
+  the other. A name under "Also known as" had earlier names: search for those too.
 - Say "not in the corpus" only after the maps and the search below found nothing.
 - Never cite palantir/index/, palantir/maps/, palantir/raw/, this file or another index, a talk's
   synthesized sections (its front matter's `synthesized`: TL;DR, Outline, Key facts, Corrections
@@ -36,16 +38,14 @@ This corpus holds local copies of what Palantir published: its documentation, it
 
 ## Search
 
-From the corpus root (the directory that holds palantir/), with ripgrep; a plain recursive grep also reads raw/, the indexes and the API JSON bodies. Read only the lines around a hit, then find its section's range in the docs map.
+When no map names the passage, search from the corpus root (the directory that holds palantir/) with the documented search; never a plain recursive grep, which also reads raw/, the indexes and the API JSON bodies.
 
 ```
-rg -n -i -m 5 --max-columns 300 --max-columns-preview \
-  -g '!palantir/raw/**' -g '!palantir/index/**' -g '!palantir/maps/**' \
-  -g '!palantir/docs/*/api/**' \
-  -e '<words>' palantir/ | head -n 100
+python3 -I -B tools/find.py <words...> [--max N]
+python3 -I -B tools/find.py "Search Around" limit
 ```
 
-API endpoint pages (their JSON bodies left out above) are found by title in their maps: `rg -n -i -e '<words>' palantir/maps/docs/*/api*.md`.
+Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names of a rename find each other. Each hit gives path:a-b (its section), class, copy or talk date and heading path: read that range, then cite it. Exit 1 means no hits; try an earlier name or fewer words before calling a fact absent.
 
 ## Cells
 
@@ -67,6 +67,19 @@ API endpoint pages (their JSON bodies left out above) are found by title in thei
 | `toolchain-security` | Toolchain: security | 0 | palantir/maps/cells/toolchain-security.md |
 | `agents` | Agents | 0 | palantir/maps/cells/agents.md |
 
+## Known conflicts
+
+Facts on which copies disagree, and the value that is current. The map of the cell gives every value with its lines, date and class, and why one is current; cite the current passage and name the other.
+
+| Fact | Current | Map |
+| --- | --- | --- |
+| What the key of a crate is called. | yard key (since 2026-01-20) | palantir/maps/cells/language-data.md |
+
+## Also known as
+
+yard key (formerly crate key)
+Every name with the passages that say so: palantir/maps/aliases.md. Search for the earlier names too.
+
 ## Newest months of changes
 
 Every month, from 2026-01 to 2026-02, is listed in palantir/TRENDS.md.
@@ -86,7 +99,7 @@ Every month, from 2026-01 to 2026-02, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 5; publisher writings: 1; community threads: 0; talk transcripts: 2, of 2 events; decisions: 3 (1 silent); routes: 7; months of changes: 2; copies made 2026-01-15 to 2026-02-03.
+Docs copies: 5; publisher writings: 1; community threads: 0; talk transcripts: 2, of 2 events; decisions: 3 (1 silent); routes: 7; months of changes: 2; known conflicts: 1; aliases: 1; copies made 2026-01-15 to 2026-02-03.
 
 ## Silent decisions
 

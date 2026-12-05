@@ -6,7 +6,7 @@ Start at palantir/START.md. One line a cell of the order of use, and its map: ea
 
 - `why` Why: 1 decision (1 silent), 1 route: palantir/maps/cells/why.md
 - `method` Method: 0 decisions (0 silent), 0 routes: palantir/maps/cells/method.md
-- `language-data` Language: data: 1 decision (0 silent), 4 routes: palantir/maps/cells/language-data.md
+- `language-data` Language: data: 1 decision (0 silent), 4 routes, 1 known conflict: palantir/maps/cells/language-data.md
 - `language-logic` Language: logic: 0 decisions (0 silent), 0 routes: palantir/maps/cells/language-logic.md
 - `language-action` Language: action: 0 decisions (0 silent), 0 routes: palantir/maps/cells/language-action.md
 - `language-security` Language: security: 0 decisions (0 silent), 0 routes: palantir/maps/cells/language-security.md

@@ -1,10 +1,11 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Language: data (`language-data`) (part 1 of 2)
 
 How the Ontology names what exists: object types, their properties, the link types between them and the interfaces that several object types share.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 Part 1 of 2, listed in palantir/maps/cells/language-data.md; next palantir/maps/cells/language-data-02.md.
 
@@ -210,6 +211,10 @@ Part 1 of 2, listed in palantir/maps/cells/language-data.md; next palantir/maps/
 ## `language-data.interface-searchable`: Should an interface be searchable, and how many object types may implement a searchable or a non-searchable interface?
 
 - decides: palantir/docs/foundry/interfaces/interface-metadata.md:19-19 · docs copy, copied 2026-11-28 · § Metadata reference
+  - conflict `language-data.interface-implementing-object-type-limits`: How many object types may implement a searchable and a non-searchable interface.
+    - searchable: 90; non-searchable: 5,000 · palantir/docs/foundry/interfaces/interface-metadata.md:19-19 · undated · docs copy, copied 2026-11-28
+    - searchable: 75 (raised from 50); non-searchable: 1,000 · palantir/docs/foundry/release-notes/2026.md:4470-4474 · 2026-09-17 · docs copy, copied 2026-12-05
+    - current: searchable 90, non-searchable 5,000. Why: The metadata page copy (copied 2026-11-28) is later than the 2026-09-17 release note and both limits only ever rose; no release note announces the rise to 90/5,000, so this is an inference.
 
 ## `language-data.interface-unsupported`: Should an interface be defined where a tool does not yet support interfaces?
 
@@ -219,6 +224,11 @@ Part 1 of 2, listed in palantir/maps/cells/language-data.md; next palantir/maps/
 - decides: palantir/docs/foundry/ontology/ontology-structural-guidance.md:184-199 · docs copy, copied 2026-11-20 · § Platform considerations
 - also: palantir/docs/foundry/functions/types-reference.md:1168-1170 · docs copy, copied 2026-11-28 · § Interface
 - also: palantir/docs/foundry/interfaces/interface-overview.md:48-63 · docs copy · § Current levels of support
+  - conflict `toolchain-data.osdk-interface-language-support`: Which Ontology SDK languages support interfaces.
+    - TypeScript only; Java and Python support in development · palantir/docs/foundry/interfaces/interface-overview.md:54-58 · undated · docs copy
+    - Python OSDK (v2.0.0) interface code examples available: load, page, order, filter interfaces, convert to object types · palantir/docs/foundry/release-notes/2025.md:23-27 · 2025-12-22 · docs copy, copied 2026-12-05
+    - Java OSDK reads interface object sets (Interface fetchStream with includeAllBaseObjectProperties) · palantir/docs/foundry/ontology-sdk/java-osdk.md:122-126 · undated · docs copy, copied 2026-11-28
+    - current: TypeScript, Python and Java OSDKs support interfaces. Why: The dated 2025-12-22 release note documents working Python interface operations and the Java OSDK page documents an interface method, so the interface overview sentence is stale.
 - said (latest): palantir/talks/devcon6/devcon6-16--QAUe2SoJFs.md:44-44 · talk transcript, devcon6 · § [00:22-00:47] Interfaces in Workshop · confirmed by palantir/docs/foundry/interfaces/interface-overview.md
 - said: palantir/talks/devcon6/devcon6-16--QAUe2SoJFs.md:48-48 · talk transcript, devcon6 · § [00:47-01:03] Wider platform support · not documented yet
 
@@ -321,23 +331,3 @@ Part 1 of 2, listed in palantir/maps/cells/language-data.md; next palantir/maps/
 - decides: palantir/docs/foundry/ontology/core-concepts.md:53-53 · docs copy · § Shared property
 - also: palantir/docs/foundry/object-link-types/properties-overview.md:17-17 · docs copy, copied 2026-11-28 · § Properties
 - also: palantir/docs/foundry/object-link-types/shared-property-overview.md:13-13 · docs copy, copied 2026-11-28 · § Shared properties
-
-## `language-data.property-display`: How are a property's values formatted and rendered in applications, and which rule wins when several apply?
-
-- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:9-9 · docs copy, copied 2026-11-28
-- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:66-72 · docs copy, copied 2026-11-28 · § Copy rules
-- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:78-78 · docs copy, copied 2026-11-28 · § Will this work with existing type classes?
-- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:82-82 · docs copy, copied 2026-11-28 · § Will this work with editable properties in Object Views?
-- decides: palantir/docs/foundry/object-link-types/metadata-typeclasses.md:11-17 · docs copy, copied 2026-11-28 · § Type classes
-- decides: palantir/docs/foundry/object-link-types/value-formatting.md:11-11 · docs copy, copied 2026-11-28 · § Add value formatting
-- decides: palantir/docs/foundry/object-link-types/value-formatting.md:68-68 · docs copy, copied 2026-11-28 · § Date and time formatting options
-- decides: palantir/docs/foundry/object-link-types/value-formatting.md:84-88 · docs copy, copied 2026-11-28 · § Will this work with existing type classes?
-- also: palantir/docs/foundry/object-link-types/create-shared-property.md:35-35 · docs copy, copied 2026-11-28 · § Create a shared property
-- also: palantir/docs/foundry/object-link-types/value-formatting.md:78-78 · docs copy, copied 2026-11-28 · § User ID formatting
-
-## `language-data.regex-search`: What must a string property enable for regular-expression search, and how does such a pattern match the property's value?
-
-- decides: palantir/docs/foundry/ontology/search-syntax.md:17-17 · docs copy, copied 2026-12-05 · § Regular expression
-- decides: palantir/docs/foundry/ontology/search-syntax.md:18-18 · docs copy, copied 2026-12-05 · § Regular expression
-- decides: palantir/docs/foundry/ontology/search-syntax.md:19-19 · docs copy, copied 2026-12-05 · § Regular expression
-- also: palantir/docs/foundry/ontology/search-syntax.md:39-40 · docs copy, copied 2026-12-05 · § Supported operators

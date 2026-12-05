@@ -1,12 +1,13 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Language: data (`language-data`)
 
 How the Ontology names what exists: object types, their properties, the link types between them and the interfaces that several object types share.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 Over 40960 bytes, so in 2 parts, in order:
 
-- palantir/maps/cells/language-data-01.md: language-data.api-names to language-data.regex-search
-- palantir/maps/cells/language-data-02.md: language-data.render-hints to language-data.value-type
+- palantir/maps/cells/language-data-01.md: language-data.api-names to language-data.property
+- palantir/maps/cells/language-data-02.md: language-data.property-display to language-data.interface-implementing-object-type-limits

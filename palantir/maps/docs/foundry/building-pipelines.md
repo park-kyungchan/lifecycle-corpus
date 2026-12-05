@@ -27,7 +27,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 21 Part 1: Initial setup · 40 Part 2: Add datasets · 58 Part 3: Clean data · 62 › Dataset 1 · 104 › Dataset 2 · 153 › Dataset 3 · 187 Part 4: Join datasets · 191 › Join 1 · 229 › Join 2 · 268 Part 5: Add an output · 278 Part 6: Build the pipeline
 - palantir/docs/foundry/building-pipelines/create-external-pipeline-pb.md · Documentation | Getting started > External pipelines with Pipeline Builder · copied 2026-12-05 · 75 lines
   - 19 Supported external compute engines for Pipeline Builder · 29 Create a new external pipeline · 46 Configuring build settings · 60 Known limitations
-- palantir/docs/foundry/building-pipelines/create-faster-pipeline-pb.md · Documentation | Getting started > Faster pipelines with Pipeline Builder · copied 2026-12-05 · 91 lines
+- palantir/docs/foundry/building-pipelines/create-faster-pipeline-pb.md · Documentation | Getting started > Faster pipelines with Pipeline Builder (formerly lightweight pipelines) · copied 2026-12-05 · 91 lines
   - 19 Create a new faster pipeline · 29 Convert between faster and standard batch pipelines · 51 Known limitations · 71 Pipeline type support comparison
 - palantir/docs/foundry/building-pipelines/create-incremental-pipeline-pb.md · Documentation | Getting started > Create an incremental pipeline with Pipeline Builder · copied 2026-12-05 · 80 lines
   - 17 Part 1: Problem statement · 29 Part 2: Validate incremental requirements · 44 Part 3: Create your pipeline · 66 Part 4: Deploy output dataset · 72 › Replay on deploy

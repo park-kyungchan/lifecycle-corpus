@@ -7,7 +7,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/workshop-widgets/action-log-timeline.md · Documentation | Events, actions, and edits > Action Log Timeline · copied 2026-12-05 · 20 lines
   - 15 Configuration options
 - palantir/docs/foundry/workshop-widgets/aip-analyst.md · Documentation | AIP > AIP Analyst · copied 2026-12-05 · 19 lines
-- palantir/docs/foundry/workshop-widgets/aip-chatbot.md · Documentation | AIP > AIP Chatbot · copied 2026-12-05 · 127 lines
+- palantir/docs/foundry/workshop-widgets/aip-chatbot.md · Documentation | AIP > AIP Chatbot (formerly AIP Agent) · copied 2026-12-05 · 127 lines
   - 19 Base configuration (AIP Chatbot) · 23 › Configure the AIP Chatbot · 29 › Configure application state · 35 › Auto-send a message · 39 › Working with Ontology scenarios · 45 Base configuration \[Legacy] · 62 › Prompt · 77 › Tools · 117 › Workflow setup guidance
 - palantir/docs/foundry/workshop-widgets/aip-generated-content.md · Documentation | AIP > AIP Generated Content · copied 2026-12-05 · 44 lines
   - 19 Configuration options

@@ -7,6 +7,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 Part 2 of 2, listed in palantir/maps/docs/foundry/api.md; previous palantir/maps/docs/foundry/api-01.md.
 
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md · Live Deployment basics · copied 2026-12-05 · 9 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/replace-live-deployment.md · Replace Live Deployment · copied 2026-12-05 · 978 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/start-live-deployment.md · Start Live Deployment · copied 2026-12-05 · 98 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/transform-json-live-deployment.md · Transform Json Live Deployment · copied 2026-12-05 · 204 lines
@@ -77,7 +78,7 @@ Part 2 of 2, listed in palantir/maps/docs/foundry/api.md; previous palantir/maps
 - palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/get-object-type-edits-history.md · Get Object Type Edits History · copied 2026-12-05 · 1372 lines
 - palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/get-object-type-full-metadata.md · Get Object Type Full Metadata · copied 2026-12-05 · 7069 lines
 - palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/get-object-type.md · Get Object Type · copied 2026-12-05 · 5882 lines
-- palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/get-outgoing-link-type.md · Get Outgoing Link Type · copied 2026-12-05 · 234 lines
+- palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/get-outgoing-link-type.md · Get Outgoing Link Type (formerly relation) · copied 2026-12-05 · 234 lines
 - palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/get-outgoing-link-types-by-object-type-rid-batch.md · Get Outgoing Link Types By Object Type Rid Batch · copied 2026-12-05 · 414 lines
 - palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/list-object-types.md · List Object Types · copied 2026-12-05 · 5949 lines
 - palantir/docs/foundry/api/v2/ontologies-v2-resources/object-types/list-outgoing-link-types.md · List Outgoing Link Types · copied 2026-12-05 · 294 lines

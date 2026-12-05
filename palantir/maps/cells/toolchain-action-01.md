@@ -1,10 +1,11 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Toolchain: action (`toolchain-action`) (part 1 of 2)
 
 How a change reaches the Ontology and its consumers: change management with branches and review, delivery of a release, and MCP through which agents call the Ontology's actions and functions.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 Part 1 of 2, listed in palantir/maps/cells/toolchain-action.md; next palantir/maps/cells/toolchain-action-02.md.
 
@@ -342,9 +343,3 @@ Part 1 of 2, listed in palantir/maps/cells/toolchain-action.md; next palantir/ma
 - decides: palantir/docs/foundry/ontology-manager/save-changes.md:31-31 · docs copy, copied 2026-11-28 · § Handle errors and warnings
 - decides: palantir/docs/foundry/ontology-manager/save-changes.md:43-47 · docs copy, copied 2026-11-28 · § Handle updates and merge conflicts
 - also: palantir/docs/foundry/ontology-manager/restore-changes.md:21-21 · docs copy, copied 2026-11-28 · § Review changes made to the Ontology globally
-
-## `toolchain-action.staged-writes-version`: Does switching a function to staged writes publish a new major version, and how are its automations moved?
-
-- decides: palantir/docs/foundry/logic/aip-logic-integration-automate.md:87-97 · docs copy, copied 2026-11-20 · § What happens when staged writes are enabled on a Logic function used in an existing automation?
-- decides: palantir/docs/foundry/logic/staged-writes.md:68-73 · docs copy, copied 2026-11-20 · § Versioning when switching modes
-- decides: palantir/docs/foundry/logic/staged-writes.md:105-116 · docs copy, copied 2026-11-20 · § Create an automation
