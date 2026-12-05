@@ -2,7 +2,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from the front matter 
 
 # Palantir talks: session files by event
 
-134 session files of 19 events, from the newest event. Cite only a file's transcript: the sections its `synthesized` names were written by a model and are never cited.
+135 session files of 19 events, from the newest event. Cite only a file's transcript: the sections its `synthesized` names were written by a model and are never cited.
 
 ## sovereignty-bootcamp (4 sessions)
 
@@ -13,11 +13,12 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from the front matter 
 | palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-03-cirbUPf1UP0.md | Palantir CEO Alex Karp Opening Remarks \| Sovereignty Bootcamp 1 | keynote | 07:45 | https://www.youtube.com/watch?v=cirbUPf1UP0 | asr | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
 | palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-04-e4Yf_hRpSO0.md | Palantir Sovereignty Bootcamp \| July 2026 | hype-reel | 00:30 | https://www.youtube.com/watch?v=e4Yf_hRpSO0 | asr | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
 
-## site-global (2 sessions)
+## site-global (3 sessions)
 
 | File | Title | Session type | Duration | Video | Transcript source | Writer model | Synthesized |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | palantir/talks/site-global/site-global-01-1D9vR07vTVI.md | Dynamic 5G Connectivity \| DISH + Palantir | keynote | 13:34 | https://www.youtube.com/watch?v=1D9vR07vTVI | asr | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
+| palantir/talks/site-global/site-global-03-W5_rSPG3A84.md | Palantir CEO Alex Karp Discusses S&P 500 Inclusion and AIPCon on CNBC | interview | 10:19 | https://www.youtube.com/watch?v=W5_rSPG3A84 | asr | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
 | palantir/talks/site-global/site-global-04-YQpLq_59rCs.md | Palantir CEO Alex Karp Discusses The Technological Republic | hype-reel | 02:54 | https://www.youtube.com/watch?v=YQpLq_59rCs | asr | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
 
 ## platforms-aip (2 sessions)
