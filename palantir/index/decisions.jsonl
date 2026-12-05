@@ -72,7 +72,7 @@
 {"id": "language-action.action-surfaces", "cell": "language-action", "question": "Where does an action appear to users, and how does a single action type differ from a bulk one?", "silent": false}
 {"id": "language-action.action-type", "cell": "language-action", "question": "What is an action type, and what does one submission of an action change?", "silent": false}
 {"id": "language-action.attachment", "cell": "language-action", "question": "How does an action upload an attachment, which permissions govern it, and which limits bind it?", "silent": false}
-{"id": "language-action.automation", "cell": "language-action", "question": "What can start an automation, a condition on objects or on time, and which effects may it run?", "silent": "grep -i -E 'automate' palantir/index/pages.jsonl (URL and title): 3 pages, 3 copied; routes.jsonl: no decides route, the inventory of 2026-11-27 found no normative passage on it in the copies; the also routes describe it."}
+{"id": "language-action.automation", "cell": "language-action", "question": "What can start an automation, a condition on objects or on time, and which effects may it run?", "silent": false}
 {"id": "language-action.automation-llm-edit", "cell": "language-action", "question": "How does an automation run an LLM function that edits objects?", "silent": false}
 {"id": "language-action.form", "cell": "language-action", "question": "How is an action's form laid out: sections, columns, order and conditional visibility of parameters?", "silent": false}
 {"id": "language-action.function-backed-limits", "cell": "language-action", "question": "Do the limits of an action type bind an action backed by a function?", "silent": false}
