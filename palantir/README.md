@@ -25,6 +25,10 @@ A talk is cited as a talk (`palantir/talks/<event>/<file>:a-b`, "said at <event>
 
 The front matter inside older copies names `raw_html` and `text_file` paths that no longer exist; their bytes never change. The manifest is the only authority on where a file is.
 
+## Search
+
+When no map names the passage, search from the corpus root with `python3 -I -B tools/find.py <words...> [--max N]` (Python `re`, no index, under 5 seconds): it reads the docs copies (an API endpoint page only above its JSON body), the writing and the `Transcript` sections of the talks, and leaves out `raw/`, `index/`, `maps/` and every copy with `same_as`. Separate words must all occur within 3 lines (or in the heading above); a quoted argument is a phrase (`tools/find.py "Search Around" limit`); a name of `index/aliases.jsonl` also finds its old or new name. It prints at most 20,480 bytes, ranked (title and heading matches first, docs before writing before talks): one block a hit with `path:a-b` (the enclosing section, at most 40 lines), the class, the copy or talk date, the heading path and the matching line. Read that range, then cite it. Exit 1 means no hits (`no hits for <words>; searched <n> files`); do not use a plain recursive `grep`, which also reads `raw/` and the API JSON bodies.
+
 ## A former path
 
 Every file that moved here keeps each earlier path in its manifest record's `former`. To find where a cited path is now:
