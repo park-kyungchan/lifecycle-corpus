@@ -1,0 +1,70 @@
+---
+title: "Documentation | Managing Modules > Install a Module"
+source_url: "https://www.palantir.com/docs/apollo/managing-modules/install-module/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+---
+# Install a Module
+
+Navigate to the **Software Catalog** and select the Module that you want to install. Then select **Install module** from the **Actions** dropdown.
+
+![The Install module button in the Software Catalog is highlighted.](/docs/resources/apollo/managing-modules/install-module-catalog.png)
+
+You can also select **Install module** from the **Actions** dropdown on the Environment page.
+
+<img src="./media/install-module-environment-page.png" alt="The Install module option in the Actions dropdown is highlighted.">
+
+First, select the Module to install and the Environment that you want to install the Module in. Optionally, define a custom display name for this specific installation. This is useful if you plan to install the same Module multiple times in the same Environment. Then select **Next**.
+
+![The first step of Module installation.](/docs/resources/apollo/managing-modules/install-module-step-1.png)
+
+Now you can define any specific configuration for this installation of the Module. If there are any [variables](/docs/apollo/core/modules/#variables) you will be able to define values in this step. Secret requirements by the Module will be listed here as well. Select **Edit Secrets** to provide the required values and [fulfill the secret requirements](#fulfilling-secret-requirements-during-module-installation).
+
+![The second step of Module installation.](/docs/resources/apollo/managing-modules/install-module-step-2.png)
+
+You can select **Preview module contents** to view the configuration for each Entity in the Module.
+
+![The View entities option is expanded and the configuration for an Entity is displayed.](/docs/resources/apollo/managing-modules/view-entities.png)
+
+Select **Install** to create a [change request](/docs/apollo/managing-changes/change-requests/) to install the Module in the Environment.
+
+After the Module is installed, you can view the Entities that were created in the **Entities** tab of the Environment page. The **Modules** column specifies the Module that the Entity is part of.
+
+![Entities tab of the Environment page](/docs/resources/apollo/managing-modules/entities-tab.png)
+
+## Fulfilling secret requirements during Module installation
+
+During Module installation, you will be prompted to input any secrets required by the [Module definition](/docs/apollo/managing-modules/create-module/#entities). If the secrets already exist, there is no additional work required at this step.
+
+![Secret Requirements during Module Installation](/docs/resources/apollo/managing-modules/module-installation-secret-requirements.png)
+
+## Managing existing Entities using a Module
+
+To begin managing existing Entities with a Module, you can [install the Module](#install-a-module) in the Environment. The Module will take over managing the existing Entities rather than creating new Entities.
+
+:::callout{theme="neutral"}
+You should verify that the Entity declared in the Module has the same Entity ID as the Entity in the Environment.
+:::
+
+For example, if a Module has 31 Entities and 30 of them are already installed in the Environment, you can install the Module in the Environment. Apollo will install the one Entity that was not already installed and will also begin managing the 30 existing Entities with the Module.
+
+## Uninstalling a Module
+
+Uninstalling a Module removes the Module installation from the Environment. You can choose to keep the Entities managed by the Module installed in the Environment or to uninstall them along with the Module.
+
+To uninstall a Module from an Environment, navigate to the **Installations** tab of the Module page and select the Module installation that you want to uninstall. Then select **Uninstall Module** from the dropdown.
+
+![The Module installation dropdown is expanded and shows the Uninstall Module option.](/docs/resources/apollo/managing-modules/uninstall-module.png)
+
+In the dialog that appears, configure the following fields:
+
+* **Entities managed by this Module:** Choose what happens to the Entities managed by the Module installation.
+  * **Keep Entities installed:** Unlink the Module from the Environment. The Entities remain installed in the Environment but are no longer managed by the Module.
+  * **Uninstall Entities:** [Uninstall every Entity](/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities/#uninstalling-an-entity) managed by the Module from the Environment. Generic Entities are unmanaged instead of uninstalled.
+* **Rationale:** Enter the reason for uninstalling the Module, up to 500 characters.
+
+![The Uninstall Module dialog with the Keep Entities installed option selected and an empty Rationale field.](/docs/resources/apollo/managing-modules/uninstall-module-dialog.png)
+
+Select **Create change request** to create a [change request](/docs/apollo/managing-changes/change-requests/) to uninstall the Module. The Module is not uninstalled until the change request is approved.

@@ -8,7 +8,7 @@ Hierarchical catalog of documentation pages and other official publications.
 
 | Group | Copied | Total |
 | --- | --- | --- |
-| `docs/apollo` | 2 | 282 |
+| `docs/apollo` | 122 | 282 |
 | `docs/foundry` | 497 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
@@ -159,207 +159,207 @@ Hierarchical catalog of documentation pages and other official publications.
 | apollo-cli publish [Deprecated] | not copied | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish/ |
 | apollo-cli publish helm-chart [Deprecated] | not copied | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish_helm-chart/ |
 
-#### apollo/apollo-getting-started (0/13 copied)
+#### apollo/apollo-getting-started (13/13 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Getting started with the Apollo CLI | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/apollo-cli-getting-started/ |
-| Getting started with Apollo | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/getting-started-with-apollo/ |
-| Glossary | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/glossary/ |
-| Connect an Environment | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-environments/ |
-| Install a Release | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-install/ |
-| Set maintenance windows | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-maintenance/ |
-| Advanced Release creation | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-manifest/ |
-| Next steps | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-next-steps/ |
-| Create a new Product and Product Release | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-products/ |
-| Promote Releases | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-promotion/ |
-| Recall a Release | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-recall/ |
-| Welcome | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-welcome/ |
-| Set up your Apollo Hub | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/set-up-your-apollo-hub/ |
+| Getting started with the Apollo CLI | palantir/docs/apollo/apollo-getting-started/apollo-cli-getting-started.md | https://www.palantir.com/docs/apollo/apollo-getting-started/apollo-cli-getting-started/ |
+| Getting started with Apollo | palantir/docs/apollo/apollo-getting-started/getting-started-with-apollo.md | https://www.palantir.com/docs/apollo/apollo-getting-started/getting-started-with-apollo/ |
+| Glossary | palantir/docs/apollo/apollo-getting-started/glossary.md | https://www.palantir.com/docs/apollo/apollo-getting-started/glossary/ |
+| Connect an Environment | palantir/docs/apollo/apollo-getting-started/introduction-environments.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-environments/ |
+| Install a Release | palantir/docs/apollo/apollo-getting-started/introduction-install.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-install/ |
+| Set maintenance windows | palantir/docs/apollo/apollo-getting-started/introduction-maintenance.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-maintenance/ |
+| Advanced Release creation | palantir/docs/apollo/apollo-getting-started/introduction-manifest.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-manifest/ |
+| Next steps | palantir/docs/apollo/apollo-getting-started/introduction-next-steps.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-next-steps/ |
+| Create a new Product and Product Release | palantir/docs/apollo/apollo-getting-started/introduction-products.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-products/ |
+| Promote Releases | palantir/docs/apollo/apollo-getting-started/introduction-promotion.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-promotion/ |
+| Recall a Release | palantir/docs/apollo/apollo-getting-started/introduction-recall.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-recall/ |
+| Welcome | palantir/docs/apollo/apollo-getting-started/introduction-welcome.md | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-welcome/ |
+| Set up your Apollo Hub | palantir/docs/apollo/apollo-getting-started/set-up-your-apollo-hub.md | https://www.palantir.com/docs/apollo/apollo-getting-started/set-up-your-apollo-hub/ |
 
-#### apollo/apollo-mcp (0/1 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/apollo/apollo-mcp/overview/ |
-
-#### apollo/apollo-product-specification (0/9 copied)
+#### apollo/apollo-mcp (1/1 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Annotations | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/annotations/ |
-| The Apollo Product Specification | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/apollo-product-spec-definition/ |
-| Container Images | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/container-images/ |
-| Health | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/health/ |
-| The Product Manifest | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/manifest/ |
-| Product Release Dependencies | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-dependencies/ |
-| Product Release Incompatibilities | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-incompatibilities/ |
-| Product Types | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-types/ |
-| Product Versions | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-versions/ |
+| Overview | palantir/docs/apollo/apollo-mcp/overview.md | https://www.palantir.com/docs/apollo/apollo-mcp/overview/ |
 
-#### apollo/apollo-references (0/4 copied)
+#### apollo/apollo-product-specification (9/9 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Apollo API specification | not copied | https://www.palantir.com/docs/apollo/apollo-references/apollo-api-documentation/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/apollo-references/apollo-references/ |
-| Developer API limited support policies (v1.0) | not copied | https://www.palantir.com/docs/apollo/apollo-references/developer-api-limited-support-policies/ |
-| End-to-end workflow [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-references/experimental-end-to-end-workflow/ |
+| Annotations | palantir/docs/apollo/apollo-product-specification/annotations.md | https://www.palantir.com/docs/apollo/apollo-product-specification/annotations/ |
+| The Apollo Product Specification | palantir/docs/apollo/apollo-product-specification/apollo-product-spec-definition.md | https://www.palantir.com/docs/apollo/apollo-product-specification/apollo-product-spec-definition/ |
+| Container Images | palantir/docs/apollo/apollo-product-specification/container-images.md | https://www.palantir.com/docs/apollo/apollo-product-specification/container-images/ |
+| Health | palantir/docs/apollo/apollo-product-specification/health.md | https://www.palantir.com/docs/apollo/apollo-product-specification/health/ |
+| The Product Manifest | palantir/docs/apollo/apollo-product-specification/manifest.md | https://www.palantir.com/docs/apollo/apollo-product-specification/manifest/ |
+| Product Release Dependencies | palantir/docs/apollo/apollo-product-specification/product-dependencies.md | https://www.palantir.com/docs/apollo/apollo-product-specification/product-dependencies/ |
+| Product Release Incompatibilities | palantir/docs/apollo/apollo-product-specification/product-incompatibilities.md | https://www.palantir.com/docs/apollo/apollo-product-specification/product-incompatibilities/ |
+| Product Types | palantir/docs/apollo/apollo-product-specification/product-types.md | https://www.palantir.com/docs/apollo/apollo-product-specification/product-types/ |
+| Product Versions | palantir/docs/apollo/apollo-product-specification/product-versions.md | https://www.palantir.com/docs/apollo/apollo-product-specification/product-versions/ |
 
-#### apollo/cel-policies (0/5 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Auto-approve changes in development environments | not copied | https://www.palantir.com/docs/apollo/cel-policies/auto-approving-dev-environments/ |
-| Response types | not copied | https://www.palantir.com/docs/apollo/cel-policies/cel-functions/ |
-| Examples | not copied | https://www.palantir.com/docs/apollo/cel-policies/examples/ |
-| Change type API reference | not copied | https://www.palantir.com/docs/apollo/cel-policies/input-types/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/cel-policies/overview/ |
-
-#### apollo/core (2/23 copied)
+#### apollo/apollo-references (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Apollo Agents | not copied | https://www.palantir.com/docs/apollo/core/agents/ |
-| Authentication | not copied | https://www.palantir.com/docs/apollo/core/authentication/ |
-| Authorization | not copied | https://www.palantir.com/docs/apollo/core/authorization/ |
-| Publish to Apollo from CI | not copied | https://www.palantir.com/docs/apollo/core/ci-publish-setup/ |
-| Connect a Spoke Environment | not copied | https://www.palantir.com/docs/apollo/core/connect-spoke/ |
-| Entities | not copied | https://www.palantir.com/docs/apollo/core/entities/ |
-| Environments | not copied | https://www.palantir.com/docs/apollo/core/environments/ |
-| Helm rollout strategies and timeouts | not copied | https://www.palantir.com/docs/apollo/core/helm-rollouts/ |
+| Apollo API specification | palantir/docs/apollo/apollo-references/apollo-api-documentation.md | https://www.palantir.com/docs/apollo/apollo-references/apollo-api-documentation/ |
+| Overview | palantir/docs/apollo/apollo-references/apollo-references.md | https://www.palantir.com/docs/apollo/apollo-references/apollo-references/ |
+| Developer API limited support policies (v1.0) | palantir/docs/apollo/apollo-references/developer-api-limited-support-policies.md | https://www.palantir.com/docs/apollo/apollo-references/developer-api-limited-support-policies/ |
+| End-to-end workflow [Experimental] | palantir/docs/apollo/apollo-references/experimental-end-to-end-workflow.md | https://www.palantir.com/docs/apollo/apollo-references/experimental-end-to-end-workflow/ |
+
+#### apollo/cel-policies (5/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Auto-approve changes in development environments | palantir/docs/apollo/cel-policies/auto-approving-dev-environments.md | https://www.palantir.com/docs/apollo/cel-policies/auto-approving-dev-environments/ |
+| Response types | palantir/docs/apollo/cel-policies/cel-functions.md | https://www.palantir.com/docs/apollo/cel-policies/cel-functions/ |
+| Examples | palantir/docs/apollo/cel-policies/examples.md | https://www.palantir.com/docs/apollo/cel-policies/examples/ |
+| Change type API reference | palantir/docs/apollo/cel-policies/input-types.md | https://www.palantir.com/docs/apollo/cel-policies/input-types/ |
+| Overview | palantir/docs/apollo/cel-policies/overview.md | https://www.palantir.com/docs/apollo/cel-policies/overview/ |
+
+#### apollo/core (23/23 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Apollo Agents | palantir/docs/apollo/core/agents.md | https://www.palantir.com/docs/apollo/core/agents/ |
+| Authentication | palantir/docs/apollo/core/authentication.md | https://www.palantir.com/docs/apollo/core/authentication/ |
+| Authorization | palantir/docs/apollo/core/authorization.md | https://www.palantir.com/docs/apollo/core/authorization/ |
+| Publish to Apollo from CI | palantir/docs/apollo/core/ci-publish-setup.md | https://www.palantir.com/docs/apollo/core/ci-publish-setup/ |
+| Connect a Spoke Environment | palantir/docs/apollo/core/connect-spoke.md | https://www.palantir.com/docs/apollo/core/connect-spoke/ |
+| Entities | palantir/docs/apollo/core/entities.md | https://www.palantir.com/docs/apollo/core/entities/ |
+| Environments | palantir/docs/apollo/core/environments.md | https://www.palantir.com/docs/apollo/core/environments/ |
+| Helm rollout strategies and timeouts | palantir/docs/apollo/core/helm-rollouts.md | https://www.palantir.com/docs/apollo/core/helm-rollouts/ |
 | How Apollo works | palantir/docs/apollo/core/how-apollo-works.md | https://www.palantir.com/docs/apollo/core/how-apollo-works/ |
-| Introduction | not copied | https://www.palantir.com/docs/apollo/core/introduction/ |
-| Liveness and Readiness | not copied | https://www.palantir.com/docs/apollo/core/liveness-and-readiness/ |
-| Modules | not copied | https://www.palantir.com/docs/apollo/core/modules/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/core/overview/ |
+| Introduction | palantir/docs/apollo/core/introduction.md | https://www.palantir.com/docs/apollo/core/introduction/ |
+| Liveness and Readiness | palantir/docs/apollo/core/liveness-and-readiness.md | https://www.palantir.com/docs/apollo/core/liveness-and-readiness/ |
+| Modules | palantir/docs/apollo/core/modules.md | https://www.palantir.com/docs/apollo/core/modules/ |
+| Overview | palantir/docs/apollo/core/overview.md | https://www.palantir.com/docs/apollo/core/overview/ |
 | Plans and Constraints | palantir/docs/apollo/core/plans-and-constraints.md | https://www.palantir.com/docs/apollo/core/plans-and-constraints/ |
-| Products, Releases, and Versions | not copied | https://www.palantir.com/docs/apollo/core/products-releases-versions/ |
-| Publishing versioned Helm charts | not copied | https://www.palantir.com/docs/apollo/core/publishing-versioned-helm-charts/ |
-| Release Channels | not copied | https://www.palantir.com/docs/apollo/core/release-channels/ |
-| Set up a local Kubernetes cluster | not copied | https://www.palantir.com/docs/apollo/core/set-up-local-kubernetes-cluster/ |
-| Spoke Control Plane | not copied | https://www.palantir.com/docs/apollo/core/spoke-control-plane/ |
-| Supported browsers | not copied | https://www.palantir.com/docs/apollo/core/supported-browsers/ |
-| Teams | not copied | https://www.palantir.com/docs/apollo/core/teams/ |
-| Troubleshooting in Kubernetes clusters | not copied | https://www.palantir.com/docs/apollo/core/troubleshooting-in-cluster/ |
-| What's new | not copied | https://www.palantir.com/docs/apollo/core/whats-new/ |
+| Products, Releases, and Versions | palantir/docs/apollo/core/products-releases-versions.md | https://www.palantir.com/docs/apollo/core/products-releases-versions/ |
+| Publishing versioned Helm charts | palantir/docs/apollo/core/publishing-versioned-helm-charts.md | https://www.palantir.com/docs/apollo/core/publishing-versioned-helm-charts/ |
+| Release Channels | palantir/docs/apollo/core/release-channels.md | https://www.palantir.com/docs/apollo/core/release-channels/ |
+| Set up a local Kubernetes cluster | palantir/docs/apollo/core/set-up-local-kubernetes-cluster.md | https://www.palantir.com/docs/apollo/core/set-up-local-kubernetes-cluster/ |
+| Spoke Control Plane | palantir/docs/apollo/core/spoke-control-plane.md | https://www.palantir.com/docs/apollo/core/spoke-control-plane/ |
+| Supported browsers | palantir/docs/apollo/core/supported-browsers.md | https://www.palantir.com/docs/apollo/core/supported-browsers/ |
+| Teams | palantir/docs/apollo/core/teams.md | https://www.palantir.com/docs/apollo/core/teams/ |
+| Troubleshooting in Kubernetes clusters | palantir/docs/apollo/core/troubleshooting-in-cluster.md | https://www.palantir.com/docs/apollo/core/troubleshooting-in-cluster/ |
+| What's new | palantir/docs/apollo/core/whats-new.md | https://www.palantir.com/docs/apollo/core/whats-new/ |
 
-#### apollo/debugging (0/3 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Just-in-time access | not copied | https://www.palantir.com/docs/apollo/debugging/jit-access/ |
-| Terminal profiles | not copied | https://www.palantir.com/docs/apollo/debugging/terminal-profiles/ |
-| Terminal | not copied | https://www.palantir.com/docs/apollo/debugging/terminal/ |
-
-#### apollo/export-import (0/17 copied)
+#### apollo/debugging (3/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Apollo CLI commands for Bundles | not copied | https://www.palantir.com/docs/apollo/export-import/apollo-cli-for-bundle/ |
-| Bundle chunking | not copied | https://www.palantir.com/docs/apollo/export-import/bundle-chunking/ |
-| Bundle layer deduplication | not copied | https://www.palantir.com/docs/apollo/export-import/bundle-layer-deduplication/ |
-| Bundle preview | not copied | https://www.palantir.com/docs/apollo/export-import/bundle-preview/ |
-| Bundle security | not copied | https://www.palantir.com/docs/apollo/export-import/bundle-security/ |
-| Change requests on Environment import | not copied | https://www.palantir.com/docs/apollo/export-import/change-requests-on-environment-import/ |
-| Checkpoint Bundles | not copied | https://www.palantir.com/docs/apollo/export-import/checkpoint-bundle/ |
-| Create and export a Bundle | not copied | https://www.palantir.com/docs/apollo/export-import/create-export-bundle/ |
-| Create and modify an export pipeline | not copied | https://www.palantir.com/docs/apollo/export-import/create-pipeline/ |
-| Data selection rules | not copied | https://www.palantir.com/docs/apollo/export-import/data-selection-rules/ |
-| Label requirements | not copied | https://www.palantir.com/docs/apollo/export-import/export-label-requirements/ |
-| Exporting Environments | not copied | https://www.palantir.com/docs/apollo/export-import/exporting-environments/ |
-| Guidelines for exporting and importing data | not copied | https://www.palantir.com/docs/apollo/export-import/guidelines-for-export-and-import/ |
-| Import a Bundle | not copied | https://www.palantir.com/docs/apollo/export-import/import-bundle/ |
-| Export and Import | not copied | https://www.palantir.com/docs/apollo/export-import/overview/ |
-| Resource selection | not copied | https://www.palantir.com/docs/apollo/export-import/resource-selection/ |
-| Target Hub versions | not copied | https://www.palantir.com/docs/apollo/export-import/target-hub-versions/ |
+| Just-in-time access | palantir/docs/apollo/debugging/jit-access.md | https://www.palantir.com/docs/apollo/debugging/jit-access/ |
+| Terminal profiles | palantir/docs/apollo/debugging/terminal-profiles.md | https://www.palantir.com/docs/apollo/debugging/terminal-profiles/ |
+| Terminal | palantir/docs/apollo/debugging/terminal.md | https://www.palantir.com/docs/apollo/debugging/terminal/ |
 
-#### apollo/managing-artifact-registries (0/4 copied)
+#### apollo/export-import (17/17 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Assign an Artifact Registry to an Environment | not copied | https://www.palantir.com/docs/apollo/managing-artifact-registries/assign-artifact-registry/ |
-| Create a new Artifact Registry | not copied | https://www.palantir.com/docs/apollo/managing-artifact-registries/create-artifact-registry/ |
-| Mirrored Artifact Registries | not copied | https://www.palantir.com/docs/apollo/managing-artifact-registries/mirrored-artifact-registries/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-artifact-registries/overview/ |
+| Apollo CLI commands for Bundles | palantir/docs/apollo/export-import/apollo-cli-for-bundle.md | https://www.palantir.com/docs/apollo/export-import/apollo-cli-for-bundle/ |
+| Bundle chunking | palantir/docs/apollo/export-import/bundle-chunking.md | https://www.palantir.com/docs/apollo/export-import/bundle-chunking/ |
+| Bundle layer deduplication | palantir/docs/apollo/export-import/bundle-layer-deduplication.md | https://www.palantir.com/docs/apollo/export-import/bundle-layer-deduplication/ |
+| Bundle preview | palantir/docs/apollo/export-import/bundle-preview.md | https://www.palantir.com/docs/apollo/export-import/bundle-preview/ |
+| Bundle security | palantir/docs/apollo/export-import/bundle-security.md | https://www.palantir.com/docs/apollo/export-import/bundle-security/ |
+| Change requests on Environment import | palantir/docs/apollo/export-import/change-requests-on-environment-import.md | https://www.palantir.com/docs/apollo/export-import/change-requests-on-environment-import/ |
+| Checkpoint Bundles | palantir/docs/apollo/export-import/checkpoint-bundle.md | https://www.palantir.com/docs/apollo/export-import/checkpoint-bundle/ |
+| Create and export a Bundle | palantir/docs/apollo/export-import/create-export-bundle.md | https://www.palantir.com/docs/apollo/export-import/create-export-bundle/ |
+| Create and modify an export pipeline | palantir/docs/apollo/export-import/create-pipeline.md | https://www.palantir.com/docs/apollo/export-import/create-pipeline/ |
+| Data selection rules | palantir/docs/apollo/export-import/data-selection-rules.md | https://www.palantir.com/docs/apollo/export-import/data-selection-rules/ |
+| Label requirements | palantir/docs/apollo/export-import/export-label-requirements.md | https://www.palantir.com/docs/apollo/export-import/export-label-requirements/ |
+| Exporting Environments | palantir/docs/apollo/export-import/exporting-environments.md | https://www.palantir.com/docs/apollo/export-import/exporting-environments/ |
+| Guidelines for exporting and importing data | palantir/docs/apollo/export-import/guidelines-for-export-and-import.md | https://www.palantir.com/docs/apollo/export-import/guidelines-for-export-and-import/ |
+| Import a Bundle | palantir/docs/apollo/export-import/import-bundle.md | https://www.palantir.com/docs/apollo/export-import/import-bundle/ |
+| Export and Import | palantir/docs/apollo/export-import/overview.md | https://www.palantir.com/docs/apollo/export-import/overview/ |
+| Resource selection | palantir/docs/apollo/export-import/resource-selection.md | https://www.palantir.com/docs/apollo/export-import/resource-selection/ |
+| Target Hub versions | palantir/docs/apollo/export-import/target-hub-versions.md | https://www.palantir.com/docs/apollo/export-import/target-hub-versions/ |
 
-#### apollo/managing-changes (0/4 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Change Requests | not copied | https://www.palantir.com/docs/apollo/managing-changes/change-requests/ |
-| Change Types | not copied | https://www.palantir.com/docs/apollo/managing-changes/change-types/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-changes/overview/ |
-| Required Approvers | not copied | https://www.palantir.com/docs/apollo/managing-changes/required-approvers/ |
-
-#### apollo/managing-entities (0/8 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Adding and Managing Entities | not copied | https://www.palantir.com/docs/apollo/managing-entities/add-and-edit-entities/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-entities/overview/ |
-| Prevent Product Release upgrades for an Entity | not copied | https://www.palantir.com/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity/ |
-| Reporting Entities | not copied | https://www.palantir.com/docs/apollo/managing-entities/report-entities/ |
-| Setting config overrides | not copied | https://www.palantir.com/docs/apollo/managing-entities/set-config-overrides/ |
-| Stopping and Starting Entities | not copied | https://www.palantir.com/docs/apollo/managing-entities/stopping-and-starting-entities/ |
-| Uninstalling and unmanaging Entities | not copied | https://www.palantir.com/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities/ |
-| Issuing commands | not copied | https://www.palantir.com/docs/apollo/managing-entities/user-issued-commands/ |
-
-#### apollo/managing-environments (0/13 copied)
+#### apollo/managing-artifact-registries (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Best practices for deploying software to new Environments | not copied | https://www.palantir.com/docs/apollo/managing-environments/best-practices/ |
-| Create and connect a new Apollo Environment | not copied | https://www.palantir.com/docs/apollo/managing-environments/connect-new-environment/ |
-| Create maintenance window overrides | not copied | https://www.palantir.com/docs/apollo/managing-environments/create-maintenance-window-overrides/ |
-| Deleting an Environment | not copied | https://www.palantir.com/docs/apollo/managing-environments/delete-environment/ |
-| Detached mode | not copied | https://www.palantir.com/docs/apollo/managing-environments/detached-mode/ |
-| Editing Environment management settings | not copied | https://www.palantir.com/docs/apollo/managing-environments/editing-environment-management-settings/ |
-| Environment Config | not copied | https://www.palantir.com/docs/apollo/managing-environments/environment-config/ |
-| Configure Environment connection settings | not copied | https://www.palantir.com/docs/apollo/managing-environments/environment-connection-settings/ |
-| Configure Environment edit source | not copied | https://www.palantir.com/docs/apollo/managing-environments/environment-edit-source/ |
-| Configure Environment settings | not copied | https://www.palantir.com/docs/apollo/managing-environments/environment-settings/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-environments/overview/ |
-| Spoke Environment prerequisites | not copied | https://www.palantir.com/docs/apollo/managing-environments/spoke-environment-prerequisites/ |
-| Suppression windows and canceling Plans | not copied | https://www.palantir.com/docs/apollo/managing-environments/suppression-windows-and-cancelling-plans/ |
+| Assign an Artifact Registry to an Environment | palantir/docs/apollo/managing-artifact-registries/assign-artifact-registry.md | https://www.palantir.com/docs/apollo/managing-artifact-registries/assign-artifact-registry/ |
+| Create a new Artifact Registry | palantir/docs/apollo/managing-artifact-registries/create-artifact-registry.md | https://www.palantir.com/docs/apollo/managing-artifact-registries/create-artifact-registry/ |
+| Mirrored Artifact Registries | palantir/docs/apollo/managing-artifact-registries/mirrored-artifact-registries.md | https://www.palantir.com/docs/apollo/managing-artifact-registries/mirrored-artifact-registries/ |
+| Overview | palantir/docs/apollo/managing-artifact-registries/overview.md | https://www.palantir.com/docs/apollo/managing-artifact-registries/overview/ |
 
-#### apollo/managing-k8s-namespaces (0/3 copied)
+#### apollo/managing-changes (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create and delete a Kubernetes namespace | not copied | https://www.palantir.com/docs/apollo/managing-k8s-namespaces/create-delete-k8s-namespace/ |
-| Install an Entity in a Kubernetes namespace | not copied | https://www.palantir.com/docs/apollo/managing-k8s-namespaces/install-entity-in-k8s-namespace/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-k8s-namespaces/overview/ |
+| Change Requests | palantir/docs/apollo/managing-changes/change-requests.md | https://www.palantir.com/docs/apollo/managing-changes/change-requests/ |
+| Change Types | palantir/docs/apollo/managing-changes/change-types.md | https://www.palantir.com/docs/apollo/managing-changes/change-types/ |
+| Overview | palantir/docs/apollo/managing-changes/overview.md | https://www.palantir.com/docs/apollo/managing-changes/overview/ |
+| Required Approvers | palantir/docs/apollo/managing-changes/required-approvers.md | https://www.palantir.com/docs/apollo/managing-changes/required-approvers/ |
 
-#### apollo/managing-labels (0/6 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Create labels | not copied | https://www.palantir.com/docs/apollo/managing-labels/create-labels/ |
-| Entity labels | not copied | https://www.palantir.com/docs/apollo/managing-labels/entity-labels/ |
-| Environment labels | not copied | https://www.palantir.com/docs/apollo/managing-labels/environment-labels/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-labels/overview/ |
-| Product Release labels | not copied | https://www.palantir.com/docs/apollo/managing-labels/product-release-labels/ |
-| Team labels | not copied | https://www.palantir.com/docs/apollo/managing-labels/team-labels/ |
-
-#### apollo/managing-modules (0/6 copied)
+#### apollo/managing-entities (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Composite Modules | not copied | https://www.palantir.com/docs/apollo/managing-modules/composite-modules/ |
-| Create, edit, and delete a Module | not copied | https://www.palantir.com/docs/apollo/managing-modules/create-module/ |
-| Store Module definitions in Git repositories | not copied | https://www.palantir.com/docs/apollo/managing-modules/git-module/ |
-| Install a Module | not copied | https://www.palantir.com/docs/apollo/managing-modules/install-module/ |
-| Overview | not copied | https://www.palantir.com/docs/apollo/managing-modules/overview/ |
-| Update a Module installation | not copied | https://www.palantir.com/docs/apollo/managing-modules/update-module-installation/ |
+| Adding and Managing Entities | palantir/docs/apollo/managing-entities/add-and-edit-entities.md | https://www.palantir.com/docs/apollo/managing-entities/add-and-edit-entities/ |
+| Overview | palantir/docs/apollo/managing-entities/overview.md | https://www.palantir.com/docs/apollo/managing-entities/overview/ |
+| Prevent Product Release upgrades for an Entity | palantir/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity.md | https://www.palantir.com/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity/ |
+| Reporting Entities | palantir/docs/apollo/managing-entities/report-entities.md | https://www.palantir.com/docs/apollo/managing-entities/report-entities/ |
+| Setting config overrides | palantir/docs/apollo/managing-entities/set-config-overrides.md | https://www.palantir.com/docs/apollo/managing-entities/set-config-overrides/ |
+| Stopping and Starting Entities | palantir/docs/apollo/managing-entities/stopping-and-starting-entities.md | https://www.palantir.com/docs/apollo/managing-entities/stopping-and-starting-entities/ |
+| Uninstalling and unmanaging Entities | palantir/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities.md | https://www.palantir.com/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities/ |
+| Issuing commands | palantir/docs/apollo/managing-entities/user-issued-commands.md | https://www.palantir.com/docs/apollo/managing-entities/user-issued-commands/ |
 
-#### apollo/managing-notifications (0/3 copied)
+#### apollo/managing-environments (13/13 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Notifications | not copied | https://www.palantir.com/docs/apollo/managing-notifications/overview/ |
-| Team notifications | not copied | https://www.palantir.com/docs/apollo/managing-notifications/team-notifications/ |
-| User notifications | not copied | https://www.palantir.com/docs/apollo/managing-notifications/user-notifications/ |
+| Best practices for deploying software to new Environments | palantir/docs/apollo/managing-environments/best-practices.md | https://www.palantir.com/docs/apollo/managing-environments/best-practices/ |
+| Create and connect a new Apollo Environment | palantir/docs/apollo/managing-environments/connect-new-environment.md | https://www.palantir.com/docs/apollo/managing-environments/connect-new-environment/ |
+| Create maintenance window overrides | palantir/docs/apollo/managing-environments/create-maintenance-window-overrides.md | https://www.palantir.com/docs/apollo/managing-environments/create-maintenance-window-overrides/ |
+| Deleting an Environment | palantir/docs/apollo/managing-environments/delete-environment.md | https://www.palantir.com/docs/apollo/managing-environments/delete-environment/ |
+| Detached mode | palantir/docs/apollo/managing-environments/detached-mode.md | https://www.palantir.com/docs/apollo/managing-environments/detached-mode/ |
+| Editing Environment management settings | palantir/docs/apollo/managing-environments/editing-environment-management-settings.md | https://www.palantir.com/docs/apollo/managing-environments/editing-environment-management-settings/ |
+| Environment Config | palantir/docs/apollo/managing-environments/environment-config.md | https://www.palantir.com/docs/apollo/managing-environments/environment-config/ |
+| Configure Environment connection settings | palantir/docs/apollo/managing-environments/environment-connection-settings.md | https://www.palantir.com/docs/apollo/managing-environments/environment-connection-settings/ |
+| Configure Environment edit source | palantir/docs/apollo/managing-environments/environment-edit-source.md | https://www.palantir.com/docs/apollo/managing-environments/environment-edit-source/ |
+| Configure Environment settings | palantir/docs/apollo/managing-environments/environment-settings.md | https://www.palantir.com/docs/apollo/managing-environments/environment-settings/ |
+| Overview | palantir/docs/apollo/managing-environments/overview.md | https://www.palantir.com/docs/apollo/managing-environments/overview/ |
+| Spoke Environment prerequisites | palantir/docs/apollo/managing-environments/spoke-environment-prerequisites.md | https://www.palantir.com/docs/apollo/managing-environments/spoke-environment-prerequisites/ |
+| Suppression windows and canceling Plans | palantir/docs/apollo/managing-environments/suppression-windows-and-cancelling-plans.md | https://www.palantir.com/docs/apollo/managing-environments/suppression-windows-and-cancelling-plans/ |
+
+#### apollo/managing-k8s-namespaces (3/3 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create and delete a Kubernetes namespace | palantir/docs/apollo/managing-k8s-namespaces/create-delete-k8s-namespace.md | https://www.palantir.com/docs/apollo/managing-k8s-namespaces/create-delete-k8s-namespace/ |
+| Install an Entity in a Kubernetes namespace | palantir/docs/apollo/managing-k8s-namespaces/install-entity-in-k8s-namespace.md | https://www.palantir.com/docs/apollo/managing-k8s-namespaces/install-entity-in-k8s-namespace/ |
+| Overview | palantir/docs/apollo/managing-k8s-namespaces/overview.md | https://www.palantir.com/docs/apollo/managing-k8s-namespaces/overview/ |
+
+#### apollo/managing-labels (6/6 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create labels | palantir/docs/apollo/managing-labels/create-labels.md | https://www.palantir.com/docs/apollo/managing-labels/create-labels/ |
+| Entity labels | palantir/docs/apollo/managing-labels/entity-labels.md | https://www.palantir.com/docs/apollo/managing-labels/entity-labels/ |
+| Environment labels | palantir/docs/apollo/managing-labels/environment-labels.md | https://www.palantir.com/docs/apollo/managing-labels/environment-labels/ |
+| Overview | palantir/docs/apollo/managing-labels/overview.md | https://www.palantir.com/docs/apollo/managing-labels/overview/ |
+| Product Release labels | palantir/docs/apollo/managing-labels/product-release-labels.md | https://www.palantir.com/docs/apollo/managing-labels/product-release-labels/ |
+| Team labels | palantir/docs/apollo/managing-labels/team-labels.md | https://www.palantir.com/docs/apollo/managing-labels/team-labels/ |
+
+#### apollo/managing-modules (6/6 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Composite Modules | palantir/docs/apollo/managing-modules/composite-modules.md | https://www.palantir.com/docs/apollo/managing-modules/composite-modules/ |
+| Create, edit, and delete a Module | palantir/docs/apollo/managing-modules/create-module.md | https://www.palantir.com/docs/apollo/managing-modules/create-module/ |
+| Store Module definitions in Git repositories | palantir/docs/apollo/managing-modules/git-module.md | https://www.palantir.com/docs/apollo/managing-modules/git-module/ |
+| Install a Module | palantir/docs/apollo/managing-modules/install-module.md | https://www.palantir.com/docs/apollo/managing-modules/install-module/ |
+| Overview | palantir/docs/apollo/managing-modules/overview.md | https://www.palantir.com/docs/apollo/managing-modules/overview/ |
+| Update a Module installation | palantir/docs/apollo/managing-modules/update-module-installation.md | https://www.palantir.com/docs/apollo/managing-modules/update-module-installation/ |
+
+#### apollo/managing-notifications (3/3 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Notifications | palantir/docs/apollo/managing-notifications/overview.md | https://www.palantir.com/docs/apollo/managing-notifications/overview/ |
+| Team notifications | palantir/docs/apollo/managing-notifications/team-notifications.md | https://www.palantir.com/docs/apollo/managing-notifications/team-notifications/ |
+| User notifications | palantir/docs/apollo/managing-notifications/user-notifications.md | https://www.palantir.com/docs/apollo/managing-notifications/user-notifications/ |
 
 #### apollo/managing-products (0/8 copied)
 
