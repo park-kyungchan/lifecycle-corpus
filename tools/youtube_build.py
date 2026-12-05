@@ -177,6 +177,17 @@ def render_readme(kept, infos, counts):
     return "\n".join(lines) + "\n"
 
 
+KEEP = ("_type", "id", "title", "channel", "upload_date", "duration", "epoch", "_version", "was_live", "live_status")
+
+
+def slim(info):
+    """Only the fields the build reads; a yt-dlp info.json can hold 10 MB of formats."""
+    out = {k: info[k] for k in KEEP if k in info}
+    for k in ("subtitles", "automatic_captions"):
+        out[k] = {lang: True for lang in (info.get(k) or {}) if lang == "en" or lang.startswith("en-")}
+    return out
+
+
 def load(dirs):
     """Metadata by id (the fullest) and caption files by id and language (the later dir wins)."""
     infos, rank, tracks = {}, {}, {}
@@ -189,6 +200,7 @@ def load(dirs):
                 continue
             if not isinstance(info, dict) or info.get("_type", "video") != "video":
                 continue
+            info = slim(info)
             vid = info.get("id")
             if not isinstance(vid, str) or not cy.ID.match(vid):
                 continue

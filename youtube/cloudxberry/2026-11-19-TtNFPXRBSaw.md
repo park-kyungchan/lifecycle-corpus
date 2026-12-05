@@ -1,0 +1,79 @@
+---
+title: "Why AI Infrastructure Is Being Rewritten in Rust (Explained Clearly)"
+channel: "Cloud X Berry"
+video_id: "TtNFPXRBSaw"
+url: "https://www.youtube.com/watch?v=TtNFPXRBSaw"
+upload_date: "2026-11-19"
+duration: "16:33"
+captions: "youtube-automatic"
+track: "en-orig"
+fetched: "2026-12-05 (yt-dlp 2026.11.23)"
+text: "original captions, converted from WebVTT; not edited"
+---
+# Why AI Infrastructure Is Being Rewritten in Rust (Explained Clearly)
+
+[00:00] An AI application may be written in Python, but the work around the model can involve thousands of simultaneous requests, huge amounts of text, background workers, tool calls, and isolated code execution. At that scale, the software that supports the model matters almost as much as the model itself. That's one reason Rust keeps appearing in conversations about AI infrastructure. Some teams are using it for tokenizers, inference engines, agent runtimes, and
+
+[00:30] other performance sensitive systems. Others are rewriting existing tools in Rust and publishing striking performance numbers. But what is Rust actually improving? What parts of the AI stack are being rewritten? And does this mean Python is on its way out? To answer that, we first need to separate the AI model from the infrastructure around it. Before we continue with the video, a quick note. CXB Academy is our learning platform for tech professionals with
+
+[01:00] expert curated ebooks, interview guides, full courses, and practical resources to help you grow your career. If you're preparing for interviews or building your skills, explore CXB Academy using the link in the description or pinned comment. Now, let's get back to it. First, let's separate the model from the system that serves it. When people use an AI assistant, they see a prompt box and a response. Behind that simple interaction, several components may be working together. A tokenizer breaks text into pieces the
+
+[01:32] model can process. An API receives the request. A scheduler decides when and where it should run. The inference engine loads the model and coordinates the computation. Other services may retrieve documents, stream the response, run tools, or create a secure environment where an AI agent can execute code. That surrounding software is part of AI infrastructure. The model itself may perform of numerical operations, often on GPUs.
+
+[02:04] Rust is not automatically making those operations faster. Many of the fastest GPU kernels are written in CUDA or C++ and Python is commonly used to define models and connect tools to those optimized libraries. Rust is gaining ground in a different set of jobs. The systems that move data, manage requests, coordinate concurrent work, and connect the model to the rest of an application. Those jobs can become expensive when every request adds CPU work, memory use,
+
+[02:35] delays, or opportunities for failure. Next, let's see why a language designed for systems work fits these jobs. Rust is a compiled programming language. It turns source code into native machine code and gives developers control over memory and system resources while checking many common memory errors before the program runs. That combination is important. Languages such as C and C++ offer fine-grained control, but incorrect
+
+[03:05] memory handling can cause serious bugs. Many higher-level languages manage memory automatically, which can make development easier while adding runtime costs or less direct control over resource use. Rust takes a different approach through ownership. Each value has a clearly defined owner and the compiler checks how that value is used and when it can be released. The goal is to prevent common problems such as using memory after it has been freed or having multiple threads modify shared data
+
+[03:37] unsafely without requiring a garbage collector. This does not make every Rust program bug-free. A program can still contain logic errors and developers can opt into unsafe operations when necessary. Rust's value is that many classes of memory and thread safety errors are caught during development before they reach production. For AI infrastructure, that can matter because these programs often run for long periods, handle many requests at once, and sit close to sensitive resources
+
+[04:08] such as files, GPUs, networks, and user data. Now, let's look at the first major reason, performance, where overhead adds up. Suppose an AI service receives a large number of requests. Each request needs to be parsed, routed, checked, prepared for the model, and then streamed back to the user. The model's GPU computation may be the biggest part of the total work, but the surrounding steps still consume CPU time and memory. A compiled systems language can help teams reduce
+
+[04:40] that overhead, especially when the software is CPU bound. That can make services more responsive or allow a server to handle more work with the same hardware. But the important phrase is when the software is CPU bound. Rewriting a request router in Rust will not make a GPU matrix multiplication faster if the GPU kernel is already the bottleneck. If most of the time is spent waiting for a remote model provider, changing the language of the API server may have little effect on the customer's
+
+[05:10] weight. That's why serious teams profile their systems before deciding to rewrite anything. They measure where the time and memory actually go, then target the parts where a change can make a difference. A second reason is that AI services need to handle many tasks at once. An AI application may be streaming a response to one customer while another request is waiting for a model, a third is retrieving documents, and an agent is running a tool in a separate process. This is called concurrency, handling
+
+[05:41] multiple operations that overlap in time. Rust provides tools for asynchronous programming and multithreading, and its type system checks certain rules about which data can safely move between threads. That can help teams build services that process many independent tasks without accidentally sharing data in unsafe ways. This doesn't mean Python cannot build concurrent systems. Python has mature tools for networking, asynchronous work, and machine learning. Much of the actual numerical computation
+
+[06:13] in popular Python frameworks runs in optimized native code. Rust can be attractive when the orchestration layer itself is busy, when predictable resource use matters, or when a team wants stronger compile time checks around concurrent code. A third reason is memory use and predictable resource management. A model can require a large amount of memory, but the rest of the system uses memory too. A tokenizer may hold large inputs. A server may keep multiple conversations
+
+[06:44] open. An agent runtime may start many workers. A service that creates unnecessary copies of data can waste memory quickly. Rust allows developers to manage memory without a garbage collector pausing periodically to find unused objects. Instead, the compiler checks ownership rules and the program releases values when their owners are finished with them. This can make memory use more predictable, but Rust does not magically use less memory in every case. The design still matters. A poorly
+
+[07:16] structured Rust program can waste memory just as a program in another language can. The advantage is that teams have more direct control and the compiler can help prevent certain categories of memory bugs. That combination, native performance, concurrency, and controlled memory is particularly useful in infrastructure software that runs continuously and serves a lot of traffic. Let's make this concrete with tokenization. Before a model can process a prompt, the text has to be divided
+
+[07:47] into tokens. If an application handles many long prompts, tokenization can become a significant amount of CPU work. Hugging Faces Tokenizers library is a useful example of Rust working underneath a Python facing AI tool. The core tokenizer implementation is written in Rust, while developers can use it from Python and other environments. That arrangement matters because teams do not have to choose between the language used for the fast, lower-level work and the language used
+
+[08:18] by researchers and application developers. A Python program can call into a Rust implementation where performance matters, then continue using Python for the rest of the workflow. This is a common pattern in AI systems. Use the right language for each layer and connect them through well-defined interfaces. From text processing, let's move to running models. Rust is also being used to build machine learning libraries and inference engines. Hugging Face's Candle is a machine learning framework written
+
+[08:48] in Rust. It can load and run supported models, and it has paths for working with hardware such as CPUs, NVIDIA GPUs, and Apple's Metal platform. Sonus is Tracked is another example, a Rust neural network inference engine designed to load and execute supported model formats across different hardware targets. Projects like these show that Rust is being used beyond web servers and command line tools. It can be part of the software that actually runs a model. At the same time, these projects
+
+[09:20] exist alongside mature systems built around Python, C++, CUDA, and other technologies. They are examples of options in the ecosystem, not proof that every production model is moving to Rust. The same ideas apply to agents and the software around them. AI agents add another kind of infrastructure work. An agent may send requests to a model, stream responses, call external tools, start sub processes, coordinate other agents, and keep track of a long-running
+
+[09:51] session. The agent's job is not just to generate text. It also has to manage state, respond to failures, route messages, and keep sessions isolated. If the agent runs continuously or handles many sessions, startup time and memory use can affect the user experience and the cost of the service. This is where a recent rewrite became widely discussed. Prime Intellect reported that it rewrote its prime agent coding and research tool from TypeScript to Rust. The company
+
+[10:21] described the Rust version as faster and more resource efficient in its own benchmark setup with improvements to startup responsiveness and memory use. The detail behind the headline matters. Prime agent is an agent runtime and developer tool. The rewrite did not mean that the company rewrote the underlying language models or all GPU inference in Rust. The company's benchmarks measure its own workloads and environment, so the numbers should not be treated as universal results for every TypeScript
+
+[10:52] or Rust application. The project is interesting for another reason. Prime Intellect said it used a large group of AI agents to help carry out the rewrite. It also described parity checks, benchmarks, internal use, bug fixes, and human direction as part of getting the result ready for release. That is a much more useful lesson than AI rewrites everything in Rust overnight. AI can help generate and migrate code while tests, benchmarks, review, and
+
+[11:23] production feedback help establish whether the new system actually works. Security is another part of the case for Rust. AI infrastructure often runs code or processes on behalf of users. An AI coding agent, for example, may need a temporary workspace where it can inspect files, run tests, or execute generated code. That workspace must be isolated. If a bug allows one session to access another user's files, the consequences can be serious.
+
+[11:54] Rust is used in systems where memory safety and isolation matter. AWS's Firecracker, for example, is a Rust-based virtual machine monitor used as part of the infrastructure behind AWS Lambda. Firecracker is not an AI model or an AI framework, but isolated compute environments like this are relevant to systems that need to run user code or agent tasks safely. Rust can reduce certain memory safety risks in the software that manages these environments.
+
+[12:25] It does not replace security design, access controls, operating system isolation, or careful review. It gives teams a language-level tool that can help prevent some bugs before the software runs. So why rewrite an existing system instead of starting with Rust? A rewrite is expensive. The team has to reproduce existing behavior, handle old edge cases, migrate users, and keep the new version reliable while development is still underway. The strongest case for a rewrite usually
+
+[12:57] begins with measured pain. Perhaps the existing service is using too much memory, the startup time is hurting users, a CPU-heavy part cannot keep up with traffic, or the code has become difficult to change safely. A careful team starts by profiling the existing system. Then it defines what behavior must remain the same and builds tests that compare the old and new versions. It can move one component at a time, run both versions against the same workload,
+
+[13:27] and release the new version gradually. Rust also has a learning curve. Ownership and borrowing can take time to understand. Compile times can affect development speed, and teams may find that a library they depend on is more mature in Python or C++. There can be extra work when connecting to GPU libraries or integrating Rust into an existing codebase. So the decision is not simply Rust is faster. The team has to weigh the cost of changing the system against the
+
+[13:57] performance, safety, and maintenance benefits it expects. And this brings us to the question everyone asks. Is Rust replacing Python? Python remains central to AI. It is widely used for research, experimentation, model training, data and application development. Its ecosystem makes it easy to test an idea and connect machine learning libraries. Even when developers write Python, the heavy numerical work often runs in
+
+[14:28] optimized libraries written in C++, CUDA, or other native technologies. Python can provide the convenient interface while lower-level components handle the computation. Rust is growing in the systems around that work. Tokenization, inference engines, request handling, agent runtimes, data processing, and secure execution environments. Some teams may rewrite a whole application when the evidence supports it. Others may replace one bottleneck or add
+
+[14:58] a Rust component behind a Python API. A modern AI system can therefore use Python, Rust, C++, CUDA, and other languages together. That is not a failure to choose one language. It is a practical way to use each technology where it fits. So, to summarize, AI workloads are becoming larger, more concurrent, and more operationally demanding. Teams are looking for software that can use hardware efficiently, manage resources carefully, handle many tasks
+
+[15:29] at once, and stay dependable over long periods. Rust offers a compelling combination for some of those jobs. Native performance, control over memory, compile-time checks, and tools for safe concurrency. Projects such as Hugging Face Tokenizers, Candle, Tract, Firecracker, and Prime Agent show different ways those strengths can be applied. But Rust is not a universal performance switch, and every rewrite needs evidence. The model, GPU kernels, network, data
+
+[16:01] pipeline, and application code all contribute to the final experience. If the wrong layer is rewritten, the team may spend months changing languages without improving the actual bottleneck. The strongest approach is to measure first, choose a well-defined component, preserve behavior with tests, and compare the new system under realistic workloads. Rust is gaining attention because it can help build important parts of AI systems more efficiently and safely, not because every part of AI has to be rewritten in
+
+[16:32] Rust.

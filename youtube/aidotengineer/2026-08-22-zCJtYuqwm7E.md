@@ -1,0 +1,99 @@
+---
+title: "Coding Agents Don't Scale Themselves. Neither Do Your Teams. — Patrick Debois, Tessl"
+channel: "AI Engineer"
+video_id: "zCJtYuqwm7E"
+url: "https://www.youtube.com/watch?v=zCJtYuqwm7E"
+upload_date: "2026-08-22"
+duration: "22:05"
+captions: "youtube-automatic"
+track: "en-orig"
+fetched: "2026-12-05 (yt-dlp 2026.11.23)"
+text: "original captions, converted from WebVTT; not edited"
+---
+# Coding Agents Don't Scale Themselves. Neither Do Your Teams. — Patrick Debois, Tessl
+
+[00:01] [music] Well, welcome. Um, last day. I guess that's what happens. Um, I'm going to talk to you maybe not on the technical side, but more on the organizational side. So, if you're here for any technology, you can still leave if you want to.
+
+[00:31] So in 2009, um, a lot of people were telling me the idea of continuous delivery was crazy. And I feel we're in kind of the same era or kind of the same thing right now with a dark factory. It will not work here. That's what I keep hearing over and over again. U, but what they're actually signaling to me, we're not ready yet. So it's not the technology that can't make it work. It's not something they want be able to do eventually, but they're just not set up
+
+[01:02] for this. And there's been a lot of conference talks here about optimizing the agents with loops and harnesses and all those pieces. And I think that's great, but eventually we'll get there, right? It's not that this is the rocket science. And yes, we'll have to assemble this in a good way, but one day this will kind of become commodity somewhere. maybe even going into one of the you know frontier labs that just offers this as a service and will kind of make this work. Uh and
+
+[01:33] that's not going to be the differentiator um for your organization. So I'm starting from there up assume we're heading towards a dark factory some kind of form of autonomous working within an organization. Um what I've seen for the people adopting this within our organization including here uh where I work at TESL it changes dynamic of the way you collaborate around this and for those familiar there's like Conway's law like
+
+[02:04] you know the way you organize yourselves and the tools there is a relationship on how they interact and kind of work together on this but today I'm not talking about like how you become better with your agent but it is about how will will change your team dynamics, your platform and your organization. So that's what I'll take you through enabling the team. I assume most of you somewhere work in a team and that you're not somewhere a solopreneur [music] working. So it kind of works different
+
+[02:35] than just you with your claude code and a team working together around that with claude or any of the coding agents there as well. The narrative that I heard a lot is well the developer eventually becomes more of a conductor and an orchestrator of agents and I think that's fair that's been an evolution that we're on on the path we're more like becoming the managers of the agent and kind of dealing with the agents.
+
+[03:06] Now what I've seen is that if eventually a lot of developers told me we didn't sign up for this, we didn't sign up for better prompting, writing better specs, we're engineers, we're technical and that creates friction like is this the role that we really want to do. There was a thing that came around which maybe is more context engineering that put a first step around like hey it's not just a prompt. We'll test the prompt. we'll kind of evaluate the
+
+[03:36] prompt. We'll kind of distribute the prompt and kind of optimize the prompt. So yes, there's a little bit of engineering, but still a lot of developers kind of felt empty just working kind of with a prompt and a specification as such. What I've seen is that when we started introducing harness and loops and eventually more autonomous work within the whole organization, a new technical path opened. All of a sudden, we were helping the agent with tooling, building tooling for
+
+[04:07] the agent, and that kind of reignited some of the developers who kind of felt that it wasn't for them. Now all of a sudden they were like, "Yes, we can do this. We have that knowledge. We're like somehow helping this even with a kind of programmatic way." So I think that's interesting that the identity where we say abstraction abstraction abstraction technically all of a sudden the craft created some new location for more engineering stuff to go to. Now
+
+[04:39] when I get the question can we please help people and they're skeptical people what do I do and I also say that these are really great people to engage in creating better context for the agent because you tell them please improve please put all your knowledge to improve the result of the agent and the same with the harness. So if you have those kind of more resistant people that like complained maybe about the quality that things were produced by just a vanilla
+
+[05:11] kind of coding agent use almost that anger use kind of that skepticism to kind of make it better. And the big mentality shift, if I would advise a a company right now for their developers, is kind of stop fixing the code that the agent kind of produced, but improve the system. I'm I not the only one saying this in this event, but kind of that is the difference like you
+
+[05:42] kind of improve the system. And I think it was Swix uh a couple of years who said it like stop building the thing but build the thing that builds the thing right so we going on that abstraction whether that is with context with harness with loops and that is kind of the change that a lot of people who are still very tightly in the loop autocomp completion prompting that they kind of need to think about elevating this to the system thinking so what we're really trying to do is
+
+[06:13] minimize the human touches but still with good engineering practices and some of the narrative that comes up more often in the beginning we're like oh great vibe coding a prompt and it gives a result and we can keep going where we now see well we're kind of instructing it through prompts but we're also instructing this like please do it with tests please update the documentation please do this all the things that we're saying to good engineers ers were now asking the agents
+
+[06:44] to do. So if you still have people who kind of yoloing their way into this, I think you should tell them no, stop doing this. Like engineering practices still matter for you to maintain the system and also for the agent to keep getting better at this. What I started seeing in some of the more advanced kind of teams is that their rituals of hey we're doing a planning and we're doing a retro in a team that they weren't about like hey we
+
+[07:17] had issues with the code but we're seeing we had issues with the system. So on the retro part is like hey the agent went over and over hit this problem. Can we fix the system? That's something you learn in the retro. And on the planning side, what I started seeing is that things who were uh that were sufficiently scoped enough were easy to pick up by agents because they were well defined and what still
+
+[07:47] was left for the humans were the things that weren't scoped out well. So there were like a split in the planning where you said these things can straight go into agents well defined and the harness is getting better and this is conversational things that we need to decide as a team and what I find important is you there's a certain kind of cycle that developers go to yes they learn first about prompting they get better specs context harness
+
+[08:17] loop also the industry is learning like that But there is the lead of the team can say well stop prompting make the context reusable. Now we got that now we jump to the next. So part of the team lead is putting that pace at almost that constraint and that directive in the team where it is doesn't work where you just say go figure it out and do something on your own. And one of the impacts of that is that
+
+[08:49] if you start producing as a team more the people downstream GTM people like that they have a hard time keeping up even users have a hard time keeping up. So you need to help them also with automation. So your harness doesn't stop at your coding it also is extended to those people as well. And the same thing with kind of requiring uh like gathering requirements. the input might not come fast enough for your team. So that's another kind of piece that you need to tap into that workflow
+
+[09:20] as well. There's a lot of metrics that people are saying like hey is your like tokens spent and all that stuff. I started to believe in these two metrics to kind of see on how to be more productive. One is you start measuring how many human touches you still do to have the agent do the right thing. That's supposed to go down the better your harness is, the better your context is,
+
+[09:50] the better your guidelines are. And on the other hand, if you're going from solo to shared system, that becomes a multiplier. You fix something once, everybody gets the benefit. This is not the multiplier from the one person becoming the 10x person, but the one change that optimize the agents has an impact on all the people. So that is kind of the pot that we're on. So you can start that in a team
+
+[10:21] working together within your repo, sharing the context, working on harness, but what you basically want to do is you want to scale this out. So you come into the realm of the platform people, right? because they're the typical shared organization working on this. Now, the platform people, they might not be paying close attention because they're like infrastructure and cloud and working on MCP gateway and stuff like that, but there's new things like bubbling up there. They need to think about like maybe skill registries or
+
+[10:53] eval systems for a context and guard rails specifically for coding agents and identities and stuff. So they need maybe a little bit of a hand kind of growing to that role and that kind of central role it's hard. You need an owner to drive that program. But is it the platform team? Is it developer experience team? They don't typically own any of those pieces of the infrastructure and the other people don't really do the
+
+[11:23] development. So there's somewhere a blend, but you need to kind of make sure that there's an owner driving this centralized piece and not just within your team because you want to have paved roads. And that's how I see it. Reusable context across teams. Why we all inventing how we do the authentication system, right? This is a shared component. Let's put it in the registry. Why are you building all your harnesses? Well, if we're all using the same llinters and the same security tools,
+
+[11:54] that's a reusable component. So, I think that will centralize similar to the pave path for cloud into that platform registry of reuse. But if everybody can put stuff like on the internet in a repo, it becomes a sprawl and it becomes a thing like well he has a skill, he's maintaining it. that person is also has a similar skill and forked it now what I do like which
+
+[12:24] one do I pick so there is a kind of thing that you say there's an owner for this area and they also care about making it testable they make sure that it's modeler that other people can extend kind of the context for example or the harness that it's security scanned so you build kind of a more centralized and the fact that it's secured and kind of maintained as something instead of just something I share around in my organization. Now that consensus is hard. I'm not
+
+[12:55] saying this is tap versus spaces, but at times it feels like that if you have two developer teams having to have consensus on how the way they work. That requires a lot of communication and brokerage. So you probably don't end up with one thing but a catalog of three, four paved roads where they can pick off and they can still do their own but that's on their own budget. Right. The centralized pieces will be maintained and that is supposed to be the easy way of adoption to go there.
+
+[13:26] Now if they do this blindly, we also want to make sure that they know what is costs because if they visualize the cost, they might be eager to do some optimization in there, right? And that kind of is part of the platform team is making that visible. How much is this spending? How much is that kind of helping? If I can reduce the number of iterations the agent has to run through that is an optimization that I can run but if I don't visualize that and I just see the end result then we don't know right so
+
+[13:58] that is part of the platform team helping people and so what I'm arguing is that we should somewhere move from the solo developer to the team shared kind of context and pieces to a multiplayer system in the organization and I think that's where the multiplication effect will happen right because you have this flywheel of improvements to go uh into multiple directions. Now one layer higher the VP engineering
+
+[14:29] says how do I enable the organization right and that is that I you know I can predict the story in your organization a hackathon a lunch and learn let's share the successes have a shared slack channel have a champions program that's all generic transformation it could have been agile that transformed like that it could have been devops it doesn't matter and on the other side we know that the strategy of just you know give licensing and educate people do something let a thousand flowers bloom it doesn't work
+
+[15:01] so what I'm advocating is that the kind of on the organizational is that you give the team leads and the platform that mandate to start doing that work and it's not a solo developer piece now finding people that help you externally is a mess yes we have all the titles the new job titles AI product engineer for a deployed engineer you know there was a whole talk on this agentic engineer AI engineer it doesn't mean anything you
+
+[15:32] cannot judge whether what kind of the maturity of this because nobody's really that mature but it's a signal when you put a job posting out there that people might with the new intention will be be looking there but it's not a validation of the skills as such right so that is challenging for people um kind hiring people. Now they come to the interview and I heard stories about uh people using AI
+
+[16:03] to like uh in their ears be response to the interview person and stuff like that. I think what what I hear from most companies is they say first step is we give them an exercise and we want them to really go nuts on AI to solve this. you know, if they have help from AI, that's all good. That shows you kind of like how much they can kind of leverage the eye to do this. Now, after they pass this, you do a walk
+
+[16:34] through and you actually say, "Please explain me what happened. Why is this a good idea?" That's where you are testing the taste and the engineering skills on why they doing this. First party AI, then engineering. And the third thing is how do you collaborate? Are you willing to share? Are you open or are you a solo player? That's another signal that you tap into. Right? But that fits into that whole thing of like making it sharable, making it reusable, making it engineering grade within an
+
+[17:04] organization. Those are the people that you look for. Not people who've studied ML or AI, not people who are like experts per se at the coding. There's a blend on this. Now, you might not find a person who has all three, which is okay, but at least you know like, hey, they're very savvy on this piece, but then for the other piece, they need mentoring and they need tutoring. But like, don't put all the three pieces into one kind of saying like they're junior or they're senior. They have like different skills on there.
+
+[17:36] Now the VP engineering has to defend this and they would uh have to make the case right. Well, we have x amount of licenses that we sold. We have faster delivery maybe that they can promise but hard to prove. We have quality that improved again hard to say. But similar to what I said with the metrics of how effective are your agents, you can show that how much turns and how much
+
+[18:07] improvement that you're making on that journey and same thing how much there is reuse. So it's an easier way to kind of show metrics than comparing productivity with and without agent coding that help you in kind of those uh discussions as well. And so when people say uh the vendors are charging completely nuts, so we're going to limit the spend. You shouldn't say like let's limit all the spends. Your reflex should be let's
+
+[18:38] optimize the spend and help them kind of reduce that uh in a good way. Whether that's as simple as saying pick the right model, educate them on the model, but also on like giving them better context and harnesses because that will make your cost go down there as well. the debate on smaller and bigger teams. Yes, it's nice to have like one person who can do it all. That's the ultimate dream. They can do everything. Typically, they're paired with a complimentary skill, maybe PM, design,
+
+[19:08] and so on. Okay, then we need a backup if one of them is on holiday. So, that amounts back to three. And then maybe somebody has to care about production and tickets coming in. could be the same people if you're really productive, but yeah, you know, you lose speed of features if you're still doing bugs and that depends a little bit on your quality. And then there's the junior you want to get on the road as well to kind of make sure they're still learning what good looks like in one of those three areas. So I think we're still limited in
+
+[19:40] the way in an organization that we're not going to each team being a solo or one or two. Yes, a lot of experiments, but I think that is the thing now. We keep investing in actually education for that piece as well. So one of the final things is the dark factory with probably a dim factory. You have to see what risk you're willing to take for what features. So not all features will become autonomous. But you can invest more in auditing like provenence like who changed the code verifiers that kind of check whether
+
+[20:12] that code was useful and when it fails you invest in situational awareness as well. So there's a whole spectrum from being a micromanager to being a autonomous approval that everything kind of is correct but you make the decision on what your risk level is. And I think your moat is capturing the knowledge, right? The knowledge you're putting now into skills your in your context and maybe in your harness the way you kind of restrain this your business context. And for me that kind
+
+[20:43] of brings continuous delivery actually to continuous learning. And if you ask the question how fast can we swap in swap out something new that's your reactive mode and if you can improve that ultimately it's not about making the whole system more reliable but can I keep it reliable while changing more of the system. I'm working on a website that kind of where I try to list some of the agent uh enablement patterns that I described. I
+
+[21:13] couldn't list them all within this time. Um, tell me what you're missing. I'm trying to source social kind of stories. So, if you have a story how things are going in your organization, please tell me. And I I'm happy to put on a link in there as well. And if you're interested in kind of the slides, happy to share those. And I think uh if there's one takeaway, it's not the solo player that will win the game. Uh, it's kind of like at the different levels how we improve our organizations. Thank you for very
+
+[21:44] much for listening and uh I hope it was useful. [applause]
