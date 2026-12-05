@@ -63,8 +63,25 @@ Start at palantir/START.md. First every month of changes: the announcements and 
 
 ## Talks by event
 
-### platforms-aip (1 session)
+### sovereignty-bootcamp (4 sessions)
 
+- palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-01-VmU8cfmm7OQ.md · NVIDIA at Palantir Sovereignty Bootcamp | July 2026 · bootcamp-session · 05:00
+- palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-02-aArqZSz6t10.md · McCarthy at Palantir Sovereignty Bootcamp | August 2026 · customer-talk · 09:39
+- palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-03-cirbUPf1UP0.md · Palantir CEO Alex Karp Opening Remarks | Sovereignty Bootcamp 1 · keynote · 07:45
+- palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-04-e4Yf_hRpSO0.md · Palantir Sovereignty Bootcamp | July 2026 · hype-reel · 00:30
+
+No route of role said yet.
+
+### site-global (2 sessions)
+
+- palantir/talks/site-global/site-global-01-1D9vR07vTVI.md · Dynamic 5G Connectivity | DISH + Palantir · keynote · 13:34
+- palantir/talks/site-global/site-global-04-YQpLq_59rCs.md · Palantir CEO Alex Karp Discusses The Technological Republic · hype-reel · 02:54
+
+No route of role said yet.
+
+### platforms-aip (2 sessions)
+
+- palantir/talks/platforms-aip/platforms-aip-01-Xw_Z14oYubc.md · On the Field with Palantir AIP: Football Demo · demo · 06:22
 - palantir/talks/platforms-aip/platforms-aip-02-vSJ5H00V7Es.md · Building with Palantir AIP: the Ontology Software Development Kit · demo · 16:02
 
 No route of role said yet.
@@ -136,38 +153,45 @@ Said, by cell (52 routes): palantir/maps/talks/devcon6.md
 
 Said, by cell (68 routes): palantir/maps/talks/devcon5.md
 
-### devcon4 (7 sessions)
+### devcon4 (9 sessions)
 
+- palantir/talks/devcon4/devcon4-01-2kXn-cUnuSQ.md · Code in Production: Process Orchestration x Eaton | DevCon 4 · code-in-prod · 19:38
 - palantir/talks/devcon4/devcon4-02-3-fIzVDnpvw.md · Code in Production: AI FDE x Lear & Trinity Industries | DevCon 4 · code-in-prod · 18:04
 - palantir/talks/devcon4/devcon4-03-7QzrPRM8Bqw.md · Deep Dive: Optimizing Data Pipelines with Iceberg Tables and Lightweight Compute | DevCon 4 · deep-dive · 21:02
 - palantir/talks/devcon4/devcon4-04-Cgn52Qqgxeg.md · Product Launch: Ontology-backed App Building | DevCon 4 · product-launch · 22:33
 - palantir/talks/devcon4/devcon4-05-Fsv-tyR78bE.md · Deep Dive: Building Partner Portals to Public Dashboards | DevCon 4 · deep-dive · 16:27
 - palantir/talks/devcon4/devcon4-06-QMKRMEuCoaU.md · Product Launch: AIP Agents and Ontology-MCP | DevCon 4 · product-launch · 16:22 (last timestamp of the transcript)
 - palantir/talks/devcon4/devcon4-07-vEU_UgsQZAA.md · Product Launch: Provider API Proxy | DevCon 4 · product-launch · 21:52
+- palantir/talks/devcon4/devcon4-08-vWhCg-X8OLg.md · Deep Dive: Advanced Agent Reasoning with Knowledge Nodes x First Solar | DevCon 4 · deep-dive · 26:25
 - palantir/talks/devcon4/devcon4-09-whRkufag0n8.md · Product Launch: Workflow Builder | DevCon 4 · product-launch · 15:26
 
 No route of role said yet.
 
-### devcon3 (3 sessions)
+### devcon3 (5 sessions)
 
+- palantir/talks/devcon3/devcon3-01-RY_LuXA8q4A.md · Code in Production: Lennar x MCP | DevCon 3 · code-in-prod · 20:48
 - palantir/talks/devcon3/devcon3-02-SDqkGVuL1b8.md · Product Launch: AI FDE | DevCon 3 · product-launch · 16:09 (last timestamp of the transcript)
 - palantir/talks/devcon3/devcon3-03-f0x3m8BMNB0.md · Product Launch: AIP Deployment at Scale | DevCon 3 · product-launch · 18:57
+- palantir/talks/devcon3/devcon3-05-m3G9oKIr6Xs.md · Code in Production: HCA Deploying AI in Healthcare at Scale | DevCon 3 · code-in-prod · 17:33
 - palantir/talks/devcon3/devcon3-06-qpkVrAn8UiY.md · Product Launch: Autopilot | DevCon3 · product-launch · 14:53
 
 No route of role said yet.
 
-### devcon2 (6 sessions)
+### devcon2 (9 sessions)
 
+- palantir/talks/devcon2/devcon2-01-8PhkaELbbyg.md · AIP Logic x AT&T for Automating Operational Support | DevCon 2 · code-in-prod · 29:54
 - palantir/talks/devcon2/devcon2-02-TySnDdKz-DY.md · Product Launch: Ontology-Driven Agents | DevCon 2 · product-launch · 23:09
 - palantir/talks/devcon2/devcon2-03-V8z6G-X486I.md · Product Launch: Eval-Driven Automation in AIP | DevCon 2 · product-launch · 18:32
+- palantir/talks/devcon2/devcon2-04-VUH9BkAFRkw.md · xAI x TWG for Model Tuning Infrastructure | DevCon 2 · customer-talk · 14:17
 - palantir/talks/devcon2/devcon2-05-doTgOJ4yDNc.md · Product Launch: DevOps for AI Products | DevCon 2 · product-launch · 22:50
 - palantir/talks/devcon2/devcon2-06-io_RUmK-bv4.md · Product Launch: Media, Real-Time Updates, and Expressive Compute in OSDK | DevCon 2 · product-launch · 10:14
 - palantir/talks/devcon2/devcon2-07-jcspHs5etT4.md · ElevenLabs: Ontology-Driven Voice Agents | DevCon 2 · code-in-prod · 29:13
 - palantir/talks/devcon2/devcon2-08-miQx0k4cHPY.md · Product Launch: Edge Embedded Ontology | DevCon 2 · product-launch · 18:02
+- palantir/talks/devcon2/devcon2-09-tbvEftV0YN0.md · AIP Agents x HelmGuard AI: Function-Backed Agent Context | DevCon 2 · customer-talk · 20:05
 
 No route of role said yet.
 
-### devcon-archive (9 sessions)
+### devcon-archive (11 sessions)
 
 - palantir/talks/devcon-archive/devcon-archive-01-3xbLyQfgwJI.md · Product Launch: Build Operational Apps with Your Developer Toolkit of Choice · product-launch · 26:08
 - palantir/talks/devcon-archive/devcon-archive-02-FSeyHgGKfto.md · Deep Dive: Code-Based AI Development with Ontology · deep-dive · 28:44
@@ -175,9 +199,11 @@ No route of role said yet.
 - palantir/talks/devcon-archive/devcon-archive-04-NrDiXtbpzIM.md · DTN: Beyond Building: Accelerating Value Delivery with Foundry · customer-talk · 8:28
 - palantir/talks/devcon-archive/devcon-archive-05-SRkjOxZhXQE.md · Product Launch: Rapid Software Development with OSDK 2.0 · product-launch · 21:29
 - palantir/talks/devcon-archive/devcon-archive-06-XX2hGUP9gds.md · Lennar: Scaling from Pilot to Production with Foundry · customer-talk · 6:01
+- palantir/talks/devcon-archive/devcon-archive-07-g4gmcWNPgVU.md · Ontology SDK x Lennar for Quality Inspection · demo · 21:47
 - palantir/talks/devcon-archive/devcon-archive-08-iM5uSN3vvT8.md · Anduril: Ontology: Launchpad for Operations · customer-talk · 9:47
 - palantir/talks/devcon-archive/devcon-archive-09-m2u6KL2Hz2I.md · Product Launch: Managing Production Applications with Workflow Builder · product-launch · 18:56
 - palantir/talks/devcon-archive/devcon-archive-10-urJn66J-c3w.md · Applied AI: Scaling AI Workflows and Task Execution with AIP · keynote · 7:57
+- palantir/talks/devcon-archive/devcon-archive-11-zSUoC612YQ0.md · Platform APIs x SLB for Digital Sustainability · customer-talk · 30:01
 
 No route of role said yet.
 
@@ -190,10 +216,20 @@ No route of role said yet.
 
 No route of role said yet.
 
-### aipcon8 (4 sessions)
+### aipcon9 (4 sessions)
+
+- palantir/talks/aipcon9/aipcon9-02-3UMNo9py7lc.md · Accelerating American Shipbuilding with ShipOS | U.S. Navy at AIPCon 9 · customer-talk · 07:52
+- palantir/talks/aipcon9/aipcon9-03-bxvf5H1G2f0.md · Rewriting the Migration Path | SAP at AIPCon 9 · customer-talk · 04:14
+- palantir/talks/aipcon9/aipcon9-04-ppTpMoP6_nc.md · End-to-End Intelligence: Transforming Mortgage with AI | Moder at AIPCon 9 · customer-talk · 08:40
+- palantir/talks/aipcon9/aipcon9-05-yrtDgoqWmgM.md · Multi-Domain AI: The Future of Command and Control | CDAO at AIPCon 9 · keynote · 10:25
+
+No route of role said yet.
+
+### aipcon8 (5 sessions)
 
 - palantir/talks/aipcon8/aipcon8-01-3c4ekdck0kg.md · Unleashing Digital Potential with Next-Generation Telecom | Lumen at AIPCon 8 · customer-talk · 14:17
 - palantir/talks/aipcon8/aipcon8-02-DLx3ix6c0Oo.md · Transforming Network Planning for Aviation | American Airlines at AIPCon 8 · customer-talk · 11:16
+- palantir/talks/aipcon8/aipcon8-03-_YpTwi_TtHQ.md · Unfair Advantage | Highlights from AIPCon 8 · hype-reel · 02:14
 - palantir/talks/aipcon8/aipcon8-04-dQ8KeyVmfUM.md · Weeks to Hours: Accelerating Drug Discovery with AIP | Novartis at AIPCon 8 · customer-talk · 12:00
 - palantir/talks/aipcon8/aipcon8-05-sk2peD8SB3s.md · Supporting Flood Recovery in Texas | Texas Department of Public Safety at AIPCon 8 · customer-talk · 12:12
 
@@ -217,21 +253,26 @@ No route of role said yet.
 
 No route of role said yet.
 
-### aipcon5 (3 sessions)
+### aipcon5 (4 sessions)
 
 - palantir/talks/aipcon5/aipcon5-01-2CHsZe-1Hzk.md · Overcoming Challenges Amidst COVID-19 Supply Chain Disruptions | TrinityRail at AIPCon 5 · customer-talk · 11:58
 - palantir/talks/aipcon5/aipcon5-02-8yN-oigA-nc.md · Finding the Why with Palantir | Associated Materials at AIPCon 5 · customer-talk · 8:55
+- palantir/talks/aipcon5/aipcon5-03-XzKnUt6NAbw.md · Accelerating Decision Making | National Geospatial-Intelligence Agency at AIPCon 5 · keynote · 09:27
 - palantir/talks/aipcon5/aipcon5-05-q4bHiM-eePs.md · A Forward-deployed Approach to Clinical Workflows | Tampa General at AIPCon 5 · customer-talk · 12:55
 
 No route of role said yet.
 
-### aipcon11 (12 sessions)
+### aipcon11 (16 sessions)
 
+- palantir/talks/aipcon11/aipcon11-01--DD52e-SsFU.md · Sippin' Sovereignty | Acrisure at AIPCon 11 · interview · 06:28
 - palantir/talks/aipcon11/aipcon11-02-1Zv4yxCUcsM.md · The Operating System for Aviation Safety | FAA at AIPCon 11 · customer-talk · 9:16
+- palantir/talks/aipcon11/aipcon11-03-4j8qdjGd6cA.md · Sippin' Sovereignty | The Elmet Group at AIPCon 11 · interview · 06:43
+- palantir/talks/aipcon11/aipcon11-04-5UD4gvb6mY8.md · Home of the *Free Steak Dinner | AIPCon 11 · hype-reel · 01:19
 - palantir/talks/aipcon11/aipcon11-05-HPUVkVmIitA.md · Connecting the Insurance Industry with Auris AI | Acrisure at AIPCon 11 · customer-talk · 9:06
 - palantir/talks/aipcon11/aipcon11-06-L4cV0iYYMX4.md · Sovereign Mission Autonomy at the Edge | Ondas Sentinel at AIPCon 11 · customer-talk · 8:51
 - palantir/talks/aipcon11/aipcon11-07-MfNBuQzENF8.md · From Customer Intelligence to Business Action | Zeta at AIPCon 11 · customer-talk · 6:24
 - palantir/talks/aipcon11/aipcon11-08-MvYs6UHy5Jg.md · AI Sovereignty at Maverick Speed | L3Harris at AIPCon 11 · customer-talk · 10:23
+- palantir/talks/aipcon11/aipcon11-09-O65qIwMLAqI.md · Sippin' Sovereignty | A Technical Deep-Dive on Sovereign AI · interview · 14:42
 - palantir/talks/aipcon11/aipcon11-10-PeaDoeI4n-8.md · Palantir Sovereign AI For NVIDIA’s Supply Chain | AIPCon 11 · interview · 16:46
 - palantir/talks/aipcon11/aipcon11-11-Qi9PsPw8OXM.md · Connecting Chemistry, Operations and Commercial | Hexion at AIPCon 11 · customer-talk · 7:42
 - palantir/talks/aipcon11/aipcon11-12-dIY9rBWkHHc.md · Palantir CEO Alex Karp Opening Remarks | AIPCon 11 · keynote · 8:49
@@ -239,5 +280,14 @@ No route of role said yet.
 - palantir/talks/aipcon11/aipcon11-14-mRIES5fOFZ8.md · Helping Premium Journalism Find Its Audience | USA TODAY Co. at AIPCon 11 · customer-talk · 10:16
 - palantir/talks/aipcon11/aipcon11-15-r1cnPlc00jQ.md · The Secure Foundation for Sovereign AI | Cisco at AIPCon 11 · keynote · 4:32
 - palantir/talks/aipcon11/aipcon11-16-xZBaOenSZ9I.md · Sovereign AI for the Compute Supply Chain | NVIDIA at AIPCon 11 · customer-talk · 11:41
+
+No route of role said yet.
+
+### aipcon10 (4 sessions)
+
+- palantir/talks/aipcon10/aipcon10-02-P9gQP88eQ-k.md · Deploying 160 Years of Tradecraft to Every Project | McCarthy Building Companies at AIPCon 10 · customer-talk · 09:34
+- palantir/talks/aipcon10/aipcon10-03-oSsEaz36DLU.md · Agentic Supply Chain for Data Center Delivery | Nscale at AIPCon 10 · customer-talk · 09:17
+- palantir/talks/aipcon10/aipcon10-04-sCjcd8t1hio.md · Pioneering AI for Private Equity Fundraising | Kirkland & Ellis at AIPCon 10 · customer-talk · 11:40
+- palantir/talks/aipcon10/aipcon10-05-vnhcPBf9UoY.md · Delivering AI to Every Farmer in America | USDA at AIPCon 10 · customer-talk · 15:55
 
 No route of role said yet.
