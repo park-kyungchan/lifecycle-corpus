@@ -17,23 +17,45 @@ One block a hit, ranked: words found in the title first, then in the heading pat
 of the words in the section, then documentation before writing before talks, then path and line.
 At most PER_FILE hits a file and --max hits (default 20) are shown, and at most 20,480 bytes:
 
-  <path>:<a>-<b> · <class> · <copy date or talk date> · <heading path>
+  <path>:<a>-<b> · <n> lines · <class> · <copy date or talk date> · <heading path>
     <line>: <the matching line>
+      <note>                 (at most NOTES a hit)
 
 <a>-<b> is the enclosing section (the nearest heading above to the line before the next heading),
-at most 40 lines around the match. Exit 0 with hits; 1 without ("no hits for <words>; searched <n>
-files"); 2 on a usage error. Builds no index; Python 3, standard library only.
+at most 40 lines around the match; <n> the number of lines of the file. The notes put the facts of
+the registries next to the hit (specs/palantir.md R54):
+
+  conflict <id>: ...       a record of palantir/index/conflicts.jsonl with a value on the hit's lines
+                           (or, but in an announcements or release-notes copy, on its file): the
+                           fact, the current value and why, and every passage with its date and value
+  announced: <path:a-b> (<date>, newest|oldest) <heading>
+                           the newest and the oldest entry of an announcements or release-notes copy
+                           of the product that links to the hit's page (a documentation hit that is
+                           no such copy), with "+<k> more in <changes maps>"
+  published: <date> ...    for a hit inside an announcements or release-notes copy, its entry's date
+  also known as: <new> (formerly <old>): <path:a-b>
+                           an alias record whose old or new name (of two words or more) is in the
+                           hit's heading path or matching line
+
+Before the hits, a "registry:" block names once the conflicts whose text holds every word and the
+aliases one of whose names holds them (or is in the words). Exit 0 with hits; 1 without ("no hits for
+<words>; searched <n> files"); 2 on a usage error. Builds no index; Python 3, standard library only.
 """
+import datetime
 import json
 import pathlib
+import posixpath
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 P = "palantir/"
 MANIFEST = "palantir/index/manifest.jsonl"
 SOURCES_INDEX = "palantir/index/sources.jsonl"
 ALIASES = "palantir/index/aliases.jsonl"
+CONFLICTS = "palantir/index/conflicts.jsonl"
+CHANGES_MAPS = "palantir/maps/changes/"
 SEARCHED = ("docs", "writing", "talks")
 LIMIT = 20480
 DEFAULT_MAX = 20
@@ -41,6 +63,21 @@ PER_FILE = 3
 WINDOW = 3
 SPAN = 40
 LINE_SHOWN = 300
+NOTES = 4
+CONFLICTS_A_HIT = 2
+REGISTRY_EACH = 3
+TEXT_SHOWN = 160
+MAPS_SHOWN = 3
+PUBLISHED = re.compile(r"Date published:[\s*_]*([0-9]{4}-[0-9]{2}-[0-9]{2})")
+RELEASE_DATE = re.compile(r"- Date: ([A-Z][a-z]+) ([0-9]{1,2}), ([0-9]{4})(?=\s|\||\Z)")
+MONTHS = {name: i for i, name in enumerate(
+    ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+     "November", "December"), 1)}
+LINK = re.compile(r"\]\(\s*<?([^()\s<>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
+CHANGE_COPY = re.compile(r"palantir/docs/[^/]+/(?:announcements|release-notes)/[^/]+\.md\Z")
+MONTH_FILE = re.compile(r"/([0-9]{4}-[0-9]{2})\.md\Z")
+RULE_LINES = ("", "***", "---", "* * *", "___")
 API_BODY = re.compile(r"\n(?:## Content as served|Content as served \([^)\n]*\), as JSON: )")
 HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
@@ -93,14 +130,34 @@ def read_jsonl(path):
     return out
 
 
-def aliases(root):
+def lines_ok(v):
+    return (isinstance(v, list) and len(v) == 2 and all(type(x) is int for x in v) and 1 <= v[0] <= v[1])
+
+
+def alias_records(root):
+    """The records of aliases.jsonl with two names, a path and lines."""
+    return [r for r in read_jsonl(root / ALIASES)
+            if all(isinstance(r.get(k), str) and r[k].split() for k in ("old", "new", "path"))
+            and lines_ok(r.get("lines"))]
+
+
+def conflict_records(root):
+    """The records of conflicts.jsonl with an id, a fact, a current value and values with passages."""
+    out = []
+    for r in read_jsonl(root / CONFLICTS):
+        vals = r.get("values")
+        if (all(isinstance(r.get(k), str) for k in ("id", "fact", "current")) and isinstance(vals, list)
+                and vals and all(isinstance(v, dict) and isinstance(v.get("path"), str)
+                                 and lines_ok(v.get("lines")) for v in vals)):
+            out.append(r)
+    return sorted(out, key=lambda r: r["id"].encode("utf-8"))
+
+
+def aliases(recs):
     """Lower-case name -> the set of lower-case names it stands for (itself included)."""
     groups = {}
-    for rec in read_jsonl(root / ALIASES):
-        names = [rec.get("old"), rec.get("new")]
-        if not all(isinstance(n, str) and n.split() for n in names):
-            continue
-        names = [" ".join(n.lower().split()) for n in names]
+    for rec in recs:
+        names = [" ".join(rec[k].lower().split()) for k in ("old", "new")]
         merged = set(names)
         for n in names:
             merged |= groups.get(n, set())
@@ -256,6 +313,7 @@ def clip(line, m):
 def search_file(root, rel, rec, dates, regs, needles):
     data = (root / rel).read_bytes()
     text = data.decode("utf-8", errors="replace")
+    count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
     low = text.lower()
     if not all(any(n in low for n in ns) for ns in needles):
         return []
@@ -285,7 +343,8 @@ def search_file(root, rel, rec, dates, regs, needles):
         occ = sum(len(r.findall(lines[j])) for r in regs for j in range(a, b + 1))
         hits[key] = {"rel": rel, "a": a, "b": b, "i": i, "on_line": on_line, "title": in_title,
                      "head": sum(in_head), "density": round(occ / max(b - a + 1, 5), 1),
-                     "cls": class_name(rel), "date": date_of(rel, rec, fm, dates),
+                     "cls": class_name(rel), "date": date_of(rel, rec, fm, dates), "count": count,
+                     "source": rec.get("source"),
                      "path": head or title or "(no heading)",
                      "line": clip(lines[i], next((m.group(0) for r in regs
                                                   for m in [r.search(lines[i])] if m), ""))}
@@ -296,15 +355,353 @@ def rank(h):
     return (-h["title"], -h["head"], -h["density"], CLASS_RANK[h["cls"]], h["rel"].encode("utf-8"), h["i"])
 
 
-def block(h):
-    return (f"{h['rel']}:{h['a'] + 1}-{h['b'] + 1} · {h['cls']} · {h['date']} · {h['path']}\n"
-            f"  {h['i'] + 1}: {h['line']}\n")
+def block(h, notes=()):
+    return (f"{h['rel']}:{h['a'] + 1}-{h['b'] + 1} · {h['count']} lines · {h['cls']} · {h['date']} · {h['path']}\n"
+            f"  {h['i'] + 1}: {h['line']}\n" + "".join(f"    {n}\n" for n in notes))
+
+
+# ---- notes: the registries and the changes next to each hit ---------------------------------------
+
+def short(text, n=TEXT_SHOWN):
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[:n - 1].rstrip() + "…"
+
+
+def ref(path, lines):
+    return f"{path}:{lines[0]}-{lines[1]}"
+
+
+def norm_key(s):
+    s = s.rstrip("/")
+    for ext in (".md", ".html"):
+        if s.endswith(ext):
+            s = s[:-len(ext)]
+    return s
+
+
+def url_keys(url):
+    """A web URL as its keys: host and path, and the path alone."""
+    u = urllib.parse.urlsplit(url)
+    host = u.netloc.lower()
+    host = host[4:] if host.startswith("www.") else host
+    return {norm_key(host + u.path), norm_key(u.path)} - {""}
+
+
+def link_keys(rel, target):
+    """The keys of a link target in the copy rel: a web URL, a site path (also read as a path under
+    palantir/docs/), or a path relative to the copy."""
+    t = target.split("#", 1)[0].split("?", 1)[0]
+    if not t:
+        return set()
+    if SCHEME.match(t):
+        return url_keys(t) if t.lower().startswith(("http://", "https://")) else set()
+    if t.startswith("/"):
+        return {norm_key(t), norm_key("palantir/docs" + t)}
+    return {norm_key(posixpath.normpath(posixpath.join(posixpath.dirname(rel), t)))}
+
+
+def page_keys(rel, source):
+    """The keys of a documentation copy: its path, and its source URL with and without the host."""
+    keys = {norm_key(rel)}
+    if isinstance(source, str) and source.lower().startswith(("http://", "https://")):
+        keys |= url_keys(source)
+    return keys
+
+
+def is_change_copy(rel):
+    return bool(CHANGE_COPY.match(rel))
+
+
+def change_entries(rel, text):
+    """The dated entries of an announcements or release-notes copy, each {rel, a, b (0-based,
+    inclusive), date, month (of its changes map), head}: a release note is a level-2 heading whose next
+    line that is not blank is "- Date: <Month> <D>, <YYYY>"; an announcement a level-2 section with its
+    "Date published", else each part of it (the lead, then each level-3 section) dated by the month of
+    a copy named <YYYY-MM>.md."""
+    lines = text.split("\n")
+    _, start = front_matter(lines)
+    paths, _, heads = outline(lines, start)
+    n = len(lines)
+
+    def entry(a, b, date, month):
+        while b > a and lines[b].strip() in RULE_LINES:
+            b -= 1
+        head = " › ".join(h for lv, h in paths[a] if lv >= 2)
+        return {"rel": rel, "a": a, "b": b, "date": date, "month": month, "head": head}
+
+    out = []
+    if "/release-notes/" in rel:
+        starts = []
+        for i, level in heads:
+            if level != 2:
+                continue
+            j = i + 1
+            while j < n and not lines[j].strip():
+                j += 1
+            m = RELEASE_DATE.match(lines[j].strip()) if j < n else None
+            if not m or m.group(1) not in MONTHS:
+                continue
+            try:
+                date = datetime.date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2))).isoformat()
+            except ValueError:
+                continue
+            starts.append((i, date))
+        for k, (i, date) in enumerate(starts):
+            end = starts[k + 1][0] - 1 if k + 1 < len(starts) else n - 1
+            out.append(entry(i, end, date, date[:7]))
+        return out
+    m = MONTH_FILE.search(rel)
+    month = m.group(1) if m else None
+    h2 = [i for i, level in heads if level == 2]
+    for k, i in enumerate(h2):
+        end = h2[k + 1] - 1 if k + 1 < len(h2) else n - 1
+        date = next((p.group(1) for j in range(i, end + 1) for p in [PUBLISHED.search(lines[j])] if p), None)
+        if date:
+            out.append(entry(i, end, date, month or date[:7]))
+        elif month:
+            h3 = [j for j, level in heads if level == 3 and i < j <= end]
+            cuts = [i] + h3 + [end + 1]
+            for a, b in zip(cuts, cuts[1:]):
+                if b - 1 >= a:
+                    out.append(entry(a, b - 1, month, month))
+    return out
+
+
+class Changes:
+    """The entries of the announcements and release-notes copies (same_as copies left out), and the
+    entries that link to each key, read once and only when a note needs them."""
+
+    def __init__(self, root, manifest):
+        self.root, self.manifest, self.by_rel, self.by_key = root, manifest, None, None
+
+    def load(self):
+        if self.by_rel is not None:
+            return
+        self.by_rel, self.by_key = {}, {}
+        docs = self.root / P / "docs"
+        found = []
+        for kind in ("announcements", "release-notes"):
+            found += docs.glob(f"*/{kind}/*.md") if docs.is_dir() else []
+        rels = sorted({p.relative_to(self.root).as_posix() for p in found if p.is_file()},
+                      key=lambda s: s.encode("utf-8"))
+        for rel in rels:
+            if self.manifest.get(rel, {}).get("same_as"):
+                continue
+            text = (self.root / rel).read_bytes().decode("utf-8", errors="replace")
+            lines = text.split("\n")
+            entries = change_entries(rel, text)
+            self.by_rel[rel] = entries
+            for e in entries:
+                for j in range(e["a"], e["b"] + 1):
+                    if "](" not in lines[j]:
+                        continue
+                    for m in LINK.finditer(lines[j]):
+                        for key in link_keys(rel, m.group(1)):
+                            got = self.by_key.setdefault(key, [])
+                            if not got or got[-1][0] is not e:
+                                got.append((e, j))
+
+    def entry_of(self, rel, i):
+        self.load()
+        return next((e for e in self.by_rel.get(rel, []) if e["a"] <= i <= e["b"]), None)
+
+    def linking(self, rel, source):
+        """(entry, line of its first link) of each entry that links to the page, oldest first; at
+        one date an announcement before a release note."""
+        self.load()
+        seen = {}
+        for key in page_keys(rel, source):
+            for e, j in self.by_key.get(key, []):
+                k = (e["rel"], e["a"])
+                seen[k] = (e, min(j, seen[k][1])) if k in seen else (e, j)
+        return sorted(seen.values(), key=lambda ej: (ej[0]["date"], "/release-notes/" in ej[0]["rel"],
+                                                     ej[0]["rel"].encode("utf-8"), ej[0]["a"]))
+
+
+def entry_text(e, j=None):
+    """path:a-b of an entry; of the lines around its link j when the entry is longer than SPAN."""
+    a, b = e["a"], e["b"]
+    if j is not None and b - a + 1 > SPAN:
+        a, b = max(a, j - WINDOW), min(b, j + WINDOW)
+    return f"{e['rel']}:{a + 1}-{b + 1}"
+
+
+def change_notes(h, changes, pages):
+    """published: for a hit inside a changes copy; announced: the newest and the oldest entry that
+    link to a documentation hit's page (in full at the first hit of the page, then "as above")."""
+    if h["cls"] != "documentation":
+        return []
+    if is_change_copy(h["rel"]):
+        e = changes.entry_of(h["rel"], h["i"])
+        return [f"published: {e['date']} (entry {entry_text(e)}: {short(e['head'], 120)})"] if e else []
+    ents = changes.linking(h["rel"], h.get("source"))
+    if not ents:
+        return []
+    if h["rel"] in pages:
+        if len(ents) == 1:
+            return [f"announced: as above for this page (1 entry, {ents[0][0]['date']})"]
+        return [f"announced: as above for this page ({len(ents)} entries, newest {ents[-1][0]['date']},"
+                f" oldest {ents[0][0]['date']})"]
+    pages.add(h["rel"])
+    (new, jn) = next(ej for ej in ents if ej[0]["date"] == ents[-1][0]["date"])
+    (old, jo) = ents[0]
+    if new is old:
+        out = [f"announced: {entry_text(new, jn)} ({new['date']}) {short(new['head'], 120)}"]
+    else:
+        out = [f"announced: {entry_text(new, jn)} ({new['date']}, newest) {short(new['head'], 120)}",
+               f"announced: {entry_text(old, jo)} ({old['date']}, oldest) {short(old['head'], 120)}"]
+    rest = [ej for ej in ents if ej[0] is not new and ej[0] is not old]
+    if rest:
+        months = sorted({e["month"] for e, _ in rest}, reverse=True)
+        maps = ", ".join(f"{CHANGES_MAPS}{m}.md" for m in months[:MAPS_SHOWN])
+        left = len(months) - MAPS_SHOWN
+        more = f" and {left} more month{'s' if left > 1 else ''}" if left > 0 else ""
+        out[-1] += f" · +{len(rest)} more in {maps}{more}"
+    return out
+
+
+def overlaps(v, rel, a, b):
+    """True when a conflict value is on rel and its lines overlap [a, b] (1-based)."""
+    return v["path"] == rel and v["lines"][0] <= b and a <= v["lines"][1]
+
+
+def conflict_full(c, rel=None, a=0, b=0):
+    vals = []
+    for v in c["values"]:
+        mark = " [this hit]" if overlaps(v, rel, a, b) else ""
+        vals.append(f"{ref(v['path'], v['lines'])} ({v.get('date') or 'undated'}) \"{short(v.get('value', ''), 100)}\"{mark}")
+    why = f" Why: {short(c['why'], 400)}" if isinstance(c.get("why"), str) else ""
+    return (f"conflict {c['id']}: {short(c['fact'])} Current: {short(c['current'])}.{why}"
+            f" Passages: " + "; ".join(vals))
+
+
+def conflict_short(c, rel, a, b):
+    own = ([v for v in c["values"] if overlaps(v, rel, a, b)]
+           or [v for v in c["values"] if v["path"] == rel])
+    says = f"this {'passage' if overlaps(own[0], rel, a, b) else 'page'} says \"{short(own[0].get('value', ''), 100)}\"; " if own else ""
+    return f"conflict {c['id']} (in full above): {says}current: {short(c['current'])}"
+
+
+def conflict_text(c):
+    return " ".join([c["fact"], c["current"]] + [str(v.get("value", "")) for v in c["values"]])
+
+
+def conflict_notes(h, confs, shown, regs, room):
+    """The conflicts with a value on the hit's lines, then (but in a changes copy) on its file, those
+    whose text holds more of the words first."""
+    rel, a, b = h["rel"], h["a"] + 1, h["b"] + 1
+    near = [c for c in confs if any(overlaps(v, rel, a, b) for v in c["values"])]
+    far = [] if is_change_copy(rel) else [c for c in confs if c not in near
+                                            and any(v["path"] == rel for v in c["values"])]
+    far.sort(key=lambda c: -sum(1 for r in regs if r.search(conflict_text(c))))
+    out = []
+    for c in (near + far)[:room]:
+        out.append(conflict_short(c, rel, a, b) if c["id"] in shown else conflict_full(c, rel, a, b))
+        shown.add(c["id"])
+    left = len(near + far) - len(out)
+    if out and left > 0:
+        out[-1] += f" (+{left} more conflict{'s' if left > 1 else ''} on this page: palantir/START.md, Known conflicts)"
+    return out
+
+
+def name_pattern(name):
+    """A name of an alias, beginning and ending a word, white space between its words, any case."""
+    body = r"\s+".join(re.escape(w) for w in name.split())
+    return re.compile(r"(?<![0-9A-Za-z])" + body + r"(?![0-9A-Za-z])", re.IGNORECASE)
+
+
+def notable(name):
+    """A name a note looks for: two words or more, or one that holds more than letters (".in_")."""
+    return len(name.split()) > 1 or not name.isalpha()
+
+
+class Aliases:
+    """The alias records grouped by new name: each new name with its earlier names and passages."""
+
+    def __init__(self, recs):
+        groups = {}
+        for r in recs:
+            groups.setdefault(r["new"], []).append(r)
+        self.groups = sorted(groups.items(), key=lambda kv: (kv[0].lower(), kv[0]))
+        self.pats = []
+        for new, rs in self.groups:
+            for name in sorted({new} | {r["old"] for r in rs}):
+                if notable(name):
+                    self.pats.append((name_pattern(name), new))
+
+    @staticmethod
+    def olds(rs):
+        return " / ".join(sorted({r["old"] for r in rs}, key=lambda s: (s.lower(), s)))
+
+    @staticmethod
+    def passages(rs, k=2):
+        rs = sorted(rs, key=lambda r: (r["path"].encode("utf-8"), r["lines"]))
+        more = f" +{len(rs) - k} more" if len(rs) > k else ""
+        return ", ".join(ref(r["path"], r["lines"]) for r in rs[:k]) + more
+
+    def item(self, new, shown, k=1):
+        rs = dict(self.groups)[new]
+        if new in shown:
+            return f"{new} (formerly {self.olds(rs)})"
+        shown.add(new)
+        return f"{new} (formerly {self.olds(rs)}; {self.passages(rs, k)})"
+
+    def notes(self, h, shown):
+        """The new names one of whose names is in the heading path or the matching line (a name inside
+        a longer name found there left out)."""
+        text = h["path"] + "\n" + h["line"]
+        spans = [(m.start(), m.end(), new) for pat, new in self.pats for m in pat.finditer(text)]
+        keep = sorted({new for a, b, new in spans
+                       if not any(a2 <= a and b <= b2 and (b2 - a2) > (b - a) for a2, b2, _ in spans)},
+                      key=lambda s: (s.lower(), s))
+        if not keep:
+            return []
+        more = f" · +{len(keep) - 2} more: palantir/maps/aliases.md" if len(keep) > 2 else ""
+        return ["also known as: " + " · ".join(self.item(n, shown) for n in keep[:2]) + more]
+
+
+def registry(terms, regs, confs, al):
+    """The registry block: conflicts whose fact, current value or values hold every word; alias pairs
+    one of whose names holds every word, or is a phrase of the words."""
+    query = " " + " ".join(w for t in terms for w in t) + " "
+    lines, shown, shown_names = [], set(), set()
+    cs = [c for c in confs if all(r.search(conflict_text(c)) for r in regs)]
+    for c in cs[:REGISTRY_EACH]:
+        lines.append(conflict_full(c))
+        shown.add(c["id"])
+    names = []
+    for new, rs in al.groups:
+        if any(all(r.search(name) for r in regs)
+               or (notable(name) and f" {' '.join(name.lower().split())} " in query)
+               for name in {new} | {r["old"] for r in rs}):
+            names.append(new)
+    pairs = names
+    for new in names[:REGISTRY_EACH]:
+        lines.append("alias: " + al.item(new, shown_names, 2))
+    left = max(0, len(cs) - REGISTRY_EACH) + max(0, len(pairs) - REGISTRY_EACH)
+    if left:
+        lines.append(f"+{left} more: palantir/START.md (Known conflicts) and palantir/maps/aliases.md")
+    if not lines:
+        return "", shown, shown_names
+    return ("registry: what palantir/index/ records on these words (never cite it; cite the passages it"
+            " names):\n" + "".join(f"  {x}\n" for x in lines)), shown, shown_names
+
+
+def notes_of(h, confs, changes, al, seen, regs):
+    """At most NOTES lines: conflicts, then changes, then aliases; seen holds what is already in full
+    above (conflict ids, pages, new names) and is updated."""
+    chg = change_notes(h, changes, seen["pages"])
+    ali = al.notes(h, seen["names"])
+    room = max(1, min(CONFLICTS_A_HIT, NOTES - len(chg) - len(ali)))
+    conf = conflict_notes(h, confs, seen["conflicts"], regs, room)
+    return (conf + chg + ali)[:NOTES]
 
 
 def find(root, terms, cap):
     """(exit code, output text)."""
     manifest, dates = records(root)
-    alts = expand(terms, aliases(root))
+    alias_recs = alias_records(root)
+    alts = expand(terms, aliases(alias_recs))
     regs = [pattern(a) for a in alts]
     needles = [sorted({max(words, key=len) for words in a}) for a in alts]
     files = candidates(root, manifest)
@@ -322,12 +719,19 @@ def find(root, terms, cap):
             picked.append(h)
     nfiles = len({h["rel"] for h in hits})
     head = (f"find: {len(hits)} hits for {words} in {nfiles} of {len(files)} files searched;"
-            f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b\n")
-    out, size, n = [head], len(head.encode("utf-8")), 0
+            f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b within"
+            f" its file's lines, and use the indented notes\n")
+    confs, al = conflict_records(root), Aliases(alias_recs)
+    changes = Changes(root, manifest)
+    reg, ids, names = registry(terms, regs, confs, al)
+    seen = {"conflicts": ids, "pages": set(), "names": names}
+    out, size, n = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0
     for h in picked[:cap]:
-        b = block(h)
+        before = {k: set(v) for k, v in seen.items()}
+        b = block(h, notes_of(h, confs, changes, al, seen, regs))
         tail = f"... {len(hits) - n - 1} more hits not shown: add a word, or quote a phrase\n"
         if size + len(b.encode("utf-8")) + len(tail.encode("utf-8")) > LIMIT:
+            seen = before
             break
         out.append(b)
         size += len(b.encode("utf-8"))

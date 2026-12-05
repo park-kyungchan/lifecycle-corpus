@@ -421,7 +421,12 @@ class Passing(Base):
                      "say which older passage it supersedes", "is out of date",
                      "When two passages disagree, cite both and say which is current and why",
                      "Say \"not in the corpus\" only after", "Never cite palantir/index/, palantir/maps/,"
-                     " palantir/raw/", "synthesized"):
+                     " palantir/raw/", "synthesized", "Run tools/find.py first", "read its indented notes",
+                     "`announced:` dates the changes to the page: give that date",
+                     "name that older statement and say it is out of date", "`conflict`: the passages disagree:"
+                     " cite both, and say which is current and why", "never cite a line past it",
+                     "When a talk or a writing says more than the docs, say which class says it",
+                     "Then run the search", "the line count of its file", "A registry block first names"):
             self.assertIn(rule, flat)
         search = start.split("```\n", 1)[1].split("```", 1)[0]
         self.assertTrue(search.startswith("python3 -I -B tools/find.py <words...>"), search)
