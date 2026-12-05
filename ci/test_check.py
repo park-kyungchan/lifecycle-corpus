@@ -35,6 +35,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n", encoding="utf-8")
         (self.root / "ci").mkdir()
         shutil.copy2(ROOT / "ci" / "check_palantir.py", self.root / "ci" / "check_palantir.py")
+        shutil.copy2(ROOT / "ci" / "check_official.py", self.root / "ci" / "check_official.py")
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
             encoding="utf-8")
@@ -45,6 +46,7 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(out.strip().splitlines()[-1], "check: ok")
         self.assertIn("palantir: no root", out)
+        self.assertIn("official: no root", out)
 
     def test_wrong_checksum(self):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\nfour\n", encoding="utf-8")
@@ -100,6 +102,22 @@ class CheckTest(unittest.TestCase):
         code, out = run(self.root)
         self.assertNotEqual(code, 0)
         self.assertNotIn("palantir:", out)
+
+    def test_order_palantir_official_tests(self):
+        (self.root / "official" / "x").mkdir(parents=True)
+        (self.root / "official" / "README.md").write_text(
+            "| Vendor | File | Source URL | Fetched (UTC) | Bytes | sha256 |\n| --- | --- | --- | --- | --- | --- |\n"
+            f"| x | `official/x/llms.txt` | https://x.example.org/llms.txt | 2026-01-02 | 1 | {'0' * 64} |\n",
+            encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("file_missing@official/x/llms.txt", out)
+        self.assertLess(out.index("palantir: no root"), out.index("official: 1 files, 1 errors"))
+        self.assertNotIn("test ran", out)
 
     def test_failing_test(self):
         (self.root / "ci" / "test_bad.py").write_text(
