@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 3799 | 3803 |
+| `docs/foundry` | 3798 | 3803 |
 | `docs/gotham` | 9 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1382 | 1382 |
@@ -425,11 +425,11 @@ Hierarchical catalog of documentation pages and other official publications.
 
 ### foundry
 
-#### foundry (1/1 copied)
+#### foundry (0/1 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-|  | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md | https://www.palantir.com/docs/foundry/announcements/ |
+|  | not copied | https://www.palantir.com/docs/foundry/announcements/ |
 
 #### foundry/action-types (39/39 copied)
 

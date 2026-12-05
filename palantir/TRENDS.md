@@ -123,15 +123,15 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `language-logic.scenario`: What is a scenario for, and is it a way to version the Ontology's data? | palantir/talks/devcon6/devcon6-07-mZcpr3vX_XY.md:74-76 | palantir/docs/foundry/ontology/overview-ontology-scenario.md |
 | `language-logic.scenario`: What is a scenario for, and is it a way to version the Ontology's data? | palantir/talks/devcon6/devcon6-07-mZcpr3vX_XY.md:79-81 | palantir/docs/foundry/ontology/overview-ontology-scenario.md |
 | `language-logic.scenario`: What is a scenario for, and is it a way to version the Ontology's data? | palantir/talks/devcon6/devcon6-07-mZcpr3vX_XY.md:83-83 | palantir/docs/foundry/ontology/overview-ontology-scenario.md |
-| `language-logic.sql-function`: Can a function on the Ontology be written as a parameterized SQL query and published? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:47-47 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
+| `language-logic.sql-function`: Can a function on the Ontology be written as a parameterized SQL query and published? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:47-47 | palantir/docs/foundry/announcements/2026-11.md |
 
 #### Engine: data (`engine-data`)
 
 | Decision | Said | Confirmed by |
 | --- | --- | --- |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-13-R-JBTgydLy0.md:39-39 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-15-Czuw6QT16ws.md:38-38 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:39-39 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-13-R-JBTgydLy0.md:39-39 | palantir/docs/foundry/announcements/2026-11.md |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-15-Czuw6QT16ws.md:38-38 | palantir/docs/foundry/announcements/2026-11.md |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:39-39 | palantir/docs/foundry/announcements/2026-11.md |
 | `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md:43-43 | palantir/docs/foundry/sql-warehousing/ontology-sql.md |
 
 #### Engine: logic (`engine-logic`)
@@ -257,8 +257,8 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `language-logic.scenario`: What is a scenario for, and is it a way to version the Ontology's data? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:139-139 | palantir/docs/foundry/ontology/overview-ontology-scenario.md |
 | `language-logic.scenario`: What is a scenario for, and is it a way to version the Ontology's data? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:153-153 | palantir/docs/foundry/ontology/overview-ontology-scenario.md |
 | `language-logic.scenario-lifetime`: How long does a scenario live, how is it rebased onto main, and what limits its merge? | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md:82-82 | palantir/docs/foundry/ontology/overview-ontology-scenario.md |
-| `language-logic.sql-function`: Can a function on the Ontology be written as a parameterized SQL query and published? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:86-88 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
-| `language-logic.sql-function`: Can a function on the Ontology be written as a parameterized SQL query and published? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:94-96 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
+| `language-logic.sql-function`: Can a function on the Ontology be written as a parameterized SQL query and published? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:86-88 | palantir/docs/foundry/announcements/2026-11.md |
+| `language-logic.sql-function`: Can a function on the Ontology be written as a parameterized SQL query and published? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:94-96 | palantir/docs/foundry/announcements/2026-11.md |
 
 #### Language: action (`language-action`)
 
@@ -285,9 +285,9 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:68-68 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
 | `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:114-116 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
 | `engine-data.data-plane`: Which guarantees hold for the data beneath the Ontology when it is stored or computed on an external platform? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:120-126 | palantir/docs/foundry/architecture-center/multimodal-data-plane.md |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:74-74 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:80-80 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
-| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:100-100 | palantir/docs/foundry/announcements/2026-11-ontology-excerpt.md |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:74-74 | palantir/docs/foundry/announcements/2026-11.md |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:80-80 | palantir/docs/foundry/announcements/2026-11.md |
+| `engine-data.sql`: Can the Ontology be queried with SQL, and does SQL keep its security, interfaces, branches and scenarios? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:100-100 | palantir/docs/foundry/announcements/2026-11.md |
 
 #### Engine: logic (`engine-logic`)
 
