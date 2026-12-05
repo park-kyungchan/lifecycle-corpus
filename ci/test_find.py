@@ -21,8 +21,11 @@ BLOG = "palantir/writing/blog/crate-keys.md"
 TALK2 = "palantir/talks/fair2/fair2-01.md"
 MANIFEST = "palantir/index/manifest.jsonl"
 SEARCHED = 8
-BLOCK = re.compile(r"(palantir/\S+):([0-9]+)-([0-9]+) · (documentation|writing|community|talk transcript)"
-                   r" · ([^·]+) · (.+)\n  ([0-9]+): (.*)\Z")
+ANN = "palantir/docs/widgetry/announcements/2026-01.md"
+NOTES = "palantir/docs/widgetry/release-notes/2026.md"
+HIT = re.compile(r"(palantir/\S+):([0-9]+)-([0-9]+) · ([0-9]+) lines · (documentation|writing|community|talk transcript)"
+                 r" · ([^·]+) · (.+)\Z")
+LINE = re.compile(r"  ([0-9]+): (.*)\Z")
 
 
 class Base(unittest.TestCase):
@@ -52,23 +55,46 @@ class Base(unittest.TestCase):
                            capture_output=True)
         return r.returncode, r.stdout.decode("utf-8"), r.stderr.decode("utf-8")
 
-    def hits(self, *args):
-        """The blocks of a run with hits, each (path, a, b, class, date, heading path, line, text)."""
+    def blocks(self, *args):
+        """The blocks of a run with hits, each a dict: path, a, b, count (the file's lines), cls, date,
+        head, n (the matching line), text, notes (the indented lines under it); self.registry holds
+        the lines of the registry block."""
         code, out, err = self.run_find(*args)
         self.assertEqual(code, 0, out + err)
         lines = out.splitlines()
         self.assertTrue(lines[0].startswith("find: "), out)
-        body = lines[1:]
-        if body and body[-1].startswith("... "):
-            body = body[:-1]
-        self.assertEqual(len(body) % 2, 0, out)
-        out_hits = []
-        for k in range(0, len(body), 2):
-            m = BLOCK.match(body[k] + "\n" + body[k + 1])
-            self.assertIsNotNone(m, body[k:k + 2])
-            path, a, b, cls, date, head, n, text = m.groups()
-            out_hits.append((path, int(a), int(b), cls, date, head, int(n), text))
-        return out_hits
+        k, self.registry = 1, []
+        if len(lines) > 1 and lines[1].startswith("registry: "):
+            k = 2
+            while k < len(lines) and lines[k].startswith("  "):
+                self.registry.append(lines[k][2:])
+                k += 1
+        got = []
+        while k < len(lines):
+            if lines[k].startswith("... "):
+                self.assertEqual(k, len(lines) - 1, out)
+                break
+            m, n = HIT.match(lines[k]), LINE.match(lines[k + 1]) if k + 1 < len(lines) else None
+            self.assertIsNotNone(m, lines[k])
+            self.assertIsNotNone(n, lines[k:k + 2])
+            path, a, b, count, cls, date, head = m.groups()
+            notes, k = [], k + 2
+            while k < len(lines) and lines[k].startswith("    "):
+                notes.append(lines[k][4:])
+                k += 1
+            self.assertLessEqual(len(notes), 4, out)
+            got.append({"path": path, "a": int(a), "b": int(b), "count": int(count), "cls": cls, "date": date,
+                        "head": head, "n": int(n.group(1)), "text": n.group(2), "notes": notes})
+        return got
+
+    def hits(self, *args):
+        """The blocks of a run with hits, each (path, a, b, class, date, heading path, line, text)."""
+        return [(h["path"], h["a"], h["b"], h["cls"], h["date"], h["head"], h["n"], h["text"])
+                for h in self.blocks(*args)]
+
+    def notes(self, path, *args):
+        """The notes of each block of path, in order."""
+        return [h["notes"] for h in self.blocks(*args) if h["path"] == path]
 
     def no_hits(self, *args):
         code, out, err = self.run_find(*args)
@@ -85,6 +111,8 @@ class Find(Base):
                                   "Stamps and rules at the second fair › Transcript", 21,
                                   "and that the clerk at the gate writes the stamp."))
         self.assertEqual(len(got), 2, got)
+        self.assertEqual([h["count"] for h in self.blocks("stamp", "clerk")], [len(
+            (self.root / TALK2).read_text(encoding="utf-8").splitlines()), 9])
         self.write("palantir/writing/community/stamps.md",
                    "---\ntitle: Stamps\ndate_copied: \"2026-03-04\"\n---\n# Stamps\n\nThe clerk keeps the stamp.\n")
         got = self.hits("stamp", "clerk")
@@ -158,6 +186,116 @@ class Find(Base):
             with self.subTest(args):
                 got = {h[0] for h in self.hits(*args)}
                 self.assertTrue({DOC, BLOG, "palantir/docs/widgetry/announcements/2026-01.md"} <= got, got)
+
+    def test_a_hit_line_gives_the_line_count_of_its_file(self):
+        self.write("palantir/docs/widgetry/ledger/count.md", "# Count\n\nOne ibis here.\n\nlast line without newline")
+        self.write("palantir/docs/widgetry/ledger/count2.md", "# Count\n\nTwo ibis here.\n")
+        got = {h["path"].rsplit("/", 1)[1]: h["count"] for h in self.blocks("ibis")}
+        self.assertEqual(got, {"count.md": 5, "count2.md": 3})
+
+    def test_a_conflict_on_the_hit_names_every_passage_and_the_current_value(self):
+        full = ("conflict language-data.crate-key-name: What the key of a crate is called. Current: yard key"
+                " (since 2026-01-20). Why: The dated announcement renames the crate key; the overview, copied"
+                f" 2026-01-15, predates it. Passages: {DOC}:4-4 (undated) \"crate key\"{{mark}};"
+                f" {ANN}:6-10 (2026-01-20) \"yard key, renamed from crate key\"")
+        (notes,) = self.notes(DOC, "chosen once")
+        self.assertEqual(notes, [full.format(mark=" [this hit]"),
+                                 f"also known as: yard key (formerly crate key; {ANN}:6-10)"])
+        # a hit elsewhere on the page names the conflict too, without the mark
+        self.assertEqual(self.notes(DOC, "stamp", "clerk"), [[full.format(mark="")]])
+
+    def test_a_conflict_elsewhere_in_a_changes_copy_is_left_out_and_its_entry_date_is_given(self):
+        (notes,) = self.notes(ANN, "stamp service", "every yard")
+        self.assertEqual(notes, [f"published: 2026-01-05 (entry {ANN}:14-24: Stamp service now generally"
+                                 " available [GA])"])
+        (notes,) = self.notes(ANN, "keeps its crate key")
+        self.assertTrue(notes[0].startswith("conflict language-data.crate-key-name: "), notes)
+        self.assertIn(f"{ANN}:6-10 (2026-01-20) \"yard key, renamed from crate key\" [this hit]", notes[0])
+        self.assertEqual(notes[1], f"published: 2026-01-20 (entry {ANN}:6-10: Crate keys renamed to yard keys)")
+        (notes,) = self.notes(NOTES, "half the time")
+        self.assertEqual(notes, [f"published: 2026-01-12 (entry {NOTES}:14-18: Faster ledger search)"])
+
+    def test_announcements_that_link_to_a_page_give_its_newest_and_oldest_dates(self):
+        self.write("palantir/docs/widgetry/announcements/2025-11.md",
+                   "# Announcements\n\n## Rules arrive [Beta]\n\nDate published: 2025-11-03\n\n"
+                   "See [rules](/widgetry/ledger/rules/#top).\n\n***\n\n## Additional highlights\n\n"
+                   "### Rule lines\n\nMore [rules](https://docs.example.org/widgetry/ledger/rules/).\n")
+        self.write("palantir/docs/widgetry/announcements/2025-12.md",
+                   "# Announcements\n\n## Rules beta ends\n\nDate published: 2025-12-09\n\n"
+                   "Read [the rules](/widgetry/ledger/rules/).\n")
+        self.write("palantir/docs/widgetry/announcements/2026-02.md",
+                   "# Announcements\n\n## Rules are generally available [GA]\n\nDate published: 2026-02-02\n\n"
+                   "Read [the rules](../ledger/rules.md).\n")
+        self.write("palantir/docs/widgetry/release-notes/twin.md",
+                   "# Twin\n\n## Rules are generally available\n\n- Date: February 2, 2026 | Type: GA\n\n"
+                   "[Rules](../ledger/rules.md) and [more](/widgetry/ledger/rules/) are GA.\n\n"
+                   "## Rules in the future\n\n- Date: March 9, 2026 | Type: FEATURE\n\nNo link here.\n")
+        self.write("palantir/docs/widgetry/announcements/copy.md",
+                   "# Copy\n\n## Rules later\n\nDate published: 2026-06-01\n\n[rules](../ledger/rules.md)\n")
+        self.add_record("palantir/docs/widgetry/announcements/copy.md", "documentation", same_as=ANN)
+        notes = self.notes(RULES, "ledger", "rules")
+        self.assertEqual(notes[0], [
+            "announced: palantir/docs/widgetry/announcements/2026-02.md:3-7 (2026-02-02, newest) Rules are"
+            " generally available [GA]",
+            "announced: palantir/docs/widgetry/announcements/2025-11.md:13-15 (2025-11, oldest) Additional"
+            " highlights › Rule lines · +3 more in palantir/maps/changes/2026-02.md, palantir/maps/changes/2025-12.md,"
+            " palantir/maps/changes/2025-11.md"])
+        for later in notes[1:]:
+            self.assertEqual(later, ["announced: as above for this page (5 entries, newest 2026-02-02, oldest"
+                                     " 2025-11)"])
+        self.assertFalse([n for n in self.notes(DOC, "chosen once")[0] if n.startswith("announced")])
+        self.assertFalse([n for ns in self.notes(BLOG, "outlive") for n in ns if n.startswith("announced")])
+        (twin,) = self.notes("palantir/docs/widgetry/release-notes/twin.md", "no link here")
+        self.assertEqual(twin, ["published: 2026-03-09 (entry palantir/docs/widgetry/release-notes/twin.md:9-13:"
+                                " Rules in the future)"])
+
+    def test_an_alias_name_on_the_hit_gives_the_other_name(self):
+        for name in ("p1", "p2"):
+            self.write(f"palantir/docs/widgetry/ledger/{name}.md", "# Pallets\n\nThe walrus reads the Crate  Key.\n")
+        notes = [h["notes"] for h in self.blocks("walrus")]
+        self.assertEqual(notes, [[f"also known as: yard key (formerly crate key; {ANN}:6-10)"],
+                                 ["also known as: yard key (formerly crate key)"]])
+        # a one-word name is not looked for, and a name inside a longer name found there is left out
+        self.write("palantir/index/aliases.jsonl", "".join(json.dumps(r) + "\n" for r in [
+            {"old": "crate", "new": "box", "path": ANN, "lines": [6, 10], "basis": []},
+            {"old": "crate key", "new": "yard key", "path": ANN, "lines": [6, 10], "basis": []},
+            {"old": "carries a crate", "new": "carries a box", "path": ANN, "lines": [6, 10], "basis": []},
+            {"old": "a crate key", "new": "a yard key", "path": ANN, "lines": [6, 10], "basis": []}]))
+        (notes,) = self.notes(DOC, "chosen once")
+        self.assertEqual(notes[1], f"also known as: a yard key (formerly a crate key; {ANN}:6-10)"
+                                   f" · carries a box (formerly carries a crate; {ANN}:6-10)")
+
+    def test_the_registry_names_matching_conflicts_and_aliases_once_at_the_top(self):
+        got = self.blocks("crate key")
+        self.assertEqual(len(self.registry), 2, self.registry)
+        self.assertTrue(self.registry[0].startswith("conflict language-data.crate-key-name: What the key of a crate"
+                                                    " is called. Current: yard key"), self.registry)
+        self.assertEqual(self.registry[1], f"alias: yard key (formerly crate key; {ANN}:6-10)")
+        notes = [n for h in got for n in h["notes"]]
+        self.assertIn("conflict language-data.crate-key-name (in full above): this passage says \"crate key\";"
+                      " current: yard key (since 2026-01-20)", notes)
+        self.assertIn("also known as: yard key (formerly crate key)", notes)
+        self.assertFalse(any("Passages:" in n or n.endswith(ANN + ":6-10)") for n in notes), notes)
+        self.blocks("stamp")
+        self.assertEqual(self.registry, [])
+
+    def test_notes_are_at_most_four_a_hit(self):
+        rows = [json.loads(line) for line in (self.root / "palantir/index/conflicts.jsonl").read_text(
+            encoding="utf-8").splitlines()]
+        for k in range(4):
+            rows.append(dict(rows[0], id=f"language-data.extra-{k}", fact=f"Extra fact {k}."))
+        self.write("palantir/index/conflicts.jsonl", "".join(json.dumps(r) + "\n" for r in rows))
+        (notes,) = self.notes(DOC, "chosen once")
+        self.assertEqual([n.split(":", 1)[0] for n in notes],
+                         ["conflict language-data.crate-key-name", "conflict language-data.extra-0", "also known as"])
+        self.assertTrue(notes[1].endswith("(+3 more conflicts on this page: palantir/START.md, Known conflicts)"))
+        self.write("palantir/docs/widgetry/announcements/2025-12.md",
+                   "# Announcements\n\n## One\n\nDate published: 2025-12-01\n\n[o](../ledger/overview.md)\n\n"
+                   "## Two\n\nDate published: 2025-12-02\n\n[o](../ledger/overview.md)\n")
+        (notes,) = self.notes(DOC, "chosen once")
+        self.assertEqual([n.split(":", 1)[0] for n in notes],
+                         ["conflict language-data.crate-key-name", "announced", "announced", "also known as"])
+        self.assertTrue(notes[0].endswith("(+4 more conflicts on this page: palantir/START.md, Known conflicts)"))
 
     def test_output_is_bounded_ranked_and_deterministic_and_writes_nothing(self):
         rows = "".join(f"## Part {k}\n\nThe heron {k} " + "x" * 300 + "\n\n" for k in range(400))
