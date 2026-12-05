@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 1597 | 3329 |
+| `docs/foundry` | 1734 | 3330 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -1562,94 +1562,95 @@ Hierarchical catalog of documentation pages and other official publications.
 | Troubleshooting | palantir/docs/foundry/custom-widgets/troubleshooting.md | https://www.palantir.com/docs/foundry/custom-widgets/troubleshooting/ |
 | Use Ontology SDK (OSDK) in a widget set | palantir/docs/foundry/custom-widgets/use-osdk.md | https://www.palantir.com/docs/foundry/custom-widgets/use-osdk/ |
 
-#### foundry/data-connection (0/56 copied)
+#### foundry/data-connection (54/56 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Agent configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-configuration-reference/ |
+| Agent configuration reference | palantir/docs/foundry/data-connection/agent-configuration-reference.md | https://www.palantir.com/docs/foundry/data-connection/agent-configuration-reference/ |
 | Agent proxy runtime configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-proxy-runtime/ |
-| Agent proxy configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-proxy/ |
+| Agent proxy configuration reference | palantir/docs/foundry/data-connection/agent-proxy.md | https://www.palantir.com/docs/foundry/data-connection/agent-proxy/ |
 | Agent worker runtime configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-worker-runtime/ |
-| Agent worker configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-worker/ |
-| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agents-troubleshooting/ |
-| Architecture | not copied | https://www.palantir.com/docs/foundry/data-connection/architecture/ |
-| Compute modes | not copied | https://www.palantir.com/docs/foundry/data-connection/compute-modes/ |
-| Connection security | not copied | https://www.palantir.com/docs/foundry/data-connection/connection-security/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/data-connection/core-concepts/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/export-overview/ |
-| Export tasks [Legacy] | not copied | https://www.palantir.com/docs/foundry/data-connection/export-tasks/ |
-| External functions | not copied | https://www.palantir.com/docs/foundry/data-connection/external-functions/ |
-| Legacy external transforms | not copied | https://www.palantir.com/docs/foundry/data-connection/external-transforms-legacy/ |
-| External transforms | not copied | https://www.palantir.com/docs/foundry/data-connection/external-transforms/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/data-connection/faq/ |
-| File-based syncs | not copied | https://www.palantir.com/docs/foundry/data-connection/file-based-syncs/ |
-| Foundry worker vs. agent worker | not copied | https://www.palantir.com/docs/foundry/data-connection/foundry-worker-vs-agent-worker/ |
-| Initial setup overview | not copied | https://www.palantir.com/docs/foundry/data-connection/initial-setup-overview/ |
-| Security | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-email-security/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-email/ |
-| Event processing | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-event-processing/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-generic/ |
-| Set up a Google Pub/Sub listener | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-google-pub-sub/ |
-| Security | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-https-security/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-https/ |
-| Set up a Jira listener | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-jira/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-overview/ |
-| Create an AI-powered Slack bot | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-slack-bot/ |
-| Set up a Slack listener | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-slack/ |
-| Listener subdomains | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-subdomains/ |
-| Set up Foundry authentication | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket-foundry-auth/ |
-| Security | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket-security/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket/ |
-| Add sync to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/data-connection/marketplace-data-connection/ |
-| Add virtual tables to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/data-connection/marketplace-virtual-tables/ |
-| Set up a media set sync | not copied | https://www.palantir.com/docs/foundry/data-connection/media-set-sync/ |
-| Migrate to Foundry worker | not copied | https://www.palantir.com/docs/foundry/data-connection/migrate-to-foundry-worker/ |
-| OpenID Connect (OIDC) authentication | not copied | https://www.palantir.com/docs/foundry/data-connection/oidc/ |
-| Optimize JDBC syncs | not copied | https://www.palantir.com/docs/foundry/data-connection/optimize-jdbc-syncs/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/overview/ |
-| Permissions reference | not copied | https://www.palantir.com/docs/foundry/data-connection/permissions/ |
-| Push data into a stream | not copied | https://www.palantir.com/docs/foundry/data-connection/push-based-ingestion/ |
-| Set up an agent | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-agent/ |
-| Set up a direct connection | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-direct-connection/ |
-| Set up a source | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-source/ |
-| Set up a streaming sync | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-streaming-sync/ |
-| Set up a sync | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-sync/ |
-| Source exploration | not copied | https://www.palantir.com/docs/foundry/data-connection/source-exploration/ |
-| Sources in Python environments | not copied | https://www.palantir.com/docs/foundry/data-connection/sources-in-python/ |
-| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/data-connection/syncs-troubleshooting/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/data-connection/troubleshooting/ |
-| Set up a webhook for the Microsoft Graph API | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-microsoft-graph-api/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-overview/ |
-| Configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-reference/ |
-| Set up a webhook | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-setup/ |
+| Agent worker configuration reference | palantir/docs/foundry/data-connection/agent-worker.md | https://www.palantir.com/docs/foundry/data-connection/agent-worker/ |
+| Troubleshooting reference | palantir/docs/foundry/data-connection/agents-troubleshooting.md | https://www.palantir.com/docs/foundry/data-connection/agents-troubleshooting/ |
+| Architecture | palantir/docs/foundry/data-connection/architecture.md | https://www.palantir.com/docs/foundry/data-connection/architecture/ |
+| Compute modes | palantir/docs/foundry/data-connection/compute-modes.md | https://www.palantir.com/docs/foundry/data-connection/compute-modes/ |
+| Connection security | palantir/docs/foundry/data-connection/connection-security.md | https://www.palantir.com/docs/foundry/data-connection/connection-security/ |
+| Core concepts | palantir/docs/foundry/data-connection/core-concepts.md | https://www.palantir.com/docs/foundry/data-connection/core-concepts/ |
+| Overview | palantir/docs/foundry/data-connection/export-overview.md | https://www.palantir.com/docs/foundry/data-connection/export-overview/ |
+| Export tasks [Legacy] | palantir/docs/foundry/data-connection/export-tasks.md | https://www.palantir.com/docs/foundry/data-connection/export-tasks/ |
+| External functions | palantir/docs/foundry/data-connection/external-functions.md | https://www.palantir.com/docs/foundry/data-connection/external-functions/ |
+| Legacy external transforms | palantir/docs/foundry/data-connection/external-transforms-legacy.md | https://www.palantir.com/docs/foundry/data-connection/external-transforms-legacy/ |
+| External transforms | palantir/docs/foundry/data-connection/external-transforms.md | https://www.palantir.com/docs/foundry/data-connection/external-transforms/ |
+| FAQ | palantir/docs/foundry/data-connection/faq.md | https://www.palantir.com/docs/foundry/data-connection/faq/ |
+| File-based syncs | palantir/docs/foundry/data-connection/file-based-syncs.md | https://www.palantir.com/docs/foundry/data-connection/file-based-syncs/ |
+| Foundry worker vs. agent worker | palantir/docs/foundry/data-connection/foundry-worker-vs-agent-worker.md | https://www.palantir.com/docs/foundry/data-connection/foundry-worker-vs-agent-worker/ |
+| Initial setup overview | palantir/docs/foundry/data-connection/initial-setup-overview.md | https://www.palantir.com/docs/foundry/data-connection/initial-setup-overview/ |
+| Security | palantir/docs/foundry/data-connection/listeners-email-security.md | https://www.palantir.com/docs/foundry/data-connection/listeners-email-security/ |
+| Overview | palantir/docs/foundry/data-connection/listeners-email.md | https://www.palantir.com/docs/foundry/data-connection/listeners-email/ |
+| Event processing | palantir/docs/foundry/data-connection/listeners-event-processing.md | https://www.palantir.com/docs/foundry/data-connection/listeners-event-processing/ |
+| Overview | palantir/docs/foundry/data-connection/listeners-generic.md | https://www.palantir.com/docs/foundry/data-connection/listeners-generic/ |
+| Set up a Google Pub/Sub listener | palantir/docs/foundry/data-connection/listeners-google-pub-sub.md | https://www.palantir.com/docs/foundry/data-connection/listeners-google-pub-sub/ |
+| Security | palantir/docs/foundry/data-connection/listeners-https-security.md | https://www.palantir.com/docs/foundry/data-connection/listeners-https-security/ |
+| Overview | palantir/docs/foundry/data-connection/listeners-https.md | https://www.palantir.com/docs/foundry/data-connection/listeners-https/ |
+| Set up a Jira listener | palantir/docs/foundry/data-connection/listeners-jira.md | https://www.palantir.com/docs/foundry/data-connection/listeners-jira/ |
+| Overview | palantir/docs/foundry/data-connection/listeners-overview.md | https://www.palantir.com/docs/foundry/data-connection/listeners-overview/ |
+| Create an AI-powered Slack bot | palantir/docs/foundry/data-connection/listeners-slack-bot.md | https://www.palantir.com/docs/foundry/data-connection/listeners-slack-bot/ |
+| Set up a Slack listener | palantir/docs/foundry/data-connection/listeners-slack.md | https://www.palantir.com/docs/foundry/data-connection/listeners-slack/ |
+| Listener subdomains | palantir/docs/foundry/data-connection/listeners-subdomains.md | https://www.palantir.com/docs/foundry/data-connection/listeners-subdomains/ |
+| Set up Foundry authentication | palantir/docs/foundry/data-connection/listeners-websocket-foundry-auth.md | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket-foundry-auth/ |
+| Security | palantir/docs/foundry/data-connection/listeners-websocket-security.md | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket-security/ |
+| Overview | palantir/docs/foundry/data-connection/listeners-websocket.md | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket/ |
+| Add sync to a Marketplace product | palantir/docs/foundry/data-connection/marketplace-data-connection.md | https://www.palantir.com/docs/foundry/data-connection/marketplace-data-connection/ |
+| Add virtual tables to a Marketplace product | palantir/docs/foundry/data-connection/marketplace-virtual-tables.md | https://www.palantir.com/docs/foundry/data-connection/marketplace-virtual-tables/ |
+| Set up a media set sync | palantir/docs/foundry/data-connection/media-set-sync.md | https://www.palantir.com/docs/foundry/data-connection/media-set-sync/ |
+| Migrate to Foundry worker | palantir/docs/foundry/data-connection/migrate-to-foundry-worker.md | https://www.palantir.com/docs/foundry/data-connection/migrate-to-foundry-worker/ |
+| OpenID Connect (OIDC) authentication | palantir/docs/foundry/data-connection/oidc.md | https://www.palantir.com/docs/foundry/data-connection/oidc/ |
+| Optimize JDBC syncs | palantir/docs/foundry/data-connection/optimize-jdbc-syncs.md | https://www.palantir.com/docs/foundry/data-connection/optimize-jdbc-syncs/ |
+| Overview | palantir/docs/foundry/data-connection/overview.md | https://www.palantir.com/docs/foundry/data-connection/overview/ |
+| Permissions reference | palantir/docs/foundry/data-connection/permissions.md | https://www.palantir.com/docs/foundry/data-connection/permissions/ |
+| Push data into a stream | palantir/docs/foundry/data-connection/push-based-ingestion.md | https://www.palantir.com/docs/foundry/data-connection/push-based-ingestion/ |
+| Set up an agent | palantir/docs/foundry/data-connection/set-up-agent.md | https://www.palantir.com/docs/foundry/data-connection/set-up-agent/ |
+| Set up a direct connection | palantir/docs/foundry/data-connection/set-up-direct-connection.md | https://www.palantir.com/docs/foundry/data-connection/set-up-direct-connection/ |
+| Set up a source | palantir/docs/foundry/data-connection/set-up-source.md | https://www.palantir.com/docs/foundry/data-connection/set-up-source/ |
+| Set up a streaming sync | palantir/docs/foundry/data-connection/set-up-streaming-sync.md | https://www.palantir.com/docs/foundry/data-connection/set-up-streaming-sync/ |
+| Set up a sync | palantir/docs/foundry/data-connection/set-up-sync.md | https://www.palantir.com/docs/foundry/data-connection/set-up-sync/ |
+| Source exploration | palantir/docs/foundry/data-connection/source-exploration.md | https://www.palantir.com/docs/foundry/data-connection/source-exploration/ |
+| Sources in Python environments | palantir/docs/foundry/data-connection/sources-in-python.md | https://www.palantir.com/docs/foundry/data-connection/sources-in-python/ |
+| Troubleshooting reference | palantir/docs/foundry/data-connection/syncs-troubleshooting.md | https://www.palantir.com/docs/foundry/data-connection/syncs-troubleshooting/ |
+| Troubleshooting | palantir/docs/foundry/data-connection/troubleshooting.md | https://www.palantir.com/docs/foundry/data-connection/troubleshooting/ |
+| Set up a webhook for the Microsoft Graph API | palantir/docs/foundry/data-connection/webhooks-microsoft-graph-api.md | https://www.palantir.com/docs/foundry/data-connection/webhooks-microsoft-graph-api/ |
+| Overview | palantir/docs/foundry/data-connection/webhooks-overview.md | https://www.palantir.com/docs/foundry/data-connection/webhooks-overview/ |
+| Configuration reference | palantir/docs/foundry/data-connection/webhooks-reference.md | https://www.palantir.com/docs/foundry/data-connection/webhooks-reference/ |
+| Set up a webhook | palantir/docs/foundry/data-connection/webhooks-setup.md | https://www.palantir.com/docs/foundry/data-connection/webhooks-setup/ |
 
-#### foundry/data-integration (0/23 copied)
+#### foundry/data-integration (24/24 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Application reference | not copied | https://www.palantir.com/docs/foundry/data-integration/application-reference/ |
-| Branching | not copied | https://www.palantir.com/docs/foundry/data-integration/branching/ |
-| Builds | not copied | https://www.palantir.com/docs/foundry/data-integration/builds/ |
-| Change data capture (CDC) | not copied | https://www.palantir.com/docs/foundry/data-integration/change-data-capture/ |
-| Connecting to data | not copied | https://www.palantir.com/docs/foundry/data-integration/connecting-to-data/ |
-| What is a data pipeline? | not copied | https://www.palantir.com/docs/foundry/data-integration/data-pipeline/ |
-| Datasets | not copied | https://www.palantir.com/docs/foundry/data-integration/datasets/ |
-| Flink fundamentals | not copied | https://www.palantir.com/docs/foundry/data-integration/flink-streaming/ |
-| Palantir-provided drivers for JDBC sources | not copied | https://www.palantir.com/docs/foundry/data-integration/foundry-provided-drivers/ |
-| S3-compatible API for Foundry datasets | not copied | https://www.palantir.com/docs/foundry/data-integration/foundry-s3-api/ |
-| Health checks | not copied | https://www.palantir.com/docs/foundry/data-integration/health-checks/ |
-| Iceberg tables | not copied | https://www.palantir.com/docs/foundry/data-integration/iceberg-tables/ |
-| Media sets (unstructured data) | not copied | https://www.palantir.com/docs/foundry/data-integration/media-sets/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-integration/overview/ |
-| Reset stream | not copied | https://www.palantir.com/docs/foundry/data-integration/reset-stream/ |
-| Schedules | not copied | https://www.palantir.com/docs/foundry/data-integration/schedules/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-integration/source-type-overview/ |
-| Stream monitoring | not copied | https://www.palantir.com/docs/foundry/data-integration/stream-monitoring/ |
-| Streaming | not copied | https://www.palantir.com/docs/foundry/data-integration/streaming-guide/ |
-| Streaming profiles | not copied | https://www.palantir.com/docs/foundry/data-integration/streaming-profiles/ |
-| Streams | not copied | https://www.palantir.com/docs/foundry/data-integration/streams/ |
-| Views | not copied | https://www.palantir.com/docs/foundry/data-integration/views/ |
-| Virtual tables | not copied | https://www.palantir.com/docs/foundry/data-integration/virtual-tables/ |
+| Application reference | palantir/docs/foundry/data-integration/application-reference.md | https://www.palantir.com/docs/foundry/data-integration/application-reference/ |
+| Branching | palantir/docs/foundry/data-integration/branching.md | https://www.palantir.com/docs/foundry/data-integration/branching/ |
+| Builds | palantir/docs/foundry/data-integration/builds.md | https://www.palantir.com/docs/foundry/data-integration/builds/ |
+| Change data capture (CDC) | palantir/docs/foundry/data-integration/change-data-capture.md | https://www.palantir.com/docs/foundry/data-integration/change-data-capture/ |
+| Connecting to data | palantir/docs/foundry/data-integration/connecting-to-data.md | https://www.palantir.com/docs/foundry/data-integration/connecting-to-data/ |
+| What is a data pipeline? | palantir/docs/foundry/data-integration/data-pipeline.md | https://www.palantir.com/docs/foundry/data-integration/data-pipeline/ |
+| DataProxy | palantir/docs/foundry/data-integration/dataproxy.md | https://www.palantir.com/docs/foundry/data-integration/dataproxy/ |
+| Datasets | palantir/docs/foundry/data-integration/datasets.md | https://www.palantir.com/docs/foundry/data-integration/datasets/ |
+| Flink fundamentals | palantir/docs/foundry/data-integration/flink-streaming.md | https://www.palantir.com/docs/foundry/data-integration/flink-streaming/ |
+| Palantir-provided drivers for JDBC sources | palantir/docs/foundry/data-integration/foundry-provided-drivers.md | https://www.palantir.com/docs/foundry/data-integration/foundry-provided-drivers/ |
+| S3-compatible API for Foundry datasets | palantir/docs/foundry/data-integration/foundry-s3-api.md | https://www.palantir.com/docs/foundry/data-integration/foundry-s3-api/ |
+| Health checks | palantir/docs/foundry/data-integration/health-checks.md | https://www.palantir.com/docs/foundry/data-integration/health-checks/ |
+| Iceberg tables | palantir/docs/foundry/data-integration/iceberg-tables.md | https://www.palantir.com/docs/foundry/data-integration/iceberg-tables/ |
+| Media sets (unstructured data) | palantir/docs/foundry/data-integration/media-sets.md | https://www.palantir.com/docs/foundry/data-integration/media-sets/ |
+| Overview | palantir/docs/foundry/data-integration/overview.md | https://www.palantir.com/docs/foundry/data-integration/overview/ |
+| Reset stream | palantir/docs/foundry/data-integration/reset-stream.md | https://www.palantir.com/docs/foundry/data-integration/reset-stream/ |
+| Schedules | palantir/docs/foundry/data-integration/schedules.md | https://www.palantir.com/docs/foundry/data-integration/schedules/ |
+| Overview | palantir/docs/foundry/data-integration/source-type-overview.md | https://www.palantir.com/docs/foundry/data-integration/source-type-overview/ |
+| Stream monitoring | palantir/docs/foundry/data-integration/stream-monitoring.md | https://www.palantir.com/docs/foundry/data-integration/stream-monitoring/ |
+| Streaming | palantir/docs/foundry/data-integration/streaming-guide.md | https://www.palantir.com/docs/foundry/data-integration/streaming-guide/ |
+| Streaming profiles | palantir/docs/foundry/data-integration/streaming-profiles.md | https://www.palantir.com/docs/foundry/data-integration/streaming-profiles/ |
+| Streams | palantir/docs/foundry/data-integration/streams.md | https://www.palantir.com/docs/foundry/data-integration/streams/ |
+| Views | palantir/docs/foundry/data-integration/views.md | https://www.palantir.com/docs/foundry/data-integration/views/ |
+| Virtual tables | palantir/docs/foundry/data-integration/virtual-tables.md | https://www.palantir.com/docs/foundry/data-integration/virtual-tables/ |
 
 #### foundry/data-lifetime (9/9 copied)
 
@@ -1665,38 +1666,38 @@ Hierarchical catalog of documentation pages and other official publications.
 | Remove a deletion policy | palantir/docs/foundry/data-lifetime/removing-a-policy.md | https://www.palantir.com/docs/foundry/data-lifetime/removing-a-policy/ |
 | View policy activity history | palantir/docs/foundry/data-lifetime/view-changes-applied-policy.md | https://www.palantir.com/docs/foundry/data-lifetime/view-changes-applied-policy/ |
 
-#### foundry/data-lineage (0/19 copied)
+#### foundry/data-lineage (19/19 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Branching data lineage | not copied | https://www.palantir.com/docs/foundry/data-lineage/branching-data-lineage/ |
-| Build datasets | not copied | https://www.palantir.com/docs/foundry/data-lineage/build-datasets/ |
-| View build timeline | not copied | https://www.palantir.com/docs/foundry/data-lineage/build-timeline/ |
-| Check resource permissions | not copied | https://www.palantir.com/docs/foundry/data-lineage/check-permissions/ |
-| View dataset preview and logic | not copied | https://www.palantir.com/docs/foundry/data-lineage/dataset-preview-logic/ |
-| Roll back a dataset | not copied | https://www.palantir.com/docs/foundry/data-lineage/dataset-rollback/ |
-| Graph elements reference | not copied | https://www.palantir.com/docs/foundry/data-lineage/elements-reference/ |
-| Explore artifacts and ontology entities | not copied | https://www.palantir.com/docs/foundry/data-lineage/explore-artifacts/ |
-| Explore data lineage | not copied | https://www.palantir.com/docs/foundry/data-lineage/explore-lineage/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/data-lineage/faq/ |
-| Find datasets with a given column | not copied | https://www.palantir.com/docs/foundry/data-lineage/find-column/ |
-| Manage schedules | not copied | https://www.palantir.com/docs/foundry/data-lineage/manage-schedules/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/data-lineage/navigation/ |
-| Node coloring | not copied | https://www.palantir.com/docs/foundry/data-lineage/node-coloring/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-lineage/overview/ |
-| Roll back a pipeline | not copied | https://www.palantir.com/docs/foundry/data-lineage/pipeline-rollback/ |
-| Save and share a graph | not copied | https://www.palantir.com/docs/foundry/data-lineage/save-share-graph/ |
-| See the impact of marking changes | not copied | https://www.palantir.com/docs/foundry/data-lineage/see-impact-marking-changes/ |
-| Understand out-of-date datasets | not copied | https://www.palantir.com/docs/foundry/data-lineage/stale-datasets/ |
+| Branching data lineage | palantir/docs/foundry/data-lineage/branching-data-lineage.md | https://www.palantir.com/docs/foundry/data-lineage/branching-data-lineage/ |
+| Build datasets | palantir/docs/foundry/data-lineage/build-datasets.md | https://www.palantir.com/docs/foundry/data-lineage/build-datasets/ |
+| View build timeline | palantir/docs/foundry/data-lineage/build-timeline.md | https://www.palantir.com/docs/foundry/data-lineage/build-timeline/ |
+| Check resource permissions | palantir/docs/foundry/data-lineage/check-permissions.md | https://www.palantir.com/docs/foundry/data-lineage/check-permissions/ |
+| View dataset preview and logic | palantir/docs/foundry/data-lineage/dataset-preview-logic.md | https://www.palantir.com/docs/foundry/data-lineage/dataset-preview-logic/ |
+| Roll back a dataset | palantir/docs/foundry/data-lineage/dataset-rollback.md | https://www.palantir.com/docs/foundry/data-lineage/dataset-rollback/ |
+| Graph elements reference | palantir/docs/foundry/data-lineage/elements-reference.md | https://www.palantir.com/docs/foundry/data-lineage/elements-reference/ |
+| Explore artifacts and ontology entities | palantir/docs/foundry/data-lineage/explore-artifacts.md | https://www.palantir.com/docs/foundry/data-lineage/explore-artifacts/ |
+| Explore data lineage | palantir/docs/foundry/data-lineage/explore-lineage.md | https://www.palantir.com/docs/foundry/data-lineage/explore-lineage/ |
+| FAQ | palantir/docs/foundry/data-lineage/faq.md | https://www.palantir.com/docs/foundry/data-lineage/faq/ |
+| Find datasets with a given column | palantir/docs/foundry/data-lineage/find-column.md | https://www.palantir.com/docs/foundry/data-lineage/find-column/ |
+| Manage schedules | palantir/docs/foundry/data-lineage/manage-schedules.md | https://www.palantir.com/docs/foundry/data-lineage/manage-schedules/ |
+| Navigation | palantir/docs/foundry/data-lineage/navigation.md | https://www.palantir.com/docs/foundry/data-lineage/navigation/ |
+| Node coloring | palantir/docs/foundry/data-lineage/node-coloring.md | https://www.palantir.com/docs/foundry/data-lineage/node-coloring/ |
+| Overview | palantir/docs/foundry/data-lineage/overview.md | https://www.palantir.com/docs/foundry/data-lineage/overview/ |
+| Roll back a pipeline | palantir/docs/foundry/data-lineage/pipeline-rollback.md | https://www.palantir.com/docs/foundry/data-lineage/pipeline-rollback/ |
+| Save and share a graph | palantir/docs/foundry/data-lineage/save-share-graph.md | https://www.palantir.com/docs/foundry/data-lineage/save-share-graph/ |
+| See the impact of marking changes | palantir/docs/foundry/data-lineage/see-impact-marking-changes.md | https://www.palantir.com/docs/foundry/data-lineage/see-impact-marking-changes/ |
+| Understand out-of-date datasets | palantir/docs/foundry/data-lineage/stale-datasets.md | https://www.palantir.com/docs/foundry/data-lineage/stale-datasets/ |
 
-#### foundry/dataset-preview (0/4 copied)
+#### foundry/dataset-preview (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| CSV parsing | not copied | https://www.palantir.com/docs/foundry/dataset-preview/csv-parsing/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/dataset-preview/dataset-preview-faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/dataset-preview/overview/ |
-| Time Travel | not copied | https://www.palantir.com/docs/foundry/dataset-preview/time-travel/ |
+| CSV parsing | palantir/docs/foundry/dataset-preview/csv-parsing.md | https://www.palantir.com/docs/foundry/dataset-preview/csv-parsing/ |
+| FAQ | palantir/docs/foundry/dataset-preview/dataset-preview-faq.md | https://www.palantir.com/docs/foundry/dataset-preview/dataset-preview-faq/ |
+| Overview | palantir/docs/foundry/dataset-preview/overview.md | https://www.palantir.com/docs/foundry/dataset-preview/overview/ |
+| Time Travel | palantir/docs/foundry/dataset-preview/time-travel.md | https://www.palantir.com/docs/foundry/dataset-preview/time-travel/ |
 
 #### foundry/dev-toolchain (1/1 copied)
 
@@ -1775,14 +1776,14 @@ Hierarchical catalog of documentation pages and other official publications.
 | Suggestion Functions | palantir/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions/ |
 | Validation rules | palantir/docs/foundry/dynamic-scheduling/scheduling-validation-rules.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-validation-rules/ |
 
-#### foundry/email (0/4 copied)
+#### foundry/email (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Email allowlisting | not copied | https://www.palantir.com/docs/foundry/email/email-allowlisting/ |
-| Email content redaction | not copied | https://www.palantir.com/docs/foundry/email/email-content-redaction/ |
-| Email suppression management | not copied | https://www.palantir.com/docs/foundry/email/email-suppression-management/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/email/overview/ |
+| Email allowlisting | palantir/docs/foundry/email/email-allowlisting.md | https://www.palantir.com/docs/foundry/email/email-allowlisting/ |
+| Email content redaction | palantir/docs/foundry/email/email-content-redaction.md | https://www.palantir.com/docs/foundry/email/email-content-redaction/ |
+| Email suppression management | palantir/docs/foundry/email/email-suppression-management.md | https://www.palantir.com/docs/foundry/email/email-suppression-management/ |
+| Overview | palantir/docs/foundry/email/overview.md | https://www.palantir.com/docs/foundry/email/overview/ |
 
 #### foundry/evaluate-models (8/8 copied)
 
@@ -1797,52 +1798,52 @@ Hierarchical catalog of documentation pages and other official publications.
 | Evaluate model performance in code | palantir/docs/foundry/evaluate-models/model-evaluation-code.md | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/ |
 | Review model metrics in the evaluation dashboard | palantir/docs/foundry/evaluate-models/review-model-metrics.md | https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/ |
 
-#### foundry/flow-capture (0/3 copied)
+#### foundry/flow-capture (3/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Generate documentation from a workflow | not copied | https://www.palantir.com/docs/foundry/flow-capture/generate-documentation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/flow-capture/overview/ |
-| Record a workflow | not copied | https://www.palantir.com/docs/foundry/flow-capture/record-a-workflow/ |
+| Generate documentation from a workflow | palantir/docs/foundry/flow-capture/generate-documentation.md | https://www.palantir.com/docs/foundry/flow-capture/generate-documentation/ |
+| Overview | palantir/docs/foundry/flow-capture/overview.md | https://www.palantir.com/docs/foundry/flow-capture/overview/ |
+| Record a workflow | palantir/docs/foundry/flow-capture/record-a-workflow.md | https://www.palantir.com/docs/foundry/flow-capture/record-a-workflow/ |
 
-#### foundry/forms (0/18 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Attachments field | not copied | https://www.palantir.com/docs/foundry/forms/attachments-field/ |
-| Auto-populating fields | not copied | https://www.palantir.com/docs/foundry/forms/auto-populating-fields/ |
-| Code Editor | not copied | https://www.palantir.com/docs/foundry/forms/code-editor/ |
-| Create a form | not copied | https://www.palantir.com/docs/foundry/forms/create-a-form/ |
-| Data-backed fields | not copied | https://www.palantir.com/docs/foundry/forms/data-backed-fields/ |
-| FAQs | not copied | https://www.palantir.com/docs/foundry/forms/faqs/ |
-| Generate primary key | not copied | https://www.palantir.com/docs/foundry/forms/generate-primary-key/ |
-| Integrate with other applications | not copied | https://www.palantir.com/docs/foundry/forms/integrate/ |
-| Multiplicity | not copied | https://www.palantir.com/docs/foundry/forms/multiplicity/ |
-| Receive notifications | not copied | https://www.palantir.com/docs/foundry/forms/notifications/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/forms/overview/ |
-| Permissions | not copied | https://www.palantir.com/docs/foundry/forms/permissions/ |
-| Review and edit responses | not copied | https://www.palantir.com/docs/foundry/forms/review-edit-responses/ |
-| Share with other users | not copied | https://www.palantir.com/docs/foundry/forms/share-form/ |
-| Sheets | not copied | https://www.palantir.com/docs/foundry/forms/sheets/ |
-| Simple fields | not copied | https://www.palantir.com/docs/foundry/forms/simple-fields/ |
-| Transforms | not copied | https://www.palantir.com/docs/foundry/forms/transforms/ |
-| Validators | not copied | https://www.palantir.com/docs/foundry/forms/validators/ |
-
-#### foundry/foundry-adoption (0/11 copied)
+#### foundry/forms (18/18 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Governance processes | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/governance-processes/ |
-| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-1-roles/ |
-| Phase 1 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-1/ |
-| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-2-roles/ |
-| Phase 2 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-2/ |
-| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-3-roles/ |
-| Phase 3 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-3/ |
-| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-4-roles/ |
-| Phase 4 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-4/ |
-| Foundry Program overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/program-overview/ |
-| Program development phases | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/program-team-development-phases/ |
+| Attachments field | palantir/docs/foundry/forms/attachments-field.md | https://www.palantir.com/docs/foundry/forms/attachments-field/ |
+| Auto-populating fields | palantir/docs/foundry/forms/auto-populating-fields.md | https://www.palantir.com/docs/foundry/forms/auto-populating-fields/ |
+| Code Editor | palantir/docs/foundry/forms/code-editor.md | https://www.palantir.com/docs/foundry/forms/code-editor/ |
+| Create a form | palantir/docs/foundry/forms/create-a-form.md | https://www.palantir.com/docs/foundry/forms/create-a-form/ |
+| Data-backed fields | palantir/docs/foundry/forms/data-backed-fields.md | https://www.palantir.com/docs/foundry/forms/data-backed-fields/ |
+| FAQs | palantir/docs/foundry/forms/faqs.md | https://www.palantir.com/docs/foundry/forms/faqs/ |
+| Generate primary key | palantir/docs/foundry/forms/generate-primary-key.md | https://www.palantir.com/docs/foundry/forms/generate-primary-key/ |
+| Integrate with other applications | palantir/docs/foundry/forms/integrate.md | https://www.palantir.com/docs/foundry/forms/integrate/ |
+| Multiplicity | palantir/docs/foundry/forms/multiplicity.md | https://www.palantir.com/docs/foundry/forms/multiplicity/ |
+| Receive notifications | palantir/docs/foundry/forms/notifications.md | https://www.palantir.com/docs/foundry/forms/notifications/ |
+| Overview | palantir/docs/foundry/forms/overview.md | https://www.palantir.com/docs/foundry/forms/overview/ |
+| Permissions | palantir/docs/foundry/forms/permissions.md | https://www.palantir.com/docs/foundry/forms/permissions/ |
+| Review and edit responses | palantir/docs/foundry/forms/review-edit-responses.md | https://www.palantir.com/docs/foundry/forms/review-edit-responses/ |
+| Share with other users | palantir/docs/foundry/forms/share-form.md | https://www.palantir.com/docs/foundry/forms/share-form/ |
+| Sheets | palantir/docs/foundry/forms/sheets.md | https://www.palantir.com/docs/foundry/forms/sheets/ |
+| Simple fields | palantir/docs/foundry/forms/simple-fields.md | https://www.palantir.com/docs/foundry/forms/simple-fields/ |
+| Transforms | palantir/docs/foundry/forms/transforms.md | https://www.palantir.com/docs/foundry/forms/transforms/ |
+| Validators | palantir/docs/foundry/forms/validators.md | https://www.palantir.com/docs/foundry/forms/validators/ |
+
+#### foundry/foundry-adoption (11/11 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Governance processes | palantir/docs/foundry/foundry-adoption/governance-processes.md | https://www.palantir.com/docs/foundry/foundry-adoption/governance-processes/ |
+| Roles and responsibilities | palantir/docs/foundry/foundry-adoption/phase-1-roles.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-1-roles/ |
+| Phase 1 overview | palantir/docs/foundry/foundry-adoption/phase-1.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-1/ |
+| Roles and responsibilities | palantir/docs/foundry/foundry-adoption/phase-2-roles.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-2-roles/ |
+| Phase 2 overview | palantir/docs/foundry/foundry-adoption/phase-2.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-2/ |
+| Roles and responsibilities | palantir/docs/foundry/foundry-adoption/phase-3-roles.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-3-roles/ |
+| Phase 3 overview | palantir/docs/foundry/foundry-adoption/phase-3.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-3/ |
+| Roles and responsibilities | palantir/docs/foundry/foundry-adoption/phase-4-roles.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-4-roles/ |
+| Phase 4 overview | palantir/docs/foundry/foundry-adoption/phase-4.md | https://www.palantir.com/docs/foundry/foundry-adoption/phase-4/ |
+| Foundry Program overview | palantir/docs/foundry/foundry-adoption/program-overview.md | https://www.palantir.com/docs/foundry/foundry-adoption/program-overview/ |
+| Program development phases | palantir/docs/foundry/foundry-adoption/program-team-development-phases.md | https://www.palantir.com/docs/foundry/foundry-adoption/program-team-development-phases/ |
 
 #### foundry/foundry-devops (13/13 copied)
 
