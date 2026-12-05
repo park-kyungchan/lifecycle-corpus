@@ -15,8 +15,11 @@ products: [Foundry, Model Studio, Ontology, AIP Evals, AIP, Regional GPU Hubs, L
 organizations: [McCarthy Building Companies, Palantir]
 summary: McCarthy Building Companies and Palantir describe fine-tuning a small open-weight model in Foundry's Model Studio to flag RFIs that may require a change order. About 110,000 historical RFIs labeled for cost impact were refined using ontology links to change orders, then used for supervised fine-tuning on a GPU hub. The tuned four-billion-parameter model reached about 73% balanced accuracy, beating a frontier model baseline at a fraction of the cost and with 20% as many false alerts.
 keywords: [fine-tuning, mccarthy, change orders, rfi, model studio, gpu hub, lora, supervised fine-tuning, aip evals, balanced accuracy, sovereignty, ontology, construction]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-05--DwUZpvHjsg.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-05--DwUZpvHjsg.md
 corrections: 7
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Fine-Tuning x McCarthy for Improved Cost Certainty | DevCon 7
 

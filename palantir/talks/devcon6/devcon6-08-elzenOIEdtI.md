@@ -14,8 +14,11 @@ products: [Foundry, Ontology, SuperRepo, Embedded Ontology, OSDK, Workshop, Mark
 organizations: [Palantir, GitHub, CircleCI]
 summary: The presenter introduces SuperRepo, a monorepo that defines the whole application stack (Ontology objects, links, functions, actions, front end and agents) in code, built on top of the Ontology. A local embedded Ontology written in Rust gives a fast developer loop for humans and coding agents without waiting for CI. A live incident-triage demo adds a service object, a foreign key and agent changes, with some live hiccups. SuperRepo is in beta for DevCon users and reaches customer stacks by the end of the month; pipelines, an agent SDK and Python are still to come.
 keywords: [superrepo, developer experience, monorepo, ontology as code, embedded ontology, rust, developer loop, osdk, coding agents, foundry deploy, marketplace, incident triage, worktrees, canary sessions]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-08-elzenOIEdtI.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-08-elzenOIEdtI.md
 corrections: 10
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: DevX: SuperRepo & Agent Development | DevCon 6
 

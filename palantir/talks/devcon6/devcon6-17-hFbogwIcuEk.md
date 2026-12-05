@@ -13,8 +13,11 @@ products: [Ontology SQL, Ontology, Foundry, OSDK]
 organizations: []
 summary: Gaetan of Object Set Service announces Ontology SQL, a rewritten ontology query engine that parses, plans, optimizes and runs SQL directly against ontology storage. It supports ontology governance and modeling primitives such as interfaces, derived properties, branching and scenarios, using the Spark SQL and ANSI dialect. A platform SDK endpoint is released, and SQL native functions are a new kind of Foundry function with parameters from the DECLARE statement.
 keywords: [ontology sql, object sets, query engine, spark sql, ansi, interfaces, derived properties, branching, scenarios, sql native functions, osdk]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-17-hFbogwIcuEk.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-17-hFbogwIcuEk.md
 corrections: 2
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Query the Ontology Directly in Ontology SQL
 

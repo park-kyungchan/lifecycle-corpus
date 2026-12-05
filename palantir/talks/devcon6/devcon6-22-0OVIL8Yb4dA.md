@@ -13,8 +13,11 @@ products: [Foundry, Ontology]
 organizations: [Antonine]
 summary: Zach Wilson presents Antonine, a deal-intelligence product for private equity firms, family offices and real estate investors. It turns a deal teaser into a diligence screen, a first-pass IC memo and a pre-populated financial model in under 10 minutes, work that he says takes an analyst 6 to 10 hours. A demo shows an Excel model saved as a template into the Ontology and a teaser uploaded to produce a scored digest, memo and populated model. He closes with why Foundry mattered, citing the Ontology, agent orchestration and multi-tenant security. The transcript has a short gap between 02:35 and 03:50 in the source.
 keywords: [private equity, deal intelligence, diligence, ic memo, financial model, excel plugin, ontology, agent orchestration, multi-tenant security, startup fellowship]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-22-0OVIL8Yb4dA.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-22-0OVIL8Yb4dA.md
 corrections: 2
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Startup Fellowship 002: Antonine | DevCon 6
 

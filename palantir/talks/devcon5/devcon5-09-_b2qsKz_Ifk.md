@@ -13,8 +13,11 @@ products: [Ontology, Foundry, AIP, Gotham, Pipeline Builder, AIP Logic, Workshop
 organizations: [Palantir]
 summary: Landon Carter walks through advanced Ontology features and four Ontology design principles borrowed from software engineering: domain-driven design, Don't Repeat Yourself, Open-Closed, and Producer Extends, Consumer Super. He covers interfaces (including multi-inheritance), structs with reducers and struct main fields, derived properties, security layering up to sub-cell security and entity resolution, and object-backed link types, tying each feature back to the principles. The talk argues the Ontology is effectively the software powering an organization and that its depth is battle-tested from Gotham through Foundry and AIP.
 keywords: [ontology, design principles, domain-driven design, interfaces, multi-inheritance, structs, reducers, struct main fields, derived properties, object security policies, entity resolution, object-backed link types, gotham, agents]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-09-_b2qsKz_Ifk.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-09-_b2qsKz_Ifk.md
 corrections: 7
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Deep Dive: Advanced Ontology | DevCon 5
 

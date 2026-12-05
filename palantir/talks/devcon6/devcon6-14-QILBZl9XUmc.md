@@ -13,8 +13,11 @@ products: [AIP, Chatbot Studio, AIP Analyst, OSDK]
 organizations: []
 summary: Krish from the Agent Infra team presents agentic code execution infrastructure, a shared sandbox where agents run code and iterate on files. It was built after nearly every agent on Chatbot Studio needed code execution. AIP Analyst already uses it with SQL and Python, no-code agents can use it in Chatbot Studio, and an SDK serves pro-code workflows. Custom environments with arbitrary libraries are planned through OSDK.
 keywords: [code execution, sandbox, agents, chatbot studio, aip analyst, matplotlib, numpy, pptx, sdk, osdk]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-14-QILBZl9XUmc.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-14-QILBZl9XUmc.md
 corrections: 1
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Code Execution for AIP Agents
 

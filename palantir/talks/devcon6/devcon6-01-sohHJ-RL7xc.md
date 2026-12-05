@@ -17,8 +17,11 @@ products: [Orchestrator, Agent Engine, Agent SDK, AIP Evolve, SuperRepo, Foundry
 organizations: []
 summary: A hype reel for DevCon 6 that mixes Palantir presenter clips with customer and builder reactions. It introduces the Agent Stack, a set of products for production agents, and frames agent trust as the main bottleneck. Orchestrator is described as providing suspension, durability and isolation. Agent Engine and Agent SDK, AIP Evolve (stated to cut latency by 60 to 90%) and the SuperRepo developer experience are teased. A maritime example shows an Agent Engine agent rerouting ships after a human rejects an alert.
 keywords: [agent stack, trust, orchestrator, durability, isolation, agent engine, agent sdk, aip evolve, superrepo, ontology, maritime, human-in-the-loop]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-01-sohHJ-RL7xc.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-01-sohHJ-RL7xc.md
 corrections: 7
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Agents That Do Real Work | Hype Reel | DevCon 6
 

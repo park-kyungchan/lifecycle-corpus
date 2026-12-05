@@ -17,6 +17,9 @@ summary: Natasha Armbrust and Eran Witkon introduce how to build Ontology-backed
 keywords: [aip agent studio, ontology, ontology-mcp, omcp, mcp, osdk, dev console, workshop, agents, microsoft copilot studio, anthropic sdk, openai sdk, oauth]
 source: palantir/raw/talks/devcon4/devcon4-06-QMKRMEuCoaU.md
 corrections: 2
+transcript_source: gemini-video
+writer_model: gemini-4-hydrogen
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: AIP Agents and Ontology-MCP | DevCon 4
 

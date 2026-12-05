@@ -2,7 +2,8 @@
 
   python3 -I -B ci/check_palantir.py             check; one line `<code>@<path>[:<line>]` per refusal
   python3 -I -B ci/check_palantir.py --render    write palantir/INDEX.md, palantir/TRENDS.md,
-                                                 palantir/SOURCES.md and their lines of SHA256SUMS, then check
+                                                 palantir/SOURCES.md, palantir/talks/INDEX.md and their
+                                                 lines of SHA256SUMS, then check
   python3 -I -B ci/check_palantir.py --former P  print the present path of the file that had path P
 
 The tree checked is the directory that holds this file's ci/. While palantir/index/manifest.jsonl
@@ -28,7 +29,9 @@ ROUTES = "palantir/index/routes.jsonl"
 INDEX = "palantir/INDEX.md"
 TRENDS = "palantir/TRENDS.md"
 SOURCES = "palantir/SOURCES.md"
-RENDERED = (INDEX, TRENDS, SOURCES)
+TALKS_INDEX = "palantir/talks/INDEX.md"
+TALKS_README = "palantir/talks/README.md"
+RENDERED = (INDEX, TRENDS, SOURCES, TALKS_INDEX)
 REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES)
 INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES))
 
@@ -37,7 +40,11 @@ SOURCE_KINDS = ("blog", "site", "whitepaper", "community", "talk-video")
 CELL_IDS = frozenset(["why", "method", "agents"] + [
     f"{layer}-{facet}" for layer in ("language", "engine", "toolchain")
     for facet in ("data", "logic", "action", "security")])
-TALK_KEYS = ("event", "title", "session_type", "duration")
+TALK_KEYS = ("event", "title", "session_type", "duration", "video_id", "url", "transcript_source",
+             "writer_model", "synthesized")
+TRANSCRIPT_SOURCES = ("asr", "youtube-captions", "gemini-video")
+ABSOLUTE = re.compile(r"(/|~/|[A-Za-z]:[\\/]|\\\\)")
+HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 ROLES = ("decides", "also", "said")
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\Z")
@@ -95,8 +102,45 @@ def front_matter(text):
     return None
 
 
+def flow_list(value):
+    """The items of a flow list `[a, b]` of front matter, or None when the value is not one."""
+    if not isinstance(value, str) or not (value.startswith("[") and value.endswith("]")):
+        return None
+    return [unquote(x.strip()) for x in value[1:-1].split(",") if x.strip()]
+
+
 def talk_ok(fm):
-    return fm is not None and all(fm.get(k) for k in TALK_KEYS)
+    return (fm is not None and all(fm.get(k) for k in TALK_KEYS)
+            and fm["transcript_source"] in TRANSCRIPT_SOURCES and bool(flow_list(fm["synthesized"])))
+
+
+def body_of(text):
+    """The text after the front matter (all of it when there is none)."""
+    lines = text.split("\n")
+    if lines and lines[0].rstrip() == "---":
+        for i in range(1, len(lines)):
+            if lines[i].rstrip() == "---":
+                return "\n".join(lines[i + 1:])
+    return text
+
+
+def synthesized_ranges(text, names):
+    """[first, last] line numbers of each section whose heading is one of names."""
+    lines = text.splitlines()
+    start = 0
+    if lines and lines[0].rstrip() == "---":
+        start = next((i + 1 for i in range(1, len(lines)) if lines[i].rstrip() == "---"), 0)
+    heads = []
+    for i in range(start, len(lines)):
+        m = HEADING.match(lines[i])
+        if m:
+            heads.append((i + 1, len(m.group(1)), m.group(2)))
+    out = []
+    for k, (n, level, name) in enumerate(heads):
+        if name in names:
+            end = next((m for m, lv, _ in heads[k + 1:] if lv <= level), len(lines) + 1)
+            out.append((n, end - 1))
+    return out
 
 
 def read_text(path):
@@ -143,14 +187,19 @@ def is_silent(v):
     return v is False or is_text(v)
 
 
+def is_terms(v):
+    return isinstance(v, list) and len(v) > 0 and all(is_text(x) for x in v)
+
+
 MANIFEST_FIELDS = {"path": is_text, "sha256": is_str_or_null, "class": is_str,
                    "source": is_str_or_null, "copied": is_str_or_null,
                    "title": is_str_or_null, "former": is_former}
-MANIFEST_OPTIONAL = {"markdown_sha256": is_str}
+MANIFEST_OPTIONAL = {"markdown_sha256": is_str, "same_as": is_text}
 PAGE_FIELDS = {"url": is_text, "section": is_str, "title": is_str, "path": is_str_or_null}
 SOURCE_FIELDS = {"url": is_text, "kind": is_str, "title": is_str,
                  "date_published": is_str_or_null, "path": is_str_or_null}
 DECISION_FIELDS = {"id": is_text, "cell": is_str, "question": is_text, "silent": is_silent}
+DECISION_OPTIONAL = {"search": is_terms}
 ROUTE_FIELDS = {"decision": is_str, "role": is_str, "path": is_str, "lines": is_lines,
                 "quote": is_str}
 SAID_FIELDS = {"event": is_text, "date": is_str_or_null, "confirms": is_str}
@@ -171,7 +220,23 @@ def manifest_shaped(obj):
         return False
     if not rest:
         return True
-    return obj["class"] == "documentation" and shaped(rest, MANIFEST_OPTIONAL)
+    if not set(rest) <= set(MANIFEST_OPTIONAL):
+        return False
+    if "markdown_sha256" in rest and obj["class"] != "documentation":
+        return False
+    if "same_as" in rest and obj["class"] not in ("documentation", "writing"):
+        return False
+    return all(MANIFEST_OPTIONAL[k](v) for k, v in rest.items())
+
+
+def decision_shaped(obj):
+    if not isinstance(obj, dict):
+        return False
+    base = {k: obj[k] for k in DECISION_FIELDS if k in obj}
+    rest = {k: v for k, v in obj.items() if k not in DECISION_FIELDS}
+    if not shaped(base, DECISION_FIELDS):
+        return False
+    return not rest or (obj["silent"] is not False and shaped(rest, DECISION_OPTIONAL))
 
 
 def route_shaped(obj):
@@ -251,6 +316,7 @@ def check(root, rendering=False):
         check_decisions(s)
     if (root / ROUTES).is_file():
         check_routes(s)
+    check_duplicates(s)
     check_outside(s)
     return s
 
@@ -259,11 +325,18 @@ def check_places(s):
     for rel in s.files:
         if rel.startswith("palantir/index/") and rel not in INDEX_FILES:
             s.refuse("index_file_unknown", rel)
+        parts = rel.split("/")
+        if len(parts) == 3 and parts[1] == "talks" and rel not in (TALKS_README, TALKS_INDEX):
+            s.refuse("hand_index", rel)
         cls = class_of(rel)
+        fm = None
+        if rel.endswith(".md"):
+            fm = front_matter(read_text(s.root / rel))
+            if fm is not None and any(ABSOLUTE.match(v) for v in fm.values()):
+                s.refuse("foreign_path", rel)
         if cls is None:
             s.refuse("place_unknown", rel)
         elif cls == "talk":
-            fm = front_matter(read_text(s.root / rel))
             s.fm[rel] = fm
             if not talk_ok(fm):
                 s.refuse("talk_front_matter_missing", rel)
@@ -372,7 +445,7 @@ def check_decisions(s):
     cell_ids = {c["id"] for c in s.cells}
     prev = None
     for n, obj in jsonl(s.root, DECISIONS):
-        if not shaped(obj, DECISION_FIELDS):
+        if not decision_shaped(obj):
             s.refuse("record_invalid", DECISIONS, n)
             continue
         if prev is not None and obj["id"] == prev:
@@ -392,6 +465,7 @@ def check_routes(s):
     decided = set()
     prev = None
     lengths = {}
+    synthesized = {}
     for n, obj in jsonl(s.root, ROUTES):
         if not route_shaped(obj):
             s.refuse("record_invalid", ROUTES, n)
@@ -433,12 +507,19 @@ def check_routes(s):
             fm = s.fm.get(path)
             if fm is not None and fm.get("event") and fm["event"] != obj["event"]:
                 s.refuse("said_event_differs", ROUTES, n)
+        if s.records[path][1].get("same_as") is not None:
+            s.refuse("same_as_routed", ROUTES, n)
         if role == "decides" and cls == "documentation":
             decided.add(obj["decision"])
         f = s.root / path
         if not f.is_file():
             continue
         lines = lengths.setdefault(path, read_text(f).splitlines())
+        names = flow_list((s.fm.get(path) or {}).get("synthesized")) if cls == "talk" else None
+        if names:
+            spans = synthesized.setdefault(path, synthesized_ranges("\n".join(lines), names))
+            if any(a <= last and first <= b for first, last in spans):
+                s.refuse("route_into_synthesis", ROUTES, n)
         if not 1 <= a <= b <= len(lines):
             s.refuse("lines_out_of_range", ROUTES, n)
         elif 6 <= words <= 30 and normal(obj["quote"]) not in normal("\n".join(lines[a - 1:b])):
@@ -448,6 +529,32 @@ def check_routes(s):
             s.refuse("decision_undecided", DECISIONS, n)
         if d["silent"] is not False and d["id"] in decided:
             s.refuse("silent_decided", DECISIONS, n)
+
+
+def check_duplicates(s):
+    """Files of class documentation or writing with one body must lead by same_as to one file."""
+    same_as = {p: obj.get("same_as") for p, (_, obj) in s.records.items()}
+
+    def primary(p):
+        seen = set()
+        while same_as.get(p) is not None and p not in seen:
+            seen.add(p)
+            p = same_as[p]
+        return p
+
+    groups = {}
+    for rel in s.files:
+        if class_of(rel) in ("documentation", "writing") and rel in s.records:
+            body = normal(body_of(read_text(s.root / rel)))
+            key = hashlib.sha256(body.encode("utf-8")).hexdigest()
+            groups.setdefault(key, []).append(rel)
+    for paths in groups.values():
+        if len(paths) < 2:
+            continue
+        first = primary(paths[0])
+        for rel in paths[1:]:
+            if primary(rel) != first:
+                s.refuse("duplicate_body", rel)
 
 
 def check_outside(s):
@@ -577,6 +684,29 @@ def render(s):
             out += ["No route of role said yet.", ""]
     trends = "\n".join(out[:-1]) + "\n"
 
+    out = [f"Rendered by `{RENDER_COMMAND}` from the front matter of the session files under"
+           " palantir/talks/; do not edit it by hand.", "",
+           "# Palantir talks: session files by event", "",
+           f"{len(talks)} session files of {len(events)} events, from the newest event. Cite only"
+           " a file's transcript: the sections its `synthesized` names were written by a model"
+           " and are never cited.", ""]
+    if not events:
+        out += ["No session file yet.", ""]
+    for e in events:
+        rows = [(rel, fm) for rel, fm in talks if fm["event"] == e]
+        out += [f"## {cell_text(e)} ({len(rows)} session{'' if len(rows) == 1 else 's'})", "",
+                "| File | Title | Session type | Duration | Video | Transcript source | Writer model"
+                " | Synthesized |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for rel, fm in rows:
+            synth = ", ".join(flow_list(fm.get("synthesized")) or [])
+            out.append(f"| {rel} | {cell_text(fm.get('title', ''))} |"
+                       f" {cell_text(fm.get('session_type', ''))} |"
+                       f" {cell_text(fm.get('duration', ''))} | {cell_text(fm.get('url', ''))} |"
+                       f" {cell_text(fm.get('transcript_source', ''))} |"
+                       f" {cell_text(fm.get('writer_model', ''))} | {cell_text(synth)} |")
+        out.append("")
+    talks_index = "\n".join(out[:-1]) + "\n"
+
     def product_of(page):
         p = urllib.parse.urlparse(page["url"]).path.lstrip("/")
         if p.startswith("docs/"):
@@ -648,7 +778,7 @@ def render(s):
         out.append("")
 
     sources = "\n".join(out[:-1]) + "\n"
-    return {INDEX: index, TRENDS: trends, SOURCES: sources}
+    return {INDEX: index, TRENDS: trends, SOURCES: sources, TALKS_INDEX: talks_index}
 
 
 def write_sums(root, texts):

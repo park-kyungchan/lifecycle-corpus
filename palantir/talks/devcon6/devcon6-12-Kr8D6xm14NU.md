@@ -13,8 +13,11 @@ products: [AIP, Foundry, AI FDE]
 organizations: []
 summary: Saakshaat of the AIP Infra team introduces Registered Models, a way to bring models from any provider or account into Foundry and use them across AIP apps. Models can come from a hosted provider through a REST API Data Connection or from a compute module in Foundry. The demo registers a Gemma 4 model running in a compute module through Control Panel and then uses it in AI FDE. Compute modules backed by registered models support LLM federation and self-hosted, sovereign AI.
 keywords: [registered models, bring your own model, compute modules, llm federation, sovereign ai, control panel, rest api data connection, tool calling, rate limits, gemma 4]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-12-Kr8D6xm14NU.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-12-Kr8D6xm14NU.md
 corrections: 3
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Bring Your Own Model to AIP with Registered Models
 

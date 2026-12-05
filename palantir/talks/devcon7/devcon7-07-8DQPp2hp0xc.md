@@ -15,8 +15,11 @@ products: [Foundry, Multimodal Data Plane (MMDP), Iceberg, Virtual Tables, SQL S
 organizations: [Palantir, Databricks, Snowflake, BigQuery]
 summary: Ted and Zander explain data sovereignty in Foundry for the data and the compute and logic layers. The Iceberg catalog is now generally available, with branch schemas, transactional builds, managed maintenance, time travel and a compare tool demonstrated. For compute and logic, they cover one-click conversion between DataFusion and Spark in Pipeline Builder, Pipeline Agents that convert PySpark to Polars, adjudicated runtime upgrades, managed profiles and upcoming Serverless Python Transforms running a trivial job in 0.66 seconds instead of 22.
 keywords: [data sovereignty, multimodal data plane, iceberg, virtual tables, pipeline builder, datafusion, spark, polars, pipeline agents, time travel, serverless python transforms, adjudication, open table formats]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-07-8DQPp2hp0xc.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-07-8DQPp2hp0xc.md
 corrections: 8
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Data Sovereignty with Multi-Modal Data Plane | DevCon 7
 

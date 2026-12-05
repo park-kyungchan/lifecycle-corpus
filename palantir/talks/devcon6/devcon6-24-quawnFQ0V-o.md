@@ -13,8 +13,11 @@ products: [Foundry, Ontology]
 organizations: [Balto Energy, Northern Pacific, Salesforce]
 summary: Frank Chen presents Balto Energy, a vertical AI roll-up of home energy companies that acquires solar and battery contractors and rebuilt the company around Foundry and the Ontology in three months. He describes a single company context graph operationalized in Foundry, with production use cases such as campaign automation and sales-task agents, and two loops: a contractor loop that captures tacit knowledge, and a homeowner loop that builds physics-based digital twins to underwrite energy outcomes. He gives figures for acquisition multiples, campaign speed, hours saved and simulation scale, and closes with scaling plans including term sheets, a first priced round and tax-offset sales.
 keywords: [home energy, roll-up, digital twin, ontology, context graph, solar, battery, tacit knowledge, building physics, ebitda, startup fellowship, agents]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-24-quawnFQ0V-o.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-24-quawnFQ0V-o.md
 corrections: 7
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Startup Fellowship 002: Balto Energy | DevCon 6
 

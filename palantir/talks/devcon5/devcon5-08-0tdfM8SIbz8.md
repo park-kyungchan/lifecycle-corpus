@@ -13,8 +13,11 @@ products: [Foundry, AIP, Multimodal Data Plane (MMDP), Virtual Tables, Iceberg, 
 organizations: [Databricks, BigQuery, Snowflake, Palantir]
 summary: Ted, who co-leads the data plane group, introduces the Multimodal Data Plane (MMDP) as the open data and compute architecture beneath Foundry and AIP, organized into core, storage and compute pillars. He deep dives on two areas. First, the new SQL console, the Furnace dataset query engine, and SQL functions, with a demo from a dataset query to an ontology function, plus a roadmap of integrations. Second, federated compute, including a deep Snowflake integration that lets Foundry-authored Pipeline Builder transforms run on Snowflake over Iceberg tables.
 keywords: [multimodal data plane, mmdp, sql console, furnace, ontology sql, sql functions, federated compute, virtual tables, iceberg, snowflake, single-node compute, spark, pipeline builder, interoperability]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-08-0tdfM8SIbz8.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-08-0tdfM8SIbz8.md
 corrections: 6
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Deep Dive: Interoperability at Scale with the Multimodal Data Plane | DevCon 5
 

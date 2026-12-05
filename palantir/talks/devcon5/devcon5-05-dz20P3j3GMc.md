@@ -15,8 +15,11 @@ products: [Ontology, Scenarios, Object Security Policies, OSDK, Workflow Lineage
 organizations: []
 summary: Kevin and Laura present new foundational Ontology features for agentic workflows through a notional operating room scheduling app that Laura built over a weekend. A nurse uses a voice agent to build scheduling options in Ontology Scenarios, an administrator edits and merges the scenario into production, and the merge triggers an outbound voice call that verifies the patient's identity before sharing details. They then explain Object Security Policies, the security layers on voice agents (network control, model security, identity checks), the Workflow Lineage view of the app, and transactions for atomic multi-action functions. Some features are still in development but are available in some form on the DevCon stack.
 keywords: [ontology, scenarios, object security policies, transactions, voice agents, osdk, workflow lineage, guardrails, atomic functions, what-if analysis, data-persisted sandbox, hipaa]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-05-dz20P3j3GMc.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-05-dz20P3j3GMc.md
 corrections: 10
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Ontology Foundations | DevCon 5
 

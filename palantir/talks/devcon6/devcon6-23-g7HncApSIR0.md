@@ -13,8 +13,11 @@ products: [Foundry, Ontology, OSDK]
 organizations: [Monq, Pacific Aluminum Corp, Claude, Cursor, GitHub, React]
 summary: Jared Staron presents Monq, an AI-powered procurement intelligence platform, and its Negotiation Intelligence Engine (NIE). The NIE generates a supplier negotiation playbook in one click and answers freeform questions through an agent. The stack has four layers on Foundry (data, Ontology, a Claude agent in a Foundry compute module, and a React UI using the OSDK) and is managed as infrastructure as code in a single GitHub monorepo via the Palantir MCP server and REST APIs. A demo shows playbook generation for Pacific Aluminum Corp and a follow-up question answered with MCP tools. Monq is onboarding production clients, starting with a major Turkish automotive manufacturer.
 keywords: [procurement, negotiation intelligence engine, playbook, ontology, claude agent, compute module, osdk, infrastructure as code, mcp, monorepo, startup fellowship]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-23-g7HncApSIR0.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-23-g7HncApSIR0.md
 corrections: 2
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Startup Fellowship 002: Monq | DevCon 6
 

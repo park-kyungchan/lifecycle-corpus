@@ -15,8 +15,11 @@ products: [Foundry, Ontology]
 organizations: [Elmeeda, Fyda Freightliner]
 summary: Abdu Kholmatov presents Elmeeda, which builds a decision and execution layer for fleet maintenance. Its AI agent Tony reads engine and fleet data when a truck breaks down, chooses a repair shop, calls the driver and coordinates cargo handling. A live demo shows a DEF system fault on unit 3820 handled by phone. He states Tony cuts a decision that takes a human coordinator 30 to 40 minutes, grounds every decision in one Ontology on Foundry, and is live across 2,000 power units, with plans to extend to other heavy-asset industries.
 keywords: [fleet maintenance, trucking, downtime, ai agent, ontology, telematics, repair coordination, voice agent, unplanned downtime, startup fellowship]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-25-WmHu-sO42fk.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-25-WmHu-sO42fk.md
 corrections: 3
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Startup Fellowship 002: Elmeeda | DevCon 6
 

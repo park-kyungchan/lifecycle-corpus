@@ -14,8 +14,11 @@ products: [AIP, Orchestrator, Agent Builder, AIP Logic, AI FDE, Model Studio, Re
 organizations: [Palantir, Claude]
 summary: A DevCon 7 hype reel on sovereign AI, built from short clips. Speakers define sovereignty as ownership of the value an organization creates, argue that trust and operational benchmarks matter more than frontier-model scores, and show a tuned four billion parameter model reaching about 73% balanced accuracy with 20% as many false alerts. It announces Regional GPU Hubs for AIP and multi-adapter deployments, teases several upcoming features, and ends with hackathon participants describing how fine-tuning custom models and the new toolkit let them beat the frontier in 36 hours.
 keywords: [sovereign ai, sovereignty, frontier models, fine-tuning, regional gpu hubs, multi-adapter deployments, agent builder, model studio, gemma, hackathon, evals, orchestrator]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-01-rlfYLQzzrcQ.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-01-rlfYLQzzrcQ.md
 corrections: 8
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Beating the Frontier with Sovereign AI | DevCon 7
 

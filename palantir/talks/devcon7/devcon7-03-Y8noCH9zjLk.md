@@ -17,8 +17,11 @@ products: [AIP, Ontology, Scenarios, AIP Evolve, Agent Manager]
 organizations: [Palantir]
 summary: Asbjørn, Ankit, Faisal and Christian argue that organizations must own their evals because public benchmarks are static proxies that cannot say which model gets passengers home. Using the airline rebooking agent from the previous talk, they show how production sessions captured through the Ontology become test cases, how graders run inside Ontology scenarios, and how a new Ontology snapshotting feature replays the exact world state so tests stay valid when data changes. AIP Evolve then runs experiments and a model sweep to propose a cheaper model and a logic fix that passes all eval cases. They tie this to sovereignty and a single connected loop for operations and model training.
 keywords: [evals, benchmarks, sovereignty, ontology, scenarios, ontology snapshotting, aip evolve, agent manager, grader, test cases, rebooking agent, optimization]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-03-Y8noCH9zjLk.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-03-Y8noCH9zjLk.md
 corrections: 8
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Own Your Evals | DevCon 7
 

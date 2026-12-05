@@ -13,8 +13,11 @@ products: [Security Forge, AIP, Ontology, MCP]
 organizations: [Palantir]
 summary: "Nick, an infrastructure security engineer at Palantir, describes how Palantir evolved from single Claude Code sessions to a multi-agent architecture enriched with internal engineering context, resulting in Security Forge. Security Forge closes the vulnerability remediation loop by detecting, validating, remediating and learning, coordinated through the Ontology. Orchestrators for service types, languages and vulnerability classes are modeled in the ontology and run by an execution engine, with findings grounded in CVE, CWE, MITRE ATT&CK and D3FEND. Agent introspection and write-back to the ontology make each run improve on the last."
 keywords: [security forge, defensive cyber, agents, multi-agent, vulnerability remediation, ontology, orchestrators, threat modeling, triage, agent introspection, mcp, claude code, codex]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-09-hymyfucOgSo.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-09-hymyfucOgSo.md
 corrections: 0
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Deep Dive: Security Forge: Wielding Agents for Defensive Cyber
 

@@ -15,8 +15,11 @@ products: [AI FDE, AIP, AIP Logic, AIP Evals, Workshop, Ontology, Foundry, Autom
 organizations: [OSHA]
 summary: The session launches new capabilities in AI FDE through a running demo. A manual safety-incident triage process at a notional manufacturer is turned into an agent. AI FDE explores the Ontology and OSHA documents, builds an AIP Logic function, writes and runs an eval suite, and debugs it from 90% failing to 90% passing in one iteration. Ontology-linked user feedback is then used by AI FDE to fix failures through evals-driven development, and a second agent is built to ask clarifying questions on vague feedback. The closing slides announce AI FDE creating and editing Workshop applications and Automates, automatic mode switching, smart context management and Solution Design tools.
 keywords: [ai fde, aip logic, evals, evals-driven development, agents, workshop, automate, ontology, feedback loop, safety incidents, context management, solution design]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-03-pyudERNI1Qo.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-03-pyudERNI1Qo.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: AI FDE | DevCon 5
 

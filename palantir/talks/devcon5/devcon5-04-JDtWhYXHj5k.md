@@ -15,8 +15,11 @@ products: [Orchestrator, Ontology, AIP Logic, Workflow Builder, OSDK, Workshop, 
 organizations: [Commonwealth Care]
 summary: Matt Hawes and Vishesh launch Orchestrator, a new execution runtime for long-running, durable, interruptible and traceable functions, along with observability features and an object set watcher for live-reloading OSDK and Workshop applications. They demo a medical payer pre-authorization workflow in which an orchestration agent evaluates payer criteria, asks a human for missing information through an Ontology object, suspends on an await condition, and resumes when a document is uploaded and an approval email arrives. Workflow Builder is then used to show metrics such as P99 duration, model usage and line-by-line log search across executions. Orchestrator is announced as available to try in the build sessions.
 keywords: [orchestrator, enterprise automation, long-running execution, durable execution, interruptibility, observability, human-agent collaboration, ontology, aip logic, pre-authorization, await condition, workflow builder]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-04-JDtWhYXHj5k.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-04-JDtWhYXHj5k.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Enterprise Automation | DevCon 5
 

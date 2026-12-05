@@ -18,6 +18,9 @@ summary: At DevCon 4, Palantir's Ankit hosts Chris Simpson from Lear Corporation
 keywords: [ai fde, foundry, ontology, documentation, governance, mrp engine, typescript, pipeline builder, aip logic, code repositories, manufacturing, supply chain, build vs buy, democratization]
 source: palantir/raw/talks/devcon4/devcon4-02-3-fIzVDnpvw.md
 corrections: 3
+transcript_source: gemini-video
+writer_model: gemini-4-hydrogen
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Code in Production: AI FDE x Lear & Trinity Industries | DevCon 4
 

@@ -12,8 +12,11 @@ products: [Pipeline Builder, AIP, AIP Evals]
 organizations: []
 summary: A presenter demonstrates LLM evaluations in Pipeline Builder using a pipeline that summarizes action items from construction site messages. The demo creates an evaluation on an LLM node with test data and an output dataset, then adds a string length evaluator and an LLM-as-a-judge evaluator. After running, results show average and passing percentage; a changed prompt is rerun, compared with the old run, and a prompt diff allows reverting.
 keywords: [llm evaluations, pipeline builder, evaluators, llm-as-a-judge, string length, test data, output dataset, prompt diff, evaluation suite, revert]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-18-0oIygFB-014.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-18-0oIygFB-014.md
 corrections: 2
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: LLM Evals in Pipeline Builder
 

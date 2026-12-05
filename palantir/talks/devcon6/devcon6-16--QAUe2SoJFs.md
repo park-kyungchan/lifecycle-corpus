@@ -13,8 +13,11 @@ products: [Workshop, Ontology, AIP Logic, AI FDE]
 organizations: []
 summary: Minghao of the Ontology team announces interface support in Workshop. Builders can create interface object set variables and build an app against an interface so that all conforming object types work, shown in separate tabs or one table. Interfaces also work with most other widgets. Partial support exists in AIP Logic and Automate, with AI FDE support coming soon.
 keywords: [interfaces, workshop, object set variables, ontology, widgets, filter list, object dropdown, aip logic, automate, ai fde]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-16--QAUe2SoJFs.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-16--QAUe2SoJFs.md
 corrections: 2
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Interfaces in Workshop
 
