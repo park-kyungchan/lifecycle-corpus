@@ -249,37 +249,37 @@
 {"url": "https://www.palantir.com/docs/apollo/managing-notifications/overview/", "section": "apollo/managing-notifications", "title": "Notifications", "path": "palantir/docs/apollo/managing-notifications/overview.md"}
 {"url": "https://www.palantir.com/docs/apollo/managing-notifications/team-notifications/", "section": "apollo/managing-notifications", "title": "Team notifications", "path": "palantir/docs/apollo/managing-notifications/team-notifications.md"}
 {"url": "https://www.palantir.com/docs/apollo/managing-notifications/user-notifications/", "section": "apollo/managing-notifications", "title": "User notifications", "path": "palantir/docs/apollo/managing-notifications/user-notifications.md"}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/create-a-new-product/", "section": "apollo/managing-products", "title": "Create a new Product", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/delete-product-and-product-release/", "section": "apollo/managing-products", "title": "Deleting Products and Releases", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/overview/", "section": "apollo/managing-products", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/product-display-metadata/", "section": "apollo/managing-products", "title": "Edit Product display metadata", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/product-maintenance-window/", "section": "apollo/managing-products", "title": "Product maintenance windows", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/publishing-helm-charts/", "section": "apollo/managing-products", "title": "Creating Helm chart Releases", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/ramped-rollouts/", "section": "apollo/managing-products", "title": "Ramped rollouts", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-products/tracking-product-releases/", "section": "apollo/managing-products", "title": "Tracking Product Releases", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/configure-promotion-pipeline/", "section": "apollo/managing-release-channels", "title": "Configure a Release promotion pipeline", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/create-custom-release-channel/", "section": "apollo/managing-release-channels", "title": "Create a custom Release Channel", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/manual-promotion/", "section": "apollo/managing-release-channels", "title": "Manual promotion", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/overview/", "section": "apollo/managing-release-channels", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-secrets/add-edit-delete-secrets/", "section": "apollo/managing-secrets", "title": "Add, edit, and delete secrets", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-secrets/overview/", "section": "apollo/managing-secrets", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-secrets/reference-and-use-secrets/", "section": "apollo/managing-secrets", "title": "Reference and use secrets", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-teams/create-new-team/", "section": "apollo/managing-teams", "title": "Create a new team", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-teams/overview/", "section": "apollo/managing-teams", "title": "Teams", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-teams/team-contacts/", "section": "apollo/managing-teams", "title": "Team contacts", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-teams/view-edit-existing-teams/", "section": "apollo/managing-teams", "title": "View or edit existing teams", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management/", "section": "apollo/managing-vulnerabilities", "title": "Base image vulnerability management", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades/", "section": "apollo/managing-vulnerabilities", "title": "Upgrade Entities to CVE-recalled Releases", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/overview/", "section": "apollo/managing-vulnerabilities", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/package-based-suppressions/", "section": "apollo/managing-vulnerabilities", "title": "Package-based suppressions", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/promotion-evaluation-security/", "section": "apollo/managing-vulnerabilities", "title": "Add security information to promotion evaluation", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities/", "section": "apollo/managing-vulnerabilities", "title": "Remediating vulnerabilities", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-scanning/", "section": "apollo/managing-vulnerabilities", "title": "Vulnerability scanning", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-suppressions/", "section": "apollo/managing-vulnerabilities", "title": "Vulnerability suppressions", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/recalling-releases/overview/", "section": "apollo/recalling-releases", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/recalling-releases/recall-ranges/", "section": "apollo/recalling-releases", "title": "Recall ranges", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/recalling-releases/recall-release/", "section": "apollo/recalling-releases", "title": "Issue, edit, and revert a recall", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/recalling-releases/roll-off-strategies/", "section": "apollo/recalling-releases", "title": "Roll-off strategies", "path": null}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/create-a-new-product/", "section": "apollo/managing-products", "title": "Create a new Product", "path": "palantir/docs/apollo/managing-products/create-a-new-product.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/delete-product-and-product-release/", "section": "apollo/managing-products", "title": "Deleting Products and Releases", "path": "palantir/docs/apollo/managing-products/delete-product-and-product-release.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/overview/", "section": "apollo/managing-products", "title": "Overview", "path": "palantir/docs/apollo/managing-products/overview.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/product-display-metadata/", "section": "apollo/managing-products", "title": "Edit Product display metadata", "path": "palantir/docs/apollo/managing-products/product-display-metadata.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/product-maintenance-window/", "section": "apollo/managing-products", "title": "Product maintenance windows", "path": "palantir/docs/apollo/managing-products/product-maintenance-window.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/publishing-helm-charts/", "section": "apollo/managing-products", "title": "Creating Helm chart Releases", "path": "palantir/docs/apollo/managing-products/publishing-helm-charts.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/ramped-rollouts/", "section": "apollo/managing-products", "title": "Ramped rollouts", "path": "palantir/docs/apollo/managing-products/ramped-rollouts.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-products/tracking-product-releases/", "section": "apollo/managing-products", "title": "Tracking Product Releases", "path": "palantir/docs/apollo/managing-products/tracking-product-releases.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/configure-promotion-pipeline/", "section": "apollo/managing-release-channels", "title": "Configure a Release promotion pipeline", "path": "palantir/docs/apollo/managing-release-channels/configure-promotion-pipeline.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/create-custom-release-channel/", "section": "apollo/managing-release-channels", "title": "Create a custom Release Channel", "path": "palantir/docs/apollo/managing-release-channels/create-custom-release-channel.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/manual-promotion/", "section": "apollo/managing-release-channels", "title": "Manual promotion", "path": "palantir/docs/apollo/managing-release-channels/manual-promotion.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-release-channels/overview/", "section": "apollo/managing-release-channels", "title": "Overview", "path": "palantir/docs/apollo/managing-release-channels/overview.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-secrets/add-edit-delete-secrets/", "section": "apollo/managing-secrets", "title": "Add, edit, and delete secrets", "path": "palantir/docs/apollo/managing-secrets/add-edit-delete-secrets.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-secrets/overview/", "section": "apollo/managing-secrets", "title": "Overview", "path": "palantir/docs/apollo/managing-secrets/overview.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-secrets/reference-and-use-secrets/", "section": "apollo/managing-secrets", "title": "Reference and use secrets", "path": "palantir/docs/apollo/managing-secrets/reference-and-use-secrets.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-teams/create-new-team/", "section": "apollo/managing-teams", "title": "Create a new team", "path": "palantir/docs/apollo/managing-teams/create-new-team.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-teams/overview/", "section": "apollo/managing-teams", "title": "Teams", "path": "palantir/docs/apollo/managing-teams/overview.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-teams/team-contacts/", "section": "apollo/managing-teams", "title": "Team contacts", "path": "palantir/docs/apollo/managing-teams/team-contacts.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-teams/view-edit-existing-teams/", "section": "apollo/managing-teams", "title": "View or edit existing teams", "path": "palantir/docs/apollo/managing-teams/view-edit-existing-teams.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management/", "section": "apollo/managing-vulnerabilities", "title": "Base image vulnerability management", "path": "palantir/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades/", "section": "apollo/managing-vulnerabilities", "title": "Upgrade Entities to CVE-recalled Releases", "path": "palantir/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/overview/", "section": "apollo/managing-vulnerabilities", "title": "Overview", "path": "palantir/docs/apollo/managing-vulnerabilities/overview.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/package-based-suppressions/", "section": "apollo/managing-vulnerabilities", "title": "Package-based suppressions", "path": "palantir/docs/apollo/managing-vulnerabilities/package-based-suppressions.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/promotion-evaluation-security/", "section": "apollo/managing-vulnerabilities", "title": "Add security information to promotion evaluation", "path": "palantir/docs/apollo/managing-vulnerabilities/promotion-evaluation-security.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities/", "section": "apollo/managing-vulnerabilities", "title": "Remediating vulnerabilities", "path": "palantir/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-scanning/", "section": "apollo/managing-vulnerabilities", "title": "Vulnerability scanning", "path": "palantir/docs/apollo/managing-vulnerabilities/vulnerability-scanning.md"}
+{"url": "https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-suppressions/", "section": "apollo/managing-vulnerabilities", "title": "Vulnerability suppressions", "path": "palantir/docs/apollo/managing-vulnerabilities/vulnerability-suppressions.md"}
+{"url": "https://www.palantir.com/docs/apollo/recalling-releases/overview/", "section": "apollo/recalling-releases", "title": "Overview", "path": "palantir/docs/apollo/recalling-releases/overview.md"}
+{"url": "https://www.palantir.com/docs/apollo/recalling-releases/recall-ranges/", "section": "apollo/recalling-releases", "title": "Recall ranges", "path": "palantir/docs/apollo/recalling-releases/recall-ranges.md"}
+{"url": "https://www.palantir.com/docs/apollo/recalling-releases/recall-release/", "section": "apollo/recalling-releases", "title": "Issue, edit, and revert a recall", "path": "palantir/docs/apollo/recalling-releases/recall-release.md"}
+{"url": "https://www.palantir.com/docs/apollo/recalling-releases/roll-off-strategies/", "section": "apollo/recalling-releases", "title": "Roll-off strategies", "path": "palantir/docs/apollo/recalling-releases/roll-off-strategies.md"}
 {"url": "https://www.palantir.com/docs/foundry/action-types/action-log/", "section": "foundry/action-types", "title": "Action log", "path": "palantir/docs/foundry/action-types/action-log.md"}
 {"url": "https://www.palantir.com/docs/foundry/action-types/action-metrics/", "section": "foundry/action-types", "title": "Action metrics", "path": "palantir/docs/foundry/action-types/action-metrics.md"}
 {"url": "https://www.palantir.com/docs/foundry/action-types/action-reverts/", "section": "foundry/action-types", "title": "Undo or revert Actions", "path": "palantir/docs/foundry/action-types/action-reverts.md"}
@@ -388,14 +388,14 @@
 {"url": "https://www.palantir.com/docs/foundry/ai-fde/overview/", "section": "foundry/ai-fde", "title": "Overview", "path": "palantir/docs/foundry/ai-fde/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/", "section": "foundry/ai-fde", "title": "Pre-fill sessions with URL parameters", "path": "palantir/docs/foundry/ai-fde/prefill-sessions.md"}
 {"url": "https://www.palantir.com/docs/foundry/ai-fde/security-and-governance/", "section": "foundry/ai-fde", "title": "Security and governance", "path": "palantir/docs/foundry/ai-fde/security-and-governance.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/admin-configuration/", "section": "foundry/aip-analyst", "title": "Admin configuration", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/analysis-resources/", "section": "foundry/aip-analyst", "title": "Analysis resources", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/capabilities/", "section": "foundry/aip-analyst", "title": "Capabilities", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/compute-usage/", "section": "foundry/aip-analyst", "title": "Compute usage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/embed/", "section": "foundry/aip-analyst", "title": "Embed AIP Analyst", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/overview/", "section": "foundry/aip-analyst", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/using-aip-analyst/", "section": "foundry/aip-analyst", "title": "Using AIP Analyst", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-analyst/workshop-widget/", "section": "foundry/aip-analyst", "title": "Workshop widget", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/admin-configuration/", "section": "foundry/aip-analyst", "title": "Admin configuration", "path": "palantir/docs/foundry/aip-analyst/admin-configuration.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/analysis-resources/", "section": "foundry/aip-analyst", "title": "Analysis resources", "path": "palantir/docs/foundry/aip-analyst/analysis-resources.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/capabilities/", "section": "foundry/aip-analyst", "title": "Capabilities", "path": "palantir/docs/foundry/aip-analyst/capabilities.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/compute-usage/", "section": "foundry/aip-analyst", "title": "Compute usage", "path": "palantir/docs/foundry/aip-analyst/compute-usage.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/embed/", "section": "foundry/aip-analyst", "title": "Embed AIP Analyst", "path": "palantir/docs/foundry/aip-analyst/embed.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/overview/", "section": "foundry/aip-analyst", "title": "Overview", "path": "palantir/docs/foundry/aip-analyst/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/using-aip-analyst/", "section": "foundry/aip-analyst", "title": "Using AIP Analyst", "path": "palantir/docs/foundry/aip-analyst/using-aip-analyst.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-analyst/workshop-widget/", "section": "foundry/aip-analyst", "title": "Workshop widget", "path": "palantir/docs/foundry/aip-analyst/workshop-widget.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/analyze-run-results/", "section": "foundry/aip-evals", "title": "Analyze run results", "path": "palantir/docs/foundry/aip-evals/analyze-run-results.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/create-suite/", "section": "foundry/aip-evals", "title": "Create an evaluation suite", "path": "palantir/docs/foundry/aip-evals/create-suite.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/experiments/", "section": "foundry/aip-evals", "title": "Run experiments", "path": "palantir/docs/foundry/aip-evals/experiments.md"}
@@ -533,8 +533,8 @@
 {"url": "https://www.palantir.com/docs/foundry/app-building/operational-apps/", "section": "foundry/app-building", "title": "What is an operational application?", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/app-building/overview/", "section": "foundry/app-building", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/app-building/sentiment-analysis/", "section": "foundry/app-building", "title": "Conduct sentiment analysis with AIP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/approvals/overview/", "section": "foundry/approvals", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/approvals/review-a-request/", "section": "foundry/approvals", "title": "Review a request", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/approvals/overview/", "section": "foundry/approvals", "title": "Overview", "path": "palantir/docs/foundry/approvals/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/approvals/review-a-request/", "section": "foundry/approvals", "title": "Review a request", "path": "palantir/docs/foundry/approvals/review-a-request.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/aip-architecture/", "section": "foundry/architecture-center", "title": "AIP architecture overview", "path": "palantir/docs/foundry/architecture-center/aip-architecture.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/interoperability/", "section": "foundry/architecture-center", "title": "Interoperability", "path": "palantir/docs/foundry/architecture-center/interoperability.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/multimodal-data-plane/", "section": "foundry/architecture-center", "title": "The Multimodal Data Plane", "path": "palantir/docs/foundry/architecture-center/multimodal-data-plane.md"}
@@ -542,15 +542,15 @@
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/overview/", "section": "foundry/architecture-center", "title": "Overview", "path": "palantir/docs/foundry/architecture-center/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/platforms/", "section": "foundry/architecture-center", "title": "AIP, Foundry, and Apollo", "path": "palantir/docs/foundry/architecture-center/platforms.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/rubix/", "section": "foundry/architecture-center", "title": "The Rubix substrate", "path": "palantir/docs/foundry/architecture-center/rubix.md"}
-{"url": "https://www.palantir.com/docs/foundry/assist/adding-documentation-to-aip-assist/", "section": "foundry/assist", "title": "Serve custom content sources to users", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/agents-in-aip-assist/", "section": "foundry/assist", "title": "Deploy custom source-backed AIP Chatbots", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-custom-docs-overview/", "section": "foundry/assist", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-registering-content/", "section": "foundry/assist", "title": "Register custom content sources", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-suggested-actions/", "section": "foundry/assist", "title": "Suggested actions in AIP Assist", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/aip-best-practices/", "section": "foundry/assist", "title": "AIP Assist best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/application-integrations/", "section": "foundry/assist", "title": "AIP Assist application integrations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/custom-documentation-best-practices/", "section": "foundry/assist", "title": "Custom content source best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/assist/overview/", "section": "foundry/assist", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/assist/adding-documentation-to-aip-assist/", "section": "foundry/assist", "title": "Serve custom content sources to users", "path": "palantir/docs/foundry/assist/adding-documentation-to-aip-assist.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/agents-in-aip-assist/", "section": "foundry/assist", "title": "Deploy custom source-backed AIP Chatbots", "path": "palantir/docs/foundry/assist/agents-in-aip-assist.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-custom-docs-overview/", "section": "foundry/assist", "title": "Overview", "path": "palantir/docs/foundry/assist/aip-assist-custom-docs-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-registering-content/", "section": "foundry/assist", "title": "Register custom content sources", "path": "palantir/docs/foundry/assist/aip-assist-registering-content.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-suggested-actions/", "section": "foundry/assist", "title": "Suggested actions in AIP Assist", "path": "palantir/docs/foundry/assist/aip-assist-suggested-actions.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/aip-best-practices/", "section": "foundry/assist", "title": "AIP Assist best practices", "path": "palantir/docs/foundry/assist/aip-best-practices.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/application-integrations/", "section": "foundry/assist", "title": "AIP Assist application integrations", "path": "palantir/docs/foundry/assist/application-integrations.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/custom-documentation-best-practices/", "section": "foundry/assist", "title": "Custom content source best practices", "path": "palantir/docs/foundry/assist/custom-documentation-best-practices.md"}
+{"url": "https://www.palantir.com/docs/foundry/assist/overview/", "section": "foundry/assist", "title": "Overview", "path": "palantir/docs/foundry/assist/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/authentication/group-assignment/", "section": "foundry/authentication", "title": "Group assignment", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/authentication/host-settings/", "section": "foundry/authentication", "title": "Host settings", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/authentication/intake-forms/", "section": "foundry/authentication", "title": "Intake forms", "path": null}
@@ -572,44 +572,44 @@
 {"url": "https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-government/", "section": "foundry/authentication", "title": "Configure hardware passkeys for FIPS and AAL3", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-profiles/", "section": "foundry/authentication", "title": "Configure passkey profiles", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/authentication/user-directory/", "section": "foundry/authentication", "title": "Manage users within your enrollment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/automation-administrators/", "section": "foundry/automate", "title": "Automation administrators", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/automation-dependencies/", "section": "foundry/automate", "title": "Automation dependencies", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/automations-on-ontology-scenarios/", "section": "foundry/automate", "title": "Automations on Ontology scenarios", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/branching-automations/", "section": "foundry/automate", "title": "Branching automations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/condition-dataset/", "section": "foundry/automate", "title": "Dataset condition", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/condition-objects/", "section": "foundry/automate", "title": "Object set conditions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/condition-settings/", "section": "foundry/automate", "title": "Condition settings", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/condition-time/", "section": "foundry/automate", "title": "Time condition", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/effect-actions/", "section": "foundry/automate", "title": "Action effects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/effect-fallback/", "section": "foundry/automate", "title": "Fallback effects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/effect-function/", "section": "foundry/automate", "title": "Function effects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/effect-logic/", "section": "foundry/automate", "title": "Logic effects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/effect-notification/", "section": "foundry/automate", "title": "Notification effects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/effect-settings/", "section": "foundry/automate", "title": "Effect settings", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/automate/automation-administrators/", "section": "foundry/automate", "title": "Automation administrators", "path": "palantir/docs/foundry/automate/automation-administrators.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/automation-dependencies/", "section": "foundry/automate", "title": "Automation dependencies", "path": "palantir/docs/foundry/automate/automation-dependencies.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/automations-on-ontology-scenarios/", "section": "foundry/automate", "title": "Automations on Ontology scenarios", "path": "palantir/docs/foundry/automate/automations-on-ontology-scenarios.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/branching-automations/", "section": "foundry/automate", "title": "Branching automations", "path": "palantir/docs/foundry/automate/branching-automations.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/condition-dataset/", "section": "foundry/automate", "title": "Dataset condition", "path": "palantir/docs/foundry/automate/condition-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/condition-objects/", "section": "foundry/automate", "title": "Object set conditions", "path": "palantir/docs/foundry/automate/condition-objects.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/condition-settings/", "section": "foundry/automate", "title": "Condition settings", "path": "palantir/docs/foundry/automate/condition-settings.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/condition-time/", "section": "foundry/automate", "title": "Time condition", "path": "palantir/docs/foundry/automate/condition-time.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/effect-actions/", "section": "foundry/automate", "title": "Action effects", "path": "palantir/docs/foundry/automate/effect-actions.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/effect-fallback/", "section": "foundry/automate", "title": "Fallback effects", "path": "palantir/docs/foundry/automate/effect-fallback.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/effect-function/", "section": "foundry/automate", "title": "Function effects", "path": "palantir/docs/foundry/automate/effect-function.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/effect-logic/", "section": "foundry/automate", "title": "Logic effects", "path": "palantir/docs/foundry/automate/effect-logic.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/effect-notification/", "section": "foundry/automate", "title": "Notification effects", "path": "palantir/docs/foundry/automate/effect-notification.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/effect-settings/", "section": "foundry/automate", "title": "Effect settings", "path": "palantir/docs/foundry/automate/effect-settings.md"}
 {"url": "https://www.palantir.com/docs/foundry/automate/effects/", "section": "foundry/automate", "title": "", "path": "palantir/docs/foundry/automate/effects.md"}
-{"url": "https://www.palantir.com/docs/foundry/automate/errors/", "section": "foundry/automate", "title": "Error reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/evaluation-frequency/", "section": "foundry/automate", "title": "Evaluation frequency", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/example-dynamic-contract-owner/", "section": "foundry/automate", "title": "Notify contract owner when status changes", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/example-relative-time-condition/", "section": "foundry/automate", "title": "Close tickets after a specified time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/example-weekly-report/", "section": "foundry/automate", "title": "Send a weekly report", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/execution-settings/", "section": "foundry/automate", "title": "Execution settings", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/getting-started/", "section": "foundry/automate", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/history-visibility-and-scope/", "section": "foundry/automate", "title": "History visibility and scope", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/history/", "section": "foundry/automate", "title": "Automation history", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/integrations/", "section": "foundry/automate", "title": "Integrations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/limits/", "section": "foundry/automate", "title": "Limits", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/manual-execution/", "section": "foundry/automate", "title": "Manual executions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/marketplace-automate/", "section": "foundry/automate", "title": "Add an automation to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/muting-pausing-expiration/", "section": "foundry/automate", "title": "Muting, pausing, and expiration", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/notification-settings/", "section": "foundry/automate", "title": "Notification settings", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/automate/errors/", "section": "foundry/automate", "title": "Error reference", "path": "palantir/docs/foundry/automate/errors.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/evaluation-frequency/", "section": "foundry/automate", "title": "Evaluation frequency", "path": "palantir/docs/foundry/automate/evaluation-frequency.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/example-dynamic-contract-owner/", "section": "foundry/automate", "title": "Notify contract owner when status changes", "path": "palantir/docs/foundry/automate/example-dynamic-contract-owner.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/example-relative-time-condition/", "section": "foundry/automate", "title": "Close tickets after a specified time", "path": "palantir/docs/foundry/automate/example-relative-time-condition.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/example-weekly-report/", "section": "foundry/automate", "title": "Send a weekly report", "path": "palantir/docs/foundry/automate/example-weekly-report.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/execution-settings/", "section": "foundry/automate", "title": "Execution settings", "path": "palantir/docs/foundry/automate/execution-settings.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/getting-started/", "section": "foundry/automate", "title": "Getting started", "path": "palantir/docs/foundry/automate/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/history-visibility-and-scope/", "section": "foundry/automate", "title": "History visibility and scope", "path": "palantir/docs/foundry/automate/history-visibility-and-scope.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/history/", "section": "foundry/automate", "title": "Automation history", "path": "palantir/docs/foundry/automate/history.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/integrations/", "section": "foundry/automate", "title": "Integrations", "path": "palantir/docs/foundry/automate/integrations.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/limits/", "section": "foundry/automate", "title": "Limits", "path": "palantir/docs/foundry/automate/limits.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/manual-execution/", "section": "foundry/automate", "title": "Manual executions", "path": "palantir/docs/foundry/automate/manual-execution.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/marketplace-automate/", "section": "foundry/automate", "title": "Add an automation to a Marketplace product", "path": "palantir/docs/foundry/automate/marketplace-automate.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/muting-pausing-expiration/", "section": "foundry/automate", "title": "Muting, pausing, and expiration", "path": "palantir/docs/foundry/automate/muting-pausing-expiration.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/notification-settings/", "section": "foundry/automate", "title": "Notification settings", "path": "palantir/docs/foundry/automate/notification-settings.md"}
 {"url": "https://www.palantir.com/docs/foundry/automate/overview/", "section": "foundry/automate", "title": "", "path": "palantir/docs/foundry/automate/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/automate/performance-best-practices/", "section": "foundry/automate", "title": "Performance best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/permissions/", "section": "foundry/automate", "title": "Permissions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/retries/", "section": "foundry/automate", "title": "Manual and automatic retries", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/security/", "section": "foundry/automate", "title": "Security", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/streaming/", "section": "foundry/automate", "title": "Streaming", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/", "section": "foundry/automate", "title": "Third-party application ownership", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/", "section": "foundry/automate", "title": "Troubleshooting performance", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/automate/performance-best-practices/", "section": "foundry/automate", "title": "Performance best practices", "path": "palantir/docs/foundry/automate/performance-best-practices.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/permissions/", "section": "foundry/automate", "title": "Permissions", "path": "palantir/docs/foundry/automate/permissions.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/retries/", "section": "foundry/automate", "title": "Manual and automatic retries", "path": "palantir/docs/foundry/automate/retries.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/security/", "section": "foundry/automate", "title": "Security", "path": "palantir/docs/foundry/automate/security.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/streaming/", "section": "foundry/automate", "title": "Streaming", "path": "palantir/docs/foundry/automate/streaming.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/", "section": "foundry/automate", "title": "Third-party application ownership", "path": "palantir/docs/foundry/automate/third-party-app-ownership.md"}
+{"url": "https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/", "section": "foundry/automate", "title": "Troubleshooting performance", "path": "palantir/docs/foundry/automate/troubleshooting-performance.md"}
 {"url": "https://www.palantir.com/docs/foundry/autopilot/automation-events/", "section": "foundry/autopilot", "title": "Automation events", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/autopilot/getting-started/", "section": "foundry/autopilot", "title": "Getting started", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/autopilot/integrations/", "section": "foundry/autopilot", "title": "Integrations", "path": null}
@@ -833,11 +833,11 @@
 {"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-inventory/", "section": "foundry/available-connectors", "title": "Zoho Inventory", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-projects/", "section": "foundry/available-connectors", "title": "Zoho Projects", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/available-connectors/zuora/", "section": "foundry/available-connectors", "title": "Zuora", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/boardroom/configure-a-boardroom/", "section": "foundry/boardroom", "title": "Configure a boardroom", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom/", "section": "foundry/boardroom", "title": "Create a boardroom", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/boardroom/modes/", "section": "foundry/boardroom", "title": "Boardroom modes", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/boardroom/overview/", "section": "foundry/boardroom", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/", "section": "foundry/boardroom", "title": "Use skills and templates", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/boardroom/configure-a-boardroom/", "section": "foundry/boardroom", "title": "Configure a boardroom", "path": "palantir/docs/foundry/boardroom/configure-a-boardroom.md"}
+{"url": "https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom/", "section": "foundry/boardroom", "title": "Create a boardroom", "path": "palantir/docs/foundry/boardroom/create-a-boardroom.md"}
+{"url": "https://www.palantir.com/docs/foundry/boardroom/modes/", "section": "foundry/boardroom", "title": "Boardroom modes", "path": "palantir/docs/foundry/boardroom/modes.md"}
+{"url": "https://www.palantir.com/docs/foundry/boardroom/overview/", "section": "foundry/boardroom", "title": "Overview", "path": "palantir/docs/foundry/boardroom/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/", "section": "foundry/boardroom", "title": "Use skills and templates", "path": "palantir/docs/foundry/boardroom/skills-and-templates.md"}
 {"url": "https://www.palantir.com/docs/foundry/building-pipelines/branching-release-process/", "section": "foundry/building-pipelines", "title": "Branching and release process", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/building-pipelines/building-production-pipeline/", "section": "foundry/building-pipelines", "title": "Building a production pipeline", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/building-pipelines/common-schedules/", "section": "foundry/building-pipelines", "title": "Common scheduling configurations", "path": null}
@@ -917,21 +917,21 @@
 {"url": "https://www.palantir.com/docs/foundry/chatbot-studio/retrieval-context/", "section": "foundry/chatbot-studio", "title": "Context types", "path": "palantir/docs/foundry/chatbot-studio/retrieval-context.md"}
 {"url": "https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/", "section": "foundry/chatbot-studio", "title": "Session logging", "path": "palantir/docs/foundry/chatbot-studio/session-logging.md"}
 {"url": "https://www.palantir.com/docs/foundry/chatbot-studio/tools/", "section": "foundry/chatbot-studio", "title": "Overview", "path": "palantir/docs/foundry/chatbot-studio/tools.md"}
-{"url": "https://www.palantir.com/docs/foundry/checkpoints/checkpoint-types/", "section": "foundry/checkpoints", "title": "Checkpoint types", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace/", "section": "foundry/checkpoints", "title": "Add checkpoint configurations to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/checkpoints/configure-checkpoints/", "section": "foundry/checkpoints", "title": "Configure checkpoints", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/checkpoints/core-concepts/", "section": "foundry/checkpoints", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/checkpoints/overview/", "section": "foundry/checkpoints", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/checkpoints/review-checkpoint-records/", "section": "foundry/checkpoints", "title": "Review checkpoint records", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/apply-operations/", "section": "foundry/cipher", "title": "Apply operations on columns of datasets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/cipher-marketplace/", "section": "foundry/cipher", "title": "Add Cipher to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions/", "section": "foundry/cipher", "title": "Use CipherText properties in Functions and Actions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/core-concepts/", "section": "foundry/cipher", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/decrypt-individual-values/", "section": "foundry/cipher", "title": "Decrypt individual values across applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/example-use-case/", "section": "foundry/cipher", "title": "Example use case", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/getting-started/", "section": "foundry/cipher", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/overview/", "section": "foundry/cipher", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/", "section": "foundry/cipher", "title": "Use Cipher for visual obfuscation", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/checkpoints/checkpoint-types/", "section": "foundry/checkpoints", "title": "Checkpoint types", "path": "palantir/docs/foundry/checkpoints/checkpoint-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace/", "section": "foundry/checkpoints", "title": "Add checkpoint configurations to a Marketplace product", "path": "palantir/docs/foundry/checkpoints/checkpoints-marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/checkpoints/configure-checkpoints/", "section": "foundry/checkpoints", "title": "Configure checkpoints", "path": "palantir/docs/foundry/checkpoints/configure-checkpoints.md"}
+{"url": "https://www.palantir.com/docs/foundry/checkpoints/core-concepts/", "section": "foundry/checkpoints", "title": "Core concepts", "path": "palantir/docs/foundry/checkpoints/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/checkpoints/overview/", "section": "foundry/checkpoints", "title": "Overview", "path": "palantir/docs/foundry/checkpoints/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/checkpoints/review-checkpoint-records/", "section": "foundry/checkpoints", "title": "Review checkpoint records", "path": "palantir/docs/foundry/checkpoints/review-checkpoint-records.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/apply-operations/", "section": "foundry/cipher", "title": "Apply operations on columns of datasets", "path": "palantir/docs/foundry/cipher/apply-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/cipher-marketplace/", "section": "foundry/cipher", "title": "Add Cipher to a Marketplace product", "path": "palantir/docs/foundry/cipher/cipher-marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions/", "section": "foundry/cipher", "title": "Use CipherText properties in Functions and Actions", "path": "palantir/docs/foundry/cipher/ciphertext-in-functions-and-actions.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/core-concepts/", "section": "foundry/cipher", "title": "Core concepts", "path": "palantir/docs/foundry/cipher/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/decrypt-individual-values/", "section": "foundry/cipher", "title": "Decrypt individual values across applications", "path": "palantir/docs/foundry/cipher/decrypt-individual-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/example-use-case/", "section": "foundry/cipher", "title": "Example use case", "path": "palantir/docs/foundry/cipher/example-use-case.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/getting-started/", "section": "foundry/cipher", "title": "Getting started", "path": "palantir/docs/foundry/cipher/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/overview/", "section": "foundry/cipher", "title": "Overview", "path": "palantir/docs/foundry/cipher/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/", "section": "foundry/cipher", "title": "Use Cipher for visual obfuscation", "path": "palantir/docs/foundry/cipher/visual-obfuscation.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-repositories/admin-overview/", "section": "foundry/code-repositories", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/code-repositories/advanced-settings/", "section": "foundry/code-repositories", "title": "Advanced repository settings", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/code-repositories/aip-features/", "section": "foundry/code-repositories", "title": "AIP features", "path": null}
@@ -1009,20 +1009,20 @@
 {"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-languages/", "section": "foundry/code-workbook", "title": "Supported languages", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/", "section": "foundry/code-workbook", "title": "Moving to production", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/code-viewer/", "section": "foundry/code-workspaces", "title": "Code viewer", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/code-workspaces-faq/", "section": "foundry/code-workspaces", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/compute-usage/", "section": "foundry/code-workspaces", "title": "Compute usage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/data/", "section": "foundry/code-workspaces", "title": "Interact with data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/external-systems/", "section": "foundry/code-workspaces", "title": "Interact with external systems", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/getting-started/", "section": "foundry/code-workspaces", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/jupyterlab/", "section": "foundry/code-workspaces", "title": "JupyterLab®", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/ontology/", "section": "foundry/code-workspaces", "title": "Interact with the Ontology", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/overview/", "section": "foundry/code-workspaces", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/palantir-provided-models/", "section": "foundry/code-workspaces", "title": "Palantir-provided models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/rstudio/", "section": "foundry/code-workspaces", "title": "RStudio® Workbench", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/security/", "section": "foundry/code-workspaces", "title": "Security", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/training-models/", "section": "foundry/code-workspaces", "title": "Train and interact with models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/", "section": "foundry/code-workspaces", "title": "Troubleshooting", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/code-viewer/", "section": "foundry/code-workspaces", "title": "Code viewer", "path": "palantir/docs/foundry/code-workspaces/code-viewer.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/code-workspaces-faq/", "section": "foundry/code-workspaces", "title": "FAQ", "path": "palantir/docs/foundry/code-workspaces/code-workspaces-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/compute-usage/", "section": "foundry/code-workspaces", "title": "Compute usage", "path": "palantir/docs/foundry/code-workspaces/compute-usage.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/data/", "section": "foundry/code-workspaces", "title": "Interact with data", "path": "palantir/docs/foundry/code-workspaces/data.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/external-systems/", "section": "foundry/code-workspaces", "title": "Interact with external systems", "path": "palantir/docs/foundry/code-workspaces/external-systems.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/getting-started/", "section": "foundry/code-workspaces", "title": "Getting started", "path": "palantir/docs/foundry/code-workspaces/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/jupyterlab/", "section": "foundry/code-workspaces", "title": "JupyterLab®", "path": "palantir/docs/foundry/code-workspaces/jupyterlab.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/ontology/", "section": "foundry/code-workspaces", "title": "Interact with the Ontology", "path": "palantir/docs/foundry/code-workspaces/ontology.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/overview/", "section": "foundry/code-workspaces", "title": "Overview", "path": "palantir/docs/foundry/code-workspaces/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/palantir-provided-models/", "section": "foundry/code-workspaces", "title": "Palantir-provided models", "path": "palantir/docs/foundry/code-workspaces/palantir-provided-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/rstudio/", "section": "foundry/code-workspaces", "title": "RStudio® Workbench", "path": "palantir/docs/foundry/code-workspaces/rstudio.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/security/", "section": "foundry/code-workspaces", "title": "Security", "path": "palantir/docs/foundry/code-workspaces/security.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/training-models/", "section": "foundry/code-workspaces", "title": "Train and interact with models", "path": "palantir/docs/foundry/code-workspaces/training-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/", "section": "foundry/code-workspaces", "title": "Troubleshooting", "path": "palantir/docs/foundry/code-workspaces/troubleshooting.md"}
 {"url": "https://www.palantir.com/docs/foundry/compass/create-a-project/", "section": "foundry/compass", "title": "Create a Project", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/compass/data-catalog/", "section": "foundry/compass", "title": "Data Catalog", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/compass/manually-upload-data/", "section": "foundry/compass", "title": "Manually upload data", "path": null}
