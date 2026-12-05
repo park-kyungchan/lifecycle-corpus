@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 3058 | 3362 |
+| `docs/foundry` | 3199 | 3362 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -4127,184 +4127,184 @@ Hierarchical catalog of documentation pages and other official publications.
 | Getting started | palantir/docs/foundry/threads/getting-started.md | https://www.palantir.com/docs/foundry/threads/getting-started/ |
 | Overview | palantir/docs/foundry/threads/overview.md | https://www.palantir.com/docs/foundry/threads/overview/ |
 
-#### foundry/time-series (0/41 copied)
+#### foundry/time-series (41/41 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Advanced setup | not copied | https://www.palantir.com/docs/foundry/time-series/advanced-setup/ |
-| Additional configurations | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-additional-configurations/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-common-questions/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-overview/ |
-| Set up a time series alerting automation | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-setup/ |
-| Compute usage | not copied | https://www.palantir.com/docs/foundry/time-series/compute-usage/ |
-| Create or select a time series object type | not copied | https://www.palantir.com/docs/foundry/time-series/create-or-select-ts-ot/ |
-| Sensor object type setup | not copied | https://www.palantir.com/docs/foundry/time-series/create-sensor-ot/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-common-questions/ |
-| Create derived series | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-create/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-overview/ |
-| Derived series permissions | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-permissions/ |
-| Embed in a Workshop module | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-widget/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/time-series/faqs/ |
-| Work with time series in FoundryTS | not copied | https://www.palantir.com/docs/foundry/time-series/foundryts/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-overview/ |
-| Create geospatial time series objects with Ontology Manager | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-ontology/ |
-| Create geospatial time series properties with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-pipeline/ |
-| Visualize geospatial time series objects on a map | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case-map/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case/ |
-| Time series interpolation | not copied | https://www.palantir.com/docs/foundry/time-series/interpolation-overview/ |
-| Manage derived series | not copied | https://www.palantir.com/docs/foundry/time-series/manage-derived-series/ |
-| Manually save derived series to the Ontology | not copied | https://www.palantir.com/docs/foundry/time-series/manual-ontology-saving/ |
-| Create sensor object types with Ontology Manager | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-ontology/ |
-| Use sensor object type time series data in Workshop and Quiver | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-operational/ |
-| Create sensor object type data in Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-pipeline/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end/ |
-| Concepts glossary | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-concepts-glossary/ |
-| Use time series in Functions | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-in-functions/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-overview/ |
-| Time series permissions | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-permissions/ |
-| Add time series properties to objects with Ontology Manager | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-ontology/ |
-| Use time series properties on objects in a Workshop module and Quiver analysis | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-operational/ |
-| Create time series properties with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-pipeline/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case/ |
-| Time series properties | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties/ |
-| Set up a time series | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-setup/ |
-| Time series syncs | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-syncs/ |
-| Time Series Catalog | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-time-series-catalog/ |
-| Use time series in Foundry | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-usage/ |
+| Advanced setup | palantir/docs/foundry/time-series/advanced-setup.md | https://www.palantir.com/docs/foundry/time-series/advanced-setup/ |
+| Additional configurations | palantir/docs/foundry/time-series/alerting-additional-configurations.md | https://www.palantir.com/docs/foundry/time-series/alerting-additional-configurations/ |
+| FAQ | palantir/docs/foundry/time-series/alerting-common-questions.md | https://www.palantir.com/docs/foundry/time-series/alerting-common-questions/ |
+| Overview | palantir/docs/foundry/time-series/alerting-overview.md | https://www.palantir.com/docs/foundry/time-series/alerting-overview/ |
+| Set up a time series alerting automation | palantir/docs/foundry/time-series/alerting-setup.md | https://www.palantir.com/docs/foundry/time-series/alerting-setup/ |
+| Compute usage | palantir/docs/foundry/time-series/compute-usage.md | https://www.palantir.com/docs/foundry/time-series/compute-usage/ |
+| Create or select a time series object type | palantir/docs/foundry/time-series/create-or-select-ts-ot.md | https://www.palantir.com/docs/foundry/time-series/create-or-select-ts-ot/ |
+| Sensor object type setup | palantir/docs/foundry/time-series/create-sensor-ot.md | https://www.palantir.com/docs/foundry/time-series/create-sensor-ot/ |
+| FAQ | palantir/docs/foundry/time-series/derived-series-common-questions.md | https://www.palantir.com/docs/foundry/time-series/derived-series-common-questions/ |
+| Create derived series | palantir/docs/foundry/time-series/derived-series-create.md | https://www.palantir.com/docs/foundry/time-series/derived-series-create/ |
+| Overview | palantir/docs/foundry/time-series/derived-series-overview.md | https://www.palantir.com/docs/foundry/time-series/derived-series-overview/ |
+| Derived series permissions | palantir/docs/foundry/time-series/derived-series-permissions.md | https://www.palantir.com/docs/foundry/time-series/derived-series-permissions/ |
+| Embed in a Workshop module | palantir/docs/foundry/time-series/derived-series-widget.md | https://www.palantir.com/docs/foundry/time-series/derived-series-widget/ |
+| FAQ | palantir/docs/foundry/time-series/faqs.md | https://www.palantir.com/docs/foundry/time-series/faqs/ |
+| Work with time series in FoundryTS | palantir/docs/foundry/time-series/foundryts.md | https://www.palantir.com/docs/foundry/time-series/foundryts/ |
+| Getting started | palantir/docs/foundry/time-series/function-backed-time-series-getting-started.md | https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-getting-started/ |
+| Overview | palantir/docs/foundry/time-series/function-backed-time-series-overview.md | https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-overview/ |
+| Create geospatial time series objects with Ontology Manager | palantir/docs/foundry/time-series/geospatial-time-series-ontology.md | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-ontology/ |
+| Create geospatial time series properties with Pipeline Builder | palantir/docs/foundry/time-series/geospatial-time-series-pipeline.md | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-pipeline/ |
+| Visualize geospatial time series objects on a map | palantir/docs/foundry/time-series/geospatial-time-series-use-case-map.md | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case-map/ |
+| Overview | palantir/docs/foundry/time-series/geospatial-time-series-use-case.md | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case/ |
+| Time series interpolation | palantir/docs/foundry/time-series/interpolation-overview.md | https://www.palantir.com/docs/foundry/time-series/interpolation-overview/ |
+| Manage derived series | palantir/docs/foundry/time-series/manage-derived-series.md | https://www.palantir.com/docs/foundry/time-series/manage-derived-series/ |
+| Manually save derived series to the Ontology | palantir/docs/foundry/time-series/manual-ontology-saving.md | https://www.palantir.com/docs/foundry/time-series/manual-ontology-saving/ |
+| Create sensor object types with Ontology Manager | palantir/docs/foundry/time-series/sensor-object-end-to-end-ontology.md | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-ontology/ |
+| Use sensor object type time series data in Workshop and Quiver | palantir/docs/foundry/time-series/sensor-object-end-to-end-operational.md | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-operational/ |
+| Create sensor object type data in Pipeline Builder | palantir/docs/foundry/time-series/sensor-object-end-to-end-pipeline.md | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-pipeline/ |
+| Overview | palantir/docs/foundry/time-series/sensor-object-end-to-end.md | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end/ |
+| Concepts glossary | palantir/docs/foundry/time-series/time-series-concepts-glossary.md | https://www.palantir.com/docs/foundry/time-series/time-series-concepts-glossary/ |
+| Use time series in Functions | palantir/docs/foundry/time-series/time-series-in-functions.md | https://www.palantir.com/docs/foundry/time-series/time-series-in-functions/ |
+| Overview | palantir/docs/foundry/time-series/time-series-overview.md | https://www.palantir.com/docs/foundry/time-series/time-series-overview/ |
+| Time series permissions | palantir/docs/foundry/time-series/time-series-permissions.md | https://www.palantir.com/docs/foundry/time-series/time-series-permissions/ |
+| Add time series properties to objects with Ontology Manager | palantir/docs/foundry/time-series/time-series-properties-use-case-ontology.md | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-ontology/ |
+| Use time series properties on objects in a Workshop module and Quiver analysis | palantir/docs/foundry/time-series/time-series-properties-use-case-operational.md | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-operational/ |
+| Create time series properties with Pipeline Builder | palantir/docs/foundry/time-series/time-series-properties-use-case-pipeline.md | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-pipeline/ |
+| Overview | palantir/docs/foundry/time-series/time-series-properties-use-case.md | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case/ |
+| Time series properties | palantir/docs/foundry/time-series/time-series-properties.md | https://www.palantir.com/docs/foundry/time-series/time-series-properties/ |
+| Set up a time series | palantir/docs/foundry/time-series/time-series-setup.md | https://www.palantir.com/docs/foundry/time-series/time-series-setup/ |
+| Time series syncs | palantir/docs/foundry/time-series/time-series-syncs.md | https://www.palantir.com/docs/foundry/time-series/time-series-syncs/ |
+| Time Series Catalog | palantir/docs/foundry/time-series/time-series-time-series-catalog.md | https://www.palantir.com/docs/foundry/time-series/time-series-time-series-catalog/ |
+| Use time series in Foundry | palantir/docs/foundry/time-series/time-series-usage.md | https://www.palantir.com/docs/foundry/time-series/time-series-usage/ |
 
-#### foundry/transforms-common (0/3 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Local preview | not copied | https://www.palantir.com/docs/foundry/transforms-common/local-preview/ |
-| Optimize multi-output transforms | not copied | https://www.palantir.com/docs/foundry/transforms-common/optimize-multi-output-transforms/ |
-| Transforms versions | not copied | https://www.palantir.com/docs/foundry/transforms-common/transforms-versions/ |
-
-#### foundry/transforms-container (0/2 copied)
+#### foundry/transforms-common (3/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-container/container-overview/ |
-| Spark sidecar transforms | not copied | https://www.palantir.com/docs/foundry/transforms-container/transforms-sidecar/ |
+| Local preview | palantir/docs/foundry/transforms-common/local-preview.md | https://www.palantir.com/docs/foundry/transforms-common/local-preview/ |
+| Optimize multi-output transforms | palantir/docs/foundry/transforms-common/optimize-multi-output-transforms.md | https://www.palantir.com/docs/foundry/transforms-common/optimize-multi-output-transforms/ |
+| Transforms versions | palantir/docs/foundry/transforms-common/transforms-versions.md | https://www.palantir.com/docs/foundry/transforms-common/transforms-versions/ |
 
-#### foundry/transforms-java (0/12 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Advanced configuration | not copied | https://www.palantir.com/docs/foundry/transforms-java/advanced-configuration/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-java/getting-started/ |
-| Incremental transforms | not copied | https://www.palantir.com/docs/foundry/transforms-java/incremental-transforms/ |
-| Set up local development | not copied | https://www.palantir.com/docs/foundry/transforms-java/local-development/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-java/overview/ |
-| Share code across repositories | not copied | https://www.palantir.com/docs/foundry/transforms-java/share-code/ |
-| Syntax cheat sheet | not copied | https://www.palantir.com/docs/foundry/transforms-java/spark-syntax/ |
-| Examples | not copied | https://www.palantir.com/docs/foundry/transforms-java/transforms-examples/ |
-| Transforms and pipelines | not copied | https://www.palantir.com/docs/foundry/transforms-java/transforms-pipelines/ |
-| Unit tests | not copied | https://www.palantir.com/docs/foundry/transforms-java/unit-tests/ |
-| Read and write unstructured files | not copied | https://www.palantir.com/docs/foundry/transforms-java/unstructured-files/ |
-| User-defined functions | not copied | https://www.palantir.com/docs/foundry/transforms-java/user-defined-functions/ |
-
-#### foundry/transforms-python (0/39 copied)
+#### foundry/transforms-container (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Abort transactions | not copied | https://www.palantir.com/docs/foundry/transforms-python/abort-transactions/ |
-| Advanced compute options | not copied | https://www.palantir.com/docs/foundry/transforms-python/advanced-compute/ |
-| Bring your own container | not copied | https://www.palantir.com/docs/foundry/transforms-python/bring-container/ |
-| Compute engine selection | not copied | https://www.palantir.com/docs/foundry/transforms-python/compute-engines/ |
-| Configure resources | not copied | https://www.palantir.com/docs/foundry/transforms-python/configure-resources/ |
-| Create historical dataset from snapshots | not copied | https://www.palantir.com/docs/foundry/transforms-python/create-historical-dataset/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-python/data-expectations-getting-started/ |
-| Data expectations reference | not copied | https://www.palantir.com/docs/foundry/transforms-python/data-expectations-reference/ |
-| Debugging | not copied | https://www.palantir.com/docs/foundry/transforms-python/debugging/ |
-| DuckDB API | not copied | https://www.palantir.com/docs/foundry/transforms-python/duckdb/ |
-| Environment creation overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/environment-creation-overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/environment-overview/ |
-| Troubleshooting guide | not copied | https://www.palantir.com/docs/foundry/transforms-python/environment-troubleshooting/ |
-| File processing | not copied | https://www.palantir.com/docs/foundry/transforms-python/file-processing/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-python/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/incremental-overview/ |
-| Usage guide | not copied | https://www.palantir.com/docs/foundry/transforms-python/incremental-usage/ |
-| Single-node API evolution | not copied | https://www.palantir.com/docs/foundry/transforms-python/lightweight-api-evolution/ |
-| Set up local development | not copied | https://www.palantir.com/docs/foundry/transforms-python/local-development/ |
-| Media set transforms API reference | not copied | https://www.palantir.com/docs/foundry/transforms-python/media-set-transforms-api/ |
-| Use media sets with Python transforms | not copied | https://www.palantir.com/docs/foundry/transforms-python/media-sets/ |
-| Metrics | not copied | https://www.palantir.com/docs/foundry/transforms-python/metrics/ |
+| Overview | palantir/docs/foundry/transforms-container/container-overview.md | https://www.palantir.com/docs/foundry/transforms-container/container-overview/ |
+| Spark sidecar transforms | palantir/docs/foundry/transforms-container/transforms-sidecar.md | https://www.palantir.com/docs/foundry/transforms-container/transforms-sidecar/ |
+
+#### foundry/transforms-java (12/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Advanced configuration | palantir/docs/foundry/transforms-java/advanced-configuration.md | https://www.palantir.com/docs/foundry/transforms-java/advanced-configuration/ |
+| Getting started | palantir/docs/foundry/transforms-java/getting-started.md | https://www.palantir.com/docs/foundry/transforms-java/getting-started/ |
+| Incremental transforms | palantir/docs/foundry/transforms-java/incremental-transforms.md | https://www.palantir.com/docs/foundry/transforms-java/incremental-transforms/ |
+| Set up local development | palantir/docs/foundry/transforms-java/local-development.md | https://www.palantir.com/docs/foundry/transforms-java/local-development/ |
+| Overview | palantir/docs/foundry/transforms-java/overview.md | https://www.palantir.com/docs/foundry/transforms-java/overview/ |
+| Share code across repositories | palantir/docs/foundry/transforms-java/share-code.md | https://www.palantir.com/docs/foundry/transforms-java/share-code/ |
+| Syntax cheat sheet | palantir/docs/foundry/transforms-java/spark-syntax.md | https://www.palantir.com/docs/foundry/transforms-java/spark-syntax/ |
+| Examples | palantir/docs/foundry/transforms-java/transforms-examples.md | https://www.palantir.com/docs/foundry/transforms-java/transforms-examples/ |
+| Transforms and pipelines | palantir/docs/foundry/transforms-java/transforms-pipelines.md | https://www.palantir.com/docs/foundry/transforms-java/transforms-pipelines/ |
+| Unit tests | palantir/docs/foundry/transforms-java/unit-tests.md | https://www.palantir.com/docs/foundry/transforms-java/unit-tests/ |
+| Read and write unstructured files | palantir/docs/foundry/transforms-java/unstructured-files.md | https://www.palantir.com/docs/foundry/transforms-java/unstructured-files/ |
+| User-defined functions | palantir/docs/foundry/transforms-java/user-defined-functions.md | https://www.palantir.com/docs/foundry/transforms-java/user-defined-functions/ |
+
+#### foundry/transforms-python (38/39 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Abort transactions | palantir/docs/foundry/transforms-python/abort-transactions.md | https://www.palantir.com/docs/foundry/transforms-python/abort-transactions/ |
+| Advanced compute options | palantir/docs/foundry/transforms-python/advanced-compute.md | https://www.palantir.com/docs/foundry/transforms-python/advanced-compute/ |
+| Bring your own container | palantir/docs/foundry/transforms-python/bring-container.md | https://www.palantir.com/docs/foundry/transforms-python/bring-container/ |
+| Compute engine selection | palantir/docs/foundry/transforms-python/compute-engines.md | https://www.palantir.com/docs/foundry/transforms-python/compute-engines/ |
+| Configure resources | palantir/docs/foundry/transforms-python/configure-resources.md | https://www.palantir.com/docs/foundry/transforms-python/configure-resources/ |
+| Create historical dataset from snapshots | palantir/docs/foundry/transforms-python/create-historical-dataset.md | https://www.palantir.com/docs/foundry/transforms-python/create-historical-dataset/ |
+| Getting started | palantir/docs/foundry/transforms-python/data-expectations-getting-started.md | https://www.palantir.com/docs/foundry/transforms-python/data-expectations-getting-started/ |
+| Data expectations reference | palantir/docs/foundry/transforms-python/data-expectations-reference.md | https://www.palantir.com/docs/foundry/transforms-python/data-expectations-reference/ |
+| Debugging | palantir/docs/foundry/transforms-python/debugging.md | https://www.palantir.com/docs/foundry/transforms-python/debugging/ |
+| DuckDB API | palantir/docs/foundry/transforms-python/duckdb.md | https://www.palantir.com/docs/foundry/transforms-python/duckdb/ |
+| Environment creation overview | palantir/docs/foundry/transforms-python/environment-creation-overview.md | https://www.palantir.com/docs/foundry/transforms-python/environment-creation-overview/ |
+| Overview | palantir/docs/foundry/transforms-python/environment-overview.md | https://www.palantir.com/docs/foundry/transforms-python/environment-overview/ |
+| Troubleshooting guide | palantir/docs/foundry/transforms-python/environment-troubleshooting.md | https://www.palantir.com/docs/foundry/transforms-python/environment-troubleshooting/ |
+| File processing | palantir/docs/foundry/transforms-python/file-processing.md | https://www.palantir.com/docs/foundry/transforms-python/file-processing/ |
+| Getting started | palantir/docs/foundry/transforms-python/getting-started.md | https://www.palantir.com/docs/foundry/transforms-python/getting-started/ |
+| Overview | palantir/docs/foundry/transforms-python/incremental-overview.md | https://www.palantir.com/docs/foundry/transforms-python/incremental-overview/ |
+| Usage guide | palantir/docs/foundry/transforms-python/incremental-usage.md | https://www.palantir.com/docs/foundry/transforms-python/incremental-usage/ |
+| Single-node API evolution | palantir/docs/foundry/transforms-python/lightweight-api-evolution.md | https://www.palantir.com/docs/foundry/transforms-python/lightweight-api-evolution/ |
+| Set up local development | palantir/docs/foundry/transforms-python/local-development.md | https://www.palantir.com/docs/foundry/transforms-python/local-development/ |
+| Media set transforms API reference | palantir/docs/foundry/transforms-python/media-set-transforms-api.md | https://www.palantir.com/docs/foundry/transforms-python/media-set-transforms-api/ |
+| Use media sets with Python transforms | palantir/docs/foundry/transforms-python/media-sets.md | https://www.palantir.com/docs/foundry/transforms-python/media-sets/ |
+| Metrics | palantir/docs/foundry/transforms-python/metrics.md | https://www.palantir.com/docs/foundry/transforms-python/metrics/ |
 | Output column metadata | not copied | https://www.palantir.com/docs/foundry/transforms-python/output-column-metadata/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/overview/ |
-| Pipelines | not copied | https://www.palantir.com/docs/foundry/transforms-python/pipelines/ |
-| Polars lazy API | not copied | https://www.palantir.com/docs/foundry/transforms-python/polars-lazy/ |
-| Project structure | not copied | https://www.palantir.com/docs/foundry/transforms-python/project-structure/ |
-| Python version support | not copied | https://www.palantir.com/docs/foundry/transforms-python/python-versions/ |
-| Share Python libraries | not copied | https://www.palantir.com/docs/foundry/transforms-python/share-python-libraries/ |
-| API reference | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-api/ |
-| BigQuery compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-bigquery/ |
-| Compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-compute-pushdown/ |
-| Databricks compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-databricks/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-overview/ |
-| Snowflake compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-snowflake/ |
-| Transforms | not copied | https://www.palantir.com/docs/foundry/transforms-python/transforms/ |
-| Unit tests | not copied | https://www.palantir.com/docs/foundry/transforms-python/unit-tests/ |
-| Unstructured files | not copied | https://www.palantir.com/docs/foundry/transforms-python/unstructured-files/ |
-| Discover and use Python libraries | not copied | https://www.palantir.com/docs/foundry/transforms-python/use-python-libraries/ |
+| Overview | palantir/docs/foundry/transforms-python/overview.md | https://www.palantir.com/docs/foundry/transforms-python/overview/ |
+| Pipelines | palantir/docs/foundry/transforms-python/pipelines.md | https://www.palantir.com/docs/foundry/transforms-python/pipelines/ |
+| Polars lazy API | palantir/docs/foundry/transforms-python/polars-lazy.md | https://www.palantir.com/docs/foundry/transforms-python/polars-lazy/ |
+| Project structure | palantir/docs/foundry/transforms-python/project-structure.md | https://www.palantir.com/docs/foundry/transforms-python/project-structure/ |
+| Python version support | palantir/docs/foundry/transforms-python/python-versions.md | https://www.palantir.com/docs/foundry/transforms-python/python-versions/ |
+| Share Python libraries | palantir/docs/foundry/transforms-python/share-python-libraries.md | https://www.palantir.com/docs/foundry/transforms-python/share-python-libraries/ |
+| API reference | palantir/docs/foundry/transforms-python/tables-api.md | https://www.palantir.com/docs/foundry/transforms-python/tables-api/ |
+| BigQuery compute pushdown | palantir/docs/foundry/transforms-python/tables-bigquery.md | https://www.palantir.com/docs/foundry/transforms-python/tables-bigquery/ |
+| Compute pushdown | palantir/docs/foundry/transforms-python/tables-compute-pushdown.md | https://www.palantir.com/docs/foundry/transforms-python/tables-compute-pushdown/ |
+| Databricks compute pushdown | palantir/docs/foundry/transforms-python/tables-databricks.md | https://www.palantir.com/docs/foundry/transforms-python/tables-databricks/ |
+| Overview | palantir/docs/foundry/transforms-python/tables-overview.md | https://www.palantir.com/docs/foundry/transforms-python/tables-overview/ |
+| Snowflake compute pushdown | palantir/docs/foundry/transforms-python/tables-snowflake.md | https://www.palantir.com/docs/foundry/transforms-python/tables-snowflake/ |
+| Transforms | palantir/docs/foundry/transforms-python/transforms.md | https://www.palantir.com/docs/foundry/transforms-python/transforms/ |
+| Unit tests | palantir/docs/foundry/transforms-python/unit-tests.md | https://www.palantir.com/docs/foundry/transforms-python/unit-tests/ |
+| Unstructured files | palantir/docs/foundry/transforms-python/unstructured-files.md | https://www.palantir.com/docs/foundry/transforms-python/unstructured-files/ |
+| Discover and use Python libraries | palantir/docs/foundry/transforms-python/use-python-libraries.md | https://www.palantir.com/docs/foundry/transforms-python/use-python-libraries/ |
 
-#### foundry/transforms-python-spark (0/25 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Examples | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-examples/ |
-| Incremental media sets | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-media-sets/ |
-| Limit batch size of incremental inputs | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-transaction-limits/ |
-| Output column metadata | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/output-column-metadata/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/overview/ |
-| Use Palantir-provided language models within transforms | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/palantir-provided-models/ |
-| Aggregation and pivot tables | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-aggregation/ |
-| Concept: Columns | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-columns/ |
-| Coming from Python | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-coming-from-python/ |
-| Dates and timestamps | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-dates/ |
-| Filtering | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-filtering/ |
-| Joins | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-joins/ |
-| Logging | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-logging/ |
-| Math | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-math/ |
-| Other | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-other/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-overview/ |
-| Concept: Queries | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-queries/ |
-| Strings | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-strings/ |
-| Style guide | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-style-guide/ |
-| Syntax cheat sheet | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-syntax-cheat-sheet/ |
-| Concept: User-defined functions | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-udfs/ |
-| Window | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-window/ |
-| Read files in a repository | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/read-files-repository/ |
-| Foundry connectors | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/transforms-python-foundry-connectors/ |
-| Accelerate Spark with Velox | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/velox-overview/ |
-
-#### foundry/transforms-r (0/2 copied)
+#### foundry/transforms-python-spark (25/25 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-r/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-r/overview/ |
+| Examples | palantir/docs/foundry/transforms-python-spark/incremental-examples.md | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-examples/ |
+| Incremental media sets | palantir/docs/foundry/transforms-python-spark/incremental-media-sets.md | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-media-sets/ |
+| Limit batch size of incremental inputs | palantir/docs/foundry/transforms-python-spark/incremental-transaction-limits.md | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-transaction-limits/ |
+| Output column metadata | palantir/docs/foundry/transforms-python-spark/output-column-metadata.md | https://www.palantir.com/docs/foundry/transforms-python-spark/output-column-metadata/ |
+| Overview | palantir/docs/foundry/transforms-python-spark/overview.md | https://www.palantir.com/docs/foundry/transforms-python-spark/overview/ |
+| Use Palantir-provided language models within transforms | palantir/docs/foundry/transforms-python-spark/palantir-provided-models.md | https://www.palantir.com/docs/foundry/transforms-python-spark/palantir-provided-models/ |
+| Aggregation and pivot tables | palantir/docs/foundry/transforms-python-spark/pyspark-aggregation.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-aggregation/ |
+| Concept: Columns | palantir/docs/foundry/transforms-python-spark/pyspark-columns.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-columns/ |
+| Coming from Python | palantir/docs/foundry/transforms-python-spark/pyspark-coming-from-python.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-coming-from-python/ |
+| Dates and timestamps | palantir/docs/foundry/transforms-python-spark/pyspark-dates.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-dates/ |
+| Filtering | palantir/docs/foundry/transforms-python-spark/pyspark-filtering.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-filtering/ |
+| Joins | palantir/docs/foundry/transforms-python-spark/pyspark-joins.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-joins/ |
+| Logging | palantir/docs/foundry/transforms-python-spark/pyspark-logging.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-logging/ |
+| Math | palantir/docs/foundry/transforms-python-spark/pyspark-math.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-math/ |
+| Other | palantir/docs/foundry/transforms-python-spark/pyspark-other.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-other/ |
+| Overview | palantir/docs/foundry/transforms-python-spark/pyspark-overview.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-overview/ |
+| Concept: Queries | palantir/docs/foundry/transforms-python-spark/pyspark-queries.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-queries/ |
+| Strings | palantir/docs/foundry/transforms-python-spark/pyspark-strings.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-strings/ |
+| Style guide | palantir/docs/foundry/transforms-python-spark/pyspark-style-guide.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-style-guide/ |
+| Syntax cheat sheet | palantir/docs/foundry/transforms-python-spark/pyspark-syntax-cheat-sheet.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-syntax-cheat-sheet/ |
+| Concept: User-defined functions | palantir/docs/foundry/transforms-python-spark/pyspark-udfs.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-udfs/ |
+| Window | palantir/docs/foundry/transforms-python-spark/pyspark-window.md | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-window/ |
+| Read files in a repository | palantir/docs/foundry/transforms-python-spark/read-files-repository.md | https://www.palantir.com/docs/foundry/transforms-python-spark/read-files-repository/ |
+| Foundry connectors | palantir/docs/foundry/transforms-python-spark/transforms-python-foundry-connectors.md | https://www.palantir.com/docs/foundry/transforms-python-spark/transforms-python-foundry-connectors/ |
+| Accelerate Spark with Velox | palantir/docs/foundry/transforms-python-spark/velox-overview.md | https://www.palantir.com/docs/foundry/transforms-python-spark/velox-overview/ |
 
-#### foundry/transforms-sql (0/2 copied)
+#### foundry/transforms-r (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-sql/overview/ |
-| Spark SQL Reference | not copied | https://www.palantir.com/docs/foundry/transforms-sql/spark-reference/ |
+| Getting started | palantir/docs/foundry/transforms-r/getting-started.md | https://www.palantir.com/docs/foundry/transforms-r/getting-started/ |
+| Overview | palantir/docs/foundry/transforms-r/overview.md | https://www.palantir.com/docs/foundry/transforms-r/overview/ |
 
-#### foundry/upgrade-assistant (0/8 copied)
+#### foundry/transforms-sql (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Ignore resources | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/ignore-resources/ |
-| Identify impacted resources | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/impacted-resources/ |
-| Notifications | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/notifications/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/overview/ |
-| Platform changes | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/platform-changes/ |
-| Resource assignment | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-assignment/ |
-| Resource type | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-type/ |
-| Maintenance Operators | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/technical-maintenance-operators/ |
+| Overview | palantir/docs/foundry/transforms-sql/overview.md | https://www.palantir.com/docs/foundry/transforms-sql/overview/ |
+| Spark SQL Reference | palantir/docs/foundry/transforms-sql/spark-reference.md | https://www.palantir.com/docs/foundry/transforms-sql/spark-reference/ |
+
+#### foundry/upgrade-assistant (8/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Ignore resources | palantir/docs/foundry/upgrade-assistant/ignore-resources.md | https://www.palantir.com/docs/foundry/upgrade-assistant/ignore-resources/ |
+| Identify impacted resources | palantir/docs/foundry/upgrade-assistant/impacted-resources.md | https://www.palantir.com/docs/foundry/upgrade-assistant/impacted-resources/ |
+| Notifications | palantir/docs/foundry/upgrade-assistant/notifications.md | https://www.palantir.com/docs/foundry/upgrade-assistant/notifications/ |
+| Overview | palantir/docs/foundry/upgrade-assistant/overview.md | https://www.palantir.com/docs/foundry/upgrade-assistant/overview/ |
+| Platform changes | palantir/docs/foundry/upgrade-assistant/platform-changes.md | https://www.palantir.com/docs/foundry/upgrade-assistant/platform-changes/ |
+| Resource assignment | palantir/docs/foundry/upgrade-assistant/resource-assignment.md | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-assignment/ |
+| Resource type | palantir/docs/foundry/upgrade-assistant/resource-type.md | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-type/ |
+| Maintenance Operators | palantir/docs/foundry/upgrade-assistant/technical-maintenance-operators.md | https://www.palantir.com/docs/foundry/upgrade-assistant/technical-maintenance-operators/ |
 
 #### foundry/use-case-examples (19/19 copied)
 
@@ -4350,18 +4350,18 @@ Hierarchical catalog of documentation pages and other official publications.
 | Operational process coordination | palantir/docs/foundry/use-case-patterns/operational-process-coordination.md | https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/ |
 | Resource allocation & optimization | palantir/docs/foundry/use-case-patterns/resource-allocation-optimization.md | https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/ |
 
-#### foundry/use-cases (0/8 copied)
+#### foundry/use-cases (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add application resources | not copied | https://www.palantir.com/docs/foundry/use-cases/add-application-resources/ |
-| Edit metadata | not copied | https://www.palantir.com/docs/foundry/use-cases/edit-metadata/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/use-cases/getting-started/ |
-| Migrate an existing Project | not copied | https://www.palantir.com/docs/foundry/use-cases/migrate-existing-project/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/use-cases/navigation/ |
-| Permission a use case | not copied | https://www.palantir.com/docs/foundry/use-cases/permission-use-case/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/use-cases/use-case-overview/ |
-| View resources | not copied | https://www.palantir.com/docs/foundry/use-cases/view-resources/ |
+| Add application resources | palantir/docs/foundry/use-cases/add-application-resources.md | https://www.palantir.com/docs/foundry/use-cases/add-application-resources/ |
+| Edit metadata | palantir/docs/foundry/use-cases/edit-metadata.md | https://www.palantir.com/docs/foundry/use-cases/edit-metadata/ |
+| Getting started | palantir/docs/foundry/use-cases/getting-started.md | https://www.palantir.com/docs/foundry/use-cases/getting-started/ |
+| Migrate an existing Project | palantir/docs/foundry/use-cases/migrate-existing-project.md | https://www.palantir.com/docs/foundry/use-cases/migrate-existing-project/ |
+| Navigation | palantir/docs/foundry/use-cases/navigation.md | https://www.palantir.com/docs/foundry/use-cases/navigation/ |
+| Permission a use case | palantir/docs/foundry/use-cases/permission-use-case.md | https://www.palantir.com/docs/foundry/use-cases/permission-use-case/ |
+| Overview | palantir/docs/foundry/use-cases/use-case-overview.md | https://www.palantir.com/docs/foundry/use-cases/use-case-overview/ |
+| View resources | palantir/docs/foundry/use-cases/view-resources.md | https://www.palantir.com/docs/foundry/use-cases/view-resources/ |
 
 #### foundry/vertex (0/30 copied)
 
