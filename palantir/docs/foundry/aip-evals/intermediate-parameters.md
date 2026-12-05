@@ -3,7 +3,7 @@ title: "Documentation | AIP Evals > Use intermediate parameters to evaluate bloc
 source_url: "https://www.palantir.com/docs/foundry/aip-evals/intermediate-parameters/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Use intermediate parameters to evaluate block output
@@ -21,4 +21,15 @@ To set up intermediate parameters for evaluation, follow these steps:
 
 ![Set up intermediate parameters for evaluation.](/docs/resources/foundry/aip-evals/aip-evals-set-up-intermediate-parameters.png)
 
-Intermediate parameters are not supported inside loops or custom tools. Top-level blocks with intermediate parameters are always executed, even when they are not referenced. Nested blocks with intermediate parameters are not guaranteed to run; if a nested block does not run, its intermediate parameter appears as null in the run results.
+You can also ask [AI FDE](/docs/foundry/ai-fde/overview/) to add intermediate parameters to your Logic function.
+
+## Supported blocks
+
+You can add intermediate parameters to top-level blocks and to blocks nested inside groups and [conditional](/docs/foundry/logic/blocks/#conditionals) branches, at any depth.
+
+Intermediate parameters are not supported on blocks that can run multiple times in a single execution, because these blocks do not produce a single value to capture. This includes blocks inside [loop](/docs/foundry/logic/blocks/#loops) bodies, reduce operations, compute-with-timeout callbacks, and custom tools.
+
+Whether an intermediate parameter captures a value depends on where its block is located:
+
+* **Top-level blocks:** Blocks with intermediate parameters always run, even when their output is not connected to the function output.
+* **Nested blocks:** An intermediate parameter only captures a value when its block runs. If a nested block does not run, for example because its conditional branch is not taken, its intermediate parameter appears as `null` in the run results.

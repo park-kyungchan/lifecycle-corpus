@@ -3,7 +3,7 @@ title: "Documentation | Language-agnostic features > Use platform APIs with the 
 source_url: "https://www.palantir.com/docs/foundry/functions/platform-sdk/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Use platform APIs with the Foundry platform SDK
@@ -91,7 +91,7 @@ def media_item_to_base64(media_item_rid: str, media_set_rid: str) -> str:
 
 ### Client permissions
 
-The TypeScript v2 client (passed to the function by Foundry at runtime) and the Python client initialized in code have the following permissions scope:
+For functions that do not use scoped mode, the TypeScript v2 and Python clients have the following permissions scope:
 
 * `api:admin-read`
 * `api:functions-read`
@@ -103,5 +103,7 @@ The TypeScript v2 client (passed to the function by Foundry at runtime) and the 
 Each platform API endpoint requires certain scopes to hit the endpoint. Documentation on these scopes can be found in the [API reference](/docs/foundry/api/v2).
 
 :::callout{theme="warning"}
-Foundry functions do not support reading datasets directly with the `api:usage:datasets-read` scope. Dataset reads return a permission error. Code may succeed in Code Workspaces live preview because it runs with your user context and full scopes, but fail as a deployed function because deployed functions use restricted permissions.
+The default function token does not support direct dataset reads. To read datasets from a serverless function, enable [scoped mode](/docs/foundry/functions/scoped-mode/) and declare the required datasets and authorizations. Scoped mode does not support [deployed functions](/docs/foundry/functions/functions-deployed/). Code that succeeds in Code Workspaces live preview can still fail after you publish it, because published functions run with different permissions.
 :::
+
+For scoped functions, the declared scope determines resource access and supported operations. The caller must still have the required permissions. See [Scoped mode](/docs/foundry/functions/scoped-mode/) for setup, examples, and troubleshooting.

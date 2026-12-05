@@ -1,16 +1,16 @@
 ---
-title: "Authentication and authorization"
+title: "Documentation | Ontology MCP > Authentication and authorization"
 source_url: "https://www.palantir.com/docs/foundry/ontology-mcp/authentication-and-authorization/"
-category: "Ontology MCP"
-date_copied: "2026-11-19"
-notes: "Copied by the ws-lifecycle Opus Lead at the user's order of 2026-11-19 (the Ontology as the base of the life cycle), from the Markdown the page embeds in its page data."
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Authentication and authorization
 
 Ontology MCP (OMCP) is built on top of the OAuth 2.0 configuration of the [Developer Console application](/docs/foundry/developer-console/overview/) that exposes it. When an MCP client connects to your Ontology MCP server, it authenticates using the same OAuth 2.0 client and authorization server that handle all other requests to your application; there is no separate authentication system to configure for MCP.
 
-The [application restrictions](/docs/foundry/developer-console/application-restrictions/), [permissions](/docs/foundry/developer-console/permissions/), and OAuth client settings you have already defined for your Developer Console application also apply to requests made through Ontology MCP. Tokens issued for MCP access are scoped to the operations and resources you have granted to the application.
+The [application restrictions](/docs/foundry/developer-console/application-restrictions/), [permissions](/docs/foundry/developer-console/permissions/), and OAuth client settings you have already defined for your Developer Console application also apply to requests made through Ontology MCP. Tokens issued for MCP access are limited by the user's Foundry permissions and the scopes the client requests. For restricted applications, tokens are also limited to the resources and operations you have granted to the application.
 
 ## Supported grant types
 
@@ -27,5 +27,13 @@ For a full description of the OAuth 2.0 flows, endpoints, and parameters that Fo
 
 ## Scopes and restrictions
 
-Access tokens issued to MCP clients are restricted by the [scopes](/docs/foundry/developer-console/application-restrictions/) configured on your Developer Console application. Make sure that the application is granted the operations required by the ontology resources that you expose through MCP, and that the requesting user or service user has the necessary [permissions](/docs/foundry/developer-console/permissions/) on the underlying objects, actions, and queries.
+Requests through Ontology MCP use the authenticated user's or service user's Foundry permissions and the OAuth scopes granted to the client. The application's **Resource and operation restrictions** setting determines whether the application further limits access.
 
+* **Restricted** applications can access only the resources and operations allowed by both the application's restrictions and the authenticated user's Foundry permissions. Configure the resources to expose and the operations required to use them.
+* **Unrestricted** applications create a [user-scoped MCP server](/docs/foundry/ontology-mcp/getting-started/#create-a-user-scoped-mcp-server). Users can access any ontology resource their Foundry permissions allow through the available MCP tools, without administrators adding each resource to the application. Only use [unrestricted applications](/docs/foundry/developer-console/application-restrictions/#unrestricted-applications) with trusted MCP clients.
+
+### Marking restrictions
+
+On the **OAuth & restrictions** page, select the **Restrictions & access** tab. You can set **Marking restrictions** to **Restricted** while leaving **Resource and operation restrictions** set to **Unrestricted**. Choose the [markings](/docs/foundry/security/markings/) the application can access and select **Save**.
+
+For example, to prevent MCP clients from accessing data protected by a personally identifiable information (PII) marking, omit that marking from the application's allowed markings. This restriction applies even when the signed-in user can access the data in Foundry.

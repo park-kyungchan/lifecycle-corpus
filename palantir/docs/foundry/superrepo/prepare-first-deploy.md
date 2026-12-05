@@ -3,7 +3,7 @@ title: "Documentation | Deployment > Prepare for your first deployment"
 source_url: "https://www.palantir.com/docs/foundry/superrepo/prepare-first-deploy/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Prepare for your first deployment
@@ -33,6 +33,10 @@ To change any input later, run `foundry deploy configure` again.
 ## Step 2: Deploy
 
 Once you have successfully configured your deployment and you have your `env.yml` file, you can deploy your product to your Foundry enrollment.
+
+:::callout{theme="warning"}
+By default, deployment uploads your product version to Marketplace and creates or upgrades an installation on your target enrollment. To publish a product without creating or upgrading an installation, review [Publish without installing](#publish-without-installing).
+:::
 
 ### Deploy from the Palantir platform
 
@@ -76,3 +80,32 @@ If you have an [Ontology SDK React application](/docs/foundry/ontology-sdk-react
 2. Under **Website hosting > Assets**, confirm that the latest asset is deployed. If it is not, select the options menu next to your version and choose **Deploy to production**.
 
 ![The Developer Console website hosting configuration used to deploy the application to production.](/docs/resources/foundry/superrepo/deploy-to-production.png)
+
+## Publish without installing
+
+You can upload your product to Marketplace without creating or upgrading an installation.
+
+### Publish from the Palantir platform
+
+Update your root-level `ci.yml`:
+
+1. Replace the deployment command in `foundry-publish` to upload the product without submitting an installation request:
+
+   ```diff
+   - foundry deploy --job-rid-output "$JOB_RID_FILE"
+   + foundry deploy --upload-only
+   ```
+
+   The new command drops `--job-rid-output`, which cannot be combined with `--upload-only`.
+
+2. Remove the entire `foundry-install` section, which only polls the installation request.
+
+3. Commit the changes and [tag your repository](#deploy-from-the-palantir-platform) as usual.
+
+### Publish from outside the Palantir platform
+
+After building your product, add `--upload-only` to your deploy step:
+
+```bash
+foundry deploy --upload-only
+```

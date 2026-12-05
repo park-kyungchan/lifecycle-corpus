@@ -3,7 +3,7 @@ title: "Documentation | Ontology MCP > Debugging with MCP Inspector"
 source_url: "https://www.palantir.com/docs/foundry/ontology-mcp/debugging-with-mcp-inspector/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Debugging with MCP Inspector
@@ -28,9 +28,9 @@ Once MCP Inspector is connected to your Ontology MCP server, you can use it to l
 
 ### List available tools
 
-Select the **Tools** tab in MCP Inspector to view all tools exposed by your Ontology MCP server. Each tool displays its name and description. This list should match the ontology resources you configured in your application's restrictions, including search tools, action tools, and query tools.
+Select the **Tools** tab in MCP Inspector to view all tools exposed by your Ontology MCP server. Each tool displays its name and description. For a restricted application, this list should match the ontology resources you configured in your application's restrictions, including search tools, action tools, and query tools.
 
-If a tool is missing from the list, verify that the corresponding ontology resource is included in your [application restrictions](/docs/foundry/developer-console/application-restrictions/).
+If a tool is missing from a restricted application, verify that the corresponding ontology resource is included in your [application restrictions](/docs/foundry/developer-console/application-restrictions/). For an unrestricted application, verify that the signed-in user has permission to access the resource in Foundry.
 
 ### View tool history
 

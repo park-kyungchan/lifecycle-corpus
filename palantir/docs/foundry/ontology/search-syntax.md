@@ -3,12 +3,12 @@ title: "Documentation | Ontology building > Search syntax"
 source_url: "https://www.palantir.com/docs/foundry/ontology/search-syntax/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Search syntax
 
-This page describes syntax for different kinds of searches in the Ontology. You can search in the Ontology from Workshop using the [filter list](/docs/foundry/workshop/widgets-filter-list/) or Object Explorer from the [search bar](/docs/foundry/object-explorer/search-objects/).
+This page describes syntax for different kinds of searches in the Ontology. You can search in the Ontology from Workshop using the [filter list](/docs/foundry/workshop-widgets/filter-list/) or Object Explorer from the [search bar](/docs/foundry/object-explorer/search-objects/).
 
 ## Regular expression
 

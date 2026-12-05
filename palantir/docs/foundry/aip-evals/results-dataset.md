@@ -3,7 +3,7 @@ title: "Documentation | AIP Evals > Write run results to a dataset"
 source_url: "https://www.palantir.com/docs/foundry/aip-evals/results-dataset/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Write run results to a dataset
@@ -31,6 +31,8 @@ To configure a run results dataset, follow these steps:
 3. Define the name and save location of the dataset, and confirm.
 
 After these steps, the dataset will be ready for use, and running the evaluation suite in project-scoped execution mode will write results to the dataset.
+
+You can also ask [AI FDE](/docs/foundry/ai-fde/overview/) to create and configure a run results dataset for your evaluation suite.
 
 If you remove a run results dataset, you will not be able to select it again. You will need to create a new dataset.
 

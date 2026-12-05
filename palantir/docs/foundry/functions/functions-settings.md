@@ -3,7 +3,7 @@ title: "Documentation | Language-agnostic features > Functions settings"
 source_url: "https://www.palantir.com/docs/foundry/functions/functions-settings/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Functions settings
@@ -20,6 +20,10 @@ The **Extended function execution** modal allows specific functions to execute w
 ![The Extended function execution setting in Control Panel, showing the three allowlists that control extended capabilities for functions.](/docs/resources/foundry/functions/extended-function-execution.png)
 
 Because these capabilities grant functions elevated access, the ability to extend function execution provides granular control over where they are enabled through a set of allowlists configured in the modal's collapsible sections. A function must satisfy the relevant allowlists before it can publish, execute, or install with those extended capabilities. Configure the following allowlists to control which repositories, functions, and projects can use extended function execution.
+
+:::callout{theme="neutral"}
+To call actions from a serverless function, use [scoped mode](/docs/foundry/functions/scoped-mode/) instead of these allowlists. Scoped functions declare the actions they need and do not require the action-execution publishing or execution allowlists. Use the allowlists below only if your function needs an extended token lifetime, which scoped mode does not provide, or cannot use scoped mode because of its [limitations](/docs/foundry/functions/scoped-mode/#supported-capabilities-and-limitations).
+:::
 
 ### Repositories allowed to publish extended functions
 

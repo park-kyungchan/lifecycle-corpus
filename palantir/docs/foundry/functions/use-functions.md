@@ -3,7 +3,7 @@ title: "Documentation | Function consumption > Use functions in the platform"
 source_url: "https://www.palantir.com/docs/foundry/functions/use-functions/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Use functions in the platform
@@ -36,7 +36,7 @@ Below is the mapping between Workshop variable types and their equivalents in Ty
 
 ### Object Table: Derived properties
 
-Workshop’s **Object Table** widget can be configured to compute a Function-backed column, which can update based on user input and will be recomputed on the fly as end users scroll through the table. You can see a [full tutorial for using this functionality](/docs/foundry/workshop/widgets-object-table/#function-backed-columns).
+Workshop’s **Object Table** widget can be configured to compute a Function-backed column, which can update based on user input and will be recomputed on the fly as end users scroll through the table. You can see a [full tutorial for using this functionality](/docs/foundry/workshop-widgets/object-table/#function-backed-columns).
 
 Function-backed columns can return media references. When a function returns a `mediaReference` type with `mimeType` and `reference` properties, the object table automatically renders the result as media instead of raw data. This supports dynamic media in table columns based on custom function logic.
 

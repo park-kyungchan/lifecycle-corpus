@@ -3,7 +3,7 @@ title: "Documentation | Action types > Test run"
 source_url: "https://www.palantir.com/docs/foundry/action-types/test-run/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Test run
@@ -14,7 +14,7 @@ A **test run** lets you simulate an action type in Ontology Manager before end u
 The edits produced by a test run are **not** applied to your Ontology. A test run is a safe way to view the edits an action would make and how it would execute, without changing any data.
 :::
 
-Test runs are available from the **Test run** tab of the action form preview in the action type editor.
+Run a test by submitting the action form in the **Preview** tab of the action type editor. The results appear in the **Test run** tab.
 
 <img src="./media/action-test-run-tab.png" alt="The Test run tab in the action form preview of the action type editor." width="500" />
 
@@ -22,11 +22,11 @@ Test runs are available from the **Test run** tab of the action form preview in 
 
 1. Open an action type in Ontology Manager and open the action form preview.
 2. Confirm the preview is set to the form layout. Test runs are available in the form layout and are not available in the table layout.
-3. Select the **Test run** tab in the action form preview.
+3. Select the **Preview** tab in the action form preview.
 4. Fill in the form with the parameter values you want to test.
 5. Select **Submit** to run the test.
 
-The results of the test run appear in the action form preview once the run completes.
+The **Test run** tab opens with the results once the run completes. Return to **Preview** to test different parameter values.
 
 A test run evaluates the action type on your current Ontology branch and executes with your permissions, enforcing the same object security and submission criteria as a regular action submission. You can run a test if you are able to view the action type configuration in Ontology Manager.
 

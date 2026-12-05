@@ -3,7 +3,7 @@ title: "Documentation | Object edits and materializations > Enable user edit his
 source_url: "https://www.palantir.com/docs/foundry/object-edits/user-edit-history/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Enable user edit history
@@ -32,7 +32,7 @@ The timestamp supplied by **Current User/Time** in [action rules](/docs/foundry/
 * If you are migrating from Object Storage v1 to Object Storage v2, ensure that `preserve edit history` is checked during the migration if you want to retain the edit history.
 * Users who have access to the current state of an object (object with the same primary key) can access the entire history of the object. This implies that if an object is deleted and recreated, users can still see the history that occurred prior to the deletion action.
 
-After enabling **Track user edit history**, the [Edit History widget](/docs/foundry/workshop/widgets-edits-history/) can be added to Workshop modules or Workshop-backed object views to display edit histories.
+After enabling **Track user edit history**, the [Edit History widget](/docs/foundry/workshop-widgets/edits-history/) can be added to Workshop modules or Workshop-backed object views to display edit histories.
 
 ## Disable edit history
 

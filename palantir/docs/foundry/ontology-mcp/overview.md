@@ -1,18 +1,18 @@
 ---
-title: "Ontology MCP (OMCP)"
+title: "Documentation | Ontology MCP > Overview"
 source_url: "https://www.palantir.com/docs/foundry/ontology-mcp/overview/"
-category: "Ontology MCP"
-date_copied: "2026-11-19"
-notes: "Copied by the ws-lifecycle Opus Lead at the user's order of 2026-11-19 (the Ontology as the base of the life cycle), from the Markdown the page embeds in its page data."
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Ontology MCP (OMCP)
 
-Ontology MCP (OMCP) is a Developer Console feature that exposes your application's ontology resources as Model Context Protocol (MCP) tools. This enables AI agents and external systems to interact with your ontology as MCP clients.
+Ontology MCP (OMCP) is a Model Context Protocol (MCP) server that lets external agents read and write data in your ontology.
 
 ## What is Ontology MCP?
 
-Ontology MCP makes your application's ontology resources (such as object types, action types, and query functions) available as MCP tools. External AI agents can then discover and use these tools to read objects, execute actions, and query data from your ontology.
+External AI agents can discover and use Ontology MCP tools to read objects, execute actions, and query ontology data. Access depends on the authenticated user's permissions and any [application restrictions](/docs/foundry/ontology-mcp/authentication-and-authorization/#scopes-and-restrictions).
 
 The [Model Context Protocol ↗](https://modelcontextprotocol.io/docs/getting-started/intro) is an open standard that enables AI systems to securely connect to external data sources and tools. By enabling Ontology MCP, your application becomes an MCP server that AI agents can connect to as MCP clients.
 
@@ -20,7 +20,7 @@ The [Model Context Protocol ↗](https://modelcontextprotocol.io/docs/getting-st
 
 Ontology MCP and [Palantir MCP](/docs/foundry/palantir-mcp/overview/) serve different purposes:
 
-* **Ontology MCP (OMCP)** is designed for ontology *consumers*: external AI agents that need to safely *write data* to your ontology. Ontology MCP allows LLM agents to read objects, execute predefined actions, and query data, while restricting which actions the agent can take through [application restrictions](/docs/foundry/developer-console/application-restrictions/). This makes it safe for external agents to interact with production ontology data.
+* **Ontology MCP** is designed for ontology *consumers*, such as external AI agents that read production ontology data or execute predefined actions to write to the ontology.
 
 * **Palantir MCP** is designed for ontology *builders*, such as developers working with OSDK applications, datasets, transforms, and ontology development. Palantir MCP provides 70+ tools for building and modifying ontology *types* (object types, link types, action types), but cannot write actual ontology data. Palantir MCP focuses on development workflows, not production data interaction.
 
@@ -37,4 +37,3 @@ When using Ontology MCP with external AI systems, consider the following:
 * Review your organization's data governance and compliance policies before enabling Ontology MCP.
 * Ensure that the ontology resources exposed through MCP comply with your data security requirements.
 * Use [application restrictions](/docs/foundry/developer-console/application-restrictions/) and [permissions](/docs/foundry/developer-console/permissions/) to restrict access to sensitive resources.
-

@@ -3,7 +3,7 @@ title: "Documentation | Ontology building > Temporary scenarios"
 source_url: "https://www.palantir.com/docs/foundry/ontology/temporary-scenario/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Temporary scenarios
@@ -18,7 +18,7 @@ In this tutorial, you will walk through building a basic [Workshop](/docs/foundr
 
 1. From a new, empty Workshop module, navigate to the **Settings** panel on the left side navigation and ensure the **Scenarios** and **Scenarios V2** settings are enabled in the **Advanced Functionalities** section. <br><br>
    ![A Workshop Settings panel with the Scenarios toggle enabled in the Advanced Functionalities section.](/docs/resources/foundry/ontology/temporary-scenario-settings-advanced-functionalities.png) <br><br>
-2. In the sidebar section, add a **[Scenario Manager](/docs/foundry/workshop/widgets-scenario-manager/)** widget. This is one of the scenario-specific widgets in Workshop and is used to create and manage temporary scenarios that will be used throughout the module. <br><br>
+2. In the sidebar section, add a **[Scenario Manager](/docs/foundry/workshop-widgets/scenario-manager/)** widget. This is one of the scenario-specific widgets in Workshop and is used to create and manage temporary scenarios that will be used throughout the module. <br><br>
    ![Workshop widget search panel showing scenario-specific widgets, including Scenario Manager, Scenario Selector, and Scenario Summary.](/docs/resources/foundry/ontology/temporary-scenario-scenario-manager-search.png) <br><br>
 3. From the widget setup panel on the right, configure the **Dynamic scenarios** field to use a new dynamic scenario. The **Create** button will appear in the center of the widget. <br><br>
    ![Scenario Manager widget configured with a Dynamic scenario variable, showing the Create button in the center.](/docs/resources/foundry/ontology/temporary-scenario-scenario-manager-dynamic-variable.png) <br><br>

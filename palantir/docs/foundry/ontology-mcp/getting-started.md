@@ -3,14 +3,14 @@ title: "Documentation | Ontology MCP > Getting started"
 source_url: "https://www.palantir.com/docs/foundry/ontology-mcp/getting-started/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Getting started
 
-Ensure your application has the appropriate [application restrictions](/docs/foundry/developer-console/application-restrictions/) configured to control which ontology resources are accessible through MCP.
+Developer Console applications have restricted resources and operations by default. Configure your [application restrictions](/docs/foundry/developer-console/application-restrictions/) to control which ontology resources are accessible through MCP.
 
-To enable Ontology MCP (OMCP) for your application:
+To enable Ontology MCP (OMCP) for a restricted application:
 
 1. Navigate to your application in Developer Console.
 2. Select the **MCP** page on the left side menu.
@@ -20,6 +20,19 @@ To enable Ontology MCP (OMCP) for your application:
 ![The Ontology MCP toggle in Developer Console application settings.](/docs/resources/foundry/ontology-mcp/mcp-enabled.png)
 
 Once enabled, your application will expose its ontology resources as MCP tools. External MCP clients can connect to your application using the connection details shown in the settings panel.
+
+## Create a user-scoped MCP server
+
+You can use an unrestricted application to let users access all object types and action types that their Foundry permissions allow.
+
+1. Open a Developer Console application without an existing Ontology MCP server. To let users connect with their Foundry accounts, enable the [authorization code grant](/docs/foundry/ontology-mcp/authentication-and-authorization/#supported-grant-types).
+2. Open **OAuth & restrictions** and select **Restrictions & access**. Under **Resource and operation restrictions**, select **Unrestricted** and confirm. Switching to unrestricted removes any existing [resource and operation restrictions](/docs/foundry/developer-console/application-restrictions/#configure-application-restrictions).
+3. In **MCP Hub**, open the **Ontology MCP** tab and select **Create Ontology MCP**. Enter an **MCP name** and select your **Developer Console application**. Under **Location**, choose a project your intended users can access. Select **Create**.
+4. Connect your MCP client using the server URL on the server's **Overview** page.
+
+:::callout{theme="neutral" title="Request additional OAuth scopes"}
+Add the scopes your client needs to the OAuth scope list shown in the MCP setup instructions. For example, add `api:use-admin-read` if your client uses the Admin API to list a user's group memberships. The signed-in user must also have permission to perform the operation in Foundry. See [Request a scope at authorization time](/docs/foundry/developer-console/application-restrictions/#request-a-scope-at-authorization-time).
+:::
 
 ## Discover Ontology MCP servers in MCP Hub
 

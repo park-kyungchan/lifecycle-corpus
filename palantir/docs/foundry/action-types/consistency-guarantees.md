@@ -1,14 +1,11 @@
 ---
-title: "Consistency and isolation"
+title: "Documentation | Action types > Consistency and isolation"
 source_url: "https://www.palantir.com/docs/foundry/action-types/consistency-guarantees/"
-raw_html: "sources/extra/palantir/03-action-types-consistency-isolation.html"
-raw_json: "sources/extra/palantir/03-action-types-consistency-isolation.json"
-category: "Actions & Edits"
-prev_page: "Read and write authorizations (https://www.palantir.com/docs/foundry/action-types/read-write-authorizations/)"
-next_page: "Debug conflict errors (https://www.palantir.com/docs/foundry/action-types/debug-conflict-errors/)"
-summary: "An action applies edits to the Ontology through a single transaction that can read from the Ontology, apply user-defined logic, and write edits to one or more objects and links."
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Consistency and isolation
 
 An action applies edits to the Ontology through a single transaction that can read from the Ontology, apply user-defined logic, and write edits to one or more objects and links.
@@ -19,8 +16,8 @@ This page describes the guarantees that action types provide during concurrent e
 
 Actions behave as database transactions and provide the standard ACID properties:
 
-* **Atomicity:** An action's edits to the Ontology are applied as a single, all-or-nothing batch. This does not extend to other [side effects](https://www.palantir.com/docs/foundry/action-types/side-effects-overview/) of the action, such as notifications or webhooks, or to side effects of a backing function, such as external calls it makes.
-* **Consistency:** An action's edits are committed only if they satisfy the Ontology's constraints, such as [value type constraints](https://www.palantir.com/docs/foundry/object-link-types/value-type-constraints/) and [required properties](https://www.palantir.com/docs/foundry/object-link-types/required-properties/).
+* **Atomicity:** An action's edits to the Ontology are applied as a single, all-or-nothing batch. This does not extend to other [side effects](/docs/foundry/action-types/side-effects-overview/) of the action, such as notifications or webhooks, or to side effects of a backing function, such as external calls it makes.
+* **Consistency:** An action's edits are committed only if they satisfy the Ontology's constraints, such as [value type constraints](/docs/foundry/object-link-types/value-type-constraints/) and [required properties](/docs/foundry/object-link-types/required-properties/).
 * **Isolation:** Governs how simultaneous actions affect each other. Learn about the [isolation levels offered for action types](#isolation-levels).
 * **Durability:** Once an action commits, its edits are permanently persisted.
 
@@ -35,12 +32,13 @@ The visibility of those edits depends on the action's write mode, as described i
 
 Whether an action writes to a property depends on how the action is implemented:
 
-* In a logic rule action, a property is written when the rule [maps a parameter to that property](https://www.palantir.com/docs/foundry/action-types/rules/#values-and-parameters).
-* In a [function-backed action](https://www.palantir.com/docs/foundry/action-types/function-actions-overview/), a property is written when the function sets it through an [Ontology edit](https://www.palantir.com/docs/foundry/functions/edits-overview/).
+* In a logic rule action, a property is written when the rule [maps a parameter to that property](/docs/foundry/action-types/rules/#values-and-parameters).
+* In a [function-backed action](/docs/foundry/action-types/function-actions-overview/), a property is written when the function sets it through an [Ontology edit](/docs/foundry/functions/edits-overview/).
 
-> **Warning: OSDK action requests**
-> When you apply an action through the [Ontology SDK (OSDK)](https://www.palantir.com/docs/foundry/ontology-sdk/typescript-osdk/#apply-action), you can omit an optional parameter from the action request only if the parameter has a default value configured.
-> If the default value uses the [current value of an object property](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/#object-property-default-values), the action fills in the omitted parameter with that property value and writes it back to the property.
+:::callout{theme="warning" title="OSDK action requests"}
+When you apply an action through the [Ontology SDK (OSDK)](/docs/foundry/ontology-sdk/typescript-osdk/#apply-action), you can omit an optional parameter from the action request only if the parameter has a default value configured.
+If the default value uses the [current value of an object property](/docs/foundry/action-types/parameters-default-value/#object-property-default-values), the action fills in the omitted parameter with that property value and writes it back to the property.
+:::
 
 ### Write modes
 
@@ -49,7 +47,7 @@ In both modes, the action's edits are collected while the action runs and commit
 The two modes differ in whether the action's **own** reads can see the edits it has made so far:
 
 * **Batched writes (default):** Edits are collected into a batch as the action runs and committed to the Ontology as a single atomic operation at the end. The action's own reads cannot see its batched edits; every read returns data as it is in the Ontology, without the edits this action has collected so far. For example, if an action updates an object's property and then reads that object again, the read returns the original value, not the updated one.
-* **Staged writes:** The action's reads can see its own edits. In the same action execution, reading an object the action has edited returns the edited value, and searches and aggregations include the edits as well. Staged writes are currently supported for [TypeScript v2](https://www.palantir.com/docs/foundry/functions/typescript-v2-staged-writes/), [Python](https://www.palantir.com/docs/foundry/functions/python-staged-writes/), and [AIP Logic](https://www.palantir.com/docs/foundry/logic/staged-writes/) function-backed action types.
+* **Staged writes:** The action's reads can see its own edits. In the same action execution, reading an object the action has edited returns the edited value, and searches and aggregations include the edits as well. Staged writes are currently supported for [TypeScript v2](/docs/foundry/functions/typescript-v2-staged-writes/), [Python](/docs/foundry/functions/python-staged-writes/), and [AIP Logic](/docs/foundry/logic/staged-writes/) function-backed action types.
 
 ### How conflict checks work
 
@@ -66,6 +64,8 @@ These conflicts are transient, so retrying the action after the rebuild complete
 
 When a conflict is detected, the failing action's entire edit is discarded. Learn how conflicts are [returned and retried](#retry-mode-on-transient-errors).
 
+To find the cause of a conflict error and reduce conflict failures in your workflow, see [Debug conflict errors](/docs/foundry/action-types/debug-conflict-errors/).
+
 ## Isolation levels
 
 An action type's *isolation level* sets the guarantees that apply when an action runs alongside other actions interacting with the same data.
@@ -75,18 +75,20 @@ A stronger level rules out more anomalies but rejects more actions on conflict; 
 An action type's isolation level is configured in **Ontology Manager**, in the action type's **Capabilities** tab.
 The level can be changed after creation and takes effect for subsequent executions.
 
-> **Warning**
-> All new action types that use batched writes are created with **snapshot isolation** by default.
-> Action types that use staged writes currently support only legacy mode.
-> For more information, see [Current staged writes behavior](#current-staged-writes-behavior).
+:::callout{theme="warning"}
+All new action types that use batched writes are created with **snapshot isolation** by default.
+Action types that use staged writes currently support only legacy mode.
+For more information, see [Current staged writes behavior](#current-staged-writes-behavior).
+:::
 
-![The Capabilities tab in Ontology Manager showing the isolation level configuration with Snapshot isolation selected as the recommended option.](https://www.palantir.com/docs/resources/foundry/action-types/actions-isolation-levels.png)
+![The Capabilities tab in Ontology Manager showing the isolation level configuration with Snapshot isolation selected as the recommended option.](/docs/resources/foundry/action-types/actions-isolation-levels.png)
 
-> **Warning**
-> When you configure a function-backed action type's isolation level, leave its backing function's [snapshot configuration](https://www.palantir.com/docs/foundry/functions/manage-functions/#snapshot-configuration) on **Default**. Changing the function's setting can make it incompatible with the action and cause execution to fail:
->
-> * **Disable snapshots** is incompatible with snapshot isolation.
-> * **Enable snapshots** is incompatible with read committed.
+:::callout{theme="warning"}
+When you configure a function-backed action type's isolation level, leave its backing function's [snapshot configuration](/docs/foundry/functions/manage-functions/#snapshot-configuration) on **Default**. Changing the function's setting can make it incompatible with the action and cause execution to fail:
+
+* **Disable snapshots** is incompatible with snapshot isolation.
+* **Enable snapshots** is incompatible with read committed.
+:::
 
 The levels available for action types are summarized below and described in detail in the sections that follow.
 
@@ -115,8 +117,9 @@ For new action types, use [snapshot isolation](#snapshot-isolation) to get the s
 
 This is the default level for new action types that use batched writes. For the behavior of action types that use staged writes, see [Current staged writes behavior](#current-staged-writes-behavior).
 
-> **Warning: Sources may observe different data**
-> Logic rule and function-backed actions read the Ontology from one consistent point in time. When a function calls a [source](https://www.palantir.com/docs/foundry/functions/source-aliases/), the source operates outside the action's point-in-time view. A source may read from the Ontology or other systems, and those reads may observe data from a different point in time. The action's atomicity and conflict checks do not cover operations that a source performs.
+:::callout{theme="warning" title="Sources may observe different data"}
+Logic rule and function-backed actions read the Ontology from one consistent point in time. When a function calls a [source](/docs/foundry/functions/source-aliases/), the source operates outside the action's point-in-time view. A source may read from the Ontology or other systems, and those reads may observe data from a different point in time. The action's atomicity and conflict checks do not cover operations that a source performs.
+:::
 
 **Reads:** Every Ontology read performed directly by the action observes a single consistent point-in-time view, taken when the action begins. Reading the same object or running the same search twice always returns the same matching data, regardless of what other actions commit while this action runs.
 
@@ -161,13 +164,15 @@ For example, both actions could write to a `Rotation` object that has an `onCall
 
 Under [snapshot isolation](#snapshot-isolation), Action B would instead fail its conflict check because both actions wrote the same object, and Action A's edit would be preserved.
 
-> **Warning: Concurrent actions can still fail**
-> Even with read committed mode enabled, a small number of action executions may occasionally fail with a conflict error when many actions run concurrently on the same objects. If a conflict error is returned, retry the failed action or reduce the concurrency of your workflow.
+:::callout{theme="warning" title="Concurrent actions can still fail"}
+Even with read committed mode enabled, a small number of action executions may occasionally fail with a conflict error when many actions run concurrently on the same objects. If a conflict error is returned, retry the failed action or reduce the concurrency of your workflow.
+:::
 
 This level produces higher commit success rates at the cost of weaker correctness guarantees. It is appropriate when an action writes only values it already has, such as values passed in as parameters, and does not rely on what it reads to decide what to write.
 
-> **Danger: Concurrent edits may be overwritten**
-> Use read committed with caution when multiple actions can set the same property concurrently. If both actions commit, the later action overwrites the earlier value of that property. Changes to other properties are preserved. Review [what counts as a write to a property](#what-counts-as-a-write-to-a-property) and [how logic rules can overwrite edits with default values](#review-properties-mapped-through-logic-rules).
+:::callout{theme="danger" title="Concurrent edits may be overwritten"}
+Use read committed with caution when multiple actions can set the same property concurrently. If both actions commit, the later action overwrites the earlier value of that property. Changes to other properties are preserved. Review [what counts as a write to a property](#what-counts-as-a-write-to-a-property) and [how logic rules can overwrite edits with default values](#review-properties-mapped-through-logic-rules).
+:::
 
 ## Current staged writes behavior
 
@@ -189,8 +194,8 @@ The platform automatically retries an action when it encounters a transient erro
 
 However, by default, only action executions without external calls are automatically retried. The platform classifies calls based on the action type's configuration and the resources declared by its backing function. The following count as external calls:
 
-* Running a [writeback webhook](https://www.palantir.com/docs/foundry/action-types/webhooks/#writeback-webhooks) configured on the action type.
-* Accessing a [Data Connection source](https://www.palantir.com/docs/foundry/functions/api-calls/) or calling a webhook from the backing function.
+* Running a [writeback webhook](/docs/foundry/action-types/webhooks/#writeback-webhooks) configured on the action type.
+* Accessing a [Data Connection source](/docs/foundry/functions/api-calls/) or calling a webhook from the backing function.
 * Using the OSDK from the backing function, including read-only requests. This includes TypeScript v2 and Python function-backed action types that use the OSDK to access the Ontology.
 * Calling another function from the backing function, including functions that only read data.
 * Calling another action that commits its own Ontology edits.
@@ -199,7 +204,7 @@ This classification applies even if a particular execution does not use its decl
 
 You can adjust this behavior per action type in the **Capabilities** tab using the **Retry mode on transient errors** setting:
 
-![The Retry mode on transient errors dropdown in the Capabilities tab showing the available options.](https://www.palantir.com/docs/resources/foundry/action-types/actions-retry-settings.png)
+![The Retry mode on transient errors dropdown in the Capabilities tab showing the available options.](/docs/resources/foundry/action-types/actions-retry-settings.png)
 
 * **Only actions without external calls (default):** The platform retries only when the action type has no external system calls.
 * **All actions:** The platform retries all actions, including those with external calls. Use this when the action type's external calls are known to be safe to repeat (idempotent).
@@ -215,7 +220,7 @@ A logic rule writes to every property mapped to a parameter, even if the user le
 
 In the [ticket example](#read-committed), suppose Action B maps both `status` and `priority`:
 
-* Action B uses `"open"` as the [default value](https://www.palantir.com/docs/foundry/action-types/parameters-default-value/#static-default-value) for `status`. The user changes only `priority` to `"high"`, but the rule also writes the default value `"open"` to `status`.
+* Action B uses `"open"` as the [default value](/docs/foundry/action-types/parameters-default-value/#static-default-value) for `status`. The user changes only `priority` to `"high"`, but the rule also writes the default value `"open"` to `status`.
 * Action A commits `status = "in progress"` and `priority = "medium"`.
 * Action B commits `status = "open"` and `priority = "high"`. Its default value for `status` overwrites Action A's change, even though the user did not change that field.
 
@@ -235,20 +240,3 @@ For example, Action A uses snapshot isolation and sets `status = "in progress"` 
 * **Use snapshot isolation** unless you have a specific reason not to. Snapshot isolation is the best isolation level for most workflows, including read-modify-write logic on individual objects.
 * For action types created *before* explicit isolation levels were introduced, set the level to snapshot isolation so that every read in an execution is guaranteed to come from the same point in time, rather than the legacy behavior where this usually holds but is not guaranteed. However, because snapshot isolation uses the same point-in-time view throughout the execution, an action may fail more often if it runs for a long time and attempts to edit data that is updated frequently.
 * Consider read committed **only** when conflict failures are frequent, you understand the anomalies it permits, and your action's writes do not depend on a stable read of the data. Review warnings in the [read committed](#read-committed) section before switching an existing action type to this mode.
-
-## Table of Contents
-
-- [Consistency and isolation](#consistency-and-isolation)
-  - [ACID guarantees](#acid-guarantees)
-  - [How writes work](#how-writes-work)
-  - [Isolation levels](#isolation-levels)
-  - [Current staged writes behavior](#current-staged-writes-behavior)
-  - [Retry mode on transient errors](#retry-mode-on-transient-errors)
-  - [Review properties mapped through logic rules](#review-properties-mapped-through-logic-rules)
-  - [Run concurrent actions with different isolation modes](#run-concurrent-actions-with-different-isolation-modes)
-  - [Choose an isolation level](#choose-an-isolation-level)
-
-## Page Navigation
-
-- **Previous:** Read and write authorizations (https://www.palantir.com/docs/foundry/action-types/read-write-authorizations/)
-- **Next:** Debug conflict errors (https://www.palantir.com/docs/foundry/action-types/debug-conflict-errors/)

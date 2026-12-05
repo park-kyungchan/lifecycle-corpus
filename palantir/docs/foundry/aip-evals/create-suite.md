@@ -1,71 +1,74 @@
 ---
-title: "Create an evaluation suite"
+title: "Documentation | AIP Evals > Create an evaluation suite"
 source_url: "https://www.palantir.com/docs/foundry/aip-evals/create-suite/"
-raw_html: "sources/extra/palantir/09-aip-evals-create-suite.html"
-raw_json: "sources/extra/palantir/09-aip-evals-create-suite.json"
-category: "AIP & Evals"
-prev_page: "Evaluation suites for Logic functions (https://www.palantir.com/docs/foundry/aip-evals/getting-started/)"
-next_page: "Use intermediate parameters to evaluate block output (https://www.palantir.com/docs/foundry/aip-evals/intermediate-parameters/)"
-summary: "An evaluation suite is a collection of test cases and evaluation functions used to benchmark a target function's performance. Running an evaluation suite will execute the target fu..."
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Create an evaluation suite
 
 An evaluation suite is a collection of test cases and evaluation functions used to benchmark a target function's performance. Running an evaluation suite will execute the target function for each test case and use the evaluation methods associated with the suite.
 
-You can create evaluation suites for target functions such as AIP Logic functions, AIP Chatbot functions, and code-authored functions:
+You can create evaluation suites for target functions such as AIP Logic functions, AIP Chatbot functions, code-authored functions (including pro-code agents), and Agent Stack agents:
 
-**AIP Logic functions:** To get started with evaluation suites in [AIP Logic](https://www.palantir.com/docs/foundry/logic/overview/), refer to [evaluation suites for Logic functions](https://www.palantir.com/docs/foundry/aip-evals/getting-started/).
+**AIP Logic functions:** To get started with evaluation suites in [AIP Logic](/docs/foundry/logic/overview/), refer to [evaluation suites for Logic functions](/docs/foundry/aip-evals/getting-started/).
 
-![Evaluations side panel in an AIP Logic function.](https://www.palantir.com/docs/resources/foundry/aip-evals/evals-logic-side-panel.png)
+![Evaluations side panel in an AIP Logic function.](/docs/resources/foundry/aip-evals/evals-logic-side-panel.png)
 
-**AIP Chatbot functions:** To test an [AIP Chatbot function](https://www.palantir.com/docs/foundry/chatbot-studio/overview/), you need to publish your chatbot as a function first. Then you can create evaluation suites from the **Evaluation** tab in the left sidebar. For more information, you can follow the [evaluation suites for Logic functions](https://www.palantir.com/docs/foundry/aip-evals/getting-started/) section due to the similarity of the sidebar.
+**AIP Chatbot functions:** To test an [AIP Chatbot function](/docs/foundry/chatbot-studio/overview/), you need to publish your chatbot as a function first. Then you can create evaluation suites from the **Evaluation** tab in the left sidebar. For more information, you can follow the [evaluation suites for Logic functions](/docs/foundry/aip-evals/getting-started/) section due to the similarity of the sidebar.
 
-![Evaluations side panel in AIP Chatbot Studio.](https://www.palantir.com/docs/resources/foundry/aip-evals/evals-chatbot-studio-side-panel.png)
+![Evaluations side panel in AIP Chatbot Studio.](/docs/resources/foundry/aip-evals/evals-chatbot-studio-side-panel.png)
 
-**Code-authored functions:** You can create and open evaluation suites for functions authored in Code Repositories directly from the [**Published**](https://www.palantir.com/docs/foundry/functions/getting-started/#run-your-function) tab by navigating to **Code Repositories > Code > Functions > Published**.
+**Code-authored functions:** You can create and open evaluation suites for functions authored in Code Repositories directly from the [**Published**](/docs/foundry/functions/getting-started/#run-your-function) tab by navigating to **Code Repositories > Code > Functions > Published**.
 
-![AIP Evals link in code repository.](https://www.palantir.com/docs/resources/foundry/aip-evals/evals-code-repository-open-suite.png)
+![AIP Evals link in code repository.](/docs/resources/foundry/aip-evals/evals-code-repository-open-suite.png)
+
+**Agents:** You can create evaluation suites for published [pro-code agents](/docs/foundry/agents/overview/) and [Agent Stack agents](/docs/foundry/aip/agent-stack/). Because agents do not return a value, have your agent write its results to Ontology objects and [evaluate those Ontology edits](/docs/foundry/aip-evals/ontology-edits/).
 
 ## Additional target functions
 
 You can add additional target functions to test multiple functions with the same evaluation suite. This allows you to run evaluations against different published Foundry functions or Logic functions at once. It is useful for comparing performance across implementations or evaluating similar functions on the same test cases.
 
-To add target functions, open your evaluation suite in AIP Evals and select **Add target function**. Each target function can have different input/output signatures, and evaluators are configured per target.
+To add target functions, open your evaluation suite in AIP Evals, select **Edit suite**, and then select **Add target** in the **Targets** panel. Each target function can have different input/output signatures, and evaluators are configured per target.
 
-![Add target functions to your evaluation suite.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-add-execution-target.png)
+![Add target functions to your evaluation suite.](/docs/resources/foundry/aip-evals/aip-evals-add-execution-target.png)
 
-When you have multiple targets configured, you can choose which targets to include when [running your evaluation suite](https://www.palantir.com/docs/foundry/aip-evals/run-suite/#testing-multiple-functions).
+When you have multiple targets configured, you can choose which targets to include when [running your evaluation suite](/docs/foundry/aip-evals/run-suite/#testing-multiple-targets).
+
+## Create an evaluation suite with AI FDE
+
+You can ask [AI FDE](/docs/foundry/ai-fde/overview/) to create an evaluation suite for you. AI FDE can generate test cases, add and configure evaluators, and write custom evaluation functions, such as an [AIP Logic](/docs/foundry/logic/overview/) function that grades your function's output.
 
 ## Add test cases
 
 You can create test cases for an evaluation suite by manually defining individual test cases, using an object set to generate multiple test cases, or combining both approaches within the same suite. This flexibility allows you to leverage existing object sets while also adding specific manual test cases as needed.
 
-You can edit evaluation suite columns by selecting **Edit test case parameters**. Then, you can add, remove, or reorder test case columns and their respective types.
+You can edit evaluation suite columns by selecting the **Modify columns** icon. Then, you can add, remove, or reorder test case columns and their respective types.
 
-![Configure test case parameters.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-create-suite-edit-parameters.png)
+![Configure test case parameters.](/docs/resources/foundry/aip-evals/aip-evals-create-suite-edit-parameters.png)
 
 ### Manual test cases
 
-To manually define a test case, select **Add test case** in the bottom left of the evaluation suite view. Give each test case a name, then define the input(s) and their expected values in the appropriate columns. You can select the purple AIP star icon next to the test case name to generate a suggested name.
+To manually define a test case, select **Manual** under **Add test cases** in the evaluation suite view. Give each test case a name, then define the inputs and their expected values in the appropriate columns. You can select the purple AIP star icon next to the test case name to generate a suggested name.
 
-![Generate a suggested test case name.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-generate-name.png)
+![Generate a suggested test case name.](/docs/resources/foundry/aip-evals/aip-evals-generate-name.png)
 
 In this example, the suggested name of `Negative Review On Food Quality` adds more information than `Test case 1`:
 
-![Suggested names offer a brief description of the test case parameters.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-generated-name.png)
+![Suggested names offer a brief description of the test case parameters.](/docs/resources/foundry/aip-evals/aip-evals-generated-name.png)
 
 Manual test cases are ideal for testing specific edge cases, scenarios that may not be well-represented in your object sets, or when you want precise control over test inputs and expected outputs.
 
 ### Object set test cases
 
-You can also add test cases from an object set, where each test case will be represented by an object from the selected object set. To add object set test cases, select **Add object set** and choose the object set and the object properties that you want to use in the object set selection dialog.
+You can also add test cases from an object set, where each test case will be represented by an object from the selected object set. To add object set test cases, select **Object set** under **Add test cases**. In the object set selection dialog, choose the object set and properties that you want to use.
 
-![Add object-set-backed test cases.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-create-suite-object-set-backed-test-cases.png)
+![Add object-set-backed test cases.](/docs/resources/foundry/aip-evals/aip-evals-create-suite-object-set-backed-test-cases.png)
 
 Object set test cases are particularly useful for testing at scale with real data, ensuring your function works across a representative sample of your actual data. You can add multiple object sets to the same evaluation suite and combine them with manual test cases to create comprehensive test coverage.
 
-![Edit object set properties.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-create-suite-edit-object-set-property.png)
+![Edit object set properties.](/docs/resources/foundry/aip-evals/aip-evals-create-suite-edit-object-set-property.png)
 
 Backing object sets can be edited in the configuration dialog by selecting the **Edit object set configuration** icon. Properties can also be edited individually using the object set header columns.
 
@@ -87,59 +90,49 @@ AIP Evals provides some built-in evaluators that will be described in the follow
 
 To add an evaluator, select **+ Add** at the top of the test case table. This will open a selection panel where you can choose from a list of built-in evaluators or custom evaluators.
 
-![Select evaluators for your test cases.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-create-suite-evaluator-selection.png)
+![Select evaluators for your test cases.](/docs/resources/foundry/aip-evals/aip-evals-create-suite-evaluator-selection.png)
 
 Once you choose an evaluator and select **+ Add**, the evaluator will be added to your test case table. You can then configure the evaluator by mapping the function output to the **Actual value** column and the expected value to the **Expected value** column in your test case table.
 
-![Configure your evaluators.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-create-suite-evaluator-configuration.png)
+![Configure your evaluators.](/docs/resources/foundry/aip-evals/aip-evals-create-suite-evaluator-configuration.png)
 
-When configuring an evaluator, you can define an objective for each metric. For Boolean metrics, specify whether the metric should be `true` or `false`. For numeric metrics, set the direction of optimization; specify either a maximize (higher values are better) or minimize (lower values are better) objective. You may also define a threshold value:
+When configuring an evaluator, you can define an objective for each metric. For Boolean metrics, set the **Passing condition** to **True** or **False**. For numeric metrics, set the **Goal** to **Increase** (higher values are better) or **Decrease** (lower values are better). You may also define an inclusive pass threshold:
 
-* For maximize objectives, set a minimum threshold (for example, "score must be at least 10").
-* For minimize objectives, set a maximum threshold (for example, "score must be at most 0.05").
+* For **Increase** goals, set a **Minimum pass threshold** (for example, "score must be at least 10").
+* For **Decrease** goals, set a **Maximum pass threshold** (for example, "score must be at most 0.05").
 
-A metric in a test case iteration is considered a pass if it meets the configured objective. For Boolean metrics, this is whether the metric is `true` or `false`. For numeric metrics, this is whether the metric is above or below the threshold, if defined. A test case iteration as a whole is considered a pass if all metrics meet the configured objective. A test case with multiple iterations is considered a pass if all iterations pass.
+A Boolean metric passes if it matches the passing condition. A numeric metric passes if it meets the threshold; a numeric metric without a threshold does not affect whether a test case passes or fails. A test case fails if any metric fails in any iteration, and passes if at least one metric passes and none fail. If no metric passes or fails, the test case is marked as **Ran successfully**.
 
-![Configure your evaluators.](https://www.palantir.com/docs/resources/foundry/aip-evals/aip-evals-create-suite-evaluator-configuration-objectives.png)
+![Configure your evaluators.](/docs/resources/foundry/aip-evals/aip-evals-create-suite-evaluator-configuration-objectives.png)
 
 ### Built-in evaluators
 
 Examples of built-in evaluation functions include:
 
 * **Exact boolean match:** Checks if the actual boolean is exactly equal to the expected boolean.
-* **Exact Boolean array match:** Checks if two Boolean arrays contain the same elements. Comparison is order-dependent by default, but this is configurable.
+* **Exact boolean array match:** Checks if two Boolean arrays contain the same elements. Comparison is order-dependent by default, but this is configurable.
 * **Exact string match:** Checks if the actual string exactly matches the expected string. Matching is case-sensitive and includes whitespace by default, but this is configurable.
 * **Exact string array match:** Checks if two string arrays contain the same elements. Comparison is order-dependent, case-sensitive, and includes whitespace by default, but this is configurable.
-* **Regex match:** Checks if the actual string matches the expected regular expression.
+* **Regex match:** Checks if the actual string matches the expected regular expression. The regular expression must match the entire string.
 * **Levenshtein distance:** A string metric for measuring the difference between two sequences. Calculates the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one word into the other.
-* **String length:** Checks if the length of the actual string falls within the expected range.
-* **Keyword checker:** Checks if specific keywords are present in the actual text.
+* **String length:** Returns the number of characters in the actual string as an integer. To check that the length stays within a limit, set a pass threshold on the metric.
+* **Keyword checker:** Checks if all specified keywords are present in the actual text. Matching can be case-sensitive or case-insensitive.
 * **Exact object match:** Checks if the actual object is exactly equal to the expected object.
 * **Object set contains:** Checks if the actual object is exactly equal to one of the objects in the target object set.
 * **Object set size range:** Checks if the size of the provided object set lies within the expected range.
 * **Integer range:** Checks if the actual value lies within the range of expected values. Only integers are supported.
-* **Exact numeric match:** Checks if two numbers are exactly equal. Supports integer, long, float, double, and short types.
+* **Exact numeric match:** Checks if two numbers are exactly equal. Supports integer, long, float, double, and short types. You can optionally set an acceptable deviation.
 * **Exact numeric array match:** Checks if two numeric arrays contain the same elements. Supports integer, long, float, double, and short types. Comparison is order-dependent by default, but this is configurable.
 * **Floating-point range:** Checks if the actual value lies within the range of expected values. All numeric types are supported as parameters.
 * **Temporal range:** Checks if the actual value lies within the range of expected values. Only `Date` and `Timestamp` values are supported.
+* **Exact temporal match:** Checks if the actual `Date` or `Timestamp` value is exactly equal to the expected value. You can optionally set an acceptable deviation in milliseconds.
 * **Generic exact match:** Checks if the actual value is identical to the expected value. Numeric types are coerced for comparison (for example, an integer can match a double of the same value), as are date and timestamp types. Objects and object sets are compared by reference, structs and maps by unordered key-value pairs, lists by ordered elements, and models by identifier and parameters. You should use a type-specific evaluator if one exists for your data type, as they provide fine-grained comparison options and better type safety.
-* **LLM-as-a-judge:** Uses an LLM to evaluate whether a user-defined condition holds true for a given value. Returns `true` when the condition is satisfied, otherwise `false`. Accepts any type except reference types (object locators, object RIDs, object sets, or models) as the actual value. Requires a condition parameter written as a clear, verifiable assertion and an available model for evaluation.
-* **ROUGE score:** Measures how much of the wording in the actual (generated) text overlaps with the expected (target) text, particularly useful for tasks like summarization and translation. Returns `precision`, `recall`, and `f-measure`, each on a 0-1 scale where a higher score indicates closer match to the target.
+* **LLM-as-a-judge:** Uses an LLM to evaluate whether a user-defined condition holds true for a given value. Returns `true` when the condition is satisfied, otherwise `false`. Accepts any type except reference types (object locators, object RIDs, object sets, or models) as the actual value. Requires a condition parameter written as a clear, verifiable assertion and a model for evaluation. The model's reasoning is returned as a debug output unless you turn off **Show reasoning**.
+* **Ontology edits (LLM-as-a-judge):** Uses an LLM to evaluate whether a user-defined condition holds true for the [Ontology edits](/docs/foundry/aip-evals/ontology-edits/) made during a test case. Returns `true` when the condition is satisfied, otherwise `false`. This evaluator does not take an actual value. Instead, it evaluates the object and link changes recorded in the test case's simulation. Requires a condition parameter written as a clear, verifiable assertion, such as `The claim's status changed from pending to approved`, and a model for evaluation. The model's reasoning is returned as a debug output unless you turn off **Show reasoning**. Turn on **Show scenario changes** to also return the evaluated changes as a debug output.
+* **ROUGE score:** Measures how much of the wording in the actual (generated) text overlaps with the expected (target) text, particularly useful for tasks like summarization and translation. Returns `precision`, `recall`, and `f-measure`, each on a 0-1 scale where a higher score indicates a closer match to the target. Select a **ROUGE type** (`rouge1`, `rouge2`, `rouge3`, `rougeL`, or `rougeLsum`). You can also turn on **Use stemmer** to match words with different suffixes, and **Split summaries** to split sentences by punctuation instead of newlines for `rougeLsum`.
 
 ### Custom evaluation functions
 
-Custom evaluation functions allow you to select previously published functions. These can be [functions on objects](https://www.palantir.com/docs/foundry/functions/overview/) written in Code Repositories or other AIP Logic functions. Custom evaluation functions must return at least one Boolean or numeric type as a metric. They may also return string values, which appear as debug outputs in the debug view for diagnostic purposes. One evaluation function may also return multiple metrics by returning a `struct` consisting of Boolean or numeric types.
+Custom evaluation functions allow you to select previously published functions. These can be [functions on objects](/docs/foundry/functions/overview/) written in Code Repositories or other AIP Logic functions. Custom evaluation functions must return at least one Boolean or numeric type as a metric. One evaluation function may also return multiple metrics by returning a `struct` consisting of Boolean or numeric types. The `struct` can also include string fields, which appear as debug outputs in the debug view for diagnostic purposes.
 
-After creating an evaluation suite, learn more about [evaluation suite run configurations](https://www.palantir.com/docs/foundry/aip-evals/run-suite/).
-
-## Table of Contents
-
-- [Create an evaluation suite](#create-an-evaluation-suite)
-  - [Additional target functions](#additional-target-functions)
-  - [Add test cases](#add-test-cases)
-  - [Evaluators](#evaluators)
-
-## Page Navigation
-
-- **Previous:** Evaluation suites for Logic functions (https://www.palantir.com/docs/foundry/aip-evals/getting-started/)
-- **Next:** Use intermediate parameters to evaluate block output (https://www.palantir.com/docs/foundry/aip-evals/intermediate-parameters/)
+After creating an evaluation suite, learn more about [evaluation suite run configurations](/docs/foundry/aip-evals/run-suite/).

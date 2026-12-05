@@ -3,7 +3,7 @@ title: "Documentation | Language-agnostic features > User-facing errors"
 source_url: "https://www.palantir.com/docs/foundry/functions/user-facing-error/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # User-facing errors
@@ -58,7 +58,7 @@ When running this as a [function-backed action](/docs/foundry/action-types/funct
 
 ![user-facing-error](/docs/resources/foundry/functions/user-facing-error.png)
 
-When a function used in a [function-backed export](/docs/foundry/workshop/widgets-button-group/#function-backed-export) throws a `UserFacingError`, the export failure toast displays the error message.
+When a function used in a [function-backed export](/docs/foundry/workshop-widgets/button-group/#function-backed-export) throws a `UserFacingError`, the export failure toast displays the error message.
 
 Write messages that users can act on: state what was wrong and what to change, as in `Pass in exactly 5 employees. Received 3.`
 

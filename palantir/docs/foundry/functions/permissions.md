@@ -3,7 +3,7 @@ title: "Documentation | Function management > Permissions"
 source_url: "https://www.palantir.com/docs/foundry/functions/permissions/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Permissions
@@ -79,6 +79,8 @@ Row and column access controls (including [restricted views](/docs/foundry/secur
 ## Extended function execution
 
 Administrators control extended execution capabilities through **Functions settings** in [Control Panel](/docs/foundry/administration/control-panel/). These capabilities grant elevated access, such as calling [actions](/docs/foundry/action-types/function-actions-overview/) from within a function or obtaining authentication tokens with a time-to-live (TTL) of up to four hours.
+
+Supported serverless functions can also use [scoped mode](/docs/foundry/functions/scoped-mode/) to declare resources and marking authorizations. Scoped action execution does not require the action-execution publishing or execution allowlists. A scope restricts the function's access and does not grant the caller additional permissions.
 
 To publish, execute, or install functions with extended capabilities, administrators must configure the appropriate allowlists:
 

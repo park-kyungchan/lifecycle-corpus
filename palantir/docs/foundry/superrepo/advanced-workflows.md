@@ -3,7 +3,7 @@ title: "Documentation | SuperRepo > Advanced workflows"
 source_url: "https://www.palantir.com/docs/foundry/superrepo/advanced-workflows/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Advanced workflows
@@ -143,7 +143,7 @@ export default createSeed((seed) => {
 });
 ```
 
-Each invocation of `foundry start ontology` starts with a fresh local database and reapplies the seed files. Stopping and starting preview discards local edits.
+Each invocation of `foundry start ontology` starts with a fresh local database and reapplies the seed files. Stopping and starting preview discards local edits. This behavior is intentional for security; it discourages retaining potentially sensitive Ontology data on development machines between sessions. Define the default objects and links you want to recreate in your seed files instead of relying on local database persistence.
 
 Within a running preview, changes to the Ontology schema or compiled seed data reset the local data and reapply the seeds. Function-only changes preserve local data.
 

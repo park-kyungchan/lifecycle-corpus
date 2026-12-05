@@ -1,11 +1,11 @@
 ---
-title: "Object and property security policies"
+title: "Documentation | Object permissioning > Object security policies"
 source_url: "https://www.palantir.com/docs/foundry/object-permissioning/object-security-policies/"
-category: "Object security"
-date_copied: "2026-11-19"
-notes: "Copied by the ws-lifecycle Opus Lead at the user's order of 2026-11-19 (the Ontology as the base of the life cycle), from the Markdown the page embeds in its page data."
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Object and property security policies
 
 Object security policies allow you to configure view permissions on an object instance by configuring security policies on the object type, independently of the permissions on the backing data source. These are used to achieve *row-level security*.
@@ -60,7 +60,7 @@ Avoid using `NOT` conditions with group, marking, or organization memberships. U
    ![The "Access requirements" section listing inherited markings.](/docs/resources/foundry/object-permissioning/osp-add-marking-property-security-policy.png) <br><br>
 8. This will create the property security policy. The properties included in the policy are now secured by the object security policy and the new property security policy. Properties not included in any property security policy will still be secured by the object security policy. <br><br>
    ![The properties covered by the object security policy.](/docs/resources/foundry/object-permissioning/osp-object-security-policy-properties.png) <br><br>
-   ![The properties covered by the property security policy.](/docs/resources/foundry/object-permissioning/osp-property-security-policy-properties.png)
+   ![The properties covered by the property security policy.](/docs/resources/foundry/object-permissioning/osp-property-security-policy-properties.png) <br><br>
 
 ### Permissions to edit security policies
 
@@ -109,6 +109,32 @@ Each property security policy combines only with the object security policy, giv
 
 The object security policy still applies to every property, including properties covered by a property security policy. You do not need to repeat its granular conditions in each property security policy.
 
+### Compare user markings to constant markings
+
+:::callout{theme="neutral"}
+Constant marking conditions may not be available on your enrollment yet. Contact Palantir Support to request access.
+:::
+
+A granular policy can require users to satisfy a constant set of markings that you specify in the policy, rather than markings stored in a [mandatory control property](/docs/foundry/object-link-types/mandatory-control-properties/). You do not need to add a property that repeats the same markings on every row, or backfill that property for existing edits.
+
+Constant marking conditions are intended for use within an **Any** (`OR`) group, where satisfying the markings is one of several ways to gain access. If users must satisfy the markings to view every object instance, do not use a constant marking condition. Instead, add the markings directly to the object or property security policy in the **Markings** configuration.
+
+For example, consider an `Employee` object type where employees can view their own object instance, and users with the `PII` marking can view all object instances. You can configure the following granular policy:
+
+* **Any** (`OR`) of the following conditions:
+  * The current user's **User ID** equals the `Employee ID` property.
+  * The current user's markings satisfy the constant marking `PII`.
+
+To add a constant marking condition, select the current user's markings on the left side of a condition. Then, select **Constant value** under **Compare against** and choose the markings that users must satisfy.
+
+The following restrictions apply to constant marking conditions:
+
+* Only mandatory markings are supported. Classification-based (CBAC) markings cannot be used as constant values.
+* A constant marking condition must reference at least one marking.
+* Constant marking conditions cannot be used inside a `NOT` condition.
+
+Constant markings are also applied to [materialized data](#materializations-with-object-security-policies) from the object type.
+
 ## Configure mandatory controls
 
 By default, an object security policy will inherit all mandatory controls from its data sources. These include [markings](/docs/foundry/security/markings/), [organizations](/docs/foundry/security/orgs-and-spaces/#organizations), and [classifications](/docs/foundry/security/classification-based-access-controls/).
@@ -124,6 +150,7 @@ Currently, object types with object security policies can only be materialized t
 * All markings from the backing data sources.
 * Additional markings applied on object or property security policies.
 * Markings from all mandatory control properties used in the granular policies of all object and property security policies.
+* Constant markings used in the granular policies of all object and property security policies. These markings are applied to materialized data even when the constant marking condition is part of an **Any** (`OR`) group, so users must satisfy every constant marking to view the materialized data.
 
 :::callout{theme="warning"}
 Transactions on materialized datasets are secured by the security policies generated at the time of the materialized dataset build. When users add or remove a marking in their object or property security policies, the marking will only be reflected in the transactions committed at the time that the marking is present. Transactions are committed when the materialization is [scheduled to build](/docs/foundry/object-edits/materializations/#build-schedules-in-writeback-and-materialized-datasets), which is configured by the user.
@@ -173,4 +200,3 @@ The migration tool does not support the following restricted view configurations
 To preserve project viewing constraints on the data (security configurations inherited from the project the restricted view is in), you can move the object type into the same project as the restricted view using the migration tool.
 
 ![The restricted view to object security policy migration tool.](/docs/resources/foundry/object-permissioning/rv-to-psg-migration-tool.png)
-

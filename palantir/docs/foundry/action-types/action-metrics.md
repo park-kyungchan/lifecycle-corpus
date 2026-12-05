@@ -3,7 +3,7 @@ title: "Documentation | Action types > Action metrics"
 source_url: "https://www.palantir.com/docs/foundry/action-types/action-metrics/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Action metrics
@@ -19,7 +19,7 @@ You are also able to access [run history](/docs/foundry/aip-observability/run-hi
 
 All metrics are updated in near real-time using the latest data from the Foundry Telemetry Service (FTS). This ensures you have access to the most current information for monitoring, debugging, and maintaining the health of your actions.
 
-You can also embed action metrics directly inside an operational application using the [Observability Chart widget](/docs/foundry/workshop/widgets-observability-chart/) in [Workshop](/docs/foundry/workshop/overview/) to monitor resource health alongside the rest of a workflow.
+You can also embed action metrics directly inside an operational application using the [Observability Chart widget](/docs/foundry/workshop-widgets/observability-chart/) in [Workshop](/docs/foundry/workshop/overview/) to monitor resource health alongside the rest of a workflow.
 
 ## Action failure types
 

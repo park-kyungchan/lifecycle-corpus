@@ -3,7 +3,7 @@ title: "Documentation | Semantic search > Use Palantir-provided models to create
 source_url: "https://www.palantir.com/docs/foundry/ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Use Palantir-provided models to create a semantic search workflow
@@ -16,7 +16,7 @@ This page illustrates the process of building a notional end-to-end semantic sea
 
 ## Instructions
 
-To begin, you need to generate embeddings and store them in an object type with a [`vector` type](/docs/foundry/object-link-types/property-metadata/#property-base-types-with-limited-support). Then, you can set up a semantic search workflow in [Workshop](/docs/foundry/workshop/overview/), build an [AIP Chatbot Workshop widget](/docs/foundry/workshop/widgets-aip-chatbot/) solution, or create a custom semantic search function for use in [Workshop](/docs/foundry/workshop/overview/) and [AIP Logic](/docs/foundry/logic/overview/).
+To begin, you need to generate embeddings and store them in an object type with a [`vector` type](/docs/foundry/object-link-types/property-metadata/#property-base-types-with-limited-support). Then, you can set up a semantic search workflow in [Workshop](/docs/foundry/workshop/overview/), build an [AIP Chatbot Workshop widget](/docs/foundry/workshop-widgets/aip-chatbot/) solution, or create a custom semantic search function for use in [Workshop](/docs/foundry/workshop/overview/) and [AIP Logic](/docs/foundry/logic/overview/).
 
 Prerequisite:
 
@@ -59,8 +59,8 @@ Within this panel, you can configure:
 * **K-value:** A number between 1 and 100 for how many objects to return in the semantic search.
 * **Query:** The string variable to use as a query when performing the semantic search.
 
-4. Next, create a [text input](/docs/foundry/workshop/widgets-text-input/) widget and add its output variable to the KNN query option seen above.
-5. Lastly, add an [object table](/docs/foundry/workshop/widgets-object-table/) widget and configure its input variable to be the newly created [KNN object set](/docs/foundry/functions/api-object-sets/#k-nearest-neighbors-knn).
+4. Next, create a [text input](/docs/foundry/workshop-widgets/text-input/) widget and add its output variable to the KNN query option seen above.
+5. Lastly, add an [object table](/docs/foundry/workshop-widgets/object-table/) widget and configure its input variable to be the newly created [KNN object set](/docs/foundry/functions/api-object-sets/#k-nearest-neighbors-knn).
 
 ![Workshop KNN semantic search](/docs/resources/foundry/ontology/knn-workshop-semantic.png)
 
@@ -176,8 +176,8 @@ At this point, we have a function that can run semantic search to query objects 
 ### Use semantic search functions in Workshop
 
 1. Start by [creating a Workshop application](/docs/foundry/workshop/getting-started/).
-2. Add a [text input widget](/docs/foundry/workshop/widgets-text-input/), which will be used as an input to the published KNN document fetch function.
-3. Add an [object list widget](/docs/foundry/workshop/widgets-object-list/) with an input [object set generated from the function](/docs/foundry/workshop/functions-use/#function-backed-variables-in-workshop) and the selected inputs as shown below:
+2. Add a [text input widget](/docs/foundry/workshop-widgets/text-input/), which will be used as an input to the published KNN document fetch function.
+3. Add an [object list widget](/docs/foundry/workshop-widgets/object-list/) with an input [object set generated from the function](/docs/foundry/workshop/functions-use/#function-backed-variables-in-workshop) and the selected inputs as shown below:
 
 <img src="./media/semantic-search-workshop-function.png" alt="KNN Function to generate object set" width="450">
 
