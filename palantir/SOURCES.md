@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 3199 | 3362 |
+| `docs/foundry` | 3298 | 3362 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -4363,40 +4363,40 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/use-cases/use-case-overview.md | https://www.palantir.com/docs/foundry/use-cases/use-case-overview/ |
 | View resources | palantir/docs/foundry/use-cases/view-resources.md | https://www.palantir.com/docs/foundry/use-cases/view-resources/ |
 
-#### foundry/vertex (0/30 copied)
+#### foundry/vertex (30/30 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Configure chained models [Sunset] | not copied | https://www.palantir.com/docs/foundry/vertex/chained-models/ |
-| Configure events | not copied | https://www.palantir.com/docs/foundry/vertex/configure-events/ |
-| Configure thresholds | not copied | https://www.palantir.com/docs/foundry/vertex/configure-thresholds/ |
-| Derive properties using Functions | not copied | https://www.palantir.com/docs/foundry/vertex/derive-property-functions/ |
-| Create and edit diagrams | not copied | https://www.palantir.com/docs/foundry/vertex/diagrams/ |
-| Embed a graph in a Workshop module | not copied | https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/vertex/events-overview/ |
-| Example use cases | not copied | https://www.palantir.com/docs/foundry/vertex/example-use-cases/ |
-| Explore object relationships | not copied | https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/ |
-| Explore related events | not copied | https://www.palantir.com/docs/foundry/vertex/explore-related-events/ |
-| Explore related time series | not copied | https://www.palantir.com/docs/foundry/vertex/explore-time-series/ |
-| Generate a graph from other applications | not copied | https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/ |
-| Generate graphs using Functions | not copied | https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/ |
-| Object and edge display options | not copied | https://www.palantir.com/docs/foundry/vertex/graphs-display-options/ |
-| Explore existing graphs | not copied | https://www.palantir.com/docs/foundry/vertex/graphs-explore/ |
-| Create a graph template | not copied | https://www.palantir.com/docs/foundry/vertex/graphs-template/ |
-| Configure link merging | not copied | https://www.palantir.com/docs/foundry/vertex/link-merging/ |
-| Add Vertex graph templates to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/ |
-| Media layers and image annotations | not copied | https://www.palantir.com/docs/foundry/vertex/media-layers/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/vertex/overview/ |
-| Read-only mode | not copied | https://www.palantir.com/docs/foundry/vertex/read-only-mode/ |
-| Save, share, and collaborate | not copied | https://www.palantir.com/docs/foundry/vertex/save-share/ |
-| Saved Search Around V1 | not copied | https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/ |
-| Saved Search Around V2 | not copied | https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/ |
-| Scenario options | not copied | https://www.palantir.com/docs/foundry/vertex/scenarios-options/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/vertex/scenarios-overview/ |
-| View and filter events on a timeline | not copied | https://www.palantir.com/docs/foundry/vertex/timeline/ |
-| Use time selection | not copied | https://www.palantir.com/docs/foundry/vertex/use-time-selection/ |
-| Configure settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/ |
+| Configure chained models [Sunset] | palantir/docs/foundry/vertex/chained-models.md | https://www.palantir.com/docs/foundry/vertex/chained-models/ |
+| Configure events | palantir/docs/foundry/vertex/configure-events.md | https://www.palantir.com/docs/foundry/vertex/configure-events/ |
+| Configure thresholds | palantir/docs/foundry/vertex/configure-thresholds.md | https://www.palantir.com/docs/foundry/vertex/configure-thresholds/ |
+| Derive properties using Functions | palantir/docs/foundry/vertex/derive-property-functions.md | https://www.palantir.com/docs/foundry/vertex/derive-property-functions/ |
+| Create and edit diagrams | palantir/docs/foundry/vertex/diagrams.md | https://www.palantir.com/docs/foundry/vertex/diagrams/ |
+| Embed a graph in a Workshop module | palantir/docs/foundry/vertex/embed-graph-workshop.md | https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/ |
+| Overview | palantir/docs/foundry/vertex/events-overview.md | https://www.palantir.com/docs/foundry/vertex/events-overview/ |
+| Example use cases | palantir/docs/foundry/vertex/example-use-cases.md | https://www.palantir.com/docs/foundry/vertex/example-use-cases/ |
+| Explore object relationships | palantir/docs/foundry/vertex/explore-object-relationships.md | https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/ |
+| Explore related events | palantir/docs/foundry/vertex/explore-related-events.md | https://www.palantir.com/docs/foundry/vertex/explore-related-events/ |
+| Explore related time series | palantir/docs/foundry/vertex/explore-time-series.md | https://www.palantir.com/docs/foundry/vertex/explore-time-series/ |
+| Generate a graph from other applications | palantir/docs/foundry/vertex/generate-graph-apps.md | https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/ |
+| Generate graphs using Functions | palantir/docs/foundry/vertex/generate-graph-functions.md | https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/ |
+| Object and edge display options | palantir/docs/foundry/vertex/graphs-display-options.md | https://www.palantir.com/docs/foundry/vertex/graphs-display-options/ |
+| Explore existing graphs | palantir/docs/foundry/vertex/graphs-explore.md | https://www.palantir.com/docs/foundry/vertex/graphs-explore/ |
+| Create a graph template | palantir/docs/foundry/vertex/graphs-template.md | https://www.palantir.com/docs/foundry/vertex/graphs-template/ |
+| Configure link merging | palantir/docs/foundry/vertex/link-merging.md | https://www.palantir.com/docs/foundry/vertex/link-merging/ |
+| Add Vertex graph templates to a Marketplace product | palantir/docs/foundry/vertex/marketplace-vertex.md | https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/ |
+| Media layers and image annotations | palantir/docs/foundry/vertex/media-layers.md | https://www.palantir.com/docs/foundry/vertex/media-layers/ |
+| Overview | palantir/docs/foundry/vertex/overview.md | https://www.palantir.com/docs/foundry/vertex/overview/ |
+| Read-only mode | palantir/docs/foundry/vertex/read-only-mode.md | https://www.palantir.com/docs/foundry/vertex/read-only-mode/ |
+| Save, share, and collaborate | palantir/docs/foundry/vertex/save-share.md | https://www.palantir.com/docs/foundry/vertex/save-share/ |
+| Saved Search Around V1 | palantir/docs/foundry/vertex/saved-search-around-v1.md | https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/ |
+| Saved Search Around V2 | palantir/docs/foundry/vertex/saved-search-around-v2.md | https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/ |
+| Getting started | palantir/docs/foundry/vertex/scenarios-getting-started.md | https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/ |
+| Scenario options | palantir/docs/foundry/vertex/scenarios-options.md | https://www.palantir.com/docs/foundry/vertex/scenarios-options/ |
+| Overview | palantir/docs/foundry/vertex/scenarios-overview.md | https://www.palantir.com/docs/foundry/vertex/scenarios-overview/ |
+| View and filter events on a timeline | palantir/docs/foundry/vertex/timeline.md | https://www.palantir.com/docs/foundry/vertex/timeline/ |
+| Use time selection | palantir/docs/foundry/vertex/use-time-selection.md | https://www.palantir.com/docs/foundry/vertex/use-time-selection/ |
+| Configure settings in Control Panel | palantir/docs/foundry/vertex/vertex-settings-control-panel.md | https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/ |
 
 #### foundry/vs-code (6/6 copied)
 
@@ -4409,24 +4409,24 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/vs-code/overview.md | https://www.palantir.com/docs/foundry/vs-code/overview/ |
 | Troubleshooting | palantir/docs/foundry/vs-code/troubleshooting.md | https://www.palantir.com/docs/foundry/vs-code/troubleshooting/ |
 
-#### foundry/vulcan (0/4 copied)
+#### foundry/vulcan (4/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/vulcan/overview/ |
-| Schema reference | not copied | https://www.palantir.com/docs/foundry/vulcan/schema-reference/ |
-| Tools | not copied | https://www.palantir.com/docs/foundry/vulcan/tool-overview/ |
-| Embed Vulcan in a Workshop module | not copied | https://www.palantir.com/docs/foundry/vulcan/widget/ |
+| Overview | palantir/docs/foundry/vulcan/overview.md | https://www.palantir.com/docs/foundry/vulcan/overview/ |
+| Schema reference | palantir/docs/foundry/vulcan/schema-reference.md | https://www.palantir.com/docs/foundry/vulcan/schema-reference/ |
+| Tools | palantir/docs/foundry/vulcan/tool-overview.md | https://www.palantir.com/docs/foundry/vulcan/tool-overview/ |
+| Embed Vulcan in a Workshop module | palantir/docs/foundry/vulcan/widget.md | https://www.palantir.com/docs/foundry/vulcan/widget/ |
 
-#### foundry/walkthroughs (0/5 copied)
+#### foundry/walkthroughs (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create a walkthrough | not copied | https://www.palantir.com/docs/foundry/walkthroughs/create-a-walkthrough/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/walkthroughs/overview/ |
-| Walkthrough metrics | not copied | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-metrics/ |
-| Walkthrough types | not copied | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/ |
-| Workshop integration | not copied | https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/ |
+| Create a walkthrough | palantir/docs/foundry/walkthroughs/create-a-walkthrough.md | https://www.palantir.com/docs/foundry/walkthroughs/create-a-walkthrough/ |
+| Overview | palantir/docs/foundry/walkthroughs/overview.md | https://www.palantir.com/docs/foundry/walkthroughs/overview/ |
+| Walkthrough metrics | palantir/docs/foundry/walkthroughs/walkthrough-metrics.md | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-metrics/ |
+| Walkthrough types | palantir/docs/foundry/walkthroughs/walkthrough-types.md | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/ |
+| Workshop integration | palantir/docs/foundry/walkthroughs/workshop-integration.md | https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/ |
 
 #### foundry/workflow-builder (2/2 copied)
 
@@ -4447,70 +4447,70 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/workflow-lineage/overview.md | https://www.palantir.com/docs/foundry/workflow-lineage/overview/ |
 | Perform refactors and understand your workflows | palantir/docs/foundry/workflow-lineage/refactor-and-understand-workflows.md | https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/ |
 
-#### foundry/workshop (0/60 copied)
+#### foundry/workshop (60/60 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Use actions in Workshop | not copied | https://www.palantir.com/docs/foundry/workshop/actions-use/ |
-| Application design best practices | not copied | https://www.palantir.com/docs/foundry/workshop/application-design-best-practices/ |
-| Component-specific best practices | not copied | https://www.palantir.com/docs/foundry/workshop/application-design-components/ |
-| FAQs | not copied | https://www.palantir.com/docs/foundry/workshop/application-design-faqs/ |
-| Auto-refresh | not copied | https://www.palantir.com/docs/foundry/workshop/auto-refresh/ |
-| Branching Workshop modules | not copied | https://www.palantir.com/docs/foundry/workshop/branching-integration/ |
-| Embedded resources | not copied | https://www.palantir.com/docs/foundry/workshop/capabilities-embedded-resources/ |
-| Changelog panel | not copied | https://www.palantir.com/docs/foundry/workshop/changelog/ |
-| Commands | not copied | https://www.palantir.com/docs/foundry/workshop/commands/ |
-| Events | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-events/ |
-| Layouts | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-layouts/ |
-| Permissions | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-permissions/ |
-| Variables | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-variables/ |
-| Widgets | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-widgets/ |
-| Derived properties | not copied | https://www.palantir.com/docs/foundry/workshop/derived-properties/ |
-| Drag and drop | not copied | https://www.palantir.com/docs/foundry/workshop/drag-and-drop/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/embedding-workshop-modules-overview/ |
-| Example applications | not copied | https://www.palantir.com/docs/foundry/workshop/example-applications/ |
-| Use functions in Workshop | not copied | https://www.palantir.com/docs/foundry/workshop/functions-use/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/workshop/getting-started/ |
-| Kiosk mode | not copied | https://www.palantir.com/docs/foundry/workshop/kiosk-mode/ |
-| Loop layouts | not copied | https://www.palantir.com/docs/foundry/workshop/loop-layouts/ |
-| Add Workshop application to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/workshop/marketplace-workshop/ |
-| Network access and authentication | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-access/ |
-| Application launcher | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-app-launcher/ |
-| Design best practices | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-design/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-overview/ |
-| Module interface | not copied | https://www.palantir.com/docs/foundry/workshop/module-interface/ |
-| Object set filter variables | not copied | https://www.palantir.com/docs/foundry/workshop/object-set-filter-variables/ |
-| Ontology interfaces | not copied | https://www.palantir.com/docs/foundry/workshop/ontology-interfaces/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/overview/ |
-| Performance and compute profiling | not copied | https://www.palantir.com/docs/foundry/workshop/performance-profiler/ |
-| Set up a read-only dashboard | not copied | https://www.palantir.com/docs/foundry/workshop/read-only-dashboard/ |
-| Redact mode | not copied | https://www.palantir.com/docs/foundry/workshop/redact-mode/ |
-| Routing | not copied | https://www.palantir.com/docs/foundry/workshop/routing/ |
-| Apply scenarios | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-apply/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-concepts/ |
-| Configure a domain | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-configure-domain/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-getting-started/ |
-| Load scenarios | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-load/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-overview/ |
-| Save scenarios | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-save/ |
-| SQL query variables | not copied | https://www.palantir.com/docs/foundry/workshop/sql-query-variables/ |
-| State saving | not copied | https://www.palantir.com/docs/foundry/workshop/state-saving/ |
-| Struct variables | not copied | https://www.palantir.com/docs/foundry/workshop/struct-variables/ |
-| Time series properties | not copied | https://www.palantir.com/docs/foundry/workshop/time-series-properties/ |
-| Translations | not copied | https://www.palantir.com/docs/foundry/workshop/translations/ |
-| Typography | not copied | https://www.palantir.com/docs/foundry/workshop/typography/ |
-| Unsupported object properties | not copied | https://www.palantir.com/docs/foundry/workshop/unsupported-object-properties/ |
-| Usage metrics | not copied | https://www.palantir.com/docs/foundry/workshop/usage-metrics/ |
-| Used colors | not copied | https://www.palantir.com/docs/foundry/workshop/used-colors/ |
-| Variable-backed layouts | not copied | https://www.palantir.com/docs/foundry/workshop/variable-backed-layouts/ |
-| Variable folders | not copied | https://www.palantir.com/docs/foundry/workshop/variable-folders/ |
-| Variable recompute behavior | not copied | https://www.palantir.com/docs/foundry/workshop/variable-recompute/ |
-| Variable transformations | not copied | https://www.palantir.com/docs/foundry/workshop/variable-transformations/ |
-| Publishing and versioning | not copied | https://www.palantir.com/docs/foundry/workshop/versions/ |
-| Widget display optimization | not copied | https://www.palantir.com/docs/foundry/workshop/widget-display-optimization/ |
-| App pairing | not copied | https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/ |
+| Use actions in Workshop | palantir/docs/foundry/workshop/actions-use.md | https://www.palantir.com/docs/foundry/workshop/actions-use/ |
+| Application design best practices | palantir/docs/foundry/workshop/application-design-best-practices.md | https://www.palantir.com/docs/foundry/workshop/application-design-best-practices/ |
+| Component-specific best practices | palantir/docs/foundry/workshop/application-design-components.md | https://www.palantir.com/docs/foundry/workshop/application-design-components/ |
+| FAQs | palantir/docs/foundry/workshop/application-design-faqs.md | https://www.palantir.com/docs/foundry/workshop/application-design-faqs/ |
+| Auto-refresh | palantir/docs/foundry/workshop/auto-refresh.md | https://www.palantir.com/docs/foundry/workshop/auto-refresh/ |
+| Branching Workshop modules | palantir/docs/foundry/workshop/branching-integration.md | https://www.palantir.com/docs/foundry/workshop/branching-integration/ |
+| Embedded resources | palantir/docs/foundry/workshop/capabilities-embedded-resources.md | https://www.palantir.com/docs/foundry/workshop/capabilities-embedded-resources/ |
+| Changelog panel | palantir/docs/foundry/workshop/changelog.md | https://www.palantir.com/docs/foundry/workshop/changelog/ |
+| Commands | palantir/docs/foundry/workshop/commands.md | https://www.palantir.com/docs/foundry/workshop/commands/ |
+| Events | palantir/docs/foundry/workshop/concepts-events.md | https://www.palantir.com/docs/foundry/workshop/concepts-events/ |
+| Layouts | palantir/docs/foundry/workshop/concepts-layouts.md | https://www.palantir.com/docs/foundry/workshop/concepts-layouts/ |
+| Permissions | palantir/docs/foundry/workshop/concepts-permissions.md | https://www.palantir.com/docs/foundry/workshop/concepts-permissions/ |
+| Variables | palantir/docs/foundry/workshop/concepts-variables.md | https://www.palantir.com/docs/foundry/workshop/concepts-variables/ |
+| Widgets | palantir/docs/foundry/workshop/concepts-widgets.md | https://www.palantir.com/docs/foundry/workshop/concepts-widgets/ |
+| Derived properties | palantir/docs/foundry/workshop/derived-properties.md | https://www.palantir.com/docs/foundry/workshop/derived-properties/ |
+| Drag and drop | palantir/docs/foundry/workshop/drag-and-drop.md | https://www.palantir.com/docs/foundry/workshop/drag-and-drop/ |
+| Overview | palantir/docs/foundry/workshop/embedding-workshop-modules-overview.md | https://www.palantir.com/docs/foundry/workshop/embedding-workshop-modules-overview/ |
+| Example applications | palantir/docs/foundry/workshop/example-applications.md | https://www.palantir.com/docs/foundry/workshop/example-applications/ |
+| Use functions in Workshop | palantir/docs/foundry/workshop/functions-use.md | https://www.palantir.com/docs/foundry/workshop/functions-use/ |
+| Getting started | palantir/docs/foundry/workshop/getting-started.md | https://www.palantir.com/docs/foundry/workshop/getting-started/ |
+| Kiosk mode | palantir/docs/foundry/workshop/kiosk-mode.md | https://www.palantir.com/docs/foundry/workshop/kiosk-mode/ |
+| Loop layouts | palantir/docs/foundry/workshop/loop-layouts.md | https://www.palantir.com/docs/foundry/workshop/loop-layouts/ |
+| Add Workshop application to a Marketplace product | palantir/docs/foundry/workshop/marketplace-workshop.md | https://www.palantir.com/docs/foundry/workshop/marketplace-workshop/ |
+| Network access and authentication | palantir/docs/foundry/workshop/mobile-access.md | https://www.palantir.com/docs/foundry/workshop/mobile-access/ |
+| Application launcher | palantir/docs/foundry/workshop/mobile-app-launcher.md | https://www.palantir.com/docs/foundry/workshop/mobile-app-launcher/ |
+| Design best practices | palantir/docs/foundry/workshop/mobile-design.md | https://www.palantir.com/docs/foundry/workshop/mobile-design/ |
+| Getting started | palantir/docs/foundry/workshop/mobile-getting-started.md | https://www.palantir.com/docs/foundry/workshop/mobile-getting-started/ |
+| Overview | palantir/docs/foundry/workshop/mobile-overview.md | https://www.palantir.com/docs/foundry/workshop/mobile-overview/ |
+| Module interface | palantir/docs/foundry/workshop/module-interface.md | https://www.palantir.com/docs/foundry/workshop/module-interface/ |
+| Object set filter variables | palantir/docs/foundry/workshop/object-set-filter-variables.md | https://www.palantir.com/docs/foundry/workshop/object-set-filter-variables/ |
+| Ontology interfaces | palantir/docs/foundry/workshop/ontology-interfaces.md | https://www.palantir.com/docs/foundry/workshop/ontology-interfaces/ |
+| Overview | palantir/docs/foundry/workshop/overview.md | https://www.palantir.com/docs/foundry/workshop/overview/ |
+| Performance and compute profiling | palantir/docs/foundry/workshop/performance-profiler.md | https://www.palantir.com/docs/foundry/workshop/performance-profiler/ |
+| Set up a read-only dashboard | palantir/docs/foundry/workshop/read-only-dashboard.md | https://www.palantir.com/docs/foundry/workshop/read-only-dashboard/ |
+| Redact mode | palantir/docs/foundry/workshop/redact-mode.md | https://www.palantir.com/docs/foundry/workshop/redact-mode/ |
+| Routing | palantir/docs/foundry/workshop/routing.md | https://www.palantir.com/docs/foundry/workshop/routing/ |
+| Apply scenarios | palantir/docs/foundry/workshop/scenarios-apply.md | https://www.palantir.com/docs/foundry/workshop/scenarios-apply/ |
+| Core concepts | palantir/docs/foundry/workshop/scenarios-concepts.md | https://www.palantir.com/docs/foundry/workshop/scenarios-concepts/ |
+| Configure a domain | palantir/docs/foundry/workshop/scenarios-configure-domain.md | https://www.palantir.com/docs/foundry/workshop/scenarios-configure-domain/ |
+| Getting started | palantir/docs/foundry/workshop/scenarios-getting-started.md | https://www.palantir.com/docs/foundry/workshop/scenarios-getting-started/ |
+| Load scenarios | palantir/docs/foundry/workshop/scenarios-load.md | https://www.palantir.com/docs/foundry/workshop/scenarios-load/ |
+| Overview | palantir/docs/foundry/workshop/scenarios-overview.md | https://www.palantir.com/docs/foundry/workshop/scenarios-overview/ |
+| Save scenarios | palantir/docs/foundry/workshop/scenarios-save.md | https://www.palantir.com/docs/foundry/workshop/scenarios-save/ |
+| SQL query variables | palantir/docs/foundry/workshop/sql-query-variables.md | https://www.palantir.com/docs/foundry/workshop/sql-query-variables/ |
+| State saving | palantir/docs/foundry/workshop/state-saving.md | https://www.palantir.com/docs/foundry/workshop/state-saving/ |
+| Struct variables | palantir/docs/foundry/workshop/struct-variables.md | https://www.palantir.com/docs/foundry/workshop/struct-variables/ |
+| Time series properties | palantir/docs/foundry/workshop/time-series-properties.md | https://www.palantir.com/docs/foundry/workshop/time-series-properties/ |
+| Translations | palantir/docs/foundry/workshop/translations.md | https://www.palantir.com/docs/foundry/workshop/translations/ |
+| Typography | palantir/docs/foundry/workshop/typography.md | https://www.palantir.com/docs/foundry/workshop/typography/ |
+| Unsupported object properties | palantir/docs/foundry/workshop/unsupported-object-properties.md | https://www.palantir.com/docs/foundry/workshop/unsupported-object-properties/ |
+| Usage metrics | palantir/docs/foundry/workshop/usage-metrics.md | https://www.palantir.com/docs/foundry/workshop/usage-metrics/ |
+| Used colors | palantir/docs/foundry/workshop/used-colors.md | https://www.palantir.com/docs/foundry/workshop/used-colors/ |
+| Variable-backed layouts | palantir/docs/foundry/workshop/variable-backed-layouts.md | https://www.palantir.com/docs/foundry/workshop/variable-backed-layouts/ |
+| Variable folders | palantir/docs/foundry/workshop/variable-folders.md | https://www.palantir.com/docs/foundry/workshop/variable-folders/ |
+| Variable recompute behavior | palantir/docs/foundry/workshop/variable-recompute.md | https://www.palantir.com/docs/foundry/workshop/variable-recompute/ |
+| Variable transformations | palantir/docs/foundry/workshop/variable-transformations.md | https://www.palantir.com/docs/foundry/workshop/variable-transformations/ |
+| Publishing and versioning | palantir/docs/foundry/workshop/versions.md | https://www.palantir.com/docs/foundry/workshop/versions/ |
+| Widget display optimization | palantir/docs/foundry/workshop/widget-display-optimization.md | https://www.palantir.com/docs/foundry/workshop/widget-display-optimization/ |
+| App pairing | palantir/docs/foundry/workshop/widgets-app-pairing.md | https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/ |
+| Overview | palantir/docs/foundry/workshop/workshop-cross-app-interactivity.md | https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/ |
 
 #### foundry/workshop-widgets (0/60 copied)
 
