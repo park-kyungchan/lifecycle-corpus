@@ -441,6 +441,30 @@ class ReleasesSiteCommunityTest(Scratch):
         self.assertTrue(r2.stdout.startswith("not_staff "))
         self.assertFalse(out_user.exists())
 
+    def test_community_drops_quote_titles_and_user_mentions(self):
+        cooked = ('<aside class="quote group-Palantirians" data-username="quoted_staffer" data-post="1">'
+                  '<div class="title"><div class="quote-controls"></div>'
+                  '<img alt="" class="avatar" src="https://example.org/a.png"> quoted_staffer:</div>'
+                  '<blockquote><p>Stamp every crate.</p></blockquote></aside>'
+                  '<p>Agreed, cc <a class="mention" href="/u/mentioned_user">@mentioned_user</a> and '
+                  '<a class="mention-group" href="/g/Yardhands">@Yardhands</a>.</p>')
+        post = {"post_number": 1, "post_type": 1, "username": "quoted_staffer",
+                "primary_group_name": "Palantirians", "admin": False, "moderator": False,
+                "created_at": "2026-02-10T09:00:00Z", "updated_at": "2026-02-10T09:00:00Z",
+                "cooked": cooked}
+        src = self.tmp / "t101.json"
+        src.write_text(json.dumps({"id": 101, "title": "Crate quotes", "slug": "crate-quotes",
+                                   "created_at": "2026-02-10T09:00:00Z",
+                                   "post_stream": {"posts": [post]}}), encoding="utf-8")
+        out = self.tmp / "t101.md"
+        r = pages("community", "--input", str(src), "--out", str(out), "--date", "2026-12-05")
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn("> Stamp every crate.", text)
+        self.assertIn("Agreed, cc @user and [@Yardhands](/g/Yardhands).", text)
+        for forbidden in ("quoted_staffer", "mentioned_user", "a.png"):
+            self.assertNotIn(forbidden, text)
+
 
 class SourceTest(unittest.TestCase):
     def test_the_tool_imports_only_the_standard_library_and_starts_nothing_else(self):

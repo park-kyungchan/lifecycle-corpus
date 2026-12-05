@@ -12,9 +12,9 @@ Hierarchical catalog of documentation pages and other official publications.
 | `docs/foundry` | 494 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
-| `community` | 2 | 2 |
-| `site` | 2 | 2 |
-| `whitepaper` | 2 | 2 |
+| `community` | 3 | 3 |
+| `site` | 5 | 6 |
+| `whitepaper` | 6 | 7 |
 
 ## Documentation
 
@@ -4501,23 +4501,33 @@ Hierarchical catalog of documentation pages and other official publications.
 | Apr 28, 2026 | Connecting Agents to Decisions | palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md | https://blog.palantir.com/connecting-agents-to-decisions-277dee8ddb40 |
 | — | evaluating-generative-ai-a-field-manual-0cdaf574a9e1 | not copied | https://blog.palantir.com/evaluating-generative-ai-a-field-manual-0cdaf574a9e1 |
 
-### community (2/2 copied)
+### community (3/3 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| 2025-11-19 | Ontology and Pipeline Design Principles | palantir/writing/community/5481-ontology-and-pipeline-design-principles.md | https://community.palantir.com/t/5481 |
 | 2025-02-11 | [Worksheet] Evals Field Manual | palantir/writing/community/2855-worksheet-evals-field-manual.md | https://community.palantir.com/t/2855 |
 | 2025-02-11 | [Guide] Writing Effective Evals | palantir/writing/community/2856-guide-writing-effective-evals.md | https://community.palantir.com/t/2856 |
 
-### site (2/2 copied)
+### site (5/6 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| 2026-09-09 | Palantir Sovereign AI OS Reference Architecture with NVIDIA | palantir/writing/site/sovereignaios.md | https://www.palantir.com/sovereignaios/ |
+| 2026-07-07 | AI Sovereignty Is Your Alpha | palantir/writing/site/ai-sovereignty-is-your-alpha.md | https://www.palantir.com/ai-sovereignty-is-your-alpha/ |
+| 2026-06-29 | Open Model Engine | palantir/writing/site/sovereignaios-modelengine.md | https://www.palantir.com/sovereignaios-modelengine/ |
 | 2026-06-15 | Sovereign AI | palantir/writing/site/protect-your-sovereignty.md | https://www.palantir.com/protect-your-sovereignty/ |
 | — | Palantir Platforms | palantir/writing/site/platforms.md | https://www.palantir.com/platforms/ |
+| — | sovereign (redirects to /404 on 2026-12-05) | not copied | https://www.palantir.com/sovereign/ |
 
-### whitepaper (2/2 copied)
+### whitepaper (6/7 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| — | How Institutions Make Their Decision Systems Digital, Sovereign, and Compounding | palantir/writing/whitepapers/1H8mpHbFf9NazSNp9OJzOJ/How_Institutions_Make_Their_Decision_Systems_Digital__Sovereign__and_Compounding.md | https://www.palantir.com/assets/xrfr7uokpv1b/1H8mpHbFf9NazSNp9OJzOJ/a5422292d41ea098df3d1a6b5a2354ed/How_Institutions_Make_Their_Decision_Systems_Digital__Sovereign__and_Compounding.pdf |
+| — | How to Avoid Transferring Your Alpha to a Hosted Model Provider | palantir/writing/whitepapers/1UfmQ3gDLQvpbWoQnop7G9/How_to_Avoid_Transferring_Your_Alpha_to_a_Hosted_Model_Provider.md | https://www.palantir.com/assets/xrfr7uokpv1b/1UfmQ3gDLQvpbWoQnop7G9/7f12d488b73af8f8be7ff55ff6fea539/How_to_Avoid_Transferring_Your_Alpha_to_a_Hosted_Model_Provider.pdf |
 | — | Evals as the Substrate for Sovereign AI | palantir/writing/whitepapers/4mztHRLrQU3T5CoNpX7QUH/Evals_as_the_Substrate_for_Sovereign_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/4mztHRLrQU3T5CoNpX7QUH/3e1ecde0ca3344937b813e55e8ea118b/Evals_as_the_Substrate_for_Sovereign_AI.pdf |
+| — | Agentic_Governance_White_Paper.pdf (redirects to /404 on 2026-12-04) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/5mrqbUZiSS4sqXwJYIGlkt/8b5288fb15bd175a694c700a49c330db/Agentic_Governance_White_Paper.pdf |
 | — | AutoResearch and the Fine-Tuning Ontology | palantir/writing/whitepapers/71GBpNOzMizxDnonP5d7ea/AutoResearch_and_the_Fine-Tuning_Ontology.md | https://www.palantir.com/assets/xrfr7uokpv1b/71GBpNOzMizxDnonP5d7ea/67a9967e58df7b8703269d0b60a33401/AutoResearch_and_the_Fine-Tuning_Ontology.pdf |
+| — | Palantir - Institutional Sovereignty in the Age of AI | palantir/writing/whitepapers/7BF74dqccPeVFMHRmy7FO3/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/7BF74dqccPeVFMHRmy7FO3/2a33ff9b4f9e11ba904445e637095960/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI.pdf |
+| — | Palantir - Institutional Sovereignty in the Age of AI | palantir/writing/whitepapers/yF0AXklHQd7K3SqKICNTM/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI_1.md | https://www.palantir.com/assets/xrfr7uokpv1b/yF0AXklHQd7K3SqKICNTM/1514cc94c2969a12c3292f1775c95a43/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI_1.pdf |
