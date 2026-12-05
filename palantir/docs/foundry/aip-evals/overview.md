@@ -3,12 +3,12 @@ title: "Documentation | AIP Evals > Overview"
 source_url: "https://www.palantir.com/docs/foundry/aip-evals/overview/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # AIP Evals
 
-AIP Evals is a testing environment to evaluate the performance of your [AIP Logic functions](/docs/foundry/logic/overview/), [AIP Chatbot functions](/docs/foundry/chatbot-studio/chatbots-as-functions/), or [code-authored functions](/docs/foundry/functions/overview/). It is specifically designed to help you deal with the non-deterministic nature of LLMs. AIP Evals allows you to create test cases, define evaluation functions to measure performance, and compare the results against previous versions of your function. It enables you to build the necessary confidence to put LLM-backed functions into production or make changes to an existing implementation.
+AIP Evals is a testing environment to evaluate the performance of your [AIP Logic functions](/docs/foundry/logic/overview/), [AIP Chatbot functions](/docs/foundry/chatbot-studio/chatbots-as-functions/), [code-authored functions](/docs/foundry/functions/overview/) (including [pro-code agents](/docs/foundry/agents/overview/)), or [Agent Stack agents](/docs/foundry/aip/agent-stack/). It is specifically designed to help you deal with the non-deterministic nature of LLMs. AIP Evals allows you to create test cases, define evaluation functions to measure performance, and compare the results against previous versions of your function. It enables you to build the necessary confidence to put LLM-backed functions into production or make changes to an existing implementation.
 
 You can use AIP Evals to:
 

@@ -8,11 +8,13 @@ Hierarchical catalog of documentation pages and other official publications.
 
 | Group | Copied | Total |
 | --- | --- | --- |
-| `docs/apollo` | 1 | 282 |
-| `docs/foundry` | 336 | 3261 |
-| `docs/gotham` | 0 | 9 |
-| `blog` | 4 | 4 |
-| `site` | 1 | 1 |
+| `docs/apollo` | 2 | 282 |
+| `docs/foundry` | 341 | 3261 |
+| `docs/gotham` | 1 | 9 |
+| `blog` | 4 | 5 |
+| `community` | 2 | 2 |
+| `site` | 2 | 2 |
+| `whitepaper` | 2 | 2 |
 
 ## Documentation
 
@@ -214,7 +216,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Change type API reference | not copied | https://www.palantir.com/docs/apollo/cel-policies/input-types/ |
 | Overview | not copied | https://www.palantir.com/docs/apollo/cel-policies/overview/ |
 
-#### apollo/core (1/23 copied)
+#### apollo/core (2/23 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -226,7 +228,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Entities | not copied | https://www.palantir.com/docs/apollo/core/entities/ |
 | Environments | not copied | https://www.palantir.com/docs/apollo/core/environments/ |
 | Helm rollout strategies and timeouts | not copied | https://www.palantir.com/docs/apollo/core/helm-rollouts/ |
-| How Apollo works | not copied | https://www.palantir.com/docs/apollo/core/how-apollo-works/ |
+| How Apollo works | palantir/docs/apollo/core/how-apollo-works.md | https://www.palantir.com/docs/apollo/core/how-apollo-works/ |
 | Introduction | not copied | https://www.palantir.com/docs/apollo/core/introduction/ |
 | Liveness and Readiness | not copied | https://www.palantir.com/docs/apollo/core/liveness-and-readiness/ |
 | Modules | not copied | https://www.palantir.com/docs/apollo/core/modules/ |
@@ -626,11 +628,11 @@ Hierarchical catalog of documentation pages and other official publications.
 | Write run results to a dataset | palantir/docs/foundry/aip-evals/results-dataset.md | https://www.palantir.com/docs/foundry/aip-evals/results-dataset/ |
 | Run an evaluation suite | palantir/docs/foundry/aip-evals/run-suite.md | https://www.palantir.com/docs/foundry/aip-evals/run-suite/ |
 
-#### foundry/aip-evolve (0/1 copied)
+#### foundry/aip-evolve (1/1 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/aip-evolve/overview/ |
+| Overview | palantir/docs/foundry/aip-evolve/overview.md | https://www.palantir.com/docs/foundry/aip-evolve/overview/ |
 
 #### foundry/aip-observability (1/8 copied)
 
@@ -687,7 +689,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-setup/ |
 | Troubleshooting issues | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/troubleshooting-odbc-jdbc/ |
 
-#### foundry/announcements (0/54 copied)
+#### foundry/announcements (1/54 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -742,7 +744,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | August 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-08/ |
 | September 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-09/ |
 | October 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-10/ |
-| November 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-11/ |
+| November 2026 | palantir/docs/foundry/announcements/2026-11.md | https://www.palantir.com/docs/foundry/announcements/2026-11/ |
 | December 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | not copied | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
 
@@ -2373,7 +2375,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Train a model in Model Studio | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-model-studio/ |
 | Selecting the right modeling tool | not copied | https://www.palantir.com/docs/foundry/model-integration/what-to-use/ |
 
-#### foundry/model-studio (0/11 copied)
+#### foundry/model-studio (1/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -2383,7 +2385,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Core concepts | not copied | https://www.palantir.com/docs/foundry/model-studio/core-concepts/ |
 | FAQ | not copied | https://www.palantir.com/docs/foundry/model-studio/faq/ |
 | Navigation | not copied | https://www.palantir.com/docs/foundry/model-studio/navigation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/model-studio/overview/ |
+| Overview | palantir/docs/foundry/model-studio/overview.md | https://www.palantir.com/docs/foundry/model-studio/overview/ |
 | Classification | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-classification/ |
 | Regression | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-regression/ |
 | Time series forecasting | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/ |
@@ -2616,13 +2618,13 @@ Hierarchical catalog of documentation pages and other official publications.
 | Properties and Links | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/ |
 | Visualization | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-visualization/ |
 
-#### foundry/observability (0/3 copied)
+#### foundry/observability (1/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | Dashboards | not copied | https://www.palantir.com/docs/foundry/observability/dashboards/ |
 | Data Health | not copied | https://www.palantir.com/docs/foundry/observability/data-health/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/observability/overview/ |
+| Overview | palantir/docs/foundry/observability/overview.md | https://www.palantir.com/docs/foundry/observability/overview/ |
 
 #### foundry/ontologies (10/11 copied)
 
@@ -3752,7 +3754,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/recipes/overview/ |
 | View all recipes | not copied | https://www.palantir.com/docs/foundry/recipes/view-recipes/ |
 
-#### foundry/release-notes (0/5 copied)
+#### foundry/release-notes (1/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -3760,7 +3762,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2023 | not copied | https://www.palantir.com/docs/foundry/release-notes/2023/ |
 | 2024 | not copied | https://www.palantir.com/docs/foundry/release-notes/2024/ |
 | 2025 | not copied | https://www.palantir.com/docs/foundry/release-notes/2025/ |
-| 2026 | not copied | https://www.palantir.com/docs/foundry/release-notes/2026/ |
+| 2026 | palantir/docs/foundry/release-notes/2026.md | https://www.palantir.com/docs/foundry/release-notes/2026/ |
 
 #### foundry/reports (0/21 copied)
 
@@ -4478,15 +4480,15 @@ Hierarchical catalog of documentation pages and other official publications.
 | User-generated tokens | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/ |
 | Writing OAuth2 clients | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/ |
 
-#### gotham/security (0/1 copied)
+#### gotham/security (1/1 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/gotham/security/overview/ |
+| Overview | palantir/docs/gotham/security/overview.md | https://www.palantir.com/docs/gotham/security/overview/ |
 
 ## Other publications
 
-### blog (4/4 copied)
+### blog (4/5 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
@@ -4494,9 +4496,25 @@ Hierarchical catalog of documentation pages and other official publications.
 | Jan 22, 2024 | Ontology-Oriented Software Development | palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md | https://blog.palantir.com/ontology-oriented-software-development-68d7353fdb12 |
 | Feb 16, 2024 | Building with Palantir AIP: The Ontology Software Development Kit | palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md | https://blog.palantir.com/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae |
 | Apr 28, 2026 | Connecting Agents to Decisions | palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md | https://blog.palantir.com/connecting-agents-to-decisions-277dee8ddb40 |
+| — | evaluating-generative-ai-a-field-manual-0cdaf574a9e1 | not copied | https://blog.palantir.com/evaluating-generative-ai-a-field-manual-0cdaf574a9e1 |
 
-### site (1/1 copied)
+### community (2/2 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| 2025-02-11 | [Worksheet] Evals Field Manual | palantir/writing/community/2855-worksheet-evals-field-manual.md | https://community.palantir.com/t/2855 |
+| 2025-02-11 | [Guide] Writing Effective Evals | palantir/writing/community/2856-guide-writing-effective-evals.md | https://community.palantir.com/t/2856 |
+
+### site (2/2 copied)
+
+| Date | Title | Copy | URL |
+| --- | --- | --- | --- |
+| 2026-06-15 | Sovereign AI | palantir/writing/site/protect-your-sovereignty.md | https://www.palantir.com/protect-your-sovereignty/ |
 | — | Palantir Platforms | palantir/writing/site/platforms.md | https://www.palantir.com/platforms/ |
+
+### whitepaper (2/2 copied)
+
+| Date | Title | Copy | URL |
+| --- | --- | --- | --- |
+| — | Evals as the Substrate for Sovereign AI | palantir/writing/whitepapers/4mztHRLrQU3T5CoNpX7QUH/Evals_as_the_Substrate_for_Sovereign_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/4mztHRLrQU3T5CoNpX7QUH/3e1ecde0ca3344937b813e55e8ea118b/Evals_as_the_Substrate_for_Sovereign_AI.pdf |
+| — | AutoResearch and the Fine-Tuning Ontology | palantir/writing/whitepapers/71GBpNOzMizxDnonP5d7ea/AutoResearch_and_the_Fine-Tuning_Ontology.md | https://www.palantir.com/assets/xrfr7uokpv1b/71GBpNOzMizxDnonP5d7ea/67a9967e58df7b8703269d0b60a33401/AutoResearch_and_the_Fine-Tuning_Ontology.pdf |
