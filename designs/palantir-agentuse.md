@@ -92,4 +92,6 @@ Where new things go: a new talk under `talks/<event>/`; a new docs page at its U
 
 ## 9. Not in this design
 
-Cards for every page; rewriting publisher copies; blog full text; non-Palantir corpora; a vector search service.
+Cards for every page; rewriting publisher copies; non-Palantir corpora; a vector search service.
+
+Blog full text, a non-goal until then, is in scope by the user's decision of 2026-12-05 (unit U9b): every post of blog.palantir.com that a route gives is copied under `palantir/writing/blog/`.
