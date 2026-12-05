@@ -1,0 +1,7 @@
+Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/manifest.jsonl, anthropic/index/sources.jsonl and the copies under anthropic/writing/resources/customer-stories/; do not edit it by hand.
+
+# Writing map: customer story (anthropic/writing/resources/customer-stories/)
+
+1 copies of Anthropic's customer storys, 0 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
+
+- undated: 1 copy: anthropic/maps/writing/resources/customer-stories/undated.md
