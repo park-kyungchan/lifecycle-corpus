@@ -32,6 +32,16 @@ REFUSAL = re.compile(r"[a-z_]+@[^\s:]+(:[0-9]+)?\Z")
 SUMMARY = re.compile(r"palantir: ([0-9]+) files, ([0-9]+) routes, ([0-9]+) errors\Z")
 
 
+def talk_text(event, body, **keys):
+    """A session file with every key of R5 and R45; keys replace or (None) leave out a key."""
+    fm = {"event": event, "title": "T", "session_type": "panel", "duration": "1:00",
+          "video_id": f"{event}-vid", "url": f"https://video.example.org/watch?v={event}-vid",
+          "transcript_source": "asr", "writer_model": "invented-writer-1", "synthesized": "[Summary]"}
+    fm.update(keys)
+    head = "".join(f"{k}: {v}\n" for k, v in fm.items() if v is not None)
+    return f"---\n{head}---\n# T\n\n## Summary\n\n- S.\n\n## Transcript\n\n{body}\n"
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -143,7 +153,7 @@ class Passing(Base):
         got, _ = self.codes()
         self.assertEqual(got, set())
         _, out, _ = self.run_program()
-        self.assertEqual(out.strip().splitlines()[-1], "palantir: 18 files, 7 routes, 0 errors")
+        self.assertEqual(out.strip().splitlines()[-1], "palantir: 19 files, 7 routes, 0 errors")
 
     def test_sealed_fixture_is_unchanged(self):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -182,7 +192,7 @@ class Passing(Base):
     def test_latest_said_is_the_greatest_event_then_date(self):
         index = self.path(cp.INDEX).read_text(encoding="utf-8")
         row = next(line for line in index.splitlines() if line.startswith("| `crate-key`"))
-        self.assertTrue(row.endswith(f"| {TALK2}:11-11 |"), row)
+        self.assertTrue(row.endswith(f"| {TALK2}:22-22 |"), row)
         said = lambda e, d, n: {"event": e, "date": d, "path": "p", "lines": [n, n]}
         self.assertEqual(cp.latest([said("e1", "2025-01-01", 1), said("e1", None, 2)])["lines"], [1, 1])
         self.assertEqual(cp.latest([said("e1", None, 1), said("e1", "2025-01-02", 2),
@@ -190,14 +200,54 @@ class Passing(Base):
         self.assertEqual(cp.latest([said("e7", None, 1), said("e6", "2025-01-01", 2)])["lines"], [1, 1])
 
     def test_trends_by_event_in_descending_byte_order(self):
-        self.write("palantir/talks/fair10/fair10-01.md",
-                   "---\nevent: fair10\ntitle: Tenth\nsession_type: panel\nduration: 1:00\n---\nText.\n")
+        self.write("palantir/talks/fair10/fair10-01.md", talk_text("fair10", "Text."))
         self.add_record("palantir/talks/fair10/fair10-01.md", "talk")
         self.seal()
         self.assertEqual(self.codes()[0], set())
         heads = [line for line in self.path(cp.TRENDS).read_text(encoding="utf-8").splitlines()
                  if line.startswith("## ")]
         self.assertEqual(heads, ["## fair2", "## fair10", "## fair1"])
+        heads = [line for line in self.path(cp.TALKS_INDEX).read_text(encoding="utf-8").splitlines()
+                 if line.startswith("## ")]
+        self.assertEqual(heads, ["## fair2 (1 session)", "## fair10 (1 session)", "## fair1 (1 session)"])
+
+    def test_talks_index_is_rendered_from_front_matter(self):
+        rows = [line for line in self.path(cp.TALKS_INDEX).read_text(encoding="utf-8").splitlines()
+                if line.startswith("| palantir/talks/")]
+        self.assertEqual(rows, [
+            f"| {TALK2} | Stamps and rules | demo | 8:05 | https://video.example.org/watch?v=fair2-01-vid"
+            " | asr | invented-writer-1 | TL;DR |",
+            f"| {TALK1} | Keys \\| the first fair | keynote | 12:30 |"
+            " https://video.example.org/watch?v=fair1-01-vid | youtube-captions | invented-writer-1"
+            " | Summary |"])
+
+    def test_route_beside_a_synthesized_section_passes(self):
+        self.add_route(decision="rule-before-write", role="said", path=TALK2, lines=[18, 20],
+                       quote="a rule is checked before the row is written,", event="fair2", date=None,
+                       confirms="not_documented")
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+
+    def test_same_as_names_the_primary_of_a_duplicate_body(self):
+        twin = "palantir/docs/widgetry/ledger/overview-again.md"
+        third = "palantir/writing/blog/ledger-overview.md"
+        body = self.path(DOC).read_text(encoding="utf-8")
+        self.write(twin, "---\ntitle: Ledger overview, again\n---\n" + body.replace("\n", "\n\n", 1))
+        self.write(third, body)
+        self.add_record(twin, "documentation", source="https://docs.example.org/widgetry/ledger/again/",
+                        same_as=DOC)
+        self.add_record(third, "writing", source="https://www.example.org/blog/ledger-overview/",
+                        same_as=twin)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+
+    def test_relative_and_url_front_matter_values_pass(self):
+        text = self.path(TALK1).read_text(encoding="utf-8")
+        self.write(TALK1, text.replace("synthesized:", "source: palantir/raw/notes.txt\nsynthesized:", 1))
+        self.put_routes([dict(r, lines=[a + 1 for a in r["lines"]]) if r["path"] == TALK1 else r
+                         for r in self.routes()])
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
 
     def test_rendered_files_say_so_on_their_first_line(self):
         for rel in cp.RENDERED:
@@ -238,7 +288,8 @@ class Passing(Base):
                          f"{'a' * 64}  a.md\n{sha[cp.INDEX]}  palantir/INDEX.md\n"
                          f"{sha[cp.SOURCES]}  palantir/SOURCES.md\n"
                          f"{sha[cp.TRENDS]}  palantir/TRENDS.md\n"
-                         f"{'c' * 64}  palantir/raw/notes.txt\n{'d' * 64}  z.md\n")
+                         f"{'c' * 64}  palantir/raw/notes.txt\n"
+                         f"{sha[cp.TALKS_INDEX]}  palantir/talks/INDEX.md\n{'d' * 64}  z.md\n")
 
     def test_render_refuses_to_write_on_an_error(self):
         self.put(cp.DECISIONS, [dict(d, cell="nowhere") if d["id"] == "crate-key" else d
@@ -281,6 +332,15 @@ class Refusals(Base):
                 self.refused("place_unknown")
 
     def test_talk_front_matter_missing(self):
+        rel = "palantir/talks/fair1/fair1-03.md"
+        for key, value in (("video_id", None), ("url", ""), ("transcript_source", "whisper"),
+                           ("transcript_source", None), ("writer_model", None), ("synthesized", None),
+                           ("synthesized", "[]"), ("synthesized", "Summary")):
+            with self.subTest((key, value)):
+                self.fresh()
+                self.write(rel, talk_text("fair1", "Said.", **{key: value}))
+                self.add_record(rel, "talk")
+                self.refused("talk_front_matter_missing")
         variants = {
             TALK1: "---\nevent: fair1\ntitle: T\nsession_type: keynote\n---\nThe speaker said\n",
             "palantir/talks/fair1/_work/terms.md": "Working terms, no front matter.\n",
@@ -330,6 +390,26 @@ class Refusals(Base):
             bad = json.dumps({"url": "https://www.example.org/z", "kind": "blog", "title": "Z"})
             self.write(cp.SOURCES_INDEX, self.path(cp.SOURCES_INDEX).read_text(encoding="utf-8") + bad + "\n")
             self.refused("record_invalid")
+        for path, val in ((RAW, DOC), (TALK1, DOC), (cp.INDEX, DOC), (DOC, None), (DOC, ""), (BLOG, 5)):
+            with self.subTest(("same_as", path, val)):
+                self.fresh()
+                self.set_record(path, same_as=val)
+                self.seal()
+                got, _ = self.codes()
+                self.assertIn("record_invalid", got)
+        for name, rows in (
+                ("search on a decision that is not silent",
+                 [dict(d, search=["key"]) if d["id"] == "crate-key" else d for d in self.decisions()]),
+                ("search empty", [dict(d, search=[]) if d["id"] == "crate-color" else d
+                                  for d in self.decisions()]),
+                ("search a string", [dict(d, search="color") if d["id"] == "crate-color" else d
+                                     for d in self.decisions()])):
+            with self.subTest(name):
+                self.fresh()
+                self.put(cp.DECISIONS, rows)
+                self.seal()
+                got, lines = self.codes()
+                self.assertEqual(got, {"record_invalid", "route_decision_unknown"}, lines)
         for path, val in ((BLOG, "a" * 64), (RAW, "a" * 64), (TALK1, "a" * 64),
                           (DOC, None), (DOC, 5)):
             with self.subTest(("markdown_sha256", path, val)):
@@ -380,7 +460,8 @@ class Refusals(Base):
         self.assertEqual(lines, [f"checksum_differs@{RAW}"])
 
     def test_sha256_invalid(self):
-        for path, value in ((cp.INDEX, "0" * 64), (cp.SOURCES, "0" * 64), (RAW, None), (RAW, "XYZ"), (RAW, "A" * 64)):
+        for path, value in ((cp.INDEX, "0" * 64), (cp.SOURCES, "0" * 64), (cp.TALKS_INDEX, "0" * 64),
+                            (RAW, None), (RAW, "XYZ"), (RAW, "A" * 64)):
             with self.subTest((path, value)):
                 self.fresh()
                 self.set_record(path, sha256=value)
@@ -584,7 +665,7 @@ class Refusals(Base):
         for role in ("decides", "also"):
             with self.subTest(role):
                 self.fresh()
-                self.add_route(decision="rule-before-write", role=role, path=TALK2, lines=[9, 10],
+                self.add_route(decision="rule-before-write", role=role, path=TALK2, lines=[20, 21],
                                quote="a rule is checked before the row")
                 self.refused("role_requires_copy")
 
@@ -615,12 +696,12 @@ class Refusals(Base):
                       " ".join(["word"] * 31)):
             with self.subTest(quote):
                 self.fresh()
-                self.add_route(decision="crate-key", role="said", path=TALK2, lines=[10, 11],
+                self.add_route(decision="crate-key", role="said", path=TALK2, lines=[21, 22],
                                quote=quote, event="fair2", date=None, confirms="not_documented")
                 self.refused("quote_length")
         with self.subTest("six words pass"):
             self.fresh()
-            self.add_route(decision="crate-key", role="said", path=TALK2, lines=[10, 11],
+            self.add_route(decision="crate-key", role="said", path=TALK2, lines=[21, 22],
                            quote="a key outlives its crate in", event="fair2", date=None,
                            confirms="not_documented")
             self.seal()
@@ -649,6 +730,78 @@ class Refusals(Base):
     def test_said_event_differs(self):
         self.put_routes([dict(r, event="fair9") if r["path"] == TALK1 else r for r in self.routes()])
         self.refused("said_event_differs")
+
+    # R45 to R47 and R53: agent use
+
+    def test_foreign_path(self):
+        variants = (
+            (TALK1, "synthesized:", "source: /home/someone/work/fair1-01.md\nsynthesized:"),
+            (TALK2, "synthesized:", "source: '~/work/fair2-01.md'\nsynthesized:"),
+            (TALK1, "synthesized:", "source: \"C:\\\\work\\\\fair1-01.md\"\nsynthesized:"),
+        )
+        for rel, old, new in variants:
+            with self.subTest(new):
+                self.fresh()
+                self.write(rel, self.path(rel).read_text(encoding="utf-8").replace(old, new, 1))
+                self.put_routes([r for r in self.routes() if r["path"] != rel])
+                lines = self.refused("foreign_path")
+                self.assertEqual(lines, [f"foreign_path@{rel}"])
+        with self.subTest("a copy's front matter"):
+            self.fresh()
+            rel = "palantir/docs/widgetry/ledger/stamps.md"
+            self.write(rel, "---\ntitle: Stamps\nraw_html: /srv/pages/stamps.html\n---\n# Stamps\n")
+            self.add_record(rel, "documentation", source="https://docs.example.org/widgetry/ledger/stamps/")
+            self.refused("foreign_path")
+
+    def test_route_into_synthesis(self):
+        for lines in ([14, 16], [16, 20], [12, 22]):
+            with self.subTest(lines):
+                self.fresh()
+                self.add_route(decision="rule-before-write", role="said", path=TALK2, lines=lines,
+                               quote="A rule is checked before the row is written,",
+                               event="fair2", date=None, confirms="not_documented")
+                self.refused("route_into_synthesis")
+
+    def test_same_as_routed(self):
+        twin = "palantir/docs/widgetry/ledger/overview-again.md"
+        self.write(twin, self.path(DOC).read_text(encoding="utf-8"))
+        self.add_record(twin, "documentation", source="https://docs.example.org/widgetry/ledger/again/",
+                        same_as=DOC)
+        self.add_route(decision="crate-key", role="also", path=twin, lines=[3, 4],
+                       quote="the key is chosen once and never reused for another crate.")
+        lines = self.refused("same_as_routed")
+        self.assertEqual(len(lines), 1)
+
+    def test_duplicate_body(self):
+        twin = "palantir/docs/widgetry/ledger/overview-again.md"
+        blog = "palantir/writing/blog/crate-keys-again.md"
+        variants = {
+            "no same_as": ({twin: None}, f"duplicate_body@{DOC}"),
+            "same_as elsewhere": ({twin: RULES}, f"duplicate_body@{DOC}"),
+        }
+        for name, (same, want) in variants.items():
+            with self.subTest(name):
+                self.fresh()
+                self.write(twin, "---\ntitle: Again\n---\n" + self.path(DOC).read_text(encoding="utf-8"))
+                extra = {} if same[twin] is None else {"same_as": same[twin]}
+                self.add_record(twin, "documentation",
+                                source="https://docs.example.org/widgetry/ledger/again/", **extra)
+                lines = self.refused("duplicate_body")
+                self.assertEqual(lines, [want])
+        with self.subTest("writing too"):
+            self.fresh()
+            self.write(blog, self.path(BLOG).read_text(encoding="utf-8").replace(" ", "  "))
+            self.add_record(blog, "writing", source="https://www.example.org/blog/crate-keys-again/")
+            self.refused("duplicate_body")
+
+    def test_hand_index(self):
+        for rel in ("palantir/talks/GLOSSARY.md", "palantir/talks/notes.txt"):
+            with self.subTest(rel):
+                self.fresh()
+                self.write(rel, "Hand-written.\n")
+                self.add_record(rel, "index")
+                lines = self.refused("hand_index")
+                self.assertEqual(lines, [f"hand_index@{rel}"])
 
     # R6: the rendering
 

@@ -22,7 +22,7 @@ The data of the ledger, in its language.
 
 | Decision | Decides | Also | Latest said |
 | --- | --- | --- | --- |
-| `crate-key`: How is the key of a crate chosen, and may it be reused? | palantir/docs/widgetry/ledger/overview.md:3-4 | palantir/writing/blog/crate-keys.md:3-4 | palantir/talks/fair2/fair2-01.md:11-11 |
+| `crate-key`: How is the key of a crate chosen, and may it be reused? | palantir/docs/widgetry/ledger/overview.md:3-4 | palantir/writing/blog/crate-keys.md:3-4 | palantir/talks/fair2/fair2-01.md:22-22 |
 
 ## Language: logic (`language-logic`)
 
@@ -60,7 +60,7 @@ The action of the ledger, in its engine.
 
 | Decision | Decides | Also | Latest said |
 | --- | --- | --- | --- |
-| `rule-before-write`: When is a rule of the ledger checked? | palantir/docs/widgetry/ledger/rules.md:3-3 |  | palantir/talks/fair2/fair2-01.md:9-9 |
+| `rule-before-write`: When is a rule of the ledger checked? | palantir/docs/widgetry/ledger/rules.md:3-3 |  | palantir/talks/fair2/fair2-01.md:20-20 |
 
 ## Engine: security (`engine-security`)
 
@@ -104,4 +104,4 @@ The publisher decides none of these; each names the search that showed it.
 
 | Decision | Cell | Search | Also | Latest said |
 | --- | --- | --- | --- | --- |
-| `crate-color`: Which color is a crate painted? | `why` | searched 'color' and 'paint' in palantir/docs/widgetry: no page decides it |  | palantir/talks/fair2/fair2-01.md:10-10 |
+| `crate-color`: Which color is a crate painted? | `why` | searched 'color' and 'paint' in palantir/docs/widgetry: no page decides it |  | palantir/talks/fair2/fair2-01.md:21-21 |
