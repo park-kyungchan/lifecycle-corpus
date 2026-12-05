@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 153 | 282 |
-| `docs/foundry` | 687 | 3264 |
+| `docs/foundry` | 807 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
@@ -1791,37 +1791,37 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/foundry-devops/product-groups.md | https://www.palantir.com/docs/foundry/foundry-devops/product-groups/ |
 | Supported resources | palantir/docs/foundry/foundry-devops/supported-resources.md | https://www.palantir.com/docs/foundry/foundry-devops/supported-resources/ |
 
-#### foundry/foundry-rules (0/27 copied)
+#### foundry/foundry-rules (27/27 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add a custom property | not copied | https://www.palantir.com/docs/foundry/foundry-rules/add-a-custom-property/ |
-| Author and run a rule | not copied | https://www.palantir.com/docs/foundry/foundry-rules/author-and-run-a-rule/ |
-| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/foundry-rules/common-issues/ |
-| Configure rule Actions | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-rule-actions/ |
-| Configure time series for Foundry Rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-timeseries-foundry-rules/ |
-| Configure transforms pipeline | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-transforms-pipeline/ |
-| Configure workflow | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-workflow/ |
-| Configure Workshop application | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-workshop-app/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/core-concepts/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/customization/ |
-| Customize Foundry Rules pipeline | not copied | https://www.palantir.com/docs/foundry/foundry-rules/customize-foundry-rules-pipeline/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/deploy-foundry-rules/ |
-| Deploy time series Foundry Rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules/ |
-| Deploy workflow | not copied | https://www.palantir.com/docs/foundry/foundry-rules/deploy-workflow/ |
-| Enable optional features | not copied | https://www.palantir.com/docs/foundry/foundry-rules/enable-optional-features/ |
-| Foundry Rules workflow configuration | not copied | https://www.palantir.com/docs/foundry/foundry-rules/foundry-rules-workflow-configuration/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/ |
-| Add Foundry Rules to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/foundry-rules/marketplace/ |
-| Migrate to Foundry Rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/migrate-to-foundry-rules/ |
-| Object model | not copied | https://www.palantir.com/docs/foundry/foundry-rules/object-model/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/overview/ |
-| Permitted and default output values | not copied | https://www.palantir.com/docs/foundry/foundry-rules/permitted-and-default-output-values/ |
-| Rule logic | not copied | https://www.palantir.com/docs/foundry/foundry-rules/rule-logic/ |
-| Permissions for editing rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/rule-permissions/ |
-| Time series rules [Sunset] | not copied | https://www.palantir.com/docs/foundry/foundry-rules/timeseries-concepts/ |
-| Upgrade to use rule Actions | not copied | https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/ |
-| Workshop application | not copied | https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/ |
+| Add a custom property | palantir/docs/foundry/foundry-rules/add-a-custom-property.md | https://www.palantir.com/docs/foundry/foundry-rules/add-a-custom-property/ |
+| Author and run a rule | palantir/docs/foundry/foundry-rules/author-and-run-a-rule.md | https://www.palantir.com/docs/foundry/foundry-rules/author-and-run-a-rule/ |
+| Troubleshooting reference | palantir/docs/foundry/foundry-rules/common-issues.md | https://www.palantir.com/docs/foundry/foundry-rules/common-issues/ |
+| Configure rule Actions | palantir/docs/foundry/foundry-rules/configure-rule-actions.md | https://www.palantir.com/docs/foundry/foundry-rules/configure-rule-actions/ |
+| Configure time series for Foundry Rules | palantir/docs/foundry/foundry-rules/configure-timeseries-foundry-rules.md | https://www.palantir.com/docs/foundry/foundry-rules/configure-timeseries-foundry-rules/ |
+| Configure transforms pipeline | palantir/docs/foundry/foundry-rules/configure-transforms-pipeline.md | https://www.palantir.com/docs/foundry/foundry-rules/configure-transforms-pipeline/ |
+| Configure workflow | palantir/docs/foundry/foundry-rules/configure-workflow.md | https://www.palantir.com/docs/foundry/foundry-rules/configure-workflow/ |
+| Configure Workshop application | palantir/docs/foundry/foundry-rules/configure-workshop-app.md | https://www.palantir.com/docs/foundry/foundry-rules/configure-workshop-app/ |
+| Overview | palantir/docs/foundry/foundry-rules/core-concepts.md | https://www.palantir.com/docs/foundry/foundry-rules/core-concepts/ |
+| Overview | palantir/docs/foundry/foundry-rules/customization.md | https://www.palantir.com/docs/foundry/foundry-rules/customization/ |
+| Customize Foundry Rules pipeline | palantir/docs/foundry/foundry-rules/customize-foundry-rules-pipeline.md | https://www.palantir.com/docs/foundry/foundry-rules/customize-foundry-rules-pipeline/ |
+| Overview | palantir/docs/foundry/foundry-rules/deploy-foundry-rules.md | https://www.palantir.com/docs/foundry/foundry-rules/deploy-foundry-rules/ |
+| Deploy time series Foundry Rules | palantir/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules.md | https://www.palantir.com/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules/ |
+| Deploy workflow | palantir/docs/foundry/foundry-rules/deploy-workflow.md | https://www.palantir.com/docs/foundry/foundry-rules/deploy-workflow/ |
+| Enable optional features | palantir/docs/foundry/foundry-rules/enable-optional-features.md | https://www.palantir.com/docs/foundry/foundry-rules/enable-optional-features/ |
+| Foundry Rules workflow configuration | palantir/docs/foundry/foundry-rules/foundry-rules-workflow-configuration.md | https://www.palantir.com/docs/foundry/foundry-rules/foundry-rules-workflow-configuration/ |
+| Overview | palantir/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus.md | https://www.palantir.com/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/ |
+| Add Foundry Rules to a Marketplace product | palantir/docs/foundry/foundry-rules/marketplace.md | https://www.palantir.com/docs/foundry/foundry-rules/marketplace/ |
+| Migrate to Foundry Rules | palantir/docs/foundry/foundry-rules/migrate-to-foundry-rules.md | https://www.palantir.com/docs/foundry/foundry-rules/migrate-to-foundry-rules/ |
+| Object model | palantir/docs/foundry/foundry-rules/object-model.md | https://www.palantir.com/docs/foundry/foundry-rules/object-model/ |
+| Overview | palantir/docs/foundry/foundry-rules/overview.md | https://www.palantir.com/docs/foundry/foundry-rules/overview/ |
+| Permitted and default output values | palantir/docs/foundry/foundry-rules/permitted-and-default-output-values.md | https://www.palantir.com/docs/foundry/foundry-rules/permitted-and-default-output-values/ |
+| Rule logic | palantir/docs/foundry/foundry-rules/rule-logic.md | https://www.palantir.com/docs/foundry/foundry-rules/rule-logic/ |
+| Permissions for editing rules | palantir/docs/foundry/foundry-rules/rule-permissions.md | https://www.palantir.com/docs/foundry/foundry-rules/rule-permissions/ |
+| Time series rules [Sunset] | palantir/docs/foundry/foundry-rules/timeseries-concepts.md | https://www.palantir.com/docs/foundry/foundry-rules/timeseries-concepts/ |
+| Upgrade to use rule Actions | palantir/docs/foundry/foundry-rules/upgrade-to-use-rule-actions.md | https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/ |
+| Workshop application | palantir/docs/foundry/foundry-rules/workshop-application.md | https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/ |
 
 #### foundry/foundryts (0/42 copied)
 
@@ -1870,7 +1870,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | search.Property | not copied | https://www.palantir.com/docs/foundry/foundryts/search-property/ |
 | search.Search | not copied | https://www.palantir.com/docs/foundry/foundryts/search-search/ |
 
-#### foundry/functions (72/73 copied)
+#### foundry/functions (73/73 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -1925,7 +1925,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Staged writes | palantir/docs/foundry/functions/python-staged-writes.md | https://www.palantir.com/docs/foundry/functions/python-staged-writes/ |
 | Publish and call query functions through API gateway | palantir/docs/foundry/functions/query-functions.md | https://www.palantir.com/docs/foundry/functions/query-functions/ |
 | Import resources into Code Repositories | palantir/docs/foundry/functions/resource-imports-sidebar.md | https://www.palantir.com/docs/foundry/functions/resource-imports-sidebar/ |
-| Use scoped mode | not copied | https://www.palantir.com/docs/foundry/functions/scoped-mode/ |
+| Use scoped mode | palantir/docs/foundry/functions/scoped-mode.md | https://www.palantir.com/docs/foundry/functions/scoped-mode/ |
 | Source aliases | palantir/docs/foundry/functions/source-aliases.md | https://www.palantir.com/docs/foundry/functions/source-aliases/ |
 | Streaming functions | palantir/docs/foundry/functions/streaming-functions.md | https://www.palantir.com/docs/foundry/functions/streaming-functions/ |
 | Types reference | palantir/docs/foundry/functions/types-reference.md | https://www.palantir.com/docs/foundry/functions/types-reference/ |
@@ -2038,18 +2038,18 @@ Hierarchical catalog of documentation pages and other official publications.
 | Manage B2B and B2C collaboration | not copied | https://www.palantir.com/docs/foundry/guides-and-workflows/b2b-b2c-collaboration/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/guides-and-workflows/overview/ |
 
-#### foundry/health-checks (0/8 copied)
+#### foundry/health-checks (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Builds and checks FAQ | not copied | https://www.palantir.com/docs/foundry/health-checks/builds-checks-faq/ |
-| Check evaluation | not copied | https://www.palantir.com/docs/foundry/health-checks/check-evaluation/ |
-| Types of checks | not copied | https://www.palantir.com/docs/foundry/health-checks/check-types/ |
-| Checks reference | not copied | https://www.palantir.com/docs/foundry/health-checks/checks-reference/ |
-| Add health checks to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/health-checks/marketplace-data-health/ |
-| Notifications and issues | not copied | https://www.palantir.com/docs/foundry/health-checks/notifications/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/health-checks/overview/ |
-| Watching checks | not copied | https://www.palantir.com/docs/foundry/health-checks/watching-checks/ |
+| Builds and checks FAQ | palantir/docs/foundry/health-checks/builds-checks-faq.md | https://www.palantir.com/docs/foundry/health-checks/builds-checks-faq/ |
+| Check evaluation | palantir/docs/foundry/health-checks/check-evaluation.md | https://www.palantir.com/docs/foundry/health-checks/check-evaluation/ |
+| Types of checks | palantir/docs/foundry/health-checks/check-types.md | https://www.palantir.com/docs/foundry/health-checks/check-types/ |
+| Checks reference | palantir/docs/foundry/health-checks/checks-reference.md | https://www.palantir.com/docs/foundry/health-checks/checks-reference/ |
+| Add health checks to a Marketplace product | palantir/docs/foundry/health-checks/marketplace-data-health.md | https://www.palantir.com/docs/foundry/health-checks/marketplace-data-health/ |
+| Notifications and issues | palantir/docs/foundry/health-checks/notifications.md | https://www.palantir.com/docs/foundry/health-checks/notifications/ |
+| Overview | palantir/docs/foundry/health-checks/overview.md | https://www.palantir.com/docs/foundry/health-checks/overview/ |
+| Watching checks | palantir/docs/foundry/health-checks/watching-checks.md | https://www.palantir.com/docs/foundry/health-checks/watching-checks/ |
 
 #### foundry/hyperauto (0/15 copied)
 
@@ -2233,27 +2233,27 @@ Hierarchical catalog of documentation pages and other official publications.
 | Stability recommendations | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/stability-recommendations/ |
 | Recommended support processes | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/support-processes/ |
 
-#### foundry/manage-models (0/17 copied)
+#### foundry/manage-models (17/17 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Archive models in an objective | not copied | https://www.palantir.com/docs/foundry/manage-models/archive-model/ |
-| Branching direct model deployments | not copied | https://www.palantir.com/docs/foundry/manage-models/branching-direct-model-deployments/ |
-| Live deployment compute usage | not copied | https://www.palantir.com/docs/foundry/manage-models/compute-usage/ |
-| Configure objective metadata | not copied | https://www.palantir.com/docs/foundry/manage-models/configure-objective-metadata/ |
-| Create a direct model deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/create-a-model-deployment/ |
-| Create a modeling objective | not copied | https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective/ |
-| API: Query a live deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/live-deployment-reference/ |
-| Modeling Objective live deployment FAQ | not copied | https://www.palantir.com/docs/foundry/manage-models/live-faq/ |
-| Model inference history | not copied | https://www.palantir.com/docs/foundry/manage-models/model-inference-history/ |
-| Modeling objective settings | not copied | https://www.palantir.com/docs/foundry/manage-models/modeling-objective-settings/ |
-| Models in the Ontology | not copied | https://www.palantir.com/docs/foundry/manage-models/models-in-the-ontology/ |
-| Release a model | not copied | https://www.palantir.com/docs/foundry/manage-models/release-model/ |
-| Review a model submission | not copied | https://www.palantir.com/docs/foundry/manage-models/review-model/ |
-| Set up a batch deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/set-up-batch/ |
-| Set up checks for all submissions | not copied | https://www.palantir.com/docs/foundry/manage-models/set-up-checks/ |
-| Set up and use a Modeling Objective live deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/set-up-live/ |
-| Submit a model to an objective | not copied | https://www.palantir.com/docs/foundry/manage-models/submit-model/ |
+| Archive models in an objective | palantir/docs/foundry/manage-models/archive-model.md | https://www.palantir.com/docs/foundry/manage-models/archive-model/ |
+| Branching direct model deployments | palantir/docs/foundry/manage-models/branching-direct-model-deployments.md | https://www.palantir.com/docs/foundry/manage-models/branching-direct-model-deployments/ |
+| Live deployment compute usage | palantir/docs/foundry/manage-models/compute-usage.md | https://www.palantir.com/docs/foundry/manage-models/compute-usage/ |
+| Configure objective metadata | palantir/docs/foundry/manage-models/configure-objective-metadata.md | https://www.palantir.com/docs/foundry/manage-models/configure-objective-metadata/ |
+| Create a direct model deployment | palantir/docs/foundry/manage-models/create-a-model-deployment.md | https://www.palantir.com/docs/foundry/manage-models/create-a-model-deployment/ |
+| Create a modeling objective | palantir/docs/foundry/manage-models/create-a-modeling-objective.md | https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective/ |
+| API: Query a live deployment | palantir/docs/foundry/manage-models/live-deployment-reference.md | https://www.palantir.com/docs/foundry/manage-models/live-deployment-reference/ |
+| Modeling Objective live deployment FAQ | palantir/docs/foundry/manage-models/live-faq.md | https://www.palantir.com/docs/foundry/manage-models/live-faq/ |
+| Model inference history | palantir/docs/foundry/manage-models/model-inference-history.md | https://www.palantir.com/docs/foundry/manage-models/model-inference-history/ |
+| Modeling objective settings | palantir/docs/foundry/manage-models/modeling-objective-settings.md | https://www.palantir.com/docs/foundry/manage-models/modeling-objective-settings/ |
+| Models in the Ontology | palantir/docs/foundry/manage-models/models-in-the-ontology.md | https://www.palantir.com/docs/foundry/manage-models/models-in-the-ontology/ |
+| Release a model | palantir/docs/foundry/manage-models/release-model.md | https://www.palantir.com/docs/foundry/manage-models/release-model/ |
+| Review a model submission | palantir/docs/foundry/manage-models/review-model.md | https://www.palantir.com/docs/foundry/manage-models/review-model/ |
+| Set up a batch deployment | palantir/docs/foundry/manage-models/set-up-batch.md | https://www.palantir.com/docs/foundry/manage-models/set-up-batch/ |
+| Set up checks for all submissions | palantir/docs/foundry/manage-models/set-up-checks.md | https://www.palantir.com/docs/foundry/manage-models/set-up-checks/ |
+| Set up and use a Modeling Objective live deployment | palantir/docs/foundry/manage-models/set-up-live.md | https://www.palantir.com/docs/foundry/manage-models/set-up-live/ |
+| Submit a model to an objective | palantir/docs/foundry/manage-models/submit-model.md | https://www.palantir.com/docs/foundry/manage-models/submit-model/ |
 
 #### foundry/map (0/40 copied)
 
@@ -2300,17 +2300,17 @@ Hierarchical catalog of documentation pages and other official publications.
 | Tracks (moving objects) | not copied | https://www.palantir.com/docs/foundry/map/visualize-tracks/ |
 | Embed a Map template in a Workshop module | not copied | https://www.palantir.com/docs/foundry/map/widget/ |
 
-#### foundry/marketplace (0/7 copied)
+#### foundry/marketplace (7/7 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Browse products | not copied | https://www.palantir.com/docs/foundry/marketplace/browse-products/ |
-| Foundry products | not copied | https://www.palantir.com/docs/foundry/marketplace/foundry-products/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/marketplace/getting-started/ |
-| Install a product | not copied | https://www.palantir.com/docs/foundry/marketplace/install-product/ |
-| Installations | not copied | https://www.palantir.com/docs/foundry/marketplace/installations/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/marketplace/overview/ |
-| Upgrades | not copied | https://www.palantir.com/docs/foundry/marketplace/upgrades/ |
+| Browse products | palantir/docs/foundry/marketplace/browse-products.md | https://www.palantir.com/docs/foundry/marketplace/browse-products/ |
+| Foundry products | palantir/docs/foundry/marketplace/foundry-products.md | https://www.palantir.com/docs/foundry/marketplace/foundry-products/ |
+| Getting started | palantir/docs/foundry/marketplace/getting-started.md | https://www.palantir.com/docs/foundry/marketplace/getting-started/ |
+| Install a product | palantir/docs/foundry/marketplace/install-product.md | https://www.palantir.com/docs/foundry/marketplace/install-product/ |
+| Installations | palantir/docs/foundry/marketplace/installations.md | https://www.palantir.com/docs/foundry/marketplace/installations/ |
+| Overview | palantir/docs/foundry/marketplace/overview.md | https://www.palantir.com/docs/foundry/marketplace/overview/ |
+| Upgrades | palantir/docs/foundry/marketplace/upgrades.md | https://www.palantir.com/docs/foundry/marketplace/upgrades/ |
 
 #### foundry/media-sets-advanced-formats (0/15 copied)
 
@@ -2338,13 +2338,13 @@ Hierarchical catalog of documentation pages and other official publications.
 | --- | --- | --- |
 | Transforms Excel Parser | not copied | https://www.palantir.com/docs/foundry/microsoft-excel/transforms-excel-parser/ |
 
-#### foundry/migrate-models (0/3 copied)
+#### foundry/migrate-models (3/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Migration instructions: foundry_ml [planned deprecation] to palantir_models | not copied | https://www.palantir.com/docs/foundry/migrate-models/how-to/ |
-| Palantir models migration FAQ | not copied | https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/ |
-| Migrate to foundry_ml [planned deprecation] to palantir_models | not copied | https://www.palantir.com/docs/foundry/migrate-models/overview/ |
+| Migration instructions: foundry_ml [planned deprecation] to palantir_models | palantir/docs/foundry/migrate-models/how-to.md | https://www.palantir.com/docs/foundry/migrate-models/how-to/ |
+| Palantir models migration FAQ | palantir/docs/foundry/migrate-models/migration-reference-faq.md | https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/ |
+| Migrate to foundry_ml [planned deprecation] to palantir_models | palantir/docs/foundry/migrate-models/overview.md | https://www.palantir.com/docs/foundry/migrate-models/overview/ |
 
 #### foundry/model-catalog (2/2 copied)
 
@@ -2394,17 +2394,17 @@ Hierarchical catalog of documentation pages and other official publications.
 | Time series forecasting | palantir/docs/foundry/model-studio/trainers-timeseries-forecasting.md | https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/ |
 | Troubleshooting | palantir/docs/foundry/model-studio/troubleshooting.md | https://www.palantir.com/docs/foundry/model-studio/troubleshooting/ |
 
-#### foundry/monitoring-views (0/7 copied)
+#### foundry/monitoring-views (7/7 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Alert debug page | not copied | https://www.palantir.com/docs/foundry/monitoring-views/alert-debug-page/ |
-| Check groups [Sunset] | not copied | https://www.palantir.com/docs/foundry/monitoring-views/check-groups/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/monitoring-views/core-concepts/ |
-| Sending alerts to external systems | not copied | https://www.palantir.com/docs/foundry/monitoring-views/external-systems/ |
-| Monitoring FAQ | not copied | https://www.palantir.com/docs/foundry/monitoring-views/monitoring-faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/monitoring-views/overview/ |
-| Monitoring rules reference | not copied | https://www.palantir.com/docs/foundry/monitoring-views/rules-reference/ |
+| Alert debug page | palantir/docs/foundry/monitoring-views/alert-debug-page.md | https://www.palantir.com/docs/foundry/monitoring-views/alert-debug-page/ |
+| Check groups [Sunset] | palantir/docs/foundry/monitoring-views/check-groups.md | https://www.palantir.com/docs/foundry/monitoring-views/check-groups/ |
+| Core concepts | palantir/docs/foundry/monitoring-views/core-concepts.md | https://www.palantir.com/docs/foundry/monitoring-views/core-concepts/ |
+| Sending alerts to external systems | palantir/docs/foundry/monitoring-views/external-systems.md | https://www.palantir.com/docs/foundry/monitoring-views/external-systems/ |
+| Monitoring FAQ | palantir/docs/foundry/monitoring-views/monitoring-faq.md | https://www.palantir.com/docs/foundry/monitoring-views/monitoring-faq/ |
+| Overview | palantir/docs/foundry/monitoring-views/overview.md | https://www.palantir.com/docs/foundry/monitoring-views/overview/ |
+| Monitoring rules reference | palantir/docs/foundry/monitoring-views/rules-reference.md | https://www.palantir.com/docs/foundry/monitoring-views/rules-reference/ |
 
 #### foundry/notepad (0/48 copied)
 
@@ -2567,21 +2567,21 @@ Hierarchical catalog of documentation pages and other official publications.
 | Value type permissions | palantir/docs/foundry/object-link-types/value-types-permissions.md | https://www.palantir.com/docs/foundry/object-link-types/value-types-permissions/ |
 | Value type versions | palantir/docs/foundry/object-link-types/value-types-versions.md | https://www.palantir.com/docs/foundry/object-link-types/value-types-versions/ |
 
-#### foundry/object-monitors (0/11 copied)
+#### foundry/object-monitors (11/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Actions | not copied | https://www.palantir.com/docs/foundry/object-monitors/actions/ |
-| Activity | not copied | https://www.palantir.com/docs/foundry/object-monitors/activity/ |
-| Conditions | not copied | https://www.palantir.com/docs/foundry/object-monitors/condition/ |
-| Create a new object monitor | not copied | https://www.palantir.com/docs/foundry/object-monitors/create_new_object_monitor/ |
-| Error reference | not copied | https://www.palantir.com/docs/foundry/object-monitors/errors/ |
-| Evaluation | not copied | https://www.palantir.com/docs/foundry/object-monitors/evaluation/ |
-| Inputs | not copied | https://www.palantir.com/docs/foundry/object-monitors/input/ |
-| Monitoring limits | not copied | https://www.palantir.com/docs/foundry/object-monitors/limits/ |
-| Monitors | not copied | https://www.palantir.com/docs/foundry/object-monitors/monitor/ |
-| Notifications | not copied | https://www.palantir.com/docs/foundry/object-monitors/notifications/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/object-monitors/overview/ |
+| Actions | palantir/docs/foundry/object-monitors/actions.md | https://www.palantir.com/docs/foundry/object-monitors/actions/ |
+| Activity | palantir/docs/foundry/object-monitors/activity.md | https://www.palantir.com/docs/foundry/object-monitors/activity/ |
+| Conditions | palantir/docs/foundry/object-monitors/condition.md | https://www.palantir.com/docs/foundry/object-monitors/condition/ |
+| Create a new object monitor | palantir/docs/foundry/object-monitors/create_new_object_monitor.md | https://www.palantir.com/docs/foundry/object-monitors/create_new_object_monitor/ |
+| Error reference | palantir/docs/foundry/object-monitors/errors.md | https://www.palantir.com/docs/foundry/object-monitors/errors/ |
+| Evaluation | palantir/docs/foundry/object-monitors/evaluation.md | https://www.palantir.com/docs/foundry/object-monitors/evaluation/ |
+| Inputs | palantir/docs/foundry/object-monitors/input.md | https://www.palantir.com/docs/foundry/object-monitors/input/ |
+| Monitoring limits | palantir/docs/foundry/object-monitors/limits.md | https://www.palantir.com/docs/foundry/object-monitors/limits/ |
+| Monitors | palantir/docs/foundry/object-monitors/monitor.md | https://www.palantir.com/docs/foundry/object-monitors/monitor/ |
+| Notifications | palantir/docs/foundry/object-monitors/notifications.md | https://www.palantir.com/docs/foundry/object-monitors/notifications/ |
+| Overview | palantir/docs/foundry/object-monitors/overview.md | https://www.palantir.com/docs/foundry/object-monitors/overview/ |
 
 #### foundry/object-permissioning (7/7 copied)
 
@@ -2595,31 +2595,31 @@ Hierarchical catalog of documentation pages and other official publications.
 | Ontology permissions | palantir/docs/foundry/object-permissioning/ontology-permissions.md | https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions/ |
 | Overview | palantir/docs/foundry/object-permissioning/overview.md | https://www.palantir.com/docs/foundry/object-permissioning/overview/ |
 
-#### foundry/object-views (0/21 copied)
+#### foundry/object-views (21/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Branching object views | not copied | https://www.palantir.com/docs/foundry/object-views/branching-object-views/ |
-| Comment on objects | not copied | https://www.palantir.com/docs/foundry/object-views/comment-on-objects/ |
-| Configure the applications sidebar | not copied | https://www.palantir.com/docs/foundry/object-views/config-app-sidebar/ |
-| Configure legacy Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/config-legacy-object-views/ |
-| Configure full Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/config-object-views/ |
-| Configured Object View overview | not copied | https://www.palantir.com/docs/foundry/object-views/config-overview/ |
-| Configure panel Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/config-panel-views/ |
-| Configure profiles | not copied | https://www.palantir.com/docs/foundry/object-views/config-profiles/ |
-| Configure tabs | not copied | https://www.palantir.com/docs/foundry/object-views/config-tabs/ |
-| Generate Object View URLs | not copied | https://www.palantir.com/docs/foundry/object-views/generate-urls/ |
-| Manage configured Object View versions | not copied | https://www.palantir.com/docs/foundry/object-views/manage-versions/ |
-| Add Object Views to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/object-views/marketplace-object-views/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/object-views/overview/ |
-| Standard Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/standard-object-views/ |
-| Use full Object Views in the platform | not copied | https://www.palantir.com/docs/foundry/object-views/use-full-views-in-platform/ |
-| Use panel Object Views in the platform | not copied | https://www.palantir.com/docs/foundry/object-views/use-panel-views-in-platform/ |
-| Apps and Files | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-apps-files/ |
-| Filtering | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-filtering/ |
-| Layout | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-layout/ |
-| Properties and Links | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/ |
-| Visualization | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-visualization/ |
+| Branching object views | palantir/docs/foundry/object-views/branching-object-views.md | https://www.palantir.com/docs/foundry/object-views/branching-object-views/ |
+| Comment on objects | palantir/docs/foundry/object-views/comment-on-objects.md | https://www.palantir.com/docs/foundry/object-views/comment-on-objects/ |
+| Configure the applications sidebar | palantir/docs/foundry/object-views/config-app-sidebar.md | https://www.palantir.com/docs/foundry/object-views/config-app-sidebar/ |
+| Configure legacy Object Views | palantir/docs/foundry/object-views/config-legacy-object-views.md | https://www.palantir.com/docs/foundry/object-views/config-legacy-object-views/ |
+| Configure full Object Views | palantir/docs/foundry/object-views/config-object-views.md | https://www.palantir.com/docs/foundry/object-views/config-object-views/ |
+| Configured Object View overview | palantir/docs/foundry/object-views/config-overview.md | https://www.palantir.com/docs/foundry/object-views/config-overview/ |
+| Configure panel Object Views | palantir/docs/foundry/object-views/config-panel-views.md | https://www.palantir.com/docs/foundry/object-views/config-panel-views/ |
+| Configure profiles | palantir/docs/foundry/object-views/config-profiles.md | https://www.palantir.com/docs/foundry/object-views/config-profiles/ |
+| Configure tabs | palantir/docs/foundry/object-views/config-tabs.md | https://www.palantir.com/docs/foundry/object-views/config-tabs/ |
+| Generate Object View URLs | palantir/docs/foundry/object-views/generate-urls.md | https://www.palantir.com/docs/foundry/object-views/generate-urls/ |
+| Manage configured Object View versions | palantir/docs/foundry/object-views/manage-versions.md | https://www.palantir.com/docs/foundry/object-views/manage-versions/ |
+| Add Object Views to a Marketplace product | palantir/docs/foundry/object-views/marketplace-object-views.md | https://www.palantir.com/docs/foundry/object-views/marketplace-object-views/ |
+| Overview | palantir/docs/foundry/object-views/overview.md | https://www.palantir.com/docs/foundry/object-views/overview/ |
+| Standard Object Views | palantir/docs/foundry/object-views/standard-object-views.md | https://www.palantir.com/docs/foundry/object-views/standard-object-views/ |
+| Use full Object Views in the platform | palantir/docs/foundry/object-views/use-full-views-in-platform.md | https://www.palantir.com/docs/foundry/object-views/use-full-views-in-platform/ |
+| Use panel Object Views in the platform | palantir/docs/foundry/object-views/use-panel-views-in-platform.md | https://www.palantir.com/docs/foundry/object-views/use-panel-views-in-platform/ |
+| Apps and Files | palantir/docs/foundry/object-views/widgets-apps-files.md | https://www.palantir.com/docs/foundry/object-views/widgets-apps-files/ |
+| Filtering | palantir/docs/foundry/object-views/widgets-filtering.md | https://www.palantir.com/docs/foundry/object-views/widgets-filtering/ |
+| Layout | palantir/docs/foundry/object-views/widgets-layout.md | https://www.palantir.com/docs/foundry/object-views/widgets-layout/ |
+| Properties and Links | palantir/docs/foundry/object-views/widgets-properties-links.md | https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/ |
+| Visualization | palantir/docs/foundry/object-views/widgets-visualization.md | https://www.palantir.com/docs/foundry/object-views/widgets-visualization/ |
 
 #### foundry/observability (3/3 copied)
 
@@ -2629,13 +2629,13 @@ Hierarchical catalog of documentation pages and other official publications.
 | Data Health | palantir/docs/foundry/observability/data-health.md | https://www.palantir.com/docs/foundry/observability/data-health/ |
 | Overview | palantir/docs/foundry/observability/overview.md | https://www.palantir.com/docs/foundry/observability/overview/ |
 
-#### foundry/ontologies (10/11 copied)
+#### foundry/ontologies (11/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | Overview | palantir/docs/foundry/ontologies/branching-ontology.md | https://www.palantir.com/docs/foundry/ontologies/branching-ontology/ |
 | Ontology indexing compute | palantir/docs/foundry/ontologies/compute-usage.md | https://www.palantir.com/docs/foundry/ontologies/compute-usage/ |
-| Indexing on a branch | not copied | https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/ |
+| Indexing on a branch | palantir/docs/foundry/ontologies/indexing-on-branch.md | https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/ |
 | Overview | palantir/docs/foundry/ontologies/ontologies-overview.md | https://www.palantir.com/docs/foundry/ontologies/ontologies-overview/ |
 |  | palantir/docs/foundry/ontologies/ontology-branches-legacy.md | https://www.palantir.com/docs/foundry/ontologies/ontology-branches-legacy/ |
 | Migrating between ontologies | palantir/docs/foundry/ontologies/ontology-migration.md | https://www.palantir.com/docs/foundry/ontologies/ontology-migration/ |
@@ -2717,27 +2717,27 @@ Hierarchical catalog of documentation pages and other official publications.
 | Unsupported types for OSDK | palantir/docs/foundry/ontology-sdk/unsupported-types.md | https://www.palantir.com/docs/foundry/ontology-sdk/unsupported-types/ |
 | Subscribe to Ontology changes via WebSocket | palantir/docs/foundry/ontology-sdk/websocket-subscriptions.md | https://www.palantir.com/docs/foundry/ontology-sdk/websocket-subscriptions/ |
 
-#### foundry/ontology-sdk-react-applications (0/17 copied)
+#### foundry/ontology-sdk-react-applications (17/17 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Architecture and configuration | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture/ |
-| Build an advanced to-do application with OSDK | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview/ |
-| Development environment | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/development/ |
-| OSDK React components | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react-components/ |
-| OSDK React | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/overview/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/troubleshooting/ |
-| UseAdmin hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-hook/ |
-| UseAdmin reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-tsx/ |
-| UseCodingTask hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook/ |
-| UseCodingTask reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx/ |
-| UseLearningTask hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook/ |
-| UseLearningTask reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx/ |
-| UseProjects hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-hook/ |
-| UseProjects reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-tsx/ |
-| UseTasks hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-hook/ |
-| UseTasks reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-tsx/ |
+| Architecture and configuration | palantir/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture/ |
+| Build an advanced to-do application with OSDK | palantir/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview/ |
+| Development environment | palantir/docs/foundry/ontology-sdk-react-applications/development.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/development/ |
+| OSDK React components | palantir/docs/foundry/ontology-sdk-react-applications/osdk-react-components.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react-components/ |
+| OSDK React | palantir/docs/foundry/ontology-sdk-react-applications/osdk-react.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react/ |
+| Overview | palantir/docs/foundry/ontology-sdk-react-applications/overview.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/overview/ |
+| Troubleshooting | palantir/docs/foundry/ontology-sdk-react-applications/troubleshooting.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/troubleshooting/ |
+| UseAdmin hook | palantir/docs/foundry/ontology-sdk-react-applications/useadmin-hook.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-hook/ |
+| UseAdmin reference | palantir/docs/foundry/ontology-sdk-react-applications/useadmin-tsx.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-tsx/ |
+| UseCodingTask hook | palantir/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook/ |
+| UseCodingTask reference | palantir/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx/ |
+| UseLearningTask hook | palantir/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook/ |
+| UseLearningTask reference | palantir/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx/ |
+| UseProjects hook | palantir/docs/foundry/ontology-sdk-react-applications/useprojects-hook.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-hook/ |
+| UseProjects reference | palantir/docs/foundry/ontology-sdk-react-applications/useprojects-tsx.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-tsx/ |
+| UseTasks hook | palantir/docs/foundry/ontology-sdk-react-applications/usetasks-hook.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-hook/ |
+| UseTasks reference | palantir/docs/foundry/ontology-sdk-react-applications/usetasks-tsx.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-tsx/ |
 
 #### foundry/optimizing-pipelines (0/21 copied)
 

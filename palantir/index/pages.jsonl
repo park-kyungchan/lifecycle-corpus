@@ -1352,33 +1352,33 @@
 {"url": "https://www.palantir.com/docs/foundry/foundry-devops/package-multiple-products/", "section": "foundry/foundry-devops", "title": "Package multiple products", "path": "palantir/docs/foundry/foundry-devops/package-multiple-products.md"}
 {"url": "https://www.palantir.com/docs/foundry/foundry-devops/product-groups/", "section": "foundry/foundry-devops", "title": "Overview", "path": "palantir/docs/foundry/foundry-devops/product-groups.md"}
 {"url": "https://www.palantir.com/docs/foundry/foundry-devops/supported-resources/", "section": "foundry/foundry-devops", "title": "Supported resources", "path": "palantir/docs/foundry/foundry-devops/supported-resources.md"}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/add-a-custom-property/", "section": "foundry/foundry-rules", "title": "Add a custom property", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/author-and-run-a-rule/", "section": "foundry/foundry-rules", "title": "Author and run a rule", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/common-issues/", "section": "foundry/foundry-rules", "title": "Troubleshooting reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-rule-actions/", "section": "foundry/foundry-rules", "title": "Configure rule Actions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-timeseries-foundry-rules/", "section": "foundry/foundry-rules", "title": "Configure time series for Foundry Rules", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-transforms-pipeline/", "section": "foundry/foundry-rules", "title": "Configure transforms pipeline", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-workflow/", "section": "foundry/foundry-rules", "title": "Configure workflow", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-workshop-app/", "section": "foundry/foundry-rules", "title": "Configure Workshop application", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/core-concepts/", "section": "foundry/foundry-rules", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/customization/", "section": "foundry/foundry-rules", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/customize-foundry-rules-pipeline/", "section": "foundry/foundry-rules", "title": "Customize Foundry Rules pipeline", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-foundry-rules/", "section": "foundry/foundry-rules", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules/", "section": "foundry/foundry-rules", "title": "Deploy time series Foundry Rules", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-workflow/", "section": "foundry/foundry-rules", "title": "Deploy workflow", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/enable-optional-features/", "section": "foundry/foundry-rules", "title": "Enable optional features", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/foundry-rules-workflow-configuration/", "section": "foundry/foundry-rules", "title": "Foundry Rules workflow configuration", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/", "section": "foundry/foundry-rules", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/marketplace/", "section": "foundry/foundry-rules", "title": "Add Foundry Rules to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/migrate-to-foundry-rules/", "section": "foundry/foundry-rules", "title": "Migrate to Foundry Rules", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/object-model/", "section": "foundry/foundry-rules", "title": "Object model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/overview/", "section": "foundry/foundry-rules", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/permitted-and-default-output-values/", "section": "foundry/foundry-rules", "title": "Permitted and default output values", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/rule-logic/", "section": "foundry/foundry-rules", "title": "Rule logic", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/rule-permissions/", "section": "foundry/foundry-rules", "title": "Permissions for editing rules", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/timeseries-concepts/", "section": "foundry/foundry-rules", "title": "Time series rules [Sunset]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/", "section": "foundry/foundry-rules", "title": "Upgrade to use rule Actions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/", "section": "foundry/foundry-rules", "title": "Workshop application", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/add-a-custom-property/", "section": "foundry/foundry-rules", "title": "Add a custom property", "path": "palantir/docs/foundry/foundry-rules/add-a-custom-property.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/author-and-run-a-rule/", "section": "foundry/foundry-rules", "title": "Author and run a rule", "path": "palantir/docs/foundry/foundry-rules/author-and-run-a-rule.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/common-issues/", "section": "foundry/foundry-rules", "title": "Troubleshooting reference", "path": "palantir/docs/foundry/foundry-rules/common-issues.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-rule-actions/", "section": "foundry/foundry-rules", "title": "Configure rule Actions", "path": "palantir/docs/foundry/foundry-rules/configure-rule-actions.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-timeseries-foundry-rules/", "section": "foundry/foundry-rules", "title": "Configure time series for Foundry Rules", "path": "palantir/docs/foundry/foundry-rules/configure-timeseries-foundry-rules.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-transforms-pipeline/", "section": "foundry/foundry-rules", "title": "Configure transforms pipeline", "path": "palantir/docs/foundry/foundry-rules/configure-transforms-pipeline.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-workflow/", "section": "foundry/foundry-rules", "title": "Configure workflow", "path": "palantir/docs/foundry/foundry-rules/configure-workflow.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/configure-workshop-app/", "section": "foundry/foundry-rules", "title": "Configure Workshop application", "path": "palantir/docs/foundry/foundry-rules/configure-workshop-app.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/core-concepts/", "section": "foundry/foundry-rules", "title": "Overview", "path": "palantir/docs/foundry/foundry-rules/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/customization/", "section": "foundry/foundry-rules", "title": "Overview", "path": "palantir/docs/foundry/foundry-rules/customization.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/customize-foundry-rules-pipeline/", "section": "foundry/foundry-rules", "title": "Customize Foundry Rules pipeline", "path": "palantir/docs/foundry/foundry-rules/customize-foundry-rules-pipeline.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-foundry-rules/", "section": "foundry/foundry-rules", "title": "Overview", "path": "palantir/docs/foundry/foundry-rules/deploy-foundry-rules.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules/", "section": "foundry/foundry-rules", "title": "Deploy time series Foundry Rules", "path": "palantir/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/deploy-workflow/", "section": "foundry/foundry-rules", "title": "Deploy workflow", "path": "palantir/docs/foundry/foundry-rules/deploy-workflow.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/enable-optional-features/", "section": "foundry/foundry-rules", "title": "Enable optional features", "path": "palantir/docs/foundry/foundry-rules/enable-optional-features.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/foundry-rules-workflow-configuration/", "section": "foundry/foundry-rules", "title": "Foundry Rules workflow configuration", "path": "palantir/docs/foundry/foundry-rules/foundry-rules-workflow-configuration.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/", "section": "foundry/foundry-rules", "title": "Overview", "path": "palantir/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/marketplace/", "section": "foundry/foundry-rules", "title": "Add Foundry Rules to a Marketplace product", "path": "palantir/docs/foundry/foundry-rules/marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/migrate-to-foundry-rules/", "section": "foundry/foundry-rules", "title": "Migrate to Foundry Rules", "path": "palantir/docs/foundry/foundry-rules/migrate-to-foundry-rules.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/object-model/", "section": "foundry/foundry-rules", "title": "Object model", "path": "palantir/docs/foundry/foundry-rules/object-model.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/overview/", "section": "foundry/foundry-rules", "title": "Overview", "path": "palantir/docs/foundry/foundry-rules/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/permitted-and-default-output-values/", "section": "foundry/foundry-rules", "title": "Permitted and default output values", "path": "palantir/docs/foundry/foundry-rules/permitted-and-default-output-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/rule-logic/", "section": "foundry/foundry-rules", "title": "Rule logic", "path": "palantir/docs/foundry/foundry-rules/rule-logic.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/rule-permissions/", "section": "foundry/foundry-rules", "title": "Permissions for editing rules", "path": "palantir/docs/foundry/foundry-rules/rule-permissions.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/timeseries-concepts/", "section": "foundry/foundry-rules", "title": "Time series rules [Sunset]", "path": "palantir/docs/foundry/foundry-rules/timeseries-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/", "section": "foundry/foundry-rules", "title": "Upgrade to use rule Actions", "path": "palantir/docs/foundry/foundry-rules/upgrade-to-use-rule-actions.md"}
+{"url": "https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/", "section": "foundry/foundry-rules", "title": "Workshop application", "path": "palantir/docs/foundry/foundry-rules/workshop-application.md"}
 {"url": "https://www.palantir.com/docs/foundry/foundryts/foundryts/", "section": "foundry/foundryts", "title": "FoundryTS", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/foundryts/functions-cumulative-aggregate/", "section": "foundry/foundryts", "title": "functions.cumulative_aggregate", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/foundryts/functions-derivative/", "section": "foundry/foundryts", "title": "functions.derivative", "path": null}
@@ -1472,7 +1472,7 @@
 {"url": "https://www.palantir.com/docs/foundry/functions/python-staged-writes/", "section": "foundry/functions", "title": "Staged writes", "path": "palantir/docs/foundry/functions/python-staged-writes.md"}
 {"url": "https://www.palantir.com/docs/foundry/functions/query-functions/", "section": "foundry/functions", "title": "Publish and call query functions through API gateway", "path": "palantir/docs/foundry/functions/query-functions.md"}
 {"url": "https://www.palantir.com/docs/foundry/functions/resource-imports-sidebar/", "section": "foundry/functions", "title": "Import resources into Code Repositories", "path": "palantir/docs/foundry/functions/resource-imports-sidebar.md"}
-{"url": "https://www.palantir.com/docs/foundry/functions/scoped-mode/", "section": "foundry/functions", "title": "Use scoped mode", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/functions/scoped-mode/", "section": "foundry/functions", "title": "Use scoped mode", "path": "palantir/docs/foundry/functions/scoped-mode.md"}
 {"url": "https://www.palantir.com/docs/foundry/functions/source-aliases/", "section": "foundry/functions", "title": "Source aliases", "path": "palantir/docs/foundry/functions/source-aliases.md"}
 {"url": "https://www.palantir.com/docs/foundry/functions/streaming-functions/", "section": "foundry/functions", "title": "Streaming functions", "path": "palantir/docs/foundry/functions/streaming-functions.md"}
 {"url": "https://www.palantir.com/docs/foundry/functions/types-reference/", "section": "foundry/functions", "title": "Types reference", "path": "palantir/docs/foundry/functions/types-reference.md"}
@@ -1554,14 +1554,14 @@
 {"url": "https://www.palantir.com/docs/foundry/global-branching/resource-protection-and-approval-policies/", "section": "foundry/global-branching", "title": "Resource protection and approval policies", "path": "palantir/docs/foundry/global-branching/resource-protection-and-approval-policies.md"}
 {"url": "https://www.palantir.com/docs/foundry/guides-and-workflows/b2b-b2c-collaboration/", "section": "foundry/guides-and-workflows", "title": "Manage B2B and B2C collaboration", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/guides-and-workflows/overview/", "section": "foundry/guides-and-workflows", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/builds-checks-faq/", "section": "foundry/health-checks", "title": "Builds and checks FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/check-evaluation/", "section": "foundry/health-checks", "title": "Check evaluation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/check-types/", "section": "foundry/health-checks", "title": "Types of checks", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/checks-reference/", "section": "foundry/health-checks", "title": "Checks reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/marketplace-data-health/", "section": "foundry/health-checks", "title": "Add health checks to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/notifications/", "section": "foundry/health-checks", "title": "Notifications and issues", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/overview/", "section": "foundry/health-checks", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/health-checks/watching-checks/", "section": "foundry/health-checks", "title": "Watching checks", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/builds-checks-faq/", "section": "foundry/health-checks", "title": "Builds and checks FAQ", "path": "palantir/docs/foundry/health-checks/builds-checks-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/check-evaluation/", "section": "foundry/health-checks", "title": "Check evaluation", "path": "palantir/docs/foundry/health-checks/check-evaluation.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/check-types/", "section": "foundry/health-checks", "title": "Types of checks", "path": "palantir/docs/foundry/health-checks/check-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/checks-reference/", "section": "foundry/health-checks", "title": "Checks reference", "path": "palantir/docs/foundry/health-checks/checks-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/marketplace-data-health/", "section": "foundry/health-checks", "title": "Add health checks to a Marketplace product", "path": "palantir/docs/foundry/health-checks/marketplace-data-health.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/notifications/", "section": "foundry/health-checks", "title": "Notifications and issues", "path": "palantir/docs/foundry/health-checks/notifications.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/overview/", "section": "foundry/health-checks", "title": "Overview", "path": "palantir/docs/foundry/health-checks/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/health-checks/watching-checks/", "section": "foundry/health-checks", "title": "Watching checks", "path": "palantir/docs/foundry/health-checks/watching-checks.md"}
 {"url": "https://www.palantir.com/docs/foundry/hyperauto/aip/", "section": "foundry/hyperauto", "title": "AIP features", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/hyperauto/architecture/", "section": "foundry/hyperauto", "title": "Architecture", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/hyperauto/configuration-options/", "section": "foundry/hyperauto", "title": "Configuration options", "path": null}
@@ -1699,23 +1699,23 @@
 {"url": "https://www.palantir.com/docs/foundry/maintaining-pipelines/recommended-health-checks/", "section": "foundry/maintaining-pipelines", "title": "Recommended health checks", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/maintaining-pipelines/stability-recommendations/", "section": "foundry/maintaining-pipelines", "title": "Stability recommendations", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/maintaining-pipelines/support-processes/", "section": "foundry/maintaining-pipelines", "title": "Recommended support processes", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/archive-model/", "section": "foundry/manage-models", "title": "Archive models in an objective", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/branching-direct-model-deployments/", "section": "foundry/manage-models", "title": "Branching direct model deployments", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/compute-usage/", "section": "foundry/manage-models", "title": "Live deployment compute usage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/configure-objective-metadata/", "section": "foundry/manage-models", "title": "Configure objective metadata", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/create-a-model-deployment/", "section": "foundry/manage-models", "title": "Create a direct model deployment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective/", "section": "foundry/manage-models", "title": "Create a modeling objective", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/live-deployment-reference/", "section": "foundry/manage-models", "title": "API: Query a live deployment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/live-faq/", "section": "foundry/manage-models", "title": "Modeling Objective live deployment FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/model-inference-history/", "section": "foundry/manage-models", "title": "Model inference history", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/modeling-objective-settings/", "section": "foundry/manage-models", "title": "Modeling objective settings", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/models-in-the-ontology/", "section": "foundry/manage-models", "title": "Models in the Ontology", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/release-model/", "section": "foundry/manage-models", "title": "Release a model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/review-model/", "section": "foundry/manage-models", "title": "Review a model submission", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/set-up-batch/", "section": "foundry/manage-models", "title": "Set up a batch deployment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/set-up-checks/", "section": "foundry/manage-models", "title": "Set up checks for all submissions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/set-up-live/", "section": "foundry/manage-models", "title": "Set up and use a Modeling Objective live deployment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/manage-models/submit-model/", "section": "foundry/manage-models", "title": "Submit a model to an objective", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/archive-model/", "section": "foundry/manage-models", "title": "Archive models in an objective", "path": "palantir/docs/foundry/manage-models/archive-model.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/branching-direct-model-deployments/", "section": "foundry/manage-models", "title": "Branching direct model deployments", "path": "palantir/docs/foundry/manage-models/branching-direct-model-deployments.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/compute-usage/", "section": "foundry/manage-models", "title": "Live deployment compute usage", "path": "palantir/docs/foundry/manage-models/compute-usage.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/configure-objective-metadata/", "section": "foundry/manage-models", "title": "Configure objective metadata", "path": "palantir/docs/foundry/manage-models/configure-objective-metadata.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/create-a-model-deployment/", "section": "foundry/manage-models", "title": "Create a direct model deployment", "path": "palantir/docs/foundry/manage-models/create-a-model-deployment.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective/", "section": "foundry/manage-models", "title": "Create a modeling objective", "path": "palantir/docs/foundry/manage-models/create-a-modeling-objective.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/live-deployment-reference/", "section": "foundry/manage-models", "title": "API: Query a live deployment", "path": "palantir/docs/foundry/manage-models/live-deployment-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/live-faq/", "section": "foundry/manage-models", "title": "Modeling Objective live deployment FAQ", "path": "palantir/docs/foundry/manage-models/live-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/model-inference-history/", "section": "foundry/manage-models", "title": "Model inference history", "path": "palantir/docs/foundry/manage-models/model-inference-history.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/modeling-objective-settings/", "section": "foundry/manage-models", "title": "Modeling objective settings", "path": "palantir/docs/foundry/manage-models/modeling-objective-settings.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/models-in-the-ontology/", "section": "foundry/manage-models", "title": "Models in the Ontology", "path": "palantir/docs/foundry/manage-models/models-in-the-ontology.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/release-model/", "section": "foundry/manage-models", "title": "Release a model", "path": "palantir/docs/foundry/manage-models/release-model.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/review-model/", "section": "foundry/manage-models", "title": "Review a model submission", "path": "palantir/docs/foundry/manage-models/review-model.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/set-up-batch/", "section": "foundry/manage-models", "title": "Set up a batch deployment", "path": "palantir/docs/foundry/manage-models/set-up-batch.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/set-up-checks/", "section": "foundry/manage-models", "title": "Set up checks for all submissions", "path": "palantir/docs/foundry/manage-models/set-up-checks.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/set-up-live/", "section": "foundry/manage-models", "title": "Set up and use a Modeling Objective live deployment", "path": "palantir/docs/foundry/manage-models/set-up-live.md"}
+{"url": "https://www.palantir.com/docs/foundry/manage-models/submit-model/", "section": "foundry/manage-models", "title": "Submit a model to an objective", "path": "palantir/docs/foundry/manage-models/submit-model.md"}
 {"url": "https://www.palantir.com/docs/foundry/map/actions/", "section": "foundry/map", "title": "Actions", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/map/add-to-map/", "section": "foundry/map", "title": "Add data to a map", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/map/annotations/", "section": "foundry/map", "title": "Annotations", "path": null}
@@ -1756,13 +1756,13 @@
 {"url": "https://www.palantir.com/docs/foundry/map/visualize-timeline/", "section": "foundry/map", "title": "Timeline events", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/map/visualize-tracks/", "section": "foundry/map", "title": "Tracks (moving objects)", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/map/widget/", "section": "foundry/map", "title": "Embed a Map template in a Workshop module", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/browse-products/", "section": "foundry/marketplace", "title": "Browse products", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/foundry-products/", "section": "foundry/marketplace", "title": "Foundry products", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/getting-started/", "section": "foundry/marketplace", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/install-product/", "section": "foundry/marketplace", "title": "Install a product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/installations/", "section": "foundry/marketplace", "title": "Installations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/overview/", "section": "foundry/marketplace", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/marketplace/upgrades/", "section": "foundry/marketplace", "title": "Upgrades", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/browse-products/", "section": "foundry/marketplace", "title": "Browse products", "path": "palantir/docs/foundry/marketplace/browse-products.md"}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/foundry-products/", "section": "foundry/marketplace", "title": "Foundry products", "path": "palantir/docs/foundry/marketplace/foundry-products.md"}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/getting-started/", "section": "foundry/marketplace", "title": "Getting started", "path": "palantir/docs/foundry/marketplace/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/install-product/", "section": "foundry/marketplace", "title": "Install a product", "path": "palantir/docs/foundry/marketplace/install-product.md"}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/installations/", "section": "foundry/marketplace", "title": "Installations", "path": "palantir/docs/foundry/marketplace/installations.md"}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/overview/", "section": "foundry/marketplace", "title": "Overview", "path": "palantir/docs/foundry/marketplace/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/marketplace/upgrades/", "section": "foundry/marketplace", "title": "Upgrades", "path": "palantir/docs/foundry/marketplace/upgrades.md"}
 {"url": "https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-audio-transcription/", "section": "foundry/media-sets-advanced-formats", "title": "Transcribe an audio media set", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-dicom-media-set/", "section": "foundry/media-sets-advanced-formats", "title": "Add a DICOM media set", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/media-sets-advanced-formats/configure-granular-policies-media/", "section": "foundry/media-sets-advanced-formats", "title": "Configure granular policies for media items", "path": null}
@@ -1779,9 +1779,9 @@
 {"url": "https://www.palantir.com/docs/foundry/media-sets-advanced-formats/use-media-in-osdk/", "section": "foundry/media-sets-advanced-formats", "title": "Use media in OSDK applications", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/media-sets-advanced-formats/virtual-media-sets/", "section": "foundry/media-sets-advanced-formats", "title": "Virtual media sets", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/microsoft-excel/transforms-excel-parser/", "section": "foundry/microsoft-excel", "title": "Transforms Excel Parser", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/migrate-models/how-to/", "section": "foundry/migrate-models", "title": "Migration instructions: foundry_ml [planned deprecation] to palantir_models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/", "section": "foundry/migrate-models", "title": "Palantir models migration FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/migrate-models/overview/", "section": "foundry/migrate-models", "title": "Migrate to foundry_ml [planned deprecation] to palantir_models", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/migrate-models/how-to/", "section": "foundry/migrate-models", "title": "Migration instructions: foundry_ml [planned deprecation] to palantir_models", "path": "palantir/docs/foundry/migrate-models/how-to.md"}
+{"url": "https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/", "section": "foundry/migrate-models", "title": "Palantir models migration FAQ", "path": "palantir/docs/foundry/migrate-models/migration-reference-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/migrate-models/overview/", "section": "foundry/migrate-models", "title": "Migrate to foundry_ml [planned deprecation] to palantir_models", "path": "palantir/docs/foundry/migrate-models/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-catalog/model-deprecation/", "section": "foundry/model-catalog", "title": "Model deprecation", "path": "palantir/docs/foundry/model-catalog/model-deprecation.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-catalog/overview/", "section": "foundry/model-catalog", "title": "Overview", "path": "palantir/docs/foundry/model-catalog/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-integration/evaluations/", "section": "foundry/model-integration", "title": "Evaluations", "path": "palantir/docs/foundry/model-integration/evaluations.md"}
@@ -1815,13 +1815,13 @@
 {"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-regression/", "section": "foundry/model-studio", "title": "Regression", "path": "palantir/docs/foundry/model-studio/trainers-regression.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/", "section": "foundry/model-studio", "title": "Time series forecasting", "path": "palantir/docs/foundry/model-studio/trainers-timeseries-forecasting.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/troubleshooting/", "section": "foundry/model-studio", "title": "Troubleshooting", "path": "palantir/docs/foundry/model-studio/troubleshooting.md"}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/alert-debug-page/", "section": "foundry/monitoring-views", "title": "Alert debug page", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/check-groups/", "section": "foundry/monitoring-views", "title": "Check groups [Sunset]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/core-concepts/", "section": "foundry/monitoring-views", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/external-systems/", "section": "foundry/monitoring-views", "title": "Sending alerts to external systems", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/monitoring-faq/", "section": "foundry/monitoring-views", "title": "Monitoring FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/overview/", "section": "foundry/monitoring-views", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/monitoring-views/rules-reference/", "section": "foundry/monitoring-views", "title": "Monitoring rules reference", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/alert-debug-page/", "section": "foundry/monitoring-views", "title": "Alert debug page", "path": "palantir/docs/foundry/monitoring-views/alert-debug-page.md"}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/check-groups/", "section": "foundry/monitoring-views", "title": "Check groups [Sunset]", "path": "palantir/docs/foundry/monitoring-views/check-groups.md"}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/core-concepts/", "section": "foundry/monitoring-views", "title": "Core concepts", "path": "palantir/docs/foundry/monitoring-views/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/external-systems/", "section": "foundry/monitoring-views", "title": "Sending alerts to external systems", "path": "palantir/docs/foundry/monitoring-views/external-systems.md"}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/monitoring-faq/", "section": "foundry/monitoring-views", "title": "Monitoring FAQ", "path": "palantir/docs/foundry/monitoring-views/monitoring-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/overview/", "section": "foundry/monitoring-views", "title": "Overview", "path": "palantir/docs/foundry/monitoring-views/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/monitoring-views/rules-reference/", "section": "foundry/monitoring-views", "title": "Monitoring rules reference", "path": "palantir/docs/foundry/monitoring-views/rules-reference.md"}
 {"url": "https://www.palantir.com/docs/foundry/notepad/aip-features/", "section": "foundry/notepad", "title": "AIP features", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/notepad/custom-functions/", "section": "foundry/notepad", "title": "Custom functions", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/notepad/document-outline/", "section": "foundry/notepad", "title": "Document outline", "path": null}
@@ -1948,17 +1948,17 @@
 {"url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-overview/", "section": "foundry/object-link-types", "title": "Overview", "path": "palantir/docs/foundry/object-link-types/value-types-overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-permissions/", "section": "foundry/object-link-types", "title": "Value type permissions", "path": "palantir/docs/foundry/object-link-types/value-types-permissions.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-versions/", "section": "foundry/object-link-types", "title": "Value type versions", "path": "palantir/docs/foundry/object-link-types/value-types-versions.md"}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/actions/", "section": "foundry/object-monitors", "title": "Actions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/activity/", "section": "foundry/object-monitors", "title": "Activity", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/condition/", "section": "foundry/object-monitors", "title": "Conditions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/create_new_object_monitor/", "section": "foundry/object-monitors", "title": "Create a new object monitor", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/errors/", "section": "foundry/object-monitors", "title": "Error reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/evaluation/", "section": "foundry/object-monitors", "title": "Evaluation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/input/", "section": "foundry/object-monitors", "title": "Inputs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/limits/", "section": "foundry/object-monitors", "title": "Monitoring limits", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/monitor/", "section": "foundry/object-monitors", "title": "Monitors", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/notifications/", "section": "foundry/object-monitors", "title": "Notifications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-monitors/overview/", "section": "foundry/object-monitors", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/actions/", "section": "foundry/object-monitors", "title": "Actions", "path": "palantir/docs/foundry/object-monitors/actions.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/activity/", "section": "foundry/object-monitors", "title": "Activity", "path": "palantir/docs/foundry/object-monitors/activity.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/condition/", "section": "foundry/object-monitors", "title": "Conditions", "path": "palantir/docs/foundry/object-monitors/condition.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/create_new_object_monitor/", "section": "foundry/object-monitors", "title": "Create a new object monitor", "path": "palantir/docs/foundry/object-monitors/create_new_object_monitor.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/errors/", "section": "foundry/object-monitors", "title": "Error reference", "path": "palantir/docs/foundry/object-monitors/errors.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/evaluation/", "section": "foundry/object-monitors", "title": "Evaluation", "path": "palantir/docs/foundry/object-monitors/evaluation.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/input/", "section": "foundry/object-monitors", "title": "Inputs", "path": "palantir/docs/foundry/object-monitors/input.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/limits/", "section": "foundry/object-monitors", "title": "Monitoring limits", "path": "palantir/docs/foundry/object-monitors/limits.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/monitor/", "section": "foundry/object-monitors", "title": "Monitors", "path": "palantir/docs/foundry/object-monitors/monitor.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/notifications/", "section": "foundry/object-monitors", "title": "Notifications", "path": "palantir/docs/foundry/object-monitors/notifications.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-monitors/overview/", "section": "foundry/object-monitors", "title": "Overview", "path": "palantir/docs/foundry/object-monitors/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-permissioning/configuring-rv-access-controls/", "section": "foundry/object-permissioning", "title": "Configuring restricted-view-backed object types", "path": "palantir/docs/foundry/object-permissioning/configuring-rv-access-controls.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-permissioning/managing-object-security/", "section": "foundry/object-permissioning", "title": "Managing object security", "path": "palantir/docs/foundry/object-permissioning/managing-object-security.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-permissioning/multi-datasource-objects/", "section": "foundry/object-permissioning", "title": "Multi-datasource object types (MDOs)", "path": "palantir/docs/foundry/object-permissioning/multi-datasource-objects.md"}
@@ -1966,33 +1966,33 @@
 {"url": "https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions-legacy/", "section": "foundry/object-permissioning", "title": "Legacy ontology permissions", "path": "palantir/docs/foundry/object-permissioning/ontology-permissions-legacy.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions/", "section": "foundry/object-permissioning", "title": "Ontology permissions", "path": "palantir/docs/foundry/object-permissioning/ontology-permissions.md"}
 {"url": "https://www.palantir.com/docs/foundry/object-permissioning/overview/", "section": "foundry/object-permissioning", "title": "Overview", "path": "palantir/docs/foundry/object-permissioning/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/object-views/branching-object-views/", "section": "foundry/object-views", "title": "Branching object views", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/comment-on-objects/", "section": "foundry/object-views", "title": "Comment on objects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-app-sidebar/", "section": "foundry/object-views", "title": "Configure the applications sidebar", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-legacy-object-views/", "section": "foundry/object-views", "title": "Configure legacy Object Views", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-object-views/", "section": "foundry/object-views", "title": "Configure full Object Views", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-overview/", "section": "foundry/object-views", "title": "Configured Object View overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-panel-views/", "section": "foundry/object-views", "title": "Configure panel Object Views", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-profiles/", "section": "foundry/object-views", "title": "Configure profiles", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/config-tabs/", "section": "foundry/object-views", "title": "Configure tabs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/generate-urls/", "section": "foundry/object-views", "title": "Generate Object View URLs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/manage-versions/", "section": "foundry/object-views", "title": "Manage configured Object View versions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/marketplace-object-views/", "section": "foundry/object-views", "title": "Add Object Views to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/overview/", "section": "foundry/object-views", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/standard-object-views/", "section": "foundry/object-views", "title": "Standard Object Views", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/use-full-views-in-platform/", "section": "foundry/object-views", "title": "Use full Object Views in the platform", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/use-panel-views-in-platform/", "section": "foundry/object-views", "title": "Use panel Object Views in the platform", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-apps-files/", "section": "foundry/object-views", "title": "Apps and Files", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-filtering/", "section": "foundry/object-views", "title": "Filtering", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-layout/", "section": "foundry/object-views", "title": "Layout", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/", "section": "foundry/object-views", "title": "Properties and Links", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-visualization/", "section": "foundry/object-views", "title": "Visualization", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/object-views/branching-object-views/", "section": "foundry/object-views", "title": "Branching object views", "path": "palantir/docs/foundry/object-views/branching-object-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/comment-on-objects/", "section": "foundry/object-views", "title": "Comment on objects", "path": "palantir/docs/foundry/object-views/comment-on-objects.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-app-sidebar/", "section": "foundry/object-views", "title": "Configure the applications sidebar", "path": "palantir/docs/foundry/object-views/config-app-sidebar.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-legacy-object-views/", "section": "foundry/object-views", "title": "Configure legacy Object Views", "path": "palantir/docs/foundry/object-views/config-legacy-object-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-object-views/", "section": "foundry/object-views", "title": "Configure full Object Views", "path": "palantir/docs/foundry/object-views/config-object-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-overview/", "section": "foundry/object-views", "title": "Configured Object View overview", "path": "palantir/docs/foundry/object-views/config-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-panel-views/", "section": "foundry/object-views", "title": "Configure panel Object Views", "path": "palantir/docs/foundry/object-views/config-panel-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-profiles/", "section": "foundry/object-views", "title": "Configure profiles", "path": "palantir/docs/foundry/object-views/config-profiles.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/config-tabs/", "section": "foundry/object-views", "title": "Configure tabs", "path": "palantir/docs/foundry/object-views/config-tabs.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/generate-urls/", "section": "foundry/object-views", "title": "Generate Object View URLs", "path": "palantir/docs/foundry/object-views/generate-urls.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/manage-versions/", "section": "foundry/object-views", "title": "Manage configured Object View versions", "path": "palantir/docs/foundry/object-views/manage-versions.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/marketplace-object-views/", "section": "foundry/object-views", "title": "Add Object Views to a Marketplace product", "path": "palantir/docs/foundry/object-views/marketplace-object-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/overview/", "section": "foundry/object-views", "title": "Overview", "path": "palantir/docs/foundry/object-views/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/standard-object-views/", "section": "foundry/object-views", "title": "Standard Object Views", "path": "palantir/docs/foundry/object-views/standard-object-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/use-full-views-in-platform/", "section": "foundry/object-views", "title": "Use full Object Views in the platform", "path": "palantir/docs/foundry/object-views/use-full-views-in-platform.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/use-panel-views-in-platform/", "section": "foundry/object-views", "title": "Use panel Object Views in the platform", "path": "palantir/docs/foundry/object-views/use-panel-views-in-platform.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-apps-files/", "section": "foundry/object-views", "title": "Apps and Files", "path": "palantir/docs/foundry/object-views/widgets-apps-files.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-filtering/", "section": "foundry/object-views", "title": "Filtering", "path": "palantir/docs/foundry/object-views/widgets-filtering.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-layout/", "section": "foundry/object-views", "title": "Layout", "path": "palantir/docs/foundry/object-views/widgets-layout.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/", "section": "foundry/object-views", "title": "Properties and Links", "path": "palantir/docs/foundry/object-views/widgets-properties-links.md"}
+{"url": "https://www.palantir.com/docs/foundry/object-views/widgets-visualization/", "section": "foundry/object-views", "title": "Visualization", "path": "palantir/docs/foundry/object-views/widgets-visualization.md"}
 {"url": "https://www.palantir.com/docs/foundry/observability/dashboards/", "section": "foundry/observability", "title": "Dashboards", "path": "palantir/docs/foundry/observability/dashboards.md"}
 {"url": "https://www.palantir.com/docs/foundry/observability/data-health/", "section": "foundry/observability", "title": "Data Health", "path": "palantir/docs/foundry/observability/data-health.md"}
 {"url": "https://www.palantir.com/docs/foundry/observability/overview/", "section": "foundry/observability", "title": "Overview", "path": "palantir/docs/foundry/observability/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/branching-ontology/", "section": "foundry/ontologies", "title": "Overview", "path": "palantir/docs/foundry/ontologies/branching-ontology.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/compute-usage/", "section": "foundry/ontologies", "title": "Ontology indexing compute", "path": "palantir/docs/foundry/ontologies/compute-usage.md"}
-{"url": "https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/", "section": "foundry/ontologies", "title": "Indexing on a branch", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/", "section": "foundry/ontologies", "title": "Indexing on a branch", "path": "palantir/docs/foundry/ontologies/indexing-on-branch.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/ontologies-overview/", "section": "foundry/ontologies", "title": "Overview", "path": "palantir/docs/foundry/ontologies/ontologies-overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/ontology-branches-legacy/", "section": "foundry/ontologies", "title": "", "path": "palantir/docs/foundry/ontologies/ontology-branches-legacy.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/ontology-migration/", "section": "foundry/ontologies", "title": "Migrating between ontologies", "path": "palantir/docs/foundry/ontologies/ontology-migration.md"}
@@ -2017,23 +2017,23 @@
 {"url": "https://www.palantir.com/docs/foundry/ontology-mcp/mcp-tools-and-agent-configuration/", "section": "foundry/ontology-mcp", "title": "MCP tools and agent configuration", "path": "palantir/docs/foundry/ontology-mcp/mcp-tools-and-agent-configuration.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontology-mcp/overview/", "section": "foundry/ontology-mcp", "title": "Overview", "path": "palantir/docs/foundry/ontology-mcp/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontology-mcp/sample-architecture/", "section": "foundry/ontology-mcp", "title": "Sample architecture", "path": "palantir/docs/foundry/ontology-mcp/sample-architecture.md"}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture/", "section": "foundry/ontology-sdk-react-applications", "title": "Architecture and configuration", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview/", "section": "foundry/ontology-sdk-react-applications", "title": "Build an advanced to-do application with OSDK", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/development/", "section": "foundry/ontology-sdk-react-applications", "title": "Development environment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react-components/", "section": "foundry/ontology-sdk-react-applications", "title": "OSDK React components", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react/", "section": "foundry/ontology-sdk-react-applications", "title": "OSDK React", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/overview/", "section": "foundry/ontology-sdk-react-applications", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/troubleshooting/", "section": "foundry/ontology-sdk-react-applications", "title": "Troubleshooting", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseAdmin hook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseAdmin reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseCodingTask hook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseCodingTask reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseLearningTask hook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseLearningTask reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseProjects hook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseProjects reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseTasks hook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseTasks reference", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture/", "section": "foundry/ontology-sdk-react-applications", "title": "Architecture and configuration", "path": "palantir/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview/", "section": "foundry/ontology-sdk-react-applications", "title": "Build an advanced to-do application with OSDK", "path": "palantir/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/development/", "section": "foundry/ontology-sdk-react-applications", "title": "Development environment", "path": "palantir/docs/foundry/ontology-sdk-react-applications/development.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react-components/", "section": "foundry/ontology-sdk-react-applications", "title": "OSDK React components", "path": "palantir/docs/foundry/ontology-sdk-react-applications/osdk-react-components.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react/", "section": "foundry/ontology-sdk-react-applications", "title": "OSDK React", "path": "palantir/docs/foundry/ontology-sdk-react-applications/osdk-react.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/overview/", "section": "foundry/ontology-sdk-react-applications", "title": "Overview", "path": "palantir/docs/foundry/ontology-sdk-react-applications/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/troubleshooting/", "section": "foundry/ontology-sdk-react-applications", "title": "Troubleshooting", "path": "palantir/docs/foundry/ontology-sdk-react-applications/troubleshooting.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseAdmin hook", "path": "palantir/docs/foundry/ontology-sdk-react-applications/useadmin-hook.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseAdmin reference", "path": "palantir/docs/foundry/ontology-sdk-react-applications/useadmin-tsx.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseCodingTask hook", "path": "palantir/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseCodingTask reference", "path": "palantir/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseLearningTask hook", "path": "palantir/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseLearningTask reference", "path": "palantir/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseProjects hook", "path": "palantir/docs/foundry/ontology-sdk-react-applications/useprojects-hook.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseProjects reference", "path": "palantir/docs/foundry/ontology-sdk-react-applications/useprojects-tsx.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-hook/", "section": "foundry/ontology-sdk-react-applications", "title": "UseTasks hook", "path": "palantir/docs/foundry/ontology-sdk-react-applications/usetasks-hook.md"}
+{"url": "https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-tsx/", "section": "foundry/ontology-sdk-react-applications", "title": "UseTasks reference", "path": "palantir/docs/foundry/ontology-sdk-react-applications/usetasks-tsx.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontology-sdk/add-osdk-to-bootstrapped-repository/", "section": "foundry/ontology-sdk", "title": "Add an OSDK to a bootstrapped repository", "path": "palantir/docs/foundry/ontology-sdk/add-osdk-to-bootstrapped-repository.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontology-sdk/generate-osdk-for-other-languages/", "section": "foundry/ontology-sdk", "title": "Generate OSDK for other languages", "path": "palantir/docs/foundry/ontology-sdk/generate-osdk-for-other-languages.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontology-sdk/java-osdk/", "section": "foundry/ontology-sdk", "title": "Java OSDK", "path": "palantir/docs/foundry/ontology-sdk/java-osdk.md"}
