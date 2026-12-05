@@ -51,6 +51,10 @@ def discover(ctx):
             except (OSError, ValueError):
                 continue
             vid = j.get("id") or info.name[:-len(".info.json")]
+            if j.get("_type", "video") != "video" or not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
+                continue  # a channel's or playlist's info.json, not a video
+            if j.get("was_live") is True or j.get("live_status") in ("is_live", "was_live", "post_live", "is_upcoming"):
+                continue  # livestreams are out of scope (youtube_build.is_live)
             date = j.get("upload_date") or ""
             items.append({"url": WATCH + vid, "kind": j.get("channel") or j.get("uploader") or "unknown",
                           "title": j.get("title"), "date": f"{date[:4]}-{date[4:6]}-{date[6:8]}" if len(date) == 8 else None,
@@ -67,6 +71,9 @@ def known(ctx):
             vid = (common.front_matter(f.read_bytes()).get("video_id") or (m.group(1) if m else None))
             if vid:
                 out[WATCH + vid] = {"path": str(f.relative_to(ctx.repo)), "kind": f.parent.name, "title": None}
+        for index in sorted(root.glob("*/INDEX.md")):  # kept videos without English captions have a row, no file
+            for vid in re.findall(r"no English captions \(([A-Za-z0-9_-]{11})\)", index.read_text(encoding="utf-8")):
+                out.setdefault(WATCH + vid, {"path": str(index.relative_to(ctx.repo)), "kind": index.parent.name, "title": None})
     return out
 
 
