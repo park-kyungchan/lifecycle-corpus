@@ -1,12 +1,33 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Language: data (`language-data`) (part 2 of 2)
 
 How the Ontology names what exists: object types, their properties, the link types between them and the interfaces that several object types share.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 Part 2 of 2, listed in palantir/maps/cells/language-data.md; previous palantir/maps/cells/language-data-01.md.
+
+## `language-data.property-display`: How are a property's values formatted and rendered in applications, and which rule wins when several apply?
+
+- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:9-9 · docs copy, copied 2026-11-28
+- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:66-72 · docs copy, copied 2026-11-28 · § Copy rules
+- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:78-78 · docs copy, copied 2026-11-28 · § Will this work with existing type classes?
+- decides: palantir/docs/foundry/object-link-types/conditional-formatting.md:82-82 · docs copy, copied 2026-11-28 · § Will this work with editable properties in Object Views?
+- decides: palantir/docs/foundry/object-link-types/metadata-typeclasses.md:11-17 · docs copy, copied 2026-11-28 · § Type classes
+- decides: palantir/docs/foundry/object-link-types/value-formatting.md:11-11 · docs copy, copied 2026-11-28 · § Add value formatting
+- decides: palantir/docs/foundry/object-link-types/value-formatting.md:68-68 · docs copy, copied 2026-11-28 · § Date and time formatting options
+- decides: palantir/docs/foundry/object-link-types/value-formatting.md:84-88 · docs copy, copied 2026-11-28 · § Will this work with existing type classes?
+- also: palantir/docs/foundry/object-link-types/create-shared-property.md:35-35 · docs copy, copied 2026-11-28 · § Create a shared property
+- also: palantir/docs/foundry/object-link-types/value-formatting.md:78-78 · docs copy, copied 2026-11-28 · § User ID formatting
+
+## `language-data.regex-search`: What must a string property enable for regular-expression search, and how does such a pattern match the property's value?
+
+- decides: palantir/docs/foundry/ontology/search-syntax.md:17-17 · docs copy, copied 2026-12-05 · § Regular expression
+- decides: palantir/docs/foundry/ontology/search-syntax.md:18-18 · docs copy, copied 2026-12-05 · § Regular expression
+- decides: palantir/docs/foundry/ontology/search-syntax.md:19-19 · docs copy, copied 2026-12-05 · § Regular expression
+- also: palantir/docs/foundry/ontology/search-syntax.md:39-40 · docs copy, copied 2026-12-05 · § Supported operators
 
 ## `language-data.render-hints`: Which render hints should a property have, and how do they change its indexing, search and sort?
 
@@ -143,3 +164,9 @@ Part 2 of 2, listed in palantir/maps/cells/language-data.md; previous palantir/m
 - also: palantir/docs/foundry/object-link-types/create-value-type.md:11-16 · docs copy, copied 2026-11-28 · § Create a value type
 - also: palantir/docs/foundry/object-link-types/create-value-type.md:20-23 · docs copy, copied 2026-11-28 · § Create a value type
 - also: palantir/docs/foundry/object-link-types/value-types-overview.md:15-17 · docs copy, copied 2026-11-28 · § Value types
+
+## Conflict `language-data.interface-implementing-object-type-limits`: How many object types may implement a searchable and a non-searchable interface.
+
+- searchable: 90; non-searchable: 5,000 · palantir/docs/foundry/interfaces/interface-metadata.md:19-19 · undated · docs copy, copied 2026-11-28
+- searchable: 75 (raised from 50); non-searchable: 1,000 · palantir/docs/foundry/release-notes/2026.md:4470-4474 · 2026-09-17 · docs copy, copied 2026-12-05
+- current: searchable 90, non-searchable 5,000. Why: The metadata page copy (copied 2026-11-28) is later than the 2026-09-17 release note and both limits only ever rose; no release note announces the rise to 90/5,000, so this is an inference.

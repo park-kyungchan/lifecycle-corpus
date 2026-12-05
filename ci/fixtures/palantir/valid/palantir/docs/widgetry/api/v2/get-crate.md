@@ -7,11 +7,4 @@ title: "Get Crate"
 
 Gets one crate by its key.
 
-## Content as served (endpoint)
-
-```json
-{
-  "type": "endpoint",
-  "path": "/api/v2/crates/{crate}"
-}
-```
+Content as served (endpoint), as JSON: palantir/raw/api-json/docs/widgetry/api/v2/get-crate.json

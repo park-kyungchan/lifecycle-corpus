@@ -1,10 +1,11 @@
-Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl and palantir/index/routes.jsonl; do not edit it by hand.
+Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/concepts.json, palantir/index/decisions.jsonl, palantir/index/routes.jsonl and palantir/index/conflicts.jsonl; do not edit it by hand.
 
 # Toolchain: data (`toolchain-data`)
 
 How a developer reaches the objects from code: the Ontology SDK generated from the schema, and the Ontology kept as code in a repository.
 
-Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`.
+Each decision: its routes as `role: path:a-b · class · § the heading the lines are under`. decides: the docs passage that decides it; also: a passage that adds to it; said: what a talk said (a talk, never documentation), the latest first. Read only those lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that conflict: every value with its lines, date and class,
+  which value is current and why; the conflicts of this cell close the map.
 
 ## `toolchain-data.application-limit`: How many data resources may one application of the SDK reach?
 
@@ -172,3 +173,16 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: palantir/docs/foundry/object-link-types/enable-gotham-integration.md:30-34 · docs copy, copied 2026-11-28 · § Use type mapping to create a unified representation of your ontology
 - decides: palantir/docs/foundry/object-link-types/enable-gotham-integration.md:66-73 · docs copy, copied 2026-11-28 · § Configure an object type's parent category and Gotham property types
 - decides: palantir/docs/foundry/object-link-types/enable-gotham-integration.md:95-97 · docs copy, copied 2026-11-28 · § Configure an object type's parent category and Gotham property types
+
+## Conflict `toolchain-data.hyperauto-sync-creation-release-stage`: The release stage of sync creation for HyperAuto (V2) pipelines.
+
+- beta; contact Palantir Support to request access · palantir/docs/foundry/hyperauto/configuration-options.md:63-66 · undated · docs copy, copied 2026-12-05
+- automatic sync creation for HyperAuto V2 pipelines is generally available · palantir/docs/foundry/announcements/2023-12.md:89-93 · 2023-12-12 · docs copy, copied 2026-12-05
+- current: unclear. Why: The 2023 GA covers automatic sync creation when configuring a pipeline, while the current page puts a beta callout after sync creation from the Input configuration page; the copies do not say whether the feature was re-scoped or the callout is stale.
+
+## Conflict `toolchain-data.osdk-interface-language-support`: Which Ontology SDK languages support interfaces.
+
+- TypeScript only; Java and Python support in development · palantir/docs/foundry/interfaces/interface-overview.md:54-58 · undated · docs copy
+- Python OSDK (v2.0.0) interface code examples available: load, page, order, filter interfaces, convert to object types · palantir/docs/foundry/release-notes/2025.md:23-27 · 2025-12-22 · docs copy, copied 2026-12-05
+- Java OSDK reads interface object sets (Interface fetchStream with includeAllBaseObjectProperties) · palantir/docs/foundry/ontology-sdk/java-osdk.md:122-126 · undated · docs copy, copied 2026-11-28
+- current: TypeScript, Python and Java OSDKs support interfaces. Why: The dated 2025-12-22 release note documents working Python interface operations and the Java OSDK page documents an interface method, so the interface overview sentence is stale.

@@ -113,8 +113,61 @@ class Base(unittest.TestCase):
     def decisions(self):
         return self.rows(cp.DECISIONS)
 
-    def seal(self):
-        """The renderings and the manifest's checksums made anew from the tree as it is."""
+    def rebasis(self):
+        """Every basis made anew from the copies as they are: a decision's names the copies of its routes of
+        role decides, a route of role decides its copy, a conflict the copies of its values, an alias its
+        copy, each beside the paths it named before (a judgement confirmed again)."""
+        def sha(path):
+            f = self.path(path)
+            return hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else "0" * 64
+
+        def fresh(obj, paths):
+            old = obj.get("basis") if isinstance(obj.get("basis"), list) else []
+            keep = {b["path"] for b in old if isinstance(b, dict) and isinstance(b.get("path"), str)}
+            obj["basis"] = [{"path": p, "sha256": sha(p)} for p in sorted(keep | set(paths))]
+
+        def rows(rel):
+            out = []
+            for line in self.read(rel).splitlines():
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    out.append(line)
+            return out
+
+        def put(rel, rows):
+            self.write(rel, "".join((r if isinstance(r, str) else json.dumps(r, ensure_ascii=False)) + "\n"
+                                    for r in rows))
+
+        rests = {}
+        if self.path(cp.ROUTES).is_file():
+            routes = rows(cp.ROUTES)
+            for r in routes:
+                if isinstance(r, dict) and r.get("role") == "decides" and isinstance(r.get("path"), str):
+                    fresh(r, [r["path"]])
+                    rests.setdefault(r.get("decision"), set()).add(r["path"])
+            put(cp.ROUTES, routes)
+        if self.path(cp.DECISIONS).is_file():
+            decisions = rows(cp.DECISIONS)
+            for d in decisions:
+                if isinstance(d, dict) and ("basis" in d or d.get("id") in rests):
+                    fresh(d, rests.get(d.get("id"), ()))
+            put(cp.DECISIONS, decisions)
+        for rel in (cp.CONFLICTS, cp.ALIASES):
+            if self.path(rel).is_file():
+                records = rows(rel)
+                for c in records:
+                    if isinstance(c, dict) and "basis" in c:
+                        paths = [c["path"]] if rel == cp.ALIASES else [
+                            v["path"] for v in c.get("values") or [] if isinstance(v, dict) and "path" in v]
+                        fresh(c, [p for p in paths if isinstance(p, str)])
+                put(rel, records)
+
+    def seal(self, basis=True):
+        """The renderings and the manifest's checksums made anew from the tree as it is, and, unless
+        basis is false, every basis (rebasis)."""
+        if basis:
+            self.rebasis()
         s = cp.check(self.root, rendering=True)
         texts = cp.render(s)
         for rel, text in texts.items():
@@ -142,6 +195,14 @@ class Base(unittest.TestCase):
                            cwd=self.root, capture_output=True, text=True)
         return r.returncode, r.stdout, r.stderr
 
+    def tool(self, name, *args):
+        """Run tools/<name> of this repository in the scratch tree."""
+        (self.root / "tools").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "tools" / name, self.root / "tools" / name)
+        r = subprocess.run([sys.executable, "-I", "-B", f"tools/{name}", *args], cwd=self.root,
+                           capture_output=True, text=True)
+        return r.returncode, r.stdout
+
     def codes(self, *args):
         code, out, err = self.run_program(*args)
         lines = out.strip().splitlines()
@@ -154,9 +215,9 @@ class Base(unittest.TestCase):
         self.assertEqual(code, 1 if refusals else 0, out)
         return {line.split("@", 1)[0] for line in refusals}, refusals
 
-    def refused(self, code, seal=True):
+    def refused(self, code, seal=True, basis=True):
         if seal:
-            self.seal()
+            self.seal(basis)
         got, lines = self.codes()
         self.assertEqual(got, {code}, "\n".join(lines))
         return lines
@@ -167,7 +228,7 @@ class Passing(Base):
         got, _ = self.codes()
         self.assertEqual(got, set())
         _, out, _ = self.run_program()
-        self.assertEqual(out.strip().splitlines()[-1], "palantir: 51 files, 7 routes, 0 errors")
+        self.assertEqual(out.strip().splitlines()[-1], "palantir: 55 files, 7 routes, 0 errors")
 
     def test_sealed_fixture_is_unchanged(self):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -363,11 +424,9 @@ class Passing(Base):
                      " palantir/raw/", "synthesized"):
             self.assertIn(rule, flat)
         search = start.split("```\n", 1)[1].split("```", 1)[0]
-        for glob in ("!palantir/raw/**", "!palantir/index/**", "!palantir/maps/**", "!palantir/docs/*/api/**",
-                     f"!{twin}"):
-            self.assertIn(f"-g '{glob}'", search)
-        self.assertTrue(search.startswith("rg -n -i -m 5 "), search)
-        self.assertIn("| head -n 100", search)
+        self.assertTrue(search.startswith("python3 -I -B tools/find.py <words...>"), search)
+        self.assertNotIn("rg ", search)
+        self.assertIn("never a plain recursive grep", flat)
         cells = [line for line in lines if line.startswith("| `")]
         ids = [c["id"] for c in json.loads(self.read(cp.CONCEPTS))]
         self.assertEqual([line.split("`")[1] for line in cells], ids)
@@ -388,7 +447,7 @@ class Passing(Base):
         for cid, line in zip(ids, index):
             self.assertTrue(line.startswith(f"- `{cid}` ") and line.endswith(f": palantir/maps/cells/{cid}.md"),
                             line)
-        self.assertIn("- `language-data` Language: data: 1 decision (0 silent), 4 routes:"
+        self.assertIn("- `language-data` Language: data: 1 decision (0 silent), 4 routes, 1 known conflict:"
                       " palantir/maps/cells/language-data.md", index)
         cell = self.read("palantir/maps/cells/why.md")
         self.assertIn("## `crate-color` (silent): Which color is a crate painted?\n\n- silent: searched"
@@ -426,7 +485,7 @@ class Passing(Base):
                       " · 18 › Details\n", announce)
         self.assertNotIn("a line of a code block", announce)
         api = self.read("palantir/maps/docs/widgetry/api.md")
-        self.assertTrue(api.endswith(f"\n- {API} · Get Crate · copied 2026-02-01 · 17 lines\n"), api)
+        self.assertTrue(api.endswith(f"\n- {API} · Get Crate · copied 2026-02-01 · 10 lines\n"), api)
         self.assertIn("API endpoint pages are listed by title and path only", api)
         product = self.read("palantir/maps/docs/widgetry.md")
         self.assertIn("- `ledger`: 3 copies: palantir/maps/docs/widgetry/ledger.md\n", product)
@@ -496,6 +555,140 @@ class Passing(Base):
         ledger = self.read("palantir/maps/docs/widgetry/ledger.md")
         self.assertTrue(all(len(line) <= cp.LINE_MAX for line in ledger.splitlines()))
         self.assertEqual(" ".join(ledger.split()).count(f"{RULES} · {title} · copied"), 1)
+
+    # R49 to R52, R55 and R56: basis, silence, conflicts, aliases, rebase and refresh
+
+    def test_conflicts_are_rendered_in_start_and_the_cells(self):
+        self.add_route(decision="crate-key", role="also", path=DOC, lines=[4, 4],
+                       quote="Each row carries a crate key, and the key")
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        start = self.read(cp.START)
+        self.assertIn("## Known conflicts\n", start)
+        self.assertIn("| What the key of a crate is called. | yard key (since 2026-01-20) |"
+                      " palantir/maps/cells/language-data.md |\n", start)
+        cell = self.read("palantir/maps/cells/language-data.md")
+        values = (f"    - crate key · {DOC}:4-4 · undated · docs copy, copied 2026-01-15\n"
+                  f"    - yard key, renamed from crate key · {ANNOUNCE}:6-10 · 2026-01-20 · docs copy, copied"
+                  " 2026-02-01\n"
+                  "    - current: yard key (since 2026-01-20). Why: The dated announcement renames the crate key;"
+                  " the overview, copied 2026-01-15, predates it.\n")
+        self.assertIn(f"- decides: {DOC}:3-4 · docs copy, copied 2026-01-15 · § Ledger overview\n"
+                      "  - conflict `language-data.crate-key-name`: What the key of a crate is called.\n" + values,
+                      cell)
+        self.assertIn(f"- also: {DOC}:4-4 · docs copy, copied 2026-01-15 · § Ledger overview\n"
+                      "  - conflict `language-data.crate-key-name`: as above\n", cell)
+        self.assertNotIn(f"{BLOG}:3-4 · publisher writing: blog, copied 2026-02-01\n  - conflict", cell)
+        self.assertIn("## Conflict `language-data.crate-key-name`: What the key of a crate is called.\n\n"
+                      + "".join(line[4:] + "\n" for line in values.splitlines()), cell)
+        self.assertNotIn("## Conflict", self.read("palantir/maps/cells/why.md"))
+
+    def test_aliases_are_rendered(self):
+        self.set_record(RULES, title="Yard key rules")
+        self.set_record(DOC, title="Crate key and yard key")
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        aliases = self.read(cp.ALIASES_MAP)
+        self.assertIn(f"\n- yard key, formerly crate key: {ANNOUNCE}:6-10\n", aliases)
+        start = self.read(cp.START)
+        self.assertIn("## Also known as\n\nyard key (formerly crate key)\nEvery name with the passages that say"
+                      " so: palantir/maps/aliases.md.", start)
+        ledger = self.read("palantir/maps/docs/widgetry/ledger.md")
+        self.assertIn(f"- {RULES} · Yard key rules (formerly crate key) · copied", ledger)
+        self.assertIn(f"- {DOC} · Crate key and yard key · copied", ledger)
+
+    def test_an_alias_record_covers_the_rename_lines_of_its_copy(self):
+        rel = "palantir/docs/widgetry/ledger/stamps.md"
+        self.write(rel, "# Stamps\n\nThe Stamp Desk (formerly the Gate Office) writes the stamps.\n"
+                        "The Gate Office was renamed to Stamp Desk in 2025.\n")
+        self.add_record(rel, "documentation", source="https://docs.example.org/widgetry/ledger/stamps-desk/")
+        self.put(cp.ALIASES, self.rows(cp.ALIASES) + [
+            {"old": "Gate Office", "new": "Stamp Desk", "path": rel, "lines": [3, 3], "basis": []}],
+            key=lambda a: (a["new"], a["old"], a["path"]))
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        self.assertIn(f"- Stamp Desk, formerly Gate Office: {rel}:3-3", self.read(cp.ALIASES_MAP))
+
+    def test_lines_that_say_no_rename_need_no_alias(self):
+        rel = "palantir/docs/widgetry/ledger/stamps.md"
+        twin = "palantir/docs/widgetry/ledger/stamps-again.md"
+        text = ("# Stamps\n\nA row can be renamed to anything. The clerk previously wrote by hand.\n"
+                "Formerly, clerks wrote by hand. The stamp is now called by the clerk.\n"
+                "```text\nThe Gate Office was renamed to Stamp Desk.\n```\n"
+                "## Content as served\n\nThe Gate Office was renamed to Stamp Desk.\n")
+        self.write(rel, text)
+        self.add_record(rel, "documentation", source="https://docs.example.org/widgetry/ledger/stamps-desk/")
+        self.write(twin, "The Stamp Desk (formerly the Gate Office) writes the stamps.\n" + text)
+        self.add_record(twin, "documentation", source="https://docs.example.org/widgetry/ledger/stamps-twin/",
+                        same_as=rel)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+
+    def test_silent_search_passes_a_heading_below_level_3_or_inside_a_word(self):
+        rel = "palantir/docs/widgetry/ledger/stamps.md"
+        self.write(rel, "# Stamps\n\n#### Paint\n\n```text\n## Color\n```\n")
+        self.add_record(rel, "documentation", source="https://docs.example.org/widgetry/ledger/stamps-desk/")
+        self.put(cp.DECISIONS, [dict(d, search=["color", "paint", "field"]) if d["id"] == "crate-color" else d
+                                for d in self.decisions()])
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+
+    def test_refresh_keeps_the_replaced_copy_and_rebase_moves_its_routes(self):
+        old = self.path(DOC).read_bytes()
+        new = old.decode().replace("# Ledger overview\n\n", "# Ledger overview\n\nSince March a ledger also"
+                                   " lists empty crates.\n\n", 1).encode()
+        old_sha, new_sha = hashlib.sha256(old).hexdigest(), hashlib.sha256(new).hexdigest()
+        self.path("new.md").write_bytes(new)
+        self.assertEqual(self.tool("refresh.py", DOC, "new.md", "--date", "2026-03-02"),
+                         (0, f"refresh: {DOC} {old_sha[:12]} -> {new_sha[:12]}\n"))
+        kept = f"palantir/raw/superseded/docs/widgetry/ledger/overview@{old_sha[:12]}.md"
+        self.assertEqual(self.path(kept).read_bytes(), old)
+        self.assertEqual(self.path(DOC).read_bytes(), new)
+        rec = self.record(DOC)
+        self.assertEqual((rec["sha256"], rec["copied"], rec["former_sha"]), (new_sha, "2026-03-02", [old_sha]))
+        self.assertEqual(self.record(kept)["class"], "raw")
+        self.assertEqual(self.rows(cp.CHANGES), [{"path": DOC, "old_sha": old_sha, "new_sha": new_sha,
+                                                  "date": "2026-03-02"}])
+        got, _ = self.codes()
+        self.assertEqual(got, {"quote_not_found", "basis_stale", "render_differs"})
+        code, out = self.tool("rebase.py")
+        self.assertEqual((code, out.splitlines()), (1, [
+            "basis_stale@palantir/index/decisions.jsonl:1", "basis_stale@palantir/index/decisions.jsonl:2",
+            "basis_stale@palantir/index/conflicts.jsonl:1", "rebase: 1 route rewritten, 3 listed"]))
+        route = next(r for r in self.routes() if r["role"] == "decides" and r["path"] == DOC)
+        self.assertEqual((route["lines"], route["basis"]), ([5, 6], [{"path": DOC, "sha256": new_sha}]))
+        self.put(cp.CONFLICTS, [dict(c, values=[dict(v, lines=[6, 6]) if v["path"] == DOC else v
+                                                for v in c["values"]]) for c in self.rows(cp.CONFLICTS)])
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        month = self.read("palantir/maps/changes/2026-03.md")
+        self.assertIn(f"## Copies replaced in 2026-03\n\n- 2026-03-02 · {DOC} · {old_sha[:12]} replaced by"
+                      f" {new_sha[:12]} · the replaced copy: {kept}\n", month)
+        self.assertIn("- 2026-03: 0 announcements, 0 release-note entries, 0 marked, 1 copy replaced:"
+                      " palantir/maps/changes/2026-03.md\n", self.read(cp.TRENDS))
+        self.assertEqual(self.tool("refresh.py", DOC, "new.md", "--date", "2026-03-03"),
+                         (0, f"refresh: {DOC} unchanged\n"))
+        self.assertEqual(self.tool("rebase.py"), (0, "rebase: 0 routes rewritten, 0 listed\n"))
+
+    def test_rebase_moves_a_quote_found_once_and_lists_one_found_twice(self):
+        before = self.read(cp.ROUTES)
+        self.assertEqual(self.tool("rebase.py"), (0, "rebase: 0 routes rewritten, 0 listed\n"))
+        self.assertEqual(self.read(cp.ROUTES), before)
+        text = self.read(DOC)
+        self.write(DOC, text.replace("# Ledger overview\n", "# Ledger overview\nInserted.\n", 1))
+        self.seal(basis=False)
+        code, out = self.tool("rebase.py")
+        self.assertEqual(out.splitlines()[-1], "rebase: 1 route rewritten, 3 listed")
+        route = next(r for r in self.routes() if r["role"] == "decides" and r["path"] == DOC)
+        self.assertEqual(route["lines"], [5, 5])
+        self.fresh()
+        self.write(DOC, "Moved.\n" + text + "Again: the key is chosen once and never reused for another crate.\n")
+        self.seal(basis=False)
+        code, out = self.tool("rebase.py")
+        self.assertEqual(code, 1)
+        self.assertIn("quote_not_found@palantir/index/routes.jsonl:2", out.splitlines())
+        self.assertIn("basis_stale@palantir/index/routes.jsonl:2", out.splitlines())
+        self.assertEqual(out.splitlines()[-1], "rebase: 0 routes rewritten, 5 listed")
 
     def test_files_outside_that_do_not_name_the_root_pass(self):
         self.write("sources/10-a.html", "x\n")
@@ -776,6 +969,7 @@ class Refusals(Base):
                 if rel == cp.CONCEPTS:
                     self.put(cp.DECISIONS, [])
                     self.put(cp.ROUTES, [])
+                    self.put(cp.CONFLICTS, [])
                 lines = self.refused("index_file_missing")
                 self.assertEqual(lines, [f"index_file_missing@{rel}"])
 
@@ -807,8 +1001,8 @@ class Refusals(Base):
 
     def test_decision_undecided(self):
         with self.subTest("its decides route made also"):
-            self.put_routes([dict(r, role="also") if r["role"] == "decides" and r["path"] == DOC
-                             else r for r in self.routes()])
+            self.put_routes([dict({k: v for k, v in r.items() if k != "basis"}, role="also")
+                             if r["role"] == "decides" and r["path"] == DOC else r for r in self.routes()])
             self.refused("decision_undecided")
         with self.subTest("decided only on writing"):
             self.fresh()
@@ -987,6 +1181,36 @@ class Refusals(Base):
                  "date_published": None, "path": blog}], key=lambda r: r["url"])
             self.refused("duplicate_body")
 
+    # R57: API endpoint pages
+
+    def test_api_json_inline(self):
+        body = '## Content as served (endpoint)\n\n```json\n{\n  "type": "endpoint"\n}\n```\n'
+        text = self.read(API)
+        variants = (text.replace("Content as served (endpoint), as JSON:", body + "\nContent as served (endpoint), as JSON:"),
+                    text.split("Content as served")[0] + body)
+        for new in variants:
+            with self.subTest(new):
+                self.fresh()
+                self.write(API, new)
+                lines = self.refused("api_json_inline")
+                self.assertEqual(lines, [f"api_json_inline@{API}:10"])
+
+    def test_api_json_missing(self):
+        raw = cp.api_json_path(API)
+        self.assertEqual(raw, "palantir/raw/api-json/docs/widgetry/api/v2/get-crate.json")
+        text = self.read(API)
+        other = text.replace(raw, "palantir/raw/api-json/docs/widgetry/api/v2/other.json")
+        for new, gone in ((text, True), (other, False), (text + "More text.\n", False),
+                          (text.replace(", as JSON: ", ", as JSON:"), False)):
+            with self.subTest(new=new, gone=gone):
+                self.fresh()
+                self.write(API, new)
+                if gone:
+                    self.path(raw).unlink()
+                    self.put_manifest([r for r in self.manifest() if r["path"] != raw])
+                lines = self.refused("api_json_missing")
+                self.assertEqual(lines, [f"api_json_missing@{API}:10"])
+
     def test_hand_index(self):
         for rel in ("palantir/talks/GLOSSARY.md", "palantir/talks/notes.txt"):
             with self.subTest(rel):
@@ -995,6 +1219,167 @@ class Refusals(Base):
                 self.add_record(rel, "index")
                 lines = self.refused("hand_index")
                 self.assertEqual(lines, [f"hand_index@{rel}"])
+
+    # R49 to R52 and R56: basis, silence, conflicts, aliases and changes
+
+    def test_basis_stale(self):
+        with self.subTest("a copy changed"):
+            self.write(DOC, self.read(DOC) + "A last line.\n")
+            lines = self.refused("basis_stale", basis=False)
+            self.assertEqual(lines, ["basis_stale@palantir/index/routes.jsonl:2",
+                                     "basis_stale@palantir/index/decisions.jsonl:1",
+                                     "basis_stale@palantir/index/decisions.jsonl:2",
+                                     "basis_stale@palantir/index/conflicts.jsonl:1"])
+        with self.subTest("a decision's basis without the copy of its route of role decides"):
+            self.fresh()
+            rules = next(d for d in self.decisions() if d["id"] == "rule-before-write")["basis"]
+            self.put(cp.DECISIONS, [dict(d, basis=rules) if d["id"] == "crate-key" else d
+                                    for d in self.decisions()])
+            lines = self.refused("basis_stale", basis=False)
+            self.assertEqual(lines, ["basis_stale@palantir/index/decisions.jsonl:2"])
+        with self.subTest("an alias's basis of another sha"):
+            self.fresh()
+            self.put(cp.ALIASES, [dict(a, basis=[{"path": a["path"], "sha256": "1" * 64}])
+                                  for a in self.rows(cp.ALIASES)])
+            lines = self.refused("basis_stale", basis=False)
+            self.assertEqual(lines, ["basis_stale@palantir/index/aliases.jsonl:1"])
+        with self.subTest("a conflict's basis naming a path without a record"):
+            self.fresh()
+            self.put(cp.CONFLICTS, [dict(c, basis=c["basis"] + [{"path": "palantir/docs/none.md", "sha256": "1" * 64}])
+                                    for c in self.rows(cp.CONFLICTS)])
+            lines = self.refused("basis_stale", basis=False)
+            self.assertEqual(lines, ["basis_stale@palantir/index/conflicts.jsonl:1"])
+        with self.subTest("a card"):
+            self.fresh()
+            self.put(cp.CARDS, [{"card": "crate keys", "basis": [{"path": DOC, "sha256": "1" * 64}]}])
+            self.add_record(cp.CARDS, "index")
+            lines = self.refused("basis_stale")
+            self.assertEqual(lines, ["basis_stale@palantir/index/cards.jsonl:1"])
+
+    def test_silent_has_hits(self):
+        for term in ("Fields", "ledger RULES", "details", "Get Crate"):
+            with self.subTest(term):
+                self.fresh()
+                self.put(cp.DECISIONS, [dict(d, search=["color", term]) if d["id"] == "crate-color" else d
+                                        for d in self.decisions()])
+                lines = self.refused("silent_has_hits")
+                self.assertEqual(lines, ["silent_has_hits@palantir/index/decisions.jsonl:1"])
+
+    def test_alias_missing(self):
+        rel = "palantir/docs/widgetry/ledger/stamps.md"
+        for line in ("The Stamp Desk (formerly the Gate Office) writes the stamps.",
+                     "The Gate Office was renamed to Stamp Desk in 2025.",
+                     "The gate office is now called the Stamp Desk.",
+                     "## Gate office renamed to Stamp desk",
+                     "Stamp desks (previously known as *gate offices*) write the stamps.",
+                     "We renamed the button from **Cancel** to **Undo**."):
+            with self.subTest(line):
+                self.fresh()
+                self.write(rel, f"# Stamps\n\n{line}\n")
+                self.add_record(rel, "documentation", source="https://docs.example.org/widgetry/ledger/stamps-desk/")
+                lines = self.refused("alias_missing")
+                self.assertEqual(lines, [f"alias_missing@{rel}:3"])
+
+    def test_conflict_and_alias_records(self):
+        def conflict(**value):
+            return [dict(c, values=[dict(v, **value) if v["path"] == DOC else v for v in c["values"]])
+                    for c in self.rows(cp.CONFLICTS)]
+
+        variants = (
+            ("lines_out_of_range", lambda: self.put(cp.CONFLICTS, conflict(lines=[8, 12]))),
+            ("lines_too_long", lambda: self.put(cp.CONFLICTS, conflict(path=RULES, lines=[1, 82]))),
+            ("date_invalid", lambda: self.put(cp.CONFLICTS, conflict(date="2026-13-01"))),
+            ("class_differs", lambda: self.put(cp.CONFLICTS, conflict(**{"class": "writing"}))),
+            ("route_class_refused", lambda: self.put(cp.CONFLICTS, conflict(path=RAW, lines=[1, 1],
+                                                                            **{"class": "raw"}))),
+            ("cell_unknown", lambda: self.put(cp.CONFLICTS, [dict(c, id="crate-key-name")
+                                                              for c in self.rows(cp.CONFLICTS)])),
+            ("unsorted", lambda: self.put(cp.CONFLICTS, self.rows(cp.CONFLICTS) * 2)),
+            ("quote_not_found", lambda: self.put(cp.ALIASES, [dict(a, lines=[1, 4]) for a in self.rows(cp.ALIASES)])),
+            ("route_class_refused", lambda: self.put(cp.ALIASES, [dict(a, path=TALK1) for a in self.rows(cp.ALIASES)])),
+            ("same_as_routed", lambda: (self.write(RULES.replace("rules", "rules-again"), self.read(ANNOUNCE)),
+                                        self.add_record(RULES.replace("rules", "rules-again"), "documentation",
+                                                        source="https://docs.example.org/widgetry/ledger/again/",
+                                                        same_as=ANNOUNCE),
+                                        self.put(cp.ALIASES, [dict(a, path=RULES.replace("rules", "rules-again"))
+                                                              for a in self.rows(cp.ALIASES)]))),
+        )
+        for code, make in variants:
+            with self.subTest(code):
+                self.fresh()
+                make()
+                lines = self.refused(code)
+                self.assertTrue(all(line.startswith(f"{code}@palantir/index/") for line in lines), lines)
+
+    def test_record_invalid_of_basis_silence_and_the_new_indexes(self):
+        def without(rows, key, pick):
+            return [{k: v for k, v in r.items() if k != key} if pick(r) else r for r in rows]
+
+        variants = (
+            ("a decision without basis", cp.DECISIONS, lambda: without(self.decisions(), "basis", lambda d: True)),
+            ("a silent decision without search", cp.DECISIONS,
+             lambda: without(self.decisions(), "search", lambda d: d["silent"] is not False)),
+            ("a route of role decides without basis", cp.ROUTES,
+             lambda: without(self.routes(), "basis", lambda r: r["role"] == "decides")),
+            ("a route of role also with a basis", cp.ROUTES,
+             lambda: [dict(r, basis=[{"path": r["path"], "sha256": "0" * 64}]) if r["role"] == "also" else r
+                      for r in self.routes()]),
+            ("a basis of no sha256", cp.DECISIONS,
+             lambda: [dict(d, basis=[{"path": DOC, "sha256": "XYZ"}]) for d in self.decisions()]),
+            ("an empty basis", cp.DECISIONS, lambda: [dict(d, basis=[]) for d in self.decisions()]),
+            ("a basis naming a path twice", cp.DECISIONS, lambda: [dict(d, basis=d["basis"] * 2) for d in self.decisions()]),
+            ("a conflict of one value", cp.CONFLICTS,
+             lambda: [dict(c, values=c["values"][:1]) for c in self.rows(cp.CONFLICTS)]),
+            ("a conflict without why", cp.CONFLICTS, lambda: without(self.rows(cp.CONFLICTS), "why", lambda c: True)),
+            ("an alias of one name", cp.ALIASES, lambda: [dict(a, new="Crate  Key") for a in self.rows(cp.ALIASES)]),
+            ("a change without a date", cp.CHANGES,
+             lambda: [{"path": DOC, "old_sha": "1" * 64, "new_sha": "2" * 64}]),
+            ("a card without basis", cp.CARDS, lambda: [{"card": "crate keys"}]),
+        )
+        for name, rel, rows in variants:
+            with self.subTest(name):
+                self.fresh()
+                self.put(rel, rows())
+                if rel in (cp.CHANGES, cp.CARDS):
+                    self.add_record(rel, "index")
+                self.seal(basis=False)
+                got, lines = self.codes()
+                self.assertTrue(any(line.startswith(f"record_invalid@{rel}:") for line in lines), lines)
+        for path in (TALK1, RAW):
+            with self.subTest(("former_sha", path)):
+                self.fresh()
+                self.set_record(path, former_sha=["1" * 64])
+                self.seal()
+                got, _ = self.codes()
+                self.assertIn("record_invalid", got)
+
+    def test_change_invalid(self):
+        self.write(DOC, self.read(DOC))
+        self.path("new.md").write_text(self.read(DOC) + "A last line.\n", encoding="utf-8")
+        self.assertEqual(self.tool("refresh.py", DOC, "new.md", "--date", "2026-03-02")[0], 0)
+        self.seal()
+        self.assertEqual(self.codes()[0], set())
+        sealed = {rel: self.path(rel).read_bytes() for rel in (cp.MANIFEST, cp.CHANGES)}
+        with self.subTest("a former sha without its change"):
+            self.put(cp.CHANGES, [])
+            lines = self.refused("change_invalid")
+            n = [r["path"] for r in self.manifest()].index(DOC) + 1
+            self.assertEqual(lines, [f"change_invalid@{cp.MANIFEST}:{n}"])
+        with self.subTest("a change to another sha"):
+            for rel, data in sealed.items():
+                self.path(rel).write_bytes(data)
+            self.put(cp.CHANGES, [dict(c, new_sha="2" * 64) for c in self.rows(cp.CHANGES)])
+            lines = self.refused("change_invalid")
+            self.assertEqual(lines, [f"change_invalid@{cp.CHANGES}:1"])
+
+    def test_superseded_missing(self):
+        self.path("new.md").write_text(self.read(DOC) + "A last line.\n", encoding="utf-8")
+        self.assertEqual(self.tool("refresh.py", DOC, "new.md", "--date", "2026-03-02")[0], 0)
+        kept = next(r["path"] for r in self.manifest() if r["path"].startswith(cp.SUPERSEDED))
+        self.path(kept).unlink()
+        self.put_manifest([r for r in self.manifest() if r["path"] != kept])
+        lines = self.refused("superseded_missing")
+        self.assertEqual(lines, [f"superseded_missing@{cp.CHANGES}:1"])
 
     # R41 and R44: bounds and reach
 

@@ -1,0 +1,113 @@
+{
+  "type": "endpoint",
+  "endpoint": {
+    "operationId": "v2.removeGroupMembers",
+    "path": "/api/v2/admin/groups/{groupId}/groupMembers/remove",
+    "operationType": {
+      "type": "post",
+      "post": {}
+    },
+    "description": "Third-party applications using this endpoint via OAuth2 must request the following operation scope: `api:admin-write`.\n",
+    "scopes": [
+      {
+        "name": "api:admin-write"
+      }
+    ],
+    "pathParameters": [
+      {
+        "name": "groupId",
+        "description": "A Foundry Group ID.",
+        "generalDescription": null,
+        "type": {
+          "type": "stringType",
+          "stringType": {}
+        },
+        "required": true,
+        "format": {
+          "type": "stringFormat",
+          "stringFormat": {}
+        },
+        "example": "0d1fe74e-2b70-4a93-9b1a-80070637788b",
+        "children": []
+      }
+    ],
+    "queryParameters": [],
+    "request": {
+      "body": {
+        "name": "RemoveGroupMembersRequest",
+        "description": null,
+        "generalDescription": null,
+        "type": {
+          "type": "objectType",
+          "objectType": {}
+        },
+        "required": true,
+        "format": null,
+        "example": null,
+        "children": [
+          {
+            "name": "principalIds",
+            "description": null,
+            "generalDescription": null,
+            "type": {
+              "type": "listType",
+              "listType": {
+                "listItemAlias": "PrincipalId",
+                "listItemType": {
+                  "type": "stringType",
+                  "stringType": {}
+                }
+              }
+            },
+            "required": false,
+            "format": null,
+            "example": "",
+            "children": [
+              {
+                "name": "PrincipalId",
+                "description": "The ID of a Foundry Group or User.",
+                "generalDescription": null,
+                "type": {
+                  "type": "stringType",
+                  "stringType": {}
+                },
+                "required": true,
+                "format": null,
+                "example": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "example": "{\"principalIds\":[\"f05f8da4-b84c-4fca-9c77-8af0b13d11de\"]}"
+    },
+    "response": null,
+    "errorResponses": [
+      {
+        "name": "PrincipalNotFound",
+        "errorCode": "NOT_FOUND",
+        "description": "A principal (User or Group) with the given PrincipalId could not be found",
+        "parameters": [
+          "principalId"
+        ]
+      },
+      {
+        "name": "RemoveGroupMembersPermissionDenied",
+        "errorCode": "PERMISSION_DENIED",
+        "description": "Could not remove the GroupMember.",
+        "parameters": [
+          "groupId"
+        ]
+      },
+      {
+        "name": "GroupNotFound",
+        "errorCode": "NOT_FOUND",
+        "description": "The given Group could not be found.",
+        "parameters": [
+          "groupId"
+        ]
+      }
+    ]
+  }
+}

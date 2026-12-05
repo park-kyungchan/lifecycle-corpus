@@ -29,7 +29,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/authentication/scim-common-issues.md · Documentation | SCIM provisioning > Common questions and issues · copied 2026-12-05 · 43 lines
 - palantir/docs/foundry/authentication/scim-enable.md · Documentation | SCIM provisioning > Enabling SCIM on a Foundry authentication provider · copied 2026-12-05 · 64 lines
   - 15 1. Determine if you need a SCIM subdomain · 21 2. Enable SCIM on the authentication provider · 37 3. Configure network ingress · 50 4. Generate SCIM credentials
-- palantir/docs/foundry/authentication/scim-entra-id.md · Documentation | SCIM provisioning > Provisioning with Microsoft Entra ID · copied 2026-12-05 · 75 lines
+- palantir/docs/foundry/authentication/scim-entra-id.md · Documentation | SCIM provisioning > Provisioning with Microsoft Entra ID (formerly Azure AD, Azure Active Directory) · copied 2026-12-05 · 75 lines
   - 19 Configuration steps · 21 › SAML · 73 › OIDC
 - palantir/docs/foundry/authentication/scim-other-idp.md · Documentation | SCIM provisioning > Using other identity providers · copied 2026-12-05 · 15 lines
 - palantir/docs/foundry/authentication/scim-overview.md · Documentation | SCIM provisioning > Overview · copied 2026-12-05 · 17 lines

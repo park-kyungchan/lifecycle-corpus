@@ -6,7 +6,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 - palantir/docs/foundry/assist/adding-documentation-to-aip-assist.md · Documentation | Power AIP Assist with custom content sources > Serve custom content sources to users · copied 2026-12-05 · 50 lines
   - 15 Register your content source with AIP Assist · 19 Enable content source visibility for your users
-- palantir/docs/foundry/assist/agents-in-aip-assist.md · Documentation | Power AIP Assist with custom content sources > Deploy custom source-backed AIP Chatbots · copied 2026-12-05 · 78 lines
+- palantir/docs/foundry/assist/agents-in-aip-assist.md · Documentation | Power AIP Assist with custom content sources > Deploy custom source-backed AIP Chatbots (formerly AIP Agents) · copied 2026-12-05 · 78 lines
   - 15 AIP Chatbots and Chatbot Studio · 23 Create content and register custom sources · 50 Create an AIP Chatbot and deploy it to AIP Assist · 70 Interact with your new AIP Chatbot
 - palantir/docs/foundry/assist/aip-assist-custom-docs-overview.md · Documentation | Power AIP Assist with custom content sources > Overview · copied 2026-12-05 · 52 lines
   - 25 Requirements · 29 Register custom content sources with AIP Assist · 38 Use custom content sources in AIP Assist · 42 › Add a content source to the default AIP Assist knowledge base · 48 › Create a custom source-backed AIP Assist chatbot

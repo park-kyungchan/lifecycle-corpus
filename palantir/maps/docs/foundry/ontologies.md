@@ -15,7 +15,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 96 › Why is the option to import user edits unavailable?
 - palantir/docs/foundry/ontologies/ontologies-overview.md · Documentation | Ontologies > Overview · copied 2026-11-28 · 57 lines
   - 22 Relation with spaces · 26 Private vs. shared ontologies · 37 › When to use a private ontology · 45 › When to use a shared ontology
-- palantir/docs/foundry/ontologies/ontology-branches-legacy.md · Documentation | Branching the ontology > Ontology branches [Legacy] · copied 2026-11-28 · 101 lines
+- palantir/docs/foundry/ontologies/ontology-branches-legacy.md · Documentation | Branching the ontology > Ontology branches [Legacy] (formerly ontology proposals) · copied 2026-11-28 · 101 lines
   - 19 Definitions · 25 Ontology branching workflow · 37 › 1. Create your branch · 53 › 2. Prepare your proposal for review · 61 › 3. Request a review · 73 › 4. Review the proposal · 87 › 5. Release the proposal
 - palantir/docs/foundry/ontologies/ontology-migration.md · Documentation | Ontologies > Migrating between ontologies · copied 2026-11-28 · 51 lines
   - 13 Supported resources and limitations · 30 Before you begin · 36 Migrate selected resources
