@@ -351,7 +351,8 @@ def compare_one(root, raw, source, path, markdown_sha256=None):
         return "gone"
     page = read_page(raw_bytes)
     rel_page = None if page is not None else read_releases(raw_bytes)
-    if page is None and rel_page is None:
+    api_page = None if page is not None or rel_page is not None else read_api(raw_bytes)
+    if page is None and rel_page is None and api_page is None:
         return "gone"
     raw_copy = None
     if isinstance(path, str) and clean_path(path):
@@ -370,8 +371,15 @@ def compare_one(root, raw, source, path, markdown_sha256=None):
         if isinstance(markdown_sha256, str) and HEX.match(markdown_sha256):
             return "same" if hashlib.sha256(fetched).hexdigest() == markdown_sha256 else "differs"
         return "not_comparable"
-    fetched = rel_page[0].encode("utf-8")
-    body = body_of(raw_copy, RELEASES_NOTE_LINE)
+    if rel_page is not None:
+        fetched = rel_page[0].encode("utf-8")
+        body = body_of(raw_copy, RELEASES_NOTE_LINE)
+        if body is not None:
+            return "same" if body == fetched else "differs"
+        return "not_comparable"
+    fetched = api_page[0].encode("utf-8")
+    note_line = f"note: {json.dumps(api_page[2], ensure_ascii=False)}\n".encode("utf-8")
+    body = body_of(raw_copy, note_line)
     if body is not None:
         return "same" if body == fetched else "differs"
     return "not_comparable"
@@ -408,6 +416,81 @@ def releases(args):
             except FileExistsError:
                 print(f"exists {copy_rel}")
     print(f"releases: {written} copies written", file=sys.stderr)
+    return 0
+
+
+API_MD_NOTE = "The body is pageProps.page.content.markdown of the API reference page as the publisher serves it, nothing rewritten."
+API_DATA_NOTE = ("The body is rendered from pageProps.page.content of the API reference page: its description "
+                 "text unchanged, then the whole content object as served, as JSON.")
+
+
+def _fence(text, ch="`"):
+    """A code fence one longer than the longest run of the fence character in text, at least three."""
+    longest = max((len(m) for m in re.findall(re.escape(ch) + "+", text)), default=0)
+    return ch * max(3, longest + 1)
+
+
+def read_api(raw_bytes):
+    """(body, title, note) of a fetched REST API reference page, or None."""
+    props = read_next_data(raw_bytes)
+    page = props.get("page") if isinstance(props, dict) else None
+    if not isinstance(page, dict):
+        return None
+    title = page.get("title")
+    content = page.get("content")
+    if not (isinstance(title, str) and title.strip() and isinstance(content, dict)):
+        return None
+    if content.get("type") == "markdown" and isinstance(content.get("markdown"), str):
+        return content["markdown"], title, API_MD_NOTE
+    kind = content.get("type")
+    data = content.get(kind) if isinstance(kind, str) else None
+    parts = [f"# {title}"]
+    if isinstance(data, dict):
+        op = data.get("operationType")
+        method = op.get("type") if isinstance(op, dict) else None
+        if isinstance(data.get("path"), str):
+            parts.append(f"`{(method or '').upper()} {data['path']}`".replace("` ", "`"))
+        if isinstance(data.get("operationId"), str):
+            parts.append(f"Operation: `{data['operationId']}`")
+        if isinstance(data.get("description"), str) and data["description"].strip():
+            parts.append(data["description"].strip())
+    dump = json.dumps(content, ensure_ascii=False, indent=2)
+    fence = _fence(dump)
+    parts.append(f"## Content as served ({kind})\n\n{fence}json\n{dump}\n{fence}")
+    return "\n\n".join(parts) + "\n", title, API_DATA_NOTE
+
+
+def api(args):
+    pages = os.path.join(args.raw, RAW_PAGES)
+    written = 0
+    for dirpath, dirnames, filenames in os.walk(pages):
+        dirnames.sort()
+        for name in sorted(filenames):
+            if not name.endswith(".html"):
+                continue
+            file = os.path.join(dirpath, name)
+            rel = os.path.relpath(file, args.raw).replace(os.sep, "/")
+            own = clean_path(os.path.relpath(file, pages).replace(os.sep, "/")[:-len(".html")])
+            try:
+                with open(file, "rb") as f:
+                    parsed = read_api(f.read())
+            except OSError:
+                parsed = None
+            if own is None or parsed is None:
+                print(f"no_api_page {rel}")
+                continue
+            body, title, note = parsed
+            copy_rel = f"{COPIES}/{own}.md"
+            copy = os.path.join(args.out, copy_rel)
+            data = (front_matter(title, "/" + own + "/", args.date, note=note) + body).encode("utf-8")
+            try:
+                os.makedirs(os.path.dirname(copy), exist_ok=True)
+                with open(copy, "xb") as f:
+                    f.write(data)
+                written += 1
+            except FileExistsError:
+                print(f"exists {copy_rel}")
+    print(f"api: {written} copies written", file=sys.stderr)
     return 0
 
 
@@ -992,6 +1075,11 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--date", required=True)
     p.set_defaults(run=releases)
+    p = sub.add_parser("api")
+    p.add_argument("--raw", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--date", required=True)
+    p.set_defaults(run=api)
     p = sub.add_parser("site")
     p.add_argument("--input", required=True)
     p.add_argument("--url", required=True)
