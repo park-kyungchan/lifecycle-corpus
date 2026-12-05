@@ -228,7 +228,7 @@ class Passing(Base):
         got, _ = self.codes()
         self.assertEqual(got, set())
         _, out, _ = self.run_program()
-        self.assertEqual(out.strip().splitlines()[-1], "palantir: 54 files, 7 routes, 0 errors")
+        self.assertEqual(out.strip().splitlines()[-1], "palantir: 55 files, 7 routes, 0 errors")
 
     def test_sealed_fixture_is_unchanged(self):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -485,7 +485,7 @@ class Passing(Base):
                       " · 18 › Details\n", announce)
         self.assertNotIn("a line of a code block", announce)
         api = self.read("palantir/maps/docs/widgetry/api.md")
-        self.assertTrue(api.endswith(f"\n- {API} · Get Crate · copied 2026-02-01 · 17 lines\n"), api)
+        self.assertTrue(api.endswith(f"\n- {API} · Get Crate · copied 2026-02-01 · 10 lines\n"), api)
         self.assertIn("API endpoint pages are listed by title and path only", api)
         product = self.read("palantir/maps/docs/widgetry.md")
         self.assertIn("- `ledger`: 3 copies: palantir/maps/docs/widgetry/ledger.md\n", product)
@@ -1180,6 +1180,36 @@ class Refusals(Base):
                 {"url": "https://www.example.org/blog/crate-keys-again/", "kind": "blog", "title": "Again",
                  "date_published": None, "path": blog}], key=lambda r: r["url"])
             self.refused("duplicate_body")
+
+    # R57: API endpoint pages
+
+    def test_api_json_inline(self):
+        body = '## Content as served (endpoint)\n\n```json\n{\n  "type": "endpoint"\n}\n```\n'
+        text = self.read(API)
+        variants = (text.replace("Content as served (endpoint), as JSON:", body + "\nContent as served (endpoint), as JSON:"),
+                    text.split("Content as served")[0] + body)
+        for new in variants:
+            with self.subTest(new):
+                self.fresh()
+                self.write(API, new)
+                lines = self.refused("api_json_inline")
+                self.assertEqual(lines, [f"api_json_inline@{API}:10"])
+
+    def test_api_json_missing(self):
+        raw = cp.api_json_path(API)
+        self.assertEqual(raw, "palantir/raw/api-json/docs/widgetry/api/v2/get-crate.json")
+        text = self.read(API)
+        other = text.replace(raw, "palantir/raw/api-json/docs/widgetry/api/v2/other.json")
+        for new, gone in ((text, True), (other, False), (text + "More text.\n", False),
+                          (text.replace(", as JSON: ", ", as JSON:"), False)):
+            with self.subTest(new=new, gone=gone):
+                self.fresh()
+                self.write(API, new)
+                if gone:
+                    self.path(raw).unlink()
+                    self.put_manifest([r for r in self.manifest() if r["path"] != raw])
+                lines = self.refused("api_json_missing")
+                self.assertEqual(lines, [f"api_json_missing@{API}:10"])
 
     def test_hand_index(self):
         for rel in ("palantir/talks/GLOSSARY.md", "palantir/talks/notes.txt"):

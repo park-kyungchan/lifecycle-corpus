@@ -1,0 +1,4 @@
+{
+  "type": "endpoint",
+  "path": "/api/v2/crates/{crate}"
+}

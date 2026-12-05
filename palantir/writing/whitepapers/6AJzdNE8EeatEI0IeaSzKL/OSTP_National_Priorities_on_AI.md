@@ -5,9 +5,9 @@ publisher: "Palantir (palantir.com)"
 kind: "whitepaper"
 date_published: "not shown in the document"
 date_copied: "2026-12-05"
-content_type: "application/pdf -> pdftotext (no -layout)"
+content_type: "application/pdf -> pdftotext -layout"
 raw_sha256: "8f10bf9a2b1126db7037ccf7e7e354ec7e62d1dc396cf94b2052b2be1d5450d1"
-extractor: "pdftotext version 24.02.0; pages split at form feeds and marked <!-- page N -->"
+extractor: "pdftotext version 24.02.0 -layout; pages split at form feeds and marked <!-- page N -->; white space at line ends dropped"
 authenticity: "host www.palantir.com/assets/xrfr7uokpv1b (Palantir Contentful space)"
 use_restriction: "none"
 notes: "pdfinfo CreationDate: Fri Jul 7 18:42:43 2023 UTC; ModDate: Fri Jul 7 18:42:43 2023 UTC; Pages: 12."
@@ -45,35 +45,32 @@ reflections on the UK House of Lords testimony, as well as video clips of our di
 We are grateful to the OSTP for the opportunity to contribute to this important policy discussion. We
 welcome any request for clarification and look forward to the OSTP’s final report on these critical issues.
 Sincerely,
-Courtney Bowman
+Courtney Bowman                                         Arnav Jagasia
+Global Director of Privacy and Civil Liberties          Privacy and Civil Liberties Engineering Lead,
+Engineering, Palantir Technologies                      Palantir Technologies
 
-Arnav Jagasia
 
-Global Director of Privacy and Civil Liberties
-Engineering, Palantir Technologies
 
-Privacy and Civil Liberties Engineering Lead,
-Palantir Technologies
 
 1
-
-https://www.regulations.gov/comment/NTIA-2023-0001-0020
-https://www.regulations.gov/comment/NTIA-2023-0005-1360
-3
-https://www.regulations.gov/comment/FTC-2022-0053-0702
+  https://www.regulations.gov/comment/NTIA-2023-0001-0020
 2
-
+  https://www.regulations.gov/comment/NTIA-2023-0005-1360
+3
+  https://www.regulations.gov/comment/FTC-2022-0053-0702
 4
 
 https://www.palantir.com/assets/xrfr7uokpv1b/T6XBvRNbtgOysf4XuYqpH/1ba005ae5b469eb47ea484a
 d34dadcea/Palantir_Submission_to_the_HL_AI_in_Weapons_Systems_Committee.pdf
 5
-Appearance at UK House of Lords Committee on AI in Weapon Systems. PALANTIR BLOG. (2023),
-https://blog.palantir.com/appearance-at-uk-house-of-lords-committee-on-ai-in-weapon-systems2354862a6641
+  Appearance at UK House of Lords Committee on AI in Weapon Systems. PALANTIR BLOG. (2023),
+https://blog.palantir.com/appearance-at-uk-house-of-lords-committee-on-ai-in-weapon-systems-
+2354862a6641
 
 <!-- page 2 -->
 
-Responses to RFI Questions
+                                     Responses to RFI Questions
+
 Protecting rights, safety, and national security
 1. What specific measures – such as standards, regulations, investments, and improved trust and
 safety practices – are needed to ensure that AI systems are designed, developed, and deployed in a
@@ -89,24 +86,18 @@ overarching legislation is a nonviable task. While general principles may be rea
 across sectors and span most applications of AI, AI standards and regulation will be most meaningful if
 they are established on a per-industry basis.
 Both the benefits and risks of AI technology will depend on the particular environment in which it
-operates. Since AI technology is embedded within specific contexts, there will always be unique sociotechnical harms that may require mitigation or intervention attuned to those domain considerations. The
+operates. Since AI technology is embedded within specific contexts, there will always be unique socio-
+technical harms that may require mitigation or intervention attuned to those domain considerations. The
 focus of AI regulation and accountability should therefore be on holistic, sectoral assessments and
 standards that address questions, such as:
-•
-•
-•
-•
-•
-
-How does AI embed in/augment/replace specific, existing industry applications?
-How do AI capabilities fit within a broader digital infrastructure (e.g., as components of complex
-systems)?
-What outcomes do AI capabilities drive, broadly conceived?
-How might established objectives for industry applications of technologies change with the
-introduction of AI components (both functioning and potentially malfunctioning)?
-How can novel AI applications best take into account the unique standards, norms, and histories
-of particular industries?
-
+      •   How does AI embed in/augment/replace specific, existing industry applications?
+      •   How do AI capabilities fit within a broader digital infrastructure (e.g., as components of complex
+          systems)?
+      •   What outcomes do AI capabilities drive, broadly conceived?
+      •   How might established objectives for industry applications of technologies change with the
+          introduction of AI components (both functioning and potentially malfunctioning)?
+      •   How can novel AI applications best take into account the unique standards, norms, and histories
+          of particular industries?
 The context-dependent nature of both deploying and assessing the success and failure of AI capabilities
 may make the prospect of AI rulemaking and guidance seem difficult. However, as we have discussed in
 the AIAP RFC response, accountability measures can be reasonably organized to address this context
@@ -115,111 +106,96 @@ information asymmetry, AI systems can be made to better accommodate the equities
 affected by their deployment, thus helping to mitigate potential harms to people’s rights and safety. To
 help achieve responsible outcomes, we reiterate the following, actionable recommendations from the
 AIAP RFC response6:
-•
+      •   Provide model documentation: All AI models used in AI systems should have documentation
+          that, at minimum, provides details about how the model was trained (including an outline of data
+          used in training), what its intended use is, and what its known areas of limitation are. Additional
+          documentation parameters should be adopted in accordance with the type of model, its domain of
+          use, and other identified sensitivities.
+      •   Encourage strong security controls to constrain model misuse: Depending on the nature and
+          intended use, AI systems should — to the extent possible — be designed with strong security
 
-•
 
 6
+    https://www.regulations.gov/comment/NTIA-2023-0005-1360
 
-Provide model documentation: All AI models used in AI systems should have documentation
-that, at minimum, provides details about how the model was trained (including an outline of data
-used in training), what its intended use is, and what its known areas of limitation are. Additional
-documentation parameters should be adopted in accordance with the type of model, its domain of
-use, and other identified sensitivities.
-Encourage strong security controls to constrain model misuse: Depending on the nature and
-intended use, AI systems should — to the extent possible — be designed with strong security
-
-https://www.regulations.gov/comment/NTIA-2023-0005-1360
-1
+                                                                                                            1
 
 <!-- page 3 -->
 
-•
-
-controls in mind. For example, highly sensitive use cases may opt for “fail-closed” and “Zero
-Trust”7 architectures (i.e., by default, no one has access to anything; all access must be granted in
-accordance with domain-specified authorizations for use).
-Require tools for model monitoring and observability, especially in consequential domains:
-AI models used in production settings should produce telemetry and audit logs so that systems
-engineers, governance teams, product managers, and others can understand how the models are
-being used. This is a critical component of the model lifecycle, as monitoring informs better
-problem definition, model development, and testing & evaluation (T&E) strategy, in addition to
-being a key lever for accountability.
-
+        controls in mind. For example, highly sensitive use cases may opt for “fail-closed” and “Zero
+        Trust”7 architectures (i.e., by default, no one has access to anything; all access must be granted in
+        accordance with domain-specified authorizations for use).
+    •   Require tools for model monitoring and observability, especially in consequential domains:
+        AI models used in production settings should produce telemetry and audit logs so that systems
+        engineers, governance teams, product managers, and others can understand how the models are
+        being used. This is a critical component of the model lifecycle, as monitoring informs better
+        problem definition, model development, and testing & evaluation (T&E) strategy, in addition to
+        being a key lever for accountability.
 The above mechanisms, among others described at greater length in our AIAP RFC response, will help
 mitigate the potential downstream negative consequences that AI may have on people’s rights and safety.
 In addition to these more granular mechanisms, Palantir has previously addressed overarching structural
 challenges associated with AI implementation. In our FTC Rulemaking response,8 Palantir publicly
 addressed high-level aspects of frameworks that we consider most relevant to Responsible AI. These
 include AI systems that meet the following criteria:
-•
+    •   Reliable (Safe, Secure, Resilient, Robust): AI systems should be built with capabilities for
+        assessing the safety, security, and effectiveness of models throughout their entire lifecycles. AI
+        systems should also be designed to mitigate or reduce the potential impact of accidents and other
+        unintended harmful behavior,9 as well as provide capabilities for assessing and minimizing
+        adversarial attempts to either degrade models or undermine the privacy (and other rights) of
+        individuals whose data might have been used to train the models.
+    •   Traceable (Auditable, Governable): AI systems should provide the capabilities to understand
+        relevant development processes, data sources, and the provenance of all data used for model
+        development. AI systems should also provide transparent access to auditable standard operating
+        procedures (SOPs), design guidelines, and appropriate documentation.10
+    •   Accountable (Liable, Responsible): Accountability has widely been cited as an important
+        consideration for the development of algorithms and models.11 In order to put accountability into
+        practice, there should be a clear definition of the roles and workflows for people responsible for
+        the different parts of the AI system. Moreover, such systems should allow for both third-party
+        oversight and internal audits.12
 
-•
 
-•
-
-Reliable (Safe, Secure, Resilient, Robust): AI systems should be built with capabilities for
-assessing the safety, security, and effectiveness of models throughout their entire lifecycles. AI
-systems should also be designed to mitigate or reduce the potential impact of accidents and other
-unintended harmful behavior,9 as well as provide capabilities for assessing and minimizing
-adversarial attempts to either degrade models or undermine the privacy (and other rights) of
-individuals whose data might have been used to train the models.
-Traceable (Auditable, Governable): AI systems should provide the capabilities to understand
-relevant development processes, data sources, and the provenance of all data used for model
-development. AI systems should also provide transparent access to auditable standard operating
-procedures (SOPs), design guidelines, and appropriate documentation.10
-Accountable (Liable, Responsible): Accountability has widely been cited as an important
-consideration for the development of algorithms and models.11 In order to put accountability into
-practice, there should be a clear definition of the roles and workflows for people responsible for
-the different parts of the AI system. Moreover, such systems should allow for both third-party
-oversight and internal audits.12
 
 7
-
-Building Software for a Zero Trust World. PALANTIR BLOG. (2023),
+  Building Software for a Zero Trust World. PALANTIR BLOG. (2023),
 https://blog.palantir.com/building-software-for-a-zero-trust-world-61d440e5976e
 8
-https://www.regulations.gov/comment/FTC-2022-0053-0702
+  https://www.regulations.gov/comment/FTC-2022-0053-0702
 9
-Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, Dan Mané. Concrete
+  Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, Dan Mané. Concrete
 Problems in AI Safety. (Jul. 25, 2016), https://arxiv.org/abs/1606.06565.
 10
-Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson,
+   Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson,
 Elena Spitzer, Inioluwa Deborah Raji, Timnit Gebru. Model cards for model reporting. PROC. CONF.
 FAIRNESS, ACCOUNTABILITY, & TRANSPARENCY 220. (Jan. 2019),
 https://dl.acm.org/doi/abs/10.1145/3287560.3287596.
 11
-Maranke Wieringa. What to account for when accounting for algorithms: a systematic literature review
+   Maranke Wieringa. What to account for when accounting for algorithms: a systematic literature review
 on algorithmic accountability. PROC. CONF. FAIRNESS, ACCOUNTABILITY, & TRANSPARENCY 1. (Jan.
 2020), https://dl.acm.org/doi/abs/10.1145/3351095.3372833.
 12
-Inioluwa Deborah Raji, Andrew Smart, Rebecca N. White, Margaret Mitchell, Timnit Gebru, Ben
+   Inioluwa Deborah Raji, Andrew Smart, Rebecca N. White, Margaret Mitchell, Timnit Gebru, Ben
 Hutchinson, Jamila Smith-Loud, Daniel Theron, Parker Barnes. Closing the AI accountability gap:
 defining an end-to-end framework for internal algorithmic auditing. PROC. CONF. FAIRNESS,
 ACCOUNTABILITY, & TRANSPARENCY. (2020), https://dl.acm.org/doi/10.1145/3351095.3372873.
-2
+
+                                                                                                             2
 
 <!-- page 4 -->
 
-•
-
-•
-
-Human-centered (Participatory, Socially Beneficial): AI systems should benefit individuals,
-society, and the environment overall. They should not erode trust, and should augment, not
-replace, human decision-making. For uses of automation that impact individuals’ privacy and
-civil liberties, in particular, the goal of AI systems should be to enhance the context and quality of
-human judgment.
-Scoped (Problem-driven, Reproducible, Rigorous): AI systems should be developed and
-deployed with clear specifications for intended scope or domain of use. For some classes of AI
-technologies, this may mean a narrowly-defined and appropriately-scoped purpose specification,
-as well as an explicit representation that the model may be ill-suited for applications outside that
-scope. It may also imply measures to rigorously ensure that model results can be reproduced for a
-given modeling problem.13 For other classes of models – such as so-called “general purpose AI”
-(which, nonetheless, are subject to identifiable limitations in model applicability and reliability) –
-problematic domains or categories of use should be plainly articulated, and measures should be
-implemented to constrain, contextualize, control, or otherwise limit risk of misapplication.
-
+     •   Human-centered (Participatory, Socially Beneficial): AI systems should benefit individuals,
+         society, and the environment overall. They should not erode trust, and should augment, not
+         replace, human decision-making. For uses of automation that impact individuals’ privacy and
+         civil liberties, in particular, the goal of AI systems should be to enhance the context and quality of
+         human judgment.
+     •   Scoped (Problem-driven, Reproducible, Rigorous): AI systems should be developed and
+         deployed with clear specifications for intended scope or domain of use. For some classes of AI
+         technologies, this may mean a narrowly-defined and appropriately-scoped purpose specification,
+         as well as an explicit representation that the model may be ill-suited for applications outside that
+         scope. It may also imply measures to rigorously ensure that model results can be reproduced for a
+         given modeling problem.13 For other classes of models – such as so-called “general purpose AI”
+         (which, nonetheless, are subject to identifiable limitations in model applicability and reliability) –
+         problematic domains or categories of use should be plainly articulated, and measures should be
+         implemented to constrain, contextualize, control, or otherwise limit risk of misapplication.
 2. How can the principles and practices for identifying and mitigating risks from AI, as outlined in
 the Blueprint for an AI Bill of Rights and the AI Risk Management Framework, be leveraged most
 effectively to tackle harms posed by the development and use of specific types of AI systems, such as
@@ -227,50 +203,45 @@ large language models?
 Palantir has elsewhere provided recommendations on how to effectively apply principles similar to those
 outlined in the Blueprint for an AI Bill of Rights and the AI Risk Management Framework.14 Our
 recommendations include:
-•
-•
+     •   Ensure that AI accountability and risk mitigation processes cover the entirety of a fully-integrated
+         AI system, and not just component AI tools.
+     •   Ensure that AI accountability and risk mitigation processes are applied throughout the entire
+         model lifecycle, with a specific focus on clarity of model applicability and model maintenance.
+         This also includes extending AI model lifecycles to ensure they are accounting for the unique
+         characteristics of specific AI systems.
+     •   Ensure that the teams applying these principles represent diverse disciplines and roles, as model
+         management and development is a multi-disciplinary, multi-stakeholder process.
+     •   Invest in foundational data platforms for, inter alia, the development, deployment, and use of AI
+         that have capabilities for version control, branching, security controls, and other data and security
+         protection primitives, as these primitives are often crucial for operational use of AI in many
+         consequential settings. For more on the importance of creating a foundational data infrastructure
+         to support AI innovation, see Palantir CTO Shyam Sankar’s testimony15 to the U.S. Senate
+         Armed Services Subcommittee on Cybersecurity.
+     •   Combine technical tools — including those described above — with organizational approaches
+         that promote governance and AI ethics. As discussed in our PECR RFC response16, we have
 
-•
-•
 
-•
 
-Ensure that AI accountability and risk mitigation processes cover the entirety of a fully-integrated
-AI system, and not just component AI tools.
-Ensure that AI accountability and risk mitigation processes are applied throughout the entire
-model lifecycle, with a specific focus on clarity of model applicability and model maintenance.
-This also includes extending AI model lifecycles to ensure they are accounting for the unique
-characteristics of specific AI systems.
-Ensure that the teams applying these principles represent diverse disciplines and roles, as model
-management and development is a multi-disciplinary, multi-stakeholder process.
-Invest in foundational data platforms for, inter alia, the development, deployment, and use of AI
-that have capabilities for version control, branching, security controls, and other data and security
-protection primitives, as these primitives are often crucial for operational use of AI in many
-consequential settings. For more on the importance of creating a foundational data infrastructure
-to support AI innovation, see Palantir CTO Shyam Sankar’s testimony15 to the U.S. Senate
-Armed Services Subcommittee on Cybersecurity.
-Combine technical tools — including those described above — with organizational approaches
-that promote governance and AI ethics. As discussed in our PECR RFC response16, we have
 
 13
-
-Sayash Kapoor and Arvind Narayanan. Leakage and the Reproducibility Crisis in ML-Based Science.
+   Sayash Kapoor and Arvind Narayanan. Leakage and the Reproducibility Crisis in ML-Based Science.
 (2022), https://arxiv.org/pdf/2207.07048.pdf.
 14
-See for example our whitepaper, AI On RAILs, A Responsible AI Lifecycle Framework. (2023),
+   See for example our whitepaper, AI On RAILs, A Responsible AI Lifecycle Framework. (2023),
 https://www.palantir.com/assets/xrfr7uokpv1b/4nVc0FDbOrqeVHUZQdIcwZ/21b4e3f13479ecf87c4da4f
 cc0e8c1a0/RAILS_Whitepaper-FINAL-.pdf
 15
-Testimony Before the Senate Armed Services Subcommittee on Cybersecurity: Statement by Shyam
+   Testimony Before the Senate Armed Services Subcommittee on Cybersecurity: Statement by Shyam
 Sankar. https://www.armed-services.senate.gov/download/sankar-statement?download=1
 16
-https://www.regulations.gov/comment/NTIA-2023-0001-0020
-3
+   https://www.regulations.gov/comment/NTIA-2023-0001-0020
+
+                                                                                                             3
 
 <!-- page 5 -->
 
-advocated for creating organizational data governance bodies and implementing codes of conduct
-as means for reducing data harms.
+         advocated for creating organizational data governance bodies and implementing codes of conduct
+         as means for reducing data harms.
 4. What are the national security benefits associated with AI? What can be done to maximize those
 benefits? 5. How can AI, including large language models, be used to generate and maintain more
 secure software and hardware, including software code incorporating best practices in design,
@@ -280,107 +251,73 @@ and 7 together.]
 While the potential national security benefits associated with AI may be too numerous to be thoroughly
 accounted for here — and many such benefits may yet to be conceived — we highlight the most
 significant benefits below:
-•
-
-•
-•
-
-•
-•
-
-•
-
-AI and AI-enabled software can improve the speed, efficacy, and security of real-time data
-integration and information sharing. This capability can help create a unique “decision
-advantage” for policymakers and warfighters, which in turn may help prevent conflict and
-mitigate risks as they arise.
-AI and AI-enabled software can maximize the safety, security, effectiveness, efficiency, and
-precision of legacy defense systems, as well as underpin the development and use of future
-platforms and weapons systems.
-Large Language Models (LLMs) can lower the barrier to entry for the Defense/Intel workforce to
-use advanced software by allowing users to conduct analysis and give computational commands
-through natural language (i.e., not code). As such, LLMs allow more government personnel to
-incorporate advanced AI-enabled models in their workflows without the need to invest in and rely
-on the upgraded computer programming proficiency of each end-user.
-AI and LLMs can assist with the code review process to help identify and fix security issues
-before and during software deployment. AI can also serve as a useful guide to writing secure code
-by notifying developers of errors being made in real time.
-AI and AI-enabled software can facilitate prototyping and experimentation of new operational
-workflows at the battalion, or even company echelons; improved document search functions for
-subject matter experts working on massive data systems; speedy battle damage assessments;
-creative assistance for operational planning; and general wargaming tasks.
-AI and AI-enabled software can help strengthen an adherence to Just War and International
-Humanitarian Law (IHL) principles by improving the speed, clarity, and accuracy of battlefield
-situational awareness17 — potentially limiting civilian harm through reduced targeting errors —
-as well as improving the strength of post-engagement investigations into potential IHL violations.
-
+     •   AI and AI-enabled software can improve the speed, efficacy, and security of real-time data
+         integration and information sharing. This capability can help create a unique “decision
+         advantage” for policymakers and warfighters, which in turn may help prevent conflict and
+         mitigate risks as they arise.
+     •   AI and AI-enabled software can maximize the safety, security, effectiveness, efficiency, and
+         precision of legacy defense systems, as well as underpin the development and use of future
+         platforms and weapons systems.
+     •   Large Language Models (LLMs) can lower the barrier to entry for the Defense/Intel workforce to
+         use advanced software by allowing users to conduct analysis and give computational commands
+         through natural language (i.e., not code). As such, LLMs allow more government personnel to
+         incorporate advanced AI-enabled models in their workflows without the need to invest in and rely
+         on the upgraded computer programming proficiency of each end-user.
+     •   AI and LLMs can assist with the code review process to help identify and fix security issues
+         before and during software deployment. AI can also serve as a useful guide to writing secure code
+         by notifying developers of errors being made in real time.
+     •   AI and AI-enabled software can facilitate prototyping and experimentation of new operational
+         workflows at the battalion, or even company echelons; improved document search functions for
+         subject matter experts working on massive data systems; speedy battle damage assessments;
+         creative assistance for operational planning; and general wargaming tasks.
+     •   AI and AI-enabled software can help strengthen an adherence to Just War and International
+         Humanitarian Law (IHL) principles by improving the speed, clarity, and accuracy of battlefield
+         situational awareness17 — potentially limiting civilian harm through reduced targeting errors —
+         as well as improving the strength of post-engagement investigations into potential IHL violations.
 Just as AI offers a plethora of National Security benefits, so too does it pose National Security risks.
 While there are too many considerations to enumerate here, we identify several prominent risks and
 associated risk mitigation techniques in the table below:
 
-17
 
-AI, Automation, and the Ethics of Modern Warfare. PALANTIR BLOG. (2023),
+
+
+17
+  AI, Automation, and the Ethics of Modern Warfare. PALANTIR BLOG. (2023),
 https://blog.palantir.com/ai-automation-and-the-ethics-of-modern-warfare-df1f0b212397
-4
+
+                                                                                                           4
 
 <!-- page 6 -->
 
-Risk
-Lack of clarity in terms of who is
-ultimately responsible for the
-outcomes of an AI system. This is a
-general risk but one that is
-exacerbated in consequential domains
-like National Security and Defense.
-
-Mitigation Technique
-Invest in foundational platforms for AI and tools for data
-governance, transparency, and security. To use AI
-operationally is to contend with the full operating context and
-lifecycle of AI systems. These kinds of foundational
-investments are necessary for AI to operate both effectively
-and responsibly.
-
-Underemphasizing AI maintenance
-and sustainability. National Security
-and Defense challenges are dynamic
-and continuously changing. AI
-solutions can become stale or be
-erroneously repurposed.
-
-Focus on building capabilities for long-term model
-maintenance and monitoring; invest in software systems that
-consider the end-to-end AI system that can help users react to
-changes in data and context; move contracts from defining a
-fixed capability to requiring updates over time.
-
-AI is fielded without the proper
-testing, training, or iteration in
-realistic usage scenarios, which in
-turn leads to failures in production
-and deployment.
-
-Following the development process pursued by the
-Algorithmic Warfare Cross-Functional Team — perhaps the
-largest and most successful U.S. Government AI project —
-employ a “field-to-learn” methodology to develop AI against
-our nation’s most pressing national security problems.
-Funding opportunities for responsibly-constructed, “field-tolearn” experiments is an effective way to expose technologists,
-ethicists, policy-makers, and AI users to the specific
-challenges of AI deployment and use, which is necessary to
-create and test accountability mechanisms that address the
-operational and real-world challenges of AI technologies.
-
-Algorithm vulnerability to nonauthorized and/or foreign influence
-and interference.
-
-Focus on building data provenance and security control
-features to help detect and inform inappropriate access, as well
-as create monitoring systems with human oversight to check
-algorithm outputs and verify the basis for a prediction or other
-algorithmic output before critical decisions are made.
-
+                   Risk                                        Mitigation Technique
+ Lack of clarity in terms of who is       Invest in foundational platforms for AI and tools for data
+ ultimately responsible for the           governance, transparency, and security. To use AI
+ outcomes of an AI system. This is a      operationally is to contend with the full operating context and
+ general risk but one that is             lifecycle of AI systems. These kinds of foundational
+ exacerbated in consequential domains     investments are necessary for AI to operate both effectively
+ like National Security and Defense.      and responsibly.
+ Underemphasizing AI maintenance          Focus on building capabilities for long-term model
+ and sustainability. National Security    maintenance and monitoring; invest in software systems that
+ and Defense challenges are dynamic       consider the end-to-end AI system that can help users react to
+ and continuously changing. AI            changes in data and context; move contracts from defining a
+ solutions can become stale or be         fixed capability to requiring updates over time.
+ erroneously repurposed.
+ AI is fielded without the proper         Following the development process pursued by the
+ testing, training, or iteration in       Algorithmic Warfare Cross-Functional Team — perhaps the
+ realistic usage scenarios, which in      largest and most successful U.S. Government AI project —
+ turn leads to failures in production     employ a “field-to-learn” methodology to develop AI against
+ and deployment.                          our nation’s most pressing national security problems.
+                                          Funding opportunities for responsibly-constructed, “field-to-
+                                          learn” experiments is an effective way to expose technologists,
+                                          ethicists, policy-makers, and AI users to the specific
+                                          challenges of AI deployment and use, which is necessary to
+                                          create and test accountability mechanisms that address the
+                                          operational and real-world challenges of AI technologies.
+ Algorithm vulnerability to non-          Focus on building data provenance and security control
+ authorized and/or foreign influence      features to help detect and inform inappropriate access, as well
+ and interference.                        as create monitoring systems with human oversight to check
+                                          algorithm outputs and verify the basis for a prediction or other
+                                          algorithmic output before critical decisions are made.
 Table 1: AI National Security Risks and Mitigation Techniques
 
 Advancing equity and strengthening civil rights
@@ -398,7 +335,9 @@ population segments — including groups representing sensitive or vulnerable ca
 gender, race, ethnicity) — can assist in further system refinements aimed at optimizing outcomes on
 appropriate evaluation parameters. One particular challenge in this regard is that societal notions of
 fairness may not always cleanly translate into mathematical correctness in the form of specific
-5
+
+
+                                                                                                             5
 
 <!-- page 7 -->
 
@@ -442,20 +381,21 @@ of AI tools. The GDPR’s most impactful provisions are those related to individ
 individual has a right to be informed about the processing of her data, can request deletion of her
 information, and has the right to access her personal data stored or processed by AI systems. The GDPR
 
-Palantir Technologies’ Approach to AI Ethics. (2023), https://www.palantir.com/pcl/palantir-ai-ethics/.
-https://www.regulations.gov/comment/NTIA-2023-0005-1360
+
+18
+   Palantir Technologies’ Approach to AI Ethics. (2023), https://www.palantir.com/pcl/palantir-ai-ethics/.
+19
+   https://www.regulations.gov/comment/NTIA-2023-0005-1360
 20
-https://www.regulations.gov/comment/NTIA-2023-0001-0020
+   https://www.regulations.gov/comment/NTIA-2023-0001-0020
 21
-We focus our remarks here on already enacted regulation but recognize that the forthcoming EU AI Act
+   We focus our remarks here on already enacted regulation but recognize that the forthcoming EU AI Act
 will likely carry additional implications for advancing equity and civil rights/liberties in the use of AI
 technologies with transatlantic reach. Here we focus on GDPR as one example of international regulation
 providing a baseline for accountability considerations in all forms of data processing systems, including
 AI technologies.
-18
-19
 
-6
+                                                                                                              6
 
 <!-- page 8 -->
 
@@ -482,7 +422,6 @@ process sensitive information, it may be wise to design AI systems such that AI 
 same security control mechanisms and restrictions as human users. For example, granular access control
 systems may be applied to better support use limitation principles by guarding against the misuse and
 repurposing of data, while still allowing for legitimate uses to proceed.
-
 Promoting economic growth and good jobs
 19. What specific measures – such as sector-specific policies, standards, and regulations – are
 needed to promote innovation, economic growth, competition, job creation, and a beneficial
@@ -501,15 +440,17 @@ potential.”24
 To ensure that AI has a positive-long-term impact on the American economy, and that the rise of AI
 technology does not disproportionately harm certain vulnerable populations and economic sectors,
 Government and Industry leaders must work hand-in-hand. The regulations and guidelines that the U.S.
+
+
 22
-
-https://www.regulations.gov/comment/FTC-2022-0053-0702
-https://www.regulations.gov/comment/NTIA-2023-0001-0020
-24
-AI and the Workforce. BIPARTISAN POLICY CENTER. https://bipartisanpolicy.org/report/ai-theworkforce/
+   https://www.regulations.gov/comment/FTC-2022-0053-0702
 23
+   https://www.regulations.gov/comment/NTIA-2023-0001-0020
+24
+   AI and the Workforce. BIPARTISAN POLICY CENTER. https://bipartisanpolicy.org/report/ai-the-
+workforce/
 
-7
+                                                                                                          7
 
 <!-- page 9 -->
 
@@ -518,7 +459,9 @@ AI technology into the workforce, as well as the safety net and retraining mecha
 present in response to potential job losses and setbacks.
 In terms of more specific measures that can simultaneously promote innovation, economic growth,
 competition, job creation, and the beneficial and responsible integration of advanced AI systems into
-everyday life for all Americans, we emphasize that such measures are best set by entities at the sectorand industry-level. As such, sector-specific agencies should be given the tools, resources, and expertisebased discretion to directly carry out their own programs for responsible and effective innovation and job
+everyday life for all Americans, we emphasize that such measures are best set by entities at the sector-
+and industry-level. As such, sector-specific agencies should be given the tools, resources, and expertise-
+based discretion to directly carry out their own programs for responsible and effective innovation and job
 creation, in alignment with the unique objectives determined through sector-specific evaluations. In short,
 the agencies and entities most likely to create and promote impactful measures are those that understand
 their domains best — these are the entities that should be most empowered to develop and implement
@@ -540,7 +483,6 @@ capabilities will allow the Department of Defense to progress to the ‘field-to
 development from the start, instead of waiting years to develop certain capabilities in-house.”25
 The above statement is not only true for ensuring a robust marketplace for Defense AI. It holds equal
 merit across the entire spectrum of Government agencies, services, and missions.
-
 Innovating in public services
 24. How can the Federal Government effectively and responsibly leverage AI to improve Federal
 services and missions? What are the highest priority and most cost-effective ways to do so? 25. How
@@ -555,11 +497,12 @@ Questions 24-28 together.]
 The use of AI opens numerous avenues for the public sector at-large and the Federal Government, in
 particular, to improve public services. We advocate for an operational, “field-to-learn” approach to AI
 
-25
 
-Testimony Before the Senate Armed Services Subcommittee on Cybersecurity: Statement by Shyam
+25
+  Testimony Before the Senate Armed Services Subcommittee on Cybersecurity: Statement by Shyam
 Sankar. https://www.armed-services.senate.gov/download/sankar-statement?download=1
-8
+
+                                                                                                          8
 
 <!-- page 10 -->
 
@@ -583,13 +526,17 @@ tools, and processing within an AI system. Leading with a robust and secure data
 that AI technology is working with accurate data and that human users are able to more effectively
 oversee AI activities and make necessary corrections.
 
-26
 
-Trust in Data (Palantir Explained, #4). PALANTIR BLOG. (2023), https://blog.palantir.com/trust-in-datapalantir-explained-4-c2adcdc31325
+
+
+26
+   Trust in Data (Palantir Explained, #4). PALANTIR BLOG. (2023), https://blog.palantir.com/trust-in-data-
+palantir-explained-4-c2adcdc31325
 27
-Taking Your Data Science Models to the Next Level. PALANTIR BLOG. (2022),
+   Taking Your Data Science Models to the Next Level. PALANTIR BLOG. (2022),
 https://blog.palantir.com/taking-your-data-science-models-to-the-next-level-149d9c4269ec
-9
+
+                                                                                                              9
 
 <!-- page 11 -->
 
@@ -598,10 +545,13 @@ AI and the Workforce. BIPARTISAN POLICY CENTER. https://bipartisanpolicy.org/rep
 AI On RAILs, A Responsible AI Lifecycle Framework. (2023),
 https://www.palantir.com/assets/xrfr7uokpv1b/4nVc0FDbOrqeVHUZQdIcwZ/21b4e3f13479ecf87c4da4f
 cc0e8c1a0/RAILS_Whitepaper-FINAL-.pdf
-AI, Automation, and the Ethics of Modern Warfare. PALANTIR BLOG. (2023), https://blog.palantir.com/aiautomation-and-the-ethics-of-modern-warfare-df1f0b212397
+AI, Automation, and the Ethics of Modern Warfare. PALANTIR BLOG. (2023), https://blog.palantir.com/ai-
+automation-and-the-ethics-of-modern-warfare-df1f0b212397
 Appearance at UK House of Lords Committee on AI in Weapon Systems. PALANTIR BLOG. (2023),
-https://blog.palantir.com/appearance-at-uk-house-of-lords-committee-on-ai-in-weapon-systems2354862a6641
-Building Software for a Zero Trust World. PALANTIR BLOG. (2023), https://blog.palantir.com/buildingsoftware-for-a-zero-trust-world-61d440e5976e
+https://blog.palantir.com/appearance-at-uk-house-of-lords-committee-on-ai-in-weapon-systems-
+2354862a6641
+Building Software for a Zero Trust World. PALANTIR BLOG. (2023), https://blog.palantir.com/building-
+software-for-a-zero-trust-world-61d440e5976e
 Dario Amodei, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, Dan Mané. Concrete
 Problems in AI Safety. (Jul. 25, 2016), https://arxiv.org/abs/1606.06565.
 Inioluwa Deborah Raji, Andrew Smart, Rebecca N. White, Margaret Mitchell, Timnit Gebru, Ben
@@ -621,7 +571,8 @@ Sayash Kapoor and Arvind Narayanan. Leakage and the Reproducibility Crisis in ML
 (2022), https://arxiv.org/pdf/2207.07048.pdf.
 Taking Your Data Science Models to the Next Level. PALANTIR BLOG. (2022),
 https://blog.palantir.com/taking-your-data-science-models-to-the-next-level-149d9c4269ec
-Trust in Data (Palantir Explained, #4). PALANTIR BLOG. (2023), https://blog.palantir.com/trust-in-datapalantir-explained-4-c2adcdc31325
+Trust in Data (Palantir Explained, #4). PALANTIR BLOG. (2023), https://blog.palantir.com/trust-in-data-
+palantir-explained-4-c2adcdc31325
 Prior responses to similar RFIs, RFCs, or other requests:
 FTC Rulemaking response: https://www.regulations.gov/comment/FTC-2022-0053-0702
 NTIA AIAP response: https://www.regulations.gov/comment/NTIA-2023-0005-1360
@@ -629,7 +580,9 @@ NTIA PECR response: https://www.regulations.gov/comment/NTIA-2023-0001-0020
 Testimony Before the Senate Armed Services Subcommittee on Cybersecurity: Statement by Shyam
 Sankar. https://www.armed-services.senate.gov/download/sankar-statement?download=1
 
-i
+
+
+                                                                                                          i
 
 <!-- page 12 -->
 
@@ -637,4 +590,7 @@ UK HOL response:
 https://www.palantir.com/assets/xrfr7uokpv1b/T6XBvRNbtgOysf4XuYqpH/1ba005ae5b469eb47ea484a
 d34dadcea/Palantir_Submission_to_the_HL_AI_in_Weapons_Systems_Committee.pdf
 
-ii
+
+
+
+                                                                                         ii

@@ -476,8 +476,14 @@ class ReleasesSiteCommunityTest(Scratch):
         self.assertTrue(basics.endswith("---\nA crate holds keyed goods.\n"))
         get = (out / "palantir/docs/widgetry/api/v2/crates/get-crate.md").read_text(encoding="utf-8")
         for shown in ("# Get Crate", "`GET /api/v2/crates/{crateRid}`", "Operation: `v2.getCrate`",
-                      "Get the crate with the given rid.", "## Content as served (endpoint)", '"api:crates-read"'):
+                      "Get the crate with the given rid."):
             self.assertIn(shown, get)
+        self.assertTrue(get.endswith("\n\nContent as served (endpoint), as JSON:"
+                                     " palantir/raw/api-json/docs/widgetry/api/v2/crates/get-crate.json\n"), get)
+        self.assertNotIn('"api:crates-read"', get)
+        body = (out / "palantir/raw/api-json/docs/widgetry/api/v2/crates/get-crate.json").read_text(encoding="utf-8")
+        self.assertEqual(json.loads(body), {"type": "endpoint", "endpoint": endpoint})
+        self.assertFalse((out / "palantir/raw/api-json/docs/widgetry/api/v2/crates/crate-basics.json").exists())
         r2 = pages("api", "--raw", str(raw), "--out", str(out), "--date", "2026-12-05")
         self.assertIn("exists palantir/docs/widgetry/api/v2/crates/get-crate.md", r2.stdout)
 

@@ -38,7 +38,7 @@ This corpus holds local copies of what Palantir published: its documentation, it
 
 ## Search
 
-When no map names the passage, search from the corpus root (the directory that holds palantir/) with the documented search; never a plain recursive grep, which also reads raw/, the indexes and the API JSON bodies.
+When no map names the passage, search from the corpus root (the directory that holds palantir/) with the documented search; never a plain recursive grep, which also reads raw/ (the API JSON bodies are under raw/api-json/) and the indexes.
 
 ```
 python3 -I -B tools/find.py <words...> [--max N]
