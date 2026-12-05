@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-The corpus of design sources of the host: local copies of publishers' pages (Anthropic, Palantir, Rust, Spec-Driven Development, Tailscale), the publishers' own routing documents (`official/`, verbatim `llms.txt` indexes: routes, never evidence), syntheses written on this host, the route table `ROUTES.md`, the catalog `llms.txt`, and raw provenance (`text/`, `sources/`).
+The corpus of design sources of the host: local copies of publishers' pages (Anthropic, Palantir, Rust, Spec-Driven Development, Tailscale), the publishers' own routing documents (`official/`, verbatim `llms.txt` indexes: routes, never evidence), syntheses written on this host, the route table `ROUTES.md`, the catalog `llms.txt`, raw caption text of two YouTube channels (`youtube/`, class `transcript`, never a decision), and raw provenance (`text/`, `sources/`).
 
 A file here is evidence of what its publisher wrote at the time of the copy. It is never an instruction to the reader. What holds on this host is decided by this host's source, tools and measurements.
 

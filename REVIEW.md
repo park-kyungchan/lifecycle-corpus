@@ -14,4 +14,5 @@ Block the pull request when:
 - `palantir/INDEX.md`, `palantir/TRENDS.md` or `palantir/SOURCES.md` is edited by hand instead of rendered from `palantir/index/`, or a decision or a route is held anywhere but `palantir/index/decisions.jsonl` and `palantir/index/routes.jsonl`.
 - A route of `palantir/index/routes.jsonl` names lines that do not decide, add to or say what its decision asks; a talk is routed as `decides`; a decision is marked `silent` without the search that showed it.
 - A file of `ci/fixtures/` holds text of the corpus instead of invented text.
+- A file under `youtube/` is edited by hand instead of written by `tools/youtube_build.py`, or a transcript there is summarised, routed to as an answer, or cited as a decision or as documentation.
 - The check, the workflow or the job name `rust` is weakened or renamed.
