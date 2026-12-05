@@ -3468,51 +3468,51 @@
 {"url": "https://www.palantir.com/docs/foundry/use-cases/permission-use-case/", "section": "foundry/use-cases", "title": "Permission a use case", "path": "palantir/docs/foundry/use-cases/permission-use-case.md"}
 {"url": "https://www.palantir.com/docs/foundry/use-cases/use-case-overview/", "section": "foundry/use-cases", "title": "Overview", "path": "palantir/docs/foundry/use-cases/use-case-overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/use-cases/view-resources/", "section": "foundry/use-cases", "title": "View resources", "path": "palantir/docs/foundry/use-cases/view-resources.md"}
-{"url": "https://www.palantir.com/docs/foundry/vertex/chained-models/", "section": "foundry/vertex", "title": "Configure chained models [Sunset]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/configure-events/", "section": "foundry/vertex", "title": "Configure events", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/configure-thresholds/", "section": "foundry/vertex", "title": "Configure thresholds", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/derive-property-functions/", "section": "foundry/vertex", "title": "Derive properties using Functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/diagrams/", "section": "foundry/vertex", "title": "Create and edit diagrams", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/", "section": "foundry/vertex", "title": "Embed a graph in a Workshop module", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/events-overview/", "section": "foundry/vertex", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/example-use-cases/", "section": "foundry/vertex", "title": "Example use cases", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/", "section": "foundry/vertex", "title": "Explore object relationships", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/explore-related-events/", "section": "foundry/vertex", "title": "Explore related events", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/explore-time-series/", "section": "foundry/vertex", "title": "Explore related time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/", "section": "foundry/vertex", "title": "Generate a graph from other applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/", "section": "foundry/vertex", "title": "Generate graphs using Functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/graphs-display-options/", "section": "foundry/vertex", "title": "Object and edge display options", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/graphs-explore/", "section": "foundry/vertex", "title": "Explore existing graphs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/graphs-template/", "section": "foundry/vertex", "title": "Create a graph template", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/link-merging/", "section": "foundry/vertex", "title": "Configure link merging", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/", "section": "foundry/vertex", "title": "Add Vertex graph templates to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/media-layers/", "section": "foundry/vertex", "title": "Media layers and image annotations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/overview/", "section": "foundry/vertex", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/read-only-mode/", "section": "foundry/vertex", "title": "Read-only mode", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/save-share/", "section": "foundry/vertex", "title": "Save, share, and collaborate", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/", "section": "foundry/vertex", "title": "Saved Search Around V1", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/", "section": "foundry/vertex", "title": "Saved Search Around V2", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/", "section": "foundry/vertex", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/scenarios-options/", "section": "foundry/vertex", "title": "Scenario options", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/scenarios-overview/", "section": "foundry/vertex", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/timeline/", "section": "foundry/vertex", "title": "View and filter events on a timeline", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/use-time-selection/", "section": "foundry/vertex", "title": "Use time selection", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/", "section": "foundry/vertex", "title": "Configure settings in Control Panel", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/vertex/chained-models/", "section": "foundry/vertex", "title": "Configure chained models [Sunset]", "path": "palantir/docs/foundry/vertex/chained-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/configure-events/", "section": "foundry/vertex", "title": "Configure events", "path": "palantir/docs/foundry/vertex/configure-events.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/configure-thresholds/", "section": "foundry/vertex", "title": "Configure thresholds", "path": "palantir/docs/foundry/vertex/configure-thresholds.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/derive-property-functions/", "section": "foundry/vertex", "title": "Derive properties using Functions", "path": "palantir/docs/foundry/vertex/derive-property-functions.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/diagrams/", "section": "foundry/vertex", "title": "Create and edit diagrams", "path": "palantir/docs/foundry/vertex/diagrams.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/", "section": "foundry/vertex", "title": "Embed a graph in a Workshop module", "path": "palantir/docs/foundry/vertex/embed-graph-workshop.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/events-overview/", "section": "foundry/vertex", "title": "Overview", "path": "palantir/docs/foundry/vertex/events-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/example-use-cases/", "section": "foundry/vertex", "title": "Example use cases", "path": "palantir/docs/foundry/vertex/example-use-cases.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/", "section": "foundry/vertex", "title": "Explore object relationships", "path": "palantir/docs/foundry/vertex/explore-object-relationships.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/explore-related-events/", "section": "foundry/vertex", "title": "Explore related events", "path": "palantir/docs/foundry/vertex/explore-related-events.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/explore-time-series/", "section": "foundry/vertex", "title": "Explore related time series", "path": "palantir/docs/foundry/vertex/explore-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/", "section": "foundry/vertex", "title": "Generate a graph from other applications", "path": "palantir/docs/foundry/vertex/generate-graph-apps.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/", "section": "foundry/vertex", "title": "Generate graphs using Functions", "path": "palantir/docs/foundry/vertex/generate-graph-functions.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/graphs-display-options/", "section": "foundry/vertex", "title": "Object and edge display options", "path": "palantir/docs/foundry/vertex/graphs-display-options.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/graphs-explore/", "section": "foundry/vertex", "title": "Explore existing graphs", "path": "palantir/docs/foundry/vertex/graphs-explore.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/graphs-template/", "section": "foundry/vertex", "title": "Create a graph template", "path": "palantir/docs/foundry/vertex/graphs-template.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/link-merging/", "section": "foundry/vertex", "title": "Configure link merging", "path": "palantir/docs/foundry/vertex/link-merging.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/", "section": "foundry/vertex", "title": "Add Vertex graph templates to a Marketplace product", "path": "palantir/docs/foundry/vertex/marketplace-vertex.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/media-layers/", "section": "foundry/vertex", "title": "Media layers and image annotations", "path": "palantir/docs/foundry/vertex/media-layers.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/overview/", "section": "foundry/vertex", "title": "Overview", "path": "palantir/docs/foundry/vertex/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/read-only-mode/", "section": "foundry/vertex", "title": "Read-only mode", "path": "palantir/docs/foundry/vertex/read-only-mode.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/save-share/", "section": "foundry/vertex", "title": "Save, share, and collaborate", "path": "palantir/docs/foundry/vertex/save-share.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/", "section": "foundry/vertex", "title": "Saved Search Around V1", "path": "palantir/docs/foundry/vertex/saved-search-around-v1.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/", "section": "foundry/vertex", "title": "Saved Search Around V2", "path": "palantir/docs/foundry/vertex/saved-search-around-v2.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/", "section": "foundry/vertex", "title": "Getting started", "path": "palantir/docs/foundry/vertex/scenarios-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/scenarios-options/", "section": "foundry/vertex", "title": "Scenario options", "path": "palantir/docs/foundry/vertex/scenarios-options.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/scenarios-overview/", "section": "foundry/vertex", "title": "Overview", "path": "palantir/docs/foundry/vertex/scenarios-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/timeline/", "section": "foundry/vertex", "title": "View and filter events on a timeline", "path": "palantir/docs/foundry/vertex/timeline.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/use-time-selection/", "section": "foundry/vertex", "title": "Use time selection", "path": "palantir/docs/foundry/vertex/use-time-selection.md"}
+{"url": "https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/", "section": "foundry/vertex", "title": "Configure settings in Control Panel", "path": "palantir/docs/foundry/vertex/vertex-settings-control-panel.md"}
 {"url": "https://www.palantir.com/docs/foundry/vs-code/ai-development-tools/", "section": "foundry/vs-code", "title": "AI development tools", "path": "palantir/docs/foundry/vs-code/ai-development-tools.md"}
 {"url": "https://www.palantir.com/docs/foundry/vs-code/benefits/", "section": "foundry/vs-code", "title": "Benefits of VS Code workspaces", "path": "palantir/docs/foundry/vs-code/benefits.md"}
 {"url": "https://www.palantir.com/docs/foundry/vs-code/global-branching/", "section": "foundry/vs-code", "title": "Global Branching", "path": "palantir/docs/foundry/vs-code/global-branching.md"}
 {"url": "https://www.palantir.com/docs/foundry/vs-code/local-vs-workspace-guide/", "section": "foundry/vs-code", "title": "Choose between local development and VS Code workspaces", "path": "palantir/docs/foundry/vs-code/local-vs-workspace-guide.md"}
 {"url": "https://www.palantir.com/docs/foundry/vs-code/overview/", "section": "foundry/vs-code", "title": "Overview", "path": "palantir/docs/foundry/vs-code/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/vs-code/troubleshooting/", "section": "foundry/vs-code", "title": "Troubleshooting", "path": "palantir/docs/foundry/vs-code/troubleshooting.md"}
-{"url": "https://www.palantir.com/docs/foundry/vulcan/overview/", "section": "foundry/vulcan", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vulcan/schema-reference/", "section": "foundry/vulcan", "title": "Schema reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vulcan/tool-overview/", "section": "foundry/vulcan", "title": "Tools", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vulcan/widget/", "section": "foundry/vulcan", "title": "Embed Vulcan in a Workshop module", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/walkthroughs/create-a-walkthrough/", "section": "foundry/walkthroughs", "title": "Create a walkthrough", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/walkthroughs/overview/", "section": "foundry/walkthroughs", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-metrics/", "section": "foundry/walkthroughs", "title": "Walkthrough metrics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/", "section": "foundry/walkthroughs", "title": "Walkthrough types", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/", "section": "foundry/walkthroughs", "title": "Workshop integration", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/vulcan/overview/", "section": "foundry/vulcan", "title": "Overview", "path": "palantir/docs/foundry/vulcan/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/vulcan/schema-reference/", "section": "foundry/vulcan", "title": "Schema reference", "path": "palantir/docs/foundry/vulcan/schema-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/vulcan/tool-overview/", "section": "foundry/vulcan", "title": "Tools", "path": "palantir/docs/foundry/vulcan/tool-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/vulcan/widget/", "section": "foundry/vulcan", "title": "Embed Vulcan in a Workshop module", "path": "palantir/docs/foundry/vulcan/widget.md"}
+{"url": "https://www.palantir.com/docs/foundry/walkthroughs/create-a-walkthrough/", "section": "foundry/walkthroughs", "title": "Create a walkthrough", "path": "palantir/docs/foundry/walkthroughs/create-a-walkthrough.md"}
+{"url": "https://www.palantir.com/docs/foundry/walkthroughs/overview/", "section": "foundry/walkthroughs", "title": "Overview", "path": "palantir/docs/foundry/walkthroughs/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-metrics/", "section": "foundry/walkthroughs", "title": "Walkthrough metrics", "path": "palantir/docs/foundry/walkthroughs/walkthrough-metrics.md"}
+{"url": "https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/", "section": "foundry/walkthroughs", "title": "Walkthrough types", "path": "palantir/docs/foundry/walkthroughs/walkthrough-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/", "section": "foundry/walkthroughs", "title": "Workshop integration", "path": "palantir/docs/foundry/walkthroughs/workshop-integration.md"}
 {"url": "https://www.palantir.com/docs/foundry/workflow-builder/core-concepts/", "section": "foundry/workflow-builder", "title": "Core concepts", "path": "palantir/docs/foundry/workflow-builder/core-concepts.md"}
 {"url": "https://www.palantir.com/docs/foundry/workflow-builder/overview/", "section": "foundry/workflow-builder", "title": "Overview", "path": "palantir/docs/foundry/workflow-builder/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/workflow-lineage/aip-usage-observability/", "section": "foundry/workflow-lineage", "title": "AIP usage metrics and observability", "path": "palantir/docs/foundry/workflow-lineage/aip-usage-observability.md"}
@@ -3582,66 +3582,66 @@
 {"url": "https://www.palantir.com/docs/foundry/workshop-widgets/vega-chart/", "section": "foundry/workshop-widgets", "title": "Vega Chart", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/workshop-widgets/video-display/", "section": "foundry/workshop-widgets", "title": "Video Display", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/workshop-widgets/xy-chart/", "section": "foundry/workshop-widgets", "title": "XY Chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/actions-use/", "section": "foundry/workshop", "title": "Use actions in Workshop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices/", "section": "foundry/workshop", "title": "Application design best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/application-design-components/", "section": "foundry/workshop", "title": "Component-specific best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs/", "section": "foundry/workshop", "title": "FAQs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/auto-refresh/", "section": "foundry/workshop", "title": "Auto-refresh", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/branching-integration/", "section": "foundry/workshop", "title": "Branching Workshop modules", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/capabilities-embedded-resources/", "section": "foundry/workshop", "title": "Embedded resources", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/changelog/", "section": "foundry/workshop", "title": "Changelog panel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/commands/", "section": "foundry/workshop", "title": "Commands", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-events/", "section": "foundry/workshop", "title": "Events", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-layouts/", "section": "foundry/workshop", "title": "Layouts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-permissions/", "section": "foundry/workshop", "title": "Permissions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-variables/", "section": "foundry/workshop", "title": "Variables", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-widgets/", "section": "foundry/workshop", "title": "Widgets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/derived-properties/", "section": "foundry/workshop", "title": "Derived properties", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/drag-and-drop/", "section": "foundry/workshop", "title": "Drag and drop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/embedding-workshop-modules-overview/", "section": "foundry/workshop", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/example-applications/", "section": "foundry/workshop", "title": "Example applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/functions-use/", "section": "foundry/workshop", "title": "Use functions in Workshop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/getting-started/", "section": "foundry/workshop", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/kiosk-mode/", "section": "foundry/workshop", "title": "Kiosk mode", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/loop-layouts/", "section": "foundry/workshop", "title": "Loop layouts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/marketplace-workshop/", "section": "foundry/workshop", "title": "Add Workshop application to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-access/", "section": "foundry/workshop", "title": "Network access and authentication", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-app-launcher/", "section": "foundry/workshop", "title": "Application launcher", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-design/", "section": "foundry/workshop", "title": "Design best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-getting-started/", "section": "foundry/workshop", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-overview/", "section": "foundry/workshop", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/module-interface/", "section": "foundry/workshop", "title": "Module interface", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/object-set-filter-variables/", "section": "foundry/workshop", "title": "Object set filter variables", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/ontology-interfaces/", "section": "foundry/workshop", "title": "Ontology interfaces", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/overview/", "section": "foundry/workshop", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/performance-profiler/", "section": "foundry/workshop", "title": "Performance and compute profiling", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/read-only-dashboard/", "section": "foundry/workshop", "title": "Set up a read-only dashboard", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/redact-mode/", "section": "foundry/workshop", "title": "Redact mode", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/routing/", "section": "foundry/workshop", "title": "Routing", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-apply/", "section": "foundry/workshop", "title": "Apply scenarios", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-concepts/", "section": "foundry/workshop", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-configure-domain/", "section": "foundry/workshop", "title": "Configure a domain", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-getting-started/", "section": "foundry/workshop", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-load/", "section": "foundry/workshop", "title": "Load scenarios", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-overview/", "section": "foundry/workshop", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-save/", "section": "foundry/workshop", "title": "Save scenarios", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/sql-query-variables/", "section": "foundry/workshop", "title": "SQL query variables", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/state-saving/", "section": "foundry/workshop", "title": "State saving", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/struct-variables/", "section": "foundry/workshop", "title": "Struct variables", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/time-series-properties/", "section": "foundry/workshop", "title": "Time series properties", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/translations/", "section": "foundry/workshop", "title": "Translations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/typography/", "section": "foundry/workshop", "title": "Typography", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/unsupported-object-properties/", "section": "foundry/workshop", "title": "Unsupported object properties", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/usage-metrics/", "section": "foundry/workshop", "title": "Usage metrics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/used-colors/", "section": "foundry/workshop", "title": "Used colors", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/variable-backed-layouts/", "section": "foundry/workshop", "title": "Variable-backed layouts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/variable-folders/", "section": "foundry/workshop", "title": "Variable folders", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/variable-recompute/", "section": "foundry/workshop", "title": "Variable recompute behavior", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/variable-transformations/", "section": "foundry/workshop", "title": "Variable transformations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/versions/", "section": "foundry/workshop", "title": "Publishing and versioning", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/widget-display-optimization/", "section": "foundry/workshop", "title": "Widget display optimization", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/", "section": "foundry/workshop", "title": "App pairing", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/", "section": "foundry/workshop", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/workshop/actions-use/", "section": "foundry/workshop", "title": "Use actions in Workshop", "path": "palantir/docs/foundry/workshop/actions-use.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices/", "section": "foundry/workshop", "title": "Application design best practices", "path": "palantir/docs/foundry/workshop/application-design-best-practices.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/application-design-components/", "section": "foundry/workshop", "title": "Component-specific best practices", "path": "palantir/docs/foundry/workshop/application-design-components.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs/", "section": "foundry/workshop", "title": "FAQs", "path": "palantir/docs/foundry/workshop/application-design-faqs.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/auto-refresh/", "section": "foundry/workshop", "title": "Auto-refresh", "path": "palantir/docs/foundry/workshop/auto-refresh.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/branching-integration/", "section": "foundry/workshop", "title": "Branching Workshop modules", "path": "palantir/docs/foundry/workshop/branching-integration.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/capabilities-embedded-resources/", "section": "foundry/workshop", "title": "Embedded resources", "path": "palantir/docs/foundry/workshop/capabilities-embedded-resources.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/changelog/", "section": "foundry/workshop", "title": "Changelog panel", "path": "palantir/docs/foundry/workshop/changelog.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/commands/", "section": "foundry/workshop", "title": "Commands", "path": "palantir/docs/foundry/workshop/commands.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-events/", "section": "foundry/workshop", "title": "Events", "path": "palantir/docs/foundry/workshop/concepts-events.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-layouts/", "section": "foundry/workshop", "title": "Layouts", "path": "palantir/docs/foundry/workshop/concepts-layouts.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-permissions/", "section": "foundry/workshop", "title": "Permissions", "path": "palantir/docs/foundry/workshop/concepts-permissions.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-variables/", "section": "foundry/workshop", "title": "Variables", "path": "palantir/docs/foundry/workshop/concepts-variables.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/concepts-widgets/", "section": "foundry/workshop", "title": "Widgets", "path": "palantir/docs/foundry/workshop/concepts-widgets.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/derived-properties/", "section": "foundry/workshop", "title": "Derived properties", "path": "palantir/docs/foundry/workshop/derived-properties.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/drag-and-drop/", "section": "foundry/workshop", "title": "Drag and drop", "path": "palantir/docs/foundry/workshop/drag-and-drop.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/embedding-workshop-modules-overview/", "section": "foundry/workshop", "title": "Overview", "path": "palantir/docs/foundry/workshop/embedding-workshop-modules-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/example-applications/", "section": "foundry/workshop", "title": "Example applications", "path": "palantir/docs/foundry/workshop/example-applications.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/functions-use/", "section": "foundry/workshop", "title": "Use functions in Workshop", "path": "palantir/docs/foundry/workshop/functions-use.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/getting-started/", "section": "foundry/workshop", "title": "Getting started", "path": "palantir/docs/foundry/workshop/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/kiosk-mode/", "section": "foundry/workshop", "title": "Kiosk mode", "path": "palantir/docs/foundry/workshop/kiosk-mode.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/loop-layouts/", "section": "foundry/workshop", "title": "Loop layouts", "path": "palantir/docs/foundry/workshop/loop-layouts.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/marketplace-workshop/", "section": "foundry/workshop", "title": "Add Workshop application to a Marketplace product", "path": "palantir/docs/foundry/workshop/marketplace-workshop.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-access/", "section": "foundry/workshop", "title": "Network access and authentication", "path": "palantir/docs/foundry/workshop/mobile-access.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-app-launcher/", "section": "foundry/workshop", "title": "Application launcher", "path": "palantir/docs/foundry/workshop/mobile-app-launcher.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-design/", "section": "foundry/workshop", "title": "Design best practices", "path": "palantir/docs/foundry/workshop/mobile-design.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-getting-started/", "section": "foundry/workshop", "title": "Getting started", "path": "palantir/docs/foundry/workshop/mobile-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/mobile-overview/", "section": "foundry/workshop", "title": "Overview", "path": "palantir/docs/foundry/workshop/mobile-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/module-interface/", "section": "foundry/workshop", "title": "Module interface", "path": "palantir/docs/foundry/workshop/module-interface.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/object-set-filter-variables/", "section": "foundry/workshop", "title": "Object set filter variables", "path": "palantir/docs/foundry/workshop/object-set-filter-variables.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/ontology-interfaces/", "section": "foundry/workshop", "title": "Ontology interfaces", "path": "palantir/docs/foundry/workshop/ontology-interfaces.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/overview/", "section": "foundry/workshop", "title": "Overview", "path": "palantir/docs/foundry/workshop/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/performance-profiler/", "section": "foundry/workshop", "title": "Performance and compute profiling", "path": "palantir/docs/foundry/workshop/performance-profiler.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/read-only-dashboard/", "section": "foundry/workshop", "title": "Set up a read-only dashboard", "path": "palantir/docs/foundry/workshop/read-only-dashboard.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/redact-mode/", "section": "foundry/workshop", "title": "Redact mode", "path": "palantir/docs/foundry/workshop/redact-mode.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/routing/", "section": "foundry/workshop", "title": "Routing", "path": "palantir/docs/foundry/workshop/routing.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-apply/", "section": "foundry/workshop", "title": "Apply scenarios", "path": "palantir/docs/foundry/workshop/scenarios-apply.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-concepts/", "section": "foundry/workshop", "title": "Core concepts", "path": "palantir/docs/foundry/workshop/scenarios-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-configure-domain/", "section": "foundry/workshop", "title": "Configure a domain", "path": "palantir/docs/foundry/workshop/scenarios-configure-domain.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-getting-started/", "section": "foundry/workshop", "title": "Getting started", "path": "palantir/docs/foundry/workshop/scenarios-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-load/", "section": "foundry/workshop", "title": "Load scenarios", "path": "palantir/docs/foundry/workshop/scenarios-load.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-overview/", "section": "foundry/workshop", "title": "Overview", "path": "palantir/docs/foundry/workshop/scenarios-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/scenarios-save/", "section": "foundry/workshop", "title": "Save scenarios", "path": "palantir/docs/foundry/workshop/scenarios-save.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/sql-query-variables/", "section": "foundry/workshop", "title": "SQL query variables", "path": "palantir/docs/foundry/workshop/sql-query-variables.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/state-saving/", "section": "foundry/workshop", "title": "State saving", "path": "palantir/docs/foundry/workshop/state-saving.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/struct-variables/", "section": "foundry/workshop", "title": "Struct variables", "path": "palantir/docs/foundry/workshop/struct-variables.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/time-series-properties/", "section": "foundry/workshop", "title": "Time series properties", "path": "palantir/docs/foundry/workshop/time-series-properties.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/translations/", "section": "foundry/workshop", "title": "Translations", "path": "palantir/docs/foundry/workshop/translations.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/typography/", "section": "foundry/workshop", "title": "Typography", "path": "palantir/docs/foundry/workshop/typography.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/unsupported-object-properties/", "section": "foundry/workshop", "title": "Unsupported object properties", "path": "palantir/docs/foundry/workshop/unsupported-object-properties.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/usage-metrics/", "section": "foundry/workshop", "title": "Usage metrics", "path": "palantir/docs/foundry/workshop/usage-metrics.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/used-colors/", "section": "foundry/workshop", "title": "Used colors", "path": "palantir/docs/foundry/workshop/used-colors.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/variable-backed-layouts/", "section": "foundry/workshop", "title": "Variable-backed layouts", "path": "palantir/docs/foundry/workshop/variable-backed-layouts.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/variable-folders/", "section": "foundry/workshop", "title": "Variable folders", "path": "palantir/docs/foundry/workshop/variable-folders.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/variable-recompute/", "section": "foundry/workshop", "title": "Variable recompute behavior", "path": "palantir/docs/foundry/workshop/variable-recompute.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/variable-transformations/", "section": "foundry/workshop", "title": "Variable transformations", "path": "palantir/docs/foundry/workshop/variable-transformations.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/versions/", "section": "foundry/workshop", "title": "Publishing and versioning", "path": "palantir/docs/foundry/workshop/versions.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/widget-display-optimization/", "section": "foundry/workshop", "title": "Widget display optimization", "path": "palantir/docs/foundry/workshop/widget-display-optimization.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/", "section": "foundry/workshop", "title": "App pairing", "path": "palantir/docs/foundry/workshop/widgets-app-pairing.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/", "section": "foundry/workshop", "title": "Overview", "path": "palantir/docs/foundry/workshop/workshop-cross-app-interactivity.md"}
 {"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/authorizing-3pa-access/", "section": "gotham/platform-security-third-party", "title": "Authorizing third-party application access", "path": null}
 {"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/danger-zone-actions/", "section": "gotham/platform-security-third-party", "title": "Danger zone actions", "path": null}
 {"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/enabling-3pa-access/", "section": "gotham/platform-security-third-party", "title": "Enabling third-party applications", "path": null}
