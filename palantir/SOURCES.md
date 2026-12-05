@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 2926 | 3362 |
+| `docs/foundry` | 3058 | 3362 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -3855,110 +3855,110 @@ Hierarchical catalog of documentation pages and other official publications.
 | Build a voice-enabled OSDK application | palantir/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application.md | https://www.palantir.com/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application/ |
 | Overview | palantir/docs/foundry/realtime-audio/overview.md | https://www.palantir.com/docs/foundry/realtime-audio/overview/ |
 
-#### foundry/recipes (0/6 copied)
+#### foundry/recipes (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Configure notifications | not copied | https://www.palantir.com/docs/foundry/recipes/configure-notifications/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/recipes/core-concepts/ |
-| Create a recipe | not copied | https://www.palantir.com/docs/foundry/recipes/create-a-recipe/ |
-| Edit a recipe | not copied | https://www.palantir.com/docs/foundry/recipes/edit-a-recipe/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/recipes/overview/ |
-| View all recipes | not copied | https://www.palantir.com/docs/foundry/recipes/view-recipes/ |
+| Configure notifications | palantir/docs/foundry/recipes/configure-notifications.md | https://www.palantir.com/docs/foundry/recipes/configure-notifications/ |
+| Core concepts | palantir/docs/foundry/recipes/core-concepts.md | https://www.palantir.com/docs/foundry/recipes/core-concepts/ |
+| Create a recipe | palantir/docs/foundry/recipes/create-a-recipe.md | https://www.palantir.com/docs/foundry/recipes/create-a-recipe/ |
+| Edit a recipe | palantir/docs/foundry/recipes/edit-a-recipe.md | https://www.palantir.com/docs/foundry/recipes/edit-a-recipe/ |
+| Overview | palantir/docs/foundry/recipes/overview.md | https://www.palantir.com/docs/foundry/recipes/overview/ |
+| View all recipes | palantir/docs/foundry/recipes/view-recipes.md | https://www.palantir.com/docs/foundry/recipes/view-recipes/ |
 
-#### foundry/release-notes (2/5 copied)
+#### foundry/release-notes (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| 2022 | not copied | https://www.palantir.com/docs/foundry/release-notes/2022/ |
-| 2023 | not copied | https://www.palantir.com/docs/foundry/release-notes/2023/ |
-| 2024 | not copied | https://www.palantir.com/docs/foundry/release-notes/2024/ |
+| 2022 | palantir/docs/foundry/release-notes/2022.md | https://www.palantir.com/docs/foundry/release-notes/2022/ |
+| 2023 | palantir/docs/foundry/release-notes/2023.md | https://www.palantir.com/docs/foundry/release-notes/2023/ |
+| 2024 | palantir/docs/foundry/release-notes/2024.md | https://www.palantir.com/docs/foundry/release-notes/2024/ |
 | 2025 | palantir/docs/foundry/release-notes/2025.md | https://www.palantir.com/docs/foundry/release-notes/2025/ |
 | 2026 | palantir/docs/foundry/release-notes/2026.md | https://www.palantir.com/docs/foundry/release-notes/2026/ |
 
-#### foundry/reports (0/21 copied)
+#### foundry/reports (21/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add content from other Foundry applications | not copied | https://www.palantir.com/docs/foundry/reports/add-content-from-other-apps/ |
-| Add content | not copied | https://www.palantir.com/docs/foundry/reports/add-content/ |
-| Add a parameter | not copied | https://www.palantir.com/docs/foundry/reports/add-parameter/ |
-| Change a parameter | not copied | https://www.palantir.com/docs/foundry/reports/change-parameter/ |
-| Add a title | not copied | https://www.palantir.com/docs/foundry/reports/change-title/ |
-| Change width and height | not copied | https://www.palantir.com/docs/foundry/reports/change-width-and-height/ |
-| Collaborate on a report | not copied | https://www.palantir.com/docs/foundry/reports/collaborate/ |
-| Copy a report's text as markdown | not copied | https://www.palantir.com/docs/foundry/reports/copy-as-markdown/ |
-| Duplicate a report | not copied | https://www.palantir.com/docs/foundry/reports/duplicate-report/ |
-| Export a board's data to CSV | not copied | https://www.palantir.com/docs/foundry/reports/export-board-to-csv/ |
-| Export to PDF or PowerPoint | not copied | https://www.palantir.com/docs/foundry/reports/export-to-pdf-ppt/ |
-| Merge multiple parameters | not copied | https://www.palantir.com/docs/foundry/reports/merge-multiple-parameters/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/reports/overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/reports/parameters-overview/ |
-| Reorder widgets | not copied | https://www.palantir.com/docs/foundry/reports/reorder-widgets/ |
-| Convert legacy reports | not copied | https://www.palantir.com/docs/foundry/reports/report-conversion/ |
-| Share a report with others | not copied | https://www.palantir.com/docs/foundry/reports/share/ |
-| Show and hide content | not copied | https://www.palantir.com/docs/foundry/reports/show-and-hide-content/ |
-| Show suggested values | not copied | https://www.palantir.com/docs/foundry/reports/show-suggested-values/ |
-| Update data automatically | not copied | https://www.palantir.com/docs/foundry/reports/update-data-automatically/ |
-| Use a parameter as a widget title prefix | not copied | https://www.palantir.com/docs/foundry/reports/use-a-parameter-as-widget-title-prefix/ |
+| Add content from other Foundry applications | palantir/docs/foundry/reports/add-content-from-other-apps.md | https://www.palantir.com/docs/foundry/reports/add-content-from-other-apps/ |
+| Add content | palantir/docs/foundry/reports/add-content.md | https://www.palantir.com/docs/foundry/reports/add-content/ |
+| Add a parameter | palantir/docs/foundry/reports/add-parameter.md | https://www.palantir.com/docs/foundry/reports/add-parameter/ |
+| Change a parameter | palantir/docs/foundry/reports/change-parameter.md | https://www.palantir.com/docs/foundry/reports/change-parameter/ |
+| Add a title | palantir/docs/foundry/reports/change-title.md | https://www.palantir.com/docs/foundry/reports/change-title/ |
+| Change width and height | palantir/docs/foundry/reports/change-width-and-height.md | https://www.palantir.com/docs/foundry/reports/change-width-and-height/ |
+| Collaborate on a report | palantir/docs/foundry/reports/collaborate.md | https://www.palantir.com/docs/foundry/reports/collaborate/ |
+| Copy a report's text as markdown | palantir/docs/foundry/reports/copy-as-markdown.md | https://www.palantir.com/docs/foundry/reports/copy-as-markdown/ |
+| Duplicate a report | palantir/docs/foundry/reports/duplicate-report.md | https://www.palantir.com/docs/foundry/reports/duplicate-report/ |
+| Export a board's data to CSV | palantir/docs/foundry/reports/export-board-to-csv.md | https://www.palantir.com/docs/foundry/reports/export-board-to-csv/ |
+| Export to PDF or PowerPoint | palantir/docs/foundry/reports/export-to-pdf-ppt.md | https://www.palantir.com/docs/foundry/reports/export-to-pdf-ppt/ |
+| Merge multiple parameters | palantir/docs/foundry/reports/merge-multiple-parameters.md | https://www.palantir.com/docs/foundry/reports/merge-multiple-parameters/ |
+| Overview | palantir/docs/foundry/reports/overview.md | https://www.palantir.com/docs/foundry/reports/overview/ |
+| Overview | palantir/docs/foundry/reports/parameters-overview.md | https://www.palantir.com/docs/foundry/reports/parameters-overview/ |
+| Reorder widgets | palantir/docs/foundry/reports/reorder-widgets.md | https://www.palantir.com/docs/foundry/reports/reorder-widgets/ |
+| Convert legacy reports | palantir/docs/foundry/reports/report-conversion.md | https://www.palantir.com/docs/foundry/reports/report-conversion/ |
+| Share a report with others | palantir/docs/foundry/reports/share.md | https://www.palantir.com/docs/foundry/reports/share/ |
+| Show and hide content | palantir/docs/foundry/reports/show-and-hide-content.md | https://www.palantir.com/docs/foundry/reports/show-and-hide-content/ |
+| Show suggested values | palantir/docs/foundry/reports/show-suggested-values.md | https://www.palantir.com/docs/foundry/reports/show-suggested-values/ |
+| Update data automatically | palantir/docs/foundry/reports/update-data-automatically.md | https://www.palantir.com/docs/foundry/reports/update-data-automatically/ |
+| Use a parameter as a widget title prefix | palantir/docs/foundry/reports/use-a-parameter-as-widget-title-prefix.md | https://www.palantir.com/docs/foundry/reports/use-a-parameter-as-widget-title-prefix/ |
 
-#### foundry/resource-management (0/12 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Analysis | not copied | https://www.palantir.com/docs/foundry/resource-management/analysis/ |
-| Anomaly detection | not copied | https://www.palantir.com/docs/foundry/resource-management/anomaly-detection/ |
-| Budgets | not copied | https://www.palantir.com/docs/foundry/resource-management/budgets/ |
-| Configure access | not copied | https://www.palantir.com/docs/foundry/resource-management/configure-access/ |
-| Ecosystem | not copied | https://www.palantir.com/docs/foundry/resource-management/ecosystem/ |
-| Foundry usage and limits | not copied | https://www.palantir.com/docs/foundry/resource-management/foundry-usage-and-limits/ |
-| Monitors | not copied | https://www.palantir.com/docs/foundry/resource-management/monitors/ |
-| Overview tab | not copied | https://www.palantir.com/docs/foundry/resource-management/overview-tab/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/resource-management/overview/ |
-| Project usage | not copied | https://www.palantir.com/docs/foundry/resource-management/project-usage/ |
-| Resource Queues | not copied | https://www.palantir.com/docs/foundry/resource-management/resource-queues/ |
-| Usage types | not copied | https://www.palantir.com/docs/foundry/resource-management/usage-types/ |
-
-#### foundry/retention (0/6 copied)
+#### foundry/resource-management (12/12 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Dataset selectors | not copied | https://www.palantir.com/docs/foundry/retention/dataset-selectors/ |
-| Managing retention policies | not copied | https://www.palantir.com/docs/foundry/retention/manage-retention-policies/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/retention/navigation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/retention/overview/ |
-| Policy execution | not copied | https://www.palantir.com/docs/foundry/retention/policy-execution/ |
-| Transaction selectors | not copied | https://www.palantir.com/docs/foundry/retention/transaction-selectors/ |
+| Analysis | palantir/docs/foundry/resource-management/analysis.md | https://www.palantir.com/docs/foundry/resource-management/analysis/ |
+| Anomaly detection | palantir/docs/foundry/resource-management/anomaly-detection.md | https://www.palantir.com/docs/foundry/resource-management/anomaly-detection/ |
+| Budgets | palantir/docs/foundry/resource-management/budgets.md | https://www.palantir.com/docs/foundry/resource-management/budgets/ |
+| Configure access | palantir/docs/foundry/resource-management/configure-access.md | https://www.palantir.com/docs/foundry/resource-management/configure-access/ |
+| Ecosystem | palantir/docs/foundry/resource-management/ecosystem.md | https://www.palantir.com/docs/foundry/resource-management/ecosystem/ |
+| Foundry usage and limits | palantir/docs/foundry/resource-management/foundry-usage-and-limits.md | https://www.palantir.com/docs/foundry/resource-management/foundry-usage-and-limits/ |
+| Monitors | palantir/docs/foundry/resource-management/monitors.md | https://www.palantir.com/docs/foundry/resource-management/monitors/ |
+| Overview tab | palantir/docs/foundry/resource-management/overview-tab.md | https://www.palantir.com/docs/foundry/resource-management/overview-tab/ |
+| Overview | palantir/docs/foundry/resource-management/overview.md | https://www.palantir.com/docs/foundry/resource-management/overview/ |
+| Project usage | palantir/docs/foundry/resource-management/project-usage.md | https://www.palantir.com/docs/foundry/resource-management/project-usage/ |
+| Resource Queues | palantir/docs/foundry/resource-management/resource-queues.md | https://www.palantir.com/docs/foundry/resource-management/resource-queues/ |
+| Usage types | palantir/docs/foundry/resource-management/usage-types.md | https://www.palantir.com/docs/foundry/resource-management/usage-types/ |
 
-#### foundry/sap (0/25 copied)
+#### foundry/retention (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add-on parameters | not copied | https://www.palantir.com/docs/foundry/sap/addon-parameters/ |
-| Architecture | not copied | https://www.palantir.com/docs/foundry/sap/architecture/ |
-| Add-on authorization roles | not copied | https://www.palantir.com/docs/foundry/sap/authorization-roles/ |
-| Add-on backup and restore | not copied | https://www.palantir.com/docs/foundry/sap/backup-restore/ |
-| Configure custom authorizations and role management | not copied | https://www.palantir.com/docs/foundry/sap/configure-custom-authorizations/ |
-| Configure extractors | not copied | https://www.palantir.com/docs/foundry/sap/configure-extractors/ |
-| Configure SAP SLT | not copied | https://www.palantir.com/docs/foundry/sap/configure-sap-slt/ |
-| Create an RFC connection | not copied | https://www.palantir.com/docs/foundry/sap/create-sap-rfc-connection/ |
-| SAP Data Accelerator | not copied | https://www.palantir.com/docs/foundry/sap/data-accelerator/ |
-| Download | not copied | https://www.palantir.com/docs/foundry/sap/download-sap-addon/ |
-| Extract long text from SAP | not copied | https://www.palantir.com/docs/foundry/sap/extract-long-text/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/sap/faq/ |
-| Add-on housekeeping | not copied | https://www.palantir.com/docs/foundry/sap/housekeeping/ |
-| Ingest HANA views from SAP | not copied | https://www.palantir.com/docs/foundry/sap/ingest-hana-views/ |
-| Install the Connector | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-connector/ |
-| Install a Fix Pack | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-fixpack/ |
-| Install a Remote Agent for 4.6C/620/640 | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent-620/ |
-| Install a Remote Agent | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent/ |
-| Install a Support Package | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-support-package/ |
-| Installation overview | not copied | https://www.palantir.com/docs/foundry/sap/install-sap/ |
-| Use OData for SAP SLT syncs | not copied | https://www.palantir.com/docs/foundry/sap/migrate-slt-to-odata/ |
-| User-attributed SAP writeback with OAuth 2.0 | not copied | https://www.palantir.com/docs/foundry/sap/oauth2-writeback/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/sap/overview/ |
-| Add-on Cockpit | not copied | https://www.palantir.com/docs/foundry/sap/sap-cockpit/ |
-| Uninstall the Connector or Remote Agent | not copied | https://www.palantir.com/docs/foundry/sap/uninstall-sap/ |
+| Dataset selectors | palantir/docs/foundry/retention/dataset-selectors.md | https://www.palantir.com/docs/foundry/retention/dataset-selectors/ |
+| Managing retention policies | palantir/docs/foundry/retention/manage-retention-policies.md | https://www.palantir.com/docs/foundry/retention/manage-retention-policies/ |
+| Navigation | palantir/docs/foundry/retention/navigation.md | https://www.palantir.com/docs/foundry/retention/navigation/ |
+| Overview | palantir/docs/foundry/retention/overview.md | https://www.palantir.com/docs/foundry/retention/overview/ |
+| Policy execution | palantir/docs/foundry/retention/policy-execution.md | https://www.palantir.com/docs/foundry/retention/policy-execution/ |
+| Transaction selectors | palantir/docs/foundry/retention/transaction-selectors.md | https://www.palantir.com/docs/foundry/retention/transaction-selectors/ |
+
+#### foundry/sap (25/25 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add-on parameters | palantir/docs/foundry/sap/addon-parameters.md | https://www.palantir.com/docs/foundry/sap/addon-parameters/ |
+| Architecture | palantir/docs/foundry/sap/architecture.md | https://www.palantir.com/docs/foundry/sap/architecture/ |
+| Add-on authorization roles | palantir/docs/foundry/sap/authorization-roles.md | https://www.palantir.com/docs/foundry/sap/authorization-roles/ |
+| Add-on backup and restore | palantir/docs/foundry/sap/backup-restore.md | https://www.palantir.com/docs/foundry/sap/backup-restore/ |
+| Configure custom authorizations and role management | palantir/docs/foundry/sap/configure-custom-authorizations.md | https://www.palantir.com/docs/foundry/sap/configure-custom-authorizations/ |
+| Configure extractors | palantir/docs/foundry/sap/configure-extractors.md | https://www.palantir.com/docs/foundry/sap/configure-extractors/ |
+| Configure SAP SLT | palantir/docs/foundry/sap/configure-sap-slt.md | https://www.palantir.com/docs/foundry/sap/configure-sap-slt/ |
+| Create an RFC connection | palantir/docs/foundry/sap/create-sap-rfc-connection.md | https://www.palantir.com/docs/foundry/sap/create-sap-rfc-connection/ |
+| SAP Data Accelerator | palantir/docs/foundry/sap/data-accelerator.md | https://www.palantir.com/docs/foundry/sap/data-accelerator/ |
+| Download | palantir/docs/foundry/sap/download-sap-addon.md | https://www.palantir.com/docs/foundry/sap/download-sap-addon/ |
+| Extract long text from SAP | palantir/docs/foundry/sap/extract-long-text.md | https://www.palantir.com/docs/foundry/sap/extract-long-text/ |
+| FAQ | palantir/docs/foundry/sap/faq.md | https://www.palantir.com/docs/foundry/sap/faq/ |
+| Add-on housekeeping | palantir/docs/foundry/sap/housekeeping.md | https://www.palantir.com/docs/foundry/sap/housekeeping/ |
+| Ingest HANA views from SAP | palantir/docs/foundry/sap/ingest-hana-views.md | https://www.palantir.com/docs/foundry/sap/ingest-hana-views/ |
+| Install the Connector | palantir/docs/foundry/sap/install-sap-connector.md | https://www.palantir.com/docs/foundry/sap/install-sap-connector/ |
+| Install a Fix Pack | palantir/docs/foundry/sap/install-sap-fixpack.md | https://www.palantir.com/docs/foundry/sap/install-sap-fixpack/ |
+| Install a Remote Agent for 4.6C/620/640 | palantir/docs/foundry/sap/install-sap-remote-agent-620.md | https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent-620/ |
+| Install a Remote Agent | palantir/docs/foundry/sap/install-sap-remote-agent.md | https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent/ |
+| Install a Support Package | palantir/docs/foundry/sap/install-sap-support-package.md | https://www.palantir.com/docs/foundry/sap/install-sap-support-package/ |
+| Installation overview | palantir/docs/foundry/sap/install-sap.md | https://www.palantir.com/docs/foundry/sap/install-sap/ |
+| Use OData for SAP SLT syncs | palantir/docs/foundry/sap/migrate-slt-to-odata.md | https://www.palantir.com/docs/foundry/sap/migrate-slt-to-odata/ |
+| User-attributed SAP writeback with OAuth 2.0 | palantir/docs/foundry/sap/oauth2-writeback.md | https://www.palantir.com/docs/foundry/sap/oauth2-writeback/ |
+| Overview | palantir/docs/foundry/sap/overview.md | https://www.palantir.com/docs/foundry/sap/overview/ |
+| Add-on Cockpit | palantir/docs/foundry/sap/sap-cockpit.md | https://www.palantir.com/docs/foundry/sap/sap-cockpit/ |
+| Uninstall the Connector or Remote Agent | palantir/docs/foundry/sap/uninstall-sap.md | https://www.palantir.com/docs/foundry/sap/uninstall-sap/ |
 
 #### foundry/security (45/45 copied)
 
@@ -4022,57 +4022,57 @@ Hierarchical catalog of documentation pages and other official publications.
 | Media set scanning | palantir/docs/foundry/sensitive-data-scanner/media-set-scanning.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/media-set-scanning/ |
 | Overview | palantir/docs/foundry/sensitive-data-scanner/overview.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/overview/ |
 
-#### foundry/slate (0/47 copied)
+#### foundry/slate (47/47 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create applications | not copied | https://www.palantir.com/docs/foundry/slate/applications-create/ |
-| Debug applications | not copied | https://www.palantir.com/docs/foundry/slate/applications-debug-problems/ |
-| View application dependencies | not copied | https://www.palantir.com/docs/foundry/slate/applications-dependencies/ |
-| Import, export, and duplicate applications | not copied | https://www.palantir.com/docs/foundry/slate/applications-import-export/ |
-| Merge application changes | not copied | https://www.palantir.com/docs/foundry/slate/applications-merging/ |
-| Pages | not copied | https://www.palantir.com/docs/foundry/slate/applications-pages/ |
-| Custom styles on widgets | not copied | https://www.palantir.com/docs/foundry/slate/applications-style-text/ |
-| Application types | not copied | https://www.palantir.com/docs/foundry/slate/applications-types/ |
-| Manage application versions | not copied | https://www.palantir.com/docs/foundry/slate/applications-versioning/ |
-| Write back data with Actions | not copied | https://www.palantir.com/docs/foundry/slate/applications-writeback/ |
-| Understand dependencies | not copied | https://www.palantir.com/docs/foundry/slate/best-practices-app-functionality/ |
-| Build complex layouts | not copied | https://www.palantir.com/docs/foundry/slate/best-practices-complex-layouts/ |
-| Enable user interaction | not copied | https://www.palantir.com/docs/foundry/slate/best-practices-user-interaction/ |
-| Events and actions index | not copied | https://www.palantir.com/docs/foundry/slate/concepts-events-and-actions-index/ |
-| Configure Events and Actions | not copied | https://www.palantir.com/docs/foundry/slate/concepts-events/ |
-| Use Foundry Functions in Slate | not copied | https://www.palantir.com/docs/foundry/slate/concepts-foundry-functions/ |
-| Define and run Slate functions | not copied | https://www.palantir.com/docs/foundry/slate/concepts-functions/ |
-| Access values with Handlebars | not copied | https://www.palantir.com/docs/foundry/slate/concepts-handlebars/ |
-| Retrieve individual objects | not copied | https://www.palantir.com/docs/foundry/slate/concepts-object-context/ |
-| Create or retrieve object sets | not copied | https://www.palantir.com/docs/foundry/slate/concepts-object-sets/ |
-| Use the Ontology SDK (OSDK) in Slate | not copied | https://www.palantir.com/docs/foundry/slate/concepts-osdk/ |
-| Use the Platform SDK (PSDK) in Slate | not copied | https://www.palantir.com/docs/foundry/slate/concepts-psdk/ |
-| Read and write to data systems | not copied | https://www.palantir.com/docs/foundry/slate/concepts-queries/ |
-| Configure and apply styles | not copied | https://www.palantir.com/docs/foundry/slate/concepts-styles/ |
-| Store values in variables | not copied | https://www.palantir.com/docs/foundry/slate/concepts-variables/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/slate/faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/slate/logic-overview/ |
-| Add Slate application to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/slate/marketplace-slate/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/slate/navigation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/slate/overview/ |
-| Upload data for public applications | not copied | https://www.palantir.com/docs/foundry/slate/public-applications-data-upload/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/slate/read-write-overview/ |
-| Convert between row and column schemas | not copied | https://www.palantir.com/docs/foundry/slate/references-convert-rows-columns/ |
-| Handlebar helpers | not copied | https://www.palantir.com/docs/foundry/slate/references-helpers/ |
-| Optimize indexes and schema design | not copied | https://www.palantir.com/docs/foundry/slate/references-indexes/ |
-| Optimize queries in Postgres | not copied | https://www.palantir.com/docs/foundry/slate/references-query-perf/ |
-| Write back data to Phonograph | not copied | https://www.palantir.com/docs/foundry/slate/references-writeback/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/slate/style-overview/ |
-| Global stylesheets | not copied | https://www.palantir.com/docs/foundry/slate/styles-global-stylesheet/ |
-| Advanced | not copied | https://www.palantir.com/docs/foundry/slate/widgets-advanced/ |
-| Chart | not copied | https://www.palantir.com/docs/foundry/slate/widgets-chart/ |
-| Container | not copied | https://www.palantir.com/docs/foundry/slate/widgets-container/ |
-| Control | not copied | https://www.palantir.com/docs/foundry/slate/widgets-control/ |
-| Platform | not copied | https://www.palantir.com/docs/foundry/slate/widgets-platform/ |
-| Text | not copied | https://www.palantir.com/docs/foundry/slate/widgets-text/ |
-| Time | not copied | https://www.palantir.com/docs/foundry/slate/widgets-time/ |
-| Visualization | not copied | https://www.palantir.com/docs/foundry/slate/widgets-visualization/ |
+| Create applications | palantir/docs/foundry/slate/applications-create.md | https://www.palantir.com/docs/foundry/slate/applications-create/ |
+| Debug applications | palantir/docs/foundry/slate/applications-debug-problems.md | https://www.palantir.com/docs/foundry/slate/applications-debug-problems/ |
+| View application dependencies | palantir/docs/foundry/slate/applications-dependencies.md | https://www.palantir.com/docs/foundry/slate/applications-dependencies/ |
+| Import, export, and duplicate applications | palantir/docs/foundry/slate/applications-import-export.md | https://www.palantir.com/docs/foundry/slate/applications-import-export/ |
+| Merge application changes | palantir/docs/foundry/slate/applications-merging.md | https://www.palantir.com/docs/foundry/slate/applications-merging/ |
+| Pages | palantir/docs/foundry/slate/applications-pages.md | https://www.palantir.com/docs/foundry/slate/applications-pages/ |
+| Custom styles on widgets | palantir/docs/foundry/slate/applications-style-text.md | https://www.palantir.com/docs/foundry/slate/applications-style-text/ |
+| Application types | palantir/docs/foundry/slate/applications-types.md | https://www.palantir.com/docs/foundry/slate/applications-types/ |
+| Manage application versions | palantir/docs/foundry/slate/applications-versioning.md | https://www.palantir.com/docs/foundry/slate/applications-versioning/ |
+| Write back data with Actions | palantir/docs/foundry/slate/applications-writeback.md | https://www.palantir.com/docs/foundry/slate/applications-writeback/ |
+| Understand dependencies | palantir/docs/foundry/slate/best-practices-app-functionality.md | https://www.palantir.com/docs/foundry/slate/best-practices-app-functionality/ |
+| Build complex layouts | palantir/docs/foundry/slate/best-practices-complex-layouts.md | https://www.palantir.com/docs/foundry/slate/best-practices-complex-layouts/ |
+| Enable user interaction | palantir/docs/foundry/slate/best-practices-user-interaction.md | https://www.palantir.com/docs/foundry/slate/best-practices-user-interaction/ |
+| Events and actions index | palantir/docs/foundry/slate/concepts-events-and-actions-index.md | https://www.palantir.com/docs/foundry/slate/concepts-events-and-actions-index/ |
+| Configure Events and Actions | palantir/docs/foundry/slate/concepts-events.md | https://www.palantir.com/docs/foundry/slate/concepts-events/ |
+| Use Foundry Functions in Slate | palantir/docs/foundry/slate/concepts-foundry-functions.md | https://www.palantir.com/docs/foundry/slate/concepts-foundry-functions/ |
+| Define and run Slate functions | palantir/docs/foundry/slate/concepts-functions.md | https://www.palantir.com/docs/foundry/slate/concepts-functions/ |
+| Access values with Handlebars | palantir/docs/foundry/slate/concepts-handlebars.md | https://www.palantir.com/docs/foundry/slate/concepts-handlebars/ |
+| Retrieve individual objects | palantir/docs/foundry/slate/concepts-object-context.md | https://www.palantir.com/docs/foundry/slate/concepts-object-context/ |
+| Create or retrieve object sets | palantir/docs/foundry/slate/concepts-object-sets.md | https://www.palantir.com/docs/foundry/slate/concepts-object-sets/ |
+| Use the Ontology SDK (OSDK) in Slate | palantir/docs/foundry/slate/concepts-osdk.md | https://www.palantir.com/docs/foundry/slate/concepts-osdk/ |
+| Use the Platform SDK (PSDK) in Slate | palantir/docs/foundry/slate/concepts-psdk.md | https://www.palantir.com/docs/foundry/slate/concepts-psdk/ |
+| Read and write to data systems | palantir/docs/foundry/slate/concepts-queries.md | https://www.palantir.com/docs/foundry/slate/concepts-queries/ |
+| Configure and apply styles | palantir/docs/foundry/slate/concepts-styles.md | https://www.palantir.com/docs/foundry/slate/concepts-styles/ |
+| Store values in variables | palantir/docs/foundry/slate/concepts-variables.md | https://www.palantir.com/docs/foundry/slate/concepts-variables/ |
+| FAQ | palantir/docs/foundry/slate/faq.md | https://www.palantir.com/docs/foundry/slate/faq/ |
+| Overview | palantir/docs/foundry/slate/logic-overview.md | https://www.palantir.com/docs/foundry/slate/logic-overview/ |
+| Add Slate application to a Marketplace product | palantir/docs/foundry/slate/marketplace-slate.md | https://www.palantir.com/docs/foundry/slate/marketplace-slate/ |
+| Navigation | palantir/docs/foundry/slate/navigation.md | https://www.palantir.com/docs/foundry/slate/navigation/ |
+| Overview | palantir/docs/foundry/slate/overview.md | https://www.palantir.com/docs/foundry/slate/overview/ |
+| Upload data for public applications | palantir/docs/foundry/slate/public-applications-data-upload.md | https://www.palantir.com/docs/foundry/slate/public-applications-data-upload/ |
+| Overview | palantir/docs/foundry/slate/read-write-overview.md | https://www.palantir.com/docs/foundry/slate/read-write-overview/ |
+| Convert between row and column schemas | palantir/docs/foundry/slate/references-convert-rows-columns.md | https://www.palantir.com/docs/foundry/slate/references-convert-rows-columns/ |
+| Handlebar helpers | palantir/docs/foundry/slate/references-helpers.md | https://www.palantir.com/docs/foundry/slate/references-helpers/ |
+| Optimize indexes and schema design | palantir/docs/foundry/slate/references-indexes.md | https://www.palantir.com/docs/foundry/slate/references-indexes/ |
+| Optimize queries in Postgres | palantir/docs/foundry/slate/references-query-perf.md | https://www.palantir.com/docs/foundry/slate/references-query-perf/ |
+| Write back data to Phonograph | palantir/docs/foundry/slate/references-writeback.md | https://www.palantir.com/docs/foundry/slate/references-writeback/ |
+| Overview | palantir/docs/foundry/slate/style-overview.md | https://www.palantir.com/docs/foundry/slate/style-overview/ |
+| Global stylesheets | palantir/docs/foundry/slate/styles-global-stylesheet.md | https://www.palantir.com/docs/foundry/slate/styles-global-stylesheet/ |
+| Advanced | palantir/docs/foundry/slate/widgets-advanced.md | https://www.palantir.com/docs/foundry/slate/widgets-advanced/ |
+| Chart | palantir/docs/foundry/slate/widgets-chart.md | https://www.palantir.com/docs/foundry/slate/widgets-chart/ |
+| Container | palantir/docs/foundry/slate/widgets-container.md | https://www.palantir.com/docs/foundry/slate/widgets-container/ |
+| Control | palantir/docs/foundry/slate/widgets-control.md | https://www.palantir.com/docs/foundry/slate/widgets-control/ |
+| Platform | palantir/docs/foundry/slate/widgets-platform.md | https://www.palantir.com/docs/foundry/slate/widgets-platform/ |
+| Text | palantir/docs/foundry/slate/widgets-text.md | https://www.palantir.com/docs/foundry/slate/widgets-text/ |
+| Time | palantir/docs/foundry/slate/widgets-time.md | https://www.palantir.com/docs/foundry/slate/widgets-time/ |
+| Visualization | palantir/docs/foundry/slate/widgets-visualization.md | https://www.palantir.com/docs/foundry/slate/widgets-visualization/ |
 
 #### foundry/solution-designer (7/7 copied)
 
@@ -4086,25 +4086,25 @@ Hierarchical catalog of documentation pages and other official publications.
 | Troubleshooting | palantir/docs/foundry/solution-designer/troubleshooting.md | https://www.palantir.com/docs/foundry/solution-designer/troubleshooting/ |
 | Tutorial: Create your first diagram | palantir/docs/foundry/solution-designer/tutorial-create-your-first-diagram.md | https://www.palantir.com/docs/foundry/solution-designer/tutorial-create-your-first-diagram/ |
 
-#### foundry/sql-warehousing (3/15 copied)
+#### foundry/sql-warehousing (15/15 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Arrow Flight SQL | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/arrow-flight-sql/ |
-| Compute usage | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/compute-usage/ |
-| Furnace | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/furnace/ |
-| Ad hoc Iceberg metadata updates | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/iceberg-metadata/ |
-| Add SQL worksheets to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/marketplace-sql-worksheets/ |
+| Arrow Flight SQL | palantir/docs/foundry/sql-warehousing/arrow-flight-sql.md | https://www.palantir.com/docs/foundry/sql-warehousing/arrow-flight-sql/ |
+| Compute usage | palantir/docs/foundry/sql-warehousing/compute-usage.md | https://www.palantir.com/docs/foundry/sql-warehousing/compute-usage/ |
+| Furnace | palantir/docs/foundry/sql-warehousing/furnace.md | https://www.palantir.com/docs/foundry/sql-warehousing/furnace/ |
+| Ad hoc Iceberg metadata updates | palantir/docs/foundry/sql-warehousing/iceberg-metadata.md | https://www.palantir.com/docs/foundry/sql-warehousing/iceberg-metadata/ |
+| Add SQL worksheets to a Marketplace product | palantir/docs/foundry/sql-warehousing/marketplace-sql-worksheets.md | https://www.palantir.com/docs/foundry/sql-warehousing/marketplace-sql-worksheets/ |
 | Ontology SQL | palantir/docs/foundry/sql-warehousing/ontology-sql.md | https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/ |
 | Overview | palantir/docs/foundry/sql-warehousing/overview.md | https://www.palantir.com/docs/foundry/sql-warehousing/overview/ |
-| SQL console | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-console/ |
-| Manage SQL definitions for an output | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-definitions/ |
-| SQL dialect | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-dialect/ |
-| SQL examples | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-examples/ |
+| SQL console | palantir/docs/foundry/sql-warehousing/sql-console.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-console/ |
+| Manage SQL definitions for an output | palantir/docs/foundry/sql-warehousing/sql-definitions.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-definitions/ |
+| SQL dialect | palantir/docs/foundry/sql-warehousing/sql-dialect.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-dialect/ |
+| SQL examples | palantir/docs/foundry/sql-warehousing/sql-examples.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-examples/ |
 | Ontology SQL functions | palantir/docs/foundry/sql-warehousing/sql-functions.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/ |
-| SQL permissions | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-permissions/ |
-| SQL Studio | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-studio/ |
-| SQL worksheets | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/worksheets/ |
+| SQL permissions | palantir/docs/foundry/sql-warehousing/sql-permissions.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-permissions/ |
+| SQL Studio | palantir/docs/foundry/sql-warehousing/sql-studio.md | https://www.palantir.com/docs/foundry/sql-warehousing/sql-studio/ |
+| SQL worksheets | palantir/docs/foundry/sql-warehousing/worksheets.md | https://www.palantir.com/docs/foundry/sql-warehousing/worksheets/ |
 
 #### foundry/superrepo (9/9 copied)
 
