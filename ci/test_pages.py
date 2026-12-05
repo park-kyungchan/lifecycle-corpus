@@ -483,8 +483,9 @@ class ReleasesSiteCommunityTest(Scratch):
                   '<img alt="" class="avatar" src="https://example.org/a.png"> quoted_staffer:</div>'
                   '<blockquote><p>Stamp every crate.</p></blockquote></aside>'
                   '<p>Agreed, cc <a class="mention" href="/u/mentioned_user">@mentioned_user</a> and '
-                  '<a class="mention-group" href="/g/Yardhands">@Yardhands</a>.</p>')
-        post = {"post_number": 1, "post_type": 1, "username": "quoted_staffer",
+                  '<a class="mention-group" href="/g/Yardhands">@Yardhands</a>.</p>'
+                  '<p>Hi quoted_staffer, this will help. Best, Quinn Yardley</p>')
+        post = {"post_number": 1, "post_type": 1, "username": "quoted_staffer", "name": "Quinn Yardley",
                 "primary_group_name": "Palantirians", "admin": False, "moderator": False,
                 "created_at": "2026-02-10T09:00:00Z", "updated_at": "2026-02-10T09:00:00Z",
                 "cooked": cooked}
@@ -498,7 +499,8 @@ class ReleasesSiteCommunityTest(Scratch):
         text = out.read_text(encoding="utf-8")
         self.assertIn("> Stamp every crate.", text)
         self.assertIn("Agreed, cc @user and [@Yardhands](/g/Yardhands).", text)
-        for forbidden in ("quoted_staffer", "mentioned_user", "a.png"):
+        self.assertIn("Hi [user], this will help. Best, [user]", text)
+        for forbidden in ("quoted_staffer", "mentioned_user", "a.png", "Quinn Yardley"):
             self.assertNotIn(forbidden, text)
 
 
