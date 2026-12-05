@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 2020 | 3331 |
+| `docs/foundry` | 2041 | 3331 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -2812,31 +2812,31 @@ Hierarchical catalog of documentation pages and other official publications.
 | UseTasks hook | palantir/docs/foundry/ontology-sdk-react-applications/usetasks-hook.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-hook/ |
 | UseTasks reference | palantir/docs/foundry/ontology-sdk-react-applications/usetasks-tsx.md | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-tsx/ |
 
-#### foundry/optimizing-pipelines (0/21 copied)
+#### foundry/optimizing-pipelines (21/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Apply Spark profiles | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/apply-spark-profiles/ |
-| Debug a failing job | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-job/ |
-| Debug a failing pipeline | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-pipeline/ |
-| Debug a failing stream | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-stream/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/hive-style-partitioning/ |
-| Managed profiles | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/managed-profiles/ |
-| Native acceleration | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/native-acceleration/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/overview/ |
-| Advanced details | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-advanced/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-overview/ |
-| Set up a projection | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-setup/ |
-| Comparison with hive-style partitioning | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-vs-hive-style-partitioning/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-concepts/ |
-| Spark optimization | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-optimization/ |
-| Spark profiles reference | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-profiles-reference/ |
-| Spark UI | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-ui/ |
-| Troubleshoot out-of-memory errors | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/troubleshoot-ooms/ |
-| Troubleshooting schedules | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/troubleshoot-schedules/ |
-| Understand compute usage | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-compute/ |
-| Understand Spark details | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-spark-details/ |
-| Usage optimization | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/usage-optimization/ |
+| Apply Spark profiles | palantir/docs/foundry/optimizing-pipelines/apply-spark-profiles.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/apply-spark-profiles/ |
+| Debug a failing job | palantir/docs/foundry/optimizing-pipelines/debug-job.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-job/ |
+| Debug a failing pipeline | palantir/docs/foundry/optimizing-pipelines/debug-pipeline.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-pipeline/ |
+| Debug a failing stream | palantir/docs/foundry/optimizing-pipelines/debug-stream.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-stream/ |
+| Overview | palantir/docs/foundry/optimizing-pipelines/hive-style-partitioning.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/hive-style-partitioning/ |
+| Managed profiles | palantir/docs/foundry/optimizing-pipelines/managed-profiles.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/managed-profiles/ |
+| Native acceleration | palantir/docs/foundry/optimizing-pipelines/native-acceleration.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/native-acceleration/ |
+| Overview | palantir/docs/foundry/optimizing-pipelines/overview.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/overview/ |
+| Advanced details | palantir/docs/foundry/optimizing-pipelines/projections-advanced.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-advanced/ |
+| Overview | palantir/docs/foundry/optimizing-pipelines/projections-overview.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-overview/ |
+| Set up a projection | palantir/docs/foundry/optimizing-pipelines/projections-setup.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-setup/ |
+| Comparison with hive-style partitioning | palantir/docs/foundry/optimizing-pipelines/projections-vs-hive-style-partitioning.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-vs-hive-style-partitioning/ |
+| Core concepts | palantir/docs/foundry/optimizing-pipelines/spark-concepts.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-concepts/ |
+| Spark optimization | palantir/docs/foundry/optimizing-pipelines/spark-optimization.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-optimization/ |
+| Spark profiles reference | palantir/docs/foundry/optimizing-pipelines/spark-profiles-reference.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-profiles-reference/ |
+| Spark UI | palantir/docs/foundry/optimizing-pipelines/spark-ui.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-ui/ |
+| Troubleshoot out-of-memory errors | palantir/docs/foundry/optimizing-pipelines/troubleshoot-ooms.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/troubleshoot-ooms/ |
+| Troubleshooting schedules | palantir/docs/foundry/optimizing-pipelines/troubleshoot-schedules.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/troubleshoot-schedules/ |
+| Understand compute usage | palantir/docs/foundry/optimizing-pipelines/understand-compute.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-compute/ |
+| Understand Spark details | palantir/docs/foundry/optimizing-pipelines/understand-spark-details.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-spark-details/ |
+| Usage optimization | palantir/docs/foundry/optimizing-pipelines/usage-optimization.md | https://www.palantir.com/docs/foundry/optimizing-pipelines/usage-optimization/ |
 
 #### foundry/palantir-extension-for-visual-studio-code (11/11 copied)
 
