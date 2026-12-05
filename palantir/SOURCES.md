@@ -12,10 +12,10 @@ Hierarchical catalog of documentation pages and other official publications.
 | `docs/foundry` | 3799 | 3803 |
 | `docs/gotham` | 9 | 9 |
 | `blog` | 4 | 283 |
-| `community` | 1379 | 1379 |
-| `site` | 46 | 47 |
+| `community` | 1382 | 1382 |
+| `site` | 149 | 157 |
 | `talk-video` | 42 | 142 |
-| `whitepaper` | 18 | 22 |
+| `whitepaper` | 43 | 49 |
 
 ## Documentation
 
@@ -5334,7 +5334,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | — | zrozumieć-palantir-fakty-i-mity-afa49bcfb8ab | not copied | https://blog.palantir.com/zrozumieć-palantir-fakty-i-mity-afa49bcfb8ab |
 | — | à-propos-de-palantir-5db49a75466b | not copied | https://blog.palantir.com/à-propos-de-palantir-5db49a75466b |
 
-### community (1379/1379 copied)
+### community (1382/1382 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
@@ -5375,6 +5375,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2026-06-09 | GPU resource allocation on sidecar transforms | palantir/writing/community/6748-gpu-resource-allocation-on-sidecar-transforms.md | https://community.palantir.com/t/6748 |
 | 2026-06-03 | Can I find/recover deleted projects? | palantir/writing/community/6715-can-i-find-recover-deleted-projects.md | https://community.palantir.com/t/6715 |
 | 2026-05-28 | Object Type Property Precise Usage identification | palantir/writing/community/6678-object-type-property-precise-usage-identification.md | https://community.palantir.com/t/6678 |
+| 2026-05-13 | About the Show & Tell category | palantir/writing/community/6579-about-the-show-tell-category.md | https://community.palantir.com/t/6579 |
 | 2026-05-12 | How to execute stateful Python functions? | palantir/writing/community/6574-how-to-execute-stateful-python-functions.md | https://community.palantir.com/t/6574 |
 | 2026-05-11 | Ontology Replacement Pipeline Mechanics | palantir/writing/community/6570-ontology-replacement-pipeline-mechanics.md | https://community.palantir.com/t/6570 |
 | 2026-05-08 | Making iteration speed faster | palantir/writing/community/6565-making-iteration-speed-faster.md | https://community.palantir.com/t/6565 |
@@ -6586,6 +6587,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2024-05-28 | Python transforms - "cannot import 'datasets' from 'myproject'" on folder name change | palantir/writing/community/271-python-transforms-cannot-import-datasets-from-myproject-on-folder-name-change.md | https://community.palantir.com/t/271 |
 | 2024-05-28 | Are "Views" supported by Dev-ops? | palantir/writing/community/272-are-views-supported-by-dev-ops.md | https://community.palantir.com/t/272 |
 | 2024-05-28 | How can I access the Palantir Developer Community | palantir/writing/community/273-how-can-i-access-the-palantir-developer-community.md | https://community.palantir.com/t/273 |
+| 2024-05-28 | Community Announcements | palantir/writing/community/274-community-announcements.md | https://community.palantir.com/t/274 |
 | 2024-05-28 | Multiple append outputs in Builder changes are not independent | palantir/writing/community/277-multiple-append-outputs-in-builder-changes-are-not-independent.md | https://community.palantir.com/t/277 |
 | 2024-05-28 | Getting Window Time for Tumbling Event Time Window | palantir/writing/community/279-getting-window-time-for-tumbling-event-time-window.md | https://community.palantir.com/t/279 |
 | 2024-05-27 | Notepad - Custom fonts? | palantir/writing/community/269-notepad-custom-fonts.md | https://community.palantir.com/t/269 |
@@ -6717,28 +6719,106 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2024-03-08 | CSV Files instead of parquet? | palantir/writing/community/41-csv-files-instead-of-parquet.md | https://community.palantir.com/t/41 |
 | 2024-03-08 | Strategy for Ingesting and Unifying thousands of Excel Files with Varied Schemas | palantir/writing/community/42-strategy-for-ingesting-and-unifying-thousands-of-excel-files-with-varied-schemas.md | https://community.palantir.com/t/42 |
 | 2024-03-08 | Creating Printable Versions of Slate Dashboards | palantir/writing/community/44-creating-printable-versions-of-slate-dashboards.md | https://community.palantir.com/t/44 |
+| 2024-02-28 | Inside the Product | palantir/writing/community/21-inside-the-product.md | https://community.palantir.com/t/21 |
 
-### site (46/47 copied)
+### site (149/157 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| 2026-11-17 | 2026 Wisdom of Crowds® ModelOps Market Study | palantir/writing/site/2026-wisdom-of-crowds-r-modelops-market-study.md | https://www.palantir.com/2026-wisdom-of-crowds-r-modelops-market-study/ |
 | 2026-11-06 | Foundry | palantir/writing/site/platforms/foundry.md | https://www.palantir.com/platforms/foundry/ |
 | 2026-11-05 | AIP Support | palantir/writing/site/aip/support.md | https://www.palantir.com/aip/support/ |
+| 2026-11-03 | 2026 AI Development Platforms Market Study | palantir/writing/site/2026-ai-development-platforms-market-study.md | https://www.palantir.com/2026-ai-development-platforms-market-study/ |
+| 2026-10-23 | Palantir's Privacy Statement | palantir/writing/site/privacy-and-security.md | https://www.palantir.com/privacy-and-security/ |
+| 2026-10-22 | DORA: Disconnected Ontology; Resilient Architecture | palantir/writing/site/dora.md | https://www.palantir.com/dora/ |
+| 2026-10-22 | Palantir International Partners | palantir/writing/site/partners/international.md | https://www.palantir.com/partners/international/ |
+| 2026-10-22 | Palantir Technical Partners | palantir/writing/site/partners/technical.md | https://www.palantir.com/partners/technical/ |
+| 2026-10-22 | Partnership Vanguard | palantir/writing/site/partnership-vanguard.md | https://www.palantir.com/partnership-vanguard/ |
 | 2026-10-21 | AIP for Developers | palantir/writing/site/aip/developers.md | https://www.palantir.com/aip/developers/ |
 | 2026-10-21 | Palantir for Developers | palantir/writing/site/developers.md | https://www.palantir.com/developers/ |
+| 2026-09-29 | Army Vantage | palantir/writing/site/army-vantage.md | https://www.palantir.com/army-vantage/ |
 | 2026-09-09 | Palantir Sovereign AI OS Reference Architecture with NVIDIA | palantir/writing/site/sovereignaios.md | https://www.palantir.com/sovereignaios/ |
+| 2026-08-26 | ShipOS | palantir/writing/site/shipos.md | https://www.palantir.com/shipos/ |
+| 2026-07-24 | DevCon Archive | palantir/writing/site/devcon-archive.md | https://www.palantir.com/devcon-archive/ |
+| 2026-07-24 | DevCon | palantir/writing/site/devcon.md | https://www.palantir.com/devcon/ |
 | 2026-07-07 | AI Sovereignty Is Your Alpha | palantir/writing/site/ai-sovereignty-is-your-alpha.md | https://www.palantir.com/ai-sovereignty-is-your-alpha/ |
+| 2026-07-06 | PalVets | palantir/writing/site/veterans.md | https://www.palantir.com/veterans/ |
 | 2026-06-29 | Open Model Engine | palantir/writing/site/sovereignaios-modelengine.md | https://www.palantir.com/sovereignaios-modelengine/ |
 | 2026-06-15 | Sovereign AI | palantir/writing/site/protect-your-sovereignty.md | https://www.palantir.com/protect-your-sovereignty/ |
+| 2026-06-12 | Security Forge | palantir/writing/site/security-forge.md | https://www.palantir.com/security-forge/ |
+| 2026-05-12 | DevCon5 | palantir/writing/site/devcon5.md | https://www.palantir.com/devcon5/ |
+| 2026-03-26 | DevCon4 | palantir/writing/site/devcon4.md | https://www.palantir.com/devcon4/ |
+| 2026-03-09 | USG Recruitment Initiative | palantir/writing/site/usg-recruitment.md | https://www.palantir.com/usg-recruitment/ |
+| 2026-03-06 | American Tech Fellowship | palantir/writing/site/american-tech-fellowship.md | https://www.palantir.com/american-tech-fellowship/ |
 | 2026-02-24 | AIP AgentCamp | palantir/writing/site/platforms/aip/agentcamp.md | https://www.palantir.com/platforms/aip/agentcamp/ |
+| 2026-02-10 | US Public Policy Positions | palantir/writing/site/us-public-policy-positions.md | https://www.palantir.com/us-public-policy-positions/ |
+| 2026-02-05 | Accelerate Enterprise Data Migration With Palantir AIP | palantir/writing/site/migration.md | https://www.palantir.com/migration/ |
+| 2026-01-22 | ShipOS - American Tech Fellowship | palantir/writing/site/shipos-atf.md | https://www.palantir.com/shipos-atf/ |
 | 2026-01-12 | Ontology | palantir/writing/site/platforms/foundry/foundry-ontology.md | https://www.palantir.com/platforms/foundry/foundry-ontology/ |
 | 2026-01-12 | Ontology | palantir/writing/site/platforms/ontology.md | https://www.palantir.com/platforms/ontology/ |
+| 2025-12-18 | Impact \| Disaster Response JPN | palantir/writing/site/impact-or-disaster-response-jpn.md | https://www.palantir.com/impact-or-disaster-response-jpn/ |
+| 2025-12-04 | Palantir \| Chain Reaction | palantir/writing/site/chain-reaction.md | https://www.palantir.com/chain-reaction/ |
+| 2025-11-26 | Defense OSDK | palantir/writing/site/defense/sdk.md | https://www.palantir.com/defense/sdk/ |
+| 2025-10-15 | TITAN | palantir/writing/site/titan.md | https://www.palantir.com/titan/ |
+| 2025-10-07 | 2025 Wisdom of Crowds Agentic AI Market Study | palantir/writing/site/2025-wisdom-of-crowds-agentic-ai-market-study.md | https://www.palantir.com/2025-wisdom-of-crowds-agentic-ai-market-study/ |
+| 2025-10-03 | AIPCon | palantir/writing/site/aipcon.md | https://www.palantir.com/aipcon/ |
+| 2025-10-02 | DevCon2 | palantir/writing/site/devcon/dc2.md | https://www.palantir.com/devcon/dc2/ |
+| 2025-10-02 | DevCon3 | palantir/writing/site/devcon3.md | https://www.palantir.com/devcon3/ |
+| 2025-09-19 | Army Intelligence Data Platform (AIDP) | palantir/writing/site/army-intelligence-data-platform.md | https://www.palantir.com/army-intelligence-data-platform/ |
+| 2025-06-17 | AIP Now Privacy Statement | palantir/writing/site/aip-now-statement.md | https://www.palantir.com/aip-now-statement/ |
+| 2025-06-17 | Send a Data Request | palantir/writing/site/privacy-and-security/data-request.md | https://www.palantir.com/privacy-and-security/data-request/ |
+| 2025-06-06 | Beyond Anonymization (Palantir Explained, #3) | palantir/writing/site/beyond-anonymization.md | https://www.palantir.com/beyond-anonymization/ |
+| 2025-06-06 | Designing for Deletion (Palantir Explained, #6) | palantir/writing/site/designing-for-deletion.md | https://www.palantir.com/designing-for-deletion/ |
+| 2025-06-06 | Palantir Explained | palantir/writing/site/palantir-explained.md | https://www.palantir.com/palantir-explained/ |
+| 2025-06-06 | Palantir is Not a Data Company (Palantir Explained, #1) | palantir/writing/site/palantir-is-not-a-data-company.md | https://www.palantir.com/palantir-is-not-a-data-company/ |
+| 2025-06-06 | Palantir Is Still Not a Data Company (Palantir Explained, #7) | palantir/writing/site/palantir-is-still-not-a-data-company.md | https://www.palantir.com/palantir-is-still-not-a-data-company/ |
+| 2025-06-06 | Privacy & Civil Liberties Engineering (Palantir Explained, #5) | palantir/writing/site/privacy-and-civil-liberties-engineering.md | https://www.palantir.com/privacy-and-civil-liberties-engineering/ |
+| 2025-06-06 | Purpose-based Access Controls at Palantir (Palantir Explained, #2) | palantir/writing/site/purpose-based-access-controls.md | https://www.palantir.com/purpose-based-access-controls/ |
+| 2025-06-06 | Trust in Data (Palantir Explained, #4) | palantir/writing/site/trust-in-data.md | https://www.palantir.com/trust-in-data/ |
+| 2025-06-03 | DevCon Fellowship | palantir/writing/site/devcon-on-your-mark.md | https://www.palantir.com/devcon-on-your-mark/ |
+| 2025-06-03 | DevCon Fellowship | palantir/writing/site/devcon-submit.md | https://www.palantir.com/devcon-submit/ |
+| 2025-06-03 | DevCon Fellowship | palantir/writing/site/devcon/fellowship.md | https://www.palantir.com/devcon/fellowship/ |
+| 2025-05-29 | Next-Gen Interoperability | palantir/writing/site/interoperability.md | https://www.palantir.com/interoperability/ |
 | 2025-05-08 | PCL | palantir/writing/site/pcl.md | https://www.palantir.com/pcl/ |
 | 2025-05-07 | Palantir PCL \| Thought Leadership | palantir/writing/site/pcl/thought-leadership.md | https://www.palantir.com/pcl/thought-leadership/ |
 | 2025-05-02 | PCL \| Team | palantir/writing/site/pcl/team.md | https://www.palantir.com/pcl/team/ |
+| 2025-04-18 | Palantir Fraud Detection | palantir/writing/site/palantir-fraud-detection.md | https://www.palantir.com/palantir-fraud-detection/ |
+| 2025-04-10 | Foundry Entity Resolution | palantir/writing/site/foundry-entity-resolution.md | https://www.palantir.com/foundry-entity-resolution/ |
+| 2025-04-10 | Rubix Technical Requirements | palantir/writing/site/rubix-specs.md | https://www.palantir.com/rubix-specs/ |
+| 2025-04-10 | Rubix | palantir/writing/site/rubix.md | https://www.palantir.com/rubix/ |
+| 2025-03-31 | Fabrice Brégier: «Palantir Veut être un acteur majeur de la tech Française » | palantir/writing/site/fabrice-bregier-palantir-veut-etre-un-acteur-majeur-de-la-tech-francaise.md | https://www.palantir.com/fabrice-bregier-palantir-veut-etre-un-acteur-majeur-de-la-tech-francaise/ |
+| 2025-03-31 | Interview with Fabrice Brégier, President of Palantir France | palantir/writing/site/interview-with-fabrice-bregier-president-of-palantir-france.md | https://www.palantir.com/interview-with-fabrice-bregier-president-of-palantir-france/ |
+| 2025-03-31 | Palantir Blog \| Kelly Explains His Decision to Join Palantir | palantir/writing/site/kelly-explains-his-decision-to-join-palantir.md | https://www.palantir.com/kelly-explains-his-decision-to-join-palantir/ |
+| 2025-03-31 | UK vaccine rollout success built on NHS determination and military precision | palantir/writing/site/nhs-vaccine-rollout-success-built-on-nhs-determination-and-military.md | https://www.palantir.com/nhs-vaccine-rollout-success-built-on-nhs-determination-and-military/ |
+| 2025-03-31 | Palantir Blog \| Palantir Mourns the Loss of Sergio Marchionne | palantir/writing/site/palantir-mourns-the-loss-of-sergio-marchionne.md | https://www.palantir.com/palantir-mourns-the-loss-of-sergio-marchionne/ |
+| 2025-03-11 | Palantir \| First Breakfast | palantir/writing/site/first-breakfast.md | https://www.palantir.com/first-breakfast/ |
+| 2025-03-06 | Mission Manager | palantir/writing/site/mission-manager.md | https://www.palantir.com/mission-manager/ |
+| 2025-01-15 | DevCon1 | palantir/writing/site/devcon/dc1.md | https://www.palantir.com/devcon/dc1/ |
+| 2025-01-07 | Titanium | palantir/writing/site/titanium.md | https://www.palantir.com/titanium/ |
+| 2024-11-01 | Warp Speed | palantir/writing/site/warpspeed.md | https://www.palantir.com/warpspeed/ |
+| 2024-10-16 | Thank You \| 2024 Wisdom of Crowds ModelOps Market Study | palantir/writing/site/2024-modelops-market-study/download.md | https://www.palantir.com/2024-modelops-market-study/download/ |
+| 2024-10-01 | Responsible Business & Sustainability | palantir/writing/site/responsible-business-and-sustainability.md | https://www.palantir.com/responsible-business-and-sustainability/ |
+| 2024-09-23 | Thank You \| 2024 Wisdom of Crowds AI / DS / ML Market Study | palantir/writing/site/2024-ai-ds-ml-market-study/download.md | https://www.palantir.com/2024-ai-ds-ml-market-study/download/ |
+| 2024-06-06 | AIP for Asset Maintenance Scheduling | palantir/writing/site/aip-for-asset-maintenance-scheduling.md | https://www.palantir.com/aip-for-asset-maintenance-scheduling/ |
+| 2024-06-06 | AIP for EHS Risk Management | palantir/writing/site/aip-for-ehs-risk-management.md | https://www.palantir.com/aip-for-ehs-risk-management/ |
+| 2024-06-06 | AIP for Maintenance Assistance | palantir/writing/site/aip-for-maintenance-assistance.md | https://www.palantir.com/aip-for-maintenance-assistance/ |
+| 2024-06-06 | AIP for Program Knowledge Management | palantir/writing/site/aip-for-program-knowledge-management.md | https://www.palantir.com/aip-for-program-knowledge-management/ |
+| 2024-06-06 | AIP for Public Consultation Analysis | palantir/writing/site/aip-for-public-consultation-analysis.md | https://www.palantir.com/aip-for-public-consultation-analysis/ |
+| 2024-06-06 | AIP for Sustainable Solutions | palantir/writing/site/aip-for-sustainable-solutions.md | https://www.palantir.com/aip-for-sustainable-solutions/ |
+| 2024-06-06 | AIP for Wastewater System Optimization | palantir/writing/site/aip-for-wastewater-system-optimization.md | https://www.palantir.com/aip-for-wastewater-system-optimization/ |
+| 2024-06-06 | AIP for Work Breakdown Structure Creator | palantir/writing/site/aip-for-work-breakdown-structure-creator.md | https://www.palantir.com/aip-for-work-breakdown-structure-creator/ |
+| 2024-06-06 | AIP Sensor Integration for Wastewater Management | palantir/writing/site/aip-sensor-integration-for-wastewater-management.md | https://www.palantir.com/aip-sensor-integration-for-wastewater-management/ |
+| 2024-04-23 | Cookies at Palantir.com | palantir/writing/site/cookie-statement.md | https://www.palantir.com/cookie-statement/ |
 | 2024-04-18 | AIP for Defense | palantir/writing/site/platforms/aip/defense.md | https://www.palantir.com/platforms/aip/defense/ |
+| 2024-03-21 | Homepage | palantir/writing/site/index.md | https://www.palantir.com/ |
+| 2024-03-21 | Homepage | palantir/writing/site/new-homepage.md | https://www.palantir.com/new-homepage/ |
 | 2024-03-21 | AIP \| Artificial Intelligence Platform | palantir/writing/site/platforms/aip.md | https://www.palantir.com/platforms/aip/ |
+| 2024-02-20 | Palantir Human Rights Policy | palantir/writing/site/human-rights.md | https://www.palantir.com/human-rights/ |
+| 2024-01-25 | Palantir Blog | palantir/writing/site/blog.md | https://www.palantir.com/blog/ |
+| 2023-12-08 | Attributes \| Security \| Website Content Accessibility Guidelines (WCAG) | palantir/writing/site/attributes/security/wcag.md | https://www.palantir.com/attributes/security/wcag/ |
+| 2023-11-16 | Master Classes | palantir/writing/site/master-classes.md | https://www.palantir.com/master-classes/ |
 | 2023-10-26 | AIP Bootcamp Program | palantir/writing/site/platforms/aip/bootcamp.md | https://www.palantir.com/platforms/aip/bootcamp/ |
+| 2023-08-31 | Palantir JP \| Home Page | palantir/writing/site/japan.md | https://www.palantir.com/japan/ |
 | 2023-08-22 | Gotham | palantir/writing/site/platforms/gotham.md | https://www.palantir.com/platforms/gotham/ |
 | 2023-06-08 | Apollo | palantir/writing/site/platforms/apollo.md | https://www.palantir.com/platforms/apollo/ |
 | 2023-05-18 | Apollo \| Solutions | palantir/writing/site/platforms/apollo/solutions.md | https://www.palantir.com/platforms/apollo/solutions/ |
@@ -6746,6 +6826,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2023-04-14 | Apollo \| Product | palantir/writing/site/platforms/apollo/product.md | https://www.palantir.com/platforms/apollo/product/ |
 | 2023-04-11 | BI / Analytics Integrations | palantir/writing/site/platforms/foundry/integrations/bi-analytics.md | https://www.palantir.com/platforms/foundry/integrations/bi-analytics/ |
 | 2023-04-11 | Data Platform / Data Warehouse / Data Lake Integrations | palantir/writing/site/platforms/foundry/integrations/data-platforms.md | https://www.palantir.com/platforms/foundry/integrations/data-platforms/ |
+| 2023-04-06 | Palantir Customer Success Services | palantir/writing/site/customer-success-services.md | https://www.palantir.com/customer-success-services/ |
 | 2023-03-14 | Foundry Dynamic Scheduling | palantir/writing/site/platforms/foundry/dynamic-scheduling.md | https://www.palantir.com/platforms/foundry/dynamic-scheduling/ |
 | 2023-03-10 | Palantir AI Policy Contributions | palantir/writing/site/pcl/palantir-ai-policy-contributions.md | https://www.palantir.com/pcl/palantir-ai-policy-contributions/ |
 | 2023-03-07 | Foundry Streaming | palantir/writing/site/platforms/foundry/streaming.md | https://www.palantir.com/platforms/foundry/streaming/ |
@@ -6753,21 +6834,53 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2023-03-02 | PCL \| AI Ethics | palantir/writing/site/pcl/palantir-ai-ethics.md | https://www.palantir.com/pcl/palantir-ai-ethics/ |
 | 2023-03-02 | PCL \| Principles | palantir/writing/site/pcl/principles.md | https://www.palantir.com/pcl/principles/ |
 | 2023-03-02 | Foundry Rules & Real-Time Alerting | palantir/writing/site/platforms/foundry/foundry-rules.md | https://www.palantir.com/platforms/foundry/foundry-rules/ |
+| 2023-02-24 | Palantir Information Security | palantir/writing/site/information-security.md | https://www.palantir.com/information-security/ |
+| 2023-01-17 | Generate Alpha | palantir/writing/site/alpha.md | https://www.palantir.com/alpha/ |
+| 2022-12-18 | End of Year Message from Palantir CEO Alex Karp | palantir/writing/site/end-of-year-message-from-alex-karp/2022.md | https://www.palantir.com/end-of-year-message-from-alex-karp/2022/ |
+| 2022-12-16 | Explore \| Vertex for Energy | palantir/writing/site/vertex-for-energy.md | https://www.palantir.com/vertex-for-energy/ |
 | 2022-12-03 | Foundry Pipeline Builder | palantir/writing/site/platforms/foundry/data-integration/pipeline-builder.md | https://www.palantir.com/platforms/foundry/data-integration/pipeline-builder/ |
 | 2022-12-03 | Palantir Foundry \| Digital Twin | palantir/writing/site/platforms/foundry/digital-twin.md | https://www.palantir.com/platforms/foundry/digital-twin/ |
+| 2022-11-22 | Palantir Climate Pledge | palantir/writing/site/climate-pledge.md | https://www.palantir.com/climate-pledge/ |
+| 2022-11-17 | Contact | palantir/writing/site/contact.md | https://www.palantir.com/contact/ |
+| 2022-11-10 | About | palantir/writing/site/about.md | https://www.palantir.com/about/ |
 | 2022-11-08 | Palantir Foundry \| Data Integration (Spotlight) | palantir/writing/site/platforms/foundry/data-integration.md | https://www.palantir.com/platforms/foundry/data-integration/ |
+| 2022-11-01 | Insights & Resources | palantir/writing/site/insights.md | https://www.palantir.com/insights/ |
 | 2022-11-01 | Foundry Open Architecture | palantir/writing/site/platforms/foundry/open-architecture.md | https://www.palantir.com/platforms/foundry/open-architecture/ |
+| 2022-10-20 | Palantir HyperAuto | palantir/writing/site/unlock.md | https://www.palantir.com/unlock/ |
 | 2022-10-06 | Apollo \| Content Hub | palantir/writing/site/platforms/apollo/content-hub.md | https://www.palantir.com/platforms/apollo/content-hub/ |
 | 2022-10-06 | Apollo \| Get Started | palantir/writing/site/platforms/apollo/get-started.md | https://www.palantir.com/platforms/apollo/get-started/ |
 | 2022-10-04 | Palantir Gotham Europa | palantir/writing/site/platforms/gotham/europa.md | https://www.palantir.com/platforms/gotham/europa/ |
 | 2022-09-22 | PCL Data Protection \| Data Lineage and Deletion | palantir/writing/site/pcl/data-protection/deletion.md | https://www.palantir.com/pcl/data-protection/deletion/ |
 | 2022-09-20 | Palantir Foundry \| Integrations Offering | palantir/writing/site/platforms/foundry/integrations.md | https://www.palantir.com/platforms/foundry/integrations/ |
 | 2022-09-20 | Palantir Foundry \| Integration Types | palantir/writing/site/platforms/foundry/integrations/integration-types.md | https://www.palantir.com/platforms/foundry/integrations/integration-types/ |
+| 2022-09-15 | Whitepaper \|  Moving Beyond Customer Analytics | palantir/writing/site/insights/moving-beyond-customer-analytics-whitepaper.md | https://www.palantir.com/insights/moving-beyond-customer-analytics-whitepaper/ |
+| 2022-09-15 | Thank You \| Moving Beyond Customer Analytics Whitepaper | palantir/writing/site/thank-you-or-moving-beyond-customer-analytics-whitepaper.md | https://www.palantir.com/thank-you-or-moving-beyond-customer-analytics-whitepaper/ |
+| 2022-08-08 | 2022 Annual Letter | palantir/writing/site/2022-annual-letter.md | https://www.palantir.com/2022-annual-letter/ |
+| 2022-08-08 | In Defense of Europe | palantir/writing/site/in-defense-of-europe/en.md | https://www.palantir.com/in-defense-of-europe/en/ |
+| 2022-08-08 | In Defense of Europe (Français) | palantir/writing/site/in-defense-of-europe/fr.md | https://www.palantir.com/in-defense-of-europe/fr/ |
+| 2022-07-05 | Explore \| Foundry Explained - Conversion | palantir/writing/site/foundry-explained-get-demo.md | https://www.palantir.com/foundry-explained-get-demo/ |
+| 2022-05-26 | Hannover Messe | palantir/writing/site/hannover.md | https://www.palantir.com/hannover/ |
 | 2022-05-19 | Data Science / AI, ML, OTP Integrations | palantir/writing/site/platforms/foundry/integrations/data-science.md | https://www.palantir.com/platforms/foundry/integrations/data-science/ |
+| 2022-03-25 | Responsible Disclosure | palantir/writing/site/responsible-disclosure.md | https://www.palantir.com/responsible-disclosure/ |
+| 2022-02-08 | Get Started | palantir/writing/site/contact/get-started.md | https://www.palantir.com/contact/get-started/ |
 | 2021-11-11 | PCL \| Advisors | palantir/writing/site/pcl/advisors.md | https://www.palantir.com/pcl/advisors/ |
 | 2021-11-11 | PCL \| Technologies | palantir/writing/site/pcl/technologies.md | https://www.palantir.com/pcl/technologies/ |
+| 2021-08-08 | Palantir & NCMEC | palantir/writing/site/ncmec.md | https://www.palantir.com/ncmec/ |
 | 2021-08-05 | Foundry \| Plans | palantir/writing/site/platforms/foundry/plans.md | https://www.palantir.com/platforms/foundry/plans/ |
+| 2021-08-04 | Attributes \| Security | palantir/writing/site/attributes/security.md | https://www.palantir.com/attributes/security/ |
+| 2021-08-03 | Attributes | palantir/writing/site/attributes.md | https://www.palantir.com/attributes/ |
+| 2021-08-03 | Attributes \| Interoperable | palantir/writing/site/attributes/interoperable.md | https://www.palantir.com/attributes/interoperable/ |
+| 2021-07-28 | Sitemap | palantir/writing/site/sitemap.md | https://www.palantir.com/sitemap/ |
+| 2021-07-26 | Modern Slavery Statement | palantir/writing/site/modern-slavery-statement.md | https://www.palantir.com/modern-slavery-statement/ |
+| 2021-07-26 | Terms and Conditions of Website Use | palantir/writing/site/terms-and-conditions.md | https://www.palantir.com/terms-and-conditions/ |
+| — | 2025-ai-ds-ml-market-study (404 on 2026-12-05) | not copied | https://www.palantir.com/2025-ai-ds-ml-market-study/ |
+| — | 2025-market-studies (404 on 2026-12-05) | not copied | https://www.palantir.com/2025-market-studies/ |
+| — | 2025-modelops-market-study (404 on 2026-12-05) | not copied | https://www.palantir.com/2025-modelops-market-study/ |
+| — | 500 (error page) | not copied | https://www.palantir.com/500/ |
+| — | pagenotfound (error page) | not copied | https://www.palantir.com/pagenotfound/ |
 | — | Palantir Platforms | palantir/writing/site/platforms.md | https://www.palantir.com/platforms/ |
+| — | search (site search, no content) | not copied | https://www.palantir.com/search/ |
+| — | security-advisories/log4j-vulnerability (Cloudflare challenge on 2026-12-05; not bypassed) | not copied | https://www.palantir.com/security-advisories/log4j-vulnerability/ |
 | — | sovereign (redirects to /404 on 2026-12-05) | not copied | https://www.palantir.com/sovereign/ |
 
 ### talk-video (42/142 copied)
@@ -6917,29 +7030,56 @@ Hierarchical catalog of documentation pages and other official publications.
 | — | Feature Release: Text Extract in AIP Workflow Optimization | palantir/talks/devcon6/devcon6-20-zDxL3OHLpqM.md | https://www.youtube.com/watch?v=zDxL3OHLpqM |
 | — | Platform APIs x SLB for Digital Sustainability | not copied | https://www.youtube.com/watch?v=zSUoC612YQ0 |
 
-### whitepaper (18/22 copied)
+### whitepaper (43/49 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| — | Annual Letter from the Chief Executive Officer, February 14, 2022 (German edition) | palantir/writing/whitepapers/1Ay2100DyKbfZUEN5fcNL2/Annual_Letter_from_A_Karp_February_14_2022_DE.md | https://www.palantir.com/assets/xrfr7uokpv1b/1Ay2100DyKbfZUEN5fcNL2/6695e3e5ccf10849da68318b6e879b2d/Annual_Letter_from_A_Karp_February_14_2022_DE.pdf |
 | — | How Institutions Make Their Decision Systems Digital, Sovereign, and Compounding | palantir/writing/whitepapers/1H8mpHbFf9NazSNp9OJzOJ/How_Institutions_Make_Their_Decision_Systems_Digital__Sovereign__and_Compounding.md | https://www.palantir.com/assets/xrfr7uokpv1b/1H8mpHbFf9NazSNp9OJzOJ/a5422292d41ea098df3d1a6b5a2354ed/How_Institutions_Make_Their_Decision_Systems_Digital__Sovereign__and_Compounding.pdf |
 | — | How to Avoid Transferring Your Alpha to a Hosted Model Provider | palantir/writing/whitepapers/1UfmQ3gDLQvpbWoQnop7G9/How_to_Avoid_Transferring_Your_Alpha_to_a_Hosted_Model_Provider.md | https://www.palantir.com/assets/xrfr7uokpv1b/1UfmQ3gDLQvpbWoQnop7G9/7f12d488b73af8f8be7ff55ff6fea539/How_to_Avoid_Transferring_Your_Alpha_to_a_Hosted_Model_Provider.pdf |
+| — | Palantir Response to UN SRHRP Letter, 22 May 2025 | palantir/writing/whitepapers/1aXqmYRvd1KY5SErhxQQyo/Palantir_Response_to_UN_SRHRP_Letter_-_22_May_2025.md | https://www.palantir.com/assets/xrfr7uokpv1b/1aXqmYRvd1KY5SErhxQQyo/59efaf38eb9c2494752f0131dce714a0/Palantir_Response_to_UN_SRHRP_Letter_-_22_May_2025.pdf |
+| — | Foundry for AML | palantir/writing/whitepapers/1faMo2Wb4LJzUZNt3tOmTm/Foundry_for_AML.md | https://www.palantir.com/assets/xrfr7uokpv1b/1faMo2Wb4LJzUZNt3tOmTm/14cc66723edced7355e90c6ef1b56246/Foundry_for_AML.pdf |
+| — | Protecting American Privacy: The Urgent Need for Congress to Act | palantir/writing/whitepapers/1k59iN7rZtJhlRdsiloZgM/Protecting_American_Privacy_The_Urgent_Need_for_Congress_to_Act_Final.md | https://www.palantir.com/assets/xrfr7uokpv1b/1k59iN7rZtJhlRdsiloZgM/0148802926d620cb5f699800d8b37f2f/Protecting_American_Privacy_The_Urgent_Need_for_Congress_to_Act_Final.pdf |
+| — | Protecting_American_Privacy_The_Urgent_Need_for_Congress_to_Act_Final.pdf (second URL of the asset answers HTML, not a PDF) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/1k59iN7rZtJhlRdsiloZgM/66769252203167e8c0b185f1c72d21a6/Protecting_American_Privacy_The_Urgent_Need_for_Congress_to_Act_Final.pdf |
 | — | Designing for Deletion: Tactics for Building an Effective Framework | palantir/writing/whitepapers/1vVMtC2km80oV596Gd4wHi/Designing_for_Deletion-_Tactics_for_Building_an_Effective_Framework.md | https://www.palantir.com/assets/xrfr7uokpv1b/1vVMtC2km80oV596Gd4wHi/2e0bed7f7c9c899ef2086b3eced949da/Designing_for_Deletion-_Tactics_for_Building_an_Effective_Framework.pdf |
+| — | Palantir Response to the NIH AIM-AHEAD RFI | palantir/writing/whitepapers/2K4Y5wNiBDm208ReEkEmeq/US______AIM-AHEAD_RFI_Palantir_Response.md | https://www.palantir.com/assets/xrfr7uokpv1b/2K4Y5wNiBDm208ReEkEmeq/97c1d998a97fac1c0cd458801f57f76c/US______AIM-AHEAD_RFI_Palantir_Response.pdf |
+| — | Palantir_Data_Processing_Terms.pdf (redirects to /data-protection/agreement on 2026-12-05) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/2VIpcXl5kVKOUf2epHUVqU/93aab60a454a33c30ef43943210ff101/Palantir_Data_Processing_Terms.pdf |
+| — | Palantir Response to Representative Trahan's Privacy Act RFI | palantir/writing/whitepapers/2sFPKKS7XJWUfVBCjXkAnw/Trahan_RFI_Palantir_Response.md | https://www.palantir.com/assets/xrfr7uokpv1b/2sFPKKS7XJWUfVBCjXkAnw/8f4c8dfd50e4e736e675676d7491119b/Trahan_RFI_Palantir_Response.pdf |
 | — | Foundry_Technical_Intro.pdf (redirects to /platforms/foundry/plans on 2026-12-05) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/2zAnKGE9fiyJNTZjHoKbDw/61d29e74c722ec9c45402950ccf0fe30/Foundry_Technical_Intro.pdf |
+| — | Foundry for AML (second asset) | palantir/writing/whitepapers/30qJLVSKsB5ZmfsvOydob6/Foundry_AMLpdf.md | https://www.palantir.com/assets/xrfr7uokpv1b/30qJLVSKsB5ZmfsvOydob6/a8e340705b1e71ef325d1839fb97ce6f/Foundry_AMLpdf.pdf |
 | — | Whitepaper_Foundry_Security_Overview.pdf (redirects to /platforms/foundry/plans on 2026-12-05) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/32WkbyZ8b2jNwfLXEfHKTs/1f87e937dcf54ece9c5c5f46e3ab17ed/Whitepaper_Foundry_Security_Overview.pdf |
 | — | Palantir Apollo Technical White Paper | palantir/writing/whitepapers/3B5KbQ9ujsiDCX4Tnfz3Hy/PalantirApolloTechnicalWhitePaper.md | https://www.palantir.com/assets/xrfr7uokpv1b/3B5KbQ9ujsiDCX4Tnfz3Hy/8d3ee9a6911665f036ce3d28c19cfa0d/PalantirApolloTechnicalWhitePaper.pdf |
+| — | The New Headwinds to Data-Driven Research | palantir/writing/whitepapers/3NI2dudCx486xD4K1tGJ7b/wp-new-headwinds-to-data-driven-research.md | https://www.palantir.com/assets/xrfr7uokpv1b/3NI2dudCx486xD4K1tGJ7b/60aa81a2f6e562fa966e45041a1d5861/wp-new-headwinds-to-data-driven-research.pdf |
+| — | Privacy and Civil Liberties at Palantir (1-pager) | palantir/writing/whitepapers/3UYgAzcOnfAbZuuWmK4H4o/Palantir_Privacy_and_Civil_Liberties__PCL__1-pager.md | https://www.palantir.com/assets/xrfr7uokpv1b/3UYgAzcOnfAbZuuWmK4H4o/b774596f399237aadb12685c76404cd6/Palantir_Privacy_and_Civil_Liberties__PCL__1-pager.pdf |
+| — | Annual Letter from the Chief Executive Officer, February 14, 2022 | palantir/writing/whitepapers/4MzniN2YSm3kR8XGZgUDLb/Annual_Letter_from_A._Karp_February_14__2022.md | https://www.palantir.com/assets/xrfr7uokpv1b/4MzniN2YSm3kR8XGZgUDLb/481ff749537f8ec5ef125da6bff95c8c/Annual_Letter_from_A._Karp_February_14__2022.pdf |
 | — | Apollo for Builders | palantir/writing/whitepapers/4TA6uSCJQAnPGQ2642uSKU/Apollo_for_Builders.md | https://www.palantir.com/assets/xrfr7uokpv1b/4TA6uSCJQAnPGQ2642uSKU/3a38de562968e3a2a9c99f8d96425c5f/Apollo_for_Builders.pdf |
 | — | Connecting AI and Machine Learning with Operations | palantir/writing/whitepapers/4mSNoWcwpgo5G8lRmBSnbk/Connecting_AI___Machine_Learning_with_Operations.md | https://www.palantir.com/assets/xrfr7uokpv1b/4mSNoWcwpgo5G8lRmBSnbk/2d33af8f6c717377197aae56d683f82d/Connecting_AI___Machine_Learning_with_Operations.pdf |
 | — | Evals as the Substrate for Sovereign AI | palantir/writing/whitepapers/4mztHRLrQU3T5CoNpX7QUH/Evals_as_the_Substrate_for_Sovereign_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/4mztHRLrQU3T5CoNpX7QUH/3e1ecde0ca3344937b813e55e8ea118b/Evals_as_the_Substrate_for_Sovereign_AI.pdf |
 | — | AI on RAILs: A Responsible AI Lifecycle Framework | palantir/writing/whitepapers/4nVc0FDbOrqeVHUZQdIcwZ/RAILS_Whitepaper-FINAL-.md | https://www.palantir.com/assets/xrfr7uokpv1b/4nVc0FDbOrqeVHUZQdIcwZ/21b4e3f13479ecf87c4da4fcc0e8c1a0/RAILS_Whitepaper-FINAL-.pdf |
+| — | Privacy and Civil Liberties at Palantir (2-pager) | palantir/writing/whitepapers/4wCVg3kkgQxyLLgDTkZYMl/Palantir_Privacy_and_Civil_Liberties__PCL__2-pager.md | https://www.palantir.com/assets/xrfr7uokpv1b/4wCVg3kkgQxyLLgDTkZYMl/1e77b1c85bd0d9942bf6defe33ffed85/Palantir_Privacy_and_Civil_Liberties__PCL__2-pager.pdf |
+| — | Palantir Response to Tradewind Responsible AI RFI (TW-21-004) | palantir/writing/whitepapers/53FYE3ZKaaJnn5IeLGjaru/Palantir_Technologies_Response_to_TW-21-004-Tradewind-Responsible-AI-RFI.md | https://www.palantir.com/assets/xrfr7uokpv1b/53FYE3ZKaaJnn5IeLGjaru/fcf94b198d094a277f94b07c1167bb00/Palantir_Technologies_Response_to_TW-21-004-Tradewind-Responsible-AI-RFI.pdf |
+| — | Palantir's Privacy Statement (July 2025) | palantir/writing/whitepapers/5hYHC1S8HI1JOMn6QhPkPv/Palantir-s_Privacy_Statement.md | https://www.palantir.com/assets/xrfr7uokpv1b/5hYHC1S8HI1JOMn6QhPkPv/9474352f5da333310d924d355fd17ad8/Palantir-s_Privacy_Statement.pdf |
+| — | Wisdom of Crowds AI Development Platforms Market Study 2026 (Dresner Advisory Services) | palantir/writing/whitepapers/5kNQtZPwTK3B0BePZ5t5q4/Wisdom_of_Crowds_AI_Development_Platforms_Market_Study_Report_2026_Dresner_Advisory_Services.md | https://www.palantir.com/assets/xrfr7uokpv1b/5kNQtZPwTK3B0BePZ5t5q4/37e151ca73e4138e0491b5ab5411dbab/Wisdom_of_Crowds_AI_Development_Platforms_Market_Study_Report_2026_Dresner_Advisory_Services.pdf |
 | — | Agentic_Governance_White_Paper.pdf (redirects to /404 on 2026-12-04) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/5mrqbUZiSS4sqXwJYIGlkt/8b5288fb15bd175a694c700a49c330db/Agentic_Governance_White_Paper.pdf |
 | — | AI Use Case Manager (one-pager) | palantir/writing/whitepapers/5qoigHZHwyIWyMVZDNrIwD/One-Pager_-_PCL_AI_Use_Case_Manager.md | https://www.palantir.com/assets/xrfr7uokpv1b/5qoigHZHwyIWyMVZDNrIwD/f0cd4fa5806195e9a2a65b58b4ddadd5/One-Pager_-_PCL_AI_Use_Case_Manager.pdf |
 | — | Trust in Data: Strategies to manage data quality, integrity, and transparency (US edition) | palantir/writing/whitepapers/621jZEFhAkzeFjj6fndeW/Trust_in_Data_Whitepaper__US_.md | https://www.palantir.com/assets/xrfr7uokpv1b/621jZEFhAkzeFjj6fndeW/f8e96ca8a08ee8afb50ad61ea3ff10a0/Trust_in_Data_Whitepaper__US_.pdf |
+| — | Palantir Response to the OSTP RFI on National Priorities for AI | palantir/writing/whitepapers/6AJzdNE8EeatEI0IeaSzKL/OSTP_National_Priorities_on_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/6AJzdNE8EeatEI0IeaSzKL/8e6c6765ec8b801ee9f36b74986a370f/OSTP_National_Priorities_on_AI.pdf |
+| — | Beyond Anonymisation: A comprehensive approach to handling personal data | palantir/writing/whitepapers/6SzyGOZfCBfLp13p3xvDRN/Anonymisation_-_Beyond_Anonymisation-_A_comprehensive_approach_to_handling_personal_data.md | https://www.palantir.com/assets/xrfr7uokpv1b/6SzyGOZfCBfLp13p3xvDRN/ed5effb54eb4eb8020be1ccccd3be406/Anonymisation_-_Beyond_Anonymisation-_A_comprehensive_approach_to_handling_personal_data.pdf |
+| — | Palantir Civilian Harm Mitigation Technical Whitepaper | palantir/writing/whitepapers/6aJVDr2Aisr1hjCr6s9Wjc/Civilian_Protection_Technical_Whitepaper.md | https://www.palantir.com/assets/xrfr7uokpv1b/6aJVDr2Aisr1hjCr6s9Wjc/f510a4a8637a013917ee5c61987ffb03/Civilian_Protection_Technical_Whitepaper.pdf |
+| — | Palantir Response to the OMB RFC on Advancing Governance, Innovation, and Risk Management for Agency Use of AI | palantir/writing/whitepapers/6aWKC3bppBpIdzg9nL2HH2/OMB-2023-0020-0125_attachment_1.md | https://www.palantir.com/assets/xrfr7uokpv1b/6aWKC3bppBpIdzg9nL2HH2/266c6747b52ef3b97570b67cc12a5221/OMB-2023-0020-0125_attachment_1.pdf |
+| — | Connected Biotech | palantir/writing/whitepapers/6l9L2yAXvoVTiM0HqJ75YX/Whitepaper_-_Connected_Biotech.md | https://www.palantir.com/assets/xrfr7uokpv1b/6l9L2yAXvoVTiM0HqJ75YX/88f205f5b670660ec7cd6ef8e952efc2/Whitepaper_-_Connected_Biotech.pdf |
 | — | Palantir Privacy and Governance Whitepaper | palantir/writing/whitepapers/6pey1VnYHULqeggNbPKqP0/Palantir_Privacy_and_Governance_Whitepaper__1_.md | https://www.palantir.com/assets/xrfr7uokpv1b/6pey1VnYHULqeggNbPKqP0/9f577de3e3dfb9fc031bd75dc7526517/Palantir_Privacy_and_Governance_Whitepaper__1_.pdf |
 | — | AutoResearch and the Fine-Tuning Ontology | palantir/writing/whitepapers/71GBpNOzMizxDnonP5d7ea/AutoResearch_and_the_Fine-Tuning_Ontology.md | https://www.palantir.com/assets/xrfr7uokpv1b/71GBpNOzMizxDnonP5d7ea/67a9967e58df7b8703269d0b60a33401/AutoResearch_and_the_Fine-Tuning_Ontology.pdf |
 | — | Palantir - Institutional Sovereignty in the Age of AI | palantir/writing/whitepapers/7BF74dqccPeVFMHRmy7FO3/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/7BF74dqccPeVFMHRmy7FO3/2a33ff9b4f9e11ba904445e637095960/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI.pdf |
 | — | Enabling Interoperability and Embracing Openness with Foundry | palantir/writing/whitepapers/7BxLPkTqJU9QhLTQCjJMo6/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.md | https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf |
 | — | Trust in Data: Strategies to manage data quality, integrity, and transparency (UK edition) | palantir/writing/whitepapers/7IZiLHYZth2kOPg75hfoYQ/Trust_in_Data_Whitepaper__UK_.md | https://www.palantir.com/assets/xrfr7uokpv1b/7IZiLHYZth2kOPg75hfoYQ/a962e4ef287b2443da2cf4b759905e79/Trust_in_Data_Whitepaper__UK_.pdf |
 | — | Apollo for the Edge | palantir/writing/whitepapers/ECuz16kcqKOQ2P0jBBnVy/ApolloForEdge.md | https://www.palantir.com/assets/xrfr7uokpv1b/ECuz16kcqKOQ2P0jBBnVy/fd84e054ee75b9baf9151851d1c30bf9/ApolloForEdge.pdf |
+| — | Palantir Response to the EC's Consultation on the White Paper on AI (2020) | palantir/writing/whitepapers/Og609jsS8O8GxvdpIckVY/Palantir_Statement_on_EC_Consultations_on_AI.2020_-_European_Commission.md | https://www.palantir.com/assets/xrfr7uokpv1b/Og609jsS8O8GxvdpIckVY/87dbd4dfbc563a0f5498114187ee5200/Palantir_Statement_on_EC_Consultations_on_AI.2020_-_European_Commission.pdf |
 | — | Palantir Edge AI | palantir/writing/whitepapers/SobaEwwQdZKESeUTytnNP/Whitepaper_-_Palantir_Edge_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/SobaEwwQdZKESeUTytnNP/82aa2096b43f063f32f421717a5f50aa/Whitepaper_-_Palantir_Edge_AI.pdf |
 | — | Palantir Edge AI (same bytes as Whitepaper_-_Palantir_Edge_AI.pdf of this asset) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/SobaEwwQdZKESeUTytnNP/ce4fbcda43b858b8901384f80659a464/whitepaper-palantir-edge-ai.pdf |
+| — | Annual Letter from the Chief Executive Officer, February 14, 2022 (French edition) | palantir/writing/whitepapers/W50rnmkEpjq90M42T8OO7/Annual_Letter_from_A._Karp_February_14__2022_FR.md | https://www.palantir.com/assets/xrfr7uokpv1b/W50rnmkEpjq90M42T8OO7/9176a80a534653277c93c54a0d03fb89/Annual_Letter_from_A._Karp_February_14__2022_FR.pdf |
+| — | Palantir Response to the NIST RFI (NIST-2023-0009) | palantir/writing/whitepapers/iTB2gaOH1cDSp9PPCG9HS/NIST-2023-0009-0129_attachment_1.md | https://www.palantir.com/assets/xrfr7uokpv1b/iTB2gaOH1cDSp9PPCG9HS/c571f6a9c0af28b5b4f7536db4db0137/NIST-2023-0009-0129_attachment_1.pdf |
+| — | Foundry Technical Overview (2022) | palantir/writing/whitepapers/mhoyY4c8vdVlJhulDStk2/Whitepaper_-_Foundry_2022.md | https://www.palantir.com/assets/xrfr7uokpv1b/mhoyY4c8vdVlJhulDStk2/a7340768109c8e8d79d00b4cb99d8e70/Whitepaper_-_Foundry_2022.pdf |
+| — | Palantir Australia Response to the Supporting Responsible AI Discussion Paper | palantir/writing/whitepapers/w7vP09t8gm1WJQ0lrftru/Palantir_Australia_Response_to_Supporting_Responsible_AI_Discussion_Paper.md | https://www.palantir.com/assets/xrfr7uokpv1b/w7vP09t8gm1WJQ0lrftru/c81f736f6d135472541a236a5be3e902/Palantir_Australia_Response_to_Supporting_Responsible_AI_Discussion_Paper.pdf |
 | — | Palantir - Institutional Sovereignty in the Age of AI | palantir/writing/whitepapers/yF0AXklHQd7K3SqKICNTM/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI_1.md | https://www.palantir.com/assets/xrfr7uokpv1b/yF0AXklHQd7K3SqKICNTM/1514cc94c2969a12c3292f1775c95a43/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI_1.pdf |
+| — | Palantir Response to Amnesty International Letter, 9 April 2025 | palantir/writing/whitepapers/zzMTbXVl1o4SMyiUKJl4f/Palantir_09.04.2025_Response_to_Amnesty_International_Letter_TC_AMR_51_2025.6932.md | https://www.palantir.com/assets/xrfr7uokpv1b/zzMTbXVl1o4SMyiUKJl4f/9d85798bd9b30860df77d815b2a2d989/Palantir_09.04.2025_Response_to_Amnesty_International_Letter_TC_AMR_51_2025.6932.pdf |
