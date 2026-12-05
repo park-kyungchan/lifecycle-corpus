@@ -156,6 +156,7 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/resources/articles/best-practices-for-computer-and-browser-use-with-claude.md:409-419 · Anthropic writing: resource article, published 2026-05-13, copied 2026-12-05 · § Best practices regardless of classifier use
 - also: anthropic/writing/engineering/how-we-contain-claude.md:172-180 · Anthropic writing: engineering post, published 2026-05-25, copied 2026-12-05 · § Trusting what the agent reads
 - also: anthropic/writing/resources/articles/best-practices-for-computer-and-browser-use-with-claude.md:385-389 · Anthropic writing: resource article, published 2026-05-13, copied 2026-12-05 · § Using Claude’s built-in classifiers
+- also: anthropic/writing/research/prompt-injection-defenses.md:32-58 · Anthropic writing: research post, published 2025-11-24, copied 2026-12-05 · § Claude's progress on browser use robustness
 
 ## `operations.rollout`: How should agentic coding be rolled out across an engineering organisation?
 

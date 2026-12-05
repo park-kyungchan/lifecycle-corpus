@@ -54,7 +54,7 @@ Words are ANDed within 3 lines; a quoted argument is a phrase. Each hit gives pa
 | `api` | API: the Claude API from a program | 23 | 88 | anthropic/maps/cells/api.md |
 | `agents` | Agents: design, subagents, Agent SDK, managed agents, MCP | 26 | 125 | anthropic/maps/cells/agents.md |
 | `models` | Models: choice, capabilities, prompting, evals | 23 | 109 | anthropic/maps/cells/models.md |
-| `operations` | Operations: security, cost, governance, deployment, observability | 25 | 96 | anthropic/maps/cells/operations.md |
+| `operations` | Operations: security, cost, governance, deployment, observability | 25 | 97 | anthropic/maps/cells/operations.md |
 
 ## Known conflicts
 
@@ -114,7 +114,7 @@ Every name with the passages that say so: anthropic/maps/aliases.md.
 
 ## Counts
 
-Copies of Anthropic writing: 1285 (0 with the same body as another); decisions: 122 (0 silent); routes: 521; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-05.
+Copies of Anthropic writing: 1285 (0 with the same body as another); decisions: 122 (0 silent); routes: 522; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-05.
 
 ## Silent decisions
 

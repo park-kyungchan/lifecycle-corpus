@@ -4,7 +4,7 @@
 {"path": "anthropic/index/concepts.json", "sha256": "5fde036416bcf4c770240deb52ff85e32e332bf93e3a32915b19579dcc066701", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/index/conflicts.jsonl", "sha256": "8258dabc81a8c8e0f53f518ca3da52aa829ea991dbea4853802e0e5f3e0b1ed1", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/index/decisions.jsonl", "sha256": "7ddae252bea7ada3073321dc3616d216c0b2b448f3dc01cee7e31a7d094e69ab", "class": "index", "source": null, "copied": null, "title": null, "former": []}
-{"path": "anthropic/index/routes.jsonl", "sha256": "f8d9986ab4212aa49402afa9dd1d85d11dd61c850b09f4dfd346b04861f949e2", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "anthropic/index/routes.jsonl", "sha256": "5e7c50daa973984f9a648b02f2685c6651673f204eb85413c2db12a776ccd8b8", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/index/sources.jsonl", "sha256": "fe33b15cc090e5a7a2c20f2e0a4965e4c10d32f26da9f20f517724b04d0f28db", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/raw/catalogs/00-anthropic-index.md", "sha256": "0efd55cc5ae864e1a658390850c287298964a30d9ca829929c49b5ab9ba0a0a6", "class": "raw", "source": null, "copied": null, "title": "Anthropic & Claude Documentation Index", "former": ["docs/anthropic/00-anthropic-index.md"]}
 {"path": "anthropic/raw/catalogs/_citation_map.md", "sha256": "ae7cd09fc46e8442f6860489668cb31b8f67f9f1628c98cd366cf3fab0fe33d8", "class": "raw", "source": null, "copied": null, "title": null, "former": ["docs/anthropic/_citation_map.md"]}
