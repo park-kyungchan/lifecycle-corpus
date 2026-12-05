@@ -1,0 +1,26 @@
+# Raw transcript: From Customer Intelligence to Business Action | Zeta at AIPCon 11
+
+Source video: https://www.youtube.com/watch?v=MfNBuQzENF8
+Transcribed: the uploader's English subtitles, fetched with yt-dlp 2026.11.23 on 2026-12-05 and converted from WebVTT; refined by claude-sonnet-5-5.
+
+[00:05] Please welcome co-founder, chairman, CEO of Zeta Global, David A. Steinberg. I feel like I'm coming out to my bar mitzvah song. So, this is it's great to be here. So, we've had a bunch of companies today talking about how to save the world. We're now going to talk about how to do a better job with marketing. obviously much more important, but marketing is there's never been more data available to reach people and it has literally created a much bigger struggle to getting to the growth that most corporations want.
+
+[00:34] Where do they invest? Which markets to enter, which customers to prioritize? The volume of data was supposed to accelerate decisions, but it's clouding them. Zeta has built a powerful AIdriven customer intelligence engine. Say that three times fast. Our proprietary data cloud consisting of over 240 million Americans, 5 to7,000 data elements per person, and trillions of marketing signals coming in every moment of the day to our 800 current global clients, which
+
+[01:10] include more than 51% of the Fortune 100 today. At the center of that engine is Athena, which is our AI platform. Athena turns a massive amount of customer data into a clear understanding of who a customer is, what they care about, and what they should do next. Our current customers today are seeing a 6 to700% return on marketing spend and a 295% return on investment across technology.
+
+[01:50] To be clear, we help very large enterprises lower their marketing and CRM expense by up to 50% in real time while creating the outcomes that they're looking for as an organization. Even with that opportunity, brands need to realize value faster than ever before. The pressure is there. Marketing data often lives in totally separate systems in the same companies telling a completely different story. Before Zeta plus Athena's intelligence can do its best work, a brand has to be able to reconcile that landscape
+
+[02:28] and get the data into the same place. without it that can delay or dissipate the return on investment. I was going to say next slide but I have the thing to push it. So uh that is why Zeta is partnering with Palunteer. This is a true 1 + 1 equals 4 helping brands to put unrivaled customer intelligence to work sooner and faster. Palunteer changes the starting point. It gives the brand a clear real-time view of its own business. So Zeta
+
+[03:03] can then apply our AIdriven customer intelligence with the right context right from the start. Zeta brings the added customer understanding back into Palunteer where it can immediately inform the decision the business needs to make. And throughout the brand stays in controls of its data, privacy and security which is built into the connection. It starts with one simple question. Where is the best opportunity to grow?
+
+[03:42] Palunteer and Zeta help the brand look across its own business, identify the customers who matter most, and most importantly, why do they matter? It connects that opportunity to what the brand already knows about its customers and campaigns. So the recommendation is grounded in the company's real priorities, not just another generic playbook on marketing. Now Zeta adds another layer of customer intelligence securely security and privacy protecting way. we can help give the brand a fuller picture of the audience, what they do, what they value, and how to best engage them. The
+
+[04:21] richer understanding comes back into Palunteer in the context of the brand's own business, and that's where it becomes actionable. Palunteer and Zeta can look at what's already in market, what is working, and where the company should adjust to better target for return on investment. The result is a substantially smarter plan, more relevant to the customer and tied to business outcomes the brand is trying to achieve.
+
+[04:55] This is bigger than just improving on marketing. This is an entirely new marketing strategy. Once you understand the customer, you can make better decisions about where to invest, which markets to pursue, and which customers to prioritize. Zeta and Athena bring the customer intelligence, the understanding of the audience and the activation. Palunteer brings the the business context and the foundation layer to together 1 + 1 equals 4. We put the customer at the center of how the business makes decisions better informed faster and more effective.
+
+[05:36] We are looking far beyond campaign performance, informing the next investment, market decision, and customer experience. It's about giving every business a clear understanding of its customer and putting that understanding behind the decisions that shape their growth as an organization. This is the next era of marketing. Zeta's intelligence connected to partnering with the brand's ontology through Palunteer and put more work against the decisions that matter.
+
+[06:09] Together we are moving from marketing that reacts to intelligence that helps businesses lead and grow into the future. That is the opportunity. Thank you very much.
