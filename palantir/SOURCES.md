@@ -11,9 +11,10 @@ Hierarchical catalog of documentation pages and other official publications.
 | `docs/apollo` | 153 | 282 |
 | `docs/foundry` | 951 | 3264 |
 | `docs/gotham` | 1 | 9 |
-| `blog` | 4 | 5 |
+| `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
 | `site` | 46 | 47 |
+| `talk-video` | 42 | 142 |
 | `whitepaper` | 18 | 22 |
 
 ## Documentation
@@ -4491,7 +4492,7 @@ Hierarchical catalog of documentation pages and other official publications.
 
 ## Other publications
 
-### blog (4/5 copied)
+### blog (4/283 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
@@ -4499,7 +4500,285 @@ Hierarchical catalog of documentation pages and other official publications.
 | Jan 22, 2024 | Ontology-Oriented Software Development | palantir/writing/blog/ontology-oriented-software-development-68d7353fdb12.md | https://blog.palantir.com/ontology-oriented-software-development-68d7353fdb12 |
 | Feb 16, 2024 | Building with Palantir AIP: The Ontology Software Development Kit | palantir/writing/blog/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae.md | https://blog.palantir.com/building-with-palantir-aip-the-ontology-software-development-kit-823fe5ac7aae |
 | Apr 28, 2026 | Connecting Agents to Decisions | palantir/writing/blog/connecting-agents-to-decisions-277dee8ddb40.md | https://blog.palantir.com/connecting-agents-to-decisions-277dee8ddb40 |
+| — | 10-things-to-consider-when-introducing-ai-in-healthcare-3030afbcc2e8 | not copied | https://blog.palantir.com/10-things-to-consider-when-introducing-ai-in-healthcare-3030afbcc2e8 |
+| — | 500-days-of-homes-for-ukraine-a-data-driven-humanitarian-operation-170ac4ed29c6 | not copied | https://blog.palantir.com/500-days-of-homes-for-ukraine-a-data-driven-humanitarian-operation-170ac4ed29c6 |
+| — | a-better-conversation-palantir-cse-1-8c6fb00ba5be | not copied | https://blog.palantir.com/a-better-conversation-palantir-cse-1-8c6fb00ba5be |
+| — | a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96 | not copied | https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96 |
+| — | a-day-in-the-life-of-a-palantir-incident-management-engineer-591b830ed015 | not copied | https://blog.palantir.com/a-day-in-the-life-of-a-palantir-incident-management-engineer-591b830ed015 |
+| — | a-new-era-of-defense-innovation-80deaa8ba6c3 | not copied | https://blog.palantir.com/a-new-era-of-defense-innovation-80deaa8ba6c3 |
+| — | a-palantir-primer-on-the-eu-ai-act-f8fad2ec8f93 | not copied | https://blog.palantir.com/a-palantir-primer-on-the-eu-ai-act-f8fad2ec8f93 |
+| — | about-palantir-ddddb78aec29 | not copied | https://blog.palantir.com/about-palantir-ddddb78aec29 |
+| — | accelerating-patient-care-with-the-nhs-f784f44b5818 | not copied | https://blog.palantir.com/accelerating-patient-care-with-the-nhs-f784f44b5818 |
+| — | acerca-de-palantir-37de15e04b38 | not copied | https://blog.palantir.com/acerca-de-palantir-37de15e04b38 |
+| — | ai-automation-and-the-ethics-of-modern-warfare-df1f0b212397 | not copied | https://blog.palantir.com/ai-automation-and-the-ethics-of-modern-warfare-df1f0b212397 |
+| — | ai-infrastructure-and-ontology-78b86f173ea6 | not copied | https://blog.palantir.com/ai-infrastructure-and-ontology-78b86f173ea6 |
+| — | ai-sovereignty-is-your-alpha-how-to-avoid-transferring-your-alpha-to-a-hosted-model-provider-774a1b35bf98 | not copied | https://blog.palantir.com/ai-sovereignty-is-your-alpha-how-to-avoid-transferring-your-alpha-to-a-hosted-model-provider-774a1b35bf98 |
+| — | ai-systems-governance-through-the-palantir-platform-74e52d95bdb5 | not copied | https://blog.palantir.com/ai-systems-governance-through-the-palantir-platform-74e52d95bdb5 |
+| — | aip-virtual-tables-5094b5e4b3bd | not copied | https://blog.palantir.com/aip-virtual-tables-5094b5e4b3bd |
+| — | ais-role-in-reimagining-the-classification-system-2d7878c71217 | not copied | https://blog.palantir.com/ais-role-in-reimagining-the-classification-system-2d7878c71217 |
+| — | americas-ai-action-plan-dab1b8fb8046 | not copied | https://blog.palantir.com/americas-ai-action-plan-dab1b8fb8046 |
+| — | americas-game-what-this-partnership-means-to-palantir-97f86d1272a1 | not copied | https://blog.palantir.com/americas-game-what-this-partnership-means-to-palantir-97f86d1272a1 |
+| — | announcing-open-source-for-palantir-government-web-services-a2dd2f821126 | not copied | https://blog.palantir.com/announcing-open-source-for-palantir-government-web-services-a2dd2f821126 |
+| — | announcing-palantir-government-web-services-9fa1cdbbc6fc | not copied | https://blog.palantir.com/announcing-palantir-government-web-services-9fa1cdbbc6fc |
+| — | appearance-at-uk-house-of-lords-committee-on-ai-in-weapon-systems-2354862a6641 | not copied | https://blog.palantir.com/appearance-at-uk-house-of-lords-committee-on-ai-in-weapon-systems-2354862a6641 |
+| — | are-you-ready-new-palantir-modules-help-enable-readiness-at-the-worlds-most-critical-institutions-d088caa12725 | not copied | https://blog.palantir.com/are-you-ready-new-palantir-modules-help-enable-readiness-at-the-worlds-most-critical-institutions-d088caa12725 |
+| — | au-delà-de-lanonymisation-palantir-mode-d-emploi-no-3-b0af71e4c980 | not copied | https://blog.palantir.com/au-delà-de-lanonymisation-palantir-mode-d-emploi-no-3-b0af71e4c980 |
+| — | better-living-through-github-bots-dab5ccc20cac | not copied | https://blog.palantir.com/better-living-through-github-bots-dab5ccc20cac |
+| — | beyond-anonymisation-palantir-explained-3-46d9924df953 | not copied | https://blog.palantir.com/beyond-anonymisation-palantir-explained-3-46d9924df953 |
+| — | beyond-founder-mode-mission-mode-b81bfa5a8d82 | not copied | https://blog.palantir.com/beyond-founder-mode-mission-mode-b81bfa5a8d82 |
+| — | biomanufacturing-of-tomorrow-requires-a-connected-company-today-5c0e81333a41 | not copied | https://blog.palantir.com/biomanufacturing-of-tomorrow-requires-a-connected-company-today-5c0e81333a41 |
+| — | break-the-machine-hack-week-2021-990164631be2 | not copied | https://blog.palantir.com/break-the-machine-hack-week-2021-990164631be2 |
+| — | broadening-our-bug-bounty-program-trust-security-and-transparency-aa3bf82f3f9a | not copied | https://blog.palantir.com/broadening-our-bug-bounty-program-trust-security-and-transparency-aa3bf82f3f9a |
+| — | building-end-to-end-e3a8349aee70 | not copied | https://blog.palantir.com/building-end-to-end-e3a8349aee70 |
+| — | building-software-for-a-zero-trust-world-61d440e5976e | not copied | https://blog.palantir.com/building-software-for-a-zero-trust-world-61d440e5976e |
+| — | building-the-customer-centric-bank-drawing-up-a-tech-blueprint-e2d22a8dc341 | not copied | https://blog.palantir.com/building-the-customer-centric-bank-drawing-up-a-tech-blueprint-e2d22a8dc341 |
+| — | building-the-digital-grid-the-role-of-software-in-grid-resilience-729e219f568c | not copied | https://blog.palantir.com/building-the-digital-grid-the-role-of-software-in-grid-resilience-729e219f568c |
+| — | building-trust-at-scale-33f6e2f5f8f9 | not copied | https://blog.palantir.com/building-trust-at-scale-33f6e2f5f8f9 |
+| — | building-with-palantir-aip-ai-powered-process-mining-a5e0d7f10922 | not copied | https://blog.palantir.com/building-with-palantir-aip-ai-powered-process-mining-a5e0d7f10922 |
+| — | building-with-palantir-aip-data-tools-for-rag-oag-b3b509c8b0f3 | not copied | https://blog.palantir.com/building-with-palantir-aip-data-tools-for-rag-oag-b3b509c8b0f3 |
+| — | building-with-palantir-aip-logic-tools-for-rag-oag-fdaf8938d02e | not copied | https://blog.palantir.com/building-with-palantir-aip-logic-tools-for-rag-oag-fdaf8938d02e |
+| — | building-with-palantir-aip-semantic-search-dc3adf40f6a6 | not copied | https://blog.palantir.com/building-with-palantir-aip-semantic-search-dc3adf40f6a6 |
+| — | complex-defense-missions-require-secure-collaboration-d00145461233 | not copied | https://blog.palantir.com/complex-defense-missions-require-secure-collaboration-d00145461233 |
+| — | confianza-en-los-datos-explicando-palantir-4-17c1a05b34cd | not copied | https://blog.palantir.com/confianza-en-los-datos-explicando-palantir-4-17c1a05b34cd |
+| — | connected-health-systems-at-tampa-general-ece394f9c0f | not copied | https://blog.palantir.com/connected-health-systems-at-tampa-general-ece394f9c0f |
+| — | connected-utilities-the-path-to-a-circular-water-economy-5c7e88395f5a | not copied | https://blog.palantir.com/connected-utilities-the-path-to-a-circular-water-economy-5c7e88395f5a |
+| — | controles-de-acceso-basados-en-propósito-explicando-palantir-2-7f9d5bc1ea63 | not copied | https://blog.palantir.com/controles-de-acceso-basados-en-propósito-explicando-palantir-2-7f9d5bc1ea63 |
+| — | correcting-the-record-on-palantir-in-australia-e1d4184c0777 | not copied | https://blog.palantir.com/correcting-the-record-on-palantir-in-australia-e1d4184c0777 |
+| — | correcting-the-record-palantirs-support-to-the-us-government-is-not-a-political-football-688d9a037a21 | not copied | https://blog.palantir.com/correcting-the-record-palantirs-support-to-the-us-government-is-not-a-political-football-688d9a037a21 |
+| — | correcting-the-record-response-to-the-eff-january-15-2026-report-on-palantir-4b3a12536cd2 | not copied | https://blog.palantir.com/correcting-the-record-response-to-the-eff-january-15-2026-report-on-palantir-4b3a12536cd2 |
+| — | correcting-the-record-response-to-the-recent-american-conservative-article-on-palantir-6b88f8ea6b65 | not copied | https://blog.palantir.com/correcting-the-record-response-to-the-recent-american-conservative-article-on-palantir-6b88f8ea6b65 |
+| — | correcting-the-record-responses-to-the-may-30-2025-new-york-times-article-on-palantir-55b60ae107da | not copied | https://blog.palantir.com/correcting-the-record-responses-to-the-may-30-2025-new-york-times-article-on-palantir-55b60ae107da |
+| — | customer-centric-transformation-at-a-european-bank-dabfa338a411 | not copied | https://blog.palantir.com/customer-centric-transformation-at-a-european-bank-dabfa338a411 |
+| — | data-cataloging-bringing-order-to-chaos-9fa0db75f3f0 | not copied | https://blog.palantir.com/data-cataloging-bringing-order-to-chaos-9fa0db75f3f0 |
+| — | data-connection-the-first-step-in-data-integration-palantir-rfx-blog-series-2-efd908a449bb | not copied | https://blog.palantir.com/data-connection-the-first-step-in-data-integration-palantir-rfx-blog-series-2-efd908a449bb |
+| — | data-pipeline-version-control-tracking-code-data-together-palantir-rfx-blog-series-3-4d1783d548a2 | not copied | https://blog.palantir.com/data-pipeline-version-control-tracking-code-data-together-palantir-rfx-blog-series-3-4d1783d548a2 |
+| — | data-streaming-real-time-data-for-real-time-decisions-palantir-rfx-blog-series-8-58a68fbc5a72 | not copied | https://blog.palantir.com/data-streaming-real-time-data-for-real-time-decisions-palantir-rfx-blog-series-8-58a68fbc5a72 |
+| — | defensive-databases-optimizing-index-refresh-semantics-554ef3852ff1 | not copied | https://blog.palantir.com/defensive-databases-optimizing-index-refresh-semantics-554ef3852ff1 |
+| — | democratizing-security-detection-71c689b667a5 | not copied | https://blog.palantir.com/democratizing-security-detection-71c689b667a5 |
+| — | deploying-across-security-domains-449c786d92c0 | not copied | https://blog.palantir.com/deploying-across-security-domains-449c786d92c0 |
+| — | deploying-full-spectrum-ai-in-days-how-aip-bootcamps-work-21829ec8d560 | not copied | https://blog.palantir.com/deploying-full-spectrum-ai-in-days-how-aip-bootcamps-work-21829ec8d560 |
+| — | designing-for-deletion-palantir-explained-6-adfe25fda810 | not copied | https://blog.palantir.com/designing-for-deletion-palantir-explained-6-adfe25fda810 |
+| — | driving-social-change-sompo-and-palantir-37480ceb7e9b | not copied | https://blog.palantir.com/driving-social-change-sompo-and-palantir-37480ceb7e9b |
+| — | early-talent-hiring-at-palantir-c7388f1fdab7 | not copied | https://blog.palantir.com/early-talent-hiring-at-palantir-c7388f1fdab7 |
+| — | edge-ai-in-space-93d793433a1e | not copied | https://blog.palantir.com/edge-ai-in-space-93d793433a1e |
+| — | ein-tag-im-leben-eines-palantir-deployment-strategists-2be9703ec69f | not copied | https://blog.palantir.com/ein-tag-im-leben-eines-palantir-deployment-strategists-2be9703ec69f |
+| — | empowering-the-warfighter-palantirs-partnership-with-microsoft-820255fa04a5 | not copied | https://blog.palantir.com/empowering-the-warfighter-palantirs-partnership-with-microsoft-820255fa04a5 |
+| — | enabling-responsible-ai-in-palantir-foundry-ac23e3ad7500 | not copied | https://blog.palantir.com/enabling-responsible-ai-in-palantir-foundry-ac23e3ad7500 |
+| — | engineering-for-impact-166065e35142 | not copied | https://blog.palantir.com/engineering-for-impact-166065e35142 |
+| — | ensuring-the-resettling-and-safeguarding-of-refugees-fleeing-the-war-in-ukraine-a5a5fcb306fa | not copied | https://blog.palantir.com/ensuring-the-resettling-and-safeguarding-of-refugees-fleeing-the-war-in-ukraine-a5a5fcb306fa |
+| — | entendiendo-nuestro-trabajo-con-el-nhs-7b5b83ff5771 | not copied | https://blog.palantir.com/entendiendo-nuestro-trabajo-con-el-nhs-7b5b83ff5771 |
+| — | enterprise-business-software-and-the-mixed-up-chameleon-problem-f16df333bc71 | not copied | https://blog.palantir.com/enterprise-business-software-and-the-mixed-up-chameleon-problem-f16df333bc71 |
+| — | escaping-the-cargo-cult-4953e65e9ee1 | not copied | https://blog.palantir.com/escaping-the-cargo-cult-4953e65e9ee1 |
+| — | ethical-ai-in-defense-decision-support-systems-e3d57505db4f | not copied | https://blog.palantir.com/ethical-ai-in-defense-decision-support-systems-e3d57505db4f |
 | — | evaluating-generative-ai-a-field-manual-0cdaf574a9e1 | not copied | https://blog.palantir.com/evaluating-generative-ai-a-field-manual-0cdaf574a9e1 |
+| — | evaluating-software-palantir-rfx-blog-series-0-d40e95f39c6f | not copied | https://blog.palantir.com/evaluating-software-palantir-rfx-blog-series-0-d40e95f39c6f |
+| — | finding-a-growth-path-at-palantir-5b1556996946 | not copied | https://blog.palantir.com/finding-a-growth-path-at-palantir-5b1556996946 |
+| — | for-green-and-equitable-roadways-introducing-the-ev-infrastructure-os-f6fe2549f149 | not copied | https://blog.palantir.com/for-green-and-equitable-roadways-introducing-the-ev-infrastructure-os-f6fe2549f149 |
+| — | foundry-au-service-de-la-décentralisation-différenciation-déconcentration-de-la-donnée-bd56d8ce2d23 | not copied | https://blog.palantir.com/foundry-au-service-de-la-décentralisation-différenciation-déconcentration-de-la-donnée-bd56d8ce2d23 |
+| — | four-ways-healthcare-startups-use-palantir-foundry-180b5f3ef943 | not copied | https://blog.palantir.com/four-ways-healthcare-startups-use-palantir-foundry-180b5f3ef943 |
+| — | from-customer-to-coder-f9e54ffbf4d9 | not copied | https://blog.palantir.com/from-customer-to-coder-f9e54ffbf4d9 |
+| — | from-human-defined-to-software-defined-data-integration-part-i-42a35c568731 | not copied | https://blog.palantir.com/from-human-defined-to-software-defined-data-integration-part-i-42a35c568731 |
+| — | from-human-defined-to-software-defined-data-integration-part-ii-data-discovery-489ad40de902 | not copied | https://blog.palantir.com/from-human-defined-to-software-defined-data-integration-part-ii-data-discovery-489ad40de902 |
+| — | from-human-defined-to-software-defined-data-integration-part-iii-data-pipelines-a60b634bd8f7 | not copied | https://blog.palantir.com/from-human-defined-to-software-defined-data-integration-part-iii-data-pipelines-a60b634bd8f7 |
+| — | from-human-defined-to-software-defined-data-integration-part-iv-impact-719ce3b0d4f3 | not copied | https://blog.palantir.com/from-human-defined-to-software-defined-data-integration-part-iv-impact-719ce3b0d4f3 |
+| — | from-last-supper-to-first-breakfast-cb971128b0bf | not copied | https://blog.palantir.com/from-last-supper-to-first-breakfast-cb971128b0bf |
+| — | from-pipeline-to-prospect-inside-palantir-recruitment-438519c0b1b3 | not copied | https://blog.palantir.com/from-pipeline-to-prospect-inside-palantir-recruitment-438519c0b1b3 |
+| — | from-prototype-to-production-engineering-responsible-ai-3-ea18818cd222 | not copied | https://blog.palantir.com/from-prototype-to-production-engineering-responsible-ai-3-ea18818cd222 |
+| — | from-r-d-to-real-world-impact-ba0cf430b087 | not copied | https://blog.palantir.com/from-r-d-to-real-world-impact-ba0cf430b087 |
+| — | frontend-engineering-at-palantir-building-a-backend-less-cross-application-api-a40be7874ee5 | not copied | https://blog.palantir.com/frontend-engineering-at-palantir-building-a-backend-less-cross-application-api-a40be7874ee5 |
+| — | frontend-engineering-at-palantir-drawing-circles-on-maps-237f8b455443 | not copied | https://blog.palantir.com/frontend-engineering-at-palantir-drawing-circles-on-maps-237f8b455443 |
+| — | frontend-engineering-at-palantir-engineering-multilingual-collaboration-58217e196bed | not copied | https://blog.palantir.com/frontend-engineering-at-palantir-engineering-multilingual-collaboration-58217e196bed |
+| — | frontend-engineering-at-palantir-plotlines-in-three-js-c0c47f310715 | not copied | https://blog.palantir.com/frontend-engineering-at-palantir-plotlines-in-three-js-c0c47f310715 |
+| — | frontend-engineering-at-palantir-polar-scaled-tiles-in-zodiac-6cebb5948a1a | not copied | https://blog.palantir.com/frontend-engineering-at-palantir-polar-scaled-tiles-in-zodiac-6cebb5948a1a |
+| — | frontend-engineering-at-palantir-redefining-real-time-map-collaboration-8845ebb928d1 | not copied | https://blog.palantir.com/frontend-engineering-at-palantir-redefining-real-time-map-collaboration-8845ebb928d1 |
+| — | gotham-online-migration-framework-1931fe103cd6 | not copied | https://blog.palantir.com/gotham-online-migration-framework-1931fe103cd6 |
+| — | hardening-palantirs-kubernetes-infrastructure-with-cilium-1c40d4c7ef0 | not copied | https://blog.palantir.com/hardening-palantirs-kubernetes-infrastructure-with-cilium-1c40d4c7ef0 |
+| — | hardware-selection-and-logistics-passwordless-authentication-series-1-cef0a4550fab | not copied | https://blog.palantir.com/hardware-selection-and-logistics-passwordless-authentication-series-1-cef0a4550fab |
+| — | health-life-sciences-research-with-palantir-2023-in-review-9402595f304a | not copied | https://blog.palantir.com/health-life-sciences-research-with-palantir-2023-in-review-9402595f304a |
+| — | how-anyone-can-integrate-sap-data-in-hours-17f23d0bd2e8 | not copied | https://blog.palantir.com/how-anyone-can-integrate-sap-data-in-hours-17f23d0bd2e8 |
+| — | how-palantir-aip-accelerates-data-migration-4c6abdd1891c | not copied | https://blog.palantir.com/how-palantir-aip-accelerates-data-migration-4c6abdd1891c |
+| — | how-palantir-aip-supports-polaris-in-its-anti-human-trafficking-work-c604830bcb80 | not copied | https://blog.palantir.com/how-palantir-aip-supports-polaris-in-its-anti-human-trafficking-work-c604830bcb80 |
+| — | how-palantir-apollo-saves-developer-time-on-kubernetes-71d51a5d24df | not copied | https://blog.palantir.com/how-palantir-apollo-saves-developer-time-on-kubernetes-71d51a5d24df |
+| — | how-palantir-enables-a-secure-rapid-software-development-environment-2f918b021568 | not copied | https://blog.palantir.com/how-palantir-enables-a-secure-rapid-software-development-environment-2f918b021568 |
+| — | how-palantir-foundry-extends-your-data-platforms-de0e2ad82ea7 | not copied | https://blog.palantir.com/how-palantir-foundry-extends-your-data-platforms-de0e2ad82ea7 |
+| — | how-palantir-foundry-fuels-your-data-platform-c65c15c30e70 | not copied | https://blog.palantir.com/how-palantir-foundry-fuels-your-data-platform-c65c15c30e70 |
+| — | how-palantir-foundry-helps-customers-build-and-deploy-ai-powered-decision-making-applications-dbfb5161279b | not copied | https://blog.palantir.com/how-palantir-foundry-helps-customers-build-and-deploy-ai-powered-decision-making-applications-dbfb5161279b |
+| — | how-palantir-foundry-powers-bps-digital-transformation-in-reliability-4c644e36b6fc | not copied | https://blog.palantir.com/how-palantir-foundry-powers-bps-digital-transformation-in-reliability-4c644e36b6fc |
+| — | how-palantir-foundrys-ontology-deploys-data-science-to-the-front-line-7a9679bdfd01 | not copied | https://blog.palantir.com/how-palantir-foundrys-ontology-deploys-data-science-to-the-front-line-7a9679bdfd01 |
+| — | how-palantir-integrates-threat-modeling-into-product-development-software-supply-chain-series-2-5193fb3be1b1 | not copied | https://blog.palantir.com/how-palantir-integrates-threat-modeling-into-product-development-software-supply-chain-series-2-5193fb3be1b1 |
+| — | how-palantir-manages-continuous-vulnerability-scanning-at-scale-9fbe25039ff5 | not copied | https://blog.palantir.com/how-palantir-manages-continuous-vulnerability-scanning-at-scale-9fbe25039ff5 |
+| — | how-palantir-mastered-in-toto-b8a7107371bb | not copied | https://blog.palantir.com/how-palantir-mastered-in-toto-b8a7107371bb |
+| — | how-palantir-meets-il6-security-requirements-with-apollo-f6c3f0c51fe | not copied | https://blog.palantir.com/how-palantir-meets-il6-security-requirements-with-apollo-f6c3f0c51fe |
+| — | how-palantir-secures-source-control-105c49079eae | not copied | https://blog.palantir.com/how-palantir-secures-source-control-105c49079eae |
+| — | how-palantirs-automotive-solutions-will-revolutionize-quality-870051e0b11 | not copied | https://blog.palantir.com/how-palantirs-automotive-solutions-will-revolutionize-quality-870051e0b11 |
+| — | how-palantirs-strategic-privacy-investments-enable-future-customer-success-21f5cb4c15ee | not copied | https://blog.palantir.com/how-palantirs-strategic-privacy-investments-enable-future-customer-success-21f5cb4c15ee |
+| — | human-rights-and-technology-38580c5ac379 | not copied | https://blog.palantir.com/human-rights-and-technology-38580c5ac379 |
+| — | implementing-mosa-with-software-defined-systems-integration-4882b12f74ce | not copied | https://blog.palantir.com/implementing-mosa-with-software-defined-systems-integration-4882b12f74ce |
+| — | in-pursuit-of-information-dominance-f8e452469d04 | not copied | https://blog.palantir.com/in-pursuit-of-information-dominance-f8e452469d04 |
+| — | industry-ai-8cd003a81be1 | not copied | https://blog.palantir.com/industry-ai-8cd003a81be1 |
+| — | inside-the-aipcon-8-demos-redefining-the-future-of-enterprise-ai-a0a740fe44ce | not copied | https://blog.palantir.com/inside-the-aipcon-8-demos-redefining-the-future-of-enterprise-ai-a0a740fe44ce |
+| — | inside-the-aipcon-8-demos-transforming-manufacturing-insurance-and-construction-2ef01d53ea96 | not copied | https://blog.palantir.com/inside-the-aipcon-8-demos-transforming-manufacturing-insurance-and-construction-2ef01d53ea96 |
+| — | integrating-the-authentication-systems-of-ibm-cloud-pak-for-data-and-palantir-foundry-775c90c1e691 | not copied | https://blog.palantir.com/integrating-the-authentication-systems-of-ibm-cloud-pak-for-data-and-palantir-foundry-775c90c1e691 |
+| — | internship-reflections-working-in-palantirs-d-c-hub-f370b9009e47 | not copied | https://blog.palantir.com/internship-reflections-working-in-palantirs-d-c-hub-f370b9009e47 |
+| — | interoperability-the-ins-and-outs-of-sharing-data-palantir-rfx-blog-series-4-c984497ce42f | not copied | https://blog.palantir.com/interoperability-the-ins-and-outs-of-sharing-data-palantir-rfx-blog-series-4-c984497ce42f |
+| — | introducing-a-patients-guide-to-foundry-c5554b7f1313 | not copied | https://blog.palantir.com/introducing-a-patients-guide-to-foundry-c5554b7f1313 |
+| — | introducing-palantir-fedstart-cd5995d0dfaa | not copied | https://blog.palantir.com/introducing-palantir-fedstart-cd5995d0dfaa |
+| — | introducing-palantirs-next-gen-pipeline-builder-cc19cb48b47e | not copied | https://blog.palantir.com/introducing-palantirs-next-gen-pipeline-builder-cc19cb48b47e |
+| — | introducing-pfcs-forward-d8755d34c429 | not copied | https://blog.palantir.com/introducing-pfcs-forward-d8755d34c429 |
+| — | kontinuierliches-und-skalierbares-schwachstellenmanagement-bei-palantir-6a91d2586e06 | not copied | https://blog.palantir.com/kontinuierliches-und-skalierbares-schwachstellenmanagement-bei-palantir-6a91d2586e06 |
+| — | korrektur-wie-das-online-magazin-die-republik-einen-regierungsbericht-zu-palantir-verdrehte-9a1b399ae255 | not copied | https://blog.palantir.com/korrektur-wie-das-online-magazin-die-republik-einen-regierungsbericht-zu-palantir-verdrehte-9a1b399ae255 |
+| — | la-donnée-nest-pas-notre-fonds-de-commerce-palantir-mode-d-emploi-no-1-a552aa52669e | not copied | https://blog.palantir.com/la-donnée-nest-pas-notre-fonds-de-commerce-palantir-mode-d-emploi-no-1-a552aa52669e |
+| — | la-eficacia-y-ética-de-la-inteligencia-artificial-deben-pasar-de-lo-fatuo-a-lo-operacional-d0079792a9ef | not copied | https://blog.palantir.com/la-eficacia-y-ética-de-la-inteligencia-artificial-deben-pasar-de-lo-fatuo-a-lo-operacional-d0079792a9ef |
+| — | la-neutralité-carbone-est-un-problème-dintégration-de-données-la-décarbonation-grâce-aux-données-9b9c772f0fe0 | not copied | https://blog.palantir.com/la-neutralité-carbone-est-un-problème-dintégration-de-données-la-décarbonation-grâce-aux-données-9b9c772f0fe0 |
+| — | launching-erp-suite-to-deliver-cost-savings-for-aws-customers-ceed6e6dd927 | not copied | https://blog.palantir.com/launching-erp-suite-to-deliver-cost-savings-for-aws-customers-ceed6e6dd927 |
+| — | le-contrôle-daccès-par-la-finalité-palantir-mode-d-emploi-no-2-7e6526eb4811 | not copied | https://blog.palantir.com/le-contrôle-daccès-par-la-finalité-palantir-mode-d-emploi-no-2-7e6526eb4811 |
+| — | leading-federal-it-innovation-63cc23254419 | not copied | https://blog.palantir.com/leading-federal-it-innovation-63cc23254419 |
+| — | leveraging-palantir-foundry-to-monitor-genetic-mutations-of-covid-19-56a2392d26d2 | not copied | https://blog.palantir.com/leveraging-palantir-foundry-to-monitor-genetic-mutations-of-covid-19-56a2392d26d2 |
+| — | making-ai-and-ml-operational-the-modeling-objective-b4024897a766 | not copied | https://blog.palantir.com/making-ai-and-ml-operational-the-modeling-objective-b4024897a766 |
+| — | making-iot-functional-today-learnings-from-the-field-83f4ab5eacaa | not copied | https://blog.palantir.com/making-iot-functional-today-learnings-from-the-field-83f4ab5eacaa |
+| — | managing-and-automating-browser-extensions-at-scale-41adbadae552 | not copied | https://blog.palantir.com/managing-and-automating-browser-extensions-at-scale-41adbadae552 |
+| — | managing-and-securing-vs-code-extensions-at-scale-b75b2cf72b02 | not copied | https://blog.palantir.com/managing-and-securing-vs-code-extensions-at-scale-b75b2cf72b02 |
+| — | managing-elasticsearch-reindex-at-scale-performance-reliability-and-observability-cf948d0efd47 | not copied | https://blog.palantir.com/managing-elasticsearch-reindex-at-scale-performance-reliability-and-observability-cf948d0efd47 |
+| — | manufacturing-with-the-connected-edge-f8d8871ec437 | not copied | https://blog.palantir.com/manufacturing-with-the-connected-edge-f8d8871ec437 |
+| — | mastering-tariffs-with-palantir-ec51e637aa1b | not copied | https://blog.palantir.com/mastering-tariffs-with-palantir-ec51e637aa1b |
+| — | maven-smart-system-innovating-for-the-alliance-5ebc31709eea | not copied | https://blog.palantir.com/maven-smart-system-innovating-for-the-alliance-5ebc31709eea |
+| — | metadata-management-for-data-protection-202852a8b33c | not copied | https://blog.palantir.com/metadata-management-for-data-protection-202852a8b33c |
+| — | microsoft-defender-attack-surface-reduction-recommendations-a5c7d41c3cf8 | not copied | https://blog.palantir.com/microsoft-defender-attack-surface-reduction-recommendations-a5c7d41c3cf8 |
+| — | mission-operations-engineering-at-palantir-a-software-engineers-perspective-f3f528b27564 | not copied | https://blog.palantir.com/mission-operations-engineering-at-palantir-a-software-engineers-perspective-f3f528b27564 |
+| — | mitigating-the-effects-of-sanctions-on-globalized-supply-chains-5e463c57308 | not copied | https://blog.palantir.com/mitigating-the-effects-of-sanctions-on-globalized-supply-chains-5e463c57308 |
+| — | más-que-anonimizar-explicando-palantir-3-1621c0fb98fd | not copied | https://blog.palantir.com/más-que-anonimizar-explicando-palantir-3-1621c0fb98fd |
+| — | net-zero-is-a-data-integration-problem-1255a8853d38 | not copied | https://blog.palantir.com/net-zero-is-a-data-integration-problem-1255a8853d38 |
+| — | new-hires-lost-keys-lessons-learned-passwordless-authentication-series-3-dfdd79e89fb6 | not copied | https://blog.palantir.com/new-hires-lost-keys-lessons-learned-passwordless-authentication-series-3-dfdd79e89fb6 |
+| — | ontology-finding-meaning-in-data-palantir-rfx-blog-series-1-399bd1a5971b | not copied | https://blog.palantir.com/ontology-finding-meaning-in-data-palantir-rfx-blog-series-1-399bd1a5971b |
+| — | operational-responsibility-is-the-only-way-to-deliver-software-8331676a2163 | not copied | https://blog.palantir.com/operational-responsibility-is-the-only-way-to-deliver-software-8331676a2163 |
+| — | operational-security-enabling-transparency-collaboration-and-privacy-palantir-rfx-blog-series-28062c37bea6 | not copied | https://blog.palantir.com/operational-security-enabling-transparency-collaboration-and-privacy-palantir-rfx-blog-series-28062c37bea6 |
+| — | optimizing-gits-merge-machinery-1-127ceb0ef2a1 | not copied | https://blog.palantir.com/optimizing-gits-merge-machinery-1-127ceb0ef2a1 |
+| — | optimizing-gits-merge-machinery-2-d81391b97878 | not copied | https://blog.palantir.com/optimizing-gits-merge-machinery-2-d81391b97878 |
+| — | optimizing-gits-merge-machinery-3-2dc7c7436978 | not copied | https://blog.palantir.com/optimizing-gits-merge-machinery-3-2dc7c7436978 |
+| — | optimizing-gits-merge-machinery-6-7bf887a131d8 | not copied | https://blog.palantir.com/optimizing-gits-merge-machinery-6-7bf887a131d8 |
+| — | optimizing-gits-merge-machinery-part-iv-5bbc4703d050 | not copied | https://blog.palantir.com/optimizing-gits-merge-machinery-part-iv-5bbc4703d050 |
+| — | optimizing-gits-merge-machinery-part-v-46ff3710633e | not copied | https://blog.palantir.com/optimizing-gits-merge-machinery-part-v-46ff3710633e |
+| — | osdk-and-mobile-applications-building-with-the-embedded-ontology-668432da6572 | not copied | https://blog.palantir.com/osdk-and-mobile-applications-building-with-the-embedded-ontology-668432da6572 |
+| — | our-comments-to-the-national-ai-research-resource-task-force-d992f7b95f39 | not copied | https://blog.palantir.com/our-comments-to-the-national-ai-research-resource-task-force-d992f7b95f39 |
+| — | over-palantir-55b1dad01081 | not copied | https://blog.palantir.com/over-palantir-55b1dad01081 |
+| — | palantir-advocates-for-balanced-data-privacy-legislation-in-rfi-response-dc1d6f457710 | not copied | https://blog.palantir.com/palantir-advocates-for-balanced-data-privacy-legislation-in-rfi-response-dc1d6f457710 |
+| — | palantir-and-gaia-x-85ab9845144d | not copied | https://blog.palantir.com/palantir-and-gaia-x-85ab9845144d |
+| — | palantir-and-google-cloud-announce-strategic-partnership-549768568007 | not copied | https://blog.palantir.com/palantir-and-google-cloud-announce-strategic-partnership-549768568007 |
+| — | palantir-and-l3harris-b79b3e95dce7 | not copied | https://blog.palantir.com/palantir-and-l3harris-b79b3e95dce7 |
+| — | palantir-and-the-nhs-dd1362982fa9 | not copied | https://blog.palantir.com/palantir-and-the-nhs-dd1362982fa9 |
+| — | palantir-announces-availability-of-foundry-on-microsoft-azure-9120311e2d1a | not copied | https://blog.palantir.com/palantir-announces-availability-of-foundry-on-microsoft-azure-9120311e2d1a |
+| — | palantir-apollo-innovations-in-software-deployment-to-the-edge-61711ef601c1 | not copied | https://blog.palantir.com/palantir-apollo-innovations-in-software-deployment-to-the-edge-61711ef601c1 |
+| — | palantir-apollo-orchestration-constraint-based-continuous-deployment-for-modern-architectures-cdf42da19ba4 | not copied | https://blog.palantir.com/palantir-apollo-orchestration-constraint-based-continuous-deployment-for-modern-architectures-cdf42da19ba4 |
+| — | palantir-developers-learn-to-build-in-palantir-foundry-83bcf0c4a861 | not copied | https://blog.palantir.com/palantir-developers-learn-to-build-in-palantir-foundry-83bcf0c4a861 |
+| — | palantir-et-la-souveraineté-numérique-en-france-préserver-lautonomie-dans-un-monde-en-mutation-c4805b5110a3 | not copied | https://blog.palantir.com/palantir-et-la-souveraineté-numérique-en-france-préserver-lautonomie-dans-un-monde-en-mutation-c4805b5110a3 |
+| — | palantir-foundry-and-accenture-expertise-powerful-results-fa886aae9210 | not copied | https://blog.palantir.com/palantir-foundry-and-accenture-expertise-powerful-results-fa886aae9210 |
+| — | palantir-foundry-for-ai-governance-ethical-ai-in-action-d9c6c530beda | not copied | https://blog.palantir.com/palantir-foundry-for-ai-governance-ethical-ai-in-action-d9c6c530beda |
+| — | palantir-foundry-for-logistics-and-freight-93f9a56e15a2 | not copied | https://blog.palantir.com/palantir-foundry-for-logistics-and-freight-93f9a56e15a2 |
+| — | palantir-foundry-for-positive-disruption-d6b02a79440c | not copied | https://blog.palantir.com/palantir-foundry-for-positive-disruption-d6b02a79440c |
+| — | palantir-fragen-und-antworten-b3cb77b5ed91 | not copied | https://blog.palantir.com/palantir-fragen-und-antworten-b3cb77b5ed91 |
+| — | palantir-hyperauto-not-just-an-etl-7ab19e081477 | not copied | https://blog.palantir.com/palantir-hyperauto-not-just-an-etl-7ab19e081477 |
+| — | palantir-is-still-not-a-data-company-palantir-explained-7-8322d5b38cef | not copied | https://blog.palantir.com/palantir-is-still-not-a-data-company-palantir-explained-7-8322d5b38cef |
+| — | palantir-japanで働く-広範なインパクトを生み出す-意義ある仕事-942dc844b276 | not copied | https://blog.palantir.com/palantir-japanで働く-広範なインパクトを生み出す-意義ある仕事-942dc844b276 |
+| — | palantir-joins-forces-with-u-s-army-for-project-convergence-capstone-19c79f3c748a | not copied | https://blog.palantir.com/palantir-joins-forces-with-u-s-army-for-project-convergence-capstone-19c79f3c748a |
+| — | palantir-joins-weprotect-global-alliance-a22641c9670d | not copied | https://blog.palantir.com/palantir-joins-weprotect-global-alliance-a22641c9670d |
+| — | palantir-mentors-help-college-students-tackle-climate-resiliency-challenge-7836fd7cd49c | not copied | https://blog.palantir.com/palantir-mentors-help-college-students-tackle-climate-resiliency-challenge-7836fd7cd49c |
+| — | palantir-nederland-veelgestelde-vragen-4788de21c2a9 | not copied | https://blog.palantir.com/palantir-nederland-veelgestelde-vragen-4788de21c2a9 |
+| — | palantir-nie-jest-brokerem-danych-palantir-explained-1-cd3d2268b83a | not copied | https://blog.palantir.com/palantir-nie-jest-brokerem-danych-palantir-explained-1-cd3d2268b83a |
+| — | palantir-no-es-una-empresa-de-datos-explicando-palantir-1-cc21698a18a1 | not copied | https://blog.palantir.com/palantir-no-es-una-empresa-de-datos-explicando-palantir-1-cc21698a18a1 |
+| — | palantir-polska-często-zadawane-pytania-b9a25e7d5ece | not copied | https://blog.palantir.com/palantir-polska-często-zadawane-pytania-b9a25e7d5ece |
+| — | palantir-spørsmål-og-svar-10d1a282c62c | not copied | https://blog.palantir.com/palantir-spørsmål-og-svar-10d1a282c62c |
+| — | palantir-und-digitale-souveränität-bewahrung-der-handlungsfähigkeit-in-einer-welt-in-bewegung-dd110ca31edf | not copied | https://blog.palantir.com/palantir-und-digitale-souveränität-bewahrung-der-handlungsfähigkeit-in-einer-welt-in-bewegung-dd110ca31edf |
+| — | palantirs-blueprint-for-early-career-success-in-product-design-3b46b5cc466e | not copied | https://blog.palantir.com/palantirs-blueprint-for-early-career-success-in-product-design-3b46b5cc466e |
+| — | palantirs-commitment-to-compliance-iso-9001-eaf900ecee8d | not copied | https://blog.palantir.com/palantirs-commitment-to-compliance-iso-9001-eaf900ecee8d |
+| — | palantirs-recommendations-to-the-nscai-f5d7d5dad344 | not copied | https://blog.palantir.com/palantirs-recommendations-to-the-nscai-f5d7d5dad344 |
+| — | palantirs-recommendations-to-the-white-house-ostp-on-developing-an-ai-action-plan-80d2f1821e8b | not copied | https://blog.palantir.com/palantirs-recommendations-to-the-white-house-ostp-on-developing-an-ai-action-plan-80d2f1821e8b |
+| — | palantirs-response-to-nist-rfi-on-artificial-intelligence-633a35dae232 | not copied | https://blog.palantir.com/palantirs-response-to-nist-rfi-on-artificial-intelligence-633a35dae232 |
+| — | palantirs-response-to-ntia-on-ai-accountability-policy-428ebb33698d | not copied | https://blog.palantir.com/palantirs-response-to-ntia-on-ai-accountability-policy-428ebb33698d |
+| — | palantirs-response-to-ntia-on-privacy-equity-and-civil-rights-ee6eb0fbecc7 | not copied | https://blog.palantir.com/palantirs-response-to-ntia-on-privacy-equity-and-civil-rights-ee6eb0fbecc7 |
+| — | palantirs-response-to-omb-on-ai-governance-innovation-and-risk-management-1e2be610a6e9 | not copied | https://blog.palantir.com/palantirs-response-to-omb-on-ai-governance-innovation-and-risk-management-1e2be610a6e9 |
+| — | palantirs-response-to-omb-on-privacy-impact-assessments-81b37ed27ff7 | not copied | https://blog.palantir.com/palantirs-response-to-omb-on-privacy-impact-assessments-81b37ed27ff7 |
+| — | palantirs-response-to-omb-on-responsible-procurement-of-ai-in-government-39c390cedd30 | not copied | https://blog.palantir.com/palantirs-response-to-omb-on-responsible-procurement-of-ai-in-government-39c390cedd30 |
+| — | palantirs-response-to-the-ftc-on-commercial-surveillance-and-data-security-rulemaking-33271bb83e6d | not copied | https://blog.palantir.com/palantirs-response-to-the-ftc-on-commercial-surveillance-and-data-security-rulemaking-33271bb83e6d |
+| — | palantirs-response-to-the-ostp-national-priorities-for-artificial-intelligence-rfi-205686ec41c0 | not copied | https://blog.palantir.com/palantirs-response-to-the-ostp-national-priorities-for-artificial-intelligence-rfi-205686ec41c0 |
+| — | phishcatch-detecting-password-reuse-from-the-inside-out-77aa93e3e6fb | not copied | https://blog.palantir.com/phishcatch-detecting-password-reuse-from-the-inside-out-77aa93e3e6fb |
+| — | powering-innovation-for-doosan-infracore-e6493203f075 | not copied | https://blog.palantir.com/powering-innovation-for-doosan-infracore-e6493203f075 |
+| — | powering-pandemic-response-in-the-netherlands-9ecc608081c | not copied | https://blog.palantir.com/powering-pandemic-response-in-the-netherlands-9ecc608081c |
+| — | privacy-civil-liberties-engineering-palantir-explained-5-4f027b207923 | not copied | https://blog.palantir.com/privacy-civil-liberties-engineering-palantir-explained-5-4f027b207923 |
+| — | privacy-enhancing-technologies-pets-an-adoption-guide-palantir-rfx-blog-series-6-b02dad56e9da | not copied | https://blog.palantir.com/privacy-enhancing-technologies-pets-an-adoption-guide-palantir-rfx-blog-series-6-b02dad56e9da |
+| — | product-design-at-palantir-q-a-with-the-team-e93a82e9c74 | not copied | https://blog.palantir.com/product-design-at-palantir-q-a-with-the-team-e93a82e9c74 |
+| — | product-reliability-at-palantir-life-on-the-prx-team-19440fb5affc | not copied | https://blog.palantir.com/product-reliability-at-palantir-life-on-the-prx-team-19440fb5affc |
+| — | product-reliability-incident-management-at-palantir-66320301de7a | not copied | https://blog.palantir.com/product-reliability-incident-management-at-palantir-66320301de7a |
+| — | production-infrastructure-at-palantir-user-minded-api-design-714d6017122d | not copied | https://blog.palantir.com/production-infrastructure-at-palantir-user-minded-api-design-714d6017122d |
+| — | products-with-purpose-foundry-archetypes-27a8538df12a | not copied | https://blog.palantir.com/products-with-purpose-foundry-archetypes-27a8538df12a |
+| — | protección-de-datos-en-palantir-foundry-2cc04ac0a9c8 | not copied | https://blog.palantir.com/protección-de-datos-en-palantir-foundry-2cc04ac0a9c8 |
+| — | protecting-data-with-privacy-first-principles-f76f20d8e63 | not copied | https://blog.palantir.com/protecting-data-with-privacy-first-principles-f76f20d8e63 |
+| — | publikacja-fałszywych-twierdzeń-nt-a7aaa3baa42c | not copied | https://blog.palantir.com/publikacja-fałszywych-twierdzeń-nt-a7aaa3baa42c |
+| — | purpose-based-access-controls-at-palantir-f419faa400b3 | not copied | https://blog.palantir.com/purpose-based-access-controls-at-palantir-f419faa400b3 |
+| — | raising-kids-while-raising-a-career-in-tech-69f333a7b0e7 | not copied | https://blog.palantir.com/raising-kids-while-raising-a-career-in-tech-69f333a7b0e7 |
+| — | ready-set-build-with-the-nhs-federated-data-platform-41405fa4c226 | not copied | https://blog.palantir.com/ready-set-build-with-the-nhs-federated-data-platform-41405fa4c226 |
+| — | real-work-real-connections-learning-and-growing-as-a-palantir-intern-4907a1623cce | not copied | https://blog.palantir.com/real-work-real-connections-learning-and-growing-as-a-palantir-intern-4907a1623cce |
+| — | reducing-hallucinations-with-the-ontology-in-palantir-aip-288552477383 | not copied | https://blog.palantir.com/reducing-hallucinations-with-the-ontology-in-palantir-aip-288552477383 |
+| — | reflections-and-lessons-from-the-covid-19-crisis-b406c03fbb4e | not copied | https://blog.palantir.com/reflections-and-lessons-from-the-covid-19-crisis-b406c03fbb4e |
+| — | remote-life-at-palantir-65a4905c51cc | not copied | https://blog.palantir.com/remote-life-at-palantir-65a4905c51cc |
+| — | requirements-for-ai-in-production-in-insurance-underwriting-04f7c1eed13d | not copied | https://blog.palantir.com/requirements-for-ai-in-production-in-insurance-underwriting-04f7c1eed13d |
+| — | rethinking-crud-for-rest-api-designs-a2a8287dc2af | not copied | https://blog.palantir.com/rethinking-crud-for-rest-api-designs-a2a8287dc2af |
+| — | revolutionizing-construction-e37cba735796 | not copied | https://blog.palantir.com/revolutionizing-construction-e37cba735796 |
+| — | revolutionizing-edge-ai-c94742175ce1 | not copied | https://blog.palantir.com/revolutionizing-edge-ai-c94742175ce1 |
+| — | safeguarding-freedom-87080c30a712 | not copied | https://blog.palantir.com/safeguarding-freedom-87080c30a712 |
+| — | safeguarding-privacy-in-healthcare-through-systematic-data-deletion-d3051f1c5b1a | not copied | https://blog.palantir.com/safeguarding-privacy-in-healthcare-through-systematic-data-deletion-d3051f1c5b1a |
+| — | safely-modernize-legacy-systems-with-palantir-foundry-container-engine-fce-d8900464da7c | not copied | https://blog.palantir.com/safely-modernize-legacy-systems-with-palantir-foundry-container-engine-fce-d8900464da7c |
+| — | sarcos-palantir-24a54593db51 | not copied | https://blog.palantir.com/sarcos-palantir-24a54593db51 |
+| — | scalable-and-rapid-erp-analytics-with-palantir-hyperauto-on-aws-211b3d4cfce9 | not copied | https://blog.palantir.com/scalable-and-rapid-erp-analytics-with-palantir-hyperauto-on-aws-211b3d4cfce9 |
+| — | scaling-on-prem-security-at-palantir-a333327d69a5 | not copied | https://blog.palantir.com/scaling-on-prem-security-at-palantir-a333327d69a5 |
+| — | scientific-research-with-palantir-6f53a6c2373a | not copied | https://blog.palantir.com/scientific-research-with-palantir-6f53a6c2373a |
+| — | secure-data-sharing-charting-a-course-for-the-eus-digital-future-102f6f58f03a | not copied | https://blog.palantir.com/secure-data-sharing-charting-a-course-for-the-eus-digital-future-102f6f58f03a |
+| — | securing-agents-in-production-agentic-runtime-1-5191a0715240 | not copied | https://blog.palantir.com/securing-agents-in-production-agentic-runtime-1-5191a0715240 |
+| — | securing-americas-defense-industrial-base-a603ff39dc92 | not copied | https://blog.palantir.com/securing-americas-defense-industrial-base-a603ff39dc92 |
+| — | securing-software-at-the-speed-of-ai-0b1d7ddd2bf0 | not copied | https://blog.palantir.com/securing-software-at-the-speed-of-ai-0b1d7ddd2bf0 |
+| — | slow-down-to-go-faster-56f1b5aa04ae | not copied | https://blog.palantir.com/slow-down-to-go-faster-56f1b5aa04ae |
+| — | stopping-modern-financial-crimes-requires-a-modern-approach-216956397fd8 | not copied | https://blog.palantir.com/stopping-modern-financial-crimes-requires-a-modern-approach-216956397fd8 |
+| — | supercharging-your-bi-analytics-f360c0791935 | not copied | https://blog.palantir.com/supercharging-your-bi-analytics-f360c0791935 |
+| — | swiss-re-palantir-scaling-data-operations-with-foundry-35d2e167de91 | not copied | https://blog.palantir.com/swiss-re-palantir-scaling-data-operations-with-foundry-35d2e167de91 |
+| — | taking-your-data-science-models-to-the-next-level-149d9c4269ec | not copied | https://blog.palantir.com/taking-your-data-science-models-to-the-next-level-149d9c4269ec |
+| — | technical-controls-rollout-and-edge-cases-passwordless-authentication-series-2-c9b6dcd349e | not copied | https://blog.palantir.com/technical-controls-rollout-and-edge-cases-passwordless-authentication-series-2-c9b6dcd349e |
+| — | technologie-données-transition-écologique-2cb5d645aeb3 | not copied | https://blog.palantir.com/technologie-données-transition-écologique-2cb5d645aeb3 |
+| — | testing-in-depth-also-please-dont-use-undeclared-dependencies-1a46101a9e72 | not copied | https://blog.palantir.com/testing-in-depth-also-please-dont-use-undeclared-dependencies-1a46101a9e72 |
+| — | the-baseline-team-and-forward-deployed-infrastructure-engineering-at-palantir-efd84e72e40b | not copied | https://blog.palantir.com/the-baseline-team-and-forward-deployed-infrastructure-engineering-at-palantir-efd84e72e40b |
+| — | the-benefits-of-remote-ephemeral-workspaces-1a1251ed6e53 | not copied | https://blog.palantir.com/the-benefits-of-remote-ephemeral-workspaces-1a1251ed6e53 |
+| — | the-benefits-of-running-kubernetes-on-ephemeral-compute-436e5acf13fb | not copied | https://blog.palantir.com/the-benefits-of-running-kubernetes-on-ephemeral-compute-436e5acf13fb |
+| — | the-challenges-of-building-an-architecture-from-scratch-e4610acb908d | not copied | https://blog.palantir.com/the-challenges-of-building-an-architecture-from-scratch-e4610acb908d |
+| — | the-code-base-knowledge-singularity-3a5e2afe280d | not copied | https://blog.palantir.com/the-code-base-knowledge-singularity-3a5e2afe280d |
+| — | the-cybernetic-enterprise-62f2072c39fa | not copied | https://blog.palantir.com/the-cybernetic-enterprise-62f2072c39fa |
+| — | the-efficacy-and-ethics-of-ai-must-move-beyond-the-performative-to-the-operational-1792e933b34 | not copied | https://blog.palantir.com/the-efficacy-and-ethics-of-ai-must-move-beyond-the-performative-to-the-operational-1792e933b34 |
+| — | the-future-of-drone-navigation-7236075fdedf | not copied | https://blog.palantir.com/the-future-of-drone-navigation-7236075fdedf |
+| — | the-ontology-operating-at-optimum-complexity-as-simply-as-possible-39f4a9724fdf | not copied | https://blog.palantir.com/the-ontology-operating-at-optimum-complexity-as-simply-as-possible-39f4a9724fdf |
+| — | the-ontology-resilience-in-crisis-7833bb5e15e7 | not copied | https://blog.palantir.com/the-ontology-resilience-in-crisis-7833bb5e15e7 |
+| — | the-open-standard-that-ensures-your-drone-is-a-major-player-on-the-battlefield-138e7e6158c4 | not copied | https://blog.palantir.com/the-open-standard-that-ensures-your-drone-is-a-major-player-on-the-battlefield-138e7e6158c4 |
+| — | thinking-outside-the-black-box-24d0c87ec8a5 | not copied | https://blog.palantir.com/thinking-outside-the-black-box-24d0c87ec8a5 |
+| — | transfer-learning-5c9f9f9b076f | not copied | https://blog.palantir.com/transfer-learning-5c9f9f9b076f |
+| — | transforming-the-newsroom-ringier-and-palantir-7c0ded02315c | not copied | https://blog.palantir.com/transforming-the-newsroom-ringier-and-palantir-7c0ded02315c |
+| — | transforming-veteran-outreach-d129e0c23ca3 | not copied | https://blog.palantir.com/transforming-veteran-outreach-d129e0c23ca3 |
+| — | trust-in-data-palantir-explained-4-c2adcdc31325 | not copied | https://blog.palantir.com/trust-in-data-palantir-explained-4-c2adcdc31325 |
+| — | turning-conversation-into-action-c6bc4ed8c8be | not copied | https://blog.palantir.com/turning-conversation-into-action-c6bc4ed8c8be |
+| — | understanding-our-work-with-the-nhs-6d451beea022 | not copied | https://blog.palantir.com/understanding-our-work-with-the-nhs-6d451beea022 |
+| — | understanding-roi-with-palantir-foundry-51cc53d77511 | not copied | https://blog.palantir.com/understanding-roi-with-palantir-foundry-51cc53d77511 |
+| — | updates-from-palantir-edge-ai-in-space-1b4d8b8f97a0 | not copied | https://blog.palantir.com/updates-from-palantir-edge-ai-in-space-1b4d8b8f97a0 |
+| — | user-centered-machine-learning-0514adb4c98b | not copied | https://blog.palantir.com/user-centered-machine-learning-0514adb4c98b |
+| — | user-centered-machine-learning-for-visual-search-348f4eb696a1 | not copied | https://blog.palantir.com/user-centered-machine-learning-for-visual-search-348f4eb696a1 |
+| — | using-envoy-for-egress-traffic-8524d10b5ee2 | not copied | https://blog.palantir.com/using-envoy-for-egress-traffic-8524d10b5ee2 |
+| — | using-static-analysis-to-prevent-java-class-initialization-deadlocks-c2f31ca967d6 | not copied | https://blog.palantir.com/using-static-analysis-to-prevent-java-class-initialization-deadlocks-c2f31ca967d6 |
+| — | vernetzte-versorgungsunternehme-der-weg-zu-einer-nachhaltigen-wasserwirtschaft-71a8e5f33df1 | not copied | https://blog.palantir.com/vernetzte-versorgungsunternehme-der-weg-zu-einer-nachhaltigen-wasserwirtschaft-71a8e5f33df1 |
+| — | veterans-affairs-palantir-b8637966e982 | not copied | https://blog.palantir.com/veterans-affairs-palantir-b8637966e982 |
+| — | who-wants-to-be-a-delta-8d2ea948035 | not copied | https://blog.palantir.com/who-wants-to-be-a-delta-8d2ea948035 |
+| — | why-fast-and-effective-data-integration-is-essential-for-supply-chain-resilience-88c2a962b0eb | not copied | https://blog.palantir.com/why-fast-and-effective-data-integration-is-essential-for-supply-chain-resilience-88c2a962b0eb |
+| — | why-palantir-is-the-health-tech-startup-youve-never-heard-of-eb3e1037d816 | not copied | https://blog.palantir.com/why-palantir-is-the-health-tech-startup-youve-never-heard-of-eb3e1037d816 |
+| — | why-traditional-approaches-to-continuous-deployment-dont-work-today-b5a6c33cc754 | not copied | https://blog.palantir.com/why-traditional-approaches-to-continuous-deployment-dont-work-today-b5a6c33cc754 |
+| — | why-we-serve-palantirians-reflect-on-duty-honor-innovation-bae457d939d3 | not copied | https://blog.palantir.com/why-we-serve-palantirians-reflect-on-duty-honor-innovation-bae457d939d3 |
+| — | wie-palantir-die-digitalisierung-deutscher-polizeien-unterstützt-3791d65bccb6 | not copied | https://blog.palantir.com/wie-palantir-die-digitalisierung-deutscher-polizeien-unterstützt-3791d65bccb6 |
+| — | working-in-the-mile-high-city-palantirian-perspectives-on-denver-319a931afbd5 | not copied | https://blog.palantir.com/working-in-the-mile-high-city-palantirian-perspectives-on-denver-319a931afbd5 |
+| — | zero-to-fedramp-in-months-09299d2ccba9 | not copied | https://blog.palantir.com/zero-to-fedramp-in-months-09299d2ccba9 |
+| — | zrozumieć-palantir-fakty-i-mity-afa49bcfb8ab | not copied | https://blog.palantir.com/zrozumieć-palantir-fakty-i-mity-afa49bcfb8ab |
+| — | à-propos-de-palantir-5db49a75466b | not copied | https://blog.palantir.com/à-propos-de-palantir-5db49a75466b |
 
 ### community (1379/1379 copied)
 
@@ -5936,6 +6215,153 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2021-08-05 | Foundry \| Plans | palantir/writing/site/platforms/foundry/plans.md | https://www.palantir.com/platforms/foundry/plans/ |
 | — | Palantir Platforms | palantir/writing/site/platforms.md | https://www.palantir.com/platforms/ |
 | — | sovereign (redirects to /404 on 2026-12-05) | not copied | https://www.palantir.com/sovereign/ |
+
+### talk-video (42/142 copied)
+
+| Date | Title | Copy | URL |
+| --- | --- | --- | --- |
+| — | Sippin' Sovereignty \| Acrisure at AIPCon 11 | not copied | https://www.youtube.com/watch?v=-DD52e-SsFU |
+| — | Fine-Tuning x McCarthy for Improved Cost Certainty \| DevCon 7 | palantir/talks/devcon7/devcon7-05--DwUZpvHjsg.md | https://www.youtube.com/watch?v=-DwUZpvHjsg |
+| — | Feature Release: Interfaces in Workshop | palantir/talks/devcon6/devcon6-16--QAUe2SoJFs.md | https://www.youtube.com/watch?v=-QAUe2SoJFs |
+| — | Startup Fellowship 002: Antonine \| DevCon 6 | palantir/talks/devcon6/devcon6-22-0OVIL8Yb4dA.md | https://www.youtube.com/watch?v=0OVIL8Yb4dA |
+| — | AIPCon 6 March 2025 \| Livestream | not copied | https://www.youtube.com/watch?v=0hBIjaU2N_s |
+| — | Feature Release: LLM Evals in Pipeline Builder | palantir/talks/devcon6/devcon6-18-0oIygFB-014.md | https://www.youtube.com/watch?v=0oIygFB-014 |
+| — | Deep Dive: Interoperability at Scale with the Multimodal Data Plane \| DevCon 5 | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md | https://www.youtube.com/watch?v=0tdfM8SIbz8 |
+| — | (oembed failed: Unauthorized) | not copied | https://www.youtube.com/watch?v=1D9vR07vTVI |
+| — | The Operating System for Aviation Safety \| FAA at AIPCon 11 | not copied | https://www.youtube.com/watch?v=1Zv4yxCUcsM |
+| — | Overcoming Challenges Amidst COVID-19 Supply Chain Disruptions \| TrinityRail at AIPCon 5 | not copied | https://www.youtube.com/watch?v=2CHsZe-1Hzk |
+| — | Code in Production: Process Orchestration x Eaton \| DevCon 4 | not copied | https://www.youtube.com/watch?v=2kXn-cUnuSQ |
+| — | Code in Production: AI FDE x Lear & Trinity Industries \| DevCon 4 | not copied | https://www.youtube.com/watch?v=3-fIzVDnpvw |
+| — | AIPCon 9 March 2026 \| Livestream | not copied | https://www.youtube.com/watch?v=3O8isI3GJXU |
+| — | Accelerating American Shipbuilding with ShipOS \| U.S. Navy at AIPCon 9 | not copied | https://www.youtube.com/watch?v=3UMNo9py7lc |
+| — | Unleashing Digital Potential with Next-Generation Telecom \| Lumen at AIPCon 8 | not copied | https://www.youtube.com/watch?v=3c4ekdck0kg |
+| — | (oembed failed: Unauthorized) | not copied | https://www.youtube.com/watch?v=3kSGlg8d5mI |
+| — | Product Launch: Build Operational Apps with Your Developer Toolkit of Choice | not copied | https://www.youtube.com/watch?v=3xbLyQfgwJI |
+| — | Startup Fellowship 002: Infiltrate Bio | palantir/talks/devcon6/devcon6-21-4aIIO8lBtC4.md | https://www.youtube.com/watch?v=4aIIO8lBtC4 |
+| — | Sippin' Sovereignty \| The Elmet Group at AIPCon 11 | not copied | https://www.youtube.com/watch?v=4j8qdjGd6cA |
+| — | Akshay Krishnaswamy Opening Remarks \| DevCon 5 | palantir/talks/devcon5/devcon5-02-4wJMa-wMBUA.md | https://www.youtube.com/watch?v=4wJMa-wMBUA |
+| — | Home of the *Free Steak Dinner \| AIPCon 11 | not copied | https://www.youtube.com/watch?v=5UD4gvb6mY8 |
+| — | Ankit Shankar Opening Remarks \| DevCon 6 | palantir/talks/devcon6/devcon6-02-6_6OvDIET_w.md | https://www.youtube.com/watch?v=6_6OvDIET_w |
+| — | Deep Dive: Optimizing Data Pipelines with Iceberg Tables and Lightweight Compute \| DevCon 4 | not copied | https://www.youtube.com/watch?v=7QzrPRM8Bqw |
+| — | Embedding LLMs at the Edge x HD Hyundai for Sea Trials \| DevCon 7 | palantir/talks/devcon7/devcon7-06-7iBVrkvlYR4.md | https://www.youtube.com/watch?v=7iBVrkvlYR4 |
+| — | Data Sovereignty with Multi-Modal Data Plane \| DevCon 7 | palantir/talks/devcon7/devcon7-07-8DQPp2hp0xc.md | https://www.youtube.com/watch?v=8DQPp2hp0xc |
+| — | AIP Logic x AT&T for Automating Operational Support \| DevCon 2 | not copied | https://www.youtube.com/watch?v=8PhkaELbbyg |
+| — | Pipeline Monitoring \| How to Start Monitoring Data Health in Palantir Foundry | not copied | https://www.youtube.com/watch?v=8aBPbQgqU5U |
+| — | Revolutionizing Supply Chain Agility for the Frosty \| Wendy’s QSCC at AIPCon 6 | not copied | https://www.youtube.com/watch?v=8wX9YjrR_1k |
+| — | Finding the Why with Palantir \| Associated Materials at AIPCon 5 | not copied | https://www.youtube.com/watch?v=8yN-oigA-nc |
+| — | Product Launch: Ontology-backed App Building \| DevCon 4 | not copied | https://www.youtube.com/watch?v=Cgn52Qqgxeg |
+| — | AIPCon June 2024 \| Livestream | not copied | https://www.youtube.com/watch?v=CmpQTrnL3ko |
+| — | Feature Release: Native SQL, Widget Controls & Visual Rebasing in Workshop | palantir/talks/devcon6/devcon6-15-Czuw6QT16ws.md | https://www.youtube.com/watch?v=Czuw6QT16ws |
+| — | Transforming Network Planning for Aviation \| American Airlines at AIPCon 8 | not copied | https://www.youtube.com/watch?v=DLx3ix6c0Oo |
+| — | Palantir and Sarcos \| The Future of AI and Robotics at the Edge | not copied | https://www.youtube.com/watch?v=EJG1GDe6XKY |
+| — | Enhancing Production Efficiency with MRPSpeed \| L3Harris at AIPCon 6 | not copied | https://www.youtube.com/watch?v=EX1T2CEJzL4 |
+| — | AIPCon 10 June 2026 \| Livestream | not copied | https://www.youtube.com/watch?v=F9HFHEynv24 |
+| — | Deep Dive: Code-Based AI Development with Ontology | not copied | https://www.youtube.com/watch?v=FSeyHgGKfto |
+| — | 7Bridges: Revolutionizing Logistics: AIP for fully Automated Invoice Auditing | not copied | https://www.youtube.com/watch?v=FWQbRZ_2eP0 |
+| — | Deep Dive: Building Partner Portals to Public Dashboards \| DevCon 4 | not copied | https://www.youtube.com/watch?v=Fsv-tyR78bE |
+| — | Foundry Reference Project \| Ontology | not copied | https://www.youtube.com/watch?v=GONnAl2wwvw |
+| — | Quiver \| How to Build an Analysis in Palantir Foundry | not copied | https://www.youtube.com/watch?v=GUP99JByHxQ |
+| — | Product Launch: Agent Observability & Optimization \| DevCon 6 | palantir/talks/devcon6/devcon6-05-GZHSCMz6Aio.md | https://www.youtube.com/watch?v=GZHSCMz6Aio |
+| — | Connecting the Insurance Industry with Auris AI \| Acrisure at AIPCon 11 | not copied | https://www.youtube.com/watch?v=HPUVkVmIitA |
+| — | Code in Prod: Apollo x NVIDIA for Sovereign AI | palantir/talks/devcon6/devcon6-10-IDZVaKc6MGQ.md | https://www.youtube.com/watch?v=IDZVaKc6MGQ |
+| — | Redefining Wealth Management \| Citi Wealth at AIPCon 7 | not copied | https://www.youtube.com/watch?v=IZRCw5WnJm8 |
+| — | Product Launch: Enterprise Automation \| DevCon 5 | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md | https://www.youtube.com/watch?v=JDtWhYXHj5k |
+| — | Palantir Apollo \| Powering Cloud 2.0 | not copied | https://www.youtube.com/watch?v=JfGdHo4NsS4 |
+| — | Feature Release: Bring Your Own Model to AIP with Registered Models | palantir/talks/devcon6/devcon6-12-Kr8D6xm14NU.md | https://www.youtube.com/watch?v=Kr8D6xm14NU |
+| — | Sovereign Mission Autonomy at the Edge \| Ondas Sentinel at AIPCon 11 | not copied | https://www.youtube.com/watch?v=L4cV0iYYMX4 |
+| — | From Customer Intelligence to Business Action \| Zeta at AIPCon 11 | not copied | https://www.youtube.com/watch?v=MfNBuQzENF8 |
+| — | AI Sovereignty at Maverick Speed \| L3Harris at AIPCon 11 | not copied | https://www.youtube.com/watch?v=MvYs6UHy5Jg |
+| — | DTN: Beyond Building: Accelerating Value Delivery with Foundry | not copied | https://www.youtube.com/watch?v=NrDiXtbpzIM |
+| — | Sippin' Sovereignty \| A Technical Deep-Dive on Sovereign AI | not copied | https://www.youtube.com/watch?v=O65qIwMLAqI |
+| — | Deep Dive: Design Patterns for Human-Agent Collaboration | palantir/talks/devcon6/devcon6-11-O7aeOmnbCuo.md | https://www.youtube.com/watch?v=O7aeOmnbCuo |
+| — | Deep Dive: Agentic Acceleration at Army Software Factory \| DevCon 5 | palantir/talks/devcon5/devcon5-10-Osa9yw_IFgc.md | https://www.youtube.com/watch?v=Osa9yw_IFgc |
+| — | Deploying 160 Years of Tradecraft to Every Project \| McCarthy Building Companies at AIPCon 10 | not copied | https://www.youtube.com/watch?v=P9gQP88eQ-k |
+| — | Palantir Sovereign AI For NVIDIA’s Supply Chain \| AIPCon 11 | not copied | https://www.youtube.com/watch?v=PeaDoeI4n-8 |
+| — | Feature Release: Code Execution for AIP Agents | palantir/talks/devcon6/devcon6-14-QILBZl9XUmc.md | https://www.youtube.com/watch?v=QILBZl9XUmc |
+| — | Product Launch: AIP Agents and Ontology-MCP \| DevCon 4 | not copied | https://www.youtube.com/watch?v=QMKRMEuCoaU |
+| — | Connecting Chemistry, Operations and Commercial \| Hexion at AIPCon 11 | not copied | https://www.youtube.com/watch?v=Qi9PsPw8OXM |
+| — | Feature Release: SQL Studio, Incremental Job Debugging & Time Travel in the Data Plane | palantir/talks/devcon6/devcon6-13-R-JBTgydLy0.md | https://www.youtube.com/watch?v=R-JBTgydLy0 |
+| — | Enhancing Naval Reconnaissance \| Saildrone at AIPCon 6 | not copied | https://www.youtube.com/watch?v=R1_nBKY8ySo |
+| — | Code Repositories \| How to Write Incremental Data Transforms in Palantir Foundry | not copied | https://www.youtube.com/watch?v=R8LVvy4v7Es |
+| — | Revolutionizing Customer Experience with Fleet OS \| Hertz at AIPCon 7 | not copied | https://www.youtube.com/watch?v=RRmIxjErmCI |
+| — | Code in Production: Lennar x MCP \| DevCon 3 | not copied | https://www.youtube.com/watch?v=RY_LuXA8q4A |
+| — | Product Launch: AI FDE \| DevCon 3 | not copied | https://www.youtube.com/watch?v=SDqkGVuL1b8 |
+| — | Product Launch: Rapid Software Development with OSDK 2.0 | not copied | https://www.youtube.com/watch?v=SRkjOxZhXQE |
+| — | Product Launch: Ontology-Driven Agents \| DevCon 2 | not copied | https://www.youtube.com/watch?v=TySnDdKz-DY |
+| — | Feature Release: Global Branching & Bulk Model Migration in Workflow Lineage | palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md | https://www.youtube.com/watch?v=U_KHJ5x5-8M |
+| — | Product Launch: Eval-Driven Automation in AIP \| DevCon 2 | not copied | https://www.youtube.com/watch?v=V8z6G-X486I |
+| — | Transforming Patient Journey \| Nebraska Medicine at AIPCon 7 | not copied | https://www.youtube.com/watch?v=VM2XylCVYXI |
+| — | xAI x TWG for Model Tuning Infrastructure \| DevCon 2 | not copied | https://www.youtube.com/watch?v=VUH9BkAFRkw |
+| — | Hype Reel \| DevCon 5 | palantir/talks/devcon5/devcon5-01-V_K0XM3_X94.md | https://www.youtube.com/watch?v=V_K0XM3_X94 |
+| — | NVIDIA at Palantir Sovereignty Bootcamp \| July 2026 | not copied | https://www.youtube.com/watch?v=VmU8cfmm7OQ |
+| — | Palantir CEO Alex Karp Discusses S&P 500 Inclusion and AIPCon on CNBC | not copied | https://www.youtube.com/watch?v=W5_rSPG3A84 |
+| — | Code in Prod: AIP Evolve x Tampa General Hospital for Optimized Care \| DevCon 6 | palantir/talks/devcon6/devcon6-06-WLleqr4GEAw.md | https://www.youtube.com/watch?v=WLleqr4GEAw |
+| — | Startup Fellowship 002: Elmeeda \| DevCon 6 | palantir/talks/devcon6/devcon6-25-WmHu-sO42fk.md | https://www.youtube.com/watch?v=WmHu-sO42fk |
+| — | Lennar: Scaling from Pilot to Production with Foundry | not copied | https://www.youtube.com/watch?v=XX2hGUP9gds |
+| — | On the Field with Palantir AIP: Football Demo | not copied | https://www.youtube.com/watch?v=Xw_Z14oYubc |
+| — | Accelerating Decision Making \| National Geospatial-Intelligence Agency at AIPCon 5 | not copied | https://www.youtube.com/watch?v=XzKnUt6NAbw |
+| — | Own Your Evals \| DevCon 7 | palantir/talks/devcon7/devcon7-03-Y8noCH9zjLk.md | https://www.youtube.com/watch?v=Y8noCH9zjLk |
+| — | Evolving Beyond Linear CI/CD with Palantir Apollo | not copied | https://www.youtube.com/watch?v=Y9IHXu9NB9Y |
+| — | Product Launch: Mindkit \| DevCon 5 | palantir/talks/devcon5/devcon5-07-YLBnmtqeljw.md | https://www.youtube.com/watch?v=YLBnmtqeljw |
+| — | Palantir CEO Alex Karp Discusses The Technological Republic | not copied | https://www.youtube.com/watch?v=YQpLq_59rCs |
+| — | Product Launch: Agent Infrastructure Layer: Orchestrator \| DevCon 6 | palantir/talks/devcon6/devcon6-03-ZTw66mjYATo.md | https://www.youtube.com/watch?v=ZTw66mjYATo |
+| — | Agent Stack \| DevCon 7 | palantir/talks/devcon7/devcon7-02-ZZEv9ZwtVXw.md | https://www.youtube.com/watch?v=ZZEv9ZwtVXw |
+| — | Unfair Advantage \| Highlights from AIPCon 8 | not copied | https://www.youtube.com/watch?v=_YpTwi_TtHQ |
+| — | Deep Dive: Advanced Ontology \| DevCon 5 | palantir/talks/devcon5/devcon5-09-_b2qsKz_Ifk.md | https://www.youtube.com/watch?v=_b2qsKz_Ifk |
+| — | McCarthy at Palantir Sovereignty Bootcamp \| August 2026 | not copied | https://www.youtube.com/watch?v=aArqZSz6t10 |
+| — | Rewriting the Migration Path \| SAP at AIPCon 9 | not copied | https://www.youtube.com/watch?v=bxvf5H1G2f0 |
+| — | Palantir CEO Alex Karp Opening Remarks \| Sovereignty Bootcamp 1 | not copied | https://www.youtube.com/watch?v=cirbUPf1UP0 |
+| — | AI-Enabled Medical Operations \| U.S. Department of State at AIPCon7 | not copied | https://www.youtube.com/watch?v=d3FmKfVpn8c |
+| — | Palantir CEO Alex Karp Opening Remarks \| AIPCon 11 | not copied | https://www.youtube.com/watch?v=dIY9rBWkHHc |
+| — | Weeks to Hours: Accelerating Drug Discovery with AIP \| Novartis at AIPCon 8 | not copied | https://www.youtube.com/watch?v=dQ8KeyVmfUM |
+| — | Product Launch: DevOps for AI Products \| DevCon 2 | not copied | https://www.youtube.com/watch?v=doTgOJ4yDNc |
+| — | Product Launch: Ontology Foundations \| DevCon 5 | palantir/talks/devcon5/devcon5-05-dz20P3j3GMc.md | https://www.youtube.com/watch?v=dz20P3j3GMc |
+| — | Palantir Sovereignty Bootcamp \| July 2026 | not copied | https://www.youtube.com/watch?v=e4Yf_hRpSO0 |
+| — | Product Launch: DevX: SuperRepo & Agent Development \| DevCon 6 | palantir/talks/devcon6/devcon6-08-elzenOIEdtI.md | https://www.youtube.com/watch?v=elzenOIEdtI |
+| — | Product Launch: AIP Deployment at Scale \| DevCon 3 | not copied | https://www.youtube.com/watch?v=f0x3m8BMNB0 |
+| — | Ontology SDK x Lennar for Quality Inspection | not copied | https://www.youtube.com/watch?v=g4gmcWNPgVU |
+| — | Startup Fellowship 002: Monq \| DevCon 6 | palantir/talks/devcon6/devcon6-23-g7HncApSIR0.md | https://www.youtube.com/watch?v=g7HncApSIR0 |
+| — | Feature Release: Query the Ontology Directly in Ontology SQL | palantir/talks/devcon6/devcon6-17-hFbogwIcuEk.md | https://www.youtube.com/watch?v=hFbogwIcuEk |
+| — | Deep Dive: Security Forge: Wielding Agents for Defensive Cyber | palantir/talks/devcon6/devcon6-09-hymyfucOgSo.md | https://www.youtube.com/watch?v=hymyfucOgSo |
+| — | Code in Production: Gallatin x Observability \| DevCon 3 | not copied | https://www.youtube.com/watch?v=iKiNqLBg_Rs |
+| — | Anduril: Ontology: Launchpad for Operations | not copied | https://www.youtube.com/watch?v=iM5uSN3vvT8 |
+| — | Product Launch: Media, Real-Time Updates, and Expressive Compute in OSDK \| DevCon 2 | not copied | https://www.youtube.com/watch?v=io_RUmK-bv4 |
+| — | ElevenLabs: Ontology-Driven Voice Agents \| DevCon 2 | not copied | https://www.youtube.com/watch?v=jcspHs5etT4 |
+| — | Foundry Reference Project \|  Structure | not copied | https://www.youtube.com/watch?v=l5cfAEUiyV4 |
+| — | Product Launch: Managing Production Applications with Workflow Builder | not copied | https://www.youtube.com/watch?v=m2u6KL2Hz2I |
+| — | Code in Production: HCA Deploying AI in Healthcare at Scale \| DevCon 3 | not copied | https://www.youtube.com/watch?v=m3G9oKIr6Xs |
+| — | Delivering the Power Infrastructure for AI \| Eaton at AIPCon 11 | not copied | https://www.youtube.com/watch?v=m8v0lu2Ygyk |
+| — | Product Launch: Agent Engine \| DevCon 6 | palantir/talks/devcon6/devcon6-04-mDGjptFvePY.md | https://www.youtube.com/watch?v=mDGjptFvePY |
+| — | Helping Premium Journalism Find Its Audience \| USA TODAY Co. at AIPCon 11 | not copied | https://www.youtube.com/watch?v=mRIES5fOFZ8 |
+| — | Code in Prod: Scenario Agents x HD Hyundai Oilbank for Blending Disruptions \| DevCon 6 | palantir/talks/devcon6/devcon6-07-mZcpr3vX_XY.md | https://www.youtube.com/watch?v=mZcpr3vX_XY |
+| — | Product Launch: Edge Embedded Ontology \| DevCon 2 | not copied | https://www.youtube.com/watch?v=miQx0k4cHPY |
+| — | AIPCon 5 September 2024 \| Livestream | not copied | https://www.youtube.com/watch?v=n0fHTATIjSc |
+| — | AIPCon 7 June 2025 \| Livestream | not copied | https://www.youtube.com/watch?v=nQW4dPh1Vzs |
+| — | Agentic Supply Chain for Data Center Delivery \| Nscale at AIPCon 10 | not copied | https://www.youtube.com/watch?v=oSsEaz36DLU |
+| — | End-to-End Intelligence: Transforming Mortgage with AI \| Moder at AIPCon 9 | not copied | https://www.youtube.com/watch?v=ppTpMoP6_nc |
+| — | Product Launch: AI FDE \| DevCon 5 | palantir/talks/devcon5/devcon5-03-pyudERNI1Qo.md | https://www.youtube.com/watch?v=pyudERNI1Qo |
+| — | A Forward-deployed Approach to Clinical Workflows \| Tampa General at AIPCon 5 | not copied | https://www.youtube.com/watch?v=q4bHiM-eePs |
+| — | Product Launch: Autopilot \| DevCon3 | not copied | https://www.youtube.com/watch?v=qpkVrAn8UiY |
+| — | Startup Fellowship 002: Balto Energy \| DevCon 6 | palantir/talks/devcon6/devcon6-24-quawnFQ0V-o.md | https://www.youtube.com/watch?v=quawnFQ0V-o |
+| — | Training & Compute Primitives \| DevCon 7 | palantir/talks/devcon7/devcon7-04-qxeQQFSyY6k.md | https://www.youtube.com/watch?v=qxeQQFSyY6k |
+| — | The Secure Foundation for Sovereign AI \| Cisco at AIPCon 11 | not copied | https://www.youtube.com/watch?v=r1cnPlc00jQ |
+| — | Beating the Frontier with Sovereign AI \| DevCon 7 | palantir/talks/devcon7/devcon7-01-rlfYLQzzrcQ.md | https://www.youtube.com/watch?v=rlfYLQzzrcQ |
+| — | Pioneering AI for Private Equity Fundraising \| Kirkland & Ellis at AIPCon 10 | not copied | https://www.youtube.com/watch?v=sCjcd8t1hio |
+| — | Supporting Flood Recovery in Texas \| Texas Department of Public Safety at AIPCon 8 | not copied | https://www.youtube.com/watch?v=sk2peD8SB3s |
+| — | Agents That Do Real Work \| Hype Reel \| DevCon 6 | palantir/talks/devcon6/devcon6-01-sohHJ-RL7xc.md | https://www.youtube.com/watch?v=sohHJ-RL7xc |
+| — | AIP Agents x HelmGuard AI: Function-Backed Agent Context \| DevCon 2 | not copied | https://www.youtube.com/watch?v=tbvEftV0YN0 |
+| — | AI-Driven Supply Chain Transformation \| Heineken at AIPCon 6 | not copied | https://www.youtube.com/watch?v=uo6y_0DG29I |
+| — | Applied AI: Scaling AI Workflows and Task Execution with AIP | not copied | https://www.youtube.com/watch?v=urJn66J-c3w |
+| — | Product Launch: Provider API Proxy \| DevCon 4 | not copied | https://www.youtube.com/watch?v=vEU_UgsQZAA |
+| — | Building with Palantir AIP: the Ontology Software Development Kit | not copied | https://www.youtube.com/watch?v=vSJ5H00V7Es |
+| — | Deep Dive: Advanced Agent Reasoning with Knowledge Nodes x First Solar \| DevCon 4 | not copied | https://www.youtube.com/watch?v=vWhCg-X8OLg |
+| — | Product Launch: Developer Experience \| DevCon 5 | palantir/talks/devcon5/devcon5-06-vckWTAbGly4.md | https://www.youtube.com/watch?v=vckWTAbGly4 |
+| — | Delivering AI to Every Farmer in America \| USDA at AIPCon 10 | not copied | https://www.youtube.com/watch?v=vnhcPBf9UoY |
+| — | Product Launch: Workflow Builder \| DevCon 4 | not copied | https://www.youtube.com/watch?v=whRkufag0n8 |
+| — | Sovereign AI for the Compute Supply Chain \| NVIDIA at AIPCon 11 | not copied | https://www.youtube.com/watch?v=xZBaOenSZ9I |
+| — | Multi-Domain AI: The Future of Command and Control \| CDAO at AIPCon 9 | not copied | https://www.youtube.com/watch?v=yrtDgoqWmgM |
+| — | Feature Release: Text Extract in AIP Workflow Optimization | palantir/talks/devcon6/devcon6-20-zDxL3OHLpqM.md | https://www.youtube.com/watch?v=zDxL3OHLpqM |
+| — | Platform APIs x SLB for Digital Sustainability | not copied | https://www.youtube.com/watch?v=zSUoC612YQ0 |
 
 ### whitepaper (18/22 copied)
 
