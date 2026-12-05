@@ -167,7 +167,7 @@
 {"url": "https://www.palantir.com/docs/apollo/core/entities/", "section": "apollo/core", "title": "Entities", "path": null}
 {"url": "https://www.palantir.com/docs/apollo/core/environments/", "section": "apollo/core", "title": "Environments", "path": null}
 {"url": "https://www.palantir.com/docs/apollo/core/helm-rollouts/", "section": "apollo/core", "title": "Helm rollout strategies and timeouts", "path": null}
-{"url": "https://www.palantir.com/docs/apollo/core/how-apollo-works/", "section": "apollo/core", "title": "How Apollo works", "path": null}
+{"url": "https://www.palantir.com/docs/apollo/core/how-apollo-works/", "section": "apollo/core", "title": "How Apollo works", "path": "palantir/docs/apollo/core/how-apollo-works.md"}
 {"url": "https://www.palantir.com/docs/apollo/core/introduction/", "section": "apollo/core", "title": "Introduction", "path": null}
 {"url": "https://www.palantir.com/docs/apollo/core/liveness-and-readiness/", "section": "apollo/core", "title": "Liveness and Readiness", "path": null}
 {"url": "https://www.palantir.com/docs/apollo/core/modules/", "section": "apollo/core", "title": "Modules", "path": null}
@@ -406,7 +406,7 @@
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/overview/", "section": "foundry/aip-evals", "title": "Overview", "path": "palantir/docs/foundry/aip-evals/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/results-dataset/", "section": "foundry/aip-evals", "title": "Write run results to a dataset", "path": "palantir/docs/foundry/aip-evals/results-dataset.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/run-suite/", "section": "foundry/aip-evals", "title": "Run an evaluation suite", "path": "palantir/docs/foundry/aip-evals/run-suite.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip-evolve/overview/", "section": "foundry/aip-evolve", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip-evolve/overview/", "section": "foundry/aip-evolve", "title": "Overview", "path": "palantir/docs/foundry/aip-evolve/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-observability/log-permissioning/", "section": "foundry/aip-observability", "title": "Log permissions", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/aip-observability/log-search/", "section": "foundry/aip-observability", "title": "Log search", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/aip-observability/metrics/", "section": "foundry/aip-observability", "title": "Metrics", "path": null}
@@ -521,7 +521,7 @@
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-08/", "section": "foundry/announcements", "title": "August 2026", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-09/", "section": "foundry/announcements", "title": "September 2026", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-10/", "section": "foundry/announcements", "title": "October 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-11/", "section": "foundry/announcements", "title": "November 2026", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-11/", "section": "foundry/announcements", "title": "November 2026", "path": "palantir/docs/foundry/announcements/2026-11.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-12/", "section": "foundry/announcements", "title": "December 2026", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/announcements/release-notes/", "section": "foundry/announcements", "title": "Release notes", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/", "section": "foundry/api-reference", "title": "API Reference ↗", "path": null}
@@ -1807,7 +1807,7 @@
 {"url": "https://www.palantir.com/docs/foundry/model-studio/core-concepts/", "section": "foundry/model-studio", "title": "Core concepts", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/faq/", "section": "foundry/model-studio", "title": "FAQ", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/navigation/", "section": "foundry/model-studio", "title": "Navigation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/overview/", "section": "foundry/model-studio", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/overview/", "section": "foundry/model-studio", "title": "Overview", "path": "palantir/docs/foundry/model-studio/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-classification/", "section": "foundry/model-studio", "title": "Classification", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-regression/", "section": "foundry/model-studio", "title": "Regression", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/", "section": "foundry/model-studio", "title": "Time series forecasting", "path": null}
@@ -1986,7 +1986,7 @@
 {"url": "https://www.palantir.com/docs/foundry/object-views/widgets-visualization/", "section": "foundry/object-views", "title": "Visualization", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/observability/dashboards/", "section": "foundry/observability", "title": "Dashboards", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/observability/data-health/", "section": "foundry/observability", "title": "Data Health", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/observability/overview/", "section": "foundry/observability", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/observability/overview/", "section": "foundry/observability", "title": "Overview", "path": "palantir/docs/foundry/observability/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/branching-ontology/", "section": "foundry/ontologies", "title": "Overview", "path": "palantir/docs/foundry/ontologies/branching-ontology.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/compute-usage/", "section": "foundry/ontologies", "title": "Ontology indexing compute", "path": "palantir/docs/foundry/ontologies/compute-usage.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/", "section": "foundry/ontologies", "title": "Indexing on a branch", "path": null}
@@ -2999,7 +2999,7 @@
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2023/", "section": "foundry/release-notes", "title": "2023", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2024/", "section": "foundry/release-notes", "title": "2024", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2025/", "section": "foundry/release-notes", "title": "2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/release-notes/2026/", "section": "foundry/release-notes", "title": "2026", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/release-notes/2026/", "section": "foundry/release-notes", "title": "2026", "path": "palantir/docs/foundry/release-notes/2026.md"}
 {"url": "https://www.palantir.com/docs/foundry/reports/add-content-from-other-apps/", "section": "foundry/reports", "title": "Add content from other Foundry applications", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/reports/add-content/", "section": "foundry/reports", "title": "Add content", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/reports/add-parameter/", "section": "foundry/reports", "title": "Add a parameter", "path": null}
@@ -3549,4 +3549,4 @@
 {"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/third-party-apps-overview/", "section": "gotham/platform-security-third-party", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/", "section": "gotham/platform-security-third-party", "title": "User-generated tokens", "path": null}
 {"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/", "section": "gotham/platform-security-third-party", "title": "Writing OAuth2 clients", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/security/overview/", "section": "gotham/security", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/gotham/security/overview/", "section": "gotham/security", "title": "Overview", "path": "palantir/docs/gotham/security/overview.md"}
