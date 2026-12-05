@@ -95,6 +95,11 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `agents.long-running-harness`: How should a harness keep a long-running agent making progress across context windows?
 
 - decides: anthropic/writing/engineering/harness-design-long-running-apps.md:67-69 · Anthropic writing: engineering post, published 2026-03-24, copied 2026-12-05 · § The architecture
+  - conflict `agents.context-resets`: Whether a long-running coding harness needs fresh-context sessions or context resets beyond compaction.
+    - Compaction isn't sufficient even for Opus 4.5; use an initializer agent plus per-session coding agents with handoff artifacts · anthropic/writing/engineering/effective-harnesses-for-long-running-agents.md:16-24 · 2025-11-26 · Anthropic writing: engineering post, published 2025-11-26, copied 2026-12-05
+    - Opus 4.5 removed context anxiety; context resets dropped, one continuous session with automatic compaction · anthropic/writing/engineering/harness-design-long-running-apps.md:67-69 · 2026-03-24 · Anthropic writing: engineering post, published 2026-03-24, copied 2026-12-05
+    - Context resets became dead weight with Opus 4.5; prune such structure · anthropic/writing/resources/articles/harnessing-claudes-intelligence.md:146-152 · 2026-04-02 · Anthropic writing: resource article, published 2026-04-02, copied 2026-12-05
+    - current: With Opus 4.5 and later, run one continuous session with compaction; context resets are dead weight. Why: The later dated posts (2026-03-24, 2026-04-02) report the resets were dropped once Opus 4.5 removed the behavior they compensated for.
 - decides: anthropic/writing/engineering/harness-design-long-running-apps.md:286-290 · Anthropic writing: engineering post, published 2026-03-24, copied 2026-12-05 · § What comes next
 - decides: anthropic/writing/engineering/effective-harnesses-for-long-running-agents.md:62-66 · Anthropic writing: engineering post, published 2025-11-26, copied 2026-12-05 · § Incremental progress
 - also: anthropic/writing/engineering/harness-design-long-running-apps.md:30-32 · Anthropic writing: engineering post, published 2026-03-24, copied 2026-12-05 · § Why naive implementations fall short
@@ -113,6 +118,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/resources/articles/whats-new-in-claude-managed-agents.md:10-18 · Anthropic writing: resource article, published 2026-06-09, copied 2026-12-05 · § New in Claude Managed Agents: run agents on a schedule and store environment variables in vaults
 - decides: anthropic/writing/resources/articles/claude-managed-agents-updates.md:10-16 · Anthropic writing: resource article, published 2026-05-19, copied 2026-12-05 · § New in Claude Managed Agents: self-hosted sandboxes and MCP tunnels
 - decides: anthropic/writing/resources/articles/new-in-claude-managed-agents.md:53-55 · Anthropic writing: resource article, published 2026-05-19, copied 2026-12-05 · § Getting started
+  - conflict `agents.managed-agents-multiagent-outcomes-status`: The release stage of outcomes and multiagent orchestration in Claude Managed Agents.
+    - Multi-agent coordination and outcomes in research preview (request access) · anthropic/writing/resources/articles/claude-managed-agents.md:32-47 · 2026-04-08 · Anthropic writing: resource article, published 2026-04-08, copied 2026-12-05
+    - Outcomes, multiagent orchestration and memory in public beta; dreaming in research preview · anthropic/writing/resources/articles/new-in-claude-managed-agents.md:53-55 · 2026-05-19 · Anthropic writing: resource article, published 2026-05-19, copied 2026-12-05
+    - current: Outcomes and multiagent orchestration are in public beta. Why: The 2026-05-19 post is later and moves both features from research preview to public beta.
 - also: anthropic/writing/resources/articles/whats-new-in-claude-managed-agents.md:28-34 · Anthropic writing: resource article, published 2026-06-09, copied 2026-12-05 · § Vaults: store environment variables to authenticate CLIs and other tools
 - also: anthropic/writing/resources/articles/claude-managed-agents-memory.md:22-24 · Anthropic writing: resource article, published 2026-04-23, copied 2026-12-05 · § Portable memories for production-grade agents
 
@@ -183,6 +192,11 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `agents.start-simple`: Should an agent system start simple, add complexity only when measured, and prune harness parts as models improve?
 
 - decides: anthropic/writing/resources/articles/harnessing-claudes-intelligence.md:146-152 · Anthropic writing: resource article, published 2026-04-02, copied 2026-12-05 · § The future of agent harness design
+  - conflict `agents.context-resets`: Whether a long-running coding harness needs fresh-context sessions or context resets beyond compaction.
+    - Compaction isn't sufficient even for Opus 4.5; use an initializer agent plus per-session coding agents with handoff artifacts · anthropic/writing/engineering/effective-harnesses-for-long-running-agents.md:16-24 · 2025-11-26 · Anthropic writing: engineering post, published 2025-11-26, copied 2026-12-05
+    - Opus 4.5 removed context anxiety; context resets dropped, one continuous session with automatic compaction · anthropic/writing/engineering/harness-design-long-running-apps.md:67-69 · 2026-03-24 · Anthropic writing: engineering post, published 2026-03-24, copied 2026-12-05
+    - Context resets became dead weight with Opus 4.5; prune such structure · anthropic/writing/resources/articles/harnessing-claudes-intelligence.md:146-152 · 2026-04-02 · Anthropic writing: resource article, published 2026-04-02, copied 2026-12-05
+    - current: With Opus 4.5 and later, run one continuous session with compaction; context resets are dead weight. Why: The later dated posts (2026-03-24, 2026-04-02) report the resets were dropped once Opus 4.5 removed the behavior they compensated for.
 - decides: anthropic/writing/resources/articles/common-workflow-patterns-for-ai-agents-and-when-to-use-them.md:140-144 · Anthropic writing: resource article, published 2026-03-05, copied 2026-12-05 · § Choosing the right workflow pattern
 - also: anthropic/writing/engineering/building-effective-agents.md:29-31 · Anthropic writing: engineering post, published 2024-12-19, copied 2026-12-05 · § When (and when not) to use agents
 - also: anthropic/writing/engineering/building-effective-agents.md:175-181 · Anthropic writing: engineering post, published 2024-12-19, copied 2026-12-05 · § Combining and customizing these patterns
@@ -190,6 +204,11 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `agents.tool-design`: How should tools for an agent be designed, described and pruned?
 
 - decides: anthropic/writing/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models.md:76-86 · Anthropic writing: claude.dev blog post, published 2026-07-24, copied 2026-12-05 · § Then: Give Claude examples
+  - conflict `agents.examples-in-prompts`: Whether to give Claude examples (few-shot, example usage in tool definitions) in an agent's prompt and tool descriptions.
+    - A good tool definition often includes example usage · anthropic/writing/engineering/building-effective-agents.md:229-231 · 2024-12-19 · Anthropic writing: engineering post, published 2024-12-19, copied 2026-12-05
+    - Few-shot examples: a best practice we continue to strongly advise (diverse, canonical examples) · anthropic/writing/engineering/effective-context-engineering-for-ai-agents.md:64-64 · 2025-09-29 · Anthropic writing: engineering post, published 2025-09-29, copied 2026-12-05
+    - With the newest models, examples constrain Claude; design interfaces instead of giving examples · anthropic/writing/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models.md:76-86 · 2026-07-24 · Anthropic writing: claude.dev blog post, published 2026-07-24, copied 2026-12-05
+    - current: For Claude 5 generation models, prefer expressive tool/parameter design and short descriptions over examples. Why: The 2026-07-24 post is the latest and explicitly lists "give Claude examples" as a former rule replaced by "design interfaces" for the newest models.
 - decides: anthropic/writing/blog/seeing-like-an-agent.md:84-88 · Anthropic writing: claude.dev blog post, published 2026-04-10, copied 2026-12-05 · § Updating with capabilities: tasks & todos
 - decides: anthropic/writing/blog/seeing-like-an-agent.md:108-110 · Anthropic writing: claude.dev blog post, published 2026-04-10, copied 2026-12-05 · § PROGRESSIVE DISCLOSURE: THE CLAUDE CODE GUIDE AGENT
 - also: anthropic/writing/engineering/writing-tools-for-agents.md:128-136 · Anthropic writing: engineering post, published 2025-09-11, copied 2026-12-05 · § Choosing the right tools for agents
@@ -198,10 +217,15 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `agents.trustworthy-agents`: How should an agent stay safe and under human control (approvals, auto mode, containment)?
 
 - decides: anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:22-22 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05 · § Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans
+  - conflict `runtime.permission-default`: The default permission behavior of Claude Code (ask before each modifying action vs auto mode).
+    - Read-only by default; must ask human approval before actions that modify code or systems · anthropic/writing/news/our-framework-for-developing-safe-and-trustworthy-agents.md:26-30 · 2025-08-04 · Anthropic writing: news, published 2025-08-04, copied 2026-12-05
+    - Auto mode is the default for new sessions on Pro, Max and Team plans; a classifier reviews each tool call instead of prompts · anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:12-22 · 2026-08-07 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05
+    - current: Auto mode is the default for new Claude Code sessions on Pro, Max, Ultra and Team plans (opt-in on Enterprise and cloud platforms at publication). Why: The 2026-08-07 post (updated 2026-10-22) is the later one and announces the change of default.
 - decides: anthropic/writing/engineering/how-we-contain-claude.md:194-198 · Anthropic writing: engineering post, published 2026-05-25, copied 2026-12-05 · § Summary
 - decides: anthropic/writing/engineering/how-we-contain-claude.md:200-200 · Anthropic writing: engineering post, published 2026-05-25, copied 2026-12-05 · § Summary
 - also: anthropic/writing/engineering/how-we-contain-claude.md:42-44 · Anthropic writing: engineering post, published 2026-05-25, copied 2026-12-05 · § Three types of risk, three components of defense
 - also: anthropic/writing/news/our-framework-for-developing-safe-and-trustworthy-agents.md:26-30 · Anthropic writing: news, published 2025-08-04, copied 2026-12-05 · § Keeping humans in control while enabling agent autonomy
+  - conflict `runtime.permission-default`: as above
 
 ## `agents.workflow-or-agent`: Should a task be a fixed workflow or an autonomous agent, and which workflow pattern (sequential, parallel, evaluator-optimizer) fits?
 
@@ -209,3 +233,23 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/resources/articles/common-workflow-patterns-for-ai-agents-and-when-to-use-them.md:140-152 · Anthropic writing: resource article, published 2026-03-05, copied 2026-12-05 · § Choosing the right workflow pattern
 - also: anthropic/writing/engineering/building-effective-agents.md:29-33 · Anthropic writing: engineering post, published 2024-12-19, copied 2026-12-05 · § When (and when not) to use agents
 - also: anthropic/writing/engineering/building-effective-agents.md:160-162 · Anthropic writing: engineering post, published 2024-12-19, copied 2026-12-05 · § Agents
+
+## Conflict `agents.context-resets`: Whether a long-running coding harness needs fresh-context sessions or context resets beyond compaction.
+
+- Compaction isn't sufficient even for Opus 4.5; use an initializer agent plus per-session coding agents with handoff artifacts · anthropic/writing/engineering/effective-harnesses-for-long-running-agents.md:16-24 · 2025-11-26 · Anthropic writing: engineering post, published 2025-11-26, copied 2026-12-05
+- Opus 4.5 removed context anxiety; context resets dropped, one continuous session with automatic compaction · anthropic/writing/engineering/harness-design-long-running-apps.md:67-69 · 2026-03-24 · Anthropic writing: engineering post, published 2026-03-24, copied 2026-12-05
+- Context resets became dead weight with Opus 4.5; prune such structure · anthropic/writing/resources/articles/harnessing-claudes-intelligence.md:146-152 · 2026-04-02 · Anthropic writing: resource article, published 2026-04-02, copied 2026-12-05
+- current: With Opus 4.5 and later, run one continuous session with compaction; context resets are dead weight. Why: The later dated posts (2026-03-24, 2026-04-02) report the resets were dropped once Opus 4.5 removed the behavior they compensated for.
+
+## Conflict `agents.examples-in-prompts`: Whether to give Claude examples (few-shot, example usage in tool definitions) in an agent's prompt and tool descriptions.
+
+- A good tool definition often includes example usage · anthropic/writing/engineering/building-effective-agents.md:229-231 · 2024-12-19 · Anthropic writing: engineering post, published 2024-12-19, copied 2026-12-05
+- Few-shot examples: a best practice we continue to strongly advise (diverse, canonical examples) · anthropic/writing/engineering/effective-context-engineering-for-ai-agents.md:64-64 · 2025-09-29 · Anthropic writing: engineering post, published 2025-09-29, copied 2026-12-05
+- With the newest models, examples constrain Claude; design interfaces instead of giving examples · anthropic/writing/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models.md:76-86 · 2026-07-24 · Anthropic writing: claude.dev blog post, published 2026-07-24, copied 2026-12-05
+- current: For Claude 5 generation models, prefer expressive tool/parameter design and short descriptions over examples. Why: The 2026-07-24 post is the latest and explicitly lists "give Claude examples" as a former rule replaced by "design interfaces" for the newest models.
+
+## Conflict `agents.managed-agents-multiagent-outcomes-status`: The release stage of outcomes and multiagent orchestration in Claude Managed Agents.
+
+- Multi-agent coordination and outcomes in research preview (request access) · anthropic/writing/resources/articles/claude-managed-agents.md:32-47 · 2026-04-08 · Anthropic writing: resource article, published 2026-04-08, copied 2026-12-05
+- Outcomes, multiagent orchestration and memory in public beta; dreaming in research preview · anthropic/writing/resources/articles/new-in-claude-managed-agents.md:53-55 · 2026-05-19 · Anthropic writing: resource article, published 2026-05-19, copied 2026-12-05
+- current: Outcomes and multiagent orchestration are in public beta. Why: The 2026-05-19 post is later and moves both features from research preview to public beta.

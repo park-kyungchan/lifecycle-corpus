@@ -10,6 +10,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `runtime.auto-mode`: When is auto mode the right permission mode, and what does its classifier block?
 
 - decides: anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:22-22 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05 · § Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans
+  - conflict `runtime.permission-default`: The default permission behavior of Claude Code (ask before each modifying action vs auto mode).
+    - Read-only by default; must ask human approval before actions that modify code or systems · anthropic/writing/news/our-framework-for-developing-safe-and-trustworthy-agents.md:26-30 · 2025-08-04 · Anthropic writing: news, published 2025-08-04, copied 2026-12-05
+    - Auto mode is the default for new sessions on Pro, Max and Team plans; a classifier reviews each tool call instead of prompts · anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:12-22 · 2026-08-07 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05
+    - current: Auto mode is the default for new Claude Code sessions on Pro, Max, Ultra and Team plans (opt-in on Enterprise and cloud platforms at publication). Why: The 2026-08-07 post (updated 2026-10-22) is the later one and announces the change of default.
 - decides: anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:170-170 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05 · § Getting started
 - also: anthropic/writing/engineering/claude-code-auto-mode.md:45-53 · Anthropic writing: engineering post, published 2026-03-25, copied 2026-12-05 · § Threat model
 - also: anthropic/writing/engineering/claude-code-auto-mode.md:130-134 · Anthropic writing: engineering post, published 2026-03-25, copied 2026-12-05 · § Results
@@ -51,16 +55,33 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 - decides: anthropic/writing/blog/spending-your-effort.md:88-97 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § Takeaways
 - decides: anthropic/writing/blog/spending-your-effort.md:171-180 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § When to use different effort levels in Claude Code
+  - conflict `runtime.effort-per-task`: Whether to tune effort per task or keep it as a general preference.
+    - Use the default; treat effort as a general preference, not a task-by-task decision · anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · 2026-07-07 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05
+    - Pick low/medium/high/max by task and vary it even mid-conversation with /effort · anthropic/writing/blog/spending-your-effort.md:171-180 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+    - current: Vary effort by task (medium for routine work, high for edge-case-heavy or verification work). Why: The later dated post (2026-09-25), written for Opus 5.5 and Fable 5.1, recommends per-task effort.
 - also: anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05 · § Picking an effort level
+  - conflict `runtime.effort-per-task`: as above
 - also: anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:145-147 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05 · § Effort: Claude didn’t try hard enough
 
 ## `runtime.explore-plan-code`: Should Claude Code explore and plan (plan mode) before it writes code?
 
 - decides: anthropic/writing/blog/claude-code-in-the-cloud.md:164-166 · Anthropic writing: claude.dev blog post, published 2026-10-06, copied 2026-12-05 · § 3. Plan at your desk, build in the cloud, finish in your terminal
 - decides: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:331-336 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § KEEP IN MIND
+  - conflict `runtime.effort-change-cache`: Whether changing the effort level in the middle of a Claude Code conversation breaks the prompt cache.
+    - Effort is part of the cache key; /effort mid-conversation re-prefills the whole conversation · anthropic/writing/resources/articles/maximizing-the-value-of-your-claude-code-sessions.md:94-104 · 2026-08-14 · Anthropic writing: resource article, published 2026-08-14, copied 2026-12-05
+    - Newest models respond to effort without breaking the prompt cache · anthropic/writing/blog/spending-your-effort.md:32-32 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+    - With an API key or a subscription an effort change keeps your cache; on a cloud provider or gateway change it at a break · anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:331-336 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+    - On Sonnet 5.5, changing the top-level effort between requests invalidates the cache; per-message effort (beta) keeps it · anthropic/writing/blog/building-with-claude-sonnet-5-5.md:264-264 · 2026-09-28 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05
+    - current: Depends on setup: on Opus 5.5 / Fable 5.1 with an API key or subscription it keeps the cache; on a cloud provider or gateway, or a top-level change on Sonnet 5.5, it breaks it. Why: The 2026-09 posts are later than the 2026-08-14 guidance and describe the newer models; they differ by model and access path, so cite the one that matches the host's setup.
 - decides: anthropic/writing/resources/articles/the-ai-native-sdlc-playbook.md:247-253 · Anthropic writing: resource article, published 2026-08-21, copied 2026-12-05 · § Claude Code plan mode as the default starting point
 - also: anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:32-32 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05 · § Comparing manual review to auto mode
 - also: anthropic/writing/engineering/claude-code-best-practices.md:148-161 · Anthropic writing: engineering post, published 2025-04-18, copied 2026-12-05 · § a. Explore, plan, code, commit
+  - conflict `models.thinking-prompts`: Whether to put "think hard" / "think carefully" style lines in prompts to make Claude think more.
+    - Use "think" < "think hard" < "think harder" < "ultrathink" to raise the thinking budget when planning · anthropic/writing/engineering/claude-code-best-practices.md:148-157 · 2025-04-18 · Anthropic writing: engineering post, published 2025-04-18, copied 2026-12-05
+    - to get more thinking, prompt "Think carefully and step-by-step" (Opus 4.7) · anthropic/writing/resources/articles/best-practices-for-using-claude-opus-4-7-with-claude-code.md:50-59 · 2026-04-16 · Anthropic writing: resource article, published 2026-04-16, copied 2026-12-05
+    - remove "think carefully" and "think step by step" lines; change effort instead (Opus 5.5) · anthropic/writing/blog/getting-the-most-out-of-opus-5-5.md:64-70 · 2026-09-22 · Anthropic writing: claude.dev blog post, published 2026-09-22, copied 2026-12-05
+    - asking in the system prompt to think less does not reliably reduce it; lower effort (Sonnet 5.5) · anthropic/writing/blog/building-with-claude-sonnet-5-5.md:222-226 · 2026-09-28 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05
+    - current: Remove thinking-steering lines and use the effort setting on current models. Why: The Opus 5.5 and Sonnet 5.5 guides (2026-09) are the latest dated posts and describe models that always think or think by default; the 2025 Claude Code best practices and the Opus 4.7 guidance predate them.
 
 ## `runtime.harness-caching`: How should a harness keep its prompt cache intact: prefix order, and what not to change mid-session?
 
@@ -68,6 +89,12 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/blog/lessons-from-building-claude-code-prompt-caching-is-everything.md:61-65 · Anthropic writing: claude.dev blog post, published 2026-04-30, copied 2026-12-05 · § USE MESSAGES FOR UPDATES
 - decides: anthropic/writing/blog/lessons-from-building-claude-code-prompt-caching-is-everything.md:75-77 · Anthropic writing: claude.dev blog post, published 2026-04-30, copied 2026-12-05 · § NEVER ADD OR REMOVE TOOLS MID-SESSION
 - also: anthropic/writing/resources/articles/maximizing-the-value-of-your-claude-code-sessions.md:94-104 · Anthropic writing: resource article, published 2026-08-14, copied 2026-12-05 · § Prompt caching
+  - conflict `runtime.effort-change-cache`: Whether changing the effort level in the middle of a Claude Code conversation breaks the prompt cache.
+    - Effort is part of the cache key; /effort mid-conversation re-prefills the whole conversation · anthropic/writing/resources/articles/maximizing-the-value-of-your-claude-code-sessions.md:94-104 · 2026-08-14 · Anthropic writing: resource article, published 2026-08-14, copied 2026-12-05
+    - Newest models respond to effort without breaking the prompt cache · anthropic/writing/blog/spending-your-effort.md:32-32 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+    - With an API key or a subscription an effort change keeps your cache; on a cloud provider or gateway change it at a break · anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:331-336 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+    - On Sonnet 5.5, changing the top-level effort between requests invalidates the cache; per-message effort (beta) keeps it · anthropic/writing/blog/building-with-claude-sonnet-5-5.md:264-264 · 2026-09-28 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05
+    - current: Depends on setup: on Opus 5.5 / Fable 5.1 with an API key or subscription it keeps the cache; on a cloud provider or gateway, or a top-level change on Sonnet 5.5, it breaks it. Why: The 2026-09 posts are later than the 2026-08-14 guidance and describe the newer models; they differ by model and access path, so cite the one that matches the host's setup.
 - also: anthropic/writing/blog/lessons-from-building-claude-code-prompt-caching-is-everything.md:115-123 · Anthropic writing: claude.dev blog post, published 2026-04-30, copied 2026-12-05 · § LESSONS LEARNED
 
 ## `runtime.hooks-enforcement`: Should a rule that must always hold be enforced by a hook rather than by instructions?
@@ -114,6 +141,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `runtime.parallel-sessions`: How should several Claude Code sessions run in parallel (worktrees, agent view)?
 
 - decides: anthropic/writing/blog/claude-code-in-the-cloud.md:32-38 · Anthropic writing: claude.dev blog post, published 2026-10-06, copied 2026-12-05 · § Claude Code in the cloud: a field guide to cloud sessions
+  - conflict `runtime.cloud-sessions-availability`: Which plans can run Claude Code cloud sessions (Claude Code on the web) and on what terms.
+    - Research preview for Pro and Max users · anthropic/writing/resources/articles/claude-code-on-the-web.md:46-50 · 2025-10-20 · Anthropic writing: resource article, published 2025-10-20, copied 2026-12-05
+    - Included with Pro, Max, Team, or Enterprise plans at no additional cost, drawing on the same usage limits · anthropic/writing/blog/claude-code-in-the-cloud.md:38-42 · 2026-10-06 · Anthropic writing: claude.dev blog post, published 2026-10-06, copied 2026-12-05
+    - current: Cloud sessions come with Pro, Max, Team and Enterprise plans at no separate compute charge. Why: The later dated post (2026-10-06); the 2025 article also carries a GA update note dated 2026-09-23.
 - decides: anthropic/writing/resources/articles/agent-view-in-claude-code.md:12-16 · Anthropic writing: resource article, published 2026-05-11, copied 2026-12-05 · § Agent view in Claude Code
 - also: anthropic/writing/resources/articles/claude-code-desktop-redesign.md:18-26 · Anthropic writing: resource article, published 2026-04-14, copied 2026-12-05 · § The new desktop experience
 - also: anthropic/writing/engineering/claude-code-best-practices.md:366-370 · Anthropic writing: engineering post, published 2025-04-18, copied 2026-12-05 · § c. Use git worktrees
@@ -184,3 +215,36 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/blog/how-the-claude-code-team-thinks-about-verification.md:125-131 · Anthropic writing: claude.dev blog post, published 2026-11-16, copied 2026-12-05 · § Changes can't modify their own checks
 - also: anthropic/writing/resources/articles/building-verification-loops-in-claude-code-with-skills.md:28-30 · Anthropic writing: resource article, published 2026-07-22, copied 2026-12-05 · § What is a verification loop?
 - also: anthropic/writing/engineering/claude-code-best-practices.md:163-175 · Anthropic writing: engineering post, published 2025-04-18, copied 2026-12-05 · § b. Write tests, commit; code, iterate, commit
+
+## Conflict `runtime.cloud-sessions-availability`: Which plans can run Claude Code cloud sessions (Claude Code on the web) and on what terms.
+
+- Research preview for Pro and Max users · anthropic/writing/resources/articles/claude-code-on-the-web.md:46-50 · 2025-10-20 · Anthropic writing: resource article, published 2025-10-20, copied 2026-12-05
+- Included with Pro, Max, Team, or Enterprise plans at no additional cost, drawing on the same usage limits · anthropic/writing/blog/claude-code-in-the-cloud.md:38-42 · 2026-10-06 · Anthropic writing: claude.dev blog post, published 2026-10-06, copied 2026-12-05
+- current: Cloud sessions come with Pro, Max, Team and Enterprise plans at no separate compute charge. Why: The later dated post (2026-10-06); the 2025 article also carries a GA update note dated 2026-09-23.
+
+## Conflict `runtime.code-review-status`: Release status and typical duration of the managed Code Review service for Claude Code.
+
+- Research preview in beta for Team and Enterprise; average review about 20 minutes · anthropic/writing/resources/articles/code-review.md:28-54 · 2026-03-09 · Anthropic writing: resource article, published 2026-03-09, copied 2026-12-05
+- Code Review listed as research preview · anthropic/writing/resources/articles/building-verification-loops-in-claude-code-with-skills.md:32-38 · 2026-07-22 · Anthropic writing: resource article, published 2026-07-22, copied 2026-12-05
+- Generally available for Team and Enterprise; most reviews 6-10 minutes · anthropic/writing/resources/articles/code-review-is-now-generally-available.md:10-30 · 2026-10-15 · Anthropic writing: resource article, published 2026-10-15, copied 2026-12-05
+- current: Generally available for Team and Enterprise; most reviews finish in 6-10 minutes. Why: The later dated post (2026-10-15) announces GA and the faster reviews.
+
+## Conflict `runtime.effort-change-cache`: Whether changing the effort level in the middle of a Claude Code conversation breaks the prompt cache.
+
+- Effort is part of the cache key; /effort mid-conversation re-prefills the whole conversation · anthropic/writing/resources/articles/maximizing-the-value-of-your-claude-code-sessions.md:94-104 · 2026-08-14 · Anthropic writing: resource article, published 2026-08-14, copied 2026-12-05
+- Newest models respond to effort without breaking the prompt cache · anthropic/writing/blog/spending-your-effort.md:32-32 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+- With an API key or a subscription an effort change keeps your cache; on a cloud provider or gateway change it at a break · anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:331-336 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+- On Sonnet 5.5, changing the top-level effort between requests invalidates the cache; per-message effort (beta) keeps it · anthropic/writing/blog/building-with-claude-sonnet-5-5.md:264-264 · 2026-09-28 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05
+- current: Depends on setup: on Opus 5.5 / Fable 5.1 with an API key or subscription it keeps the cache; on a cloud provider or gateway, or a top-level change on Sonnet 5.5, it breaks it. Why: The 2026-09 posts are later than the 2026-08-14 guidance and describe the newer models; they differ by model and access path, so cite the one that matches the host's setup.
+
+## Conflict `runtime.effort-per-task`: Whether to tune effort per task or keep it as a general preference.
+
+- Use the default; treat effort as a general preference, not a task-by-task decision · anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · 2026-07-07 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05
+- Pick low/medium/high/max by task and vary it even mid-conversation with /effort · anthropic/writing/blog/spending-your-effort.md:171-180 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+- current: Vary effort by task (medium for routine work, high for edge-case-heavy or verification work). Why: The later dated post (2026-09-25), written for Opus 5.5 and Fable 5.1, recommends per-task effort.
+
+## Conflict `runtime.permission-default`: The default permission behavior of Claude Code (ask before each modifying action vs auto mode).
+
+- Read-only by default; must ask human approval before actions that modify code or systems · anthropic/writing/news/our-framework-for-developing-safe-and-trustworthy-agents.md:26-30 · 2025-08-04 · Anthropic writing: news, published 2025-08-04, copied 2026-12-05
+- Auto mode is the default for new sessions on Pro, Max and Team plans; a classifier reviews each tool call instead of prompts · anthropic/writing/resources/articles/auto-mode-default-in-claude-code.md:12-22 · 2026-08-07 · Anthropic writing: resource article, published 2026-08-07, copied 2026-12-05
+- current: Auto mode is the default for new Claude Code sessions on Pro, Max, Ultra and Team plans (opt-in on Enterprise and cloud platforms at publication). Why: The 2026-08-07 post (updated 2026-10-22) is the later one and announces the change of default.

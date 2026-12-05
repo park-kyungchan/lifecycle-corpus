@@ -44,6 +44,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `operations.compliance-audit`: How is Claude activity audited (Compliance API)?
 
 - decides: anthropic/writing/resources/articles/compliance-api-cowork-and-claude-code.md:12-22 · Anthropic writing: resource article, published 2026-08-11, copied 2026-12-05 · § Compliance API coverage extends to Claude Cowork and Claude Code
+  - conflict `operations.compliance-api-cowork-coverage`: Whether Claude Cowork activity is captured by the Compliance API.
+    - Cowork activity not currently captured in the Compliance API; use the OpenTelemetry stream · anthropic/writing/resources/articles/ciso-guide-to-agentic-ai.md:102-102 · 2026-07-17 · Anthropic writing: resource article, published 2026-07-17, copied 2026-12-05
+    - Compliance API covers Cowork and Claude Code sessions (beta, then GA on 2026-08-26) · anthropic/writing/resources/articles/compliance-api-cowork-and-claude-code.md:12-18 · 2026-08-11 · Anthropic writing: resource article, published 2026-08-11, copied 2026-12-05
+    - current: Compliance API covers Cowork (desktop, web, mobile) and Claude Code (CLI, desktop), generally available. Why: The later dated post (2026-08-11, updated 2026-08-26) announces the coverage that the 2026-07-17 guide said was missing.
 - decides: anthropic/writing/resources/articles/claude-platform-compliance-api.md:22-33 · Anthropic writing: resource article, published 2026-03-30, copied 2026-12-05 · § Audit logging for your organization
 - also: anthropic/writing/resources/articles/compliance-api-cowork-and-claude-code.md:29-31 · Anthropic writing: resource article, published 2026-08-11, copied 2026-12-05 · § How it works
 - also: anthropic/writing/resources/articles/compliance-api-security-partners.md:18-31 · Anthropic writing: resource article, published 2026-05-21, copied 2026-12-05 · § How it works
@@ -79,6 +83,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 ## `operations.dlp`: How can sensitive data be stopped before it reaches Claude (inference hooks, DLP)?
 
 - decides: anthropic/writing/resources/articles/claude-enterprise-security-updates.md:32-41 · Anthropic writing: resource article, published 2026-11-05, copied 2026-12-05 · § Inference hooks
+  - conflict `operations.inference-hooks-status`: The release status of inference hooks for Claude Enterprise.
+    - beta · anthropic/writing/resources/articles/claude-enterprise-inference-hooks.md:34-36 · 2026-08-05 · Anthropic writing: resource article, published 2026-08-05, copied 2026-12-05
+    - generally available (prompt hooks and pre-tool-call hooks) · anthropic/writing/resources/articles/claude-enterprise-security-updates.md:32-41 · 2026-11-05 · Anthropic writing: resource article, published 2026-11-05, copied 2026-12-05
+    - current: generally available. Why: The later dated post (2026-11-05) states both kinds of inference hooks are now generally available.
 - decides: anthropic/writing/resources/articles/claude-enterprise-inference-hooks.md:18-24 · Anthropic writing: resource article, published 2026-08-05, copied 2026-12-05 · § How inference hooks works
 - also: anthropic/writing/resources/articles/claude-enterprise-inference-hooks.md:26-32 · Anthropic writing: resource article, published 2026-08-05, copied 2026-12-05 · § Ways to use inference hooks
 
@@ -123,6 +131,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/resources/articles/agent-observability-on-the-claude-platform.md:16-20 · Anthropic writing: resource article, published 2026-10-14, copied 2026-12-05 · § Trace agents with OpenTelemetry
 - decides: anthropic/writing/resources/articles/agent-observability-on-the-claude-platform.md:36-40 · Anthropic writing: resource article, published 2026-10-14, copied 2026-12-05 · § Get started
 - also: anthropic/writing/resources/articles/ciso-guide-to-agentic-ai.md:102-102 · Anthropic writing: resource article, published 2026-07-17, copied 2026-12-05 · § Case study: Claude Cowork
+  - conflict `operations.compliance-api-cowork-coverage`: Whether Claude Cowork activity is captured by the Compliance API.
+    - Cowork activity not currently captured in the Compliance API; use the OpenTelemetry stream · anthropic/writing/resources/articles/ciso-guide-to-agentic-ai.md:102-102 · 2026-07-17 · Anthropic writing: resource article, published 2026-07-17, copied 2026-12-05
+    - Compliance API covers Cowork and Claude Code sessions (beta, then GA on 2026-08-26) · anthropic/writing/resources/articles/compliance-api-cowork-and-claude-code.md:12-18 · 2026-08-11 · Anthropic writing: resource article, published 2026-08-11, copied 2026-12-05
+    - current: Compliance API covers Cowork (desktop, web, mobile) and Claude Code (CLI, desktop), generally available. Why: The later dated post (2026-08-11, updated 2026-08-26) announces the coverage that the 2026-07-17 guide said was missing.
 - also: anthropic/writing/resources/articles/observability-for-developers-building-connectors.md:14-20 · Anthropic writing: resource article, published 2026-06-08, copied 2026-12-05 · § Monitor, debug, and improve connectors
 
 ## `operations.on-premises`: Can Claude run on premises or inside the customer's perimeter?
@@ -177,3 +189,34 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 - decides: anthropic/writing/resources/articles/zero-trust-for-ai-agents.md:14-20 · Anthropic writing: resource article, published 2026-05-27, copied 2026-12-05 · § Zero Trust for AI agents
 - also: anthropic/writing/resources/guides/zero-trust-for-ai-agents--the-principles-behind-zero-trust.md:30-34 · Anthropic writing: resource guide, undated, copied 2026-12-05 · § A design test: impossible, not tedious
+
+## Conflict `operations.claude-security-release`: The release stage, audience and model of Claude (Code) Security.
+
+- Claude Code Security: limited research preview for Enterprise and Team customers · anthropic/writing/news/claude-code-security.md:12-18 · 2026-02-20 · Anthropic writing: news, published 2026-02-20, copied 2026-12-05
+- Claude Security (renamed): public beta for Claude Enterprise customers, scans with Opus 4.7 · anthropic/writing/resources/articles/claude-security-public-beta.md:12-26 · 2026-04-30 · Anthropic writing: resource article, published 2026-04-30, copied 2026-12-05
+- public beta for Enterprise, powered by the full model family including Claude Mythos, continuous scanning · anthropic/writing/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes.md:12-18 · 2026-10-21 · Anthropic writing: resource article, published 2026-10-21, copied 2026-12-05
+- current: Claude Security in public beta for Claude Enterprise, powered by the full model family including Claude Mythos, with continuous scans. Why: The latest dated post (2026-10-21) describes the current version; the earlier preview (Enterprise and Team) and Opus 4.7-only descriptions are superseded.
+
+## Conflict `operations.compliance-api-cowork-coverage`: Whether Claude Cowork activity is captured by the Compliance API.
+
+- Cowork activity not currently captured in the Compliance API; use the OpenTelemetry stream · anthropic/writing/resources/articles/ciso-guide-to-agentic-ai.md:102-102 · 2026-07-17 · Anthropic writing: resource article, published 2026-07-17, copied 2026-12-05
+- Compliance API covers Cowork and Claude Code sessions (beta, then GA on 2026-08-26) · anthropic/writing/resources/articles/compliance-api-cowork-and-claude-code.md:12-18 · 2026-08-11 · Anthropic writing: resource article, published 2026-08-11, copied 2026-12-05
+- current: Compliance API covers Cowork (desktop, web, mobile) and Claude Code (CLI, desktop), generally available. Why: The later dated post (2026-08-11, updated 2026-08-26) announces the coverage that the 2026-07-17 guide said was missing.
+
+## Conflict `operations.cowork-vm-edr`: Whether a customer EDR sensor can see inside the Claude Cowork virtual machine.
+
+- No: VM isolation keeps host EDR out; mitigation is pull-based OTLP log export · anthropic/writing/engineering/how-we-contain-claude.md:134-138 · 2026-05-25 · Anthropic writing: engineering post, published 2026-05-25, copied 2026-12-05
+- Yes: admins can run their EDR sensor inside the Cowork VM (beta, detection mode) · anthropic/writing/resources/articles/claude-enterprise-security-updates.md:61-67 · 2026-11-05 · Anthropic writing: resource article, published 2026-11-05, copied 2026-12-05
+- current: Admins can run their organization's EDR sensor inside the local Cowork VM (beta, macOS and Windows, detection mode; not cloud sessions). Why: The later dated post (2026-11-05) announces the EDR integration that closes the gap described on 2026-05-25.
+
+## Conflict `operations.inference-hooks-status`: The release status of inference hooks for Claude Enterprise.
+
+- beta · anthropic/writing/resources/articles/claude-enterprise-inference-hooks.md:34-36 · 2026-08-05 · Anthropic writing: resource article, published 2026-08-05, copied 2026-12-05
+- generally available (prompt hooks and pre-tool-call hooks) · anthropic/writing/resources/articles/claude-enterprise-security-updates.md:32-41 · 2026-11-05 · Anthropic writing: resource article, published 2026-11-05, copied 2026-12-05
+- current: generally available. Why: The later dated post (2026-11-05) states both kinds of inference hooks are now generally available.
+
+## Conflict `operations.usage-policy-campaign-targeting`: Whether the Usage Policy prohibits personalized voter and campaign targeting as such.
+
+- Prohibited: restrictions cover use cases that involve voter and campaign targeting · anthropic/writing/news/usage-policy-update.md:28-32 · 2025-08-15 · Anthropic writing: news, published 2025-08-15, copied 2026-12-05
+- Blanket prohibition on personalized vote and campaign targeting removed; only deceptive targeting or misuse of voter data stays prohibited · anthropic/writing/news/2026-usage-policy-update.md:24-28 · 2026-10-08 · Anthropic writing: news, published 2026-10-08, copied 2026-12-05
+- current: No blanket prohibition; deceptive targeting and misuse of voters' personal data remain prohibited (policy effective November 12). Why: The later dated Usage Policy update (2026-10-08) explicitly removes the earlier blanket prohibition.
