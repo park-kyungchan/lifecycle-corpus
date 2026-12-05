@@ -1032,48 +1032,48 @@
 {"url": "https://www.palantir.com/docs/foundry/code-repositories/spark-profiles/", "section": "foundry/code-repositories", "title": "Spark profiles", "path": "palantir/docs/foundry/code-repositories/spark-profiles.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-repositories/unit-tests/", "section": "foundry/code-repositories", "title": "Unit tests", "path": "palantir/docs/foundry/code-repositories/unit-tests.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-repositories/use-project-references/", "section": "foundry/code-repositories", "title": "Use project references", "path": "palantir/docs/foundry/code-repositories/use-project-references.md"}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/available-fonts/", "section": "foundry/code-workbook", "title": "Available fonts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-getting-started/", "section": "foundry/code-workbook", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-imported-datasets/", "section": "foundry/code-workbook", "title": "Choose imported dataset branch", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-merging/", "section": "foundry/code-workbook", "title": "Merging branches", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/code-products-comparison/", "section": "foundry/code-workbook", "title": "Comparison: Code Repositories vs. Code Workbook vs. Code Workspaces", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/code-repositories-export/", "section": "foundry/code-workbook", "title": "Exporting to a Code Repository", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/core-concepts/", "section": "foundry/code-workbook", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-batch-interactive/", "section": "foundry/code-workbook", "title": "Batch builds and interactive builds", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-creation-overview/", "section": "foundry/code-workbook", "title": "Environment creation overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-profiles/", "section": "foundry/code-workbook", "title": "Code Workbook profiles", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-troubleshooting/", "section": "foundry/code-workbook", "title": "Troubleshooting guide", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-view-resolved/", "section": "foundry/code-workbook", "title": "View resolved environment", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/faq/", "section": "foundry/code-workbook", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/getting-started/", "section": "foundry/code-workbook", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/hidden-repository/", "section": "foundry/code-workbook", "title": "Hidden code repositories", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/keyboard-shortcuts/", "section": "foundry/code-workbook", "title": "Keyboard shortcuts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/optional-data-persistence/", "section": "foundry/code-workbook", "title": "Optional data persistence", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/present-visualizations/", "section": "foundry/code-workbook", "title": "Present visualizations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/project-references/", "section": "foundry/code-workbook", "title": "Project references", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/pyspark-reference/", "section": "foundry/code-workbook", "title": "PySpark reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/r-filesystem/", "section": "foundry/code-workbook", "title": "R Filesystem API", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/session-history-pinning/", "section": "foundry/code-workbook", "title": "Session history and session pinning", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/sparkr-reference/", "section": "foundry/code-workbook", "title": "SparkR reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-getting-started/", "section": "foundry/code-workbook", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-multi-node/", "section": "foundry/code-workbook", "title": "Multi-node templates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-suggested/", "section": "foundry/code-workbook", "title": "Suggested templates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-faq/", "section": "foundry/code-workbook", "title": "Transforms FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-spark/", "section": "foundry/code-workbook", "title": "Spark", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-unstructured/", "section": "foundry/code-workbook", "title": "Access unstructured files", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-visualize/", "section": "foundry/code-workbook", "title": "Visualize data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-console/", "section": "foundry/code-workbook", "title": "Console", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-duplicate-nodes/", "section": "foundry/code-workbook", "title": "Duplicate nodes", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-global-code/", "section": "foundry/code-workbook", "title": "Global code", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-input-output-types/", "section": "foundry/code-workbook", "title": "Inputs and outputs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-languages/", "section": "foundry/code-workbook", "title": "Supported languages", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/", "section": "foundry/code-workbook", "title": "Moving to production", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/available-fonts/", "section": "foundry/code-workbook", "title": "Available fonts", "path": "palantir/docs/foundry/code-workbook/available-fonts.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-getting-started/", "section": "foundry/code-workbook", "title": "Getting started", "path": "palantir/docs/foundry/code-workbook/branching-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-imported-datasets/", "section": "foundry/code-workbook", "title": "Choose imported dataset branch", "path": "palantir/docs/foundry/code-workbook/branching-imported-datasets.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-merging/", "section": "foundry/code-workbook", "title": "Merging branches", "path": "palantir/docs/foundry/code-workbook/branching-merging.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/branching-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": "palantir/docs/foundry/code-workbook/branching-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/code-products-comparison/", "section": "foundry/code-workbook", "title": "Comparison: Code Repositories vs. Code Workbook vs. Code Workspaces", "path": "palantir/docs/foundry/code-workbook/code-products-comparison.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/code-repositories-export/", "section": "foundry/code-workbook", "title": "Exporting to a Code Repository", "path": "palantir/docs/foundry/code-workbook/code-repositories-export.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/core-concepts/", "section": "foundry/code-workbook", "title": "Core concepts", "path": "palantir/docs/foundry/code-workbook/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-batch-interactive/", "section": "foundry/code-workbook", "title": "Batch builds and interactive builds", "path": "palantir/docs/foundry/code-workbook/environment-batch-interactive.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-creation-overview/", "section": "foundry/code-workbook", "title": "Environment creation overview", "path": "palantir/docs/foundry/code-workbook/environment-creation-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": "palantir/docs/foundry/code-workbook/environment-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-profiles/", "section": "foundry/code-workbook", "title": "Code Workbook profiles", "path": "palantir/docs/foundry/code-workbook/environment-profiles.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-troubleshooting/", "section": "foundry/code-workbook", "title": "Troubleshooting guide", "path": "palantir/docs/foundry/code-workbook/environment-troubleshooting.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/environment-view-resolved/", "section": "foundry/code-workbook", "title": "View resolved environment", "path": "palantir/docs/foundry/code-workbook/environment-view-resolved.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/faq/", "section": "foundry/code-workbook", "title": "FAQ", "path": "palantir/docs/foundry/code-workbook/faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/getting-started/", "section": "foundry/code-workbook", "title": "Getting started", "path": "palantir/docs/foundry/code-workbook/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/hidden-repository/", "section": "foundry/code-workbook", "title": "Hidden code repositories", "path": "palantir/docs/foundry/code-workbook/hidden-repository.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/keyboard-shortcuts/", "section": "foundry/code-workbook", "title": "Keyboard shortcuts", "path": "palantir/docs/foundry/code-workbook/keyboard-shortcuts.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/optional-data-persistence/", "section": "foundry/code-workbook", "title": "Optional data persistence", "path": "palantir/docs/foundry/code-workbook/optional-data-persistence.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/overview/", "section": "foundry/code-workbook", "title": "Overview", "path": "palantir/docs/foundry/code-workbook/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/present-visualizations/", "section": "foundry/code-workbook", "title": "Present visualizations", "path": "palantir/docs/foundry/code-workbook/present-visualizations.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/project-references/", "section": "foundry/code-workbook", "title": "Project references", "path": "palantir/docs/foundry/code-workbook/project-references.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/pyspark-reference/", "section": "foundry/code-workbook", "title": "PySpark reference", "path": "palantir/docs/foundry/code-workbook/pyspark-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/r-filesystem/", "section": "foundry/code-workbook", "title": "R Filesystem API", "path": "palantir/docs/foundry/code-workbook/r-filesystem.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/session-history-pinning/", "section": "foundry/code-workbook", "title": "Session history and session pinning", "path": "palantir/docs/foundry/code-workbook/session-history-pinning.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/sparkr-reference/", "section": "foundry/code-workbook", "title": "SparkR reference", "path": "palantir/docs/foundry/code-workbook/sparkr-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-getting-started/", "section": "foundry/code-workbook", "title": "Getting started", "path": "palantir/docs/foundry/code-workbook/templates-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-multi-node/", "section": "foundry/code-workbook", "title": "Multi-node templates", "path": "palantir/docs/foundry/code-workbook/templates-multi-node.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": "palantir/docs/foundry/code-workbook/templates-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/templates-suggested/", "section": "foundry/code-workbook", "title": "Suggested templates", "path": "palantir/docs/foundry/code-workbook/templates-suggested.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-faq/", "section": "foundry/code-workbook", "title": "Transforms FAQ", "path": "palantir/docs/foundry/code-workbook/transforms-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": "palantir/docs/foundry/code-workbook/transforms-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-spark/", "section": "foundry/code-workbook", "title": "Spark", "path": "palantir/docs/foundry/code-workbook/transforms-spark.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-unstructured/", "section": "foundry/code-workbook", "title": "Access unstructured files", "path": "palantir/docs/foundry/code-workbook/transforms-unstructured.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/transforms-visualize/", "section": "foundry/code-workbook", "title": "Visualize data", "path": "palantir/docs/foundry/code-workbook/transforms-visualize.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-console/", "section": "foundry/code-workbook", "title": "Console", "path": "palantir/docs/foundry/code-workbook/workbooks-console.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-duplicate-nodes/", "section": "foundry/code-workbook", "title": "Duplicate nodes", "path": "palantir/docs/foundry/code-workbook/workbooks-duplicate-nodes.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-global-code/", "section": "foundry/code-workbook", "title": "Global code", "path": "palantir/docs/foundry/code-workbook/workbooks-global-code.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-input-output-types/", "section": "foundry/code-workbook", "title": "Inputs and outputs", "path": "palantir/docs/foundry/code-workbook/workbooks-input-output-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-languages/", "section": "foundry/code-workbook", "title": "Supported languages", "path": "palantir/docs/foundry/code-workbook/workbooks-languages.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/", "section": "foundry/code-workbook", "title": "Overview", "path": "palantir/docs/foundry/code-workbook/workbooks-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/", "section": "foundry/code-workbook", "title": "Moving to production", "path": "palantir/docs/foundry/code-workbook/workbooks-production.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-workspaces/code-viewer/", "section": "foundry/code-workspaces", "title": "Code viewer", "path": "palantir/docs/foundry/code-workspaces/code-viewer.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-workspaces/code-workspaces-faq/", "section": "foundry/code-workspaces", "title": "FAQ", "path": "palantir/docs/foundry/code-workspaces/code-workspaces-faq.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-workspaces/compute-usage/", "section": "foundry/code-workspaces", "title": "Compute usage", "path": "palantir/docs/foundry/code-workspaces/compute-usage.md"}
@@ -1088,16 +1088,16 @@
 {"url": "https://www.palantir.com/docs/foundry/code-workspaces/security/", "section": "foundry/code-workspaces", "title": "Security", "path": "palantir/docs/foundry/code-workspaces/security.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-workspaces/training-models/", "section": "foundry/code-workspaces", "title": "Train and interact with models", "path": "palantir/docs/foundry/code-workspaces/training-models.md"}
 {"url": "https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/", "section": "foundry/code-workspaces", "title": "Troubleshooting", "path": "palantir/docs/foundry/code-workspaces/troubleshooting.md"}
-{"url": "https://www.palantir.com/docs/foundry/compass/create-a-project/", "section": "foundry/compass", "title": "Create a Project", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/data-catalog/", "section": "foundry/compass", "title": "Data Catalog", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/manually-upload-data/", "section": "foundry/compass", "title": "Manually upload data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/move-and-share-resources/", "section": "foundry/compass", "title": "Move and share resources", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/overview/", "section": "foundry/compass", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/quicksearch/", "section": "foundry/compass", "title": "Quicksearch", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/resource-status/", "section": "foundry/compass", "title": "Resource status", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/tags/", "section": "foundry/compass", "title": "Tags", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/use-project-details-panel/", "section": "foundry/compass", "title": "Use Project details panel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/compass/use-project-navigation-panel/", "section": "foundry/compass", "title": "Use Project navigation panel", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/compass/create-a-project/", "section": "foundry/compass", "title": "Create a Project", "path": "palantir/docs/foundry/compass/create-a-project.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/data-catalog/", "section": "foundry/compass", "title": "Data Catalog", "path": "palantir/docs/foundry/compass/data-catalog.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/manually-upload-data/", "section": "foundry/compass", "title": "Manually upload data", "path": "palantir/docs/foundry/compass/manually-upload-data.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/move-and-share-resources/", "section": "foundry/compass", "title": "Move and share resources", "path": "palantir/docs/foundry/compass/move-and-share-resources.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/overview/", "section": "foundry/compass", "title": "Overview", "path": "palantir/docs/foundry/compass/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/quicksearch/", "section": "foundry/compass", "title": "Quicksearch", "path": "palantir/docs/foundry/compass/quicksearch.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/resource-status/", "section": "foundry/compass", "title": "Resource status", "path": "palantir/docs/foundry/compass/resource-status.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/tags/", "section": "foundry/compass", "title": "Tags", "path": "palantir/docs/foundry/compass/tags.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/use-project-details-panel/", "section": "foundry/compass", "title": "Use Project details panel", "path": "palantir/docs/foundry/compass/use-project-details-panel.md"}
+{"url": "https://www.palantir.com/docs/foundry/compass/use-project-navigation-panel/", "section": "foundry/compass", "title": "Use Project navigation panel", "path": "palantir/docs/foundry/compass/use-project-navigation-panel.md"}
 {"url": "https://www.palantir.com/docs/foundry/compute-modules/advanced-custom-client/", "section": "foundry/compute-modules", "title": "Create a custom compute module client (Advanced)", "path": "palantir/docs/foundry/compute-modules/advanced-custom-client.md"}
 {"url": "https://www.palantir.com/docs/foundry/compute-modules/containers/", "section": "foundry/compute-modules", "title": "Containers", "path": "palantir/docs/foundry/compute-modules/containers.md"}
 {"url": "https://www.palantir.com/docs/foundry/compute-modules/debugging/", "section": "foundry/compute-modules", "title": "Debugging", "path": "palantir/docs/foundry/compute-modules/debugging.md"}
@@ -1115,46 +1115,46 @@
 {"url": "https://www.palantir.com/docs/foundry/compute-modules/typescript-sdk/", "section": "foundry/compute-modules", "title": "TypeScript SDK", "path": "palantir/docs/foundry/compute-modules/typescript-sdk.md"}
 {"url": "https://www.palantir.com/docs/foundry/compute-modules/usage/", "section": "foundry/compute-modules", "title": "Usage and pricing", "path": "palantir/docs/foundry/compute-modules/usage.md"}
 {"url": "https://www.palantir.com/docs/foundry/compute-modules/volumes/", "section": "foundry/compute-modules", "title": "Volumes", "path": "palantir/docs/foundry/compute-modules/volumes.md"}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/client-credentials-setup/", "section": "foundry/consumer-mode", "title": "Client credentials applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/foundry-consumer-setup/", "section": "foundry/consumer-mode", "title": "Configure Foundry for consumer mode", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/oauth-application-setup/", "section": "foundry/consumer-mode", "title": "Foundry-hosted OAuth applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/overview/", "section": "foundry/consumer-mode", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/public-application-overview/", "section": "foundry/consumer-mode", "title": "What are Public Applications?", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/public-application-setup/", "section": "foundry/consumer-mode", "title": "Set up a Public Application", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/public-application-supported-features/", "section": "foundry/consumer-mode", "title": "Currently supported features", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/consumer-mode/workspace-application-setup/", "section": "foundry/consumer-mode", "title": "In-platform consumer applications", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/analysis-create-path/", "section": "foundry/contour", "title": "Create a path", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/analysis-parameterize/", "section": "foundry/contour", "title": "Parameterize your analysis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/analysis-share-collaborate/", "section": "foundry/contour", "title": "Share and collaborate on an analysis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/analysis-share-results/", "section": "foundry/contour", "title": "Share results", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/analysis-switch-aggregated/", "section": "foundry/contour", "title": "Switch to aggregated data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-add/", "section": "foundry/contour", "title": "Add a board", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-descriptions/", "section": "foundry/contour", "title": "Board descriptions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-filter/", "section": "foundry/contour", "title": "Filter data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-join/", "section": "foundry/contour", "title": "Join datasets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-map/", "section": "foundry/contour", "title": "Map board", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-overview/", "section": "foundry/contour", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/boards-verify-results/", "section": "foundry/contour", "title": "Verify results", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/change-dataset-version/", "section": "foundry/contour", "title": "Change input dataset version", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/compute-usage/", "section": "foundry/contour", "title": "Compute Usage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/convert-to-pipeline-builder/", "section": "foundry/contour", "title": "Export logic to Pipeline Builder", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/core-concepts/", "section": "foundry/contour", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/correctness-non-determinism/", "section": "foundry/contour", "title": "Non-determinism in Contour", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/correctness-timezones/", "section": "foundry/contour", "title": "Timezones in Contour", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/dashboards-getting-started/", "section": "foundry/contour", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/dashboards-overview/", "section": "foundry/contour", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/datasets-save/", "section": "foundry/contour", "title": "Save as dataset", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/expressions-arrays/", "section": "foundry/contour", "title": "Array functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/expressions-overview/", "section": "foundry/contour", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/expressions-relative-dates/", "section": "foundry/contour", "title": "Derive relative dates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/expressions-syntax/", "section": "foundry/contour", "title": "Syntax and supported functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/expressions-use-board/", "section": "foundry/contour", "title": "Use the expression board", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/expressions-window-functions/", "section": "foundry/contour", "title": "Window functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/faq/", "section": "foundry/contour", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/getting-started/", "section": "foundry/contour", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/overview/", "section": "foundry/contour", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/performance-optimize/", "section": "foundry/contour", "title": "Optimizing your analysis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/contour/project-references/", "section": "foundry/contour", "title": "Project references", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/client-credentials-setup/", "section": "foundry/consumer-mode", "title": "Client credentials applications", "path": "palantir/docs/foundry/consumer-mode/client-credentials-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/foundry-consumer-setup/", "section": "foundry/consumer-mode", "title": "Configure Foundry for consumer mode", "path": "palantir/docs/foundry/consumer-mode/foundry-consumer-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/oauth-application-setup/", "section": "foundry/consumer-mode", "title": "Foundry-hosted OAuth applications", "path": "palantir/docs/foundry/consumer-mode/oauth-application-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/overview/", "section": "foundry/consumer-mode", "title": "Overview", "path": "palantir/docs/foundry/consumer-mode/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/public-application-overview/", "section": "foundry/consumer-mode", "title": "What are Public Applications?", "path": "palantir/docs/foundry/consumer-mode/public-application-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/public-application-setup/", "section": "foundry/consumer-mode", "title": "Set up a Public Application", "path": "palantir/docs/foundry/consumer-mode/public-application-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/public-application-supported-features/", "section": "foundry/consumer-mode", "title": "Currently supported features", "path": "palantir/docs/foundry/consumer-mode/public-application-supported-features.md"}
+{"url": "https://www.palantir.com/docs/foundry/consumer-mode/workspace-application-setup/", "section": "foundry/consumer-mode", "title": "In-platform consumer applications", "path": "palantir/docs/foundry/consumer-mode/workspace-application-setup.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/analysis-create-path/", "section": "foundry/contour", "title": "Create a path", "path": "palantir/docs/foundry/contour/analysis-create-path.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/analysis-parameterize/", "section": "foundry/contour", "title": "Parameterize your analysis", "path": "palantir/docs/foundry/contour/analysis-parameterize.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/analysis-share-collaborate/", "section": "foundry/contour", "title": "Share and collaborate on an analysis", "path": "palantir/docs/foundry/contour/analysis-share-collaborate.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/analysis-share-results/", "section": "foundry/contour", "title": "Share results", "path": "palantir/docs/foundry/contour/analysis-share-results.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/analysis-switch-aggregated/", "section": "foundry/contour", "title": "Switch to aggregated data", "path": "palantir/docs/foundry/contour/analysis-switch-aggregated.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-add/", "section": "foundry/contour", "title": "Add a board", "path": "palantir/docs/foundry/contour/boards-add.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-descriptions/", "section": "foundry/contour", "title": "Board descriptions", "path": "palantir/docs/foundry/contour/boards-descriptions.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-filter/", "section": "foundry/contour", "title": "Filter data", "path": "palantir/docs/foundry/contour/boards-filter.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-join/", "section": "foundry/contour", "title": "Join datasets", "path": "palantir/docs/foundry/contour/boards-join.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-map/", "section": "foundry/contour", "title": "Map board", "path": "palantir/docs/foundry/contour/boards-map.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-overview/", "section": "foundry/contour", "title": "Overview", "path": "palantir/docs/foundry/contour/boards-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/boards-verify-results/", "section": "foundry/contour", "title": "Verify results", "path": "palantir/docs/foundry/contour/boards-verify-results.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/change-dataset-version/", "section": "foundry/contour", "title": "Change input dataset version", "path": "palantir/docs/foundry/contour/change-dataset-version.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/compute-usage/", "section": "foundry/contour", "title": "Compute Usage", "path": "palantir/docs/foundry/contour/compute-usage.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/convert-to-pipeline-builder/", "section": "foundry/contour", "title": "Export logic to Pipeline Builder", "path": "palantir/docs/foundry/contour/convert-to-pipeline-builder.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/core-concepts/", "section": "foundry/contour", "title": "Core concepts", "path": "palantir/docs/foundry/contour/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/correctness-non-determinism/", "section": "foundry/contour", "title": "Non-determinism in Contour", "path": "palantir/docs/foundry/contour/correctness-non-determinism.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/correctness-timezones/", "section": "foundry/contour", "title": "Timezones in Contour", "path": "palantir/docs/foundry/contour/correctness-timezones.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/dashboards-getting-started/", "section": "foundry/contour", "title": "Getting started", "path": "palantir/docs/foundry/contour/dashboards-getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/dashboards-overview/", "section": "foundry/contour", "title": "Overview", "path": "palantir/docs/foundry/contour/dashboards-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/datasets-save/", "section": "foundry/contour", "title": "Save as dataset", "path": "palantir/docs/foundry/contour/datasets-save.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/expressions-arrays/", "section": "foundry/contour", "title": "Array functions", "path": "palantir/docs/foundry/contour/expressions-arrays.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/expressions-overview/", "section": "foundry/contour", "title": "Overview", "path": "palantir/docs/foundry/contour/expressions-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/expressions-relative-dates/", "section": "foundry/contour", "title": "Derive relative dates", "path": "palantir/docs/foundry/contour/expressions-relative-dates.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/expressions-syntax/", "section": "foundry/contour", "title": "Syntax and supported functions", "path": "palantir/docs/foundry/contour/expressions-syntax.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/expressions-use-board/", "section": "foundry/contour", "title": "Use the expression board", "path": "palantir/docs/foundry/contour/expressions-use-board.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/expressions-window-functions/", "section": "foundry/contour", "title": "Window functions", "path": "palantir/docs/foundry/contour/expressions-window-functions.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/faq/", "section": "foundry/contour", "title": "FAQ", "path": "palantir/docs/foundry/contour/faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/getting-started/", "section": "foundry/contour", "title": "Getting started", "path": "palantir/docs/foundry/contour/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/overview/", "section": "foundry/contour", "title": "Overview", "path": "palantir/docs/foundry/contour/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/performance-optimize/", "section": "foundry/contour", "title": "Optimizing your analysis", "path": "palantir/docs/foundry/contour/performance-optimize.md"}
+{"url": "https://www.palantir.com/docs/foundry/contour/project-references/", "section": "foundry/contour", "title": "Project references", "path": "palantir/docs/foundry/contour/project-references.md"}
 {"url": "https://www.palantir.com/docs/foundry/cross-app-interactivity/app-pairing/", "section": "foundry/cross-app-interactivity", "title": "App Pairing widget", "path": "palantir/docs/foundry/cross-app-interactivity/app-pairing.md"}
 {"url": "https://www.palantir.com/docs/foundry/cross-app-interactivity/commands-overview/", "section": "foundry/cross-app-interactivity", "title": "Overview", "path": "palantir/docs/foundry/cross-app-interactivity/commands-overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/cross-app-interactivity/design-guidelines/", "section": "foundry/cross-app-interactivity", "title": "Design guidelines", "path": "palantir/docs/foundry/cross-app-interactivity/design-guidelines.md"}
@@ -1166,42 +1166,42 @@
 {"url": "https://www.palantir.com/docs/foundry/cross-app-interactivity/osdk-drag-and-drop/", "section": "foundry/cross-app-interactivity", "title": "Drag and drop between Ontology SDK applications", "path": "palantir/docs/foundry/cross-app-interactivity/osdk-drag-and-drop.md"}
 {"url": "https://www.palantir.com/docs/foundry/cross-app-interactivity/overview/", "section": "foundry/cross-app-interactivity", "title": "Overview", "path": "palantir/docs/foundry/cross-app-interactivity/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/cross-app-interactivity/tutorial/", "section": "foundry/cross-app-interactivity", "title": "Create a drag-and-drop integration point", "path": "palantir/docs/foundry/cross-app-interactivity/tutorial.md"}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-callouts/", "section": "foundry/custom-docs", "title": "Add callouts to custom docs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-images/", "section": "foundry/custom-docs", "title": "Add images or media to custom docs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-links/", "section": "foundry/custom-docs", "title": "Add links to custom docs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-new-bundle/", "section": "foundry/custom-docs", "title": "Create custom docs bundle", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-new-pages/", "section": "foundry/custom-docs", "title": "Add pages to custom docs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/create-custom-docs-repository/", "section": "foundry/custom-docs", "title": "Create custom docs repository", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/custom-docs-bundle-structure/", "section": "foundry/custom-docs", "title": "Custom docs bundle structure", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/custom-docs-permissions/", "section": "foundry/custom-docs", "title": "Permissions for custom docs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/faq/", "section": "foundry/custom-docs", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/overview/", "section": "foundry/custom-docs", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/preview-markdown/", "section": "foundry/custom-docs", "title": "Preview custom docs in Code Repositories", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-docs/publish-custom-docs/", "section": "foundry/custom-docs", "title": "Publish custom docs", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-callouts/", "section": "foundry/custom-docs", "title": "Add callouts to custom docs", "path": "palantir/docs/foundry/custom-docs/add-callouts.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-images/", "section": "foundry/custom-docs", "title": "Add images or media to custom docs", "path": "palantir/docs/foundry/custom-docs/add-images.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-links/", "section": "foundry/custom-docs", "title": "Add links to custom docs", "path": "palantir/docs/foundry/custom-docs/add-links.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-new-bundle/", "section": "foundry/custom-docs", "title": "Create custom docs bundle", "path": "palantir/docs/foundry/custom-docs/add-new-bundle.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/add-new-pages/", "section": "foundry/custom-docs", "title": "Add pages to custom docs", "path": "palantir/docs/foundry/custom-docs/add-new-pages.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/create-custom-docs-repository/", "section": "foundry/custom-docs", "title": "Create custom docs repository", "path": "palantir/docs/foundry/custom-docs/create-custom-docs-repository.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/custom-docs-bundle-structure/", "section": "foundry/custom-docs", "title": "Custom docs bundle structure", "path": "palantir/docs/foundry/custom-docs/custom-docs-bundle-structure.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/custom-docs-permissions/", "section": "foundry/custom-docs", "title": "Permissions for custom docs", "path": "palantir/docs/foundry/custom-docs/custom-docs-permissions.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/faq/", "section": "foundry/custom-docs", "title": "FAQ", "path": "palantir/docs/foundry/custom-docs/faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/overview/", "section": "foundry/custom-docs", "title": "Overview", "path": "palantir/docs/foundry/custom-docs/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/preview-markdown/", "section": "foundry/custom-docs", "title": "Preview custom docs in Code Repositories", "path": "palantir/docs/foundry/custom-docs/preview-markdown.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-docs/publish-custom-docs/", "section": "foundry/custom-docs", "title": "Publish custom docs", "path": "palantir/docs/foundry/custom-docs/publish-custom-docs.md"}
 {"url": "https://www.palantir.com/docs/foundry/custom-endpoints/core-concepts/", "section": "foundry/custom-endpoints", "title": "Core concepts", "path": "palantir/docs/foundry/custom-endpoints/core-concepts.md"}
 {"url": "https://www.palantir.com/docs/foundry/custom-endpoints/create-endpoint-set/", "section": "foundry/custom-endpoints", "title": "Create an endpoint set", "path": "palantir/docs/foundry/custom-endpoints/create-endpoint-set.md"}
 {"url": "https://www.palantir.com/docs/foundry/custom-endpoints/define-endpoints/", "section": "foundry/custom-endpoints", "title": "Define custom endpoints", "path": "palantir/docs/foundry/custom-endpoints/define-endpoints.md"}
 {"url": "https://www.palantir.com/docs/foundry/custom-endpoints/overview/", "section": "foundry/custom-endpoints", "title": "Overview", "path": "palantir/docs/foundry/custom-endpoints/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/custom-endpoints/publish/", "section": "foundry/custom-endpoints", "title": "Publish and deploy an endpoint set", "path": "palantir/docs/foundry/custom-endpoints/publish.md"}
 {"url": "https://www.palantir.com/docs/foundry/custom-endpoints/use-custom-endpoints/", "section": "foundry/custom-endpoints", "title": "Use custom endpoints in your applications", "path": "palantir/docs/foundry/custom-endpoints/use-custom-endpoints.md"}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/additional-widget/", "section": "foundry/custom-widgets", "title": "Add an additional widget to a widget set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/auto-sizing/", "section": "foundry/custom-widgets", "title": "Auto sizing", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/core-concepts/", "section": "foundry/custom-widgets", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/create/", "section": "foundry/custom-widgets", "title": "Create a widget set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/dark-theme/", "section": "foundry/custom-widgets", "title": "Dark theme support", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/development/", "section": "foundry/custom-widgets", "title": "Develop a widget set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/embedding-in-workshop/", "section": "foundry/custom-widgets", "title": "Embedding a widget in Workshop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/hotkey-forwarding/", "section": "foundry/custom-widgets", "title": "Hotkey forwarding", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/iframe-attributes/", "section": "foundry/custom-widgets", "title": "Enable additional iframe attributes", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository/", "section": "foundry/custom-widgets", "title": "Manage Node.js version in a Foundry code repository", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/map-tiles/", "section": "foundry/custom-widgets", "title": "Display map tiles", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/marketplace/", "section": "foundry/custom-widgets", "title": "Add widget set to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/open-url-in-workshop/", "section": "foundry/custom-widgets", "title": "Open a URL in Workshop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/overview/", "section": "foundry/custom-widgets", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/parameters-and-events/", "section": "foundry/custom-widgets", "title": "Parameters and events", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/publish/", "section": "foundry/custom-widgets", "title": "Publish a widget set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/troubleshooting/", "section": "foundry/custom-widgets", "title": "Troubleshooting", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/custom-widgets/use-osdk/", "section": "foundry/custom-widgets", "title": "Use Ontology SDK (OSDK) in a widget set", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/additional-widget/", "section": "foundry/custom-widgets", "title": "Add an additional widget to a widget set", "path": "palantir/docs/foundry/custom-widgets/additional-widget.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/auto-sizing/", "section": "foundry/custom-widgets", "title": "Auto sizing", "path": "palantir/docs/foundry/custom-widgets/auto-sizing.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/core-concepts/", "section": "foundry/custom-widgets", "title": "Core concepts", "path": "palantir/docs/foundry/custom-widgets/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/create/", "section": "foundry/custom-widgets", "title": "Create a widget set", "path": "palantir/docs/foundry/custom-widgets/create.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/dark-theme/", "section": "foundry/custom-widgets", "title": "Dark theme support", "path": "palantir/docs/foundry/custom-widgets/dark-theme.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/development/", "section": "foundry/custom-widgets", "title": "Develop a widget set", "path": "palantir/docs/foundry/custom-widgets/development.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/embedding-in-workshop/", "section": "foundry/custom-widgets", "title": "Embedding a widget in Workshop", "path": "palantir/docs/foundry/custom-widgets/embedding-in-workshop.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/hotkey-forwarding/", "section": "foundry/custom-widgets", "title": "Hotkey forwarding", "path": "palantir/docs/foundry/custom-widgets/hotkey-forwarding.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/iframe-attributes/", "section": "foundry/custom-widgets", "title": "Enable additional iframe attributes", "path": "palantir/docs/foundry/custom-widgets/iframe-attributes.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository/", "section": "foundry/custom-widgets", "title": "Manage Node.js version in a Foundry code repository", "path": "palantir/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/map-tiles/", "section": "foundry/custom-widgets", "title": "Display map tiles", "path": "palantir/docs/foundry/custom-widgets/map-tiles.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/marketplace/", "section": "foundry/custom-widgets", "title": "Add widget set to a Marketplace product", "path": "palantir/docs/foundry/custom-widgets/marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/open-url-in-workshop/", "section": "foundry/custom-widgets", "title": "Open a URL in Workshop", "path": "palantir/docs/foundry/custom-widgets/open-url-in-workshop.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/overview/", "section": "foundry/custom-widgets", "title": "Overview", "path": "palantir/docs/foundry/custom-widgets/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/parameters-and-events/", "section": "foundry/custom-widgets", "title": "Parameters and events", "path": "palantir/docs/foundry/custom-widgets/parameters-and-events.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/publish/", "section": "foundry/custom-widgets", "title": "Publish a widget set", "path": "palantir/docs/foundry/custom-widgets/publish.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/troubleshooting/", "section": "foundry/custom-widgets", "title": "Troubleshooting", "path": "palantir/docs/foundry/custom-widgets/troubleshooting.md"}
+{"url": "https://www.palantir.com/docs/foundry/custom-widgets/use-osdk/", "section": "foundry/custom-widgets", "title": "Use Ontology SDK (OSDK) in a widget set", "path": "palantir/docs/foundry/custom-widgets/use-osdk.md"}
 {"url": "https://www.palantir.com/docs/foundry/data-connection/agent-configuration-reference/", "section": "foundry/data-connection", "title": "Agent configuration reference", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/data-connection/agent-proxy-runtime/", "section": "foundry/data-connection", "title": "Agent proxy runtime configuration reference", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/data-connection/agent-proxy/", "section": "foundry/data-connection", "title": "Agent proxy configuration reference", "path": null}

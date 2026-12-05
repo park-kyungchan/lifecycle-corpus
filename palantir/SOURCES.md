@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 1475 | 3329 |
+| `docs/foundry` | 1597 | 3329 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -1342,52 +1342,52 @@ Hierarchical catalog of documentation pages and other official publications.
 | Unit tests | palantir/docs/foundry/code-repositories/unit-tests.md | https://www.palantir.com/docs/foundry/code-repositories/unit-tests/ |
 | Use project references | palantir/docs/foundry/code-repositories/use-project-references.md | https://www.palantir.com/docs/foundry/code-repositories/use-project-references/ |
 
-#### foundry/code-workbook (0/42 copied)
+#### foundry/code-workbook (42/42 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Available fonts | not copied | https://www.palantir.com/docs/foundry/code-workbook/available-fonts/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-getting-started/ |
-| Choose imported dataset branch | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-imported-datasets/ |
-| Merging branches | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-merging/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-overview/ |
-| Comparison: Code Repositories vs. Code Workbook vs. Code Workspaces | not copied | https://www.palantir.com/docs/foundry/code-workbook/code-products-comparison/ |
-| Exporting to a Code Repository | not copied | https://www.palantir.com/docs/foundry/code-workbook/code-repositories-export/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/code-workbook/core-concepts/ |
-| Batch builds and interactive builds | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-batch-interactive/ |
-| Environment creation overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-creation-overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-overview/ |
-| Code Workbook profiles | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-profiles/ |
-| Troubleshooting guide | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-troubleshooting/ |
-| View resolved environment | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-view-resolved/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/code-workbook/faq/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workbook/getting-started/ |
-| Hidden code repositories | not copied | https://www.palantir.com/docs/foundry/code-workbook/hidden-repository/ |
-| Keyboard shortcuts | not copied | https://www.palantir.com/docs/foundry/code-workbook/keyboard-shortcuts/ |
-| Optional data persistence | not copied | https://www.palantir.com/docs/foundry/code-workbook/optional-data-persistence/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/overview/ |
-| Present visualizations | not copied | https://www.palantir.com/docs/foundry/code-workbook/present-visualizations/ |
-| Project references | not copied | https://www.palantir.com/docs/foundry/code-workbook/project-references/ |
-| PySpark reference | not copied | https://www.palantir.com/docs/foundry/code-workbook/pyspark-reference/ |
-| R Filesystem API | not copied | https://www.palantir.com/docs/foundry/code-workbook/r-filesystem/ |
-| Session history and session pinning | not copied | https://www.palantir.com/docs/foundry/code-workbook/session-history-pinning/ |
-| SparkR reference | not copied | https://www.palantir.com/docs/foundry/code-workbook/sparkr-reference/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-getting-started/ |
-| Multi-node templates | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-multi-node/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-overview/ |
-| Suggested templates | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-suggested/ |
-| Transforms FAQ | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-overview/ |
-| Spark | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-spark/ |
-| Access unstructured files | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-unstructured/ |
-| Visualize data | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-visualize/ |
-| Console | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-console/ |
-| Duplicate nodes | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-duplicate-nodes/ |
-| Global code | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-global-code/ |
-| Inputs and outputs | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-input-output-types/ |
-| Supported languages | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-languages/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/ |
-| Moving to production | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/ |
+| Available fonts | palantir/docs/foundry/code-workbook/available-fonts.md | https://www.palantir.com/docs/foundry/code-workbook/available-fonts/ |
+| Getting started | palantir/docs/foundry/code-workbook/branching-getting-started.md | https://www.palantir.com/docs/foundry/code-workbook/branching-getting-started/ |
+| Choose imported dataset branch | palantir/docs/foundry/code-workbook/branching-imported-datasets.md | https://www.palantir.com/docs/foundry/code-workbook/branching-imported-datasets/ |
+| Merging branches | palantir/docs/foundry/code-workbook/branching-merging.md | https://www.palantir.com/docs/foundry/code-workbook/branching-merging/ |
+| Overview | palantir/docs/foundry/code-workbook/branching-overview.md | https://www.palantir.com/docs/foundry/code-workbook/branching-overview/ |
+| Comparison: Code Repositories vs. Code Workbook vs. Code Workspaces | palantir/docs/foundry/code-workbook/code-products-comparison.md | https://www.palantir.com/docs/foundry/code-workbook/code-products-comparison/ |
+| Exporting to a Code Repository | palantir/docs/foundry/code-workbook/code-repositories-export.md | https://www.palantir.com/docs/foundry/code-workbook/code-repositories-export/ |
+| Core concepts | palantir/docs/foundry/code-workbook/core-concepts.md | https://www.palantir.com/docs/foundry/code-workbook/core-concepts/ |
+| Batch builds and interactive builds | palantir/docs/foundry/code-workbook/environment-batch-interactive.md | https://www.palantir.com/docs/foundry/code-workbook/environment-batch-interactive/ |
+| Environment creation overview | palantir/docs/foundry/code-workbook/environment-creation-overview.md | https://www.palantir.com/docs/foundry/code-workbook/environment-creation-overview/ |
+| Overview | palantir/docs/foundry/code-workbook/environment-overview.md | https://www.palantir.com/docs/foundry/code-workbook/environment-overview/ |
+| Code Workbook profiles | palantir/docs/foundry/code-workbook/environment-profiles.md | https://www.palantir.com/docs/foundry/code-workbook/environment-profiles/ |
+| Troubleshooting guide | palantir/docs/foundry/code-workbook/environment-troubleshooting.md | https://www.palantir.com/docs/foundry/code-workbook/environment-troubleshooting/ |
+| View resolved environment | palantir/docs/foundry/code-workbook/environment-view-resolved.md | https://www.palantir.com/docs/foundry/code-workbook/environment-view-resolved/ |
+| FAQ | palantir/docs/foundry/code-workbook/faq.md | https://www.palantir.com/docs/foundry/code-workbook/faq/ |
+| Getting started | palantir/docs/foundry/code-workbook/getting-started.md | https://www.palantir.com/docs/foundry/code-workbook/getting-started/ |
+| Hidden code repositories | palantir/docs/foundry/code-workbook/hidden-repository.md | https://www.palantir.com/docs/foundry/code-workbook/hidden-repository/ |
+| Keyboard shortcuts | palantir/docs/foundry/code-workbook/keyboard-shortcuts.md | https://www.palantir.com/docs/foundry/code-workbook/keyboard-shortcuts/ |
+| Optional data persistence | palantir/docs/foundry/code-workbook/optional-data-persistence.md | https://www.palantir.com/docs/foundry/code-workbook/optional-data-persistence/ |
+| Overview | palantir/docs/foundry/code-workbook/overview.md | https://www.palantir.com/docs/foundry/code-workbook/overview/ |
+| Present visualizations | palantir/docs/foundry/code-workbook/present-visualizations.md | https://www.palantir.com/docs/foundry/code-workbook/present-visualizations/ |
+| Project references | palantir/docs/foundry/code-workbook/project-references.md | https://www.palantir.com/docs/foundry/code-workbook/project-references/ |
+| PySpark reference | palantir/docs/foundry/code-workbook/pyspark-reference.md | https://www.palantir.com/docs/foundry/code-workbook/pyspark-reference/ |
+| R Filesystem API | palantir/docs/foundry/code-workbook/r-filesystem.md | https://www.palantir.com/docs/foundry/code-workbook/r-filesystem/ |
+| Session history and session pinning | palantir/docs/foundry/code-workbook/session-history-pinning.md | https://www.palantir.com/docs/foundry/code-workbook/session-history-pinning/ |
+| SparkR reference | palantir/docs/foundry/code-workbook/sparkr-reference.md | https://www.palantir.com/docs/foundry/code-workbook/sparkr-reference/ |
+| Getting started | palantir/docs/foundry/code-workbook/templates-getting-started.md | https://www.palantir.com/docs/foundry/code-workbook/templates-getting-started/ |
+| Multi-node templates | palantir/docs/foundry/code-workbook/templates-multi-node.md | https://www.palantir.com/docs/foundry/code-workbook/templates-multi-node/ |
+| Overview | palantir/docs/foundry/code-workbook/templates-overview.md | https://www.palantir.com/docs/foundry/code-workbook/templates-overview/ |
+| Suggested templates | palantir/docs/foundry/code-workbook/templates-suggested.md | https://www.palantir.com/docs/foundry/code-workbook/templates-suggested/ |
+| Transforms FAQ | palantir/docs/foundry/code-workbook/transforms-faq.md | https://www.palantir.com/docs/foundry/code-workbook/transforms-faq/ |
+| Overview | palantir/docs/foundry/code-workbook/transforms-overview.md | https://www.palantir.com/docs/foundry/code-workbook/transforms-overview/ |
+| Spark | palantir/docs/foundry/code-workbook/transforms-spark.md | https://www.palantir.com/docs/foundry/code-workbook/transforms-spark/ |
+| Access unstructured files | palantir/docs/foundry/code-workbook/transforms-unstructured.md | https://www.palantir.com/docs/foundry/code-workbook/transforms-unstructured/ |
+| Visualize data | palantir/docs/foundry/code-workbook/transforms-visualize.md | https://www.palantir.com/docs/foundry/code-workbook/transforms-visualize/ |
+| Console | palantir/docs/foundry/code-workbook/workbooks-console.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-console/ |
+| Duplicate nodes | palantir/docs/foundry/code-workbook/workbooks-duplicate-nodes.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-duplicate-nodes/ |
+| Global code | palantir/docs/foundry/code-workbook/workbooks-global-code.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-global-code/ |
+| Inputs and outputs | palantir/docs/foundry/code-workbook/workbooks-input-output-types.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-input-output-types/ |
+| Supported languages | palantir/docs/foundry/code-workbook/workbooks-languages.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-languages/ |
+| Overview | palantir/docs/foundry/code-workbook/workbooks-overview.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/ |
+| Moving to production | palantir/docs/foundry/code-workbook/workbooks-production.md | https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/ |
 
 #### foundry/code-workspaces (14/14 copied)
 
@@ -1408,20 +1408,20 @@ Hierarchical catalog of documentation pages and other official publications.
 | Train and interact with models | palantir/docs/foundry/code-workspaces/training-models.md | https://www.palantir.com/docs/foundry/code-workspaces/training-models/ |
 | Troubleshooting | palantir/docs/foundry/code-workspaces/troubleshooting.md | https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/ |
 
-#### foundry/compass (0/10 copied)
+#### foundry/compass (10/10 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create a Project | not copied | https://www.palantir.com/docs/foundry/compass/create-a-project/ |
-| Data Catalog | not copied | https://www.palantir.com/docs/foundry/compass/data-catalog/ |
-| Manually upload data | not copied | https://www.palantir.com/docs/foundry/compass/manually-upload-data/ |
-| Move and share resources | not copied | https://www.palantir.com/docs/foundry/compass/move-and-share-resources/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/compass/overview/ |
-| Quicksearch | not copied | https://www.palantir.com/docs/foundry/compass/quicksearch/ |
-| Resource status | not copied | https://www.palantir.com/docs/foundry/compass/resource-status/ |
-| Tags | not copied | https://www.palantir.com/docs/foundry/compass/tags/ |
-| Use Project details panel | not copied | https://www.palantir.com/docs/foundry/compass/use-project-details-panel/ |
-| Use Project navigation panel | not copied | https://www.palantir.com/docs/foundry/compass/use-project-navigation-panel/ |
+| Create a Project | palantir/docs/foundry/compass/create-a-project.md | https://www.palantir.com/docs/foundry/compass/create-a-project/ |
+| Data Catalog | palantir/docs/foundry/compass/data-catalog.md | https://www.palantir.com/docs/foundry/compass/data-catalog/ |
+| Manually upload data | palantir/docs/foundry/compass/manually-upload-data.md | https://www.palantir.com/docs/foundry/compass/manually-upload-data/ |
+| Move and share resources | palantir/docs/foundry/compass/move-and-share-resources.md | https://www.palantir.com/docs/foundry/compass/move-and-share-resources/ |
+| Overview | palantir/docs/foundry/compass/overview.md | https://www.palantir.com/docs/foundry/compass/overview/ |
+| Quicksearch | palantir/docs/foundry/compass/quicksearch.md | https://www.palantir.com/docs/foundry/compass/quicksearch/ |
+| Resource status | palantir/docs/foundry/compass/resource-status.md | https://www.palantir.com/docs/foundry/compass/resource-status/ |
+| Tags | palantir/docs/foundry/compass/tags.md | https://www.palantir.com/docs/foundry/compass/tags/ |
+| Use Project details panel | palantir/docs/foundry/compass/use-project-details-panel.md | https://www.palantir.com/docs/foundry/compass/use-project-details-panel/ |
+| Use Project navigation panel | palantir/docs/foundry/compass/use-project-navigation-panel.md | https://www.palantir.com/docs/foundry/compass/use-project-navigation-panel/ |
 
 #### foundry/compute-modules (17/17 copied)
 
@@ -1445,55 +1445,55 @@ Hierarchical catalog of documentation pages and other official publications.
 | Usage and pricing | palantir/docs/foundry/compute-modules/usage.md | https://www.palantir.com/docs/foundry/compute-modules/usage/ |
 | Volumes | palantir/docs/foundry/compute-modules/volumes.md | https://www.palantir.com/docs/foundry/compute-modules/volumes/ |
 
-#### foundry/consumer-mode (0/8 copied)
+#### foundry/consumer-mode (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Client credentials applications | not copied | https://www.palantir.com/docs/foundry/consumer-mode/client-credentials-setup/ |
-| Configure Foundry for consumer mode | not copied | https://www.palantir.com/docs/foundry/consumer-mode/foundry-consumer-setup/ |
-| Foundry-hosted OAuth applications | not copied | https://www.palantir.com/docs/foundry/consumer-mode/oauth-application-setup/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/consumer-mode/overview/ |
-| What are Public Applications? | not copied | https://www.palantir.com/docs/foundry/consumer-mode/public-application-overview/ |
-| Set up a Public Application | not copied | https://www.palantir.com/docs/foundry/consumer-mode/public-application-setup/ |
-| Currently supported features | not copied | https://www.palantir.com/docs/foundry/consumer-mode/public-application-supported-features/ |
-| In-platform consumer applications | not copied | https://www.palantir.com/docs/foundry/consumer-mode/workspace-application-setup/ |
+| Client credentials applications | palantir/docs/foundry/consumer-mode/client-credentials-setup.md | https://www.palantir.com/docs/foundry/consumer-mode/client-credentials-setup/ |
+| Configure Foundry for consumer mode | palantir/docs/foundry/consumer-mode/foundry-consumer-setup.md | https://www.palantir.com/docs/foundry/consumer-mode/foundry-consumer-setup/ |
+| Foundry-hosted OAuth applications | palantir/docs/foundry/consumer-mode/oauth-application-setup.md | https://www.palantir.com/docs/foundry/consumer-mode/oauth-application-setup/ |
+| Overview | palantir/docs/foundry/consumer-mode/overview.md | https://www.palantir.com/docs/foundry/consumer-mode/overview/ |
+| What are Public Applications? | palantir/docs/foundry/consumer-mode/public-application-overview.md | https://www.palantir.com/docs/foundry/consumer-mode/public-application-overview/ |
+| Set up a Public Application | palantir/docs/foundry/consumer-mode/public-application-setup.md | https://www.palantir.com/docs/foundry/consumer-mode/public-application-setup/ |
+| Currently supported features | palantir/docs/foundry/consumer-mode/public-application-supported-features.md | https://www.palantir.com/docs/foundry/consumer-mode/public-application-supported-features/ |
+| In-platform consumer applications | palantir/docs/foundry/consumer-mode/workspace-application-setup.md | https://www.palantir.com/docs/foundry/consumer-mode/workspace-application-setup/ |
 
-#### foundry/contour (0/32 copied)
+#### foundry/contour (32/32 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create a path | not copied | https://www.palantir.com/docs/foundry/contour/analysis-create-path/ |
-| Parameterize your analysis | not copied | https://www.palantir.com/docs/foundry/contour/analysis-parameterize/ |
-| Share and collaborate on an analysis | not copied | https://www.palantir.com/docs/foundry/contour/analysis-share-collaborate/ |
-| Share results | not copied | https://www.palantir.com/docs/foundry/contour/analysis-share-results/ |
-| Switch to aggregated data | not copied | https://www.palantir.com/docs/foundry/contour/analysis-switch-aggregated/ |
-| Add a board | not copied | https://www.palantir.com/docs/foundry/contour/boards-add/ |
-| Board descriptions | not copied | https://www.palantir.com/docs/foundry/contour/boards-descriptions/ |
-| Filter data | not copied | https://www.palantir.com/docs/foundry/contour/boards-filter/ |
-| Join datasets | not copied | https://www.palantir.com/docs/foundry/contour/boards-join/ |
-| Map board | not copied | https://www.palantir.com/docs/foundry/contour/boards-map/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/contour/boards-overview/ |
-| Verify results | not copied | https://www.palantir.com/docs/foundry/contour/boards-verify-results/ |
-| Change input dataset version | not copied | https://www.palantir.com/docs/foundry/contour/change-dataset-version/ |
-| Compute Usage | not copied | https://www.palantir.com/docs/foundry/contour/compute-usage/ |
-| Export logic to Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/contour/convert-to-pipeline-builder/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/contour/core-concepts/ |
-| Non-determinism in Contour | not copied | https://www.palantir.com/docs/foundry/contour/correctness-non-determinism/ |
-| Timezones in Contour | not copied | https://www.palantir.com/docs/foundry/contour/correctness-timezones/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/contour/dashboards-getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/contour/dashboards-overview/ |
-| Save as dataset | not copied | https://www.palantir.com/docs/foundry/contour/datasets-save/ |
-| Array functions | not copied | https://www.palantir.com/docs/foundry/contour/expressions-arrays/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/contour/expressions-overview/ |
-| Derive relative dates | not copied | https://www.palantir.com/docs/foundry/contour/expressions-relative-dates/ |
-| Syntax and supported functions | not copied | https://www.palantir.com/docs/foundry/contour/expressions-syntax/ |
-| Use the expression board | not copied | https://www.palantir.com/docs/foundry/contour/expressions-use-board/ |
-| Window functions | not copied | https://www.palantir.com/docs/foundry/contour/expressions-window-functions/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/contour/faq/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/contour/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/contour/overview/ |
-| Optimizing your analysis | not copied | https://www.palantir.com/docs/foundry/contour/performance-optimize/ |
-| Project references | not copied | https://www.palantir.com/docs/foundry/contour/project-references/ |
+| Create a path | palantir/docs/foundry/contour/analysis-create-path.md | https://www.palantir.com/docs/foundry/contour/analysis-create-path/ |
+| Parameterize your analysis | palantir/docs/foundry/contour/analysis-parameterize.md | https://www.palantir.com/docs/foundry/contour/analysis-parameterize/ |
+| Share and collaborate on an analysis | palantir/docs/foundry/contour/analysis-share-collaborate.md | https://www.palantir.com/docs/foundry/contour/analysis-share-collaborate/ |
+| Share results | palantir/docs/foundry/contour/analysis-share-results.md | https://www.palantir.com/docs/foundry/contour/analysis-share-results/ |
+| Switch to aggregated data | palantir/docs/foundry/contour/analysis-switch-aggregated.md | https://www.palantir.com/docs/foundry/contour/analysis-switch-aggregated/ |
+| Add a board | palantir/docs/foundry/contour/boards-add.md | https://www.palantir.com/docs/foundry/contour/boards-add/ |
+| Board descriptions | palantir/docs/foundry/contour/boards-descriptions.md | https://www.palantir.com/docs/foundry/contour/boards-descriptions/ |
+| Filter data | palantir/docs/foundry/contour/boards-filter.md | https://www.palantir.com/docs/foundry/contour/boards-filter/ |
+| Join datasets | palantir/docs/foundry/contour/boards-join.md | https://www.palantir.com/docs/foundry/contour/boards-join/ |
+| Map board | palantir/docs/foundry/contour/boards-map.md | https://www.palantir.com/docs/foundry/contour/boards-map/ |
+| Overview | palantir/docs/foundry/contour/boards-overview.md | https://www.palantir.com/docs/foundry/contour/boards-overview/ |
+| Verify results | palantir/docs/foundry/contour/boards-verify-results.md | https://www.palantir.com/docs/foundry/contour/boards-verify-results/ |
+| Change input dataset version | palantir/docs/foundry/contour/change-dataset-version.md | https://www.palantir.com/docs/foundry/contour/change-dataset-version/ |
+| Compute Usage | palantir/docs/foundry/contour/compute-usage.md | https://www.palantir.com/docs/foundry/contour/compute-usage/ |
+| Export logic to Pipeline Builder | palantir/docs/foundry/contour/convert-to-pipeline-builder.md | https://www.palantir.com/docs/foundry/contour/convert-to-pipeline-builder/ |
+| Core concepts | palantir/docs/foundry/contour/core-concepts.md | https://www.palantir.com/docs/foundry/contour/core-concepts/ |
+| Non-determinism in Contour | palantir/docs/foundry/contour/correctness-non-determinism.md | https://www.palantir.com/docs/foundry/contour/correctness-non-determinism/ |
+| Timezones in Contour | palantir/docs/foundry/contour/correctness-timezones.md | https://www.palantir.com/docs/foundry/contour/correctness-timezones/ |
+| Getting started | palantir/docs/foundry/contour/dashboards-getting-started.md | https://www.palantir.com/docs/foundry/contour/dashboards-getting-started/ |
+| Overview | palantir/docs/foundry/contour/dashboards-overview.md | https://www.palantir.com/docs/foundry/contour/dashboards-overview/ |
+| Save as dataset | palantir/docs/foundry/contour/datasets-save.md | https://www.palantir.com/docs/foundry/contour/datasets-save/ |
+| Array functions | palantir/docs/foundry/contour/expressions-arrays.md | https://www.palantir.com/docs/foundry/contour/expressions-arrays/ |
+| Overview | palantir/docs/foundry/contour/expressions-overview.md | https://www.palantir.com/docs/foundry/contour/expressions-overview/ |
+| Derive relative dates | palantir/docs/foundry/contour/expressions-relative-dates.md | https://www.palantir.com/docs/foundry/contour/expressions-relative-dates/ |
+| Syntax and supported functions | palantir/docs/foundry/contour/expressions-syntax.md | https://www.palantir.com/docs/foundry/contour/expressions-syntax/ |
+| Use the expression board | palantir/docs/foundry/contour/expressions-use-board.md | https://www.palantir.com/docs/foundry/contour/expressions-use-board/ |
+| Window functions | palantir/docs/foundry/contour/expressions-window-functions.md | https://www.palantir.com/docs/foundry/contour/expressions-window-functions/ |
+| FAQ | palantir/docs/foundry/contour/faq.md | https://www.palantir.com/docs/foundry/contour/faq/ |
+| Getting started | palantir/docs/foundry/contour/getting-started.md | https://www.palantir.com/docs/foundry/contour/getting-started/ |
+| Overview | palantir/docs/foundry/contour/overview.md | https://www.palantir.com/docs/foundry/contour/overview/ |
+| Optimizing your analysis | palantir/docs/foundry/contour/performance-optimize.md | https://www.palantir.com/docs/foundry/contour/performance-optimize/ |
+| Project references | palantir/docs/foundry/contour/project-references.md | https://www.palantir.com/docs/foundry/contour/project-references/ |
 
 #### foundry/cross-app-interactivity (11/11 copied)
 
@@ -1511,22 +1511,22 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/cross-app-interactivity/overview.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/overview/ |
 | Create a drag-and-drop integration point | palantir/docs/foundry/cross-app-interactivity/tutorial.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/tutorial/ |
 
-#### foundry/custom-docs (0/12 copied)
+#### foundry/custom-docs (12/12 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add callouts to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-callouts/ |
-| Add images or media to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-images/ |
-| Add links to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-links/ |
-| Create custom docs bundle | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-new-bundle/ |
-| Add pages to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-new-pages/ |
-| Create custom docs repository | not copied | https://www.palantir.com/docs/foundry/custom-docs/create-custom-docs-repository/ |
-| Custom docs bundle structure | not copied | https://www.palantir.com/docs/foundry/custom-docs/custom-docs-bundle-structure/ |
-| Permissions for custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/custom-docs-permissions/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/custom-docs/faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/custom-docs/overview/ |
-| Preview custom docs in Code Repositories | not copied | https://www.palantir.com/docs/foundry/custom-docs/preview-markdown/ |
-| Publish custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/publish-custom-docs/ |
+| Add callouts to custom docs | palantir/docs/foundry/custom-docs/add-callouts.md | https://www.palantir.com/docs/foundry/custom-docs/add-callouts/ |
+| Add images or media to custom docs | palantir/docs/foundry/custom-docs/add-images.md | https://www.palantir.com/docs/foundry/custom-docs/add-images/ |
+| Add links to custom docs | palantir/docs/foundry/custom-docs/add-links.md | https://www.palantir.com/docs/foundry/custom-docs/add-links/ |
+| Create custom docs bundle | palantir/docs/foundry/custom-docs/add-new-bundle.md | https://www.palantir.com/docs/foundry/custom-docs/add-new-bundle/ |
+| Add pages to custom docs | palantir/docs/foundry/custom-docs/add-new-pages.md | https://www.palantir.com/docs/foundry/custom-docs/add-new-pages/ |
+| Create custom docs repository | palantir/docs/foundry/custom-docs/create-custom-docs-repository.md | https://www.palantir.com/docs/foundry/custom-docs/create-custom-docs-repository/ |
+| Custom docs bundle structure | palantir/docs/foundry/custom-docs/custom-docs-bundle-structure.md | https://www.palantir.com/docs/foundry/custom-docs/custom-docs-bundle-structure/ |
+| Permissions for custom docs | palantir/docs/foundry/custom-docs/custom-docs-permissions.md | https://www.palantir.com/docs/foundry/custom-docs/custom-docs-permissions/ |
+| FAQ | palantir/docs/foundry/custom-docs/faq.md | https://www.palantir.com/docs/foundry/custom-docs/faq/ |
+| Overview | palantir/docs/foundry/custom-docs/overview.md | https://www.palantir.com/docs/foundry/custom-docs/overview/ |
+| Preview custom docs in Code Repositories | palantir/docs/foundry/custom-docs/preview-markdown.md | https://www.palantir.com/docs/foundry/custom-docs/preview-markdown/ |
+| Publish custom docs | palantir/docs/foundry/custom-docs/publish-custom-docs.md | https://www.palantir.com/docs/foundry/custom-docs/publish-custom-docs/ |
 
 #### foundry/custom-endpoints (6/6 copied)
 
@@ -1539,28 +1539,28 @@ Hierarchical catalog of documentation pages and other official publications.
 | Publish and deploy an endpoint set | palantir/docs/foundry/custom-endpoints/publish.md | https://www.palantir.com/docs/foundry/custom-endpoints/publish/ |
 | Use custom endpoints in your applications | palantir/docs/foundry/custom-endpoints/use-custom-endpoints.md | https://www.palantir.com/docs/foundry/custom-endpoints/use-custom-endpoints/ |
 
-#### foundry/custom-widgets (0/18 copied)
+#### foundry/custom-widgets (18/18 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Add an additional widget to a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/additional-widget/ |
-| Auto sizing | not copied | https://www.palantir.com/docs/foundry/custom-widgets/auto-sizing/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/custom-widgets/core-concepts/ |
-| Create a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/create/ |
-| Dark theme support | not copied | https://www.palantir.com/docs/foundry/custom-widgets/dark-theme/ |
-| Develop a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/development/ |
-| Embedding a widget in Workshop | not copied | https://www.palantir.com/docs/foundry/custom-widgets/embedding-in-workshop/ |
-| Hotkey forwarding | not copied | https://www.palantir.com/docs/foundry/custom-widgets/hotkey-forwarding/ |
-| Enable additional iframe attributes | not copied | https://www.palantir.com/docs/foundry/custom-widgets/iframe-attributes/ |
-| Manage Node.js version in a Foundry code repository | not copied | https://www.palantir.com/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository/ |
-| Display map tiles | not copied | https://www.palantir.com/docs/foundry/custom-widgets/map-tiles/ |
-| Add widget set to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/custom-widgets/marketplace/ |
-| Open a URL in Workshop | not copied | https://www.palantir.com/docs/foundry/custom-widgets/open-url-in-workshop/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/custom-widgets/overview/ |
-| Parameters and events | not copied | https://www.palantir.com/docs/foundry/custom-widgets/parameters-and-events/ |
-| Publish a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/publish/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/custom-widgets/troubleshooting/ |
-| Use Ontology SDK (OSDK) in a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/use-osdk/ |
+| Add an additional widget to a widget set | palantir/docs/foundry/custom-widgets/additional-widget.md | https://www.palantir.com/docs/foundry/custom-widgets/additional-widget/ |
+| Auto sizing | palantir/docs/foundry/custom-widgets/auto-sizing.md | https://www.palantir.com/docs/foundry/custom-widgets/auto-sizing/ |
+| Core concepts | palantir/docs/foundry/custom-widgets/core-concepts.md | https://www.palantir.com/docs/foundry/custom-widgets/core-concepts/ |
+| Create a widget set | palantir/docs/foundry/custom-widgets/create.md | https://www.palantir.com/docs/foundry/custom-widgets/create/ |
+| Dark theme support | palantir/docs/foundry/custom-widgets/dark-theme.md | https://www.palantir.com/docs/foundry/custom-widgets/dark-theme/ |
+| Develop a widget set | palantir/docs/foundry/custom-widgets/development.md | https://www.palantir.com/docs/foundry/custom-widgets/development/ |
+| Embedding a widget in Workshop | palantir/docs/foundry/custom-widgets/embedding-in-workshop.md | https://www.palantir.com/docs/foundry/custom-widgets/embedding-in-workshop/ |
+| Hotkey forwarding | palantir/docs/foundry/custom-widgets/hotkey-forwarding.md | https://www.palantir.com/docs/foundry/custom-widgets/hotkey-forwarding/ |
+| Enable additional iframe attributes | palantir/docs/foundry/custom-widgets/iframe-attributes.md | https://www.palantir.com/docs/foundry/custom-widgets/iframe-attributes/ |
+| Manage Node.js version in a Foundry code repository | palantir/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository.md | https://www.palantir.com/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository/ |
+| Display map tiles | palantir/docs/foundry/custom-widgets/map-tiles.md | https://www.palantir.com/docs/foundry/custom-widgets/map-tiles/ |
+| Add widget set to a Marketplace product | palantir/docs/foundry/custom-widgets/marketplace.md | https://www.palantir.com/docs/foundry/custom-widgets/marketplace/ |
+| Open a URL in Workshop | palantir/docs/foundry/custom-widgets/open-url-in-workshop.md | https://www.palantir.com/docs/foundry/custom-widgets/open-url-in-workshop/ |
+| Overview | palantir/docs/foundry/custom-widgets/overview.md | https://www.palantir.com/docs/foundry/custom-widgets/overview/ |
+| Parameters and events | palantir/docs/foundry/custom-widgets/parameters-and-events.md | https://www.palantir.com/docs/foundry/custom-widgets/parameters-and-events/ |
+| Publish a widget set | palantir/docs/foundry/custom-widgets/publish.md | https://www.palantir.com/docs/foundry/custom-widgets/publish/ |
+| Troubleshooting | palantir/docs/foundry/custom-widgets/troubleshooting.md | https://www.palantir.com/docs/foundry/custom-widgets/troubleshooting/ |
+| Use Ontology SDK (OSDK) in a widget set | palantir/docs/foundry/custom-widgets/use-osdk.md | https://www.palantir.com/docs/foundry/custom-widgets/use-osdk/ |
 
 #### foundry/data-connection (0/56 copied)
 
