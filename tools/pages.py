@@ -693,9 +693,26 @@ class _CookedToMd(html.parser.HTMLParser):
         self.table_rows = []
         self.list_stack = []
         self.blockquote = False
+        self.quote_aside = False
+        self.skip = 0
+        self.mention = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        cls = (a.get("class") or "").split()
+        if self.skip:
+            if tag == "div":
+                self.skip += 1
+            return
+        if tag == "aside" and "quote" in cls:
+            self.quote_aside = True
+        elif tag == "div" and "title" in cls and self.quote_aside:
+            self.skip = 1  # a quote's title holds the quoted poster's avatar and username
+            return
+        elif tag == "a" and "mention" in cls:
+            self.mention = True  # a mention of a user names that user: kept as @user only
+            (self.cell_buf if self.in_cell else self.out).append("@user")
+            return
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self.out.append("\n\n" + "#" * int(tag[1]) + " ")
         elif tag == "p":
@@ -759,6 +776,15 @@ class _CookedToMd(html.parser.HTMLParser):
                 self.row_is_header = True
 
     def handle_endtag(self, tag):
+        if self.skip:
+            if tag == "div":
+                self.skip -= 1
+            return
+        if tag == "aside":
+            self.quote_aside = False
+        elif tag == "a" and self.mention:
+            self.mention = False
+            return
         if tag == "blockquote":
             self.blockquote = False
         elif tag in ("ul", "ol"):
@@ -798,6 +824,8 @@ class _CookedToMd(html.parser.HTMLParser):
                 self.out.append("\n\n" + "\n".join(lines) + "\n\n")
 
     def handle_data(self, data):
+        if self.skip or self.mention:
+            return
         if self.in_cell:
             self.cell_buf.append(data)
         else:
