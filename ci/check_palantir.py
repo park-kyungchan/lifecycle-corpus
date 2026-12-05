@@ -129,7 +129,8 @@ SOURCES_DOCS_LEGEND = ("By section of the catalog: one line a page, its title, i
 SOURCES_KIND_LEGEND = ("Newest first, undated last: one line a publication, its date, title, copy (or"
                        " `not copied`) and URL.")
 START_ORDER = [
-    "1. Read this file.",
+    "1. Read this file. Then run the search (\"Search\" below) with the question's key words and read the",
+    "   indented notes under each hit.",
     "2. Open the map of the question's cell (table \"Cells\" below): each decision with the lines that",
     "   decide it, add to it and what a talk said, each with its source's class and the heading it is under.",
     "3. Then, for what a product does, the docs map of its section (\"Maps and indexes\" below lists one",
@@ -139,10 +140,18 @@ START_ORDER = [
     "5. Cite each passage you use as `path:a-b`, with its class and, for a change, its date.",
 ]
 START_RULES = [
+    "- Run tools/find.py first. For every hit you use, read its indented notes and act on them:",
+    "  - `announced:` dates the changes to the page: give that date (announcement, GA, deprecation) for",
+    "    any feature that changed. When the oldest announced entry says what the page no longer says (a",
+    "    stage, a limit, a name), name that older statement and say it is out of date.",
+    "  - `conflict`: the passages disagree: cite both, and say which is current and why (its `Current:`",
+    "    and `Why:`). `published:` dates an announcement or release note; `also known as:` gives earlier names.",
+    "  - `<n> lines` is the length of the file: never cite a line past it.",
     "- Name the class of each source: docs copy (palantir/docs/), talk transcript (the `## Transcript`",
     "  section of a file under palantir/talks/<event>/), publisher writing (blog, site or whitepaper under",
     "  palantir/writing/), community thread (palantir/writing/community/). Prefer docs copies for what the",
-    "  product does, and talks for what Palantir said or plans.",
+    "  product does, and talks for what Palantir said or plans. When a talk or a writing says more than",
+    "  the docs, say which class says it.",
     "- Give the date of any change (the `Date published` of an announcement or the date of a release",
     "  note, both in the changes maps) and say which older passage it supersedes; cite both.",
     "- A docs copy shows its page as of its copy date. A statement older than a dated change is out of",
@@ -1624,15 +1633,18 @@ class Render:
         out += ["", "## Answer in this order", ""]
         out += START_ORDER + ["", "## How to answer", ""] + START_RULES
         out += ["", "## Search", ""]
-        out += wrap_line("When no map names the passage, search from the corpus root (the directory that"
-                         " holds palantir/) with the documented search; never a plain recursive grep, which"
-                         " also reads raw/ (the API JSON bodies are under raw/api-json/) and the indexes.")
+        out += wrap_line("Search first, from the corpus root (the directory that holds palantir/), with the"
+                         " documented search; never a plain recursive grep, which also reads raw/ (the API"
+                         " JSON bodies are under raw/api-json/) and the indexes.")
         out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N]",
                 "python3 -I -B tools/find.py \"Search Around\" limit", "```", ""]
         out += wrap_line("Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names"
-                         " of a rename find each other. Each hit gives path:a-b (its section), class, copy"
-                         " or talk date and heading path: read that range, then cite it. Exit 1 means no"
-                         " hits; try an earlier name or fewer words before calling a fact absent.")
+                         " of a rename find each other. Each hit gives path:a-b (its section), the line count"
+                         " of its file, class, copy or talk date and heading path, then its notes (conflict,"
+                         " announced, published, also known as).")
+        out += wrap_line("A registry block first names the conflicts and aliases the words match. Read the"
+                         " range of a hit, then cite it. Exit 1 means no hits; try an earlier name or fewer"
+                         " words before calling a fact absent.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Map |", "| --- | --- | --- | --- |"]
         for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {cell_text(title)} | {nd} | {rel} |")
