@@ -37,7 +37,8 @@ START_MONTHS = 6
 
 CELL_LEGEND = ("Each decision: its routes as `role: path:a-b · class · § the heading the lines are"
                " under`. decides: the passage of an Anthropic post that decides it; also: a passage that"
-               " adds to it. Each class names the kind of post and its published date. Read only those"
+               " adds to it; within a role, the newest post first. Each class names the kind of post and its"
+               " published date. Read only those"
                " lines; cite `path:a-b`. A route whose lines a known conflict touches is followed by that"
                " conflict; the conflicts of this cell close the map.")
 ALIASES_LEGEND = ("One line a name and an earlier name of it, as a copy says: the name, the earlier name,"
@@ -99,6 +100,10 @@ class AnthropicRender(E.Render):
     def __init__(self, s):
         super().__init__(s)
         self.published = {src["path"]: src["date_published"] for src in s.sources if src["path"]}
+        # R14: within a role, a decision's routes newest published first, undated last, else in the order
+        # of routes.jsonl (the sort is stable)
+        for rs in self.by_decision.values():
+            rs.sort(key=lambda r: self.published.get(r["path"]) or "", reverse=True)
 
     def class_label(self, rel):
         k = kind_of(rel)

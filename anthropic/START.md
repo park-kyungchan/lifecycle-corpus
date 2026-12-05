@@ -50,15 +50,37 @@ Words are ANDed within 3 lines; a quoted argument is a phrase. Each hit gives pa
 
 | Cell | Title | Decisions | Routes | Map |
 | --- | --- | --- | --- | --- |
-| `runtime` | Runtime: Claude Code and agent CLIs on the host | 0 | 0 | anthropic/maps/cells/runtime.md |
-| `api` | API: the Claude API from a program | 0 | 0 | anthropic/maps/cells/api.md |
-| `agents` | Agents: design, subagents, Agent SDK, managed agents, MCP | 0 | 0 | anthropic/maps/cells/agents.md |
-| `models` | Models: choice, capabilities, prompting, evals | 0 | 0 | anthropic/maps/cells/models.md |
-| `operations` | Operations: security, cost, governance, deployment, observability | 0 | 0 | anthropic/maps/cells/operations.md |
+| `runtime` | Runtime: Claude Code and agent CLIs on the host | 25 | 103 | anthropic/maps/cells/runtime.md |
+| `api` | API: the Claude API from a program | 23 | 88 | anthropic/maps/cells/api.md |
+| `agents` | Agents: design, subagents, Agent SDK, managed agents, MCP | 26 | 125 | anthropic/maps/cells/agents.md |
+| `models` | Models: choice, capabilities, prompting, evals | 23 | 109 | anthropic/maps/cells/models.md |
+| `operations` | Operations: security, cost, governance, deployment, observability | 25 | 97 | anthropic/maps/cells/operations.md |
 
 ## Known conflicts
 
-None registered yet.
+| Fact | Current | Map |
+| --- | --- | --- |
+| Whether a long-running coding harness needs fresh-context sessions or context resets beyond compaction. | With Opus 4.5 and later, run one continuous session with compaction; context resets are dead weight | anthropic/maps/cells/agents.md |
+| Whether to give Claude examples (few-shot, example usage in tool definitions) in an agent's prompt and tool descriptions. | For Claude 5 generation models, prefer expressive tool/parameter design and short descriptions over examples | anthropic/maps/cells/agents.md |
+| The release stage of outcomes and multiagent orchestration in Claude Managed Agents. | Outcomes and multiagent orchestration are in public beta | anthropic/maps/cells/agents.md |
+| Whether pairing a cheaper executor with a stronger advisor model beats the executor alone for the cost. | Treat the advisor as unproven for your workload: measure the executor consult rate and evaluate against the executor alone before adopting | anthropic/maps/cells/api.md |
+| Whether a request can force Claude to call a tool with tool_choice of type any or tool. | On current models (Sonnet 5.5, Opus 5.5, Fable 5.2) forced tool_choice is rejected; send auto, mark the tool strict and say in the prompt when to use it | anthropic/maps/cells/api.md |
+| Whether prompts over 200K tokens in the 1M context window cost a long-context premium and need a beta. | No long-context premium on current models except Haiku 5.5, whose price rises for prompts over 100K tokens; no beta header needed | anthropic/maps/cells/api.md |
+| How a request sets how much Claude thinks: a fixed thinking token budget or adaptive thinking with an effort level. | Adaptive thinking controlled by an effort level; manual budget_tokens is retired on current models | anthropic/maps/cells/api.md |
+| Whether Fable models can be used with zero data retention. | ZDR for eligible enterprise customers via Enterprise Frontier Safeguards (private beta); 30-day retention for other customers | anthropic/maps/cells/models.md |
+| Which API accounts preserved thinking (the anti-distillation rule on edited prior context) applies to. | All API accounts | anthropic/maps/cells/models.md |
+| The price of a Sonnet 5.5 cache read per million tokens. | $0.10 per million tokens | anthropic/maps/cells/models.md |
+| Whether to put "think hard" / "think carefully" style lines in prompts to make Claude think more. | Remove thinking-steering lines and use the effort setting on current models | anthropic/maps/cells/models.md |
+| The release stage, audience and model of Claude (Code) Security. | Claude Security in public beta for Claude Enterprise, powered by the full model family including Claude Mythos, with continuous scans | anthropic/maps/cells/operations.md |
+| Whether Claude Cowork activity is captured by the Compliance API. | Compliance API covers Cowork (desktop, web, mobile) and Claude Code (CLI, desktop), generally available | anthropic/maps/cells/operations.md |
+| Whether a customer EDR sensor can see inside the Claude Cowork virtual machine. | Admins can run their organization's EDR sensor inside the local Cowork VM (beta, macOS and Windows, detection mode; not cloud sessions) | anthropic/maps/cells/operations.md |
+| The release status of inference hooks for Claude Enterprise. | generally available | anthropic/maps/cells/operations.md |
+| Whether the Usage Policy prohibits personalized voter and campaign targeting as such. | No blanket prohibition; deceptive targeting and misuse of voters' personal data remain prohibited (policy effective November 12) | anthropic/maps/cells/operations.md |
+| Which plans can run Claude Code cloud sessions (Claude Code on the web) and on what terms. | Cloud sessions come with Pro, Max, Team and Enterprise plans at no separate compute charge | anthropic/maps/cells/runtime.md |
+| Release status and typical duration of the managed Code Review service for Claude Code. | Generally available for Team and Enterprise; most reviews finish in 6-10 minutes | anthropic/maps/cells/runtime.md |
+| Whether changing the effort level in the middle of a Claude Code conversation breaks the prompt cache. | Depends on setup: on Opus 5.5 / Fable 5.1 with an API key or subscription it keeps the cache; on a cloud provider or gateway, or a top-level change on Sonnet 5.5, it breaks it | anthropic/maps/cells/runtime.md |
+| Whether to tune effort per task or keep it as a general preference. | Vary effort by task (medium for routine work, high for edge-case-heavy or verification work) | anthropic/maps/cells/runtime.md |
+| The default permission behavior of Claude Code (ask before each modifying action vs auto mode). | Auto mode is the default for new Claude Code sessions on Pro, Max, Ultra and Team plans (opt-in on Enterprise and cloud platforms at publication) | anthropic/maps/cells/runtime.md |
 
 ## Writing by kind
 
@@ -87,13 +109,13 @@ Every month, from 2021-05 to 2026-12, is listed in the writing map of each kind 
 
 ## Also known as
 
-No alias yet.
+Anthropic Insights (formerly Clio) · Claude Agent SDK (formerly Claude Code SDK) · Claude Code (formerly Claude CLI) · Claude Data (formerly Dashboards) · Claude Security (formerly Claude Code Security) · Cloud sessions (formerly Claude Code on the web)
 Every name with the passages that say so: anthropic/maps/aliases.md.
 
 ## Counts
 
-Copies of Anthropic writing: 1285 (0 with the same body as another); decisions: 0 (0 silent); routes: 0; known conflicts: 0; aliases: 0; copies made 2026-12-05 to 2026-12-05.
+Copies of Anthropic writing: 1285 (0 with the same body as another); decisions: 122 (0 silent); routes: 522; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-05.
 
 ## Silent decisions
 
-No decision yet.
+None.

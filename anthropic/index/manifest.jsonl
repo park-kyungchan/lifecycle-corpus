@@ -1,8 +1,10 @@
 {"path": "anthropic/README.md", "sha256": "7ec86e5019a8ffd1a4c2480200b7bbc656806f28c597c9d0acc95f5b3cac3a65", "class": "index", "source": null, "copied": null, "title": "anthropic/: what this corpus holds of Anthropic's writing", "former": []}
 {"path": "anthropic/START.md", "sha256": null, "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "anthropic/index/aliases.jsonl", "sha256": "a8dcd56545a44a6d3f279af0c0e3b359e1e112c647e47c2f655a15ef02671cad", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/index/concepts.json", "sha256": "5fde036416bcf4c770240deb52ff85e32e332bf93e3a32915b19579dcc066701", "class": "index", "source": null, "copied": null, "title": null, "former": []}
-{"path": "anthropic/index/decisions.jsonl", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "class": "index", "source": null, "copied": null, "title": null, "former": []}
-{"path": "anthropic/index/routes.jsonl", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "anthropic/index/conflicts.jsonl", "sha256": "8258dabc81a8c8e0f53f518ca3da52aa829ea991dbea4853802e0e5f3e0b1ed1", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "anthropic/index/decisions.jsonl", "sha256": "7ddae252bea7ada3073321dc3616d216c0b2b448f3dc01cee7e31a7d094e69ab", "class": "index", "source": null, "copied": null, "title": null, "former": []}
+{"path": "anthropic/index/routes.jsonl", "sha256": "5e7c50daa973984f9a648b02f2685c6651673f204eb85413c2db12a776ccd8b8", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/index/sources.jsonl", "sha256": "fe33b15cc090e5a7a2c20f2e0a4965e4c10d32f26da9f20f517724b04d0f28db", "class": "index", "source": null, "copied": null, "title": null, "former": []}
 {"path": "anthropic/raw/catalogs/00-anthropic-index.md", "sha256": "0efd55cc5ae864e1a658390850c287298964a30d9ca829929c49b5ab9ba0a0a6", "class": "raw", "source": null, "copied": null, "title": "Anthropic & Claude Documentation Index", "former": ["docs/anthropic/00-anthropic-index.md"]}
 {"path": "anthropic/raw/catalogs/_citation_map.md", "sha256": "ae7cd09fc46e8442f6860489668cb31b8f67f9f1628c98cd366cf3fab0fe33d8", "class": "raw", "source": null, "copied": null, "title": null, "former": ["docs/anthropic/_citation_map.md"]}
