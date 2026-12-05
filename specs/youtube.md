@@ -1,0 +1,40 @@
+# The root youtube/
+
+Purpose: The corpus keeps the English caption text of the videos of two YouTube channels, Cloud X Berry and AI Engineer, as YouTube serves it, for personal study, by the user's decision of 2026-12-05: raw text only, no decisions or routes; newest first; the videos uploaded on or after 2026-06-05, plus the Data Engineering videos of Cloud X Berry kept whatever their date; no livestreams. A file here is of class `transcript`: what was spoken in a video, mostly by YouTube's automatic speech recognition. It is never a decision, a route or a rule of this host, never evidence of a publisher's documentation, and never edited, summarised or analysed. `tools/youtube_build.py` writes the root from yt-dlp downloads; `ci/check_youtube.py` holds each requirement that names a code; `ci/test_check_youtube.py` proves each requirement on invented downloads and trees written by the tests.
+
+A refusal is printed as one line `<code>@<path>[:<line>]`, the path from the corpus root and the line that of a row of an `INDEX.md`. A channel folder is `cloudxberry` (channel "Cloud X Berry") or `aidotengineer` (channel "AI Engineer"). The kept list is the video ids of the lines ``- `<id>` ...`` under the heading `## Kept regardless of the date` of `youtube/README.md`, up to the next heading.
+
+## Requirements
+
+### The check
+
+- R1: While `youtube/README.md` does not exist, `python3 -I -B ci/check_youtube.py` shall check nothing, print `youtube: no root` and exit 0; otherwise it shall print one line per refusal, then `youtube: <n> files, <k> errors` (n the files under `youtube/`, k the refusals), and exit 1 on any refusal, else 0. Held by `ci/test_check_youtube.py` through `test_no_root` and `test_build_writes_transcripts_indexes_and_readme`.
+- R2: `./check` shall run `python3 -I -B ci/check_youtube.py` after `ci/check_official.py` and before the tests of `ci/`. Held by `ci/test_check.py` through `test_order_official_youtube_tests`, and by `specs/corpus.md` R11.
+- R3: Every file under `youtube/` shall be `youtube/README.md`, a channel's `youtube/<folder>/INDEX.md`, or a transcript `youtube/<folder>/<YYYY-MM-DD>-<id>.md` (an id of 11 characters of `A-Z a-z 0-9 _ -`); if any other file exists, then the check shall refuse it `file_unexpected`. Held by `test_file_unexpected`.
+- R4: A transcript shall open with the line `---`, then one line `<key>: <value>` for each of `title`, `channel`, `video_id`, `url`, `upload_date`, `duration`, `captions`, `track`, `fetched` and `text` in that order, each value a JSON string, then the line `---`; where `title` is not blank, `channel` is the folder's channel, `url` is `https://www.youtube.com/watch?v=<video_id>`, `upload_date` a calendar date `YYYY-MM-DD`, `duration` `M:SS`, `H:MM:SS` or `unknown`, `captions` `youtube-automatic` or `uploader`, `track` an English language tag (`en`, `en-orig`, `en-<x>`), `fetched` `YYYY-MM-DD` optionally followed by ` (yt-dlp <version>)`, and `text` `original captions, converted from WebVTT; not edited`. If a transcript is not so, then the check shall refuse it `front_matter_invalid`. Held by `test_front_matter_invalid`.
+- R5: If a transcript's file name is not its `upload_date` and its `video_id` joined by a hyphen, with `.md`, then the check shall refuse it `name_differs`. Held by `test_name_differs`.
+- R6: If a transcript, or a row of an `INDEX.md`, holds a video whose upload date is before 2026-06-05 and whose id is not in the kept list, or whose title contains `livestream` in any case, then the check shall refuse it `out_of_scope` (a row at its line). Held by `test_out_of_scope`.
+- R7: Each `youtube/<folder>/INDEX.md` shall equal its rendering (R13) from the transcripts of its folder and its own rows of videos without captions; if it differs, or is missing while its folder holds a transcript, then the check shall refuse it `render_differs`; a row of its table whose cells are not a date, a title, a length and a file link or `no English captions (<id>)` is refused `row_invalid`. Held by `test_render_differs` and `test_row_invalid`.
+
+### The build
+
+- R8: `python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>` shall read every `<id>.info.json` of each dir, skip a playlist or channel (`_type` other than `video`), and keep a video only when its `channel` is "Cloud X Berry" or "AI Engineer", its `upload_date` is on or after 20260605 or its id is in the `--de16` file (one URL or id a line), and it is not a livestream (`was_live` true, `live_status` `is_live`, `was_live`, `post_live` or `is_upcoming`, or a title containing `livestream` in any case). When a video's metadata is in several dirs, it shall use the one with a duration, then the latest `epoch`, then the later dir. Held by `test_scope_rule`.
+- R9: For each kept video with an English caption file `<id>.<lang>.vtt` (a later dir's file over an earlier one's) the tool shall take the track `en-orig`, else `en`, else the first other `en-*` in byte order, record it as `track`, and record `captions` `uploader` when the track is among the metadata's `subtitles`, `youtube-automatic` when among its `automatic_captions`, and otherwise by the file (`youtube-automatic` when it holds `<c>` word tags). Held by `test_track_preference_and_caption_kind`.
+- R10: The tool shall convert the WebVTT text: each cue's lines after its timing line, tags removed, HTML entities unescaped and white space collapsed; a cue whose first lines repeat the last lines taken adds only the lines after them (the rolling repeats of automatic captions); the lines are joined into paragraphs, each opened by the stamp `[MM:SS]` (under an hour) or `[H:MM:SS]` of its first line's cue start, a new paragraph at the first line 30 seconds or more after the paragraph's start. Held by `test_conversion_removes_rolling_repeats_unescapes_and_stamps`.
+- R11: The tool shall write the transcript `youtube/<folder>/<YYYY-MM-DD>-<id>.md` with the front matter of R4 (`duration` from the metadata's seconds, `fetched` the UTC date of its `epoch` and the version of its `_version`), then `# <title>`, a blank line and the paragraphs of R10. Held by `test_build_writes_transcripts_indexes_and_readme`.
+- R12: The same inputs and tree shall give the same bytes; the tool shall write a file only when its bytes change and print `youtube: <w> written, <u> unchanged, <r> removed` last. Held by `test_rewrites_only_changed_files`.
+- R13: The tool shall write each `youtube/<folder>/INDEX.md`: a first line saying it is rendered and from what, a title, the counts, and one table row a video in scope, newest first (date descending, then id), with the date, the title on one line (`|` escaped), the length and the transcript's link or `no English captions (<id>)`; and `youtube/README.md`: what the root is, the counts, the scope, the refresh, and the kept list from `--de16`. Held by `test_build_writes_transcripts_indexes_and_readme`.
+- R14: The tool shall remove a transcript of a video that is no longer kept (out of the rule of R8, or known to the given dirs only outside it), and keep, and list, a transcript of a kept video whose captions are not in the given dirs. Held by `test_a_later_dir_adds_captions_and_a_video_no_longer_kept_is_removed` and `test_a_transcript_whose_captions_are_not_given_is_kept`.
+- R15: The tool and the check shall be Python 3 with the standard library only, open no network and read no credential or cookie. Held by `test_the_tool_and_the_check_import_only_the_standard_library`.
+
+## Interface
+
+- `python3 -I -B ci/check_youtube.py`: the check; exit 0 or 1 and the last line `youtube: no root` or `youtube: <n> files, <k> errors`.
+- `python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>`: the build; then `SHA256SUMS` is regenerated and `./check` run.
+- `youtube/README.md`, `youtube/<folder>/INDEX.md`: rendered by the build, never edited by hand.
+
+## Not included
+
+- The download: yt-dlp is run outside this repository; nothing here fetches.
+- Whether a caption is what the speaker said: automatic captions mishear names and terms; the video decides.
+- A summary, a route or a decision drawn from a transcript.

@@ -1,0 +1,312 @@
+"""Build the root youtube/ from yt-dlp downloads: raw caption text of two channels, no edits.
+
+  python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>
+
+Each <dl-dir> holds yt-dlp output: <id>.info.json and <id>.<lang>.vtt. Pass every dl dir each time;
+for a video found in several, the fullest metadata (with a duration, then the latest fetch, then the
+later dir) and the caption file of the later dir are used. --de16 names the videos kept regardless of
+their date (one URL or id a line). The rule (specs/youtube.md): channels "Cloud X Berry" and
+"AI Engineer", uploaded on or after 2026-06-05 or listed in --de16, never a livestream. For each kept
+video with an English caption track (en-orig, else en, else another en* track) the tool writes
+youtube/<channel>/<YYYY-MM-DD>-<id>.md; then each channel's INDEX.md and youtube/README.md. It writes
+only files whose bytes change and removes the transcripts of videos outside the rule; a transcript of
+a kept video whose captions are not in the given dirs is left as it is. It does not touch SHA256SUMS.
+Python 3, standard library only; reads no credential and opens no network.
+"""
+import datetime
+import html
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("check_youtube", ROOT / "ci" / "check_youtube.py")
+cy = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(cy)
+
+FOLDERS = {name: folder for folder, name in cy.CHANNELS.items()}
+STAMP_EVERY = 30
+TIMING = re.compile(r"(?:([0-9]+):)?([0-9]{2}):([0-9]{2})\.([0-9]{3})[ \t]+-->")
+TAG = re.compile(r"<[^>]*>")
+URL_ID = re.compile(r"(?:[?&]v=|youtu\.be/|^)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")
+
+
+def stamp(seconds):
+    t = int(seconds)
+    h, m, s = t // 3600, t % 3600 // 60, t % 60
+    return f"[{h}:{m:02d}:{s:02d}]" if h else f"[{m:02d}:{s:02d}]"
+
+
+def length(info):
+    d = info.get("duration")
+    if isinstance(d, (int, float)) and d >= 0:
+        t = int(d)
+        h, m, s = t // 3600, t % 3600 // 60, t % 60
+        return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
+    return "unknown"
+
+
+def caption_lines(vtt):
+    """(start seconds, text) of each new caption line of a WebVTT file, the rolling repeats removed.
+
+    A cue's lines are its text after the timing line, tags removed, entities unescaped and white
+    space collapsed. A cue whose first lines repeat the last lines already taken (YouTube's rolling
+    automatic captions, and a cue repeated whole) adds only the lines after the repeat."""
+    taken = []
+    for block in re.split(r"\n{2,}", vtt.replace("\r\n", "\n").replace("\r", "\n")):
+        lines = block.split("\n")
+        at = next((i for i, l in enumerate(lines) if "-->" in l), None)
+        m = TIMING.match(lines[at].strip()) if at is not None else None
+        if not m:
+            continue
+        start = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) + int(m.group(4)) / 1000
+        text = [" ".join(html.unescape(TAG.sub("", l)).split()) for l in lines[at + 1:]]
+        text = [t for t in text if t]
+        recent = [t for _, t in taken[-len(text):]] if text else []
+        k = 0
+        for n in range(min(len(text), len(recent)), 0, -1):
+            if text[:n] == recent[-n:]:
+                k = n
+                break
+        taken.extend((start, t) for t in text[k:])
+    return taken
+
+
+def paragraphs(lines):
+    """The lines as paragraphs, each opened by the stamp of its first line, a new one every 30 s."""
+    out, start, buf = [], None, []
+    for t, text in lines:
+        if start is None or t >= start + STAMP_EVERY:
+            if buf:
+                out.append(stamp(start) + " " + " ".join(buf))
+            start, buf = t, []
+        buf.append(text)
+    if buf:
+        out.append(stamp(start) + " " + " ".join(buf))
+    return "\n\n".join(out)
+
+
+def pick_track(tracks):
+    """The English track: en-orig, else en, else the first other en* in byte order."""
+    for lang in ("en-orig", "en"):
+        if lang in tracks:
+            return lang
+    others = sorted(l for l in tracks if l == "en" or l.startswith("en-"))
+    return others[0] if others else None
+
+
+def captions_kind(info, lang, vtt):
+    if lang in (info.get("subtitles") or {}):
+        return "uploader"
+    if lang in (info.get("automatic_captions") or {}):
+        return "youtube-automatic"
+    return "youtube-automatic" if "<c>" in vtt else "uploader"
+
+
+def fetched(info):
+    epoch = info.get("epoch")
+    day = (datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).date().isoformat()
+           if isinstance(epoch, (int, float)) else "unknown")
+    v = info.get("_version")
+    v = v.get("version") if isinstance(v, dict) else v
+    return f"{day} (yt-dlp {v})" if isinstance(v, str) and v else day
+
+
+def render_transcript(fm, body):
+    head = "".join(f"{k}: {json.dumps(fm[k], ensure_ascii=False)}\n" for k in cy.FIELDS)
+    return f"---\n{head}---\n# {cy.one_line(fm['title'])}\n\n{body or '(the caption file holds no text)'}\n"
+
+
+def render_readme(kept, infos, counts):
+    lines = [
+        "Rendered by \x60python3 -I -B tools/youtube_build.py\x60; do not edit it by hand.",
+        "",
+        "# youtube/: raw caption text of two YouTube channels",
+        "",
+        "Each file here is the English caption text of one video as YouTube serves it, converted from WebVTT"
+        " and not edited: class \x60transcript\x60, for personal study. It says what was spoken in the video"
+        " (often by automatic speech recognition, so names and terms can be misheard); it is never a decision,"
+        " a route or a rule of this host, and never evidence of a publisher's documentation. Cite a passage as"
+        " \x60path\x60 and its \x60[MM:SS]\x60 stamp; check it against the video when the words matter.",
+        "",
+        "| Folder | Channel | In scope | With English captions | Without |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for folder, name in cy.CHANNELS.items():
+        n, w = counts.get(folder, (0, 0))
+        lines.append(f"| \x60{folder}/\x60 ([INDEX.md]({folder}/INDEX.md)) | {name} | {n} | {w} | {n - w} |")
+    lines += [
+        "",
+        "A transcript is \x60<channel>/<YYYY-MM-DD>-<video id>.md\x60: a front matter (title, channel, video_id, url,"
+        " upload_date, duration, captions \x60youtube-automatic\x60 or \x60uploader\x60, track, fetched, text) and the"
+        " caption lines, the rolling repeats of automatic captions removed, HTML entities unescaped, in paragraphs"
+        " opened by a \x60[MM:SS]\x60 or \x60[H:MM:SS]\x60 stamp about every 30 seconds. Search them with"
+        " \x60rg -n -i '<words>' youtube/\x60; each \x60INDEX.md\x60 lists a channel's videos newest first.",
+        "",
+        "## Scope",
+        "",
+        f"The user's decision of 2026-12-05: raw text only, no decisions or routes; newest first; the videos of"
+        f" the channels Cloud X Berry and AI Engineer uploaded on or after {cy.CUTOFF}, plus the Data Engineering"
+        " videos of Cloud X Berry listed below whatever their date; no livestreams. The contract is"
+        " \x60specs/youtube.md\x60; \x60python3 -I -B ci/check_youtube.py\x60 holds it.",
+        "",
+        "## Refresh",
+        "",
+        "Download each channel's videos with yt-dlp (\x60--skip-download --write-info-json --write-subs"
+        " --write-auto-subs --sub-langs 'en.*,en' --sub-format vtt -o '%(id)s.%(ext)s'\x60), then run, from the"
+        " corpus root, with every download directory:",
+        "",
+        "    python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file of the kept URLs>",
+        "",
+        "then regenerate \x60SHA256SUMS\x60 and run \x60./check\x60. The tool rewrites only files whose bytes change,"
+        " removes the transcripts of videos outside the scope, and keeps a transcript whose captions are not in"
+        " the given directories.",
+        "",
+        cy.KEPT_HEADING,
+        "",
+    ]
+    for vid in kept:
+        info = infos.get(vid)
+        if info:
+            d = info.get("upload_date") or ""
+            lines.append(f"- \x60{vid}\x60 {d[:4]}-{d[4:6]}-{d[6:]} {cy.one_line(info.get('title') or '')}")
+        else:
+            lines.append(f"- \x60{vid}\x60 (no metadata downloaded)")
+    return "\n".join(lines) + "\n"
+
+
+KEEP = ("_type", "id", "title", "channel", "upload_date", "duration", "epoch", "_version", "was_live", "live_status")
+
+
+def slim(info):
+    """Only the fields the build reads; a yt-dlp info.json can hold 10 MB of formats."""
+    out = {k: info[k] for k in KEEP if k in info}
+    for k in ("subtitles", "automatic_captions"):
+        out[k] = {lang: True for lang in (info.get(k) or {}) if lang == "en" or lang.startswith("en-")}
+    return out
+
+
+def load(dirs):
+    """Metadata by id (the fullest) and caption files by id and language (the later dir wins)."""
+    infos, rank, tracks = {}, {}, {}
+    for order, d in enumerate(dirs):
+        for p in sorted(pathlib.Path(d).glob("*.info.json")):
+            try:
+                info = json.loads(p.read_text(encoding="utf-8"))
+            except ValueError:
+                print(f"unreadable {p}")
+                continue
+            if not isinstance(info, dict) or info.get("_type", "video") != "video":
+                continue
+            info = slim(info)
+            vid = info.get("id")
+            if not isinstance(vid, str) or not cy.ID.match(vid):
+                continue
+            r = (info.get("duration") is not None, info.get("epoch") or 0, order)
+            if vid not in rank or r > rank[vid]:
+                infos[vid], rank[vid] = info, r
+        for p in sorted(pathlib.Path(d).glob("*.vtt")):
+            m = re.fullmatch(r"([A-Za-z0-9_-]{11})\.(en(?:-[A-Za-z0-9]+)*)\.vtt", p.name)
+            if m:
+                tracks.setdefault(m.group(1), {})[m.group(2)] = p
+    return infos, tracks
+
+
+def is_live(info):
+    return (info.get("was_live") is True or info.get("live_status") in ("is_live", "was_live", "post_live", "is_upcoming")
+            or cy.LIVESTREAM.search(info.get("title") or "") is not None)
+
+
+def write(root, path, text, stats):
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        stats["unchanged"] += 1
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    stats["written"] += 1
+    print(f"wrote {path.relative_to(root).as_posix()}")
+
+
+def build(dirs, de16_text, root=ROOT):
+    kept = []
+    for line in de16_text.splitlines():
+        m = URL_ID.search(line.strip())
+        if m and m.group(1) not in kept:
+            kept.append(m.group(1))
+    infos, tracks = load(dirs)
+    stats = {"written": 0, "unchanged": 0, "removed": 0}
+    rows = {folder: {} for folder in cy.CHANNELS}
+    for vid in sorted(infos):
+        info = infos[vid]
+        folder = FOLDERS.get(info.get("channel"))
+        raw = str(info.get("upload_date") or "")
+        if folder is None or not re.fullmatch(r"[0-9]{8}", raw):
+            continue
+        date = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
+        title = info.get("title") or vid
+        if is_live(info) or not cy.in_scope(date, vid, title, kept):
+            continue
+        row = {"date": date, "id": vid, "title": title, "length": length(info), "file": None}
+        lang = pick_track(tracks.get(vid, {}))
+        if lang:
+            vtt = tracks[vid][lang].read_text(encoding="utf-8")
+            fm = {"title": title, "channel": cy.CHANNELS[folder], "video_id": vid,
+                  "url": "https://www.youtube.com/watch?v=" + vid, "upload_date": date, "duration": row["length"],
+                  "captions": captions_kind(info, lang, vtt), "track": lang, "fetched": fetched(info), "text": cy.TEXT}
+            row["file"] = f"{date}-{vid}.md"
+            write(root, root / "youtube" / folder / row["file"], render_transcript(fm, paragraphs(caption_lines(vtt))), stats)
+        rows[folder][vid] = row
+    for folder in cy.CHANNELS:
+        d = root / "youtube" / folder
+        for p in sorted(d.glob("*.md")) if d.is_dir() else []:
+            m = cy.NAME.match(p.name)
+            if not m:
+                continue
+            vid = m.group(2)
+            row = rows[folder].get(vid)
+            if row and row["file"] == p.name:
+                continue
+            fm = cy.front_matter(p.read_text(encoding="utf-8"))
+            known_out = vid in infos and row is None
+            if (row and row["file"] is None and fm and fm["video_id"] == vid) or (
+                    not known_out and row is None and fm and cy.fields_valid(fm, folder)
+                    and cy.in_scope(fm["upload_date"], vid, fm["title"], kept)):
+                rows[folder][vid] = {"date": fm["upload_date"], "id": vid, "title": fm["title"],
+                                     "length": fm["duration"], "file": p.name}
+                print(f"kept {p.relative_to(root).as_posix()} (no captions in the given dirs)")
+                continue
+            p.unlink()
+            stats["removed"] += 1
+            print(f"removed {p.relative_to(root).as_posix()}")
+        if rows[folder] or d.is_dir():
+            write(root, d / "INDEX.md", cy.render_index(folder, list(rows[folder].values())), stats)
+    counts = {f: (len(r), sum(1 for x in r.values() if x["file"])) for f, r in rows.items()}
+    write(root, root / "youtube" / "README.md", render_readme(kept, infos, counts), stats)
+    for folder, (n, w) in counts.items():
+        size = sum(p.stat().st_size for p in (root / "youtube" / folder).glob("*.md"))
+        print(f"{folder}: {n} in scope, {w} with English captions, {n - w} without, {size} bytes")
+    print(f"youtube: {stats['written']} written, {stats['unchanged']} unchanged, {stats['removed']} removed")
+    return 0
+
+
+def main(argv):
+    dirs, de16, i = [], None, 0
+    while i < len(argv):
+        if argv[i] == "--de16" and i + 1 < len(argv):
+            de16, i = argv[i + 1], i + 2
+        elif argv[i].startswith("-"):
+            dirs = []
+            break
+        else:
+            dirs.append(argv[i])
+            i += 1
+    if not dirs or de16 is None or not all(pathlib.Path(d).is_dir() for d in dirs):
+        sys.stderr.write("usage: python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>\n")
+        return 2
+    return build(dirs, pathlib.Path(de16).read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

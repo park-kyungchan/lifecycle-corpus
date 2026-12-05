@@ -1,0 +1,37 @@
+---
+title: "STOP Sharing Your Data With AI Until You Know This"
+channel: "Cloud X Berry"
+video_id: "jxTtfaQDuto"
+url: "https://www.youtube.com/watch?v=jxTtfaQDuto"
+upload_date: "2026-08-12"
+duration: "5:57"
+captions: "youtube-automatic"
+track: "en-orig"
+fetched: "2026-12-05 (yt-dlp 2026.11.23)"
+text: "original captions, converted from WebVTT; not edited"
+---
+# STOP Sharing Your Data With AI Until You Know This
+
+[00:00] Before you upload a confidential document to Chat GPT, Claude, Gemini, or any other AI tool, stop and ask one question. Where is my data actually going? Because when you use artificial intelligence, the biggest security risk is often not the model itself. It is how and where that model is being run. To understand this, let's divide AI tools into three categories: local AI, business or API-based AI, and public consumer chatbots. They may use similar models, but the privacy risk can be very different. Let's begin with local AI. A local model runs directly on your own
+
+[00:31] computer or on infrastructure controlled by your organization. Tools such as LM Studio can download and run compatible models locally. Once the required model files are downloaded, core activities such as chatting with the model and analyzing local documents can work without an internet connection. LM Studio states that messages, chat histories, and documents remain on the user's device by default. It may still connect to the internet for activities such as searching for models, downloading them, or checking for software updates, but the actual local conversations are not supposed to be transmitted to LM Studio. This gives
+
+[01:02] local AI an important privacy advantage. Your prompts do not need to be sent to an external AI provider. Your documents can remain inside your own environment. And if you build a document chatbot using local embeddings, a local vector database, and a locally running model, the entire workflow can potentially stay on your machine. But local does not mean magically secure. A local model can still be exposed if your computer has malware, your disk is not encrypted, someone gains access to your account, your local AI server is accidentally exposed to the network, or an unsafe extension sends information somewhere
+
+[01:33] else. You also need to trust the software you install and the model files you download. So, local AI reduces one major risk, sending your data to an external model provider. It does not remove the normal cybersecurity risks that already exist on your computer. The second category is using an AI provider through a business product or an API. An API allows another application to send requests to an AI model. For example, a company may build an internal support assistant that sends questions to a hosted model through an API. This means the data still leaves your system and is
+
+[02:03] processed on someone else's infrastructure. However, business and API services often provide stronger data protections than ordinary consumer accounts. OpenAI currently states that inputs and outputs from its API, ChatGPT Business, and ChatGPT Enterprise are not used for model training by default. Organizations can choose to share certain data, but they are opted out unless they explicitly opt in. That is significantly from simply assuming that every cloud AI service automatically trains on everything you submit. But, not used for training does not mean the
+
+[02:34] provider never processes or retains anything. The provider must process your request to produce an answer. Some information may also be temporarily retained for security, abuse prevention, service operation, or legal requirements depending on the product and agreement. This is why companies should review the exact terms covering retention, regional processing, encryption, access controls, compliance, and deletion. Do not rely only on a sentence that says, "We do not train on your data." Training is only one part of data privacy. The third category is public cloud-based chat interfaces. These are normal websites or
+
+[03:04] applications where you sign in and begin chatting. They are extremely convenient, but you are sending your information to an external service. Different providers handle this data differently. For example, Hugging Chat has stated that conversations are private to the user and are not shared with model authors for research or training. However, conversations can still be stored to provide chat history. And the broader Hugging Face privacy policy explains that the company collects certain account, service, and technical information. The important lesson is that you cannot judge privacy only by whether a model is described as open
+
+[03:35] source. An open model running on somebody else's website is still a cloud service. Your prompt is still leaving your computer. Open source describes access to the model or its components. It does not automatically guarantee that the application hosting it is private. Similarly, a closed source model accessed through a properly configured enterprise service may offer stronger contractual and technical protections than an unknown website hosting an open model. The entire system matters, not only the model. So, what should you never paste into a public AI chatbot? Avoid passwords, private keys, authentication tokens, customer records,
+
+[04:06] medical information, financial data, unreleased source code, confidential contracts, internal strategies, and documents you are not authorized to share. Also, be careful with images, audio, and video. A photograph can reveal faces, identification cards, addresses, computer screens, GPS information, or confidential material in the background. Audio can contain names, private conversations, and personal details. A screenshot of an error may accidentally contain an API key, email address, database connection string, or internal server name. Multimodal AI
+
+[04:37] makes it easier to analyze different types of information, but it also creates more ways to accidentally share sensitive data. Before using an AI tool, follow a simple security checklist. First, classify the information. Is it public, internal, confidential, or highly restricted? Second, identify where the model runs. Is it on your computer, your company's infrastructure, or an external provider's servers? Third, check the provider's current data policy. Is the information used for training? How long is it retained? Who can access it? Can administrators control or delete it? Fourth, remove
+
+[05:09] anything unnecessary. Replace real customer names with placeholders. Remove account numbers. Delete passwords, tokens, and personal identifiers. Give the model only the minimum information required to complete the task. Finally, use tool for the sensitivity of the data. For ordinary public information, a consumer chatbot may be perfectly reasonable. For business information, use an approved business account or API under your organization's policies. For highly confidential data, consider a properly secured local or private deployment. The safest AI system is not automatically the one with the best
+
+[05:40] privacy claim on its home page. It is the one whose complete data flow you understand and control. Know what you are sending. Know where it is going. Know how long it stays there. And never give an AI system information you would not be comfortable exposing if that system or your own device were compromised.

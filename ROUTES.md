@@ -249,3 +249,11 @@ The publishers' own routing documents of the tools this host runs, kept byte for
 Known dead routes (do not retry): `https://developers.hostinger.com/llms.txt` (404) and `https://tailscale.com/kb/llms.txt` (answers with the HTML page `https://tailscale.com/docs`).
 
 Other indexes, with no local copy: Codex https://learn.chatgpt.com/docs/llms.txt; Muse https://dev.meta.ai/llms.txt; Grok Build https://docs.x.ai/llms.txt; Hindsight https://hindsight.vectorize.io/llms.txt and https://hindsight.vectorize.io/api-reference.
+
+## YouTube caption transcripts
+
+Raw caption text of two YouTube channels, Cloud X Berry (`youtube/cloudxberry/`) and AI Engineer (`youtube/aidotengineer/`): one file a video, `<YYYY-MM-DD>-<video id>.md`, holding the English captions as YouTube serves them (mostly automatic speech recognition), converted from WebVTT and never edited, in paragraphs opened by a `[MM:SS]` stamp about every 30 seconds. Class `transcript`, for personal study: what was said in a video, never a decision, a route or evidence of documentation; no row of this table routes into them. Scope (`youtube/README.md`, contract `specs/youtube.md`): videos uploaded on or after 2026-06-05, plus 16 Data Engineering videos of Cloud X Berry kept whatever their date; no livestreams.
+
+- Find a video: `youtube/<channel>/INDEX.md` lists each video in scope, newest first, with its date, title, length and file, or `no English captions`.
+- Find words: `rg -n -i '<words>' /root/workspace/external/reference-docs/youtube/` (add `-g '!INDEX.md'` to search the text only); cite the file and the stamp of the paragraph.
+- Rebuilt only by `python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>`.

@@ -34,7 +34,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\n", encoding="utf-8")
         (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n", encoding="utf-8")
         (self.root / "ci").mkdir()
-        for name in ("check_palantir.py", "check_anthropic.py", "check_official.py"):
+        for name in ("check_palantir.py", "check_anthropic.py", "check_official.py", "check_youtube.py"):
             shutil.copy2(ROOT / "ci" / name, self.root / "ci" / name)
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
@@ -48,6 +48,7 @@ class CheckTest(unittest.TestCase):
         self.assertIn("palantir: no root", out)
         self.assertIn("anthropic: no root", out)
         self.assertIn("official: no root", out)
+        self.assertIn("youtube: no root", out)
 
     def test_wrong_checksum(self):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\nfour\n", encoding="utf-8")
@@ -147,6 +148,20 @@ class CheckTest(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("file_missing@official/x/llms.txt", out)
         self.assertLess(out.index("palantir: no root"), out.index("official: 1 files, 1 errors"))
+        self.assertNotIn("test ran", out)
+
+    def test_order_official_youtube_tests(self):
+        (self.root / "youtube").mkdir()
+        (self.root / "youtube" / "README.md").write_text("# youtube/\n", encoding="utf-8")
+        (self.root / "youtube" / "notes.txt").write_text("x\n", encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("file_unexpected@youtube/notes.txt", out)
+        self.assertLess(out.index("official: no root"), out.index("youtube: 2 files, 1 errors"))
         self.assertNotIn("test ran", out)
 
     def test_failing_test(self):
