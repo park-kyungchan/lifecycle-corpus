@@ -14,7 +14,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | `blog` | 4 | 283 |
 | `community` | 1382 | 1382 |
 | `site` | 149 | 157 |
-| `talk-video` | 42 | 142 |
+| `talk-video` | 46 | 142 |
 | `whitepaper` | 43 | 49 |
 
 ## Documentation
@@ -6883,7 +6883,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | — | security-advisories/log4j-vulnerability (Cloudflare challenge on 2026-12-05; not bypassed) | not copied | https://www.palantir.com/security-advisories/log4j-vulnerability/ |
 | — | sovereign (redirects to /404 on 2026-12-05) | not copied | https://www.palantir.com/sovereign/ |
 
-### talk-video (42/142 copied)
+### talk-video (46/142 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
@@ -6898,7 +6898,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | — | The Operating System for Aviation Safety \| FAA at AIPCon 11 | not copied | https://www.youtube.com/watch?v=1Zv4yxCUcsM |
 | — | Overcoming Challenges Amidst COVID-19 Supply Chain Disruptions \| TrinityRail at AIPCon 5 | not copied | https://www.youtube.com/watch?v=2CHsZe-1Hzk |
 | — | Code in Production: Process Orchestration x Eaton \| DevCon 4 | not copied | https://www.youtube.com/watch?v=2kXn-cUnuSQ |
-| — | Code in Production: AI FDE x Lear & Trinity Industries \| DevCon 4 | not copied | https://www.youtube.com/watch?v=3-fIzVDnpvw |
+| — | Code in Production: AI FDE x Lear & Trinity Industries \| DevCon 4 | palantir/talks/devcon4/devcon4-02-3-fIzVDnpvw.md | https://www.youtube.com/watch?v=3-fIzVDnpvw |
 | — | AIPCon 9 March 2026 \| Livestream | not copied | https://www.youtube.com/watch?v=3O8isI3GJXU |
 | — | Accelerating American Shipbuilding with ShipOS \| U.S. Navy at AIPCon 9 | not copied | https://www.youtube.com/watch?v=3UMNo9py7lc |
 | — | Unleashing Digital Potential with Next-Generation Telecom \| Lumen at AIPCon 8 | not copied | https://www.youtube.com/watch?v=3c4ekdck0kg |
@@ -6945,16 +6945,16 @@ Hierarchical catalog of documentation pages and other official publications.
 | — | Deploying 160 Years of Tradecraft to Every Project \| McCarthy Building Companies at AIPCon 10 | not copied | https://www.youtube.com/watch?v=P9gQP88eQ-k |
 | — | Palantir Sovereign AI For NVIDIA’s Supply Chain \| AIPCon 11 | not copied | https://www.youtube.com/watch?v=PeaDoeI4n-8 |
 | — | Feature Release: Code Execution for AIP Agents | palantir/talks/devcon6/devcon6-14-QILBZl9XUmc.md | https://www.youtube.com/watch?v=QILBZl9XUmc |
-| — | Product Launch: AIP Agents and Ontology-MCP \| DevCon 4 | not copied | https://www.youtube.com/watch?v=QMKRMEuCoaU |
+| — | Product Launch: AIP Agents and Ontology-MCP \| DevCon 4 | palantir/talks/devcon4/devcon4-06-QMKRMEuCoaU.md | https://www.youtube.com/watch?v=QMKRMEuCoaU |
 | — | Connecting Chemistry, Operations and Commercial \| Hexion at AIPCon 11 | not copied | https://www.youtube.com/watch?v=Qi9PsPw8OXM |
 | — | Feature Release: SQL Studio, Incremental Job Debugging & Time Travel in the Data Plane | palantir/talks/devcon6/devcon6-13-R-JBTgydLy0.md | https://www.youtube.com/watch?v=R-JBTgydLy0 |
 | — | Enhancing Naval Reconnaissance \| Saildrone at AIPCon 6 | not copied | https://www.youtube.com/watch?v=R1_nBKY8ySo |
 | — | Code Repositories \| How to Write Incremental Data Transforms in Palantir Foundry | not copied | https://www.youtube.com/watch?v=R8LVvy4v7Es |
 | — | Revolutionizing Customer Experience with Fleet OS \| Hertz at AIPCon 7 | not copied | https://www.youtube.com/watch?v=RRmIxjErmCI |
 | — | Code in Production: Lennar x MCP \| DevCon 3 | not copied | https://www.youtube.com/watch?v=RY_LuXA8q4A |
-| — | Product Launch: AI FDE \| DevCon 3 | not copied | https://www.youtube.com/watch?v=SDqkGVuL1b8 |
+| — | Product Launch: AI FDE \| DevCon 3 | palantir/talks/devcon3/devcon3-02-SDqkGVuL1b8.md | https://www.youtube.com/watch?v=SDqkGVuL1b8 |
 | — | Product Launch: Rapid Software Development with OSDK 2.0 | not copied | https://www.youtube.com/watch?v=SRkjOxZhXQE |
-| — | Product Launch: Ontology-Driven Agents \| DevCon 2 | not copied | https://www.youtube.com/watch?v=TySnDdKz-DY |
+| — | Product Launch: Ontology-Driven Agents \| DevCon 2 | palantir/talks/devcon2/devcon2-02-TySnDdKz-DY.md | https://www.youtube.com/watch?v=TySnDdKz-DY |
 | — | Feature Release: Global Branching & Bulk Model Migration in Workflow Lineage | palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md | https://www.youtube.com/watch?v=U_KHJ5x5-8M |
 | — | Product Launch: Eval-Driven Automation in AIP \| DevCon 2 | not copied | https://www.youtube.com/watch?v=V8z6G-X486I |
 | — | Transforming Patient Journey \| Nebraska Medicine at AIPCon 7 | not copied | https://www.youtube.com/watch?v=VM2XylCVYXI |
