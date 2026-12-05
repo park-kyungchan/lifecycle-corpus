@@ -36,6 +36,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "ci").mkdir()
         shutil.copy2(ROOT / "ci" / "check_palantir.py", self.root / "ci" / "check_palantir.py")
         shutil.copy2(ROOT / "ci" / "check_official.py", self.root / "ci" / "check_official.py")
+        shutil.copy2(ROOT / "ci" / "check_youtube.py", self.root / "ci" / "check_youtube.py")
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
             encoding="utf-8")
@@ -47,6 +48,7 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(out.strip().splitlines()[-1], "check: ok")
         self.assertIn("palantir: no root", out)
         self.assertIn("official: no root", out)
+        self.assertIn("youtube: no root", out)
 
     def test_wrong_checksum(self):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\nfour\n", encoding="utf-8")
@@ -117,6 +119,20 @@ class CheckTest(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("file_missing@official/x/llms.txt", out)
         self.assertLess(out.index("palantir: no root"), out.index("official: 1 files, 1 errors"))
+        self.assertNotIn("test ran", out)
+
+    def test_order_official_youtube_tests(self):
+        (self.root / "youtube").mkdir()
+        (self.root / "youtube" / "README.md").write_text("# youtube/\n", encoding="utf-8")
+        (self.root / "youtube" / "notes.txt").write_text("x\n", encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("file_unexpected@youtube/notes.txt", out)
+        self.assertLess(out.index("official: no root"), out.index("youtube: 2 files, 1 errors"))
         self.assertNotIn("test ran", out)
 
     def test_failing_test(self):
