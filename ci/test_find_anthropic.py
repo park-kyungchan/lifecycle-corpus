@@ -61,6 +61,13 @@ class FindAnthropic(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(out, "no hits for provenance notes; searched 4 files\n")
 
+    def test_the_checklist_holds_only_the_qualifiers_without_records(self):
+        _, out = self.hits("--root", "anthropic", "batch", "price")
+        tail = out[out.index("answer checklist:"):].splitlines()
+        self.assertEqual(tail[0], "answer checklist: the answer form of anthropic/START.md, from what this output showed:")
+        self.assertEqual(len(tail), 2)
+        self.assertTrue(tail[1].startswith("  - re-read each cited range: copy every qualifier"))
+
     def test_the_default_root_is_palantir(self):
         code, out, _ = self.run_find("crate")
         self.assertEqual((code, out), (1, "no hits for crate; searched 0 files\n"))

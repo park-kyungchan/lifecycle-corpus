@@ -78,7 +78,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 - undated · xAI x TWG for Model Tuning Infrastructure | DevCon 2 · palantir/talks/devcon2/devcon2-04-VUH9BkAFRkw.md · https://www.youtube.com/watch?v=VUH9BkAFRkw
 - undated · Hype Reel | DevCon 5 · palantir/talks/devcon5/devcon5-01-V_K0XM3_X94.md · https://www.youtube.com/watch?v=V_K0XM3_X94
 - undated · NVIDIA at Palantir Sovereignty Bootcamp | July 2026 · palantir/talks/sovereignty-bootcamp/sovereignty-bootcamp-01-VmU8cfmm7OQ.md · https://www.youtube.com/watch?v=VmU8cfmm7OQ
-- undated · Palantir CEO Alex Karp Discusses S&P 500 Inclusion and AIPCon on CNBC · not copied · https://www.youtube.com/watch?v=W5_rSPG3A84
+- undated · Palantir CEO Alex Karp Discusses S&P 500 Inclusion and AIPCon on CNBC · palantir/talks/site-global/site-global-03-W5_rSPG3A84.md · https://www.youtube.com/watch?v=W5_rSPG3A84
 - undated · Code in Prod: AIP Evolve x Tampa General Hospital for Optimized Care | DevCon 6 · palantir/talks/devcon6/devcon6-06-WLleqr4GEAw.md · https://www.youtube.com/watch?v=WLleqr4GEAw
 - undated · Startup Fellowship 002: Elmeeda | DevCon 6 · palantir/talks/devcon6/devcon6-25-WmHu-sO42fk.md · https://www.youtube.com/watch?v=WmHu-sO42fk
 - undated · Lennar: Scaling from Pilot to Production with Foundry · palantir/talks/devcon-archive/devcon-archive-06-XX2hGUP9gds.md · https://www.youtube.com/watch?v=XX2hGUP9gds

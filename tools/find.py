@@ -2,7 +2,9 @@
 
   python3 -I -B tools/find.py <words...> [--max N] [--root NAME]
 
---root names the root searched: palantir (the default) or anthropic (specs/anthropic.md R16).
+--root names the root searched: palantir (the default) or anthropic (specs/anthropic.md R17). The
+checklist of anthropic/ is built the same way from its records; its hits are all writing, so it gives
+no classes line.
 
 Each argument is a word; an argument that holds white space (quoted in the shell) is a phrase, its
 words in order with only white space between them. A word or phrase matches case-insensitively where
@@ -40,7 +42,11 @@ the registries next to the hit (specs/palantir.md R54):
                            hit's heading path or matching line
 
 Before the hits, a "registry:" block names once the conflicts whose text holds every word and the
-aliases one of whose names holds them (or is in the words). Exit 0 with hits; 1 without ("no hits for
+aliases one of whose names holds them (or is in the words). After them, an "answer checklist:" of at
+most CHECKLIST_LINES lines, built only from what the output showed, says what the answer must hold (the
+answer form of palantir/START.md): a line a conflict named (both values, the current one, both
+passages, the other out of date), the newest announced date, the classes of the hits when they are not
+documentation alone, both names of an alias, and always the qualifiers line. Exit 0 with hits; 1 without ("no hits for
 <words>; searched <n> files"); 2 on a usage error. Builds no index; Python 3, standard library only.
 """
 import datetime
@@ -62,6 +68,12 @@ LINE_SHOWN = 300
 NOTES = 4
 CONFLICTS_A_HIT = 2
 REGISTRY_EACH = 3
+CHECKLIST_LINES = 12
+CHECKLIST_SHOWN = 400
+DOC_LABELS = ("documentation", "announcement", "release note")
+LABELS = DOC_LABELS + ("writing", "community", "talk transcript")
+QUALIFIERS = ("re-read each cited range: copy every qualifier (scope, exception, limit type, 'only', 'except',"
+              " 'not') into the answer")
 TEXT_SHOWN = 160
 MAPS_SHOWN = 3
 PUBLISHED = re.compile(r"Date published:[\s*_]*([0-9]{4}-[0-9]{2}-[0-9]{2})")
@@ -545,13 +557,18 @@ def entry_text(e, j=None):
     return f"{e['rel']}:{a + 1}-{b + 1}"
 
 
-def change_notes(h, changes, pages):
+def change_notes(h, changes, pages, facts=None):
     """published: for a hit inside a changes copy; announced: the newest and the oldest entry that
-    link to a documentation hit's page (in full at the first hit of the page, then "as above")."""
+    link to a documentation hit's page (in full at the first hit of the page, then "as above").
+    facts, when given, gets ("published", entry, date) and ("announced", page, newest entry, its date,
+    oldest entry, its date) for the answer checklist."""
+    facts = [] if facts is None else facts
     if h["cls"] != "documentation":
         return []
     if is_change_copy(h["rel"]):
         e = changes.entry_of(h["rel"], h["i"])
+        if e:
+            facts.append(("published", entry_text(e), e["date"]))
         return [f"published: {e['date']} (entry {entry_text(e)}: {short(e['head'], 120)})"] if e else []
     ents = changes.linking(h["rel"], h.get("source"))
     if not ents:
@@ -564,6 +581,7 @@ def change_notes(h, changes, pages):
     pages.add(h["rel"])
     (new, jn) = next(ej for ej in ents if ej[0]["date"] == ents[-1][0]["date"])
     (old, jo) = ents[0]
+    facts.append(("announced", h["rel"], entry_text(new, jn), new["date"], entry_text(old, jo), old["date"]))
     if new is old:
         out = [f"announced: {entry_text(new, jn)} ({new['date']}) {short(new['head'], 120)}"]
     else:
@@ -605,9 +623,10 @@ def conflict_text(c):
     return " ".join([c["fact"], c["current"]] + [str(v.get("value", "")) for v in c["values"]])
 
 
-def conflict_notes(h, confs, shown, regs, room):
+def conflict_notes(h, confs, shown, regs, room, facts=None):
     """The conflicts with a value on the hit's lines, then (but in a changes copy) on its file, those
-    whose text holds more of the words first."""
+    whose text holds more of the words first; facts, when given, gets ("conflict", id) of each."""
+    facts = [] if facts is None else facts
     rel, a, b = h["rel"], h["a"] + 1, h["b"] + 1
     near = [c for c in confs if any(overlaps(v, rel, a, b) for v in c["values"])]
     far = [] if is_change_copy(rel) else [c for c in confs if c not in near
@@ -617,6 +636,7 @@ def conflict_notes(h, confs, shown, regs, room):
     for c in (near + far)[:room]:
         out.append(conflict_short(c, rel, a, b) if c["id"] in shown else conflict_full(c, rel, a, b))
         shown.add(c["id"])
+        facts.append(("conflict", c["id"]))
     left = len(near + far) - len(out)
     if out and left > 0:
         out[-1] += f" (+{left} more conflict{'s' if left > 1 else ''} on this page: {P}START.md, Known conflicts)"
@@ -665,9 +685,10 @@ class Aliases:
         shown.add(new)
         return f"{new} (formerly {self.olds(rs)}; {self.passages(rs, k)})"
 
-    def notes(self, h, shown):
+    def notes(self, h, shown, facts=None):
         """The new names one of whose names is in the heading path or the matching line (a name inside
-        a longer name found there left out)."""
+        a longer name found there left out); facts, when given, gets ("alias", new) of each shown."""
+        facts = [] if facts is None else facts
         text = h["path"] + "\n" + h["line"]
         spans = [(m.start(), m.end(), new) for pat, new in self.pats for m in pat.finditer(text)]
         keep = sorted({new for a, b, new in spans
@@ -676,6 +697,7 @@ class Aliases:
         if not keep:
             return []
         more = f" · +{len(keep) - 2} more: {P}maps/aliases.md" if len(keep) > 2 else ""
+        facts.extend(("alias", n) for n in keep[:2])
         return ["also known as: " + " · ".join(self.item(n, shown) for n in keep[:2]) + more]
 
 
@@ -683,11 +705,12 @@ def registry(terms, regs, confs, al):
     """The registry block: conflicts whose fact, current value or values hold every word; alias pairs
     one of whose names holds every word, or is a phrase of the words."""
     query = " " + " ".join(w for t in terms for w in t) + " "
-    lines, shown, shown_names = [], set(), set()
+    lines, shown, shown_names, facts = [], set(), set(), []
     cs = [c for c in confs if all(r.search(conflict_text(c)) for r in regs)]
     for c in cs[:REGISTRY_EACH]:
         lines.append(conflict_full(c))
         shown.add(c["id"])
+        facts.append(("conflict", c["id"]))
     names = []
     for new, rs in al.groups:
         if any(all(r.search(name) for r in regs)
@@ -697,23 +720,95 @@ def registry(terms, regs, confs, al):
     pairs = names
     for new in names[:REGISTRY_EACH]:
         lines.append("alias: " + al.item(new, shown_names, 2))
+        facts.append(("alias", new))
     left = max(0, len(cs) - REGISTRY_EACH) + max(0, len(pairs) - REGISTRY_EACH)
     if left:
         lines.append(f"+{left} more: {P}START.md (Known conflicts) and {P}maps/aliases.md")
     if not lines:
-        return "", shown, shown_names
+        return "", shown, shown_names, facts
     return (f"registry: what {P}index/ records on these words (never cite it; cite the passages it"
-            " names):\n" + "".join(f"  {x}\n" for x in lines)), shown, shown_names
+            " names):\n" + "".join(f"  {x}\n" for x in lines)), shown, shown_names, facts
 
 
 def notes_of(h, confs, changes, al, seen, regs):
     """At most NOTES lines: conflicts, then changes, then aliases; seen holds what is already in full
     above (conflict ids, pages, new names) and is updated."""
-    chg = change_notes(h, changes, seen["pages"])
-    ali = al.notes(h, seen["names"])
+    chg_facts, ali_facts, conf_facts = [], [], []
+    chg = change_notes(h, changes, seen["pages"], chg_facts)
+    ali = al.notes(h, seen["names"], ali_facts)
     room = max(1, min(CONFLICTS_A_HIT, NOTES - len(chg) - len(ali)))
-    conf = conflict_notes(h, confs, seen["conflicts"], regs, room)
-    return (conf + chg + ali)[:NOTES]
+    conf = conflict_notes(h, confs, seen["conflicts"], regs, room, conf_facts)
+    notes = (conf + chg + ali)[:NOTES]
+    kept = len(notes) - len(conf)
+    # the facts of the notes printed (an alias note cut by the bound of NOTES is left out)
+    seen["facts"].extend(conf_facts + chg_facts + (ali_facts if kept > len(chg) else []))
+    return notes
+
+
+# ---- the answer checklist: what the answer must say, from what this output showed --------------------
+
+def label(h):
+    """The class of a hit as the answer names it: an announcement and a release note apart."""
+    if h["cls"] == "documentation" and is_change_copy(h["rel"]):
+        return "announcement" if "/announcements/" in h["rel"] else "release note"
+    return h["cls"]
+
+
+def unique(items):
+    out = []
+    for x in items:
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def checklist(facts, shown_hits, confs, al):
+    """The "answer checklist:" footer, at most CHECKLIST_LINES lines, from the facts of the registry
+    block and of the notes printed and from the classes of the hits printed."""
+    by_id = {c["id"]: c for c in confs}
+    groups = dict(al.groups)
+    tail = []
+    ann = [f for f in facts if f[0] == "announced"]
+    pub = [f for f in facts if f[0] == "published"]
+    keep = "; if an older announcement or page says beta/preview/unsupported, name it as out of date"
+    if ann:
+        _, page, new, new_date, old, old_date = ann[0]
+        oldest = f"; oldest {old} ({old_date})" if old != new else ""
+        more = (f"; +{len(ann) - 1} more page{'s' if len(ann) > 2 else ''} with announced: notes above"
+                if len(ann) > 1 else "")
+        tail.append(f"give the date it became GA/available: {new} ({new_date}), newest announced for {page}"
+                    f"{oldest}{keep}{more}")
+    elif pub:
+        _, entry, date = pub[0]
+        tail.append(f"give the date it became GA/available: {entry} ({date}, published){keep}")
+    labels = [x for x in LABELS if any(label(h) == x for h in shown_hits)]
+    docs = [x for x in labels if x in DOC_LABELS]
+    if docs and len(docs) < len(labels):
+        tail.append(f"classes here: {', '.join(labels)}: say which class each claim comes from; for a"
+                    f" talk/writing/community-only claim also state what the docs say on it")
+    elif labels and not docs:
+        tail.append(f"classes here: {', '.join(labels)} only, no documentation hit: say which class each"
+                    f" claim comes from; search again with other or fewer words for what the docs say on it,"
+                    f" and state it (or that the docs are silent)")
+    names = [n for n in unique(f[1] for f in facts if f[0] == "alias") if n in groups]
+    if names:
+        more = f" · +{len(names) - 2} more above" if len(names) > 2 else ""
+        tail.append("give both names: " + " · ".join(f"{n} (formerly {al.olds(groups[n])})" for n in names[:2])
+                    + more)
+    tail.append(QUALIFIERS)
+    ids = [i for i in unique(f[1] for f in facts if f[0] == "conflict") if i in by_id]
+    room = CHECKLIST_LINES - 1 - len(tail)
+    lines = []
+    for i in ids[:room]:
+        dates = sorted({v.get("date") or "undated" for v in by_id[i]["values"]},
+                       key=lambda d: (d == "undated", d))
+        lines.append(f"conflict {i}: name both values, which is current ({short(by_id[i]['current'], 100)}),"
+                     f" and cite both passages; call the other one out of date (passage dates: {', '.join(dates)})")
+    if len(ids) > room:
+        lines[-1] += f" (+{len(ids) - room} more conflicts above: the same for each)"
+    body = [clip(x, "") if len(x) > CHECKLIST_SHOWN else x for x in lines + tail]
+    return (f"answer checklist: the answer form of {P}START.md, from what this output showed:\n"
+            + "".join(f"  - {x}\n" for x in body))
 
 
 def find(root, terms, cap):
@@ -742,21 +837,24 @@ def find(root, terms, cap):
             f" its file's lines, and use the indented notes\n")
     confs, al = conflict_records(root), Aliases(alias_recs)
     changes = Changes(root, manifest)
-    reg, ids, names = registry(terms, regs, confs, al)
-    seen = {"conflicts": ids, "pages": set(), "names": names}
-    out, size, n = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0
+    reg, ids, names, facts = registry(terms, regs, confs, al)
+    seen = {"conflicts": ids, "pages": set(), "names": names, "facts": facts}
+    out, size, n, shown_hits = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0, []
     for h in picked[:cap]:
-        before = {k: set(v) for k, v in seen.items()}
+        before = {k: list(v) if isinstance(v, list) else set(v) for k, v in seen.items()}
         b = block(h, notes_of(h, confs, changes, al, seen, regs))
         tail = f"... {len(hits) - n - 1} more hits not shown: add a word, or quote a phrase\n"
-        if size + len(b.encode("utf-8")) + len(tail.encode("utf-8")) > LIMIT:
+        foot = checklist(seen["facts"], shown_hits + [h], confs, al)
+        if size + sum(len(x.encode("utf-8")) for x in (b, tail, foot)) > LIMIT:
             seen = before
             break
         out.append(b)
+        shown_hits.append(h)
         size += len(b.encode("utf-8"))
         n += 1
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
+    out.append(checklist(seen["facts"], shown_hits, confs, al))
     return 0, "".join(out)
 
 

@@ -18,32 +18,35 @@ This corpus holds local copies of what Palantir published: its documentation, it
 
 ## How to answer
 
+Write every answer in this form: the five parts, numbered, in this order; a part with nothing in it says "none found". First go through the `answer checklist:` that ends the output of tools/find.py, line by line.
+
+1. Answer: the current value, with the date it became current (GA, available, renamed, deprecated) when find.py gave one (`announced:`, `published:`).
+2. Out of date: each older or conflicting statement (an older page, announcement, release note, talk, writing or community post): what it says, `path:a-b`, its date, and why it is superseded.
+3. Qualifiers: the scope, the exceptions and the kind of limit of each passage cited, and the second half of a two-part answer, worded as the passage words them ("only", "except", "not", "applies to").
+4. Sources: the class of each claim (documentation, announcement, release note, talk, writing, community); for a claim only a talk or a writing makes, also what the documentation says on it, or that it says nothing.
+5. Not in the corpus: what was searched for (the words given to find.py) and not found; say "not in the corpus" only after the maps and the search below found nothing.
+
 - Run tools/find.py first. For every hit you use, read its indented notes and act on them:
-  - `announced:` dates the changes to the page: give that date (announcement, GA, deprecation) for
-    any feature that changed. When the oldest announced entry says what the page no longer says (a
-    stage, a limit, a name), name that older statement and say it is out of date.
-  - `conflict`: the passages disagree: cite both, and say which is current and why (its `Current:`
-    and `Why:`). `published:` dates an announcement or release note; `also known as:` gives earlier names.
-  - `<n> lines` is the length of the file: never cite a line past it.
-- Name the class of each source: docs copy (palantir/docs/), talk transcript (the `## Transcript`
-  section of a file under palantir/talks/<event>/), publisher writing (blog, site or whitepaper under
-  palantir/writing/), community thread (palantir/writing/community/). Prefer docs copies for what the
-  product does, and talks for what Palantir said or plans. When a talk or a writing says more than
-  the docs, say which class says it.
-- Give the date of any change (the `Date published` of an announcement or the date of a release
-  note, both in the changes maps) and say which older passage it supersedes; cite both.
-- A docs copy shows its page as of its copy date. A statement older than a dated change is out of
-  date: say so, and say what replaced it.
-- When two passages disagree, cite both and say which is current and why (the later dated one; a
-  docs copy over a talk or a writing for what the product does).
-- A fact under "Known conflicts" below has passages that disagree: cite the current one and name
-  the other. A name under "Also known as" had earlier names: search for those too.
-- Say "not in the corpus" only after the maps and the search below found nothing.
-- Never cite palantir/index/, palantir/maps/, palantir/raw/, this file or another index, a talk's
-  synthesized sections (its front matter's `synthesized`: TL;DR, Outline, Key facts, Corrections
-  log; nor its `summary`), or a copy that a docs map marks "same body as" another: cite that one.
-- A talk was transcribed from its video: a name or a number can be misheard. Where a talk and a docs
-  copy differ, the copy says what is documented.
+  - `announced:` dates the changes to the page: give that date (announcement, GA, deprecation). When the oldest
+    announced entry says what the page no longer says (a stage, a limit, a name), name that older statement and
+    say it is out of date. `published:` dates an announcement or a release note.
+  - `conflict`: the passages disagree: cite both, and say which is current and why (its `Current:` and `Why:`).
+    `also known as:` gives the earlier names: give both. `<n> lines` is the length of the file: never cite a
+    line past it.
+- Name the class of each source: docs copy (palantir/docs/; an announcement or a release note under its
+  announcements/ or release-notes/), talk transcript (the `## Transcript` section of a file under
+  palantir/talks/<event>/), publisher writing (blog, site or whitepaper under palantir/writing/), community thread
+  (palantir/writing/community/). Prefer docs copies for what the product does, and talks for what Palantir said
+  or plans. When a talk or a writing says more than the docs, say which class says it.
+- Give the date of any change and say which older passage it supersedes; cite both. A docs copy shows its page
+  as of its copy date; a statement older than a dated change is out of date: say so. When two passages disagree,
+  cite both and say which is current and why (the later dated one; a docs copy over a talk or a writing for what
+  the product does). Each fact under "Known conflicts" below is such a pair.
+- Never cite palantir/index/, palantir/maps/, palantir/raw/, this file or another index, a talk's synthesized
+  sections (its front matter's `synthesized`: TL;DR, Outline, Key facts, Corrections log; nor its `summary`),
+  or a copy that a docs map marks "same body as" another: cite that one.
+- A talk was transcribed from its video: a name or a number can be misheard. Where a talk and a docs copy
+  differ, the copy says what is documented.
 
 ## Search
 
@@ -55,7 +58,7 @@ python3 -I -B tools/find.py "Search Around" limit
 ```
 
 Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names of a rename find each other. Each hit gives path:a-b (its section), the line count of its file, class, copy or talk date and heading path, then its notes (conflict, announced, published, also known as).
-A registry block first names the conflicts and aliases the words match. Read the range of a hit, then cite it. Exit 1 means no hits; try an earlier name or fewer words before calling a fact absent.
+A registry block first names the conflicts and aliases the words match, and an `answer checklist:` ends the output: meet each of its lines in the answer form above. Read the range of a hit, then cite it. Exit 1 means no hits; try an earlier name or fewer words before calling a fact absent.
 
 ## Cells
 
@@ -133,7 +136,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 4089; publisher writings: 475; community threads: 1382; talk transcripts: 134, of 19 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-05.
+Docs copies: 4089; publisher writings: 475; community threads: 1382; talk transcripts: 135, of 19 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-05.
 
 ## Silent decisions
 

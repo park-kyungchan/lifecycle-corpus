@@ -72,9 +72,10 @@ Start at palantir/START.md. First every month of changes: the announcements and 
 
 No route of role said yet.
 
-### site-global (2 sessions)
+### site-global (3 sessions)
 
 - palantir/talks/site-global/site-global-01-1D9vR07vTVI.md · Dynamic 5G Connectivity | DISH + Palantir · keynote · 13:34
+- palantir/talks/site-global/site-global-03-W5_rSPG3A84.md · Palantir CEO Alex Karp Discusses S&P 500 Inclusion and AIPCon on CNBC · interview · 10:19
 - palantir/talks/site-global/site-global-04-YQpLq_59rCs.md · Palantir CEO Alex Karp Discusses The Technological Republic · hype-reel · 02:54
 
 No route of role said yet.
