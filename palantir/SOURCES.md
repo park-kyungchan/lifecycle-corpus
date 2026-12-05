@@ -9,8 +9,8 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 3298 | 3362 |
-| `docs/gotham` | 1 | 9 |
+| `docs/foundry` | 3358 | 3362 |
+| `docs/gotham` | 9 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
 | `site` | 46 | 47 |
@@ -4512,85 +4512,85 @@ Hierarchical catalog of documentation pages and other official publications.
 | App pairing | palantir/docs/foundry/workshop/widgets-app-pairing.md | https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/ |
 | Overview | palantir/docs/foundry/workshop/workshop-cross-app-interactivity.md | https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/ |
 
-#### foundry/workshop-widgets (0/60 copied)
+#### foundry/workshop-widgets (60/60 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Action Log Timeline | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/action-log-timeline/ |
-| AIP Analyst | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/aip-analyst/ |
-| AIP Chatbot | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/aip-chatbot/ |
-| AIP Generated Content | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/aip-generated-content/ |
-| Audio and Transcription Display | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/audio-display/ |
-| Audio Recorder | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/audio-recorder/ |
-| Button Group | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/button-group/ |
-| Comments | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/comments/ |
-| Current Location Manager | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/current-location/ |
-| Custom widget | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/custom-widget/ |
-| Data Freshness | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/data-freshness/ |
-| Date and Time Picker | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/date-time-picker/ |
-| Edits History | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/edits-history/ |
-| Embedded Module | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/embedded-module/ |
-| Exploration Filter Pills | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/exploration-filter-pills/ |
-| Exploration Search Bar | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/exploration-search-bar/ |
-| Filter List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/filter-list/ |
-| Free-form Analysis | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/free-form-analysis/ |
-| Gantt Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/gantt-chart/ |
-| Iframe | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/iframe/ |
-| Image Annotation | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/image-annotation/ |
-| Inline Action Form | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/inline-action-form/ |
-| Linked Compass Resources | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/linked-compass-resources/ |
-| Links | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/links/ |
-| Map [Legacy] | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/map-legacy/ |
-| Map | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/map/ |
-| Markdown | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/markdown/ |
-| Media Preview | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/media-preview/ |
-| Media Uploader | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/media-uploader/ |
-| Metric Card | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/metric-card/ |
-| Mobile Navigation Bar | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/mobile-navbar/ |
-| Numeric Input | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/numeric-input/ |
-| Object Dropdown | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-dropdown/ |
-| Object List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-list/ |
-| Object Set Title | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-set-title/ |
-| Object Table | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-table/ |
-| Object View | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-view/ |
-| Observability Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/observability-chart/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/overview/ |
-| PDF Viewer | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/pdf-viewer/ |
-| Pie Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/pie-chart/ |
-| Pivot Table | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/pivot-table/ |
-| Prominent Terms [Beta] | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/prominent-terms/ |
-| Property List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/property-list/ |
-| QR Code Reader | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/qr-reader/ |
-| Resource List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/resource-list/ |
-| Scenario Manager | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-manager/ |
-| Scenario Selector | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-selector/ |
-| Scenario Summary | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-summary/ |
-| Spreadsheet Display | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/spreadsheet-display/ |
-| Stepper | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/stepper/ |
-| String Selector | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/string-selector/ |
-| Tabs | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/tabs/ |
-| Text Input | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/text-input/ |
-| Time Series Analysis | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/time-series-analysis/ |
-| Timeline | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/timeline/ |
-| User Select | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/user-select/ |
-| Vega Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/vega-chart/ |
-| Video Display | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/video-display/ |
-| XY Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/xy-chart/ |
+| Action Log Timeline | palantir/docs/foundry/workshop-widgets/action-log-timeline.md | https://www.palantir.com/docs/foundry/workshop-widgets/action-log-timeline/ |
+| AIP Analyst | palantir/docs/foundry/workshop-widgets/aip-analyst.md | https://www.palantir.com/docs/foundry/workshop-widgets/aip-analyst/ |
+| AIP Chatbot | palantir/docs/foundry/workshop-widgets/aip-chatbot.md | https://www.palantir.com/docs/foundry/workshop-widgets/aip-chatbot/ |
+| AIP Generated Content | palantir/docs/foundry/workshop-widgets/aip-generated-content.md | https://www.palantir.com/docs/foundry/workshop-widgets/aip-generated-content/ |
+| Audio and Transcription Display | palantir/docs/foundry/workshop-widgets/audio-display.md | https://www.palantir.com/docs/foundry/workshop-widgets/audio-display/ |
+| Audio Recorder | palantir/docs/foundry/workshop-widgets/audio-recorder.md | https://www.palantir.com/docs/foundry/workshop-widgets/audio-recorder/ |
+| Button Group | palantir/docs/foundry/workshop-widgets/button-group.md | https://www.palantir.com/docs/foundry/workshop-widgets/button-group/ |
+| Comments | palantir/docs/foundry/workshop-widgets/comments.md | https://www.palantir.com/docs/foundry/workshop-widgets/comments/ |
+| Current Location Manager | palantir/docs/foundry/workshop-widgets/current-location.md | https://www.palantir.com/docs/foundry/workshop-widgets/current-location/ |
+| Custom widget | palantir/docs/foundry/workshop-widgets/custom-widget.md | https://www.palantir.com/docs/foundry/workshop-widgets/custom-widget/ |
+| Data Freshness | palantir/docs/foundry/workshop-widgets/data-freshness.md | https://www.palantir.com/docs/foundry/workshop-widgets/data-freshness/ |
+| Date and Time Picker | palantir/docs/foundry/workshop-widgets/date-time-picker.md | https://www.palantir.com/docs/foundry/workshop-widgets/date-time-picker/ |
+| Edits History | palantir/docs/foundry/workshop-widgets/edits-history.md | https://www.palantir.com/docs/foundry/workshop-widgets/edits-history/ |
+| Embedded Module | palantir/docs/foundry/workshop-widgets/embedded-module.md | https://www.palantir.com/docs/foundry/workshop-widgets/embedded-module/ |
+| Exploration Filter Pills | palantir/docs/foundry/workshop-widgets/exploration-filter-pills.md | https://www.palantir.com/docs/foundry/workshop-widgets/exploration-filter-pills/ |
+| Exploration Search Bar | palantir/docs/foundry/workshop-widgets/exploration-search-bar.md | https://www.palantir.com/docs/foundry/workshop-widgets/exploration-search-bar/ |
+| Filter List | palantir/docs/foundry/workshop-widgets/filter-list.md | https://www.palantir.com/docs/foundry/workshop-widgets/filter-list/ |
+| Free-form Analysis | palantir/docs/foundry/workshop-widgets/free-form-analysis.md | https://www.palantir.com/docs/foundry/workshop-widgets/free-form-analysis/ |
+| Gantt Chart | palantir/docs/foundry/workshop-widgets/gantt-chart.md | https://www.palantir.com/docs/foundry/workshop-widgets/gantt-chart/ |
+| Iframe | palantir/docs/foundry/workshop-widgets/iframe.md | https://www.palantir.com/docs/foundry/workshop-widgets/iframe/ |
+| Image Annotation | palantir/docs/foundry/workshop-widgets/image-annotation.md | https://www.palantir.com/docs/foundry/workshop-widgets/image-annotation/ |
+| Inline Action Form | palantir/docs/foundry/workshop-widgets/inline-action-form.md | https://www.palantir.com/docs/foundry/workshop-widgets/inline-action-form/ |
+| Linked Compass Resources | palantir/docs/foundry/workshop-widgets/linked-compass-resources.md | https://www.palantir.com/docs/foundry/workshop-widgets/linked-compass-resources/ |
+| Links | palantir/docs/foundry/workshop-widgets/links.md | https://www.palantir.com/docs/foundry/workshop-widgets/links/ |
+| Map [Legacy] | palantir/docs/foundry/workshop-widgets/map-legacy.md | https://www.palantir.com/docs/foundry/workshop-widgets/map-legacy/ |
+| Map | palantir/docs/foundry/workshop-widgets/map.md | https://www.palantir.com/docs/foundry/workshop-widgets/map/ |
+| Markdown | palantir/docs/foundry/workshop-widgets/markdown.md | https://www.palantir.com/docs/foundry/workshop-widgets/markdown/ |
+| Media Preview | palantir/docs/foundry/workshop-widgets/media-preview.md | https://www.palantir.com/docs/foundry/workshop-widgets/media-preview/ |
+| Media Uploader | palantir/docs/foundry/workshop-widgets/media-uploader.md | https://www.palantir.com/docs/foundry/workshop-widgets/media-uploader/ |
+| Metric Card | palantir/docs/foundry/workshop-widgets/metric-card.md | https://www.palantir.com/docs/foundry/workshop-widgets/metric-card/ |
+| Mobile Navigation Bar | palantir/docs/foundry/workshop-widgets/mobile-navbar.md | https://www.palantir.com/docs/foundry/workshop-widgets/mobile-navbar/ |
+| Numeric Input | palantir/docs/foundry/workshop-widgets/numeric-input.md | https://www.palantir.com/docs/foundry/workshop-widgets/numeric-input/ |
+| Object Dropdown | palantir/docs/foundry/workshop-widgets/object-dropdown.md | https://www.palantir.com/docs/foundry/workshop-widgets/object-dropdown/ |
+| Object List | palantir/docs/foundry/workshop-widgets/object-list.md | https://www.palantir.com/docs/foundry/workshop-widgets/object-list/ |
+| Object Set Title | palantir/docs/foundry/workshop-widgets/object-set-title.md | https://www.palantir.com/docs/foundry/workshop-widgets/object-set-title/ |
+| Object Table | palantir/docs/foundry/workshop-widgets/object-table.md | https://www.palantir.com/docs/foundry/workshop-widgets/object-table/ |
+| Object View | palantir/docs/foundry/workshop-widgets/object-view.md | https://www.palantir.com/docs/foundry/workshop-widgets/object-view/ |
+| Observability Chart | palantir/docs/foundry/workshop-widgets/observability-chart.md | https://www.palantir.com/docs/foundry/workshop-widgets/observability-chart/ |
+| Overview | palantir/docs/foundry/workshop-widgets/overview.md | https://www.palantir.com/docs/foundry/workshop-widgets/overview/ |
+| PDF Viewer | palantir/docs/foundry/workshop-widgets/pdf-viewer.md | https://www.palantir.com/docs/foundry/workshop-widgets/pdf-viewer/ |
+| Pie Chart | palantir/docs/foundry/workshop-widgets/pie-chart.md | https://www.palantir.com/docs/foundry/workshop-widgets/pie-chart/ |
+| Pivot Table | palantir/docs/foundry/workshop-widgets/pivot-table.md | https://www.palantir.com/docs/foundry/workshop-widgets/pivot-table/ |
+| Prominent Terms [Beta] | palantir/docs/foundry/workshop-widgets/prominent-terms.md | https://www.palantir.com/docs/foundry/workshop-widgets/prominent-terms/ |
+| Property List | palantir/docs/foundry/workshop-widgets/property-list.md | https://www.palantir.com/docs/foundry/workshop-widgets/property-list/ |
+| QR Code Reader | palantir/docs/foundry/workshop-widgets/qr-reader.md | https://www.palantir.com/docs/foundry/workshop-widgets/qr-reader/ |
+| Resource List | palantir/docs/foundry/workshop-widgets/resource-list.md | https://www.palantir.com/docs/foundry/workshop-widgets/resource-list/ |
+| Scenario Manager | palantir/docs/foundry/workshop-widgets/scenario-manager.md | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-manager/ |
+| Scenario Selector | palantir/docs/foundry/workshop-widgets/scenario-selector.md | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-selector/ |
+| Scenario Summary | palantir/docs/foundry/workshop-widgets/scenario-summary.md | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-summary/ |
+| Spreadsheet Display | palantir/docs/foundry/workshop-widgets/spreadsheet-display.md | https://www.palantir.com/docs/foundry/workshop-widgets/spreadsheet-display/ |
+| Stepper | palantir/docs/foundry/workshop-widgets/stepper.md | https://www.palantir.com/docs/foundry/workshop-widgets/stepper/ |
+| String Selector | palantir/docs/foundry/workshop-widgets/string-selector.md | https://www.palantir.com/docs/foundry/workshop-widgets/string-selector/ |
+| Tabs | palantir/docs/foundry/workshop-widgets/tabs.md | https://www.palantir.com/docs/foundry/workshop-widgets/tabs/ |
+| Text Input | palantir/docs/foundry/workshop-widgets/text-input.md | https://www.palantir.com/docs/foundry/workshop-widgets/text-input/ |
+| Time Series Analysis | palantir/docs/foundry/workshop-widgets/time-series-analysis.md | https://www.palantir.com/docs/foundry/workshop-widgets/time-series-analysis/ |
+| Timeline | palantir/docs/foundry/workshop-widgets/timeline.md | https://www.palantir.com/docs/foundry/workshop-widgets/timeline/ |
+| User Select | palantir/docs/foundry/workshop-widgets/user-select.md | https://www.palantir.com/docs/foundry/workshop-widgets/user-select/ |
+| Vega Chart | palantir/docs/foundry/workshop-widgets/vega-chart.md | https://www.palantir.com/docs/foundry/workshop-widgets/vega-chart/ |
+| Video Display | palantir/docs/foundry/workshop-widgets/video-display.md | https://www.palantir.com/docs/foundry/workshop-widgets/video-display/ |
+| XY Chart | palantir/docs/foundry/workshop-widgets/xy-chart.md | https://www.palantir.com/docs/foundry/workshop-widgets/xy-chart/ |
 
 ### gotham
 
-#### gotham/platform-security-third-party (0/8 copied)
+#### gotham/platform-security-third-party (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Authorizing third-party application access | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/authorizing-3pa-access/ |
-| Danger zone actions | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/danger-zone-actions/ |
-| Enabling third-party applications | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/enabling-3pa-access/ |
-| Managing third-party applications | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/manage-3pa/ |
-| Registering third-party applications | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/register-3pa/ |
-| Overview | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/third-party-apps-overview/ |
-| User-generated tokens | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/ |
-| Writing OAuth2 clients | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/ |
+| Authorizing third-party application access | palantir/docs/gotham/platform-security-third-party/authorizing-3pa-access.md | https://www.palantir.com/docs/gotham/platform-security-third-party/authorizing-3pa-access/ |
+| Danger zone actions | palantir/docs/gotham/platform-security-third-party/danger-zone-actions.md | https://www.palantir.com/docs/gotham/platform-security-third-party/danger-zone-actions/ |
+| Enabling third-party applications | palantir/docs/gotham/platform-security-third-party/enabling-3pa-access.md | https://www.palantir.com/docs/gotham/platform-security-third-party/enabling-3pa-access/ |
+| Managing third-party applications | palantir/docs/gotham/platform-security-third-party/manage-3pa.md | https://www.palantir.com/docs/gotham/platform-security-third-party/manage-3pa/ |
+| Registering third-party applications | palantir/docs/gotham/platform-security-third-party/register-3pa.md | https://www.palantir.com/docs/gotham/platform-security-third-party/register-3pa/ |
+| Overview | palantir/docs/gotham/platform-security-third-party/third-party-apps-overview.md | https://www.palantir.com/docs/gotham/platform-security-third-party/third-party-apps-overview/ |
+| User-generated tokens | palantir/docs/gotham/platform-security-third-party/user-generated-tokens.md | https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/ |
+| Writing OAuth2 clients | palantir/docs/gotham/platform-security-third-party/writing-oauth2-clients.md | https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/ |
 
 #### gotham/security (1/1 copied)
 

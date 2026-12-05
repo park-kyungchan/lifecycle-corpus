@@ -1,0 +1,43 @@
+---
+title: "Documentation | Media processing > Video Display"
+source_url: "https://www.palantir.com/docs/foundry/workshop-widgets/video-display/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+---
+# Video Display widget
+
+![Video Display Widget](/docs/resources/foundry/workshop-widgets/video-display-widget-example.png)
+
+The video display widget displays video from a [media reference](/docs/foundry/media-sets-advanced-formats/media-overview/#media-references) property on an object.
+
+In contrast to the [Media Preview Widget](/docs/foundry/workshop-widgets/media-preview/) the Video Display Widget provides additional video specific configuration options, such as displaying video frames, and providing timestamp driven behavior.
+
+## Configuration options
+
+![Video display widget example configuration](/docs/resources/foundry/workshop-widgets/video-display-widget-example-configuration.png)
+
+* **Object set with a single object:** An object with a media reference property
+
+* **Video media reference property:** [Media reference](/docs/foundry/media-sets-advanced-formats/media-overview/#media-references) object property that is a video media reference
+
+* **Seek to timestamp (seconds):** Optional numeric variable that seeks the video to a specific timestamp
+  * If the given number is greater than the length of the video, it will seek to the end of the video
+  * If the given number is less than zero, it will seek to the beginning of the video
+  * Playback will work as normal on user interaction
+
+* **Display Key Frames:** Optionally display select frames below the video. <br><br>
+  ![Key Frame Display](/docs/resources/foundry/workshop-widgets/video-display-key-frame.png) <br><br>
+  * **Preset:** Creates a frame at the specified interval.
+    * Every 1 second
+    * Every 5 seconds
+    * Every 10 seconds
+    * Every 60 seconds
+  * **Custom:** Creates a frame according to the provided Numeric Array variable.
+    * Each number in the array should correspond to a time in seconds that represents the desired frame.
+  * **Advanced:** Automatically find scene frames.
+  * Frames are selected using intelligent video analysis to determine major scene changes. Available sensitivities include:
+    * Less Sensitive
+    * Standard
+    * More Sensitive

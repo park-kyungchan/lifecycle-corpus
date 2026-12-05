@@ -3522,66 +3522,66 @@
 {"url": "https://www.palantir.com/docs/foundry/workflow-lineage/manage-security/", "section": "foundry/workflow-lineage", "title": "Manage security", "path": "palantir/docs/foundry/workflow-lineage/manage-security.md"}
 {"url": "https://www.palantir.com/docs/foundry/workflow-lineage/overview/", "section": "foundry/workflow-lineage", "title": "Overview", "path": "palantir/docs/foundry/workflow-lineage/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/", "section": "foundry/workflow-lineage", "title": "Perform refactors and understand your workflows", "path": "palantir/docs/foundry/workflow-lineage/refactor-and-understand-workflows.md"}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/action-log-timeline/", "section": "foundry/workshop-widgets", "title": "Action Log Timeline", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-analyst/", "section": "foundry/workshop-widgets", "title": "AIP Analyst", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-chatbot/", "section": "foundry/workshop-widgets", "title": "AIP Chatbot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-generated-content/", "section": "foundry/workshop-widgets", "title": "AIP Generated Content", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/audio-display/", "section": "foundry/workshop-widgets", "title": "Audio and Transcription Display", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/audio-recorder/", "section": "foundry/workshop-widgets", "title": "Audio Recorder", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/button-group/", "section": "foundry/workshop-widgets", "title": "Button Group", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/comments/", "section": "foundry/workshop-widgets", "title": "Comments", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/current-location/", "section": "foundry/workshop-widgets", "title": "Current Location Manager", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/custom-widget/", "section": "foundry/workshop-widgets", "title": "Custom widget", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/data-freshness/", "section": "foundry/workshop-widgets", "title": "Data Freshness", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/date-time-picker/", "section": "foundry/workshop-widgets", "title": "Date and Time Picker", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/edits-history/", "section": "foundry/workshop-widgets", "title": "Edits History", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/embedded-module/", "section": "foundry/workshop-widgets", "title": "Embedded Module", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/exploration-filter-pills/", "section": "foundry/workshop-widgets", "title": "Exploration Filter Pills", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/exploration-search-bar/", "section": "foundry/workshop-widgets", "title": "Exploration Search Bar", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/filter-list/", "section": "foundry/workshop-widgets", "title": "Filter List", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/free-form-analysis/", "section": "foundry/workshop-widgets", "title": "Free-form Analysis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/gantt-chart/", "section": "foundry/workshop-widgets", "title": "Gantt Chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/iframe/", "section": "foundry/workshop-widgets", "title": "Iframe", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/image-annotation/", "section": "foundry/workshop-widgets", "title": "Image Annotation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/inline-action-form/", "section": "foundry/workshop-widgets", "title": "Inline Action Form", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/linked-compass-resources/", "section": "foundry/workshop-widgets", "title": "Linked Compass Resources", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/links/", "section": "foundry/workshop-widgets", "title": "Links", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/map-legacy/", "section": "foundry/workshop-widgets", "title": "Map [Legacy]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/map/", "section": "foundry/workshop-widgets", "title": "Map", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/markdown/", "section": "foundry/workshop-widgets", "title": "Markdown", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/media-preview/", "section": "foundry/workshop-widgets", "title": "Media Preview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/media-uploader/", "section": "foundry/workshop-widgets", "title": "Media Uploader", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/metric-card/", "section": "foundry/workshop-widgets", "title": "Metric Card", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/mobile-navbar/", "section": "foundry/workshop-widgets", "title": "Mobile Navigation Bar", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/numeric-input/", "section": "foundry/workshop-widgets", "title": "Numeric Input", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-dropdown/", "section": "foundry/workshop-widgets", "title": "Object Dropdown", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-list/", "section": "foundry/workshop-widgets", "title": "Object List", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-set-title/", "section": "foundry/workshop-widgets", "title": "Object Set Title", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-table/", "section": "foundry/workshop-widgets", "title": "Object Table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-view/", "section": "foundry/workshop-widgets", "title": "Object View", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/observability-chart/", "section": "foundry/workshop-widgets", "title": "Observability Chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/overview/", "section": "foundry/workshop-widgets", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/pdf-viewer/", "section": "foundry/workshop-widgets", "title": "PDF Viewer", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/pie-chart/", "section": "foundry/workshop-widgets", "title": "Pie Chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/pivot-table/", "section": "foundry/workshop-widgets", "title": "Pivot Table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/prominent-terms/", "section": "foundry/workshop-widgets", "title": "Prominent Terms [Beta]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/property-list/", "section": "foundry/workshop-widgets", "title": "Property List", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/qr-reader/", "section": "foundry/workshop-widgets", "title": "QR Code Reader", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/resource-list/", "section": "foundry/workshop-widgets", "title": "Resource List", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/scenario-manager/", "section": "foundry/workshop-widgets", "title": "Scenario Manager", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/scenario-selector/", "section": "foundry/workshop-widgets", "title": "Scenario Selector", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/scenario-summary/", "section": "foundry/workshop-widgets", "title": "Scenario Summary", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/spreadsheet-display/", "section": "foundry/workshop-widgets", "title": "Spreadsheet Display", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/stepper/", "section": "foundry/workshop-widgets", "title": "Stepper", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/string-selector/", "section": "foundry/workshop-widgets", "title": "String Selector", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/tabs/", "section": "foundry/workshop-widgets", "title": "Tabs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/text-input/", "section": "foundry/workshop-widgets", "title": "Text Input", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/time-series-analysis/", "section": "foundry/workshop-widgets", "title": "Time Series Analysis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/timeline/", "section": "foundry/workshop-widgets", "title": "Timeline", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/user-select/", "section": "foundry/workshop-widgets", "title": "User Select", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/vega-chart/", "section": "foundry/workshop-widgets", "title": "Vega Chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/video-display/", "section": "foundry/workshop-widgets", "title": "Video Display", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/xy-chart/", "section": "foundry/workshop-widgets", "title": "XY Chart", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/action-log-timeline/", "section": "foundry/workshop-widgets", "title": "Action Log Timeline", "path": "palantir/docs/foundry/workshop-widgets/action-log-timeline.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-analyst/", "section": "foundry/workshop-widgets", "title": "AIP Analyst", "path": "palantir/docs/foundry/workshop-widgets/aip-analyst.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-chatbot/", "section": "foundry/workshop-widgets", "title": "AIP Chatbot", "path": "palantir/docs/foundry/workshop-widgets/aip-chatbot.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-generated-content/", "section": "foundry/workshop-widgets", "title": "AIP Generated Content", "path": "palantir/docs/foundry/workshop-widgets/aip-generated-content.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/audio-display/", "section": "foundry/workshop-widgets", "title": "Audio and Transcription Display", "path": "palantir/docs/foundry/workshop-widgets/audio-display.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/audio-recorder/", "section": "foundry/workshop-widgets", "title": "Audio Recorder", "path": "palantir/docs/foundry/workshop-widgets/audio-recorder.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/button-group/", "section": "foundry/workshop-widgets", "title": "Button Group", "path": "palantir/docs/foundry/workshop-widgets/button-group.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/comments/", "section": "foundry/workshop-widgets", "title": "Comments", "path": "palantir/docs/foundry/workshop-widgets/comments.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/current-location/", "section": "foundry/workshop-widgets", "title": "Current Location Manager", "path": "palantir/docs/foundry/workshop-widgets/current-location.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/custom-widget/", "section": "foundry/workshop-widgets", "title": "Custom widget", "path": "palantir/docs/foundry/workshop-widgets/custom-widget.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/data-freshness/", "section": "foundry/workshop-widgets", "title": "Data Freshness", "path": "palantir/docs/foundry/workshop-widgets/data-freshness.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/date-time-picker/", "section": "foundry/workshop-widgets", "title": "Date and Time Picker", "path": "palantir/docs/foundry/workshop-widgets/date-time-picker.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/edits-history/", "section": "foundry/workshop-widgets", "title": "Edits History", "path": "palantir/docs/foundry/workshop-widgets/edits-history.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/embedded-module/", "section": "foundry/workshop-widgets", "title": "Embedded Module", "path": "palantir/docs/foundry/workshop-widgets/embedded-module.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/exploration-filter-pills/", "section": "foundry/workshop-widgets", "title": "Exploration Filter Pills", "path": "palantir/docs/foundry/workshop-widgets/exploration-filter-pills.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/exploration-search-bar/", "section": "foundry/workshop-widgets", "title": "Exploration Search Bar", "path": "palantir/docs/foundry/workshop-widgets/exploration-search-bar.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/filter-list/", "section": "foundry/workshop-widgets", "title": "Filter List", "path": "palantir/docs/foundry/workshop-widgets/filter-list.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/free-form-analysis/", "section": "foundry/workshop-widgets", "title": "Free-form Analysis", "path": "palantir/docs/foundry/workshop-widgets/free-form-analysis.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/gantt-chart/", "section": "foundry/workshop-widgets", "title": "Gantt Chart", "path": "palantir/docs/foundry/workshop-widgets/gantt-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/iframe/", "section": "foundry/workshop-widgets", "title": "Iframe", "path": "palantir/docs/foundry/workshop-widgets/iframe.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/image-annotation/", "section": "foundry/workshop-widgets", "title": "Image Annotation", "path": "palantir/docs/foundry/workshop-widgets/image-annotation.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/inline-action-form/", "section": "foundry/workshop-widgets", "title": "Inline Action Form", "path": "palantir/docs/foundry/workshop-widgets/inline-action-form.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/linked-compass-resources/", "section": "foundry/workshop-widgets", "title": "Linked Compass Resources", "path": "palantir/docs/foundry/workshop-widgets/linked-compass-resources.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/links/", "section": "foundry/workshop-widgets", "title": "Links", "path": "palantir/docs/foundry/workshop-widgets/links.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/map-legacy/", "section": "foundry/workshop-widgets", "title": "Map [Legacy]", "path": "palantir/docs/foundry/workshop-widgets/map-legacy.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/map/", "section": "foundry/workshop-widgets", "title": "Map", "path": "palantir/docs/foundry/workshop-widgets/map.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/markdown/", "section": "foundry/workshop-widgets", "title": "Markdown", "path": "palantir/docs/foundry/workshop-widgets/markdown.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/media-preview/", "section": "foundry/workshop-widgets", "title": "Media Preview", "path": "palantir/docs/foundry/workshop-widgets/media-preview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/media-uploader/", "section": "foundry/workshop-widgets", "title": "Media Uploader", "path": "palantir/docs/foundry/workshop-widgets/media-uploader.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/metric-card/", "section": "foundry/workshop-widgets", "title": "Metric Card", "path": "palantir/docs/foundry/workshop-widgets/metric-card.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/mobile-navbar/", "section": "foundry/workshop-widgets", "title": "Mobile Navigation Bar", "path": "palantir/docs/foundry/workshop-widgets/mobile-navbar.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/numeric-input/", "section": "foundry/workshop-widgets", "title": "Numeric Input", "path": "palantir/docs/foundry/workshop-widgets/numeric-input.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-dropdown/", "section": "foundry/workshop-widgets", "title": "Object Dropdown", "path": "palantir/docs/foundry/workshop-widgets/object-dropdown.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-list/", "section": "foundry/workshop-widgets", "title": "Object List", "path": "palantir/docs/foundry/workshop-widgets/object-list.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-set-title/", "section": "foundry/workshop-widgets", "title": "Object Set Title", "path": "palantir/docs/foundry/workshop-widgets/object-set-title.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-table/", "section": "foundry/workshop-widgets", "title": "Object Table", "path": "palantir/docs/foundry/workshop-widgets/object-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-view/", "section": "foundry/workshop-widgets", "title": "Object View", "path": "palantir/docs/foundry/workshop-widgets/object-view.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/observability-chart/", "section": "foundry/workshop-widgets", "title": "Observability Chart", "path": "palantir/docs/foundry/workshop-widgets/observability-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/overview/", "section": "foundry/workshop-widgets", "title": "Overview", "path": "palantir/docs/foundry/workshop-widgets/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/pdf-viewer/", "section": "foundry/workshop-widgets", "title": "PDF Viewer", "path": "palantir/docs/foundry/workshop-widgets/pdf-viewer.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/pie-chart/", "section": "foundry/workshop-widgets", "title": "Pie Chart", "path": "palantir/docs/foundry/workshop-widgets/pie-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/pivot-table/", "section": "foundry/workshop-widgets", "title": "Pivot Table", "path": "palantir/docs/foundry/workshop-widgets/pivot-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/prominent-terms/", "section": "foundry/workshop-widgets", "title": "Prominent Terms [Beta]", "path": "palantir/docs/foundry/workshop-widgets/prominent-terms.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/property-list/", "section": "foundry/workshop-widgets", "title": "Property List", "path": "palantir/docs/foundry/workshop-widgets/property-list.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/qr-reader/", "section": "foundry/workshop-widgets", "title": "QR Code Reader", "path": "palantir/docs/foundry/workshop-widgets/qr-reader.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/resource-list/", "section": "foundry/workshop-widgets", "title": "Resource List", "path": "palantir/docs/foundry/workshop-widgets/resource-list.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/scenario-manager/", "section": "foundry/workshop-widgets", "title": "Scenario Manager", "path": "palantir/docs/foundry/workshop-widgets/scenario-manager.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/scenario-selector/", "section": "foundry/workshop-widgets", "title": "Scenario Selector", "path": "palantir/docs/foundry/workshop-widgets/scenario-selector.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/scenario-summary/", "section": "foundry/workshop-widgets", "title": "Scenario Summary", "path": "palantir/docs/foundry/workshop-widgets/scenario-summary.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/spreadsheet-display/", "section": "foundry/workshop-widgets", "title": "Spreadsheet Display", "path": "palantir/docs/foundry/workshop-widgets/spreadsheet-display.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/stepper/", "section": "foundry/workshop-widgets", "title": "Stepper", "path": "palantir/docs/foundry/workshop-widgets/stepper.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/string-selector/", "section": "foundry/workshop-widgets", "title": "String Selector", "path": "palantir/docs/foundry/workshop-widgets/string-selector.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/tabs/", "section": "foundry/workshop-widgets", "title": "Tabs", "path": "palantir/docs/foundry/workshop-widgets/tabs.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/text-input/", "section": "foundry/workshop-widgets", "title": "Text Input", "path": "palantir/docs/foundry/workshop-widgets/text-input.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/time-series-analysis/", "section": "foundry/workshop-widgets", "title": "Time Series Analysis", "path": "palantir/docs/foundry/workshop-widgets/time-series-analysis.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/timeline/", "section": "foundry/workshop-widgets", "title": "Timeline", "path": "palantir/docs/foundry/workshop-widgets/timeline.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/user-select/", "section": "foundry/workshop-widgets", "title": "User Select", "path": "palantir/docs/foundry/workshop-widgets/user-select.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/vega-chart/", "section": "foundry/workshop-widgets", "title": "Vega Chart", "path": "palantir/docs/foundry/workshop-widgets/vega-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/video-display/", "section": "foundry/workshop-widgets", "title": "Video Display", "path": "palantir/docs/foundry/workshop-widgets/video-display.md"}
+{"url": "https://www.palantir.com/docs/foundry/workshop-widgets/xy-chart/", "section": "foundry/workshop-widgets", "title": "XY Chart", "path": "palantir/docs/foundry/workshop-widgets/xy-chart.md"}
 {"url": "https://www.palantir.com/docs/foundry/workshop/actions-use/", "section": "foundry/workshop", "title": "Use actions in Workshop", "path": "palantir/docs/foundry/workshop/actions-use.md"}
 {"url": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices/", "section": "foundry/workshop", "title": "Application design best practices", "path": "palantir/docs/foundry/workshop/application-design-best-practices.md"}
 {"url": "https://www.palantir.com/docs/foundry/workshop/application-design-components/", "section": "foundry/workshop", "title": "Component-specific best practices", "path": "palantir/docs/foundry/workshop/application-design-components.md"}
@@ -3642,12 +3642,12 @@
 {"url": "https://www.palantir.com/docs/foundry/workshop/widget-display-optimization/", "section": "foundry/workshop", "title": "Widget display optimization", "path": "palantir/docs/foundry/workshop/widget-display-optimization.md"}
 {"url": "https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/", "section": "foundry/workshop", "title": "App pairing", "path": "palantir/docs/foundry/workshop/widgets-app-pairing.md"}
 {"url": "https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/", "section": "foundry/workshop", "title": "Overview", "path": "palantir/docs/foundry/workshop/workshop-cross-app-interactivity.md"}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/authorizing-3pa-access/", "section": "gotham/platform-security-third-party", "title": "Authorizing third-party application access", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/danger-zone-actions/", "section": "gotham/platform-security-third-party", "title": "Danger zone actions", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/enabling-3pa-access/", "section": "gotham/platform-security-third-party", "title": "Enabling third-party applications", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/manage-3pa/", "section": "gotham/platform-security-third-party", "title": "Managing third-party applications", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/register-3pa/", "section": "gotham/platform-security-third-party", "title": "Registering third-party applications", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/third-party-apps-overview/", "section": "gotham/platform-security-third-party", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/", "section": "gotham/platform-security-third-party", "title": "User-generated tokens", "path": null}
-{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/", "section": "gotham/platform-security-third-party", "title": "Writing OAuth2 clients", "path": null}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/authorizing-3pa-access/", "section": "gotham/platform-security-third-party", "title": "Authorizing third-party application access", "path": "palantir/docs/gotham/platform-security-third-party/authorizing-3pa-access.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/danger-zone-actions/", "section": "gotham/platform-security-third-party", "title": "Danger zone actions", "path": "palantir/docs/gotham/platform-security-third-party/danger-zone-actions.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/enabling-3pa-access/", "section": "gotham/platform-security-third-party", "title": "Enabling third-party applications", "path": "palantir/docs/gotham/platform-security-third-party/enabling-3pa-access.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/manage-3pa/", "section": "gotham/platform-security-third-party", "title": "Managing third-party applications", "path": "palantir/docs/gotham/platform-security-third-party/manage-3pa.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/register-3pa/", "section": "gotham/platform-security-third-party", "title": "Registering third-party applications", "path": "palantir/docs/gotham/platform-security-third-party/register-3pa.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/third-party-apps-overview/", "section": "gotham/platform-security-third-party", "title": "Overview", "path": "palantir/docs/gotham/platform-security-third-party/third-party-apps-overview.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/", "section": "gotham/platform-security-third-party", "title": "User-generated tokens", "path": "palantir/docs/gotham/platform-security-third-party/user-generated-tokens.md"}
+{"url": "https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/", "section": "gotham/platform-security-third-party", "title": "Writing OAuth2 clients", "path": "palantir/docs/gotham/platform-security-third-party/writing-oauth2-clients.md"}
 {"url": "https://www.palantir.com/docs/gotham/security/overview/", "section": "gotham/security", "title": "Overview", "path": "palantir/docs/gotham/security/overview.md"}
