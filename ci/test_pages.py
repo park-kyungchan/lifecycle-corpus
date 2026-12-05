@@ -453,6 +453,34 @@ class ReleasesSiteCommunityTest(Scratch):
         for hidden in ("Editor name", "Hero Image Cropped", "Docs Image", "hero.png"):
             self.assertNotIn(hidden, text)
 
+    def test_api_renders_markdown_and_endpoint_pages(self):
+        def page_html(page):
+            return ('<html><body><script id="__NEXT_DATA__" type="application/json">'
+                    + json.dumps({"props": {"pageProps": {"page": page}}}) + "</script></body></html>")
+        raw = self.tmp / "raw"
+        pdir = raw / "palantir" / "raw" / "pages" / "widgetry" / "api" / "v2" / "crates"
+        pdir.mkdir(parents=True)
+        (pdir / "crate-basics.html").write_text(page_html(
+            {"id": "crate-basics", "title": "Crate basics",
+             "content": {"type": "markdown", "markdown": "A crate holds keyed goods.\n"}}), encoding="utf-8")
+        endpoint = {"operationId": "v2.getCrate", "path": "/api/v2/crates/{crateRid}",
+                    "operationType": {"type": "get", "get": {}},
+                    "description": "Get the crate with the given rid.\n", "scopes": [{"name": "api:crates-read"}]}
+        (pdir / "get-crate.html").write_text(page_html(
+            {"id": "get-crate", "title": "Get Crate", "content": {"type": "endpoint", "endpoint": endpoint}}),
+            encoding="utf-8")
+        out = self.tmp / "out"
+        r = pages("api", "--raw", str(raw), "--out", str(out), "--date", "2026-12-05")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        basics = (out / "palantir/docs/widgetry/api/v2/crates/crate-basics.md").read_text(encoding="utf-8")
+        self.assertTrue(basics.endswith("---\nA crate holds keyed goods.\n"))
+        get = (out / "palantir/docs/widgetry/api/v2/crates/get-crate.md").read_text(encoding="utf-8")
+        for shown in ("# Get Crate", "`GET /api/v2/crates/{crateRid}`", "Operation: `v2.getCrate`",
+                      "Get the crate with the given rid.", "## Content as served (endpoint)", '"api:crates-read"'):
+            self.assertIn(shown, get)
+        r2 = pages("api", "--raw", str(raw), "--out", str(out), "--date", "2026-12-05")
+        self.assertIn("exists palantir/docs/widgetry/api/v2/crates/get-crate.md", r2.stdout)
+
     def test_community_renders_staff_posts_without_usernames_and_refuses_non_staff(self):
         out = self.tmp / "t99.md"
         r = pages("community", "--input", str(FIXTURES / "community_staff.json"),

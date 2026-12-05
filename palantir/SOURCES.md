@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 3358 | 3362 |
+| `docs/foundry` | 3508 | 3512 |
 | `docs/gotham` | 9 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -748,6 +748,161 @@ Hierarchical catalog of documentation pages and other official publications.
 | November 2026 | palantir/docs/foundry/announcements/2026-11.md | https://www.palantir.com/docs/foundry/announcements/2026-11/ |
 | December 2026 | palantir/docs/foundry/announcements/2026-12.md | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | palantir/docs/foundry/announcements/release-notes.md | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
+
+#### foundry/api (150/150 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Authentication Provider basics | palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics/ |
+| Get Authentication Provider | palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider/ |
+| List Authentication Providers | palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers/ |
+| Preregister Group | palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group/ |
+| Preregister User | palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user/ |
+| Cbac Banner basics | palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics/ |
+| Get Cbac Banner | palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner/ |
+| Cbac Marking Restrictions basics | palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics/ |
+| Get Cbac Marking Restrictions | palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions/ |
+| Add Enrollment Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments/ |
+| Enrollment Role Assignment basics | palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics/ |
+| List Enrollment Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments/ |
+| Remove Enrollment Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/remove-enrollment-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/remove-enrollment-role-assignments/ |
+| Enrollment basics | palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/enrollment-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollments/enrollment-basics/ |
+| Get Current Enrollment | palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/get-current-enrollment.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollments/get-current-enrollment/ |
+| Get Enrollment | palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/get-enrollment.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollments/get-enrollment/ |
+| Add Group Members | palantir/docs/foundry/api/v2/admin-v2-resources/group-members/add-group-members.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-members/add-group-members/ |
+| Group Member basics | palantir/docs/foundry/api/v2/admin-v2-resources/group-members/group-member-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-members/group-member-basics/ |
+| List Group Members | palantir/docs/foundry/api/v2/admin-v2-resources/group-members/list-group-members.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-members/list-group-members/ |
+| Remove Group Members | palantir/docs/foundry/api/v2/admin-v2-resources/group-members/remove-group-members.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-members/remove-group-members/ |
+| Get Group Membership Expiration Policy | palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/get-group-membership-expiration-policy.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/get-group-membership-expiration-policy/ |
+| Group Membership Expiration Policy basics | palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/group-membership-expiration-policy-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/group-membership-expiration-policy-basics/ |
+| Replace Group Membership Expiration Policy | palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/replace-group-membership-expiration-policy.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/replace-group-membership-expiration-policy/ |
+| Group Membership basics | palantir/docs/foundry/api/v2/admin-v2-resources/group-memberships/group-membership-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-memberships/group-membership-basics/ |
+| List Group Memberships | palantir/docs/foundry/api/v2/admin-v2-resources/group-memberships/list-group-memberships.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-memberships/list-group-memberships/ |
+| Get Group Provider Info | palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/get-group-provider-info.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/get-group-provider-info/ |
+| Group Provider Info basics | palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/group-provider-info-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/group-provider-info-basics/ |
+| Replace Group Provider Info | palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/replace-group-provider-info.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/replace-group-provider-info/ |
+| Create Group | palantir/docs/foundry/api/v2/admin-v2-resources/groups/create-group.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/create-group/ |
+| Delete Group | palantir/docs/foundry/api/v2/admin-v2-resources/groups/delete-group.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/delete-group/ |
+| Get Group | palantir/docs/foundry/api/v2/admin-v2-resources/groups/get-group.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/get-group/ |
+| Get Groups Batch | palantir/docs/foundry/api/v2/admin-v2-resources/groups/get-groups-batch.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/get-groups-batch/ |
+| Group basics | palantir/docs/foundry/api/v2/admin-v2-resources/groups/group-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/group-basics/ |
+| List Current Groups | palantir/docs/foundry/api/v2/admin-v2-resources/groups/list-current-groups.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/list-current-groups/ |
+| List Groups | palantir/docs/foundry/api/v2/admin-v2-resources/groups/list-groups.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/list-groups/ |
+| Replace Group | palantir/docs/foundry/api/v2/admin-v2-resources/groups/replace-group.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/replace-group/ |
+| Search Groups | palantir/docs/foundry/api/v2/admin-v2-resources/groups/search-groups.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/groups/search-groups/ |
+| Host basics | palantir/docs/foundry/api/v2/admin-v2-resources/hosts/host-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/hosts/host-basics/ |
+| List Hosts | palantir/docs/foundry/api/v2/admin-v2-resources/hosts/list-hosts.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/hosts/list-hosts/ |
+| Create Marking Category | palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/create-marking-category.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-categories/create-marking-category/ |
+| Get Marking Category | palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/get-marking-category.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-categories/get-marking-category/ |
+| List Marking Categories | palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/list-marking-categories.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-categories/list-marking-categories/ |
+| Marking Category basics | palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/marking-category-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-categories/marking-category-basics/ |
+| Replace Marking Category | palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/replace-marking-category.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-categories/replace-marking-category/ |
+| Add Marking Members | palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/add-marking-members.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-members/add-marking-members/ |
+| List Marking Members | palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/list-marking-members.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-members/list-marking-members/ |
+| Marking Member basics | palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/marking-member-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-members/marking-member-basics/ |
+| Remove Marking Members | palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/remove-marking-members.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-members/remove-marking-members/ |
+| Add Marking Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/add-marking-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/add-marking-role-assignments/ |
+| List Marking Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/list-marking-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/list-marking-role-assignments/ |
+| Marking Role Assignment basics | palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/marking-role-assignment-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/marking-role-assignment-basics/ |
+| Remove Marking Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/remove-marking-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/remove-marking-role-assignments/ |
+| Create Marking | palantir/docs/foundry/api/v2/admin-v2-resources/markings/create-marking.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/create-marking/ |
+| Get Marking | palantir/docs/foundry/api/v2/admin-v2-resources/markings/get-marking.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/get-marking/ |
+| Get Markings Batch | palantir/docs/foundry/api/v2/admin-v2-resources/markings/get-markings-batch.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/get-markings-batch/ |
+| List Markings | palantir/docs/foundry/api/v2/admin-v2-resources/markings/list-markings.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/list-markings/ |
+| Marking basics | palantir/docs/foundry/api/v2/admin-v2-resources/markings/marking-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/marking-basics/ |
+| Parse Classifications | palantir/docs/foundry/api/v2/admin-v2-resources/markings/parse-classifications.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/parse-classifications/ |
+| Replace Marking | palantir/docs/foundry/api/v2/admin-v2-resources/markings/replace-marking.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/markings/replace-marking/ |
+| Add Organization Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/add-organization-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/add-organization-role-assignments/ |
+| List Organization Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/list-organization-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/list-organization-role-assignments/ |
+| Organization Role Assignment basics | palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/organization-role-assignment-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/organization-role-assignment-basics/ |
+| Remove Organization Role Assignments | palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/remove-organization-role-assignments.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/remove-organization-role-assignments/ |
+| Create Organization | palantir/docs/foundry/api/v2/admin-v2-resources/organizations/create-organization.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organizations/create-organization/ |
+| Get Organization | palantir/docs/foundry/api/v2/admin-v2-resources/organizations/get-organization.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organizations/get-organization/ |
+| List Available Roles Organization | palantir/docs/foundry/api/v2/admin-v2-resources/organizations/list-available-roles-organization.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organizations/list-available-roles-organization/ |
+| Organization basics | palantir/docs/foundry/api/v2/admin-v2-resources/organizations/organization-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organizations/organization-basics/ |
+| Replace Organization | palantir/docs/foundry/api/v2/admin-v2-resources/organizations/replace-organization.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/organizations/replace-organization/ |
+| Get User Provider Info | palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/get-user-provider-info.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/get-user-provider-info/ |
+| Replace User Provider Info | palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/replace-user-provider-info.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/replace-user-provider-info/ |
+| User Provider Info basics | palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/user-provider-info-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/user-provider-info-basics/ |
+| Delete User | palantir/docs/foundry/api/v2/admin-v2-resources/users/delete-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/delete-user/ |
+| Get Current User | palantir/docs/foundry/api/v2/admin-v2-resources/users/get-current-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/get-current-user/ |
+| Get Markings User | palantir/docs/foundry/api/v2/admin-v2-resources/users/get-markings-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/get-markings-user/ |
+| Get Profile Picture Of User | palantir/docs/foundry/api/v2/admin-v2-resources/users/get-profile-picture-of-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/get-profile-picture-of-user/ |
+| Get User | palantir/docs/foundry/api/v2/admin-v2-resources/users/get-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/get-user/ |
+| Get Users Batch | palantir/docs/foundry/api/v2/admin-v2-resources/users/get-users-batch.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/get-users-batch/ |
+| List Users | palantir/docs/foundry/api/v2/admin-v2-resources/users/list-users.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/list-users/ |
+| Revoke All Tokens User | palantir/docs/foundry/api/v2/admin-v2-resources/users/revoke-all-tokens-user.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/revoke-all-tokens-user/ |
+| Search Users | palantir/docs/foundry/api/v2/admin-v2-resources/users/search-users.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/search-users/ |
+| User basics | palantir/docs/foundry/api/v2/admin-v2-resources/users/user-basics.md | https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/users/user-basics/ |
+| Agent Definition Version basics | palantir/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/agent-definition-version-basics.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/agent-definition-version-basics/ |
+| Get Agent Definition Version | palantir/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/get-agent-definition-version.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/get-agent-definition-version/ |
+| Agent Session basics | palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/agent-session-basics.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-sessions/agent-session-basics/ |
+| Create Agent Session | palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/create-agent-session.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-sessions/create-agent-session/ |
+| Get Agent Session | palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-agent-session.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-agent-session/ |
+| Get Session State | palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-session-state.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-session-state/ |
+| Send Event | palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/send-event.md | https://www.palantir.com/docs/foundry/api/v2/agents-v2-resources/agent-sessions/send-event/ |
+| Chatbot Studio Agent Version basics | palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/agent-version-basics.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/agent-version-basics/ |
+| Get Chatbot Studio Agent Version | palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/get-agent-version.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/get-agent-version/ |
+| List Chatbot Studio Agent Versions | palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/list-agent-versions.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/list-agent-versions/ |
+| Chatbot Studio Agent basics | palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/agent-basics.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/agents/agent-basics/ |
+| Get Chatbot Studio Agent | palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/get-agent.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/agents/get-agent/ |
+| List Sessions For Chatbot Studio Agents | palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/list-sessions-for-agents.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/agents/list-sessions-for-agents/ |
+| Content basics | palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/content-basics.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/contents/content-basics/ |
+| Get Content | palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/get-content.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/contents/get-content/ |
+| Get Session Trace | palantir/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/get-session-trace.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/get-session-trace/ |
+| Session Trace basics | palantir/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/session-trace-basics.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/session-trace-basics/ |
+| Blocking Continue Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/blocking-continue-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/blocking-continue-session/ |
+| Cancel Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/cancel-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/cancel-session/ |
+| Create Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/create-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/create-session/ |
+| Delete Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/delete-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/delete-session/ |
+| Get Rag Context For Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-rag-context-for-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-rag-context-for-session/ |
+| Get Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-session/ |
+| List Sessions | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/list-sessions.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/list-sessions/ |
+| Session basics | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/session-basics.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/session-basics/ |
+| Streaming Continue Session | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/streaming-continue-session.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/streaming-continue-session/ |
+| Update Session Title | palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/update-session-title.md | https://www.palantir.com/docs/foundry/api/v2/aip-agents-v2-resources/sessions/update-session-title/ |
+| Get Log File Content | palantir/docs/foundry/api/v2/audit-v2-resources/log-files/get-log-file-content.md | https://www.palantir.com/docs/foundry/api/v2/audit-v2-resources/log-files/get-log-file-content/ |
+| List Log Files | palantir/docs/foundry/api/v2/audit-v2-resources/log-files/list-log-files.md | https://www.palantir.com/docs/foundry/api/v2/audit-v2-resources/log-files/list-log-files/ |
+| Log File basics | palantir/docs/foundry/api/v2/audit-v2-resources/log-files/log-file-basics.md | https://www.palantir.com/docs/foundry/api/v2/audit-v2-resources/log-files/log-file-basics/ |
+| Get Record | palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/get-record.md | https://www.palantir.com/docs/foundry/api/v2/checkpoints-v2-resources/records/get-record/ |
+| Get Records Batch | palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/get-records-batch.md | https://www.palantir.com/docs/foundry/api/v2/checkpoints-v2-resources/records/get-records-batch/ |
+| Record basics | palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/record-basics.md | https://www.palantir.com/docs/foundry/api/v2/checkpoints-v2-resources/records/record-basics/ |
+| Search Records | palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/search-records.md | https://www.palantir.com/docs/foundry/api/v2/checkpoints-v2-resources/records/search-records/ |
+| Connection basics | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/connection-basics.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/connection-basics/ |
+| Create Connection | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/create-connection.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/create-connection/ |
+| Get Configuration Connections Batch | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration-connections-batch.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration-connections-batch/ |
+| Get Configuration | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration/ |
+| Get Connection | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-connection.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/get-connection/ |
+| Update Export Settings For Connection | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/update-export-settings-for-connection.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/update-export-settings-for-connection/ |
+| Update Secrets For Connection | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/update-secrets-for-connection.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/update-secrets-for-connection/ |
+| Upload Custom Jdbc Drivers Connection | palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/upload-custom-jdbc-drivers-connection.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/connections/upload-custom-jdbc-drivers-connection/ |
+| Create File Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/create-file-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/create-file-import/ |
+| Delete File Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/delete-file-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/delete-file-import/ |
+| Execute File Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/execute-file-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/execute-file-import/ |
+| File Import basics | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/file-import-basics.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/file-import-basics/ |
+| Get File Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/get-file-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/get-file-import/ |
+| List File Imports | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/list-file-imports.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/list-file-imports/ |
+| Replace File Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/replace-file-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/file-imports/replace-file-import/ |
+| Create Table Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/create-table-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/create-table-import/ |
+| Delete Table Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/delete-table-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/delete-table-import/ |
+| Execute Table Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/execute-table-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/execute-table-import/ |
+| Get Table Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/get-table-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/get-table-import/ |
+| List Table Imports | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/list-table-imports.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/list-table-imports/ |
+| Replace Table Import | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/replace-table-import.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/replace-table-import/ |
+| Table Import basics | palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/table-import-basics.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/table-imports/table-import-basics/ |
+| Create Virtual Table | palantir/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/create-virtual-table.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/create-virtual-table/ |
+| Virtual Table basics | palantir/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/virtual-table-basics.md | https://www.palantir.com/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/virtual-table-basics/ |
+| Check Report basics | palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/check-report-basics.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/check-reports/check-report-basics/ |
+| Get Check Report | palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-check-report.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-check-report/ |
+| Get Latest Check Reports | palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-latest-check-reports.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-latest-check-reports/ |
+| Check basics | palantir/docs/foundry/api/v2/data-health-v2-resources/checks/check-basics.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/checks/check-basics/ |
+| Create Check | palantir/docs/foundry/api/v2/data-health-v2-resources/checks/create-check.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/checks/create-check/ |
+| Delete Check | palantir/docs/foundry/api/v2/data-health-v2-resources/checks/delete-check.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/checks/delete-check/ |
+| Get Check | palantir/docs/foundry/api/v2/data-health-v2-resources/checks/get-check.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/checks/get-check/ |
+| Replace Check | palantir/docs/foundry/api/v2/data-health-v2-resources/checks/replace-check.md | https://www.palantir.com/docs/foundry/api/v2/data-health-v2-resources/checks/replace-check/ |
+| Branch basics | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/branch-basics.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/branch-basics/ |
+| Create Branch | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/create-branch.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/create-branch/ |
+| Delete Branch | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/delete-branch.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/delete-branch/ |
 
 #### foundry/api-reference (52/53 copied)
 

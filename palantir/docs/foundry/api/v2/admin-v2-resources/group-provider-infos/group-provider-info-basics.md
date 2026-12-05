@@ -1,0 +1,12 @@
+---
+title: "Group Provider Info basics"
+source_url: "https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/group-provider-info-basics/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is pageProps.page.content.markdown of the API reference page as the publisher serves it, nothing rewritten."
+---
+A User's authentication provider sends information during the login process that allows Foundry to identify
+the User. Sometimes that information includes which Groups the user should be members of in Foundry. These
+external groups are created, and the information is stored in Foundry so that the right Group is mapped to
+Users on subsequent logins.
