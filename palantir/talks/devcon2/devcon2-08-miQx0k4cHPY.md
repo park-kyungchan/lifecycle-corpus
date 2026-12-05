@@ -1,0 +1,111 @@
+---
+event: devcon2
+index: 8
+video_id: miQx0k4cHPY
+title: "Product Launch: Edge Embedded Ontology | DevCon 2"
+url: https://www.youtube.com/watch?v=miQx0k4cHPY
+duration: 18:02
+session_type: product-launch
+speakers:
+  - name: Unknown speaker 1
+  - name: Luke Wing
+    role: Tech lead and product manager at Palantir
+products: [Embedded Ontology, Ontology, Foundry, OSDK, Workshop, Foundry object peering]
+organizations: [Panasonic, DoD]
+summary: Luke Wing of Palantir launches the Embedded Ontology, a lightweight hosting infrastructure that runs the Foundry Ontology object system on small, often disconnected devices. Demos show the same OSDK app on a cloud Foundry environment and on a Raspberry Pi, synchronized through Foundry object peering, and an offline Android OSDK app that syncs to a cloud Workshop after reconnecting. A final demo models a PTZ camera as an Ontology object and moves it from a cloud Workshop. Palantir is opening a private beta and plans to push the Ontology to microcontrollers.
+keywords: [edge, embedded ontology, foundry object peering, osdk, disconnected, raspberry pi, android, workshop, decentralized workflows, mesh, digital twin, ptz camera, private beta, microcontrollers]
+source: palantir/raw/talks/devcon2/devcon2-08-miQx0k4cHPY.md
+corrections: 21
+transcript_source: youtube-captions
+writer_model: claude-sonnet-5-5
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
+---
+# Product Launch: Edge Embedded Ontology | DevCon 2
+
+## TL;DR
+- Palantir introduces the Embedded Ontology, a lightweight hosting infrastructure that runs the Foundry Ontology object system on nearly any device.
+- Foundry object peering, a new product, synchronizes disconnected Ontologies across a mesh and with the cloud.
+- The same OSDK app ran unchanged on a standard Foundry environment and on a Raspberry Pi 5, with objects syncing in both directions.
+- An Android OSDK app wrote to a fully local Ontology while offline and synchronized to a cloud Workshop after reconnecting.
+- A PTZ camera was modeled as an Ontology object and actuated from a cloud Workshop through Foundry object peering.
+- A private beta is being introduced and Palantir is looking for partners; microcontroller support is in active development.
+
+## Outline
+1. [00:06-00:44] Session introduction
+2. [00:44-03:22] The edge and the cloud connectivity assumption
+3. [03:22-04:43] Introducing the Embedded Ontology
+4. [04:43-07:19] Demo: decentralized workflows and Foundry object peering
+5. [07:19-12:38] Demo: disconnected asset-inspection workflow on Android
+6. [12:38-13:54] The Ontology as an API layer for the physical world
+7. [13:54-17:05] Demo: coordinate tasking of a camera through the Ontology
+8. [17:05-18:02] Roadmap and private beta
+
+## Transcript
+### [00:06-00:44] Session introduction
+
+[00:06] **Unknown speaker 1:** All right, for this next product launch session. We've already heard this alluded to a little bit with some of the questions earlier. We want to be in the places where decisions are actually happening. Now, as a developer, I would love to think of everything as running on localhost, or whatever the easiest copy-and-pastable tutorial is on the easiest setup page. But that isn't the reality if you want to go in and actually do workflows in production and do meaningful automation. So we want to be able to give you the tools to build for your workflows at the places where you need to, and to find out more about how we can do that, here's Luke.
+
+### [00:44-03:22] The edge and the cloud connectivity assumption
+
+[00:44] **Luke Wing:** Howdy, everybody. Nice to meet you. I am Luke. I am a tech lead and product manager here at Palantir, and I'm excited to chat with you all a bit today about some of our most recent product investments at the edge. First off, I just want to level-set with what I mean when I'm referring to the edge. Generally I'm talking about small form factor, low power, generally disconnected devices, the types of things that you see on the table here: your Raspberry Pis, your trucks. That one's not real though. But the types of devices that aren't inside of the cloud, the compute that extends beyond the cloud's reach. Deploying and developing software for the edge is a hard problem, and I don't need to tell a room full of people who solve hard problems for a living that they can be a massive pain in the ass. I think this is for a lot of reasons, but one of the biggest reasons is how hard problems fly in the face of our assumptions. As an industry we've made one rather large assumption, and it's that of cloud connectivity. Now, as with most assumptions, this makes sense entirely at face value. The cloud has been this incredible force multiplier that has entirely changed the way in which we build and do our business. But at the same time, over the years of embedding with customers, many of the folks in this room, it's become apparent that in a world that's ever building towards the cloud, so many of our hardest problems exist at the edge. Whether it's at Panasonic (these might be old slides, it's okay), whether it's at Panasonic on the factory floor, where battery production requires millisecond-level latency and bandwidth constraints can prohibit the use of cloud infrastructure; whether it's with our partners through the Warp Speed program that is reinitz [?] the American industrial base and bringing legacy hardware investments online; all the way to our work with the warfighter, the DoD, where connectivity can be sporadic but the challenges of war are anything but. So how do we, as a room full of builders, tackle this class of problems, and importantly, what can Palantir do to help along the way? I think, as always, we should provide some good tools, and what better tool to start with than the one that kind of started it all, the Ontology.
+
+### [03:22-04:43] Introducing the Embedded Ontology
+
+[03:22] **Luke Wing:** So with that, I'm incredibly excited to introduce the Embedded Ontology. The Embedded Ontology is our lightweight hosting infrastructure capable of running the Foundry Ontology object system on nearly any device, enabling the creation of decentralized applications that can connect users across a mesh of different hardware architectures, all while interoperating seamlessly with core Foundry infrastructure in the cloud when online. Now, you might be wondering why we actually care about running the Ontology at the edge. I think there are a lot of reasons, but I'm going to focus on three. We have some demos, boot [?]. The first is how it enables us to build these decentralized workflows and connect users through synchronizing their Ontologies across a mesh of compute. The second is that it lets those users leverage the existing hardware, the existing devices that they already have in their ecosystem, even when they might be disconnected. And the third is how it allows us to slightly reframe the way in which we think about the Ontology, turning it into an API layer for our physical world. But with that, let's dive into some demos.
+
+### [04:43-07:19] Demo: decentralized workflows and Foundry object peering
+
+[04:43] **Luke Wing:** If we can jump over to my laptop, we'll look at decentralized workflows. And also, if we happen to have the other slide deck, we can load it right now. Awesome. As a raise of hands, how many of the folks in here are backend oriented? Okay, so you understand why I can't create pretty front ends. This is our OSDK application, and what you'll see is a copy of two of the exact same applications. The one on your left is just a standard OSDK app that's deployed in a normal Foundry environment, so a normal Ontology indexed in the Foundry Ontology object system. And then a self-hosted OSDK app. This OSDK app is stupid simple. It allows me to create these check-in points on a map, so we can jump in and create a new one. We'll say something along the lines of "hello from DevCon". We'll create that, and this just calls the action inside the pregenerated OSDK TypeScript bindings and actually creates an object in the Ontology, which I can then go ahead and look at. Now, the application on the right is the same exact code, same exact application, but instead it's running on this Raspberry Pi right here. This is just a Raspberry Pi 5 that's connected to a battery pack and a router that's connecting it to our VPN. But importantly, we have the entire OSDK app as well as a full implementation of the Foundry object system running on board, meaning we can deploy this OSDK app to that Raspberry Pi with zero changes required in the code. And because, like I said, we're currently connected, the Ontologies between these two points in our mesh, the Raspberry Pi and our cloud ecosystem, are synchronizing automatically in the background. So I can jump over to the localhost version and refresh, and you will see the object that we created. And of course, this is bidirectional. It's not just pushing down changes to the edge; this is still a fully functional application. So we'll say "hello from Edge". We'll create that. What's happening in the background is another new product that we're coming out with. We refer to it as Foundry object peering, and again, it's the way in which we synchronize these disconnected Ontologies, these Ontologies that exist on other form factors, throughout a mesh. It allows us to create these collaborative workflows that tie together users who are on different points of compute, to be able to work together seamlessly even if they might be interfacing with different devices.
+
+### [07:19-12:38] Demo: disconnected asset-inspection workflow on Android
+
+[07:19] **Luke Wing:** Now, judging by people's faces, I would say like 30% of you are freaking jazzed right now. You definitely do. But you work here, Joe, so that doesn't count. The rest of you are probably thinking something along the lines of, "This is great, but I don't have a closet full of edge devices to make a mesh with." And I hear you. I understand. You should try it, it's a lot of fun, and they're relatively cheap. But you probably do have one of these, just a standard phone. This kind of gets to the second design principle that we targeted when building the Embedded Ontology, and it's this idea that we want our customers, the folks using this, to be able to leverage the investments that they've already made, to be able to leverage the devices that they already have in their field. So I have a quick demonstration here that's actually going to be looking at a bit of a disconnected workflow that's powered by an Android OSDK app running the Embedded Ontology. Let me pull up this Workshop here. You can see this one looks way better because it's Workshop and it makes things easy. But the story here is I am a technician that's deployed out into the field to do asset management. So I have assets all around the world, and I need to go in, inspect them, collect information, report different problems, and then sync those back into my downstream Ontology and Foundry ecosystem such that they can be properly triaged and maintenance technicians can be dispatched to the area. Now, importantly, these assets exist in the field. The field is not near the cloud and it's rather disconnected, and so when I go out there I'm not going to have access to the same cloud infrastructure that I'm used to. So I'm going to bring with me an application. Let me jump into Android Studio here. We are back in the world of not-as-pretty UIs, but it's very functional. This application allows me to do a very simple workflow. I can document different information about the asset and then sync it back for triaging, such that work can be executed downstream. Now, like I said, we're in the field, we do not have connectivity, so I'm going to simulate that by just disconnecting from the Wi-Fi on the phone right here. You can see in the top left we are in fact offline. So I'm going to go ahead and just take a foot [?]. You don't want that, you do want this. Go ahead and take a photo of the... did that work? That's fine. We'll report some sort of issue: the seriously [?] is broken. And then we'll give it an asset ID, because I need one. We'll go ahead and submit. Now, as you see, that submission was reported as successful, but we're also offline. So what's happening here, again, we're running the entire Ontology just on the phone. So that submission was successful. That Android application that's running on the phone was using just OSDK to write to a completely local Ontology, and thus the workflow succeeded. You can imagine extrapolating this out to much more complex workflows. Anything you can build with the Ontology and the OSDK can be run entirely disconnected. But this information isn't now just locked down at the edge. It's not a traditional edge investment where you pour a bunch of money in and all your data is now locked into a portion of your enterprise that you can't access. This is still just the Ontology, and it's made to interoperate with our cloud ecosystem. So I can go ahead and just reconnect to the Wi-Fi. What you'll see is, after a second, we boot back online, and Foundry object peering is going to synchronize in the background. I can jump back over to my cloud Workshop, and you'll see that the tank task [?] has automatically synchronized with my beautiful picture of a broken truck. So this will now go through the normal process, resynchronize, and go through any downstream applications inside of my cloud ecosystem, effectively connecting my operations at the edge. Oh boy, okay. Remember that thing that we had with Evals, where you can make sure that your LLMs don't hallucinate? I'm not using that. And so the truck has a flat tire on the front left side, which is completely deflated. It's on the side of the road in a rural area. Wow, this is really a problem, and we'll have to take care of it. But you can see how we can connect our operations in the cloud and at the edge, enabling these workflows to stay connected even if the individual users are not at any point in time, really bringing more capabilities to places that the Ontology hasn't gone before.
+
+### [12:38-13:54] The Ontology as an API layer for the physical world
+
+[12:38] **Luke Wing:** Now finally, I'd like to chat a bit through the third way I think about the Embedded Ontology, and this one's a bit more abstract, so bear with me. We generally talk about the Ontology as a digital twin. You know, it's the nouns and the verbs of your organization, the API layer that you can interact with in the digital world. I've always felt that the Ontology was particularly compelling when it was used to model reality: the physical world, the tangible assets that I can point to in a room, the things that manifest physically, your phones, your trucks, your drones, your Pis, whatever it might be, and not only what they are but what they can do, the actions they can take, the way in which I can leverage them, the way they interact with their environment. So when you take this class of assets that almost lends itself to be modeled by the Ontology, and you pair that with the fact that we can now deploy the Ontology incredibly close to, or even on, the asset itself, well, it allows the Ontology to go from just being a digital twin to these style of assets to functionally being these assets, being their API layer. This allows you to expose them through anything that's Ontology-aware, whether it's your Workshops, whether it's your OSDK apps, whether it's your AI agents, effectively giving them a portal to the physical world.
+
+### [13:54-17:05] Demo: coordinate tasking of a camera through the Ontology
+
+[13:54] **Luke Wing:** Now, I understand I just said a bunch of nonsense, so we're going to look at another demo right here, and this is the one that will probably work. I have a camera that is sitting on a roof somewhere, allegedly, and I would like to interact with it through Palantir, through the Ontology. So again, like I said, I'm going to model it in the way that I think about it in the real world. I have the camera itself, and, you know, it's meaningful to me, it's a real thing, so I'll give some properties on it. It's got a location, latitude and longitude, a model, a serial number. But then it's not just the thing, it's what I can do with it. This particular camera is excellent at panning and tilting and zooming, and so I will encode that into my Ontology API layer through a PTZ coordinate task. This essentially gives me the ability to hand the camera a geolocation, and it will point to it. Now from here I can generate just your standard OSDK app, and I can take that Ontology and deploy it out to something that's connected to the device. In this case this is just going to be on my laptop because I have a network connection to the device, but I just implemented a stupid simple application that feeds telemetry from the camera, its connectivity status, things like that, as well as listens for the creation of these objects, running on board. So I can go ahead and just run this script here. Did my terminal bug out? I think it's working. Things are just freaking out. Go ahead and run this here. And like I said, this is just the Ontology, and it's the Embedded Ontology, so of course I can interact with this entirely locally. But I also want to showcase how, because this is just the Ontology under the hood, we can interact with it in the ways that we always use the Ontology. So I can jump into something like just a normal Workshop application, and using all of our prebuilt widgets, just drop the camera object directly on board. You can see it renders here on the building that it's hypothetically placed on. I can go to something that's recognizable, like this weird pointy building, and using just the built-in map widget inside of Workshop, go ahead and find my coordinate tasking application, and assuming our network latency isn't super bad, that action should apply and we should see the camera actually move. Real... oh, you've got to be kidding me, seriously. Let me check the... oh, okay. Unfortunately I'm running through about seven network hops, and so we're going to see if this is actually going to work for us. There we go. All right, so rerunning it, we picked up the Ontology object that I created cloud-side. It synced through Foundry object peering to my laptop, to the code that's running on my device, was then passed to the camera's driver, and actuated fully through the Ontology, essentially connecting the physical world with all of its cloud counterparts.
+
+### [17:05-18:02] Roadmap and private beta
+
+[17:05] **Luke Wing:** And we don't want to just stop here. The idea is that we want to push the Ontology everywhere it's needed. I think Chad tweeted this morning that the Ontology is everywhere, and we're taking that seriously. We're actively developing to push the Ontology to microcontrollers, the chips that exist in infrastructure all around the world, hoping to bridge the divide between the physical and the digital world and, importantly, expose it to our builders. So I'm very excited with that. We are introducing a private beta of all of this work and are actively looking for people to partner with. So if you have questions, you have ideas, you have use cases, just let me know. Thank you very
+
+## Key facts
+| Fact | Value | Time |
+| --- | --- | --- |
+| Embedded Ontology | Lightweight hosting infrastructure running the Foundry Ontology object system on nearly any device | 03:22 |
+| Reasons to run the Ontology at the edge | Three: decentralized workflows, leveraging existing devices even when disconnected, Ontology as API layer for the physical world | 04:02 |
+| Demo hardware | Raspberry Pi 5 with battery pack and router connected to a VPN | 06:00 |
+| Foundry object peering | New product that synchronizes disconnected Ontologies across a mesh, bidirectionally | 06:39 |
+| Offline Android demo | OSDK app wrote to a completely local Ontology, then synchronized after Wi-Fi reconnect | 10:37 |
+| Camera demo | Seven network hops between the cloud-side action and the camera; PTZ coordinate task | 16:26 |
+| Panasonic example | Battery production requires millisecond-level latency | 02:02 |
+| Availability | Private beta; partners sought | 17:42 |
+
+## Corrections log
+| Time | Raw | Corrected | Confidence | Reason |
+| --- | --- | --- | --- | --- |
+| 00:44 | paler | Palantir | high | Company name misrecognized |
+| 02:42 | palente here | Palantir | high | Company name misrecognized |
+| 13:54 | paler | Palantir | high | Company name misrecognized |
+| 02:42 | War uh warp speed progress or program | Warp Speed program | medium | Program name garbled; filler removed |
+| 02:42 | reinitz | reinitz [?] | low | Word unclear; raw wording kept |
+| 03:22 | went online | when online | medium | Phrase fits sentence about interoperating with cloud infrastructure |
+| 03:22 | embeded ontology | Embedded Ontology | high | Product name; misspelling |
+| 04:02 | antology | Ontology | high | Product term misrecognized |
+| 04:02 | boot | boot [?] | low | Word unclear; raw wording kept |
+| 01:22 | raspberry pies / pies | Raspberry Pis / Pis | high | Device name (Raspberry Pi); also at 12:38 |
+| 04:43 | osdk / ostk | OSDK | high | Product acronym; also 13:16 "ostk apps" |
+| 06:39 | foundary object peering | Foundry object peering | high | Product name misspelled; also 11:20 |
+| 08:38 | founder ecosystem | Foundry ecosystem | high | Product name misrecognized |
+| 16:26 | founder peering | Foundry object peering | medium | Product name misrecognized and shortened |
+| 07:58 | we talk targeted | we targeted | medium | Misrecognized verb in "design principle that we targeted" |
+| 09:58 | take a foot | take a foot [?] | low | Likely "photo" but not certain; raw wording kept |
+| 09:58 | seriously is broken | seriously [?] is broken | low | Word unclear; raw wording kept |
+| 10:37 | intelly | Ontology | medium | Context: "this is still just the Ontology" |
+| 11:20 | tank task | tank task [?] | low | Word unclear; raw wording kept |
+| 11:20 | we boot on online | we boot back online | medium | Context: reconnecting to Wi-Fi |
+| 17:05 | onology | Ontology | high | Product term misrecognized |
