@@ -1,0 +1,201 @@
+Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/sources.jsonl; do not edit it by hand.
+
+# Publications: news (part 1 of 2)
+
+Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
+
+Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sources/news-02.md.
+
+- 2026-12-02 · Joint statement on transition to post-quantum cryptography · anthropic/writing/news/joint-statement-post-quantum-cryptography.md · https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+- 2026-11-20 · Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement  · anthropic/writing/news/ipo-close.md · https://www.anthropic.com/news/ipo-close
+- 2026-11-18 · Anthropic prices initial public offering  · anthropic/writing/news/anthropic-prices-initial-public-offering.md · https://www.anthropic.com/news/anthropic-prices-initial-public-offering
+- 2026-11-10 · Anthropic launches roadshow for proposed initial public offering · anthropic/writing/news/roadshow-launch.md · https://www.anthropic.com/news/roadshow-launch
+- 2026-11-09 · Introducing Claude Fable 5.2 and Claude Mythos 5.2 · anthropic/writing/news/claude-fable-and-mythos-5-2.md · https://www.anthropic.com/claude-fable-and-mythos-5-2
+- 2026-10-28 · AI for Science expands to foundations and research institutions · anthropic/writing/news/ai-for-science-expands-foundations-research-institutions.md · https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions
+- 2026-10-27 · Expanding our partnership with GSA to bring Claude to all levels of government · anthropic/writing/news/expanding-partnership-gsa.md · https://www.anthropic.com/news/expanding-partnership-gsa
+- 2026-10-26 · Anthropic files S-1 with the SEC for proposed initial public offering · anthropic/writing/news/s1-sec.md · https://www.anthropic.com/news/s1-sec
+- 2026-10-22 · Donating Agent Skills to the Agentic AI Foundation · anthropic/writing/news/donating-agent-skills-to-the-agentic-ai-foundation.md · https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
+- 2026-10-22 · Open call for guest investigators in the life sciences · anthropic/writing/news/open-call-guest-investigators-life-sciences.md · https://www.anthropic.com/news/open-call-guest-investigators-life-sciences
+- 2026-10-21 · Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust · anthropic/writing/news/christopher-stubbs-joins-long-term-benefit-trust.md · https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust
+- 2026-10-18 · Investing in the public benefit · anthropic/writing/news/public-benefit-fund.md · https://www.anthropic.com/news/public-benefit-fund
+- 2026-10-15 · An update on independent evaluators · anthropic/writing/news/an-update-on-independent-evaluators.md · https://www.anthropic.com/news/an-update-on-independent-evaluators
+- 2026-10-14 · Preparing for the 2026 US midterms · anthropic/writing/news/2026-us-midterms.md · https://www.anthropic.com/news/2026-us-midterms
+- 2026-10-14 · Anthropic opens Singapore office and signs MOU with the Government of Singapore · anthropic/writing/news/singapore-office-opening.md · https://www.anthropic.com/news/singapore-office-opening
+- 2026-10-12 · Strengthening our defenses against distillation attacks · anthropic/writing/news/distillation-defenses.md · https://www.anthropic.com/news/distillation-defenses
+- 2026-10-08 · 2026 Usage Policy update · anthropic/writing/news/2026-usage-policy-update.md · https://www.anthropic.com/news/2026-usage-policy-update
+- 2026-10-08 · Introducing the Anthropic Cyber Mission · anthropic/writing/news/anthropic-cyber-mission.md · https://www.anthropic.com/news/anthropic-cyber-mission
+- 2026-10-08 · Building on our commitment to American scientific discovery · anthropic/writing/news/genesis-mission-commitment.md · https://www.anthropic.com/news/genesis-mission-commitment
+- 2026-10-07 · Introducing Claude Haiku 5.5 · anthropic/writing/news/claude-haiku-5-5.md · https://www.anthropic.com/claude-haiku-5-5
+- 2026-10-06 · Expanding the Cyber Verification Program · anthropic/writing/news/cyber-verification-program.md · https://www.anthropic.com/news/cyber-verification-program
+- 2026-10-02 · Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap · anthropic/writing/news/claude-frontier-academy.md · https://www.anthropic.com/news/claude-frontier-academy
+- 2026-10-01 · Barclays scales Claude to upgrade operations and improve client experience  · anthropic/writing/news/barclays-scales-claude.md · https://www.anthropic.com/news/barclays-scales-claude
+- 2026-09-28 · Introducing Claude Sonnet 5.5 · anthropic/writing/news/claude-sonnet-5-5.md · https://www.anthropic.com/claude-sonnet-5-5
+- 2026-09-22 · Introducing Claude Opus 5.5 · anthropic/writing/news/claude-opus-5-5.md · https://www.anthropic.com/claude-opus-5-5
+- 2026-09-18 ·  Partnering with Accenture on embedded evaluation · anthropic/writing/news/accenture-embedded-evaluation.md · https://www.anthropic.com/news/accenture-embedded-evaluation
+- 2026-09-17 · Introducing the Life Sciences Verification Program · anthropic/writing/news/life-sciences-verification-program.md · https://www.anthropic.com/news/life-sciences-verification-program
+- 2026-09-01 · Developing Enterprise Frontier Safeguards with our customers · anthropic/writing/news/enterprise-frontier-safeguards.md · https://www.anthropic.com/news/enterprise-frontier-safeguards
+- 2026-09 · Introducing Claude Fable 5.1 and Claude Mythos 5.1 · anthropic/writing/news/claude-fable-and-mythos-5-1.md · https://www.anthropic.com/claude-fable-and-mythos-5-1
+- 2026-08-31 · Improving our alignment and security efforts · anthropic/writing/news/improving-alignment-security-efforts.md · https://www.anthropic.com/news/improving-alignment-security-efforts
+- 2026-08-27 ·  Expanding our support for scientists · anthropic/writing/news/expanding-support-for-scientists.md · https://www.anthropic.com/news/expanding-support-for-scientists
+- 2026-08-27 · Previewing the Model Hardware Standard · anthropic/writing/news/model-hardware-standard-research-preview.md · https://www.anthropic.com/news/model-hardware-standard-research-preview
+- 2026-08-25 · Funding better evaluations of AI’s impact on wellbeing · anthropic/writing/news/wellbeing-research-grants.md · https://www.anthropic.com/news/wellbeing-research-grants
+- 2026-08-14 · How Claude’s text watermark works · anthropic/writing/news/claude-text-watermark.md · https://www.anthropic.com/news/claude-text-watermark
+- 2026-08-07 · Improving Fable 5's biology safeguards · anthropic/writing/news/improving-fable-5-s-biology-safeguards.md · https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards
+- 2026-08-04 · Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer · anthropic/writing/news/tino-cuellar.md · https://www.anthropic.com/news/tino-cuellar
+- 2026-07-30 · Investigating three real-world incidents in our cybersecurity evaluations · anthropic/writing/news/investigating-incidents-cybersecurity-evals.md · https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals
+- 2026-07-27 · Cognizant and Anthropic expand their partnership to bring Claude to enterprise clients · anthropic/writing/news/cognizant-anthropic.md · https://www.anthropic.com/news/cognizant-anthropic
+- 2026-07-27 · Our position on open-weights models · anthropic/writing/news/position-open-weights-models.md · https://www.anthropic.com/news/position-open-weights-models
+- 2026-07-24 · Introducing Claude Opus 5 · anthropic/writing/news/claude-opus-5.md · https://www.anthropic.com/news/claude-opus-5
+- 2026-07-22 · Ask Claude about the Anthropic Economic Index · anthropic/writing/news/anthropic-economic-index-connector.md · https://www.anthropic.com/news/anthropic-economic-index-connector
+- 2026-07-22 · A research agenda for the Economic Futures Research Fund · anthropic/writing/news/economic-futures-research-fund-agenda.md · https://www.anthropic.com/news/economic-futures-research-fund-agenda
+- 2026-07-21 · Anthropic is donating another $20 million to Public First Action · anthropic/writing/news/donation-public-first-action.md · https://www.anthropic.com/news/donation-public-first-action
+- 2026-07-20 · Apply for Anthropic’s AI for Science rare disease research grants · anthropic/writing/news/rare-disease-research-grants.md · https://www.anthropic.com/news/rare-disease-research-grants
+- 2026-07-14 · Anthropic commits $10 million to Canadian AI research · anthropic/writing/news/canadian-ai-research.md · https://www.anthropic.com/news/canadian-ai-research
+- 2026-07-14 · Introducing Claude for Teachers · anthropic/writing/news/claude-for-teachers.md · https://www.anthropic.com/news/claude-for-teachers
+- 2026-07-09 · Ben Bernanke appointed to Anthropic’s Long-Term Benefit Trust  · anthropic/writing/news/ben-bernanke.md · https://www.anthropic.com/news/ben-bernanke
+- 2026-07-09 · Inviting hard questions · anthropic/writing/news/hard-questions.md · https://www.anthropic.com/news/hard-questions
+- 2026-07-09 · Introducing a way to reflect on how you use Claude · anthropic/writing/news/reflect-with-claude.md · https://www.anthropic.com/news/reflect-with-claude
+- 2026-07-09 · UST is bringing Claude to physical AI · anthropic/writing/news/ust-claude.md · https://www.anthropic.com/news/ust-claude
+- 2026-07-06 · Government of Alberta uses Claude to find and fix cybersecurity vulnerabilities across government systems · anthropic/writing/news/alberta-government-claude-cybersecurity.md · https://www.anthropic.com/news/alberta-government-claude-cybersecurity
+- 2026-07-02 · More details on Fable 5’s cyber safeguards and our jailbreak framework · anthropic/writing/news/fable-safeguards-jailbreak-framework.md · https://www.anthropic.com/news/fable-safeguards-jailbreak-framework
+- 2026-06-30 · Claude Science, an AI workbench for scientists, is now available · anthropic/writing/news/claude-science-ai-workbench.md · https://www.anthropic.com/news/claude-science-ai-workbench
+- 2026-06-30 · Introducing Claude Sonnet 5 · anthropic/writing/news/claude-sonnet-5.md · https://www.anthropic.com/news/claude-sonnet-5
+- 2026-06-30 · Redeploying Fable 5 · anthropic/writing/news/redeploying-fable-5.md · https://www.anthropic.com/news/redeploying-fable-5
+- 2026-06-23 · Introducing Claude Tag · anthropic/writing/news/introducing-claude-tag.md · https://www.anthropic.com/news/introducing-claude-tag
+- 2026-06-17 · Anthropic opens Seoul office and announces new partnerships across the Korean AI ecosystem · anthropic/writing/news/seoul-office-partnerships-korean-ai-ecosystem.md · https://www.anthropic.com/news/seoul-office-partnerships-korean-ai-ecosystem
+- 2026-06-12 · Statement on the US government directive to suspend access to Fable 5 and Mythos 5 · anthropic/writing/news/fable-mythos-access.md · https://www.anthropic.com/news/fable-mythos-access
+- 2026-06-12 · TCS and Anthropic partner to bring Claude to regulated industries · anthropic/writing/news/tcs-anthropic-partnership.md · https://www.anthropic.com/news/tcs-anthropic-partnership
+- 2026-06-11 · Introducing Claude Corps · anthropic/writing/news/claude-corps.md · https://www.anthropic.com/news/claude-corps
+- 2026-06-11 · DXC will integrate Claude into the systems banks, airlines, and other regulated industries rely on · anthropic/writing/news/dxc-anthropic-alliance.md · https://www.anthropic.com/news/dxc-anthropic-alliance
+- 2026-06-09 · Claude Fable 5 and Claude Mythos 5 · anthropic/writing/news/claude-fable-5-mythos-5.md · https://www.anthropic.com/news/claude-fable-5-mythos-5
+- 2026-06-03 · What we learned mapping a year’s worth of AI-enabled cyber threats · anthropic/writing/news/AI-enabled-cyber-threats-mitre-attack.md · https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack
+- 2026-06-03 · Introducing the Services Track and Partner Hub of the Claude Partner Network · anthropic/writing/news/services-track-partner-hub.md · https://www.anthropic.com/news/services-track-partner-hub
+- 2026-06-02 · Expanding Project Glasswing · anthropic/writing/news/expanding-project-glasswing.md · https://www.anthropic.com/news/expanding-project-glasswing
+- 2026-06-01 · Anthropic confidentially submits draft S-1 to the SEC · anthropic/writing/news/confidential-draft-s1-sec.md · https://www.anthropic.com/news/confidential-draft-s1-sec
+- 2026-05-28 · Introducing Claude Opus 4.8 · anthropic/writing/news/claude-opus-4-8.md · https://www.anthropic.com/news/claude-opus-4-8
+- 2026-05-28 · Anthropic raises $65B in Series H funding at $965B post-money valuation · anthropic/writing/news/series-h.md · https://www.anthropic.com/news/series-h
+- 2026-05-27 · Anthropic opens Milan office to support Italian enterprise, research, and developers · anthropic/writing/news/milan-office-opening.md · https://www.anthropic.com/news/milan-office-opening
+- 2026-05-26 · Anthropic appoints KiYoung Choi as Representative Director of Korea ahead of Seoul office opening · anthropic/writing/news/kiyoung-choi-representative-director-anthropic-korea.md · https://www.anthropic.com/news/kiyoung-choi-representative-director-anthropic-korea
+- 2026-05-25 · Anthropic co-founder Chris Olah's remarks on Pope Leo XIV's encyclical "Magnifica humanitas" · anthropic/writing/news/chris-olah-pope-leo-encyclical.md · https://www.anthropic.com/news/chris-olah-pope-leo-encyclical
+- 2026-05-22 · Project Glasswing: An initial update · anthropic/writing/news/glasswing-initial-update.md · https://www.anthropic.com/news/glasswing-initial-update
+- 2026-05-19 · KPMG integrates Claude across its core business and workforce of more than 276,000 in strategic alliance · anthropic/writing/news/anthropic-kpmg.md · https://www.anthropic.com/news/anthropic-kpmg
+- 2026-05-19 · Widening the conversation on frontier AI · anthropic/writing/news/widening-conversation-ai.md · https://www.anthropic.com/news/widening-conversation-ai
+- 2026-05-18 · Anthropic acquires Stainless · anthropic/writing/news/anthropic-acquires-stainless.md · https://www.anthropic.com/news/anthropic-acquires-stainless
+- 2026-05-14 · 2028: Two scenarios for global AI leadership · anthropic/writing/news/2028-ai-leadership.md · https://www.anthropic.com/news/2028-ai-leadership
+- 2026-05-14 · Anthropic forms $200 million partnership with the Gates Foundation · anthropic/writing/news/gates-foundation-partnership.md · https://www.anthropic.com/news/gates-foundation-partnership
+- 2026-05-14 · PwC is deploying Claude to build technology, execute deals, and reinvent enterprise functions for clients · anthropic/writing/news/pwc-expanded-partnership.md · https://www.anthropic.com/news/pwc-expanded-partnership
+- 2026-05-13 · Introducing Claude for Small Business · anthropic/writing/news/claude-for-small-business.md · https://www.anthropic.com/news/claude-for-small-business
+- 2026-05-07 · Focus areas for The Anthropic Institute · anthropic/writing/news/anthropic-institute-agenda.md · https://www.anthropic.com/news/anthropic-institute-agenda
+- 2026-05-06 · Higher usage limits for Claude and a compute deal with SpaceX · anthropic/writing/news/higher-limits-spacex.md · https://www.anthropic.com/news/higher-limits-spacex
+- 2026-05-05 · Agents for financial services · anthropic/writing/news/finance-agents.md · https://www.anthropic.com/news/finance-agents
+- 2026-05-04 · Building a new enterprise AI services company with Blackstone, Hellman & Friedman, and Goldman Sachs  · anthropic/writing/news/enterprise-ai-services-company.md · https://www.anthropic.com/news/enterprise-ai-services-company
+- 2026-04-28 · Claude for Creative Work · anthropic/writing/news/claude-for-creative-work.md · https://www.anthropic.com/news/claude-for-creative-work
+- 2026-04-27 · Anthropic names Theo Hourmouzis General Manager of Australia & New Zealand and officially opens Sydney office · anthropic/writing/news/theo-hourmouzis-general-manager-australia-new-zealand.md · https://www.anthropic.com/news/theo-hourmouzis-general-manager-australia-new-zealand
+- 2026-04-24 · Anthropic and NEC collaborate to build Japan’s largest AI engineering workforce · anthropic/writing/news/anthropic-nec.md · https://www.anthropic.com/news/anthropic-nec
+- 2026-04-24 · An update on our election safeguards · anthropic/writing/news/election-safeguards-update.md · https://www.anthropic.com/news/election-safeguards-update
+- 2026-04-20 · Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute · anthropic/writing/news/anthropic-amazon-compute.md · https://www.anthropic.com/news/anthropic-amazon-compute
+- 2026-04-17 · Introducing Claude Design by Anthropic Labs · anthropic/writing/news/claude-design-anthropic-labs.md · https://www.anthropic.com/news/claude-design-anthropic-labs
+- 2026-04-16 · Introducing Claude Opus 4.7 · anthropic/writing/news/claude-opus-4-7.md · https://www.anthropic.com/news/claude-opus-4-7
+- 2026-04-14 ·  Anthropic’s Long-Term Benefit Trust appoints Vas Narasimhan to Board of Directors · anthropic/writing/news/narasimhan-board.md · https://www.anthropic.com/news/narasimhan-board
+- 2026-04-06 · Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute · anthropic/writing/news/google-broadcom-partnership-compute.md · https://www.anthropic.com/news/google-broadcom-partnership-compute
+- 2026-03-31 · Australian government and Anthropic sign MOU for AI safety and research  · anthropic/writing/news/australia-MOU.md · https://www.anthropic.com/news/australia-MOU
+- 2026-03-12 · Anthropic invests $100 million into the Claude Partner Network · anthropic/writing/news/claude-partner-network.md · https://www.anthropic.com/news/claude-partner-network
+- 2026-03-11 · Introducing The Anthropic Institute · anthropic/writing/news/the-anthropic-institute.md · https://www.anthropic.com/news/the-anthropic-institute
+- 2026-03-10 · Sydney will become Anthropic’s fourth office in Asia-Pacific  · anthropic/writing/news/sydney-fourth-office-asia-pacific.md · https://www.anthropic.com/news/sydney-fourth-office-asia-pacific
+- 2026-03-06 · Partnering with Mozilla to improve Firefox’s security · anthropic/writing/news/mozilla-firefox-security.md · https://www.anthropic.com/news/mozilla-firefox-security
+- 2026-03-05 · Where things stand with the Department of War · anthropic/writing/news/where-stand-department-war.md · https://www.anthropic.com/news/where-stand-department-war
+- 2026-02-27 · Statement on the comments from Secretary of War Pete Hegseth · anthropic/writing/news/statement-comments-secretary-war.md · https://www.anthropic.com/news/statement-comments-secretary-war
+- 2026-02-26 · Statement from Dario Amodei on our discussions with the Department of War  · anthropic/writing/news/statement-department-of-war.md · https://www.anthropic.com/news/statement-department-of-war
+- 2026-02-25 · Anthropic acquires Vercept to advance Claude's computer use capabilities · anthropic/writing/news/acquires-vercept.md · https://www.anthropic.com/news/acquires-vercept
+- 2026-02-25 · An update on our model deprecation commitments for Claude Opus 3 · anthropic/writing/news/deprecation-updates-opus-3.md · https://www.anthropic.com/news/deprecation-updates-opus-3
+- 2026-02-24 · Anthropic’s Responsible Scaling Policy: Version 3.0 · anthropic/writing/news/responsible-scaling-policy-v3.md · https://www.anthropic.com/news/responsible-scaling-policy-v3
+- 2026-02-23 · Detecting and preventing distillation attacks  · anthropic/writing/news/detecting-and-preventing-distillation-attacks.md · https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks
+- 2026-02-20 · Making frontier cybersecurity capabilities available to defenders · anthropic/writing/news/claude-code-security.md · https://www.anthropic.com/news/claude-code-security
+- 2026-02-17 · Anthropic and Infosys collaborate to build AI agents for telecommunications and other regulated industries · anthropic/writing/news/anthropic-infosys.md · https://www.anthropic.com/news/anthropic-infosys
+- 2026-02-17 · Anthropic and the Government of Rwanda sign MOU for AI in health and education · anthropic/writing/news/anthropic-rwanda-mou.md · https://www.anthropic.com/news/anthropic-rwanda-mou
+- 2026-02-17 · Introducing Claude Sonnet 4.6 · anthropic/writing/news/claude-sonnet-4-6.md · https://www.anthropic.com/news/claude-sonnet-4-6
+- 2026-02-16 · Anthropic opens Bengaluru office and announces new partnerships across India      · anthropic/writing/news/bengaluru-office-partnerships-across-india.md · https://www.anthropic.com/news/bengaluru-office-partnerships-across-india
+- 2026-02-13 · Anthropic partners with CodePath to bring Claude to the US’s largest collegiate computer science program · anthropic/writing/news/anthropic-codepath-partnership.md · https://www.anthropic.com/news/anthropic-codepath-partnership
+- 2026-02-13 · Chris Liddell appointed to Anthropic’s board of directors · anthropic/writing/news/chris-liddell-appointed-anthropic-board.md · https://www.anthropic.com/news/chris-liddell-appointed-anthropic-board
+- 2026-02-12 · Anthropic raises $30 billion in Series G funding at $380 billion post-money valuation · anthropic/writing/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation.md · https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation
+- 2026-02-12 · Anthropic is donating $20 million to Public First Action · anthropic/writing/news/donate-public-first-action.md · https://www.anthropic.com/news/donate-public-first-action
+- 2026-02-11 · Covering electricity price increases from our data centers · anthropic/writing/news/covering-electricity-price-increases.md · https://www.anthropic.com/news/covering-electricity-price-increases
+- 2026-02-05 · Introducing Claude Opus 4.6 · anthropic/writing/news/claude-opus-4-6.md · https://www.anthropic.com/news/claude-opus-4-6
+- 2026-02-04 · Claude is a space to think · anthropic/writing/news/claude-is-a-space-to-think.md · https://www.anthropic.com/news/claude-is-a-space-to-think
+- 2026-02-03 · Apple’s Xcode now supports the Claude Agent SDK · anthropic/writing/news/apple-xcode-claude-agent-sdk.md · https://www.anthropic.com/news/apple-xcode-claude-agent-sdk
+- 2026-02-02 · Anthropic partners with Allen Institute and Howard Hughes Medical Institute to accelerate scientific discovery · anthropic/writing/news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute.md · https://www.anthropic.com/news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute
+- 2026-01-28 · ServiceNow chooses Claude to power customer apps and increase internal productivity · anthropic/writing/news/servicenow-anthropic-claude.md · https://www.anthropic.com/news/servicenow-anthropic-claude
+- 2026-01-27 · Anthropic partners with the UK Government to bring AI assistance to GOV.UK services · anthropic/writing/news/gov-UK-partnership.md · https://www.anthropic.com/news/gov-UK-partnership
+- 2026-01-22 · Claude's new constitution · anthropic/writing/news/claude-new-constitution.md · https://www.anthropic.com/news/claude-new-constitution
+- 2026-01-21 · Anthropic and Teach For All launch global AI training initiative for educators · anthropic/writing/news/anthropic-teach-for-all.md · https://www.anthropic.com/news/anthropic-teach-for-all
+- 2026-01-21 · Mariano-Florentino Cuéllar appointed to Anthropic’s Long-Term Benefit Trust · anthropic/writing/news/mariano-florentino-long-term-benefit-trust.md · https://www.anthropic.com/news/mariano-florentino-long-term-benefit-trust
+- 2026-01-16 · Anthropic appoints Irina Ghose as Managing Director of India ahead of Bengaluru office opening · anthropic/writing/news/anthropic-appoints-irina-ghose-as-managing-director-of-india.md · https://www.anthropic.com/news/anthropic-appoints-irina-ghose-as-managing-director-of-india
+- 2026-01-13 · Introducing Labs · anthropic/writing/news/introducing-anthropic-labs.md · https://www.anthropic.com/news/introducing-anthropic-labs
+- 2026-01-11 · Advancing Claude in healthcare and the life sciences · anthropic/writing/news/healthcare-life-sciences.md · https://www.anthropic.com/news/healthcare-life-sciences
+- 2025-12-19 · Sharing our compliance framework for California's Transparency in Frontier AI Act · anthropic/writing/news/compliance-framework-SB53.md · https://www.anthropic.com/news/compliance-framework-SB53
+- 2025-12-18 · Working with the US Department of Energy to unlock the next era of scientific discovery · anthropic/writing/news/genesis-mission-partnership.md · https://www.anthropic.com/news/genesis-mission-partnership
+- 2025-12-18 · Protecting the wellbeing of our users · anthropic/writing/news/protecting-well-being-of-users.md · https://www.anthropic.com/news/protecting-well-being-of-users
+- 2025-12-09 · Accenture and Anthropic launch multi-year partnership to move enterprises from AI pilots to production · anthropic/writing/news/anthropic-accenture-partnership.md · https://www.anthropic.com/news/anthropic-accenture-partnership
+- 2025-12-09 · Donating the Model Context Protocol and establishing the Agentic AI Foundation · anthropic/writing/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation.md · https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation
+- 2025-12-03 · Anthropic acquires Bun as Claude Code reaches $1B milestone · anthropic/writing/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone.md · https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone
+- 2025-12-03 · Snowflake and Anthropic announce $200 million partnership to bring agentic AI to global enterprises · anthropic/writing/news/snowflake-anthropic-expanded-partnership.md · https://www.anthropic.com/news/snowflake-anthropic-expanded-partnership
+- 2025-12-02 · Claude for Nonprofits · anthropic/writing/news/claude-for-nonprofits.md · https://www.anthropic.com/news/claude-for-nonprofits
+- 2025-11-24 · Introducing Claude Opus 4.5 · anthropic/writing/news/claude-opus-4-5.md · https://www.anthropic.com/news/claude-opus-4-5
+- 2025-11-18 · Claude now available in Microsoft Foundry and Microsoft 365 Copilot · anthropic/writing/news/claude-in-microsoft-foundry.md · https://www.anthropic.com/news/claude-in-microsoft-foundry
+- 2025-11-18 · Microsoft, NVIDIA, and Anthropic announce strategic partnerships · anthropic/writing/news/microsoft-nvidia-anthropic-announce-strategic-partnerships.md · https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships
+- 2025-11-18 · Anthropic partners with Rwandan Government and ALX to bring AI education to hundreds of thousands of learners across Africa · anthropic/writing/news/rwandan-government-partnership-ai-education.md · https://www.anthropic.com/news/rwandan-government-partnership-ai-education
+- 2025-11-13 · Disrupting the first reported AI-orchestrated cyber espionage campaign · anthropic/writing/news/disrupting-AI-espionage.md · https://www.anthropic.com/news/disrupting-AI-espionage
+- 2025-11-13 · The state of Maryland partners with Anthropic to better serve residents · anthropic/writing/news/maryland-partnership.md · https://www.anthropic.com/news/maryland-partnership
+- 2025-11-12 · Anthropic invests $50 billion in American AI infrastructure · anthropic/writing/news/anthropic-invests-50-billion-in-american-ai-infrastructure.md · https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure
+- 2025-11-07 · New offices in Paris and Munich expand Anthropic’s European presence · anthropic/writing/news/new-offices-in-paris-and-munich-expand-european-presence.md · https://www.anthropic.com/news/new-offices-in-paris-and-munich-expand-european-presence
+- 2025-11-05 · Launching the Anthropic Economic Futures Programme in the UK and Europe · anthropic/writing/news/economic-futures-uk-europe.md · https://www.anthropic.com/news/economic-futures-uk-europe
+- 2025-11-04 · Anthropic and Iceland announce one of the world’s first national AI education pilots · anthropic/writing/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots.md · https://www.anthropic.com/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots
+- 2025-11-04 · Cognizant will make Claude available to 350,000 employees, accelerating enterprise AI adoption and internal transformation · anthropic/writing/news/cognizant-partnership.md · https://www.anthropic.com/news/cognizant-partnership
+- 2025-11-04 · Commitments on model deprecation and preservation · anthropic/writing/news/deprecation-commitments.md · https://www.anthropic.com/news/deprecation-commitments
+- 2025-10-29 · Anthropic officially opens Tokyo office, signs Memorandum of Cooperation with the Japan AI Safety Institute · anthropic/writing/news/opening-our-tokyo-office.md · https://www.anthropic.com/news/opening-our-tokyo-office
+- 2025-10-27 · Advancing Claude for Financial Services · anthropic/writing/news/advancing-claude-for-financial-services.md · https://www.anthropic.com/news/advancing-claude-for-financial-services
+- 2025-10-23 · Expanding our use of Google Cloud TPUs and Services · anthropic/writing/news/expanding-our-use-of-google-cloud-tpus-and-services.md · https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
+- 2025-10-23 · Seoul becomes Anthropic’s third office in Asia-Pacific as we continue our international growth · anthropic/writing/news/seoul-becomes-third-anthropic-office-in-asia-pacific.md · https://www.anthropic.com/news/seoul-becomes-third-anthropic-office-in-asia-pacific
+- 2025-10-21 · A statement from Dario Amodei on Anthropic's commitment to American AI leadership · anthropic/writing/news/statement-dario-amodei-american-ai-leadership.md · https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership
+- 2025-10-20 · Claude for Life Sciences · anthropic/writing/news/claude-for-life-sciences.md · https://www.anthropic.com/news/claude-for-life-sciences
+- 2025-10-15 · Introducing Claude Haiku 4.5 · anthropic/writing/news/claude-haiku-4-5.md · https://www.anthropic.com/news/claude-haiku-4-5
+- 2025-10-14 · Anthropic and Salesforce expand partnership to bring Claude to regulated industries · anthropic/writing/news/salesforce-anthropic-expanded-partnership.md · https://www.anthropic.com/news/salesforce-anthropic-expanded-partnership
+- 2025-10-07 · Expanding our global operations to India with our second Asia Pacific office · anthropic/writing/news/expanding-global-operations-to-india.md · https://www.anthropic.com/news/expanding-global-operations-to-india
+- 2025-10-07 · Rahul Patil joins Anthropic as Chief Technology Officer · anthropic/writing/news/rahul-patil-joins-anthropic.md · https://www.anthropic.com/news/rahul-patil-joins-anthropic
+- 2025-10-06 · Deloitte will make Claude available to 470,000 people across its global network · anthropic/writing/news/deloitte-anthropic-partnership.md · https://www.anthropic.com/news/deloitte-anthropic-partnership
+- 2025-09-29 · Introducing Claude Sonnet 4.5 · anthropic/writing/news/claude-sonnet-4-5.md · https://www.anthropic.com/news/claude-sonnet-4-5
+- 2025-09-29 · Enabling Claude Code to work more autonomously · anthropic/writing/news/enabling-claude-code-to-work-more-autonomously.md · https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously
+- 2025-09-26 · Anthropic expands global leadership in enterprise AI, naming Chris Ciauri as Managing Director of International · anthropic/writing/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of.md · https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of
+- 2025-09-15 · Claude is now generally available in Xcode · anthropic/writing/news/claude-in-xcode.md · https://www.anthropic.com/news/claude-in-xcode
+- 2025-09-12 · Strengthening our safeguards through collaboration with US CAISI and UK AISI  · anthropic/writing/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi.md · https://www.anthropic.com/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi
+- 2025-09-08 · Anthropic is endorsing SB 53 · anthropic/writing/news/anthropic-is-endorsing-sb-53.md · https://www.anthropic.com/news/anthropic-is-endorsing-sb-53
+- 2025-09-04 · Anthropic Signs White House Pledge to America's Youth: Investing in AI Education · anthropic/writing/news/anthropic-signs-pledge-to-americas-youth-investing-in-ai-education.md · https://www.anthropic.com/news/anthropic-signs-pledge-to-americas-youth-investing-in-ai-education
+- 2025-09-04 · Updating restrictions of sales to unsupported regions  · anthropic/writing/news/updating-restrictions-of-sales-to-unsupported-regions.md · https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions
+- 2025-09-02 · Anthropic raises $13B Series F at $183B post-money valuation · anthropic/writing/news/anthropic-raises-series-f-at-usd183b-post-money-valuation.md · https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation
+- 2025-08-28 · Updates to Consumer Terms and Privacy Policy  · anthropic/writing/news/updates-to-our-consumer-terms.md · https://www.anthropic.com/news/updates-to-our-consumer-terms
+- 2025-08-27 · Detecting and countering misuse of AI: August 2025 · anthropic/writing/news/detecting-countering-misuse-aug-2025.md · https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
+- 2025-08-27 · Introducing the Anthropic National Security and Public Sector Advisory Council · anthropic/writing/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council.md · https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council
+- 2025-08-21 · Anthropic launches higher education advisory board and AI Fluency courses · anthropic/writing/news/anthropic-higher-education-initiatives.md · https://www.anthropic.com/news/anthropic-higher-education-initiatives
+- 2025-08-21 · Developing nuclear safeguards for AI through public-private partnership  · anthropic/writing/news/developing-nuclear-safeguards-for-ai-through-public-private-partnership.md · https://www.anthropic.com/news/developing-nuclear-safeguards-for-ai-through-public-private-partnership
+- 2025-08-20 · Claude Code and new admin controls for business plans · anthropic/writing/news/claude-code-on-team-and-enterprise.md · https://www.anthropic.com/news/claude-code-on-team-and-enterprise
+- 2025-08-15 · Usage policy update · anthropic/writing/news/usage-policy-update.md · https://www.anthropic.com/news/usage-policy-update
+- 2025-08-12 · Building safeguards for Claude · anthropic/writing/news/building-safeguards-for-claude.md · https://www.anthropic.com/news/building-safeguards-for-claude
+- 2025-08-12 · Offering expanded Claude access across all three branches of the U.S. government · anthropic/writing/news/offering-expanded-claude-access-across-all-three-branches-of-government.md · https://www.anthropic.com/news/offering-expanded-claude-access-across-all-three-branches-of-government
+- 2025-08-06 · Anthropic appoints Hidetoshi Tojo as Head of Japan and announces hiring plans  · anthropic/writing/news/head-of-japan-hiring-plans.md · https://www.anthropic.com/news/head-of-japan-hiring-plans
+- 2025-08-05 · Claude Opus 4.1 · anthropic/writing/news/claude-opus-4-1.md · https://www.anthropic.com/news/claude-opus-4-1
+- 2025-08-05 · Federal government departments and agencies can now purchase Claude through the GSA schedule · anthropic/writing/news/federal-government-departments-and-agencies-can-now-purchase-claude-through-the-gsa-schedule.md · https://www.anthropic.com/news/federal-government-departments-and-agencies-can-now-purchase-claude-through-the-gsa-schedule
+- 2025-08-04 · Our framework for developing safe and trustworthy agents · anthropic/writing/news/our-framework-for-developing-safe-and-trustworthy-agents.md · https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents
+- 2025-07-30 · Anthropic Signs CMS Health Tech Ecosystem Pledge to Advance Healthcare Interoperability · anthropic/writing/news/anthropic-signs-cms-health-tech-ecosystem-pledge-to-advance-healthcare-interoperability.md · https://www.anthropic.com/news/anthropic-signs-cms-health-tech-ecosystem-pledge-to-advance-healthcare-interoperability
+- 2025-07-23 · Anthropic partners with the University of Chicago’s Becker Friedman Institute on AI economic research · anthropic/writing/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic.md · https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic
+- 2025-07-23 · Thoughts on America’s AI Action Plan · anthropic/writing/news/thoughts-on-america-s-ai-action-plan.md · https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan
+- 2025-07-21 · Build AI in America · anthropic/writing/news/build-ai-in-america.md · https://www.anthropic.com/news/build-ai-in-america
+- 2025-07-21 · Anthropic to sign the EU Code of Practice · anthropic/writing/news/eu-code-practice.md · https://www.anthropic.com/news/eu-code-practice
+- 2025-07-15 · Claude for Financial Services · anthropic/writing/news/claude-for-financial-services.md · https://www.anthropic.com/news/claude-for-financial-services
+- 2025-07-15 · Investing in energy to secure America's AI future  · anthropic/writing/news/investing-in-energy-to-secure-america-s-ai-future.md · https://www.anthropic.com/news/investing-in-energy-to-secure-america-s-ai-future
+- 2025-07-15 · Paul Smith to join Anthropic as Chief Commercial Officer · anthropic/writing/news/paul-smith-to-join-anthropic.md · https://www.anthropic.com/news/paul-smith-to-join-anthropic
+- 2025-07-14 · Anthropic and the Department of Defense to advance responsible AI in defense operations · anthropic/writing/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations.md · https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations
+- 2025-07-09 · Advancing Claude for Education · anthropic/writing/news/advancing-claude-for-education.md · https://www.anthropic.com/news/advancing-claude-for-education
+- 2025-07-09 · Lawrence Livermore National Laboratory expands Claude for Enterprise use to empower scientists and researchers · anthropic/writing/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and.md · https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and
+- 2025-07-07 · The need for transparency in Frontier AI · anthropic/writing/news/the-need-for-transparency-in-frontier-ai.md · https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai
+- 2025-06-27 · Introducing the Anthropic Economic Futures Program · anthropic/writing/news/introducing-the-anthropic-economic-futures-program.md · https://www.anthropic.com/news/introducing-the-anthropic-economic-futures-program
+- 2025-06-11 · Claude in Amazon Bedrock: Approved for use in FedRAMP High and DoD IL4/5 workloads · anthropic/writing/news/claude-in-amazon-bedrock-fedramp-high.md · https://www.anthropic.com/news/claude-in-amazon-bedrock-fedramp-high

@@ -1,0 +1,23 @@
+{
+ "www.anthropic.com": {
+  "fetched": "2026-12-05",
+  "status": 200,
+  "text": "User-Agent: * / Allow: / / Sitemap: https://www.anthropic.com/sitemap.xml",
+  "effect": "all paths allowed; no Crawl-delay",
+  "raw": "raw/robots-anthropic.txt"
+ },
+ "claude.com": {
+  "fetched": "2026-12-05",
+  "status": 200,
+  "text": "User-Agent: * / Sitemap: https://claude.com/sitemap.xml / Sitemap: https://claude.com/docs/sitemap.xml / Allow: /",
+  "effect": "all paths allowed; no Crawl-delay",
+  "raw": "raw/robots-claude.txt"
+ },
+ "claude.dev": {
+  "fetched": "2026-12-05",
+  "status": 200,
+  "text": "User-Agent: * / Allow: / / Sitemap: https://claude.dev/sitemap.xml",
+  "effect": "all paths allowed; no Crawl-delay",
+  "raw": "raw/http/<sha1(url)>.body for https://claude.dev/robots.txt"
+ }
+}
