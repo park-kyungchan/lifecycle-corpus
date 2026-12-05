@@ -538,8 +538,10 @@ def change_notes(h, changes, pages):
     if not ents:
         return []
     if h["rel"] in pages:
-        return [f"announced: as above for this page ({len(ents)} entr{'y' if len(ents) == 1 else 'ies'},"
-                f" newest {ents[-1][0]['date']}, oldest {ents[0][0]['date']})"]
+        if len(ents) == 1:
+            return [f"announced: as above for this page (1 entry, {ents[0][0]['date']})"]
+        return [f"announced: as above for this page ({len(ents)} entries, newest {ents[-1][0]['date']},"
+                f" oldest {ents[0][0]['date']})"]
     pages.add(h["rel"])
     (new, jn) = next(ej for ej in ents if ej[0]["date"] == ents[-1][0]["date"])
     (old, jo) = ents[0]
@@ -568,7 +570,7 @@ def conflict_full(c, rel=None, a=0, b=0):
     for v in c["values"]:
         mark = " [this hit]" if overlaps(v, rel, a, b) else ""
         vals.append(f"{ref(v['path'], v['lines'])} ({v.get('date') or 'undated'}) \"{short(v.get('value', ''), 100)}\"{mark}")
-    why = f" Why: {short(c['why'], 240)}" if isinstance(c.get("why"), str) else ""
+    why = f" Why: {short(c['why'], 400)}" if isinstance(c.get("why"), str) else ""
     return (f"conflict {c['id']}: {short(c['fact'])} Current: {short(c['current'])}.{why}"
             f" Passages: " + "; ".join(vals))
 

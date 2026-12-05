@@ -244,6 +244,11 @@ class Find(Base):
             self.assertEqual(later, ["announced: as above for this page (5 entries, newest 2026-02-02, oldest"
                                      " 2025-11)"])
         self.assertFalse([n for n in self.notes(DOC, "chosen once")[0] if n.startswith("announced")])
+        self.write("palantir/docs/widgetry/announcements/2026-03.md",
+                   "# Announcements\n\n## Overview moves\n\nDate published: 2026-03-02\n\n[o](/widgetry/ledger/overview/)\n")
+        flat = [n for ns in self.notes(DOC, "stamp", "--max", "20") for n in ns if n.startswith("announced")]
+        self.assertEqual(flat, ["announced: palantir/docs/widgetry/announcements/2026-03.md:3-7 (2026-03-02) Overview moves",
+                                "announced: as above for this page (1 entry, 2026-03-02)"])
         self.assertFalse([n for ns in self.notes(BLOG, "outlive") for n in ns if n.startswith("announced")])
         (twin,) = self.notes("palantir/docs/widgetry/release-notes/twin.md", "no link here")
         self.assertEqual(twin, ["published: 2026-03-09 (entry palantir/docs/widgetry/release-notes/twin.md:9-13:"
