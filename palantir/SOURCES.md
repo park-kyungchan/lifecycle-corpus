@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 153 | 282 |
-| `docs/foundry` | 807 | 3264 |
+| `docs/foundry` | 931 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
@@ -2765,21 +2765,21 @@ Hierarchical catalog of documentation pages and other official publications.
 | Understand Spark details | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-spark-details/ |
 | Usage optimization | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/usage-optimization/ |
 
-#### foundry/palantir-extension-for-visual-studio-code (0/11 copied)
+#### foundry/palantir-extension-for-visual-studio-code (11/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Active Preview | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/active-preview/ |
-| Code-defined input filtering | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/code-defined-filtering/ |
-| Debug transforms | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/debug-transforms/ |
-| Environment debugger | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/environment-debugger/ |
-| Feature list | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/extension-features/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/overview/ |
-| Python libraries | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/python-libraries/ |
-| Security considerations for local development | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/security-considerations/ |
-| Build transforms | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/transforms-build/ |
-| Preview transforms | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/transforms-preview/ |
-| Transforms type hints | not copied | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/transforms-type-hints/ |
+| Active Preview | palantir/docs/foundry/palantir-extension-for-visual-studio-code/active-preview.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/active-preview/ |
+| Code-defined input filtering | palantir/docs/foundry/palantir-extension-for-visual-studio-code/code-defined-filtering.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/code-defined-filtering/ |
+| Debug transforms | palantir/docs/foundry/palantir-extension-for-visual-studio-code/debug-transforms.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/debug-transforms/ |
+| Environment debugger | palantir/docs/foundry/palantir-extension-for-visual-studio-code/environment-debugger.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/environment-debugger/ |
+| Feature list | palantir/docs/foundry/palantir-extension-for-visual-studio-code/extension-features.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/extension-features/ |
+| Overview | palantir/docs/foundry/palantir-extension-for-visual-studio-code/overview.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/overview/ |
+| Python libraries | palantir/docs/foundry/palantir-extension-for-visual-studio-code/python-libraries.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/python-libraries/ |
+| Security considerations for local development | palantir/docs/foundry/palantir-extension-for-visual-studio-code/security-considerations.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/security-considerations/ |
+| Build transforms | palantir/docs/foundry/palantir-extension-for-visual-studio-code/transforms-build.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/transforms-build/ |
+| Preview transforms | palantir/docs/foundry/palantir-extension-for-visual-studio-code/transforms-preview.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/transforms-preview/ |
+| Transforms type hints | palantir/docs/foundry/palantir-extension-for-visual-studio-code/transforms-type-hints.md | https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/transforms-type-hints/ |
 
 #### foundry/palantir-mcp (7/7 copied)
 
@@ -3376,45 +3376,45 @@ Hierarchical catalog of documentation pages and other official publications.
 | --- | --- | --- |
 | Overview | not copied | https://www.palantir.com/docs/foundry/platform-announcements/overview/ |
 
-#### foundry/platform-overview (1/5 copied)
+#### foundry/platform-overview (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| AIP capabilities | not copied | https://www.palantir.com/docs/foundry/platform-overview/aip-capabilities/ |
-| Architecture | not copied | https://www.palantir.com/docs/foundry/platform-overview/architecture/ |
-| Development lifecycle | not copied | https://www.palantir.com/docs/foundry/platform-overview/development-life-cycle/ |
-| Interoperability | not copied | https://www.palantir.com/docs/foundry/platform-overview/interoperability/ |
+| AIP capabilities | palantir/docs/foundry/platform-overview/aip-capabilities.md | https://www.palantir.com/docs/foundry/platform-overview/aip-capabilities/ |
+| Architecture | palantir/docs/foundry/platform-overview/architecture.md | https://www.palantir.com/docs/foundry/platform-overview/architecture/ |
+| Development lifecycle | palantir/docs/foundry/platform-overview/development-life-cycle.md | https://www.palantir.com/docs/foundry/platform-overview/development-life-cycle/ |
+| Interoperability | palantir/docs/foundry/platform-overview/interoperability.md | https://www.palantir.com/docs/foundry/platform-overview/interoperability/ |
 | Overview | palantir/docs/foundry/platform-overview/overview.md | https://www.palantir.com/docs/foundry/platform-overview/overview/ |
 
-#### foundry/platform-security-management (0/11 copied)
+#### foundry/platform-security-management (11/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Migrate from and disable "Ignore inherited permissions" setting [Planned deprecation] | not copied | https://www.palantir.com/docs/foundry/platform-security-management/disabling-ignore-inherited-permissions/ |
-| Migrate from and disable "Propagate view requirements" setting [Planned deprecation] | not copied | https://www.palantir.com/docs/foundry/platform-security-management/disabling-propagate-view-requirements/ |
-| Manage granular policies | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-granular-policies/ |
-| Manage groups | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-groups/ |
-| Manage markings | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-markings/ |
-| Manage organizations and spaces | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-orgs-and-spaces/ |
-| Manage Project constraints | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-project-constraints/ |
-| Manage Project templates | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates/ |
-| Manage restricted views | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-restricted-views/ |
-| Manage roles | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-roles/ |
-| Manage users | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-users/ |
+| Migrate from and disable "Ignore inherited permissions" setting [Planned deprecation] | palantir/docs/foundry/platform-security-management/disabling-ignore-inherited-permissions.md | https://www.palantir.com/docs/foundry/platform-security-management/disabling-ignore-inherited-permissions/ |
+| Migrate from and disable "Propagate view requirements" setting [Planned deprecation] | palantir/docs/foundry/platform-security-management/disabling-propagate-view-requirements.md | https://www.palantir.com/docs/foundry/platform-security-management/disabling-propagate-view-requirements/ |
+| Manage granular policies | palantir/docs/foundry/platform-security-management/manage-granular-policies.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-granular-policies/ |
+| Manage groups | palantir/docs/foundry/platform-security-management/manage-groups.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-groups/ |
+| Manage markings | palantir/docs/foundry/platform-security-management/manage-markings.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-markings/ |
+| Manage organizations and spaces | palantir/docs/foundry/platform-security-management/manage-orgs-and-spaces.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-orgs-and-spaces/ |
+| Manage Project constraints | palantir/docs/foundry/platform-security-management/manage-project-constraints.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-project-constraints/ |
+| Manage Project templates | palantir/docs/foundry/platform-security-management/manage-project-templates.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates/ |
+| Manage restricted views | palantir/docs/foundry/platform-security-management/manage-restricted-views.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-restricted-views/ |
+| Manage roles | palantir/docs/foundry/platform-security-management/manage-roles.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-roles/ |
+| Manage users | palantir/docs/foundry/platform-security-management/manage-users.md | https://www.palantir.com/docs/foundry/platform-security-management/manage-users/ |
 
-#### foundry/platform-security-third-party (0/9 copied)
+#### foundry/platform-security-third-party (9/9 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Foundry third-party application & API guidance | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/3pa-api-guidance/ |
-| Authorizing third-party application access | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/authorizing-3pa-access/ |
-| Danger zone actions | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/danger-zone-actions/ |
-| Enabling third-party application access | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/enabling-3pa-access/ |
-| Managing third-party applications | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/manage-3pa/ |
-| Registering third-party applications | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/register-3pa/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/third-party-apps-overview/ |
-| User-generated tokens | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/user-generated-tokens/ |
-| Writing OAuth2 clients for Foundry | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/writing-oauth2-clients/ |
+| Foundry third-party application & API guidance | palantir/docs/foundry/platform-security-third-party/3pa-api-guidance.md | https://www.palantir.com/docs/foundry/platform-security-third-party/3pa-api-guidance/ |
+| Authorizing third-party application access | palantir/docs/foundry/platform-security-third-party/authorizing-3pa-access.md | https://www.palantir.com/docs/foundry/platform-security-third-party/authorizing-3pa-access/ |
+| Danger zone actions | palantir/docs/foundry/platform-security-third-party/danger-zone-actions.md | https://www.palantir.com/docs/foundry/platform-security-third-party/danger-zone-actions/ |
+| Enabling third-party application access | palantir/docs/foundry/platform-security-third-party/enabling-3pa-access.md | https://www.palantir.com/docs/foundry/platform-security-third-party/enabling-3pa-access/ |
+| Managing third-party applications | palantir/docs/foundry/platform-security-third-party/manage-3pa.md | https://www.palantir.com/docs/foundry/platform-security-third-party/manage-3pa/ |
+| Registering third-party applications | palantir/docs/foundry/platform-security-third-party/register-3pa.md | https://www.palantir.com/docs/foundry/platform-security-third-party/register-3pa/ |
+| Overview | palantir/docs/foundry/platform-security-third-party/third-party-apps-overview.md | https://www.palantir.com/docs/foundry/platform-security-third-party/third-party-apps-overview/ |
+| User-generated tokens | palantir/docs/foundry/platform-security-third-party/user-generated-tokens.md | https://www.palantir.com/docs/foundry/platform-security-third-party/user-generated-tokens/ |
+| Writing OAuth2 clients for Foundry | palantir/docs/foundry/platform-security-third-party/writing-oauth2-clients.md | https://www.palantir.com/docs/foundry/platform-security-third-party/writing-oauth2-clients/ |
 
 #### foundry/preparation (0/7 copied)
 
@@ -3428,12 +3428,12 @@ Hierarchical catalog of documentation pages and other official publications.
 | Create a simple preparation | not copied | https://www.palantir.com/docs/foundry/preparation/preparation-tutorial/ |
 | Project references | not copied | https://www.palantir.com/docs/foundry/preparation/project-references/ |
 
-#### foundry/privacy-civil-liberties (0/2 copied)
+#### foundry/privacy-civil-liberties (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/privacy-civil-liberties/overview/ |
-| Privacy and civil liberties in practice | not copied | https://www.palantir.com/docs/foundry/privacy-civil-liberties/pcl-in-practice/ |
+| Overview | palantir/docs/foundry/privacy-civil-liberties/overview.md | https://www.palantir.com/docs/foundry/privacy-civil-liberties/overview/ |
+| Privacy and civil liberties in practice | palantir/docs/foundry/privacy-civil-liberties/pcl-in-practice.md | https://www.palantir.com/docs/foundry/privacy-civil-liberties/pcl-in-practice/ |
 
 #### foundry/private-link (0/5 copied)
 
@@ -3739,12 +3739,12 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/quiver/visual-functions-overview/ |
 | Time series X/Y plots | not copied | https://www.palantir.com/docs/foundry/quiver/xy-plots/ |
 
-#### foundry/realtime-audio (0/2 copied)
+#### foundry/realtime-audio (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Build a voice-enabled OSDK application | not copied | https://www.palantir.com/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/realtime-audio/overview/ |
+| Build a voice-enabled OSDK application | palantir/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application.md | https://www.palantir.com/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application/ |
+| Overview | palantir/docs/foundry/realtime-audio/overview.md | https://www.palantir.com/docs/foundry/realtime-audio/overview/ |
 
 #### foundry/recipes (0/6 copied)
 
@@ -3851,67 +3851,67 @@ Hierarchical catalog of documentation pages and other official publications.
 | Add-on Cockpit | not copied | https://www.palantir.com/docs/foundry/sap/sap-cockpit/ |
 | Uninstall the Connector or Remote Agent | not copied | https://www.palantir.com/docs/foundry/sap/uninstall-sap/ |
 
-#### foundry/security (0/45 copied)
+#### foundry/security (45/45 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Access control propagation | not copied | https://www.palantir.com/docs/foundry/security/access-control-propagation/ |
-| View audit log details | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-log-details/ |
-| Audit Explorer [Beta] | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-overview/ |
-| Review audit log results | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-review-results/ |
-| Search and filter audit logs | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-search/ |
-| Explore user sessions | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-sessions/ |
-| Set up Audit Explorer | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-set-up/ |
-| Audit log categories | not copied | https://www.palantir.com/docs/foundry/security/audit-log-categories/ |
-| Audit logs | not copied | https://www.palantir.com/docs/foundry/security/audit-logs-overview/ |
-| Branching restricted views | not copied | https://www.palantir.com/docs/foundry/security/branching-restricted-views/ |
-| Checking permissions | not copied | https://www.palantir.com/docs/foundry/security/checking-permissions/ |
-| Classification-based Access Controls | not copied | https://www.palantir.com/docs/foundry/security/classification-based-access-controls/ |
-| Code scanning overview | not copied | https://www.palantir.com/docs/foundry/security/code-scanning-overview/ |
-| Cover pages | not copied | https://www.palantir.com/docs/foundry/security/cover-pages/ |
-| Cross-Organization collaboration | not copied | https://www.palantir.com/docs/foundry/security/cross-organization-collaboration/ |
-| Data protection and governance | not copied | https://www.palantir.com/docs/foundry/security/data-protection-and-governance/ |
-| Disaster recovery | not copied | https://www.palantir.com/docs/foundry/security/disaster-recovery/ |
-| Download controls | not copied | https://www.palantir.com/docs/foundry/security/download-controls/ |
-| Emulation mode | not copied | https://www.palantir.com/docs/foundry/security/emulation-mode/ |
-| Enable code scanning | not copied | https://www.palantir.com/docs/foundry/security/enable-code-scanning/ |
-| Manage code scanning rules | not copied | https://www.palantir.com/docs/foundry/security/manage-code-scanning-rules/ |
-| Markings | not copied | https://www.palantir.com/docs/foundry/security/markings/ |
-| Monitor audit logs | not copied | https://www.palantir.com/docs/foundry/security/monitor-audit-logs/ |
-| Monitoring for vulnerabilities | not copied | https://www.palantir.com/docs/foundry/security/monitor-for-vulnerabilities/ |
-| Organizations and spaces | not copied | https://www.palantir.com/docs/foundry/security/orgs-and-spaces/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/security/overview/ |
-| Portfolios | not copied | https://www.palantir.com/docs/foundry/security/portfolios/ |
-| Project constraints | not copied | https://www.palantir.com/docs/foundry/security/project-constraints/ |
-| Projects and roles | not copied | https://www.palantir.com/docs/foundry/security/projects-and-roles/ |
-| Property security markings | not copied | https://www.palantir.com/docs/foundry/security/property-security-markings/ |
-| Protecting your on-premise Foundry Data Connector | not copied | https://www.palantir.com/docs/foundry/security/protect-data-connector-installation/ |
-| Protecting your self-hosted Foundry installation | not copied | https://www.palantir.com/docs/foundry/security/protect-foundry-installation/ |
-| Protecting against malicious files | not copied | https://www.palantir.com/docs/foundry/security/protect-malicious-files/ |
-| Protecting against phishing | not copied | https://www.palantir.com/docs/foundry/security/protect-phishing/ |
-| Protecting tokens and API keys | not copied | https://www.palantir.com/docs/foundry/security/protect-tokens-api-keys/ |
-| Protecting sensitive data | not copied | https://www.palantir.com/docs/foundry/security/protecting-sensitive-data/ |
-| Reporting security concerns | not copied | https://www.palantir.com/docs/foundry/security/report-security-concerns/ |
-| Requesting justification for sensitive actions | not copied | https://www.palantir.com/docs/foundry/security/requesting-justification-for-sensitive-actions/ |
-| Restricted views | not copied | https://www.palantir.com/docs/foundry/security/restricted-views/ |
-| Securing a business application | not copied | https://www.palantir.com/docs/foundry/security/securing-a-business-application/ |
-| Securing a data foundation | not copied | https://www.palantir.com/docs/foundry/security/securing-a-data-foundation/ |
-| Security glossary | not copied | https://www.palantir.com/docs/foundry/security/security-glossary/ |
-| Shared security responsibility model | not copied | https://www.palantir.com/docs/foundry/security/shared-security-responsibility-model/ |
-| Protecting identity | not copied | https://www.palantir.com/docs/foundry/security/single-sign-on-security/ |
-| Users and groups | not copied | https://www.palantir.com/docs/foundry/security/users-and-groups/ |
+| Access control propagation | palantir/docs/foundry/security/access-control-propagation.md | https://www.palantir.com/docs/foundry/security/access-control-propagation/ |
+| View audit log details | palantir/docs/foundry/security/audit-explorer-log-details.md | https://www.palantir.com/docs/foundry/security/audit-explorer-log-details/ |
+| Audit Explorer [Beta] | palantir/docs/foundry/security/audit-explorer-overview.md | https://www.palantir.com/docs/foundry/security/audit-explorer-overview/ |
+| Review audit log results | palantir/docs/foundry/security/audit-explorer-review-results.md | https://www.palantir.com/docs/foundry/security/audit-explorer-review-results/ |
+| Search and filter audit logs | palantir/docs/foundry/security/audit-explorer-search.md | https://www.palantir.com/docs/foundry/security/audit-explorer-search/ |
+| Explore user sessions | palantir/docs/foundry/security/audit-explorer-sessions.md | https://www.palantir.com/docs/foundry/security/audit-explorer-sessions/ |
+| Set up Audit Explorer | palantir/docs/foundry/security/audit-explorer-set-up.md | https://www.palantir.com/docs/foundry/security/audit-explorer-set-up/ |
+| Audit log categories | palantir/docs/foundry/security/audit-log-categories.md | https://www.palantir.com/docs/foundry/security/audit-log-categories/ |
+| Audit logs | palantir/docs/foundry/security/audit-logs-overview.md | https://www.palantir.com/docs/foundry/security/audit-logs-overview/ |
+| Branching restricted views | palantir/docs/foundry/security/branching-restricted-views.md | https://www.palantir.com/docs/foundry/security/branching-restricted-views/ |
+| Checking permissions | palantir/docs/foundry/security/checking-permissions.md | https://www.palantir.com/docs/foundry/security/checking-permissions/ |
+| Classification-based Access Controls | palantir/docs/foundry/security/classification-based-access-controls.md | https://www.palantir.com/docs/foundry/security/classification-based-access-controls/ |
+| Code scanning overview | palantir/docs/foundry/security/code-scanning-overview.md | https://www.palantir.com/docs/foundry/security/code-scanning-overview/ |
+| Cover pages | palantir/docs/foundry/security/cover-pages.md | https://www.palantir.com/docs/foundry/security/cover-pages/ |
+| Cross-Organization collaboration | palantir/docs/foundry/security/cross-organization-collaboration.md | https://www.palantir.com/docs/foundry/security/cross-organization-collaboration/ |
+| Data protection and governance | palantir/docs/foundry/security/data-protection-and-governance.md | https://www.palantir.com/docs/foundry/security/data-protection-and-governance/ |
+| Disaster recovery | palantir/docs/foundry/security/disaster-recovery.md | https://www.palantir.com/docs/foundry/security/disaster-recovery/ |
+| Download controls | palantir/docs/foundry/security/download-controls.md | https://www.palantir.com/docs/foundry/security/download-controls/ |
+| Emulation mode | palantir/docs/foundry/security/emulation-mode.md | https://www.palantir.com/docs/foundry/security/emulation-mode/ |
+| Enable code scanning | palantir/docs/foundry/security/enable-code-scanning.md | https://www.palantir.com/docs/foundry/security/enable-code-scanning/ |
+| Manage code scanning rules | palantir/docs/foundry/security/manage-code-scanning-rules.md | https://www.palantir.com/docs/foundry/security/manage-code-scanning-rules/ |
+| Markings | palantir/docs/foundry/security/markings.md | https://www.palantir.com/docs/foundry/security/markings/ |
+| Monitor audit logs | palantir/docs/foundry/security/monitor-audit-logs.md | https://www.palantir.com/docs/foundry/security/monitor-audit-logs/ |
+| Monitoring for vulnerabilities | palantir/docs/foundry/security/monitor-for-vulnerabilities.md | https://www.palantir.com/docs/foundry/security/monitor-for-vulnerabilities/ |
+| Organizations and spaces | palantir/docs/foundry/security/orgs-and-spaces.md | https://www.palantir.com/docs/foundry/security/orgs-and-spaces/ |
+| Overview | palantir/docs/foundry/security/overview.md | https://www.palantir.com/docs/foundry/security/overview/ |
+| Portfolios | palantir/docs/foundry/security/portfolios.md | https://www.palantir.com/docs/foundry/security/portfolios/ |
+| Project constraints | palantir/docs/foundry/security/project-constraints.md | https://www.palantir.com/docs/foundry/security/project-constraints/ |
+| Projects and roles | palantir/docs/foundry/security/projects-and-roles.md | https://www.palantir.com/docs/foundry/security/projects-and-roles/ |
+| Property security markings | palantir/docs/foundry/security/property-security-markings.md | https://www.palantir.com/docs/foundry/security/property-security-markings/ |
+| Protecting your on-premise Foundry Data Connector | palantir/docs/foundry/security/protect-data-connector-installation.md | https://www.palantir.com/docs/foundry/security/protect-data-connector-installation/ |
+| Protecting your self-hosted Foundry installation | palantir/docs/foundry/security/protect-foundry-installation.md | https://www.palantir.com/docs/foundry/security/protect-foundry-installation/ |
+| Protecting against malicious files | palantir/docs/foundry/security/protect-malicious-files.md | https://www.palantir.com/docs/foundry/security/protect-malicious-files/ |
+| Protecting against phishing | palantir/docs/foundry/security/protect-phishing.md | https://www.palantir.com/docs/foundry/security/protect-phishing/ |
+| Protecting tokens and API keys | palantir/docs/foundry/security/protect-tokens-api-keys.md | https://www.palantir.com/docs/foundry/security/protect-tokens-api-keys/ |
+| Protecting sensitive data | palantir/docs/foundry/security/protecting-sensitive-data.md | https://www.palantir.com/docs/foundry/security/protecting-sensitive-data/ |
+| Reporting security concerns | palantir/docs/foundry/security/report-security-concerns.md | https://www.palantir.com/docs/foundry/security/report-security-concerns/ |
+| Requesting justification for sensitive actions | palantir/docs/foundry/security/requesting-justification-for-sensitive-actions.md | https://www.palantir.com/docs/foundry/security/requesting-justification-for-sensitive-actions/ |
+| Restricted views | palantir/docs/foundry/security/restricted-views.md | https://www.palantir.com/docs/foundry/security/restricted-views/ |
+| Securing a business application | palantir/docs/foundry/security/securing-a-business-application.md | https://www.palantir.com/docs/foundry/security/securing-a-business-application/ |
+| Securing a data foundation | palantir/docs/foundry/security/securing-a-data-foundation.md | https://www.palantir.com/docs/foundry/security/securing-a-data-foundation/ |
+| Security glossary | palantir/docs/foundry/security/security-glossary.md | https://www.palantir.com/docs/foundry/security/security-glossary/ |
+| Shared security responsibility model | palantir/docs/foundry/security/shared-security-responsibility-model.md | https://www.palantir.com/docs/foundry/security/shared-security-responsibility-model/ |
+| Protecting identity | palantir/docs/foundry/security/single-sign-on-security.md | https://www.palantir.com/docs/foundry/security/single-sign-on-security/ |
+| Users and groups | palantir/docs/foundry/security/users-and-groups.md | https://www.palantir.com/docs/foundry/security/users-and-groups/ |
 
-#### foundry/sensitive-data-scanner (0/7 copied)
+#### foundry/sensitive-data-scanner (7/7 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Best practices | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/best-practices/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/core-concepts/ |
-| Create a sensitive data scan | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan/ |
-| Create match actions | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-actions/ |
-| Create match conditions | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-conditions/ |
-| Media set scanning | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/media-set-scanning/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/overview/ |
+| Best practices | palantir/docs/foundry/sensitive-data-scanner/best-practices.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/best-practices/ |
+| Core concepts | palantir/docs/foundry/sensitive-data-scanner/core-concepts.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/core-concepts/ |
+| Create a sensitive data scan | palantir/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan/ |
+| Create match actions | palantir/docs/foundry/sensitive-data-scanner/create-match-actions.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-actions/ |
+| Create match conditions | palantir/docs/foundry/sensitive-data-scanner/create-match-conditions.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-conditions/ |
+| Media set scanning | palantir/docs/foundry/sensitive-data-scanner/media-set-scanning.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/media-set-scanning/ |
+| Overview | palantir/docs/foundry/sensitive-data-scanner/overview.md | https://www.palantir.com/docs/foundry/sensitive-data-scanner/overview/ |
 
 #### foundry/slate (0/47 copied)
 
@@ -3965,17 +3965,17 @@ Hierarchical catalog of documentation pages and other official publications.
 | Time | not copied | https://www.palantir.com/docs/foundry/slate/widgets-time/ |
 | Visualization | not copied | https://www.palantir.com/docs/foundry/slate/widgets-visualization/ |
 
-#### foundry/solution-designer (0/7 copied)
+#### foundry/solution-designer (7/7 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| AIP Architect | not copied | https://www.palantir.com/docs/foundry/solution-designer/aip-architect/ |
-| AIP Critic | not copied | https://www.palantir.com/docs/foundry/solution-designer/aip-critic/ |
-| Diagrams | not copied | https://www.palantir.com/docs/foundry/solution-designer/diagrams/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/solution-designer/navigation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/solution-designer/overview/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/solution-designer/troubleshooting/ |
-| Tutorial: Create your first diagram | not copied | https://www.palantir.com/docs/foundry/solution-designer/tutorial-create-your-first-diagram/ |
+| AIP Architect | palantir/docs/foundry/solution-designer/aip-architect.md | https://www.palantir.com/docs/foundry/solution-designer/aip-architect/ |
+| AIP Critic | palantir/docs/foundry/solution-designer/aip-critic.md | https://www.palantir.com/docs/foundry/solution-designer/aip-critic/ |
+| Diagrams | palantir/docs/foundry/solution-designer/diagrams.md | https://www.palantir.com/docs/foundry/solution-designer/diagrams/ |
+| Navigation | palantir/docs/foundry/solution-designer/navigation.md | https://www.palantir.com/docs/foundry/solution-designer/navigation/ |
+| Overview | palantir/docs/foundry/solution-designer/overview.md | https://www.palantir.com/docs/foundry/solution-designer/overview/ |
+| Troubleshooting | palantir/docs/foundry/solution-designer/troubleshooting.md | https://www.palantir.com/docs/foundry/solution-designer/troubleshooting/ |
+| Tutorial: Create your first diagram | palantir/docs/foundry/solution-designer/tutorial-create-your-first-diagram.md | https://www.palantir.com/docs/foundry/solution-designer/tutorial-create-your-first-diagram/ |
 
 #### foundry/sql-warehousing (3/15 copied)
 
@@ -4011,12 +4011,12 @@ Hierarchical catalog of documentation pages and other official publications.
 | Prepare for your first deployment | palantir/docs/foundry/superrepo/prepare-first-deploy.md | https://www.palantir.com/docs/foundry/superrepo/prepare-first-deploy/ |
 | Tutorial: Develop with a SuperRepo | palantir/docs/foundry/superrepo/tutorial-develop-with-a-superrepo.md | https://www.palantir.com/docs/foundry/superrepo/tutorial-develop-with-a-superrepo/ |
 
-#### foundry/threads (0/2 copied)
+#### foundry/threads (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/threads/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/threads/overview/ |
+| Getting started | palantir/docs/foundry/threads/getting-started.md | https://www.palantir.com/docs/foundry/threads/getting-started/ |
+| Overview | palantir/docs/foundry/threads/overview.md | https://www.palantir.com/docs/foundry/threads/overview/ |
 
 #### foundry/time-series (0/41 copied)
 
@@ -4197,39 +4197,39 @@ Hierarchical catalog of documentation pages and other official publications.
 | Resource type | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-type/ |
 | Maintenance Operators | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/technical-maintenance-operators/ |
 
-#### foundry/use-case-examples (0/19 copied)
+#### foundry/use-case-examples (19/19 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Drive revenue with integrated pricing | not copied | https://www.palantir.com/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing/ |
-| Adjust sales and marketing pipelines on the fly | not copied | https://www.palantir.com/docs/foundry/use-case-examples/effectively-adjusting-sales-and-marketing-pipelines-on-the-fly/ |
-| Improve customer satisfaction and retention through intelligent task management | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-customer-satisfaction-and-retention-through-intelligent-task-management/ |
-| Improve decision-making through holistic power grid network modeling | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-decision-making-through-holistic-power-grid-network-modelling/ |
-| Improve invoice collection through intelligent dispute resolution | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-invoice-collection-through-intelligent-dispute-resolution/ |
-| Improve production yield through standardized KPI reporting | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting/ |
-| Improve profitability of EV chargepoints through integrated location optimization | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-profitability-of-ev-chargepoints-through-integrated-location-optimization/ |
-| Improve retention and collection performance through intelligent repricing | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-retention-and-collection-performance-through-intelligent-repricing/ |
-| Increase client engagement with integrated campaign management | not copied | https://www.palantir.com/docs/foundry/use-case-examples/increasing-client-engagement-through-integrated-campaign-management/ |
-| Optimize claims & reduce spend through warranty analytics | not copied | https://www.palantir.com/docs/foundry/use-case-examples/optimize-claims-reduce-spend-through-warranty-analytics/ |
-| Optimize production with ERP data across the supply chain | not copied | https://www.palantir.com/docs/foundry/use-case-examples/optimizing-production-with-erp-data-across-the-supply-chain/ |
-| Prevent transformer failure via alerting and investigation support | not copied | https://www.palantir.com/docs/foundry/use-case-examples/preventing-transformer-failure-via-alerting-and-investigation-support/ |
-| Public safety power shutoff (PSPS) scoping | not copied | https://www.palantir.com/docs/foundry/use-case-examples/public-safety-power-shutoff-psps-scoping/ |
-| Reduce rail disruptions through intelligent maintenance prioritization | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reduce-rail-disruptions-through-intelligent-maintenance-prioritization/ |
-| Reduce cost by analyzing and alerting on provider performance | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reducing-cost-from-health-network-providers-through-alerting-and-understanding-provider-performance/ |
-| Reduce over- and under-payments to health care providers | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reducing-over-and-under-payments-to-health-care-providers/ |
-| Reduce number of containers shipped by optimizing utilization | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reducing-the-number-of-containers-shipped-by-optimizing-their-utilization/ |
-| Respond to global security incidents with integrated alerting and triaging | not copied | https://www.palantir.com/docs/foundry/use-case-examples/responding-to-global-security-incidents-via-an-integrated-alerting-and-triaging-application/ |
-| Translate from OMOP to FHIR to bridge the gap between electronic health record formats | not copied | https://www.palantir.com/docs/foundry/use-case-examples/translating-from-omop-to-fhir-to-bridge-the-gap-between-electronic-health-record-formats/ |
+| Drive revenue with integrated pricing | palantir/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing.md | https://www.palantir.com/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing/ |
+| Adjust sales and marketing pipelines on the fly | palantir/docs/foundry/use-case-examples/effectively-adjusting-sales-and-marketing-pipelines-on-the-fly.md | https://www.palantir.com/docs/foundry/use-case-examples/effectively-adjusting-sales-and-marketing-pipelines-on-the-fly/ |
+| Improve customer satisfaction and retention through intelligent task management | palantir/docs/foundry/use-case-examples/improving-customer-satisfaction-and-retention-through-intelligent-task-management.md | https://www.palantir.com/docs/foundry/use-case-examples/improving-customer-satisfaction-and-retention-through-intelligent-task-management/ |
+| Improve decision-making through holistic power grid network modeling | palantir/docs/foundry/use-case-examples/improving-decision-making-through-holistic-power-grid-network-modelling.md | https://www.palantir.com/docs/foundry/use-case-examples/improving-decision-making-through-holistic-power-grid-network-modelling/ |
+| Improve invoice collection through intelligent dispute resolution | palantir/docs/foundry/use-case-examples/improving-invoice-collection-through-intelligent-dispute-resolution.md | https://www.palantir.com/docs/foundry/use-case-examples/improving-invoice-collection-through-intelligent-dispute-resolution/ |
+| Improve production yield through standardized KPI reporting | palantir/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting.md | https://www.palantir.com/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting/ |
+| Improve profitability of EV chargepoints through integrated location optimization | palantir/docs/foundry/use-case-examples/improving-profitability-of-ev-chargepoints-through-integrated-location-optimization.md | https://www.palantir.com/docs/foundry/use-case-examples/improving-profitability-of-ev-chargepoints-through-integrated-location-optimization/ |
+| Improve retention and collection performance through intelligent repricing | palantir/docs/foundry/use-case-examples/improving-retention-and-collection-performance-through-intelligent-repricing.md | https://www.palantir.com/docs/foundry/use-case-examples/improving-retention-and-collection-performance-through-intelligent-repricing/ |
+| Increase client engagement with integrated campaign management | palantir/docs/foundry/use-case-examples/increasing-client-engagement-through-integrated-campaign-management.md | https://www.palantir.com/docs/foundry/use-case-examples/increasing-client-engagement-through-integrated-campaign-management/ |
+| Optimize claims & reduce spend through warranty analytics | palantir/docs/foundry/use-case-examples/optimize-claims-reduce-spend-through-warranty-analytics.md | https://www.palantir.com/docs/foundry/use-case-examples/optimize-claims-reduce-spend-through-warranty-analytics/ |
+| Optimize production with ERP data across the supply chain | palantir/docs/foundry/use-case-examples/optimizing-production-with-erp-data-across-the-supply-chain.md | https://www.palantir.com/docs/foundry/use-case-examples/optimizing-production-with-erp-data-across-the-supply-chain/ |
+| Prevent transformer failure via alerting and investigation support | palantir/docs/foundry/use-case-examples/preventing-transformer-failure-via-alerting-and-investigation-support.md | https://www.palantir.com/docs/foundry/use-case-examples/preventing-transformer-failure-via-alerting-and-investigation-support/ |
+| Public safety power shutoff (PSPS) scoping | palantir/docs/foundry/use-case-examples/public-safety-power-shutoff-psps-scoping.md | https://www.palantir.com/docs/foundry/use-case-examples/public-safety-power-shutoff-psps-scoping/ |
+| Reduce rail disruptions through intelligent maintenance prioritization | palantir/docs/foundry/use-case-examples/reduce-rail-disruptions-through-intelligent-maintenance-prioritization.md | https://www.palantir.com/docs/foundry/use-case-examples/reduce-rail-disruptions-through-intelligent-maintenance-prioritization/ |
+| Reduce cost by analyzing and alerting on provider performance | palantir/docs/foundry/use-case-examples/reducing-cost-from-health-network-providers-through-alerting-and-understanding-provider-performance.md | https://www.palantir.com/docs/foundry/use-case-examples/reducing-cost-from-health-network-providers-through-alerting-and-understanding-provider-performance/ |
+| Reduce over- and under-payments to health care providers | palantir/docs/foundry/use-case-examples/reducing-over-and-under-payments-to-health-care-providers.md | https://www.palantir.com/docs/foundry/use-case-examples/reducing-over-and-under-payments-to-health-care-providers/ |
+| Reduce number of containers shipped by optimizing utilization | palantir/docs/foundry/use-case-examples/reducing-the-number-of-containers-shipped-by-optimizing-their-utilization.md | https://www.palantir.com/docs/foundry/use-case-examples/reducing-the-number-of-containers-shipped-by-optimizing-their-utilization/ |
+| Respond to global security incidents with integrated alerting and triaging | palantir/docs/foundry/use-case-examples/responding-to-global-security-incidents-via-an-integrated-alerting-and-triaging-application.md | https://www.palantir.com/docs/foundry/use-case-examples/responding-to-global-security-incidents-via-an-integrated-alerting-and-triaging-application/ |
+| Translate from OMOP to FHIR to bridge the gap between electronic health record formats | palantir/docs/foundry/use-case-examples/translating-from-omop-to-fhir-to-bridge-the-gap-between-electronic-health-record-formats.md | https://www.palantir.com/docs/foundry/use-case-examples/translating-from-omop-to-fhir-to-bridge-the-gap-between-electronic-health-record-formats/ |
 
-#### foundry/use-case-life-cycle (0/5 copied)
+#### foundry/use-case-life-cycle (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Distilling functional requirements | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/distilling-functional-requirements/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/overview/ |
-| Sequencing development | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/sequencing-development/ |
-| Solution Design | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/solution-design/ |
-| Use case roles | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/use-case-roles/ |
+| Distilling functional requirements | palantir/docs/foundry/use-case-life-cycle/distilling-functional-requirements.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/distilling-functional-requirements/ |
+| Overview | palantir/docs/foundry/use-case-life-cycle/overview.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/overview/ |
+| Sequencing development | palantir/docs/foundry/use-case-life-cycle/sequencing-development.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/sequencing-development/ |
+| Solution Design | palantir/docs/foundry/use-case-life-cycle/solution-design.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/solution-design/ |
+| Use case roles | palantir/docs/foundry/use-case-life-cycle/use-case-roles.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/use-case-roles/ |
 
 #### foundry/use-case-patterns (0/5 copied)
 

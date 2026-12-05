@@ -1,0 +1,37 @@
+---
+title: "Documentation | Industrials > Improve production yield through standardized KPI reporting"
+source_url: "https://www.palantir.com/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+---
+# Improving production yield through standardized KPI reporting
+
+> Industry Sector: **Industrials**
+>
+> Business Function: **Production**
+
+Foundry enabled an automotive equipment manufacturer to produce more good parts with less raw materials, through a combination of improving productivity, efficiency, or plan comparison.
+
+## Challenge
+
+Previously, there was no standardized tracking of the Material Yield. KPIs were not used by all manufacturing plants consistently and could only be done infrequently and on an ad-hoc basis due to data-scale limitations and bandwidth constraints. The process of reporting was tedious and required a lot of manual steps to handle data that came from multiple different data sources.
+
+## Solution
+
+The goal is therefore to generalize best practices of best-in-class plants when it comes to KPI tracking and automate it to reflect daily improvements. First, a set of KPIs are defined across all plants and standardized tooling is developed to reduce the requirements of each plant. Bringing the different KPIs into one consolidated dataset required an integration of multiple different sources. In order to get data on a daily basis, while retaining granularity and thus accuracy, billions of rows of data needed to be ingested, a scale previously impossible to work with in legacy tools. The daily updates enable users to act faster and generate gains in a systematic way.
+
+The plants' operational users connect on a weekly basis to the application and prioritize the different efforts that can be made to improve the Material Yield based on estimated potential savings. Users send "action items" to engineers and operational users who are then in charge of making gains through productivity and efficiency levers.
+
+The Central Business Stakeholders track the efforts and gains generated and benchmark plants to incentivize them based on objective results.
+
+![Improving Production Yield Through Standardized KPI Reporting](/docs/resources/foundry/use-case-examples/diagram-improving-production-yield-through-standardized-kpi-reporting.jpg)
+
+## Implement a similar use case
+
+This use case implements the following Pattern. Follow the link below to read more about a particular Pattern and learn how it is implemented within Foundry.
+
+* [Investigation and cohorting](/docs/foundry/use-case-patterns/investigation-and-cohorting/) (used for 3 other use cases)
+
+Want more information on this use case? Looking to implement something similar? [Get started with Palantir. ↗](https://www.palantir.com/contact/get-started/)
