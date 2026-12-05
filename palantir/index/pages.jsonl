@@ -2799,295 +2799,295 @@
 {"url": "https://www.palantir.com/docs/foundry/questions-answers/webhooks/", "section": "foundry/questions-answers", "title": "Webhooks", "path": "palantir/docs/foundry/questions-answers/webhooks.md"}
 {"url": "https://www.palantir.com/docs/foundry/questions-answers/workshop-community/", "section": "foundry/questions-answers", "title": "Workshop (Community)", "path": "palantir/docs/foundry/questions-answers/workshop-community.md"}
 {"url": "https://www.palantir.com/docs/foundry/questions-answers/workshop/", "section": "foundry/questions-answers", "title": "Workshop", "path": "palantir/docs/foundry/questions-answers/workshop.md"}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-canvas/", "section": "foundry/quiver", "title": "Canvas mode", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-data-model/", "section": "foundry/quiver", "title": "Data model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-global-identifiers/", "section": "foundry/quiver", "title": "Global identifiers", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-graph-color-groups/", "section": "foundry/quiver", "title": "Graph color groups", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-graph-organization/", "section": "foundry/quiver", "title": "Organize and filter the graph", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-graph/", "section": "foundry/quiver", "title": "Graph mode", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-save-share/", "section": "foundry/quiver", "title": "Saving and sharing", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-settings/", "section": "foundry/quiver", "title": "Settings", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-toolbars/", "section": "foundry/quiver", "title": "Analysis toolbars", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-types/", "section": "foundry/quiver", "title": "Analysis types", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-action-button/", "section": "foundry/quiver", "title": "Action button", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-after/", "section": "foundry/quiver", "title": "After", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-align-series-to-event-set/", "section": "foundry/quiver", "title": "Align series to event set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-align-to-date/", "section": "foundry/quiver", "title": "Align to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-contains/", "section": "foundry/quiver", "title": "Array contains", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-end/", "section": "foundry/quiver", "title": "Array end", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-join/", "section": "foundry/quiver", "title": "Array join", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-length/", "section": "foundry/quiver", "title": "Array length", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-sort/", "section": "foundry/quiver", "title": "Array sort", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-start/", "section": "foundry/quiver", "title": "Array start", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-backing-object-from-time-series/", "section": "foundry/quiver", "title": "Backing object from time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-bar-chart/", "section": "foundry/quiver", "title": "Bar chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-before/", "section": "foundry/quiver", "title": "Before", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-between-inclusive/", "section": "foundry/quiver", "title": "Between (inclusive)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-bollinger-bands/", "section": "foundry/quiver", "title": "Bollinger bands", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-boolean-formula/", "section": "foundry/quiver", "title": "Boolean formula", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-boolean-parameter/", "section": "foundry/quiver", "title": "Boolean parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-categorical-formula-plot/", "section": "foundry/quiver", "title": "Categorical formula plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-categorical-plot-dataset/", "section": "foundry/quiver", "title": "Categorical plot from dataset", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-categorical-scatter-plot/", "section": "foundry/quiver", "title": "Categorical scatter plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-ceiling/", "section": "foundry/quiver", "title": "Ceiling", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-coalesce-time-series/", "section": "foundry/quiver", "title": "Coalesce time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-coalesce/", "section": "foundry/quiver", "title": "Coalesce", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-code-function-object-set/", "section": "foundry/quiver", "title": "Code function object set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-code-function-timeseries/", "section": "foundry/quiver", "title": "Code function time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-code-function-value/", "section": "foundry/quiver", "title": "Code function value", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-combine-time-series/", "section": "foundry/quiver", "title": "Combine time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-concatenate/", "section": "foundry/quiver", "title": "Concatenate", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-contains/", "section": "foundry/quiver", "title": "Contains", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-correlation-matrix/", "section": "foundry/quiver", "title": "Correlation matrix", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-create-array/", "section": "foundry/quiver", "title": "Create array", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-create-range/", "section": "foundry/quiver", "title": "Create range", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-create-values/", "section": "foundry/quiver", "title": "Create values", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-cross-filter/", "section": "foundry/quiver", "title": "Cross filter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-cross-join-transform-tables/", "section": "foundry/quiver", "title": "Cross join transform tables", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-cumulative-aggregate/", "section": "foundry/quiver", "title": "Cumulative aggregate", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-custom-plot/", "section": "foundry/quiver", "title": "Custom plot (transform table)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-dataset-sql/", "section": "foundry/quiver", "title": "Dataset SQL", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-date-difference/", "section": "foundry/quiver", "title": "Date difference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-date-to-string/", "section": "foundry/quiver", "title": "Date to string", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-datetime-parameter/", "section": "foundry/quiver", "title": "Date/time parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-datetime-range-parameter/", "section": "foundry/quiver", "title": "Date/time range parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-of-month/", "section": "foundry/quiver", "title": "Day of month", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-of-week/", "section": "foundry/quiver", "title": "Day of week", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-of-year/", "section": "foundry/quiver", "title": "Day of year", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-to-date/", "section": "foundry/quiver", "title": "Day to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-deduplicate-event-set/", "section": "foundry/quiver", "title": "Deduplicate event set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-defined-by-property/", "section": "foundry/quiver", "title": "Defined by property", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-derivative/", "section": "foundry/quiver", "title": "Derivative", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-derived-property-from-function-on-objects/", "section": "foundry/quiver", "title": "Derived property from function on objects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-does-not-contain/", "section": "foundry/quiver", "title": "Does not contain", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-dsp-filter/", "section": "foundry/quiver", "title": "DSP filter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-duration-unit-parameter/", "section": "foundry/quiver", "title": "Duration unit parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-edit-values/", "section": "foundry/quiver", "title": "Edit values", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-ends-with/", "section": "foundry/quiver", "title": "Ends with", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-enum-value-at-time/", "section": "foundry/quiver", "title": "Enum value at time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-equal-to/", "section": "foundry/quiver", "title": "Equal to", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-comparison-plot/", "section": "foundry/quiver", "title": "Event comparison plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-indicator-series/", "section": "foundry/quiver", "title": "Event indicator series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-set-from-ranges/", "section": "foundry/quiver", "title": "Event set from ranges", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-set-from-tabular-data/", "section": "foundry/quiver", "title": "Event set from tabular data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-statistics/", "section": "foundry/quiver", "title": "Event statistics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-expression/", "section": "foundry/quiver", "title": "Expression", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-extract-time-series-bound/", "section": "foundry/quiver", "title": "Extract time series bound", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-dataset/", "section": "foundry/quiver", "title": "Filter dataset", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-object-set/", "section": "foundry/quiver", "title": "Filter object set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-time-series/", "section": "foundry/quiver", "title": "Filter time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-transform-table/", "section": "foundry/quiver", "title": "Filter transform table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-find-and-replace/", "section": "foundry/quiver", "title": "Find and replace", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-floor/", "section": "foundry/quiver", "title": "Floor", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-foundry-dataset-beta/", "section": "foundry/quiver", "title": "Foundry dataset", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-function-on-objects-plot/", "section": "foundry/quiver", "title": "Code function categorical plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-greater-than-or-equal-to/", "section": "foundry/quiver", "title": "Greater than or equal to", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-greater-than/", "section": "foundry/quiver", "title": "Greater than", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-group-by/", "section": "foundry/quiver", "title": "Group by", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-grouped-time-series-plot/", "section": "foundry/quiver", "title": "Grouped time series plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-heat-grid/", "section": "foundry/quiver", "title": "Heat grid", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-hour-of-day/", "section": "foundry/quiver", "title": "Hour of day", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-import-saved-object-set/", "section": "foundry/quiver", "title": "Import saved object set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-integral/", "section": "foundry/quiver", "title": "Integral", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-is-not/", "section": "foundry/quiver", "title": "Is not", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-is/", "section": "foundry/quiver", "title": "Is", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-join-datasets/", "section": "foundry/quiver", "title": "Join datasets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-join-to-linked-objects/", "section": "foundry/quiver", "title": "Join to linked objects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-join-to-transform-table/", "section": "foundry/quiver", "title": "Join to transform table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-joined-group-by/", "section": "foundry/quiver", "title": "Joined group by", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-latest-value-for-enum-time-series/", "section": "foundry/quiver", "title": "Latest value for enum time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-less-than-or-equal-to/", "section": "foundry/quiver", "title": "Less than or equal to", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-less-than/", "section": "foundry/quiver", "title": "Less than", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-line-chart/", "section": "foundry/quiver", "title": "Line chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-linear-aggregation/", "section": "foundry/quiver", "title": "Linear aggregation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-linked-event-set/", "section": "foundry/quiver", "title": "Linked event set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-linked-series-aggregation/", "section": "foundry/quiver", "title": "Linked series aggregation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-list/", "section": "foundry/quiver", "title": "List", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-manual-entry-transform-table/", "section": "foundry/quiver", "title": "Manual entry transform table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-map/", "section": "foundry/quiver", "title": "Map", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-media-property/", "section": "foundry/quiver", "title": "Media property", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-month-to-date/", "section": "foundry/quiver", "title": "Month to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-month/", "section": "foundry/quiver", "title": "Month", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-multi-chart-time-series/", "section": "foundry/quiver", "title": "Multi chart time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-multipass-attribute/", "section": "foundry/quiver", "title": "Multipass attribute", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-not-equal-to/", "section": "foundry/quiver", "title": "Not equal to", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-not-on/", "section": "foundry/quiver", "title": "Not on", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-number-array-aggregation/", "section": "foundry/quiver", "title": "Number array aggregation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-number-to-date/", "section": "foundry/quiver", "title": "Number to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation-dataset/", "section": "foundry/quiver", "title": "Numeric aggregation (dataset)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation/", "section": "foundry/quiver", "title": "Numeric aggregation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-formula/", "section": "foundry/quiver", "title": "Numeric formula", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-parameter/", "section": "foundry/quiver", "title": "Numeric parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-range-parameter/", "section": "foundry/quiver", "title": "Numeric range parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-range-to-date-range/", "section": "foundry/quiver", "title": "Numeric range to date range", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-series-formula/", "section": "foundry/quiver", "title": "Numeric series formula", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-numerical-scatter-plot/", "section": "foundry/quiver", "title": "Numerical scatter plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-property/", "section": "foundry/quiver", "title": "Object property", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-selector/", "section": "foundry/quiver", "title": "Object selector", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-set-dataset/", "section": "foundry/quiver", "title": "Object set dataset", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-view/", "section": "foundry/quiver", "title": "Object view", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-on-or-after/", "section": "foundry/quiver", "title": "On or after", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-on-or-before/", "section": "foundry/quiver", "title": "On or before", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-on/", "section": "foundry/quiver", "title": "On", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-ontology-sql/", "section": "foundry/quiver", "title": "Ontology SQL", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-overlay-chart/", "section": "foundry/quiver", "title": "Overlay chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-periodic-aggregate/", "section": "foundry/quiver", "title": "Periodic aggregate", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-pie-chart/", "section": "foundry/quiver", "title": "Pie chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-pivot-table/", "section": "foundry/quiver", "title": "Pivot table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-pivot-transform-table/", "section": "foundry/quiver", "title": "Pivot transform table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-property-value-select-parameter/", "section": "foundry/quiver", "title": "Property value select parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-range-end/", "section": "foundry/quiver", "title": "Range end", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-range-start/", "section": "foundry/quiver", "title": "Range start", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-reference-profile-bounds/", "section": "foundry/quiver", "title": "Reference profile bounds", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-relative-time-series/", "section": "foundry/quiver", "title": "Relative time [Sunset]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-rename-columns/", "section": "foundry/quiver", "title": "Rename columns", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-rolling-aggregate/", "section": "foundry/quiver", "title": "Rolling aggregate", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-row-number/", "section": "foundry/quiver", "title": "Row number", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-sample/", "section": "foundry/quiver", "title": "Sample", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression-coefficients/", "section": "foundry/quiver", "title": "Scatter plot regression coefficients", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression/", "section": "foundry/quiver", "title": "Scatter plot regression", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-segment-formula-plot/", "section": "foundry/quiver", "title": "Segment formula plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-segment-statistics/", "section": "foundry/quiver", "title": "Segment statistics [Sunset]", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-select-columns/", "section": "foundry/quiver", "title": "Select columns", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-set-math-dataset/", "section": "foundry/quiver", "title": "Set math (dataset)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-set-math/", "section": "foundry/quiver", "title": "Set math", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-shift-datetime/", "section": "foundry/quiver", "title": "Shift date/time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-shift-time-series/", "section": "foundry/quiver", "title": "Shift time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-split/", "section": "foundry/quiver", "title": "Split", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-starts-with/", "section": "foundry/quiver", "title": "Starts with", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-static-time/", "section": "foundry/quiver", "title": "Static time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-status-filter/", "section": "foundry/quiver", "title": "Status filter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-stepped-array/", "section": "foundry/quiver", "title": "Stepped array", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-array-parameter/", "section": "foundry/quiver", "title": "String array parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-parameter/", "section": "foundry/quiver", "title": "String parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-selector/", "section": "foundry/quiver", "title": "String selector", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-to-boolean/", "section": "foundry/quiver", "title": "String to Boolean", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-to-date/", "section": "foundry/quiver", "title": "String to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-to-number/", "section": "foundry/quiver", "title": "String to number", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-strings-to-booleans/", "section": "foundry/quiver", "title": "Strings to booleans", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-strings-to-dates/", "section": "foundry/quiver", "title": "Strings to dates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-strings-to-numbers/", "section": "foundry/quiver", "title": "Strings to numbers", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-substring/", "section": "foundry/quiver", "title": "Substring", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-switch-to-linked-object-set/", "section": "foundry/quiver", "title": "Switch to linked object set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-table/", "section": "foundry/quiver", "title": "Table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-tabular-time-series/", "section": "foundry/quiver", "title": "Tabular time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-bounds/", "section": "foundry/quiver", "title": "Time series bounds", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-distribution/", "section": "foundry/quiver", "title": "Time series distribution", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-end-date/", "section": "foundry/quiver", "title": "Time series end date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-forecast/", "section": "foundry/quiver", "title": "Time series forecast", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-formula/", "section": "foundry/quiver", "title": "Time series formula", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-heat-grid/", "section": "foundry/quiver", "title": "Time series heat grid", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-numeric-aggregation/", "section": "foundry/quiver", "title": "Time series numeric aggregation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-property/", "section": "foundry/quiver", "title": "Time series property", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-regression-coefficients/", "section": "foundry/quiver", "title": "Time series regression coefficients", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-regression/", "section": "foundry/quiver", "title": "Time series regression", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-scatter-plot/", "section": "foundry/quiver", "title": "Time series scatter plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-search/", "section": "foundry/quiver", "title": "Time series search", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-start-date/", "section": "foundry/quiver", "title": "Time series start date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-sync/", "section": "foundry/quiver", "title": "Time series sync", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-unit/", "section": "foundry/quiver", "title": "Time series unit", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-shift-event-set/", "section": "foundry/quiver", "title": "Time shift event set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-to-lower-case/", "section": "foundry/quiver", "title": "To lower case", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-to-upper-case/", "section": "foundry/quiver", "title": "To upper case", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-aggregation/", "section": "foundry/quiver", "title": "Transform table aggregation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-column-values/", "section": "foundry/quiver", "title": "Transform table column values", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-plot/", "section": "foundry/quiver", "title": "Categorical plot from transform table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-row-selector/", "section": "foundry/quiver", "title": "Transform table row selector", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table/", "section": "foundry/quiver", "title": "Transform table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-union-transform-table/", "section": "foundry/quiver", "title": "Union (transform table)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-unique-column-values-dataset/", "section": "foundry/quiver", "title": "Unique column values (dataset)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-unique-property-values/", "section": "foundry/quiver", "title": "Unique property values", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-unique-values/", "section": "foundry/quiver", "title": "Unique values", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-value-at-index/", "section": "foundry/quiver", "title": "Value at index", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-value-at-time/", "section": "foundry/quiver", "title": "Value at time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-vega-plot/", "section": "foundry/quiver", "title": "Vega plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-boolean/", "section": "foundry/quiver", "title": "Visual function boolean", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-datetime/", "section": "foundry/quiver", "title": "Visual function date/time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-metric/", "section": "foundry/quiver", "title": "Visual function metric", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-property-select/", "section": "foundry/quiver", "title": "Visual function property select", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-string/", "section": "foundry/quiver", "title": "Visual function string", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-time-range/", "section": "foundry/quiver", "title": "Visual function time range", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-waterfall-plot/", "section": "foundry/quiver", "title": "Waterfall plot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-week-to-date/", "section": "foundry/quiver", "title": "Week to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-xy-range-parameter/", "section": "foundry/quiver", "title": "X/Y range parameter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-year-to-date/", "section": "foundry/quiver", "title": "Year to date", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/card-year/", "section": "foundry/quiver", "title": "Year", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-formula-syntax/", "section": "foundry/quiver", "title": "Formula syntax", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-formulas/", "section": "foundry/quiver", "title": "Formulas", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-array/", "section": "foundry/quiver", "title": "Array", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-boolean/", "section": "foundry/quiver", "title": "Boolean", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-charts/", "section": "foundry/quiver", "title": "Chart", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-datasets/", "section": "foundry/quiver", "title": "Dataset", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-datetime/", "section": "foundry/quiver", "title": "Date/Time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-display/", "section": "foundry/quiver", "title": "Display", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-event-sets/", "section": "foundry/quiver", "title": "Event set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-numeric/", "section": "foundry/quiver", "title": "Numeric", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-objects/", "section": "foundry/quiver", "title": "Object", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-string/", "section": "foundry/quiver", "title": "String", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-tables/", "section": "foundry/quiver", "title": "Table", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-time-series/", "section": "foundry/quiver", "title": "Time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-writeback/", "section": "foundry/quiver", "title": "Writeback", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index/", "section": "foundry/quiver", "title": "Index of cards", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-interpolation-usage/", "section": "foundry/quiver", "title": "Interpolation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-parameters/", "section": "foundry/quiver", "title": "Parameters", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-array-operations/", "section": "foundry/quiver", "title": "Array operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons/", "section": "foundry/quiver", "title": "Boolean comparisons", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-operations/", "section": "foundry/quiver", "title": "Boolean operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-edit-columns/", "section": "foundry/quiver", "title": "Edit columns", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-filter/", "section": "foundry/quiver", "title": "Filter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-functions/", "section": "foundry/quiver", "title": "Functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-group/", "section": "foundry/quiver", "title": "Group", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-join/", "section": "foundry/quiver", "title": "Join", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-null-error-handling/", "section": "foundry/quiver", "title": "Null/error handling", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-comparisons/", "section": "foundry/quiver", "title": "Number comparisons", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-operations/", "section": "foundry/quiver", "title": "Number operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-range-operations/", "section": "foundry/quiver", "title": "Range operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-comparisons/", "section": "foundry/quiver", "title": "String comparisons", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-operations/", "section": "foundry/quiver", "title": "String operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-comparisons/", "section": "foundry/quiver", "title": "Time comparisons", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-operations/", "section": "foundry/quiver", "title": "Time operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-timeseries-operations/", "section": "foundry/quiver", "title": "Time series operations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-user-info/", "section": "foundry/quiver", "title": "User information", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index/", "section": "foundry/quiver", "title": "Index of transform table transformations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table/", "section": "foundry/quiver", "title": "Transform tables", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/cards-vega-plot/", "section": "foundry/quiver", "title": "Vega plots", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/core-concepts/", "section": "foundry/quiver", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-carbon/", "section": "foundry/quiver", "title": "Add to a Carbon workspace", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-create/", "section": "foundry/quiver", "title": "Create a dashboard", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-in-analysis/", "section": "foundry/quiver", "title": "Use a dashboard within an analysis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-marketplace/", "section": "foundry/quiver", "title": "Add Quiver dashboard to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-notepad/", "section": "foundry/quiver", "title": "Add to a Notepad document", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-object-view/", "section": "foundry/quiver", "title": "Embed in an Object View", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-overview/", "section": "foundry/quiver", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-publish-share/", "section": "foundry/quiver", "title": "Publish and share a dashboard", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-workshop/", "section": "foundry/quiver", "title": "Embed in a Workshop module", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/getting-started/", "section": "foundry/quiver", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/objects-chart-drilldown/", "section": "foundry/quiver", "title": "Visualize objects with charts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/objects-filter/", "section": "foundry/quiver", "title": "Filter object sets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/objects-import-export/", "section": "foundry/quiver", "title": "Export an object set", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/objects-import-linked/", "section": "foundry/quiver", "title": "Search around to linked objects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/objects-overview/", "section": "foundry/quiver", "title": "Add objects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/objects-property-drilldown/", "section": "foundry/quiver", "title": "Drill down to objects and properties", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/overview/", "section": "foundry/quiver", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/quiver-aip/", "section": "foundry/quiver", "title": "AIP features", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/quiver-best-practices/", "section": "foundry/quiver", "title": "Best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/templates-convert-to-dashboard/", "section": "foundry/quiver", "title": "Convert a canvas template [Deprecated] to a dashboard", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-aggregations/", "section": "foundry/quiver", "title": "Time series aggregations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-analyze-events-data/", "section": "foundry/quiver", "title": "Analyze events data", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-batch-analyze/", "section": "foundry/quiver", "title": "Batch analyze time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-metric-cards/", "section": "foundry/quiver", "title": "Time series metrics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-overview/", "section": "foundry/quiver", "title": "Add time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-parameterize-pivot/", "section": "foundry/quiver", "title": "Parameterize and pivot time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-ranges/", "section": "foundry/quiver", "title": "Time and value ranges", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-reference-profiles/", "section": "foundry/quiver", "title": "Reference profiles", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-relative-time/", "section": "foundry/quiver", "title": "Compare series in relative time", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-search-anomalies/", "section": "foundry/quiver", "title": "Search for anomalies", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-transform/", "section": "foundry/quiver", "title": "Transform time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-visualize/", "section": "foundry/quiver", "title": "Visualize time series", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/transform-table-computation-differences/", "section": "foundry/quiver", "title": "Transform table computation differences", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/visual-functions-create/", "section": "foundry/quiver", "title": "Create and use visual functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/visual-functions-overview/", "section": "foundry/quiver", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/quiver/xy-plots/", "section": "foundry/quiver", "title": "Time series X/Y plots", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-canvas/", "section": "foundry/quiver", "title": "Canvas mode", "path": "palantir/docs/foundry/quiver/analysis-canvas.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-data-model/", "section": "foundry/quiver", "title": "Data model", "path": "palantir/docs/foundry/quiver/analysis-data-model.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-global-identifiers/", "section": "foundry/quiver", "title": "Global identifiers", "path": "palantir/docs/foundry/quiver/analysis-global-identifiers.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-graph-color-groups/", "section": "foundry/quiver", "title": "Graph color groups", "path": "palantir/docs/foundry/quiver/analysis-graph-color-groups.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-graph-organization/", "section": "foundry/quiver", "title": "Organize and filter the graph", "path": "palantir/docs/foundry/quiver/analysis-graph-organization.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-graph/", "section": "foundry/quiver", "title": "Graph mode", "path": "palantir/docs/foundry/quiver/analysis-graph.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-save-share/", "section": "foundry/quiver", "title": "Saving and sharing", "path": "palantir/docs/foundry/quiver/analysis-save-share.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-settings/", "section": "foundry/quiver", "title": "Settings", "path": "palantir/docs/foundry/quiver/analysis-settings.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-toolbars/", "section": "foundry/quiver", "title": "Analysis toolbars", "path": "palantir/docs/foundry/quiver/analysis-toolbars.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/analysis-types/", "section": "foundry/quiver", "title": "Analysis types", "path": "palantir/docs/foundry/quiver/analysis-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-action-button/", "section": "foundry/quiver", "title": "Action button", "path": "palantir/docs/foundry/quiver/card-action-button.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-after/", "section": "foundry/quiver", "title": "After", "path": "palantir/docs/foundry/quiver/card-after.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-align-series-to-event-set/", "section": "foundry/quiver", "title": "Align series to event set", "path": "palantir/docs/foundry/quiver/card-align-series-to-event-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-align-to-date/", "section": "foundry/quiver", "title": "Align to date", "path": "palantir/docs/foundry/quiver/card-align-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-contains/", "section": "foundry/quiver", "title": "Array contains", "path": "palantir/docs/foundry/quiver/card-array-contains.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-end/", "section": "foundry/quiver", "title": "Array end", "path": "palantir/docs/foundry/quiver/card-array-end.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-join/", "section": "foundry/quiver", "title": "Array join", "path": "palantir/docs/foundry/quiver/card-array-join.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-length/", "section": "foundry/quiver", "title": "Array length", "path": "palantir/docs/foundry/quiver/card-array-length.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-sort/", "section": "foundry/quiver", "title": "Array sort", "path": "palantir/docs/foundry/quiver/card-array-sort.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-array-start/", "section": "foundry/quiver", "title": "Array start", "path": "palantir/docs/foundry/quiver/card-array-start.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-backing-object-from-time-series/", "section": "foundry/quiver", "title": "Backing object from time series", "path": "palantir/docs/foundry/quiver/card-backing-object-from-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-bar-chart/", "section": "foundry/quiver", "title": "Bar chart", "path": "palantir/docs/foundry/quiver/card-bar-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-before/", "section": "foundry/quiver", "title": "Before", "path": "palantir/docs/foundry/quiver/card-before.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-between-inclusive/", "section": "foundry/quiver", "title": "Between (inclusive)", "path": "palantir/docs/foundry/quiver/card-between-inclusive.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-bollinger-bands/", "section": "foundry/quiver", "title": "Bollinger bands", "path": "palantir/docs/foundry/quiver/card-bollinger-bands.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-boolean-formula/", "section": "foundry/quiver", "title": "Boolean formula", "path": "palantir/docs/foundry/quiver/card-boolean-formula.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-boolean-parameter/", "section": "foundry/quiver", "title": "Boolean parameter", "path": "palantir/docs/foundry/quiver/card-boolean-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-categorical-formula-plot/", "section": "foundry/quiver", "title": "Categorical formula plot", "path": "palantir/docs/foundry/quiver/card-categorical-formula-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-categorical-plot-dataset/", "section": "foundry/quiver", "title": "Categorical plot from dataset", "path": "palantir/docs/foundry/quiver/card-categorical-plot-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-categorical-scatter-plot/", "section": "foundry/quiver", "title": "Categorical scatter plot", "path": "palantir/docs/foundry/quiver/card-categorical-scatter-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-ceiling/", "section": "foundry/quiver", "title": "Ceiling", "path": "palantir/docs/foundry/quiver/card-ceiling.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-coalesce-time-series/", "section": "foundry/quiver", "title": "Coalesce time series", "path": "palantir/docs/foundry/quiver/card-coalesce-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-coalesce/", "section": "foundry/quiver", "title": "Coalesce", "path": "palantir/docs/foundry/quiver/card-coalesce.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-code-function-object-set/", "section": "foundry/quiver", "title": "Code function object set", "path": "palantir/docs/foundry/quiver/card-code-function-object-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-code-function-timeseries/", "section": "foundry/quiver", "title": "Code function time series", "path": "palantir/docs/foundry/quiver/card-code-function-timeseries.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-code-function-value/", "section": "foundry/quiver", "title": "Code function value", "path": "palantir/docs/foundry/quiver/card-code-function-value.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-combine-time-series/", "section": "foundry/quiver", "title": "Combine time series", "path": "palantir/docs/foundry/quiver/card-combine-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-concatenate/", "section": "foundry/quiver", "title": "Concatenate", "path": "palantir/docs/foundry/quiver/card-concatenate.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-contains/", "section": "foundry/quiver", "title": "Contains", "path": "palantir/docs/foundry/quiver/card-contains.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-correlation-matrix/", "section": "foundry/quiver", "title": "Correlation matrix", "path": "palantir/docs/foundry/quiver/card-correlation-matrix.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-create-array/", "section": "foundry/quiver", "title": "Create array", "path": "palantir/docs/foundry/quiver/card-create-array.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-create-range/", "section": "foundry/quiver", "title": "Create range", "path": "palantir/docs/foundry/quiver/card-create-range.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-create-values/", "section": "foundry/quiver", "title": "Create values", "path": "palantir/docs/foundry/quiver/card-create-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-cross-filter/", "section": "foundry/quiver", "title": "Cross filter", "path": "palantir/docs/foundry/quiver/card-cross-filter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-cross-join-transform-tables/", "section": "foundry/quiver", "title": "Cross join transform tables", "path": "palantir/docs/foundry/quiver/card-cross-join-transform-tables.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-cumulative-aggregate/", "section": "foundry/quiver", "title": "Cumulative aggregate", "path": "palantir/docs/foundry/quiver/card-cumulative-aggregate.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-custom-plot/", "section": "foundry/quiver", "title": "Custom plot (transform table)", "path": "palantir/docs/foundry/quiver/card-custom-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-dataset-sql/", "section": "foundry/quiver", "title": "Dataset SQL", "path": "palantir/docs/foundry/quiver/card-dataset-sql.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-date-difference/", "section": "foundry/quiver", "title": "Date difference", "path": "palantir/docs/foundry/quiver/card-date-difference.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-date-to-string/", "section": "foundry/quiver", "title": "Date to string", "path": "palantir/docs/foundry/quiver/card-date-to-string.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-datetime-parameter/", "section": "foundry/quiver", "title": "Date/time parameter", "path": "palantir/docs/foundry/quiver/card-datetime-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-datetime-range-parameter/", "section": "foundry/quiver", "title": "Date/time range parameter", "path": "palantir/docs/foundry/quiver/card-datetime-range-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-of-month/", "section": "foundry/quiver", "title": "Day of month", "path": "palantir/docs/foundry/quiver/card-day-of-month.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-of-week/", "section": "foundry/quiver", "title": "Day of week", "path": "palantir/docs/foundry/quiver/card-day-of-week.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-of-year/", "section": "foundry/quiver", "title": "Day of year", "path": "palantir/docs/foundry/quiver/card-day-of-year.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-day-to-date/", "section": "foundry/quiver", "title": "Day to date", "path": "palantir/docs/foundry/quiver/card-day-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-deduplicate-event-set/", "section": "foundry/quiver", "title": "Deduplicate event set", "path": "palantir/docs/foundry/quiver/card-deduplicate-event-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-defined-by-property/", "section": "foundry/quiver", "title": "Defined by property", "path": "palantir/docs/foundry/quiver/card-defined-by-property.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-derivative/", "section": "foundry/quiver", "title": "Derivative", "path": "palantir/docs/foundry/quiver/card-derivative.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-derived-property-from-function-on-objects/", "section": "foundry/quiver", "title": "Derived property from function on objects", "path": "palantir/docs/foundry/quiver/card-derived-property-from-function-on-objects.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-does-not-contain/", "section": "foundry/quiver", "title": "Does not contain", "path": "palantir/docs/foundry/quiver/card-does-not-contain.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-dsp-filter/", "section": "foundry/quiver", "title": "DSP filter", "path": "palantir/docs/foundry/quiver/card-dsp-filter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-duration-unit-parameter/", "section": "foundry/quiver", "title": "Duration unit parameter", "path": "palantir/docs/foundry/quiver/card-duration-unit-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-edit-values/", "section": "foundry/quiver", "title": "Edit values", "path": "palantir/docs/foundry/quiver/card-edit-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-ends-with/", "section": "foundry/quiver", "title": "Ends with", "path": "palantir/docs/foundry/quiver/card-ends-with.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-enum-value-at-time/", "section": "foundry/quiver", "title": "Enum value at time", "path": "palantir/docs/foundry/quiver/card-enum-value-at-time.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-equal-to/", "section": "foundry/quiver", "title": "Equal to", "path": "palantir/docs/foundry/quiver/card-equal-to.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-comparison-plot/", "section": "foundry/quiver", "title": "Event comparison plot", "path": "palantir/docs/foundry/quiver/card-event-comparison-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-indicator-series/", "section": "foundry/quiver", "title": "Event indicator series", "path": "palantir/docs/foundry/quiver/card-event-indicator-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-set-from-ranges/", "section": "foundry/quiver", "title": "Event set from ranges", "path": "palantir/docs/foundry/quiver/card-event-set-from-ranges.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-set-from-tabular-data/", "section": "foundry/quiver", "title": "Event set from tabular data", "path": "palantir/docs/foundry/quiver/card-event-set-from-tabular-data.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-event-statistics/", "section": "foundry/quiver", "title": "Event statistics", "path": "palantir/docs/foundry/quiver/card-event-statistics.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-expression/", "section": "foundry/quiver", "title": "Expression", "path": "palantir/docs/foundry/quiver/card-expression.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-extract-time-series-bound/", "section": "foundry/quiver", "title": "Extract time series bound", "path": "palantir/docs/foundry/quiver/card-extract-time-series-bound.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-dataset/", "section": "foundry/quiver", "title": "Filter dataset", "path": "palantir/docs/foundry/quiver/card-filter-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-object-set/", "section": "foundry/quiver", "title": "Filter object set", "path": "palantir/docs/foundry/quiver/card-filter-object-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-time-series/", "section": "foundry/quiver", "title": "Filter time series", "path": "palantir/docs/foundry/quiver/card-filter-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-filter-transform-table/", "section": "foundry/quiver", "title": "Filter transform table", "path": "palantir/docs/foundry/quiver/card-filter-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-find-and-replace/", "section": "foundry/quiver", "title": "Find and replace", "path": "palantir/docs/foundry/quiver/card-find-and-replace.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-floor/", "section": "foundry/quiver", "title": "Floor", "path": "palantir/docs/foundry/quiver/card-floor.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-foundry-dataset-beta/", "section": "foundry/quiver", "title": "Foundry dataset", "path": "palantir/docs/foundry/quiver/card-foundry-dataset-beta.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-function-on-objects-plot/", "section": "foundry/quiver", "title": "Code function categorical plot", "path": "palantir/docs/foundry/quiver/card-function-on-objects-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-greater-than-or-equal-to/", "section": "foundry/quiver", "title": "Greater than or equal to", "path": "palantir/docs/foundry/quiver/card-greater-than-or-equal-to.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-greater-than/", "section": "foundry/quiver", "title": "Greater than", "path": "palantir/docs/foundry/quiver/card-greater-than.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-group-by/", "section": "foundry/quiver", "title": "Group by", "path": "palantir/docs/foundry/quiver/card-group-by.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-grouped-time-series-plot/", "section": "foundry/quiver", "title": "Grouped time series plot", "path": "palantir/docs/foundry/quiver/card-grouped-time-series-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-heat-grid/", "section": "foundry/quiver", "title": "Heat grid", "path": "palantir/docs/foundry/quiver/card-heat-grid.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-hour-of-day/", "section": "foundry/quiver", "title": "Hour of day", "path": "palantir/docs/foundry/quiver/card-hour-of-day.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-import-saved-object-set/", "section": "foundry/quiver", "title": "Import saved object set", "path": "palantir/docs/foundry/quiver/card-import-saved-object-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-integral/", "section": "foundry/quiver", "title": "Integral", "path": "palantir/docs/foundry/quiver/card-integral.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-is-not/", "section": "foundry/quiver", "title": "Is not", "path": "palantir/docs/foundry/quiver/card-is-not.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-is/", "section": "foundry/quiver", "title": "Is", "path": "palantir/docs/foundry/quiver/card-is.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-join-datasets/", "section": "foundry/quiver", "title": "Join datasets", "path": "palantir/docs/foundry/quiver/card-join-datasets.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-join-to-linked-objects/", "section": "foundry/quiver", "title": "Join to linked objects", "path": "palantir/docs/foundry/quiver/card-join-to-linked-objects.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-join-to-transform-table/", "section": "foundry/quiver", "title": "Join to transform table", "path": "palantir/docs/foundry/quiver/card-join-to-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-joined-group-by/", "section": "foundry/quiver", "title": "Joined group by", "path": "palantir/docs/foundry/quiver/card-joined-group-by.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-latest-value-for-enum-time-series/", "section": "foundry/quiver", "title": "Latest value for enum time series", "path": "palantir/docs/foundry/quiver/card-latest-value-for-enum-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-less-than-or-equal-to/", "section": "foundry/quiver", "title": "Less than or equal to", "path": "palantir/docs/foundry/quiver/card-less-than-or-equal-to.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-less-than/", "section": "foundry/quiver", "title": "Less than", "path": "palantir/docs/foundry/quiver/card-less-than.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-line-chart/", "section": "foundry/quiver", "title": "Line chart", "path": "palantir/docs/foundry/quiver/card-line-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-linear-aggregation/", "section": "foundry/quiver", "title": "Linear aggregation", "path": "palantir/docs/foundry/quiver/card-linear-aggregation.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-linked-event-set/", "section": "foundry/quiver", "title": "Linked event set", "path": "palantir/docs/foundry/quiver/card-linked-event-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-linked-series-aggregation/", "section": "foundry/quiver", "title": "Linked series aggregation", "path": "palantir/docs/foundry/quiver/card-linked-series-aggregation.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-list/", "section": "foundry/quiver", "title": "List", "path": "palantir/docs/foundry/quiver/card-list.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-manual-entry-transform-table/", "section": "foundry/quiver", "title": "Manual entry transform table", "path": "palantir/docs/foundry/quiver/card-manual-entry-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-map/", "section": "foundry/quiver", "title": "Map", "path": "palantir/docs/foundry/quiver/card-map.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-media-property/", "section": "foundry/quiver", "title": "Media property", "path": "palantir/docs/foundry/quiver/card-media-property.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-month-to-date/", "section": "foundry/quiver", "title": "Month to date", "path": "palantir/docs/foundry/quiver/card-month-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-month/", "section": "foundry/quiver", "title": "Month", "path": "palantir/docs/foundry/quiver/card-month.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-multi-chart-time-series/", "section": "foundry/quiver", "title": "Multi chart time series", "path": "palantir/docs/foundry/quiver/card-multi-chart-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-multipass-attribute/", "section": "foundry/quiver", "title": "Multipass attribute", "path": "palantir/docs/foundry/quiver/card-multipass-attribute.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-not-equal-to/", "section": "foundry/quiver", "title": "Not equal to", "path": "palantir/docs/foundry/quiver/card-not-equal-to.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-not-on/", "section": "foundry/quiver", "title": "Not on", "path": "palantir/docs/foundry/quiver/card-not-on.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-number-array-aggregation/", "section": "foundry/quiver", "title": "Number array aggregation", "path": "palantir/docs/foundry/quiver/card-number-array-aggregation.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-number-to-date/", "section": "foundry/quiver", "title": "Number to date", "path": "palantir/docs/foundry/quiver/card-number-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation-dataset/", "section": "foundry/quiver", "title": "Numeric aggregation (dataset)", "path": "palantir/docs/foundry/quiver/card-numeric-aggregation-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation/", "section": "foundry/quiver", "title": "Numeric aggregation", "path": "palantir/docs/foundry/quiver/card-numeric-aggregation.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-formula/", "section": "foundry/quiver", "title": "Numeric formula", "path": "palantir/docs/foundry/quiver/card-numeric-formula.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-parameter/", "section": "foundry/quiver", "title": "Numeric parameter", "path": "palantir/docs/foundry/quiver/card-numeric-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-range-parameter/", "section": "foundry/quiver", "title": "Numeric range parameter", "path": "palantir/docs/foundry/quiver/card-numeric-range-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-range-to-date-range/", "section": "foundry/quiver", "title": "Numeric range to date range", "path": "palantir/docs/foundry/quiver/card-numeric-range-to-date-range.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numeric-series-formula/", "section": "foundry/quiver", "title": "Numeric series formula", "path": "palantir/docs/foundry/quiver/card-numeric-series-formula.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-numerical-scatter-plot/", "section": "foundry/quiver", "title": "Numerical scatter plot", "path": "palantir/docs/foundry/quiver/card-numerical-scatter-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-property/", "section": "foundry/quiver", "title": "Object property", "path": "palantir/docs/foundry/quiver/card-object-property.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-selector/", "section": "foundry/quiver", "title": "Object selector", "path": "palantir/docs/foundry/quiver/card-object-selector.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-set-dataset/", "section": "foundry/quiver", "title": "Object set dataset", "path": "palantir/docs/foundry/quiver/card-object-set-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-object-view/", "section": "foundry/quiver", "title": "Object view", "path": "palantir/docs/foundry/quiver/card-object-view.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-on-or-after/", "section": "foundry/quiver", "title": "On or after", "path": "palantir/docs/foundry/quiver/card-on-or-after.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-on-or-before/", "section": "foundry/quiver", "title": "On or before", "path": "palantir/docs/foundry/quiver/card-on-or-before.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-on/", "section": "foundry/quiver", "title": "On", "path": "palantir/docs/foundry/quiver/card-on.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-ontology-sql/", "section": "foundry/quiver", "title": "Ontology SQL", "path": "palantir/docs/foundry/quiver/card-ontology-sql.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-overlay-chart/", "section": "foundry/quiver", "title": "Overlay chart", "path": "palantir/docs/foundry/quiver/card-overlay-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-periodic-aggregate/", "section": "foundry/quiver", "title": "Periodic aggregate", "path": "palantir/docs/foundry/quiver/card-periodic-aggregate.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-pie-chart/", "section": "foundry/quiver", "title": "Pie chart", "path": "palantir/docs/foundry/quiver/card-pie-chart.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-pivot-table/", "section": "foundry/quiver", "title": "Pivot table", "path": "palantir/docs/foundry/quiver/card-pivot-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-pivot-transform-table/", "section": "foundry/quiver", "title": "Pivot transform table", "path": "palantir/docs/foundry/quiver/card-pivot-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-property-value-select-parameter/", "section": "foundry/quiver", "title": "Property value select parameter", "path": "palantir/docs/foundry/quiver/card-property-value-select-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-range-end/", "section": "foundry/quiver", "title": "Range end", "path": "palantir/docs/foundry/quiver/card-range-end.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-range-start/", "section": "foundry/quiver", "title": "Range start", "path": "palantir/docs/foundry/quiver/card-range-start.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-reference-profile-bounds/", "section": "foundry/quiver", "title": "Reference profile bounds", "path": "palantir/docs/foundry/quiver/card-reference-profile-bounds.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-relative-time-series/", "section": "foundry/quiver", "title": "Relative time [Sunset]", "path": "palantir/docs/foundry/quiver/card-relative-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-rename-columns/", "section": "foundry/quiver", "title": "Rename columns", "path": "palantir/docs/foundry/quiver/card-rename-columns.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-rolling-aggregate/", "section": "foundry/quiver", "title": "Rolling aggregate", "path": "palantir/docs/foundry/quiver/card-rolling-aggregate.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-row-number/", "section": "foundry/quiver", "title": "Row number", "path": "palantir/docs/foundry/quiver/card-row-number.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-sample/", "section": "foundry/quiver", "title": "Sample", "path": "palantir/docs/foundry/quiver/card-sample.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression-coefficients/", "section": "foundry/quiver", "title": "Scatter plot regression coefficients", "path": "palantir/docs/foundry/quiver/card-scatter-plot-regression-coefficients.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression/", "section": "foundry/quiver", "title": "Scatter plot regression", "path": "palantir/docs/foundry/quiver/card-scatter-plot-regression.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-segment-formula-plot/", "section": "foundry/quiver", "title": "Segment formula plot", "path": "palantir/docs/foundry/quiver/card-segment-formula-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-segment-statistics/", "section": "foundry/quiver", "title": "Segment statistics [Sunset]", "path": "palantir/docs/foundry/quiver/card-segment-statistics.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-select-columns/", "section": "foundry/quiver", "title": "Select columns", "path": "palantir/docs/foundry/quiver/card-select-columns.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-set-math-dataset/", "section": "foundry/quiver", "title": "Set math (dataset)", "path": "palantir/docs/foundry/quiver/card-set-math-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-set-math/", "section": "foundry/quiver", "title": "Set math", "path": "palantir/docs/foundry/quiver/card-set-math.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-shift-datetime/", "section": "foundry/quiver", "title": "Shift date/time", "path": "palantir/docs/foundry/quiver/card-shift-datetime.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-shift-time-series/", "section": "foundry/quiver", "title": "Shift time series", "path": "palantir/docs/foundry/quiver/card-shift-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-split/", "section": "foundry/quiver", "title": "Split", "path": "palantir/docs/foundry/quiver/card-split.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-starts-with/", "section": "foundry/quiver", "title": "Starts with", "path": "palantir/docs/foundry/quiver/card-starts-with.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-static-time/", "section": "foundry/quiver", "title": "Static time", "path": "palantir/docs/foundry/quiver/card-static-time.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-status-filter/", "section": "foundry/quiver", "title": "Status filter", "path": "palantir/docs/foundry/quiver/card-status-filter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-stepped-array/", "section": "foundry/quiver", "title": "Stepped array", "path": "palantir/docs/foundry/quiver/card-stepped-array.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-array-parameter/", "section": "foundry/quiver", "title": "String array parameter", "path": "palantir/docs/foundry/quiver/card-string-array-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-parameter/", "section": "foundry/quiver", "title": "String parameter", "path": "palantir/docs/foundry/quiver/card-string-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-selector/", "section": "foundry/quiver", "title": "String selector", "path": "palantir/docs/foundry/quiver/card-string-selector.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-to-boolean/", "section": "foundry/quiver", "title": "String to Boolean", "path": "palantir/docs/foundry/quiver/card-string-to-boolean.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-to-date/", "section": "foundry/quiver", "title": "String to date", "path": "palantir/docs/foundry/quiver/card-string-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-string-to-number/", "section": "foundry/quiver", "title": "String to number", "path": "palantir/docs/foundry/quiver/card-string-to-number.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-strings-to-booleans/", "section": "foundry/quiver", "title": "Strings to booleans", "path": "palantir/docs/foundry/quiver/card-strings-to-booleans.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-strings-to-dates/", "section": "foundry/quiver", "title": "Strings to dates", "path": "palantir/docs/foundry/quiver/card-strings-to-dates.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-strings-to-numbers/", "section": "foundry/quiver", "title": "Strings to numbers", "path": "palantir/docs/foundry/quiver/card-strings-to-numbers.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-substring/", "section": "foundry/quiver", "title": "Substring", "path": "palantir/docs/foundry/quiver/card-substring.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-switch-to-linked-object-set/", "section": "foundry/quiver", "title": "Switch to linked object set", "path": "palantir/docs/foundry/quiver/card-switch-to-linked-object-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-table/", "section": "foundry/quiver", "title": "Table", "path": "palantir/docs/foundry/quiver/card-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-tabular-time-series/", "section": "foundry/quiver", "title": "Tabular time series", "path": "palantir/docs/foundry/quiver/card-tabular-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-bounds/", "section": "foundry/quiver", "title": "Time series bounds", "path": "palantir/docs/foundry/quiver/card-time-series-bounds.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-distribution/", "section": "foundry/quiver", "title": "Time series distribution", "path": "palantir/docs/foundry/quiver/card-time-series-distribution.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-end-date/", "section": "foundry/quiver", "title": "Time series end date", "path": "palantir/docs/foundry/quiver/card-time-series-end-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-forecast/", "section": "foundry/quiver", "title": "Time series forecast", "path": "palantir/docs/foundry/quiver/card-time-series-forecast.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-formula/", "section": "foundry/quiver", "title": "Time series formula", "path": "palantir/docs/foundry/quiver/card-time-series-formula.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-heat-grid/", "section": "foundry/quiver", "title": "Time series heat grid", "path": "palantir/docs/foundry/quiver/card-time-series-heat-grid.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-numeric-aggregation/", "section": "foundry/quiver", "title": "Time series numeric aggregation", "path": "palantir/docs/foundry/quiver/card-time-series-numeric-aggregation.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-property/", "section": "foundry/quiver", "title": "Time series property", "path": "palantir/docs/foundry/quiver/card-time-series-property.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-regression-coefficients/", "section": "foundry/quiver", "title": "Time series regression coefficients", "path": "palantir/docs/foundry/quiver/card-time-series-regression-coefficients.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-regression/", "section": "foundry/quiver", "title": "Time series regression", "path": "palantir/docs/foundry/quiver/card-time-series-regression.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-scatter-plot/", "section": "foundry/quiver", "title": "Time series scatter plot", "path": "palantir/docs/foundry/quiver/card-time-series-scatter-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-search/", "section": "foundry/quiver", "title": "Time series search", "path": "palantir/docs/foundry/quiver/card-time-series-search.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-start-date/", "section": "foundry/quiver", "title": "Time series start date", "path": "palantir/docs/foundry/quiver/card-time-series-start-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-sync/", "section": "foundry/quiver", "title": "Time series sync", "path": "palantir/docs/foundry/quiver/card-time-series-sync.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-series-unit/", "section": "foundry/quiver", "title": "Time series unit", "path": "palantir/docs/foundry/quiver/card-time-series-unit.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-time-shift-event-set/", "section": "foundry/quiver", "title": "Time shift event set", "path": "palantir/docs/foundry/quiver/card-time-shift-event-set.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-to-lower-case/", "section": "foundry/quiver", "title": "To lower case", "path": "palantir/docs/foundry/quiver/card-to-lower-case.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-to-upper-case/", "section": "foundry/quiver", "title": "To upper case", "path": "palantir/docs/foundry/quiver/card-to-upper-case.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-aggregation/", "section": "foundry/quiver", "title": "Transform table aggregation", "path": "palantir/docs/foundry/quiver/card-transform-table-aggregation.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-column-values/", "section": "foundry/quiver", "title": "Transform table column values", "path": "palantir/docs/foundry/quiver/card-transform-table-column-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-plot/", "section": "foundry/quiver", "title": "Categorical plot from transform table", "path": "palantir/docs/foundry/quiver/card-transform-table-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table-row-selector/", "section": "foundry/quiver", "title": "Transform table row selector", "path": "palantir/docs/foundry/quiver/card-transform-table-row-selector.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-transform-table/", "section": "foundry/quiver", "title": "Transform table", "path": "palantir/docs/foundry/quiver/card-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-union-transform-table/", "section": "foundry/quiver", "title": "Union (transform table)", "path": "palantir/docs/foundry/quiver/card-union-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-unique-column-values-dataset/", "section": "foundry/quiver", "title": "Unique column values (dataset)", "path": "palantir/docs/foundry/quiver/card-unique-column-values-dataset.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-unique-property-values/", "section": "foundry/quiver", "title": "Unique property values", "path": "palantir/docs/foundry/quiver/card-unique-property-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-unique-values/", "section": "foundry/quiver", "title": "Unique values", "path": "palantir/docs/foundry/quiver/card-unique-values.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-value-at-index/", "section": "foundry/quiver", "title": "Value at index", "path": "palantir/docs/foundry/quiver/card-value-at-index.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-value-at-time/", "section": "foundry/quiver", "title": "Value at time", "path": "palantir/docs/foundry/quiver/card-value-at-time.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-vega-plot/", "section": "foundry/quiver", "title": "Vega plot", "path": "palantir/docs/foundry/quiver/card-vega-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-boolean/", "section": "foundry/quiver", "title": "Visual function boolean", "path": "palantir/docs/foundry/quiver/card-visual-function-boolean.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-datetime/", "section": "foundry/quiver", "title": "Visual function date/time", "path": "palantir/docs/foundry/quiver/card-visual-function-datetime.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-metric/", "section": "foundry/quiver", "title": "Visual function metric", "path": "palantir/docs/foundry/quiver/card-visual-function-metric.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-property-select/", "section": "foundry/quiver", "title": "Visual function property select", "path": "palantir/docs/foundry/quiver/card-visual-function-property-select.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-string/", "section": "foundry/quiver", "title": "Visual function string", "path": "palantir/docs/foundry/quiver/card-visual-function-string.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-visual-function-time-range/", "section": "foundry/quiver", "title": "Visual function time range", "path": "palantir/docs/foundry/quiver/card-visual-function-time-range.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-waterfall-plot/", "section": "foundry/quiver", "title": "Waterfall plot", "path": "palantir/docs/foundry/quiver/card-waterfall-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-week-to-date/", "section": "foundry/quiver", "title": "Week to date", "path": "palantir/docs/foundry/quiver/card-week-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-xy-range-parameter/", "section": "foundry/quiver", "title": "X/Y range parameter", "path": "palantir/docs/foundry/quiver/card-xy-range-parameter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-year-to-date/", "section": "foundry/quiver", "title": "Year to date", "path": "palantir/docs/foundry/quiver/card-year-to-date.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/card-year/", "section": "foundry/quiver", "title": "Year", "path": "palantir/docs/foundry/quiver/card-year.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-formula-syntax/", "section": "foundry/quiver", "title": "Formula syntax", "path": "palantir/docs/foundry/quiver/cards-formula-syntax.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-formulas/", "section": "foundry/quiver", "title": "Formulas", "path": "palantir/docs/foundry/quiver/cards-formulas.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-array/", "section": "foundry/quiver", "title": "Array", "path": "palantir/docs/foundry/quiver/cards-index-array.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-boolean/", "section": "foundry/quiver", "title": "Boolean", "path": "palantir/docs/foundry/quiver/cards-index-boolean.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-charts/", "section": "foundry/quiver", "title": "Chart", "path": "palantir/docs/foundry/quiver/cards-index-charts.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-datasets/", "section": "foundry/quiver", "title": "Dataset", "path": "palantir/docs/foundry/quiver/cards-index-datasets.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-datetime/", "section": "foundry/quiver", "title": "Date/Time", "path": "palantir/docs/foundry/quiver/cards-index-datetime.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-display/", "section": "foundry/quiver", "title": "Display", "path": "palantir/docs/foundry/quiver/cards-index-display.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-event-sets/", "section": "foundry/quiver", "title": "Event set", "path": "palantir/docs/foundry/quiver/cards-index-event-sets.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-numeric/", "section": "foundry/quiver", "title": "Numeric", "path": "palantir/docs/foundry/quiver/cards-index-numeric.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-objects/", "section": "foundry/quiver", "title": "Object", "path": "palantir/docs/foundry/quiver/cards-index-objects.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-string/", "section": "foundry/quiver", "title": "String", "path": "palantir/docs/foundry/quiver/cards-index-string.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-tables/", "section": "foundry/quiver", "title": "Table", "path": "palantir/docs/foundry/quiver/cards-index-tables.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-time-series/", "section": "foundry/quiver", "title": "Time series", "path": "palantir/docs/foundry/quiver/cards-index-time-series.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index-writeback/", "section": "foundry/quiver", "title": "Writeback", "path": "palantir/docs/foundry/quiver/cards-index-writeback.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-index/", "section": "foundry/quiver", "title": "Index of cards", "path": "palantir/docs/foundry/quiver/cards-index.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-interpolation-usage/", "section": "foundry/quiver", "title": "Interpolation", "path": "palantir/docs/foundry/quiver/cards-interpolation-usage.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-parameters/", "section": "foundry/quiver", "title": "Parameters", "path": "palantir/docs/foundry/quiver/cards-parameters.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-array-operations/", "section": "foundry/quiver", "title": "Array operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-array-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons/", "section": "foundry/quiver", "title": "Boolean comparisons", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-operations/", "section": "foundry/quiver", "title": "Boolean operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-boolean-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-edit-columns/", "section": "foundry/quiver", "title": "Edit columns", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-edit-columns.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-filter/", "section": "foundry/quiver", "title": "Filter", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-filter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-functions/", "section": "foundry/quiver", "title": "Functions", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-functions.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-group/", "section": "foundry/quiver", "title": "Group", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-group.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-join/", "section": "foundry/quiver", "title": "Join", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-join.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-null-error-handling/", "section": "foundry/quiver", "title": "Null/error handling", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-null-error-handling.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-comparisons/", "section": "foundry/quiver", "title": "Number comparisons", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-number-comparisons.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-operations/", "section": "foundry/quiver", "title": "Number operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-number-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-range-operations/", "section": "foundry/quiver", "title": "Range operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-range-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-comparisons/", "section": "foundry/quiver", "title": "String comparisons", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-string-comparisons.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-operations/", "section": "foundry/quiver", "title": "String operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-string-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-comparisons/", "section": "foundry/quiver", "title": "Time comparisons", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-time-comparisons.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-operations/", "section": "foundry/quiver", "title": "Time operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-time-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-timeseries-operations/", "section": "foundry/quiver", "title": "Time series operations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-timeseries-operations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-user-info/", "section": "foundry/quiver", "title": "User information", "path": "palantir/docs/foundry/quiver/cards-transform-table-index-user-info.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index/", "section": "foundry/quiver", "title": "Index of transform table transformations", "path": "palantir/docs/foundry/quiver/cards-transform-table-index.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-transform-table/", "section": "foundry/quiver", "title": "Transform tables", "path": "palantir/docs/foundry/quiver/cards-transform-table.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/cards-vega-plot/", "section": "foundry/quiver", "title": "Vega plots", "path": "palantir/docs/foundry/quiver/cards-vega-plot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/core-concepts/", "section": "foundry/quiver", "title": "Core concepts", "path": "palantir/docs/foundry/quiver/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-carbon/", "section": "foundry/quiver", "title": "Add to a Carbon workspace", "path": "palantir/docs/foundry/quiver/dashboards-carbon.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-create/", "section": "foundry/quiver", "title": "Create a dashboard", "path": "palantir/docs/foundry/quiver/dashboards-create.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-in-analysis/", "section": "foundry/quiver", "title": "Use a dashboard within an analysis", "path": "palantir/docs/foundry/quiver/dashboards-in-analysis.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-marketplace/", "section": "foundry/quiver", "title": "Add Quiver dashboard to a Marketplace product", "path": "palantir/docs/foundry/quiver/dashboards-marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-notepad/", "section": "foundry/quiver", "title": "Add to a Notepad document", "path": "palantir/docs/foundry/quiver/dashboards-notepad.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-object-view/", "section": "foundry/quiver", "title": "Embed in an Object View", "path": "palantir/docs/foundry/quiver/dashboards-object-view.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-overview/", "section": "foundry/quiver", "title": "Overview", "path": "palantir/docs/foundry/quiver/dashboards-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-publish-share/", "section": "foundry/quiver", "title": "Publish and share a dashboard", "path": "palantir/docs/foundry/quiver/dashboards-publish-share.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/dashboards-workshop/", "section": "foundry/quiver", "title": "Embed in a Workshop module", "path": "palantir/docs/foundry/quiver/dashboards-workshop.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/getting-started/", "section": "foundry/quiver", "title": "Getting started", "path": "palantir/docs/foundry/quiver/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/objects-chart-drilldown/", "section": "foundry/quiver", "title": "Visualize objects with charts", "path": "palantir/docs/foundry/quiver/objects-chart-drilldown.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/objects-filter/", "section": "foundry/quiver", "title": "Filter object sets", "path": "palantir/docs/foundry/quiver/objects-filter.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/objects-import-export/", "section": "foundry/quiver", "title": "Export an object set", "path": "palantir/docs/foundry/quiver/objects-import-export.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/objects-import-linked/", "section": "foundry/quiver", "title": "Search around to linked objects", "path": "palantir/docs/foundry/quiver/objects-import-linked.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/objects-overview/", "section": "foundry/quiver", "title": "Add objects", "path": "palantir/docs/foundry/quiver/objects-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/objects-property-drilldown/", "section": "foundry/quiver", "title": "Drill down to objects and properties", "path": "palantir/docs/foundry/quiver/objects-property-drilldown.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/overview/", "section": "foundry/quiver", "title": "Overview", "path": "palantir/docs/foundry/quiver/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/quiver-aip/", "section": "foundry/quiver", "title": "AIP features", "path": "palantir/docs/foundry/quiver/quiver-aip.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/quiver-best-practices/", "section": "foundry/quiver", "title": "Best practices", "path": "palantir/docs/foundry/quiver/quiver-best-practices.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/templates-convert-to-dashboard/", "section": "foundry/quiver", "title": "Convert a canvas template [Deprecated] to a dashboard", "path": "palantir/docs/foundry/quiver/templates-convert-to-dashboard.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-aggregations/", "section": "foundry/quiver", "title": "Time series aggregations", "path": "palantir/docs/foundry/quiver/timeseries-aggregations.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-analyze-events-data/", "section": "foundry/quiver", "title": "Analyze events data", "path": "palantir/docs/foundry/quiver/timeseries-analyze-events-data.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-batch-analyze/", "section": "foundry/quiver", "title": "Batch analyze time series", "path": "palantir/docs/foundry/quiver/timeseries-batch-analyze.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-metric-cards/", "section": "foundry/quiver", "title": "Time series metrics", "path": "palantir/docs/foundry/quiver/timeseries-metric-cards.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-overview/", "section": "foundry/quiver", "title": "Add time series", "path": "palantir/docs/foundry/quiver/timeseries-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-parameterize-pivot/", "section": "foundry/quiver", "title": "Parameterize and pivot time series", "path": "palantir/docs/foundry/quiver/timeseries-parameterize-pivot.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-ranges/", "section": "foundry/quiver", "title": "Time and value ranges", "path": "palantir/docs/foundry/quiver/timeseries-ranges.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-reference-profiles/", "section": "foundry/quiver", "title": "Reference profiles", "path": "palantir/docs/foundry/quiver/timeseries-reference-profiles.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-relative-time/", "section": "foundry/quiver", "title": "Compare series in relative time", "path": "palantir/docs/foundry/quiver/timeseries-relative-time.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-search-anomalies/", "section": "foundry/quiver", "title": "Search for anomalies", "path": "palantir/docs/foundry/quiver/timeseries-search-anomalies.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-transform/", "section": "foundry/quiver", "title": "Transform time series", "path": "palantir/docs/foundry/quiver/timeseries-transform.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/timeseries-visualize/", "section": "foundry/quiver", "title": "Visualize time series", "path": "palantir/docs/foundry/quiver/timeseries-visualize.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/transform-table-computation-differences/", "section": "foundry/quiver", "title": "Transform table computation differences", "path": "palantir/docs/foundry/quiver/transform-table-computation-differences.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/visual-functions-create/", "section": "foundry/quiver", "title": "Create and use visual functions", "path": "palantir/docs/foundry/quiver/visual-functions-create.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/visual-functions-overview/", "section": "foundry/quiver", "title": "Overview", "path": "palantir/docs/foundry/quiver/visual-functions-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/quiver/xy-plots/", "section": "foundry/quiver", "title": "Time series X/Y plots", "path": "palantir/docs/foundry/quiver/xy-plots.md"}
 {"url": "https://www.palantir.com/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application/", "section": "foundry/realtime-audio", "title": "Build a voice-enabled OSDK application", "path": "palantir/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application.md"}
 {"url": "https://www.palantir.com/docs/foundry/realtime-audio/overview/", "section": "foundry/realtime-audio", "title": "Overview", "path": "palantir/docs/foundry/realtime-audio/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/recipes/configure-notifications/", "section": "foundry/recipes", "title": "Configure notifications", "path": null}

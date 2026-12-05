@@ -1,0 +1,28 @@
+---
+title: "Documentation | Detailed card index > String selector"
+source_url: "https://www.palantir.com/docs/foundry/quiver/card-string-selector/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+---
+# String selector
+
+Creates a multiselect (or single select) parameter based on an array of specified string values. This is useful when trying to restrict user selection to a set of predefined values in a dashboard.
+
+Also commonly used in conjunction with the [**Unique column values (dataset)**](/docs/foundry/quiver/card-unique-column-values-dataset/) card to create a property value selector when using datasets. When selecting property values on object sets, a [property value select parameter](/docs/foundry/quiver/card-property-value-select-parameter/) can be used instead.
+
+## Input type
+
+String array
+
+## Output type
+
+String, String array
+
+## Usage information
+
+| Functionality | Availability |
+| --- | --- |
+| [Standard Quiver card](/docs/foundry/quiver/core-concepts/#cards) | Supported |
+| [Transform table transform](/docs/foundry/quiver/cards-transform-table/) | Unsupported |
