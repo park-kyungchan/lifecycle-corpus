@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 1734 | 3330 |
+| `docs/foundry` | 1874 | 3330 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -1895,52 +1895,52 @@ Hierarchical catalog of documentation pages and other official publications.
 | Upgrade to use rule Actions | palantir/docs/foundry/foundry-rules/upgrade-to-use-rule-actions.md | https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/ |
 | Workshop application | palantir/docs/foundry/foundry-rules/workshop-application.md | https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/ |
 
-#### foundry/foundryts (0/42 copied)
+#### foundry/foundryts (42/42 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| FoundryTS | not copied | https://www.palantir.com/docs/foundry/foundryts/foundryts/ |
-| functions.cumulative_aggregate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-cumulative-aggregate/ |
-| functions.derivative | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-derivative/ |
-| functions.distribution | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-distribution/ |
-| functions.dsl | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-dsl/ |
-| functions.exponential_regression | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-exponential-regression/ |
-| functions.first_point | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-first-point/ |
-| functions.integral | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-integral/ |
-| functions.interpolate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-interpolate/ |
-| functions.last_point | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-last-point/ |
-| functions.linear_regression | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-linear-regression/ |
-| functions.mean | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-mean/ |
-| functions.periodic_aggregate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-periodic-aggregate/ |
-| functions.points | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-points/ |
-| functions.polynomial_regression | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-polynomial-regression/ |
-| functions.rolling_aggregate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-rolling-aggregate/ |
-| functions.scale | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-scale/ |
-| functions.scatter | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-scatter/ |
-| functions.series | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-series/ |
-| functions.skip_nonfinite | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-skip-nonfinite/ |
-| functions.statistics | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-statistics/ |
-| functions.sum | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-sum/ |
-| functions.time_extent | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-extent/ |
-| functions.time_range | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-range/ |
-| functions.time_series_search | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-series-search/ |
-| functions.time_shift | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-shift/ |
-| functions.time_weighted | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-weighted/ |
-| functions.timestamp_scale | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-timestamp-scale/ |
-| functions.udf | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-udf/ |
-| functions.unit_conversion | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-unit-conversion/ |
-| functions.value_shift | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-value-shift/ |
-| functions.where | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-where/ |
-| Interval | not copied | https://www.palantir.com/docs/foundry/foundryts/interval/ |
-| NodeCollection | not copied | https://www.palantir.com/docs/foundry/foundryts/node-collection/ |
-| nodes.FunctionNode | not copied | https://www.palantir.com/docs/foundry/foundryts/nodes-function-node/ |
-| nodes.SummarizerNode | not copied | https://www.palantir.com/docs/foundry/foundryts/nodes-summarizer-node/ |
-| objects.FoundryObject | not copied | https://www.palantir.com/docs/foundry/foundryts/objects-foundry-object/ |
-| objects.Object | not copied | https://www.palantir.com/docs/foundry/foundryts/objects-object/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundryts/overview/ |
-| search.ontology | not copied | https://www.palantir.com/docs/foundry/foundryts/search-ontology/ |
-| search.Property | not copied | https://www.palantir.com/docs/foundry/foundryts/search-property/ |
-| search.Search | not copied | https://www.palantir.com/docs/foundry/foundryts/search-search/ |
+| FoundryTS | palantir/docs/foundry/foundryts/foundryts.md | https://www.palantir.com/docs/foundry/foundryts/foundryts/ |
+| functions.cumulative_aggregate | palantir/docs/foundry/foundryts/functions-cumulative-aggregate.md | https://www.palantir.com/docs/foundry/foundryts/functions-cumulative-aggregate/ |
+| functions.derivative | palantir/docs/foundry/foundryts/functions-derivative.md | https://www.palantir.com/docs/foundry/foundryts/functions-derivative/ |
+| functions.distribution | palantir/docs/foundry/foundryts/functions-distribution.md | https://www.palantir.com/docs/foundry/foundryts/functions-distribution/ |
+| functions.dsl | palantir/docs/foundry/foundryts/functions-dsl.md | https://www.palantir.com/docs/foundry/foundryts/functions-dsl/ |
+| functions.exponential_regression | palantir/docs/foundry/foundryts/functions-exponential-regression.md | https://www.palantir.com/docs/foundry/foundryts/functions-exponential-regression/ |
+| functions.first_point | palantir/docs/foundry/foundryts/functions-first-point.md | https://www.palantir.com/docs/foundry/foundryts/functions-first-point/ |
+| functions.integral | palantir/docs/foundry/foundryts/functions-integral.md | https://www.palantir.com/docs/foundry/foundryts/functions-integral/ |
+| functions.interpolate | palantir/docs/foundry/foundryts/functions-interpolate.md | https://www.palantir.com/docs/foundry/foundryts/functions-interpolate/ |
+| functions.last_point | palantir/docs/foundry/foundryts/functions-last-point.md | https://www.palantir.com/docs/foundry/foundryts/functions-last-point/ |
+| functions.linear_regression | palantir/docs/foundry/foundryts/functions-linear-regression.md | https://www.palantir.com/docs/foundry/foundryts/functions-linear-regression/ |
+| functions.mean | palantir/docs/foundry/foundryts/functions-mean.md | https://www.palantir.com/docs/foundry/foundryts/functions-mean/ |
+| functions.periodic_aggregate | palantir/docs/foundry/foundryts/functions-periodic-aggregate.md | https://www.palantir.com/docs/foundry/foundryts/functions-periodic-aggregate/ |
+| functions.points | palantir/docs/foundry/foundryts/functions-points.md | https://www.palantir.com/docs/foundry/foundryts/functions-points/ |
+| functions.polynomial_regression | palantir/docs/foundry/foundryts/functions-polynomial-regression.md | https://www.palantir.com/docs/foundry/foundryts/functions-polynomial-regression/ |
+| functions.rolling_aggregate | palantir/docs/foundry/foundryts/functions-rolling-aggregate.md | https://www.palantir.com/docs/foundry/foundryts/functions-rolling-aggregate/ |
+| functions.scale | palantir/docs/foundry/foundryts/functions-scale.md | https://www.palantir.com/docs/foundry/foundryts/functions-scale/ |
+| functions.scatter | palantir/docs/foundry/foundryts/functions-scatter.md | https://www.palantir.com/docs/foundry/foundryts/functions-scatter/ |
+| functions.series | palantir/docs/foundry/foundryts/functions-series.md | https://www.palantir.com/docs/foundry/foundryts/functions-series/ |
+| functions.skip_nonfinite | palantir/docs/foundry/foundryts/functions-skip-nonfinite.md | https://www.palantir.com/docs/foundry/foundryts/functions-skip-nonfinite/ |
+| functions.statistics | palantir/docs/foundry/foundryts/functions-statistics.md | https://www.palantir.com/docs/foundry/foundryts/functions-statistics/ |
+| functions.sum | palantir/docs/foundry/foundryts/functions-sum.md | https://www.palantir.com/docs/foundry/foundryts/functions-sum/ |
+| functions.time_extent | palantir/docs/foundry/foundryts/functions-time-extent.md | https://www.palantir.com/docs/foundry/foundryts/functions-time-extent/ |
+| functions.time_range | palantir/docs/foundry/foundryts/functions-time-range.md | https://www.palantir.com/docs/foundry/foundryts/functions-time-range/ |
+| functions.time_series_search | palantir/docs/foundry/foundryts/functions-time-series-search.md | https://www.palantir.com/docs/foundry/foundryts/functions-time-series-search/ |
+| functions.time_shift | palantir/docs/foundry/foundryts/functions-time-shift.md | https://www.palantir.com/docs/foundry/foundryts/functions-time-shift/ |
+| functions.time_weighted | palantir/docs/foundry/foundryts/functions-time-weighted.md | https://www.palantir.com/docs/foundry/foundryts/functions-time-weighted/ |
+| functions.timestamp_scale | palantir/docs/foundry/foundryts/functions-timestamp-scale.md | https://www.palantir.com/docs/foundry/foundryts/functions-timestamp-scale/ |
+| functions.udf | palantir/docs/foundry/foundryts/functions-udf.md | https://www.palantir.com/docs/foundry/foundryts/functions-udf/ |
+| functions.unit_conversion | palantir/docs/foundry/foundryts/functions-unit-conversion.md | https://www.palantir.com/docs/foundry/foundryts/functions-unit-conversion/ |
+| functions.value_shift | palantir/docs/foundry/foundryts/functions-value-shift.md | https://www.palantir.com/docs/foundry/foundryts/functions-value-shift/ |
+| functions.where | palantir/docs/foundry/foundryts/functions-where.md | https://www.palantir.com/docs/foundry/foundryts/functions-where/ |
+| Interval | palantir/docs/foundry/foundryts/interval.md | https://www.palantir.com/docs/foundry/foundryts/interval/ |
+| NodeCollection | palantir/docs/foundry/foundryts/node-collection.md | https://www.palantir.com/docs/foundry/foundryts/node-collection/ |
+| nodes.FunctionNode | palantir/docs/foundry/foundryts/nodes-function-node.md | https://www.palantir.com/docs/foundry/foundryts/nodes-function-node/ |
+| nodes.SummarizerNode | palantir/docs/foundry/foundryts/nodes-summarizer-node.md | https://www.palantir.com/docs/foundry/foundryts/nodes-summarizer-node/ |
+| objects.FoundryObject | palantir/docs/foundry/foundryts/objects-foundry-object.md | https://www.palantir.com/docs/foundry/foundryts/objects-foundry-object/ |
+| objects.Object | palantir/docs/foundry/foundryts/objects-object.md | https://www.palantir.com/docs/foundry/foundryts/objects-object/ |
+| Overview | palantir/docs/foundry/foundryts/overview.md | https://www.palantir.com/docs/foundry/foundryts/overview/ |
+| search.ontology | palantir/docs/foundry/foundryts/search-ontology.md | https://www.palantir.com/docs/foundry/foundryts/search-ontology/ |
+| search.Property | palantir/docs/foundry/foundryts/search-property.md | https://www.palantir.com/docs/foundry/foundryts/search-property/ |
+| search.Search | palantir/docs/foundry/foundryts/search-search.md | https://www.palantir.com/docs/foundry/foundryts/search-search/ |
 
 #### foundry/functions (73/73 copied)
 
@@ -2020,76 +2020,76 @@ Hierarchical catalog of documentation pages and other official publications.
 | Version range dependencies | palantir/docs/foundry/functions/version-range-dependencies-for-functions.md | https://www.palantir.com/docs/foundry/functions/version-range-dependencies-for-functions/ |
 | Use webhooks | palantir/docs/foundry/functions/webhooks.md | https://www.palantir.com/docs/foundry/functions/webhooks/ |
 
-#### foundry/fusion (0/21 copied)
+#### foundry/fusion (21/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Boolean logic | not copied | https://www.palantir.com/docs/foundry/fusion/boolean-logic/ |
-| Create templates | not copied | https://www.palantir.com/docs/foundry/fusion/create-templates/ |
-| Create and use table regions | not copied | https://www.palantir.com/docs/foundry/fusion/create-use-table-regions/ |
-| Data updates and edit history | not copied | https://www.palantir.com/docs/foundry/fusion/data-updates-edit-history/ |
-| Dropdowns, locked cells, and links | not copied | https://www.palantir.com/docs/foundry/fusion/dropdowns-locked-cells-links/ |
-| Find and use data | not copied | https://www.palantir.com/docs/foundry/fusion/find-and-use-data/ |
-| Format cells | not copied | https://www.palantir.com/docs/foundry/fusion/format-cells/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/fusion/formulas-overview/ |
-| Function library | not copied | https://www.palantir.com/docs/foundry/fusion/function-library/ |
-| Import XLS documents | not copied | https://www.palantir.com/docs/foundry/fusion/import-xls/ |
-| Index datasets | not copied | https://www.palantir.com/docs/foundry/fusion/index-datasets/ |
-| Lookup datasets | not copied | https://www.palantir.com/docs/foundry/fusion/lookup-datasets/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/fusion/overview/ |
-| Perform Actions | not copied | https://www.palantir.com/docs/foundry/fusion/perform-actions/ |
-| Presentation view | not copied | https://www.palantir.com/docs/foundry/fusion/presentation-view/ |
-| Project scope | not copied | https://www.palantir.com/docs/foundry/fusion/project-scope/ |
-| Resync a table to a dataset | not copied | https://www.palantir.com/docs/foundry/fusion/resync-table-dataset/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/fusion/sheets-overview/ |
-| Sync a table to a dataset | not copied | https://www.palantir.com/docs/foundry/fusion/sync-table-dataset/ |
-| Validate results | not copied | https://www.palantir.com/docs/foundry/fusion/validate-results/ |
-| Visualize time series | not copied | https://www.palantir.com/docs/foundry/fusion/visualize-time-series/ |
+| Boolean logic | palantir/docs/foundry/fusion/boolean-logic.md | https://www.palantir.com/docs/foundry/fusion/boolean-logic/ |
+| Create templates | palantir/docs/foundry/fusion/create-templates.md | https://www.palantir.com/docs/foundry/fusion/create-templates/ |
+| Create and use table regions | palantir/docs/foundry/fusion/create-use-table-regions.md | https://www.palantir.com/docs/foundry/fusion/create-use-table-regions/ |
+| Data updates and edit history | palantir/docs/foundry/fusion/data-updates-edit-history.md | https://www.palantir.com/docs/foundry/fusion/data-updates-edit-history/ |
+| Dropdowns, locked cells, and links | palantir/docs/foundry/fusion/dropdowns-locked-cells-links.md | https://www.palantir.com/docs/foundry/fusion/dropdowns-locked-cells-links/ |
+| Find and use data | palantir/docs/foundry/fusion/find-and-use-data.md | https://www.palantir.com/docs/foundry/fusion/find-and-use-data/ |
+| Format cells | palantir/docs/foundry/fusion/format-cells.md | https://www.palantir.com/docs/foundry/fusion/format-cells/ |
+| Overview | palantir/docs/foundry/fusion/formulas-overview.md | https://www.palantir.com/docs/foundry/fusion/formulas-overview/ |
+| Function library | palantir/docs/foundry/fusion/function-library.md | https://www.palantir.com/docs/foundry/fusion/function-library/ |
+| Import XLS documents | palantir/docs/foundry/fusion/import-xls.md | https://www.palantir.com/docs/foundry/fusion/import-xls/ |
+| Index datasets | palantir/docs/foundry/fusion/index-datasets.md | https://www.palantir.com/docs/foundry/fusion/index-datasets/ |
+| Lookup datasets | palantir/docs/foundry/fusion/lookup-datasets.md | https://www.palantir.com/docs/foundry/fusion/lookup-datasets/ |
+| Overview | palantir/docs/foundry/fusion/overview.md | https://www.palantir.com/docs/foundry/fusion/overview/ |
+| Perform Actions | palantir/docs/foundry/fusion/perform-actions.md | https://www.palantir.com/docs/foundry/fusion/perform-actions/ |
+| Presentation view | palantir/docs/foundry/fusion/presentation-view.md | https://www.palantir.com/docs/foundry/fusion/presentation-view/ |
+| Project scope | palantir/docs/foundry/fusion/project-scope.md | https://www.palantir.com/docs/foundry/fusion/project-scope/ |
+| Resync a table to a dataset | palantir/docs/foundry/fusion/resync-table-dataset.md | https://www.palantir.com/docs/foundry/fusion/resync-table-dataset/ |
+| Overview | palantir/docs/foundry/fusion/sheets-overview.md | https://www.palantir.com/docs/foundry/fusion/sheets-overview/ |
+| Sync a table to a dataset | palantir/docs/foundry/fusion/sync-table-dataset.md | https://www.palantir.com/docs/foundry/fusion/sync-table-dataset/ |
+| Validate results | palantir/docs/foundry/fusion/validate-results.md | https://www.palantir.com/docs/foundry/fusion/validate-results/ |
+| Visualize time series | palantir/docs/foundry/fusion/visualize-time-series.md | https://www.palantir.com/docs/foundry/fusion/visualize-time-series/ |
 
-#### foundry/geospatial (0/12 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Add Ontology data to Gaia | not copied | https://www.palantir.com/docs/foundry/geospatial/add-ontology-data-to-gaia/ |
-| Coordinate reference systems and projections | not copied | https://www.palantir.com/docs/foundry/geospatial/coordinate-reference-systems-and-projections/ |
-| Data modeling | not copied | https://www.palantir.com/docs/foundry/geospatial/data-modeling/ |
-| Example workflows | not copied | https://www.palantir.com/docs/foundry/geospatial/example-workflows/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/geospatial/faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/geospatial/geotemporal-series-overview/ |
-| Integrate geotemporal series with the Ontology | not copied | https://www.palantir.com/docs/foundry/geospatial/integrate-geotemporal-series-with-the-ontology/ |
-| Use geospatial data in the Ontology | not copied | https://www.palantir.com/docs/foundry/geospatial/ontology/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/geospatial/overview/ |
-| Use raster data | not copied | https://www.palantir.com/docs/foundry/geospatial/raster-data/ |
-| Types of geospatial and geotemporal data | not copied | https://www.palantir.com/docs/foundry/geospatial/types-of-geospatial-and-geotemporal-data/ |
-| Use vector data in transforms [Legacy] | not copied | https://www.palantir.com/docs/foundry/geospatial/vector-data-in-transforms/ |
-
-#### foundry/getting-help (0/6 copied)
+#### foundry/geospatial (12/12 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Debug with Chrome DevTools | not copied | https://www.palantir.com/docs/foundry/getting-help/debug-using-devtools/ |
-| File a support ticket | not copied | https://www.palantir.com/docs/foundry/getting-help/file-support-ticket/ |
-| HTTP errors | not copied | https://www.palantir.com/docs/foundry/getting-help/http-error-codes/ |
-| Issues application | not copied | https://www.palantir.com/docs/foundry/getting-help/issues/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/getting-help/overview/ |
-| Supported browsers and endpoint requirements | not copied | https://www.palantir.com/docs/foundry/getting-help/supported-browsers-network-requirements/ |
+| Add Ontology data to Gaia | palantir/docs/foundry/geospatial/add-ontology-data-to-gaia.md | https://www.palantir.com/docs/foundry/geospatial/add-ontology-data-to-gaia/ |
+| Coordinate reference systems and projections | palantir/docs/foundry/geospatial/coordinate-reference-systems-and-projections.md | https://www.palantir.com/docs/foundry/geospatial/coordinate-reference-systems-and-projections/ |
+| Data modeling | palantir/docs/foundry/geospatial/data-modeling.md | https://www.palantir.com/docs/foundry/geospatial/data-modeling/ |
+| Example workflows | palantir/docs/foundry/geospatial/example-workflows.md | https://www.palantir.com/docs/foundry/geospatial/example-workflows/ |
+| FAQ | palantir/docs/foundry/geospatial/faq.md | https://www.palantir.com/docs/foundry/geospatial/faq/ |
+| Overview | palantir/docs/foundry/geospatial/geotemporal-series-overview.md | https://www.palantir.com/docs/foundry/geospatial/geotemporal-series-overview/ |
+| Integrate geotemporal series with the Ontology | palantir/docs/foundry/geospatial/integrate-geotemporal-series-with-the-ontology.md | https://www.palantir.com/docs/foundry/geospatial/integrate-geotemporal-series-with-the-ontology/ |
+| Use geospatial data in the Ontology | palantir/docs/foundry/geospatial/ontology.md | https://www.palantir.com/docs/foundry/geospatial/ontology/ |
+| Overview | palantir/docs/foundry/geospatial/overview.md | https://www.palantir.com/docs/foundry/geospatial/overview/ |
+| Use raster data | palantir/docs/foundry/geospatial/raster-data.md | https://www.palantir.com/docs/foundry/geospatial/raster-data/ |
+| Types of geospatial and geotemporal data | palantir/docs/foundry/geospatial/types-of-geospatial-and-geotemporal-data.md | https://www.palantir.com/docs/foundry/geospatial/types-of-geospatial-and-geotemporal-data/ |
+| Use vector data in transforms [Legacy] | palantir/docs/foundry/geospatial/vector-data-in-transforms.md | https://www.palantir.com/docs/foundry/geospatial/vector-data-in-transforms/ |
 
-#### foundry/getting-started (1/12 copied)
+#### foundry/getting-help (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Application reference | not copied | https://www.palantir.com/docs/foundry/getting-started/application-reference/ |
-| Authentication | not copied | https://www.palantir.com/docs/foundry/getting-started/authentication/ |
-| Delivering a use case | not copied | https://www.palantir.com/docs/foundry/getting-started/delivering-a-use-case/ |
+| Debug with Chrome DevTools | palantir/docs/foundry/getting-help/debug-using-devtools.md | https://www.palantir.com/docs/foundry/getting-help/debug-using-devtools/ |
+| File a support ticket | palantir/docs/foundry/getting-help/file-support-ticket.md | https://www.palantir.com/docs/foundry/getting-help/file-support-ticket/ |
+| HTTP errors | palantir/docs/foundry/getting-help/http-error-codes.md | https://www.palantir.com/docs/foundry/getting-help/http-error-codes/ |
+| Issues application | palantir/docs/foundry/getting-help/issues.md | https://www.palantir.com/docs/foundry/getting-help/issues/ |
+| Overview | palantir/docs/foundry/getting-help/overview.md | https://www.palantir.com/docs/foundry/getting-help/overview/ |
+| Supported browsers and endpoint requirements | palantir/docs/foundry/getting-help/supported-browsers-network-requirements.md | https://www.palantir.com/docs/foundry/getting-help/supported-browsers-network-requirements/ |
+
+#### foundry/getting-started (12/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Application reference | palantir/docs/foundry/getting-started/application-reference.md | https://www.palantir.com/docs/foundry/getting-started/application-reference/ |
+| Authentication | palantir/docs/foundry/getting-started/authentication.md | https://www.palantir.com/docs/foundry/getting-started/authentication/ |
+| Delivering a use case | palantir/docs/foundry/getting-started/delivering-a-use-case.md | https://www.palantir.com/docs/foundry/getting-started/delivering-a-use-case/ |
 | official URL | palantir/docs/foundry/getting-started/foundry-platform-summary-llm.md | https://www.palantir.com/docs/foundry/getting-started/foundry-platform-summary-llm/ |
-| Introductory concepts | not copied | https://www.palantir.com/docs/foundry/getting-started/introductory-concepts/ |
-| Log in to the platform | not copied | https://www.palantir.com/docs/foundry/getting-started/login/ |
-| Next steps by user role | not copied | https://www.palantir.com/docs/foundry/getting-started/next-steps-by-role/ |
-| Orientation and navigation | not copied | https://www.palantir.com/docs/foundry/getting-started/orientation-and-nav/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/getting-started/overview/ |
-| Projects and resources | not copied | https://www.palantir.com/docs/foundry/getting-started/projects-and-resources/ |
-| Start with examples | not copied | https://www.palantir.com/docs/foundry/getting-started/start-with-examples/ |
-| Training application | not copied | https://www.palantir.com/docs/foundry/getting-started/training-application/ |
+| Introductory concepts | palantir/docs/foundry/getting-started/introductory-concepts.md | https://www.palantir.com/docs/foundry/getting-started/introductory-concepts/ |
+| Log in to the platform | palantir/docs/foundry/getting-started/login.md | https://www.palantir.com/docs/foundry/getting-started/login/ |
+| Next steps by user role | palantir/docs/foundry/getting-started/next-steps-by-role.md | https://www.palantir.com/docs/foundry/getting-started/next-steps-by-role/ |
+| Orientation and navigation | palantir/docs/foundry/getting-started/orientation-and-nav.md | https://www.palantir.com/docs/foundry/getting-started/orientation-and-nav/ |
+| Overview | palantir/docs/foundry/getting-started/overview.md | https://www.palantir.com/docs/foundry/getting-started/overview/ |
+| Projects and resources | palantir/docs/foundry/getting-started/projects-and-resources.md | https://www.palantir.com/docs/foundry/getting-started/projects-and-resources/ |
+| Start with examples | palantir/docs/foundry/getting-started/start-with-examples.md | https://www.palantir.com/docs/foundry/getting-started/start-with-examples/ |
+| Training application | palantir/docs/foundry/getting-started/training-application.md | https://www.palantir.com/docs/foundry/getting-started/training-application/ |
 
 #### foundry/global-branching (7/7 copied)
 
@@ -2103,12 +2103,12 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/global-branching/overview.md | https://www.palantir.com/docs/foundry/global-branching/overview/ |
 | Resource protection and approval policies | palantir/docs/foundry/global-branching/resource-protection-and-approval-policies.md | https://www.palantir.com/docs/foundry/global-branching/resource-protection-and-approval-policies/ |
 
-#### foundry/guides-and-workflows (0/2 copied)
+#### foundry/guides-and-workflows (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Manage B2B and B2C collaboration | not copied | https://www.palantir.com/docs/foundry/guides-and-workflows/b2b-b2c-collaboration/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/guides-and-workflows/overview/ |
+| Manage B2B and B2C collaboration | palantir/docs/foundry/guides-and-workflows/b2b-b2c-collaboration.md | https://www.palantir.com/docs/foundry/guides-and-workflows/b2b-b2c-collaboration/ |
+| Overview | palantir/docs/foundry/guides-and-workflows/overview.md | https://www.palantir.com/docs/foundry/guides-and-workflows/overview/ |
 
 #### foundry/health-checks (8/8 copied)
 
@@ -2123,61 +2123,61 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/health-checks/overview.md | https://www.palantir.com/docs/foundry/health-checks/overview/ |
 | Watching checks | palantir/docs/foundry/health-checks/watching-checks.md | https://www.palantir.com/docs/foundry/health-checks/watching-checks/ |
 
-#### foundry/hyperauto (0/15 copied)
+#### foundry/hyperauto (15/15 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| AIP features | not copied | https://www.palantir.com/docs/foundry/hyperauto/aip/ |
-| Architecture | not copied | https://www.palantir.com/docs/foundry/hyperauto/architecture/ |
-| Configuration options | not copied | https://www.palantir.com/docs/foundry/hyperauto/configuration-options/ |
-| Folder-based SAP pipelines | not copied | https://www.palantir.com/docs/foundry/hyperauto/folder-based-sap/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/hyperauto/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/hyperauto/overview/ |
-| Making edits via proposals | not copied | https://www.palantir.com/docs/foundry/hyperauto/proposals/ |
-| Supported sources | not copied | https://www.palantir.com/docs/foundry/hyperauto/supported-sources/ |
-| Cockpit | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-cockpit/ |
-| Configuration reference | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-configuration-reference/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-faq/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-overview/ |
-| Source exploration | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-source-exploration/ |
-| Migrating from HyperAuto V1 to V2 | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-to-v2-differences/ |
+| AIP features | palantir/docs/foundry/hyperauto/aip.md | https://www.palantir.com/docs/foundry/hyperauto/aip/ |
+| Architecture | palantir/docs/foundry/hyperauto/architecture.md | https://www.palantir.com/docs/foundry/hyperauto/architecture/ |
+| Configuration options | palantir/docs/foundry/hyperauto/configuration-options.md | https://www.palantir.com/docs/foundry/hyperauto/configuration-options/ |
+| Folder-based SAP pipelines | palantir/docs/foundry/hyperauto/folder-based-sap.md | https://www.palantir.com/docs/foundry/hyperauto/folder-based-sap/ |
+| Getting started | palantir/docs/foundry/hyperauto/getting-started.md | https://www.palantir.com/docs/foundry/hyperauto/getting-started/ |
+| Overview | palantir/docs/foundry/hyperauto/overview.md | https://www.palantir.com/docs/foundry/hyperauto/overview/ |
+| Making edits via proposals | palantir/docs/foundry/hyperauto/proposals.md | https://www.palantir.com/docs/foundry/hyperauto/proposals/ |
+| Supported sources | palantir/docs/foundry/hyperauto/supported-sources.md | https://www.palantir.com/docs/foundry/hyperauto/supported-sources/ |
+| Cockpit | palantir/docs/foundry/hyperauto/v1-cockpit.md | https://www.palantir.com/docs/foundry/hyperauto/v1-cockpit/ |
+| Configuration reference | palantir/docs/foundry/hyperauto/v1-configuration-reference.md | https://www.palantir.com/docs/foundry/hyperauto/v1-configuration-reference/ |
+| FAQ | palantir/docs/foundry/hyperauto/v1-faq.md | https://www.palantir.com/docs/foundry/hyperauto/v1-faq/ |
+| Getting started | palantir/docs/foundry/hyperauto/v1-getting-started.md | https://www.palantir.com/docs/foundry/hyperauto/v1-getting-started/ |
+| Overview | palantir/docs/foundry/hyperauto/v1-overview.md | https://www.palantir.com/docs/foundry/hyperauto/v1-overview/ |
+| Source exploration | palantir/docs/foundry/hyperauto/v1-source-exploration.md | https://www.palantir.com/docs/foundry/hyperauto/v1-source-exploration/ |
+| Migrating from HyperAuto V1 to V2 | palantir/docs/foundry/hyperauto/v1-to-v2-differences.md | https://www.palantir.com/docs/foundry/hyperauto/v1-to-v2-differences/ |
 
-#### foundry/iceberg (0/31 copied)
+#### foundry/iceberg (31/31 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Advanced Iceberg APIs | not copied | https://www.palantir.com/docs/foundry/iceberg/advanced-apis/ |
-| Authenticating Iceberg clients | not copied | https://www.palantir.com/docs/foundry/iceberg/authentication/ |
-| Branching | not copied | https://www.palantir.com/docs/foundry/iceberg/branching/ |
-| Changelog API technical primer | not copied | https://www.palantir.com/docs/foundry/iceberg/changelog-primer/ |
-| Changelogs and CDC | not copied | https://www.palantir.com/docs/foundry/iceberg/changelogs/ |
-| Code examples | not copied | https://www.palantir.com/docs/foundry/iceberg/code-examples/ |
-| Data pipelines | not copied | https://www.palantir.com/docs/foundry/iceberg/data-pipelines/ |
-| Databricks catalog integration | not copied | https://www.palantir.com/docs/foundry/iceberg/databricks-iceberg-integration/ |
-| Configuring network access | not copied | https://www.palantir.com/docs/foundry/iceberg/external-client-ingress/ |
-| BYOB storage setup | not copied | https://www.palantir.com/docs/foundry/iceberg/iceberg-byob/ |
-| Configuring Iceberg settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/iceberg/iceberg-settings/ |
-| Iceberg tables & Foundry datasets | not copied | https://www.palantir.com/docs/foundry/iceberg/iceberg-vs-datasets/ |
-| Incremental code examples | not copied | https://www.palantir.com/docs/foundry/iceberg/incremental-code-examples/ |
-| Incremental Iceberg processing | not copied | https://www.palantir.com/docs/foundry/iceberg/incremental-overview/ |
-| Incremental Iceberg transforms | not copied | https://www.palantir.com/docs/foundry/iceberg/incremental-transforms/ |
-| Jupyter® in Code Workspaces | not copied | https://www.palantir.com/docs/foundry/iceberg/jupyter/ |
-| Jupyter® in local notebooks | not copied | https://www.palantir.com/docs/foundry/iceberg/local-jupyter/ |
-| Maintenance procedures | not copied | https://www.palantir.com/docs/foundry/iceberg/maintenance-page/ |
-| Markings | not copied | https://www.palantir.com/docs/foundry/iceberg/markings/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/iceberg/overview/ |
-| Permissions | not copied | https://www.palantir.com/docs/foundry/iceberg/permissions/ |
-| Properties | not copied | https://www.palantir.com/docs/foundry/iceberg/properties/ |
-| Transforms with Iceberg | not copied | https://www.palantir.com/docs/foundry/iceberg/python-transform-basics/ |
-| Resource usage | not copied | https://www.palantir.com/docs/foundry/iceberg/resource-usage/ |
-| Table retention | not copied | https://www.palantir.com/docs/foundry/iceberg/retention/ |
-| Snapshots | not copied | https://www.palantir.com/docs/foundry/iceberg/snapshots/ |
-| Snowflake catalog integration | not copied | https://www.palantir.com/docs/foundry/iceberg/snowflake-iceberg-integration/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/iceberg/storage/ |
-| Data Connection syncs | not copied | https://www.palantir.com/docs/foundry/iceberg/syncs/ |
-| Transactions | not copied | https://www.palantir.com/docs/foundry/iceberg/transactions/ |
-| Format versions | not copied | https://www.palantir.com/docs/foundry/iceberg/versions/ |
+| Advanced Iceberg APIs | palantir/docs/foundry/iceberg/advanced-apis.md | https://www.palantir.com/docs/foundry/iceberg/advanced-apis/ |
+| Authenticating Iceberg clients | palantir/docs/foundry/iceberg/authentication.md | https://www.palantir.com/docs/foundry/iceberg/authentication/ |
+| Branching | palantir/docs/foundry/iceberg/branching.md | https://www.palantir.com/docs/foundry/iceberg/branching/ |
+| Changelog API technical primer | palantir/docs/foundry/iceberg/changelog-primer.md | https://www.palantir.com/docs/foundry/iceberg/changelog-primer/ |
+| Changelogs and CDC | palantir/docs/foundry/iceberg/changelogs.md | https://www.palantir.com/docs/foundry/iceberg/changelogs/ |
+| Code examples | palantir/docs/foundry/iceberg/code-examples.md | https://www.palantir.com/docs/foundry/iceberg/code-examples/ |
+| Data pipelines | palantir/docs/foundry/iceberg/data-pipelines.md | https://www.palantir.com/docs/foundry/iceberg/data-pipelines/ |
+| Databricks catalog integration | palantir/docs/foundry/iceberg/databricks-iceberg-integration.md | https://www.palantir.com/docs/foundry/iceberg/databricks-iceberg-integration/ |
+| Configuring network access | palantir/docs/foundry/iceberg/external-client-ingress.md | https://www.palantir.com/docs/foundry/iceberg/external-client-ingress/ |
+| BYOB storage setup | palantir/docs/foundry/iceberg/iceberg-byob.md | https://www.palantir.com/docs/foundry/iceberg/iceberg-byob/ |
+| Configuring Iceberg settings in Control Panel | palantir/docs/foundry/iceberg/iceberg-settings.md | https://www.palantir.com/docs/foundry/iceberg/iceberg-settings/ |
+| Iceberg tables & Foundry datasets | palantir/docs/foundry/iceberg/iceberg-vs-datasets.md | https://www.palantir.com/docs/foundry/iceberg/iceberg-vs-datasets/ |
+| Incremental code examples | palantir/docs/foundry/iceberg/incremental-code-examples.md | https://www.palantir.com/docs/foundry/iceberg/incremental-code-examples/ |
+| Incremental Iceberg processing | palantir/docs/foundry/iceberg/incremental-overview.md | https://www.palantir.com/docs/foundry/iceberg/incremental-overview/ |
+| Incremental Iceberg transforms | palantir/docs/foundry/iceberg/incremental-transforms.md | https://www.palantir.com/docs/foundry/iceberg/incremental-transforms/ |
+| Jupyter® in Code Workspaces | palantir/docs/foundry/iceberg/jupyter.md | https://www.palantir.com/docs/foundry/iceberg/jupyter/ |
+| Jupyter® in local notebooks | palantir/docs/foundry/iceberg/local-jupyter.md | https://www.palantir.com/docs/foundry/iceberg/local-jupyter/ |
+| Maintenance procedures | palantir/docs/foundry/iceberg/maintenance-page.md | https://www.palantir.com/docs/foundry/iceberg/maintenance-page/ |
+| Markings | palantir/docs/foundry/iceberg/markings.md | https://www.palantir.com/docs/foundry/iceberg/markings/ |
+| Overview | palantir/docs/foundry/iceberg/overview.md | https://www.palantir.com/docs/foundry/iceberg/overview/ |
+| Permissions | palantir/docs/foundry/iceberg/permissions.md | https://www.palantir.com/docs/foundry/iceberg/permissions/ |
+| Properties | palantir/docs/foundry/iceberg/properties.md | https://www.palantir.com/docs/foundry/iceberg/properties/ |
+| Transforms with Iceberg | palantir/docs/foundry/iceberg/python-transform-basics.md | https://www.palantir.com/docs/foundry/iceberg/python-transform-basics/ |
+| Resource usage | palantir/docs/foundry/iceberg/resource-usage.md | https://www.palantir.com/docs/foundry/iceberg/resource-usage/ |
+| Table retention | palantir/docs/foundry/iceberg/retention.md | https://www.palantir.com/docs/foundry/iceberg/retention/ |
+| Snapshots | palantir/docs/foundry/iceberg/snapshots.md | https://www.palantir.com/docs/foundry/iceberg/snapshots/ |
+| Snowflake catalog integration | palantir/docs/foundry/iceberg/snowflake-iceberg-integration.md | https://www.palantir.com/docs/foundry/iceberg/snowflake-iceberg-integration/ |
+| Overview | palantir/docs/foundry/iceberg/storage.md | https://www.palantir.com/docs/foundry/iceberg/storage/ |
+| Data Connection syncs | palantir/docs/foundry/iceberg/syncs.md | https://www.palantir.com/docs/foundry/iceberg/syncs/ |
+| Transactions | palantir/docs/foundry/iceberg/transactions.md | https://www.palantir.com/docs/foundry/iceberg/transactions/ |
+| Format versions | palantir/docs/foundry/iceberg/versions.md | https://www.palantir.com/docs/foundry/iceberg/versions/ |
 
 #### foundry/insight (0/14 copied)
 
