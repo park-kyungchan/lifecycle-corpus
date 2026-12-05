@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 1874 | 3330 |
+| `docs/foundry` | 2020 | 3331 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -2179,24 +2179,24 @@ Hierarchical catalog of documentation pages and other official publications.
 | Transactions | palantir/docs/foundry/iceberg/transactions.md | https://www.palantir.com/docs/foundry/iceberg/transactions/ |
 | Format versions | palantir/docs/foundry/iceberg/versions.md | https://www.palantir.com/docs/foundry/iceberg/versions/ |
 
-#### foundry/insight (0/14 copied)
+#### foundry/insight (14/14 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Analysis panel | not copied | https://www.palantir.com/docs/foundry/insight/analysis-panel/ |
-| Branching in Insight | not copied | https://www.palantir.com/docs/foundry/insight/branching-insight/ |
-| Charts | not copied | https://www.palantir.com/docs/foundry/insight/charts-insight/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/insight/core-concepts/ |
-| Create and save a layout | not copied | https://www.palantir.com/docs/foundry/insight/create-and-save-layouts/ |
-| FAQ and troubleshooting | not copied | https://www.palantir.com/docs/foundry/insight/faq/ |
-| Filter card | not copied | https://www.palantir.com/docs/foundry/insight/filter-card/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/insight/getting-started/ |
-| Link card | not copied | https://www.palantir.com/docs/foundry/insight/link-card/ |
-| Maps | not copied | https://www.palantir.com/docs/foundry/insight/map-insight/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/insight/overview/ |
-| Save and share a workbook | not copied | https://www.palantir.com/docs/foundry/insight/save-and-share/ |
-| Tables | not copied | https://www.palantir.com/docs/foundry/insight/table-insight/ |
-| Transform card | not copied | https://www.palantir.com/docs/foundry/insight/transform-card/ |
+| Analysis panel | palantir/docs/foundry/insight/analysis-panel.md | https://www.palantir.com/docs/foundry/insight/analysis-panel/ |
+| Branching in Insight | palantir/docs/foundry/insight/branching-insight.md | https://www.palantir.com/docs/foundry/insight/branching-insight/ |
+| Charts | palantir/docs/foundry/insight/charts-insight.md | https://www.palantir.com/docs/foundry/insight/charts-insight/ |
+| Core concepts | palantir/docs/foundry/insight/core-concepts.md | https://www.palantir.com/docs/foundry/insight/core-concepts/ |
+| Create and save a layout | palantir/docs/foundry/insight/create-and-save-layouts.md | https://www.palantir.com/docs/foundry/insight/create-and-save-layouts/ |
+| FAQ and troubleshooting | palantir/docs/foundry/insight/faq.md | https://www.palantir.com/docs/foundry/insight/faq/ |
+| Filter card | palantir/docs/foundry/insight/filter-card.md | https://www.palantir.com/docs/foundry/insight/filter-card/ |
+| Getting started | palantir/docs/foundry/insight/getting-started.md | https://www.palantir.com/docs/foundry/insight/getting-started/ |
+| Link card | palantir/docs/foundry/insight/link-card.md | https://www.palantir.com/docs/foundry/insight/link-card/ |
+| Maps | palantir/docs/foundry/insight/map-insight.md | https://www.palantir.com/docs/foundry/insight/map-insight/ |
+| Overview | palantir/docs/foundry/insight/overview.md | https://www.palantir.com/docs/foundry/insight/overview/ |
+| Save and share a workbook | palantir/docs/foundry/insight/save-and-share.md | https://www.palantir.com/docs/foundry/insight/save-and-share/ |
+| Tables | palantir/docs/foundry/insight/table-insight.md | https://www.palantir.com/docs/foundry/insight/table-insight/ |
+| Transform card | palantir/docs/foundry/insight/transform-card.md | https://www.palantir.com/docs/foundry/insight/transform-card/ |
 
 #### foundry/integrate-models (40/40 copied)
 
@@ -2257,16 +2257,16 @@ Hierarchical catalog of documentation pages and other official publications.
 | Metadata reference | palantir/docs/foundry/interfaces/interface-metadata.md | https://www.palantir.com/docs/foundry/interfaces/interface-metadata/ |
 | Overview | palantir/docs/foundry/interfaces/interface-overview.md | https://www.palantir.com/docs/foundry/interfaces/interface-overview/ |
 
-#### foundry/linter (0/6 copied)
+#### foundry/linter (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Impact tracking | not copied | https://www.palantir.com/docs/foundry/linter/impact-tracking/ |
-| Modes | not copied | https://www.palantir.com/docs/foundry/linter/modes/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/linter/overview/ |
-| Recommendations | not copied | https://www.palantir.com/docs/foundry/linter/recommendations/ |
-| Rules | not copied | https://www.palantir.com/docs/foundry/linter/rules/ |
-| Sweep schedules | not copied | https://www.palantir.com/docs/foundry/linter/sweep-schedules/ |
+| Impact tracking | palantir/docs/foundry/linter/impact-tracking.md | https://www.palantir.com/docs/foundry/linter/impact-tracking/ |
+| Modes | palantir/docs/foundry/linter/modes.md | https://www.palantir.com/docs/foundry/linter/modes/ |
+| Overview | palantir/docs/foundry/linter/overview.md | https://www.palantir.com/docs/foundry/linter/overview/ |
+| Recommendations | palantir/docs/foundry/linter/recommendations.md | https://www.palantir.com/docs/foundry/linter/recommendations/ |
+| Rules | palantir/docs/foundry/linter/rules.md | https://www.palantir.com/docs/foundry/linter/rules/ |
+| Sweep schedules | palantir/docs/foundry/linter/sweep-schedules.md | https://www.palantir.com/docs/foundry/linter/sweep-schedules/ |
 
 #### foundry/logic (11/11 copied)
 
@@ -2295,15 +2295,15 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/machinery/overview.md | https://www.palantir.com/docs/foundry/machinery/overview/ |
 | Process mining | palantir/docs/foundry/machinery/process-mining.md | https://www.palantir.com/docs/foundry/machinery/process-mining/ |
 
-#### foundry/maintaining-pipelines (0/5 copied)
+#### foundry/maintaining-pipelines (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Define data expectations | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/define-data-expectations/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/overview/ |
-| Recommended health checks | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/recommended-health-checks/ |
-| Stability recommendations | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/stability-recommendations/ |
-| Recommended support processes | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/support-processes/ |
+| Define data expectations | palantir/docs/foundry/maintaining-pipelines/define-data-expectations.md | https://www.palantir.com/docs/foundry/maintaining-pipelines/define-data-expectations/ |
+| Overview | palantir/docs/foundry/maintaining-pipelines/overview.md | https://www.palantir.com/docs/foundry/maintaining-pipelines/overview/ |
+| Recommended health checks | palantir/docs/foundry/maintaining-pipelines/recommended-health-checks.md | https://www.palantir.com/docs/foundry/maintaining-pipelines/recommended-health-checks/ |
+| Stability recommendations | palantir/docs/foundry/maintaining-pipelines/stability-recommendations.md | https://www.palantir.com/docs/foundry/maintaining-pipelines/stability-recommendations/ |
+| Recommended support processes | palantir/docs/foundry/maintaining-pipelines/support-processes.md | https://www.palantir.com/docs/foundry/maintaining-pipelines/support-processes/ |
 
 #### foundry/manage-models (17/17 copied)
 
@@ -2327,50 +2327,51 @@ Hierarchical catalog of documentation pages and other official publications.
 | Set up and use a Modeling Objective live deployment | palantir/docs/foundry/manage-models/set-up-live.md | https://www.palantir.com/docs/foundry/manage-models/set-up-live/ |
 | Submit a model to an objective | palantir/docs/foundry/manage-models/submit-model.md | https://www.palantir.com/docs/foundry/manage-models/submit-model/ |
 
-#### foundry/map (0/40 copied)
+#### foundry/map (41/41 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Actions | not copied | https://www.palantir.com/docs/foundry/map/actions/ |
-| Add data to a map | not copied | https://www.palantir.com/docs/foundry/map/add-to-map/ |
-| Annotations | not copied | https://www.palantir.com/docs/foundry/map/annotations/ |
-| Default styles | not copied | https://www.palantir.com/docs/foundry/map/application-styles/ |
-| Control Panel | not copied | https://www.palantir.com/docs/foundry/map/control-panel/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/map/core-concepts/ |
-| Create and save maps | not copied | https://www.palantir.com/docs/foundry/map/create-save-maps/ |
-| Events | not copied | https://www.palantir.com/docs/foundry/map/events/ |
-| Function-based styling | not copied | https://www.palantir.com/docs/foundry/map/function-based-styling/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/map/getting-started/ |
-| Histogram and filtering | not copied | https://www.palantir.com/docs/foundry/map/histogram/ |
-| Ontology Actions for the map | not copied | https://www.palantir.com/docs/foundry/map/integrate-actions/ |
-| Use functions to customize maps | not copied | https://www.palantir.com/docs/foundry/map/integrate-functions/ |
-| Ontology objects for the map | not copied | https://www.palantir.com/docs/foundry/map/integrate-objects/ |
-| Search Arounds for the map | not copied | https://www.palantir.com/docs/foundry/map/integrate-searcharounds/ |
-| Map Layer Editor | not copied | https://www.palantir.com/docs/foundry/map/layer-editor/ |
-| Layer management | not copied | https://www.palantir.com/docs/foundry/map/layer-management/ |
-| Map interface overview | not copied | https://www.palantir.com/docs/foundry/map/map-overview/ |
-| Add Map templates to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/map/marketplace-map-templates/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/map/navigation/ |
-| Loading methods | not copied | https://www.palantir.com/docs/foundry/map/objects-loading-methods/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/map/overview/ |
-| Rendering functions | not copied | https://www.palantir.com/docs/foundry/map/rendering-functions/ |
-| Selection | not copied | https://www.palantir.com/docs/foundry/map/selection/ |
-| Series panel [Planned deprecation] | not copied | https://www.palantir.com/docs/foundry/map/series-panel/ |
-| Settings | not copied | https://www.palantir.com/docs/foundry/map/settings/ |
-| Shapes | not copied | https://www.palantir.com/docs/foundry/map/shapes/ |
-| Map templates | not copied | https://www.palantir.com/docs/foundry/map/templates/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/map/time-overview/ |
-| Time selection | not copied | https://www.palantir.com/docs/foundry/map/time-selection/ |
-| Time series | not copied | https://www.palantir.com/docs/foundry/map/time-series/ |
-| Timeline | not copied | https://www.palantir.com/docs/foundry/map/timeline/ |
-| Choropleths | not copied | https://www.palantir.com/docs/foundry/map/visualize-choropleths/ |
-| Clusters | not copied | https://www.palantir.com/docs/foundry/map/visualize-clusters/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/map/visualize-objects/ |
-| Points (icons and circles) | not copied | https://www.palantir.com/docs/foundry/map/visualize-points/ |
-| Lines and polygons | not copied | https://www.palantir.com/docs/foundry/map/visualize-polygons-lines/ |
-| Timeline events | not copied | https://www.palantir.com/docs/foundry/map/visualize-timeline/ |
-| Tracks (moving objects) | not copied | https://www.palantir.com/docs/foundry/map/visualize-tracks/ |
-| Embed a Map template in a Workshop module | not copied | https://www.palantir.com/docs/foundry/map/widget/ |
+| Actions | palantir/docs/foundry/map/actions.md | https://www.palantir.com/docs/foundry/map/actions/ |
+| Add data to a map | palantir/docs/foundry/map/add-to-map.md | https://www.palantir.com/docs/foundry/map/add-to-map/ |
+| Annotations | palantir/docs/foundry/map/annotations.md | https://www.palantir.com/docs/foundry/map/annotations/ |
+| Default styles | palantir/docs/foundry/map/application-styles.md | https://www.palantir.com/docs/foundry/map/application-styles/ |
+| Control Panel | palantir/docs/foundry/map/control-panel.md | https://www.palantir.com/docs/foundry/map/control-panel/ |
+| Core concepts | palantir/docs/foundry/map/core-concepts.md | https://www.palantir.com/docs/foundry/map/core-concepts/ |
+| Create and save maps | palantir/docs/foundry/map/create-save-maps.md | https://www.palantir.com/docs/foundry/map/create-save-maps/ |
+| Events | palantir/docs/foundry/map/events.md | https://www.palantir.com/docs/foundry/map/events/ |
+| Function-based styling | palantir/docs/foundry/map/function-based-styling.md | https://www.palantir.com/docs/foundry/map/function-based-styling/ |
+| Getting started | palantir/docs/foundry/map/getting-started.md | https://www.palantir.com/docs/foundry/map/getting-started/ |
+| Histogram and filtering | palantir/docs/foundry/map/histogram.md | https://www.palantir.com/docs/foundry/map/histogram/ |
+| Ontology Actions for the map | palantir/docs/foundry/map/integrate-actions.md | https://www.palantir.com/docs/foundry/map/integrate-actions/ |
+| Use functions to customize maps | palantir/docs/foundry/map/integrate-functions.md | https://www.palantir.com/docs/foundry/map/integrate-functions/ |
+| Ontology objects for the map | palantir/docs/foundry/map/integrate-objects.md | https://www.palantir.com/docs/foundry/map/integrate-objects/ |
+| Search Arounds for the map | palantir/docs/foundry/map/integrate-searcharounds.md | https://www.palantir.com/docs/foundry/map/integrate-searcharounds/ |
+| Map Layer Editor | palantir/docs/foundry/map/layer-editor.md | https://www.palantir.com/docs/foundry/map/layer-editor/ |
+| Layer management | palantir/docs/foundry/map/layer-management.md | https://www.palantir.com/docs/foundry/map/layer-management/ |
+| Map interface overview | palantir/docs/foundry/map/map-overview.md | https://www.palantir.com/docs/foundry/map/map-overview/ |
+| Add Map templates to a Marketplace product | palantir/docs/foundry/map/marketplace-map-templates.md | https://www.palantir.com/docs/foundry/map/marketplace-map-templates/ |
+| Navigation | palantir/docs/foundry/map/navigation.md | https://www.palantir.com/docs/foundry/map/navigation/ |
+| Loading methods | palantir/docs/foundry/map/objects-loading-methods.md | https://www.palantir.com/docs/foundry/map/objects-loading-methods/ |
+| Overview | palantir/docs/foundry/map/overview.md | https://www.palantir.com/docs/foundry/map/overview/ |
+| Rendering functions | palantir/docs/foundry/map/rendering-functions.md | https://www.palantir.com/docs/foundry/map/rendering-functions/ |
+| Selection | palantir/docs/foundry/map/selection.md | https://www.palantir.com/docs/foundry/map/selection/ |
+| Series panel [Planned deprecation] | palantir/docs/foundry/map/series-panel.md | https://www.palantir.com/docs/foundry/map/series-panel/ |
+| Settings | palantir/docs/foundry/map/settings.md | https://www.palantir.com/docs/foundry/map/settings/ |
+| Shapes | palantir/docs/foundry/map/shapes.md | https://www.palantir.com/docs/foundry/map/shapes/ |
+| Styling | palantir/docs/foundry/map/styling.md | https://www.palantir.com/docs/foundry/map/styling/ |
+| Map templates | palantir/docs/foundry/map/templates.md | https://www.palantir.com/docs/foundry/map/templates/ |
+| Overview | palantir/docs/foundry/map/time-overview.md | https://www.palantir.com/docs/foundry/map/time-overview/ |
+| Time selection | palantir/docs/foundry/map/time-selection.md | https://www.palantir.com/docs/foundry/map/time-selection/ |
+| Time series | palantir/docs/foundry/map/time-series.md | https://www.palantir.com/docs/foundry/map/time-series/ |
+| Timeline | palantir/docs/foundry/map/timeline.md | https://www.palantir.com/docs/foundry/map/timeline/ |
+| Choropleths | palantir/docs/foundry/map/visualize-choropleths.md | https://www.palantir.com/docs/foundry/map/visualize-choropleths/ |
+| Clusters | palantir/docs/foundry/map/visualize-clusters.md | https://www.palantir.com/docs/foundry/map/visualize-clusters/ |
+| Overview | palantir/docs/foundry/map/visualize-objects.md | https://www.palantir.com/docs/foundry/map/visualize-objects/ |
+| Points (icons and circles) | palantir/docs/foundry/map/visualize-points.md | https://www.palantir.com/docs/foundry/map/visualize-points/ |
+| Lines and polygons | palantir/docs/foundry/map/visualize-polygons-lines.md | https://www.palantir.com/docs/foundry/map/visualize-polygons-lines/ |
+| Timeline events | palantir/docs/foundry/map/visualize-timeline.md | https://www.palantir.com/docs/foundry/map/visualize-timeline/ |
+| Tracks (moving objects) | palantir/docs/foundry/map/visualize-tracks.md | https://www.palantir.com/docs/foundry/map/visualize-tracks/ |
+| Embed a Map template in a Workshop module | palantir/docs/foundry/map/widget.md | https://www.palantir.com/docs/foundry/map/widget/ |
 
 #### foundry/marketplace (7/7 copied)
 
@@ -2384,31 +2385,31 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/marketplace/overview.md | https://www.palantir.com/docs/foundry/marketplace/overview/ |
 | Upgrades | palantir/docs/foundry/marketplace/upgrades.md | https://www.palantir.com/docs/foundry/marketplace/upgrades/ |
 
-#### foundry/media-sets-advanced-formats (0/15 copied)
+#### foundry/media-sets-advanced-formats (15/15 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Transcribe an audio media set | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-audio-transcription/ |
-| Add a DICOM media set | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-dicom-media-set/ |
-| Configure granular policies for media items | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/configure-granular-policies-media/ |
-| Display and annotate spreadsheets | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/display-annotate-spreadsheets/ |
-| Importing media | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/importing-media/ |
-| Using media in the Ontology | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-in-ontology/ |
-| Using media in Workshop | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-in-workshop/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-overview/ |
-| Advanced media set settings | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-set-settings/ |
-| Media usage costs and limits | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-usage-limits/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-workflows-overview/ |
-| Transforming media | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/transforming-media/ |
-| Upload media | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/upload-media/ |
-| Use media in OSDK applications | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/use-media-in-osdk/ |
-| Virtual media sets | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/virtual-media-sets/ |
+| Transcribe an audio media set | palantir/docs/foundry/media-sets-advanced-formats/add-audio-transcription.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-audio-transcription/ |
+| Add a DICOM media set | palantir/docs/foundry/media-sets-advanced-formats/add-dicom-media-set.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-dicom-media-set/ |
+| Configure granular policies for media items | palantir/docs/foundry/media-sets-advanced-formats/configure-granular-policies-media.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/configure-granular-policies-media/ |
+| Display and annotate spreadsheets | palantir/docs/foundry/media-sets-advanced-formats/display-annotate-spreadsheets.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/display-annotate-spreadsheets/ |
+| Importing media | palantir/docs/foundry/media-sets-advanced-formats/importing-media.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/importing-media/ |
+| Using media in the Ontology | palantir/docs/foundry/media-sets-advanced-formats/media-in-ontology.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-in-ontology/ |
+| Using media in Workshop | palantir/docs/foundry/media-sets-advanced-formats/media-in-workshop.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-in-workshop/ |
+| Overview | palantir/docs/foundry/media-sets-advanced-formats/media-overview.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-overview/ |
+| Advanced media set settings | palantir/docs/foundry/media-sets-advanced-formats/media-set-settings.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-set-settings/ |
+| Media usage costs and limits | palantir/docs/foundry/media-sets-advanced-formats/media-usage-limits.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-usage-limits/ |
+| Overview | palantir/docs/foundry/media-sets-advanced-formats/media-workflows-overview.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-workflows-overview/ |
+| Transforming media | palantir/docs/foundry/media-sets-advanced-formats/transforming-media.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/transforming-media/ |
+| Upload media | palantir/docs/foundry/media-sets-advanced-formats/upload-media.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/upload-media/ |
+| Use media in OSDK applications | palantir/docs/foundry/media-sets-advanced-formats/use-media-in-osdk.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/use-media-in-osdk/ |
+| Virtual media sets | palantir/docs/foundry/media-sets-advanced-formats/virtual-media-sets.md | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/virtual-media-sets/ |
 
-#### foundry/microsoft-excel (0/1 copied)
+#### foundry/microsoft-excel (1/1 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Transforms Excel Parser | not copied | https://www.palantir.com/docs/foundry/microsoft-excel/transforms-excel-parser/ |
+| Transforms Excel Parser | palantir/docs/foundry/microsoft-excel/transforms-excel-parser.md | https://www.palantir.com/docs/foundry/microsoft-excel/transforms-excel-parser/ |
 
 #### foundry/migrate-models (3/3 copied)
 
@@ -2478,58 +2479,58 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/monitoring-views/overview.md | https://www.palantir.com/docs/foundry/monitoring-views/overview/ |
 | Monitoring rules reference | palantir/docs/foundry/monitoring-views/rules-reference.md | https://www.palantir.com/docs/foundry/monitoring-views/rules-reference/ |
 
-#### foundry/notepad (0/48 copied)
+#### foundry/notepad (48/48 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| AIP features | not copied | https://www.palantir.com/docs/foundry/notepad/aip-features/ |
-| Custom functions | not copied | https://www.palantir.com/docs/foundry/notepad/custom-functions/ |
-| Document outline | not copied | https://www.palantir.com/docs/foundry/notepad/document-outline/ |
-| Embed widgets | not copied | https://www.palantir.com/docs/foundry/notepad/embed-widgets/ |
-| Envelope security | not copied | https://www.palantir.com/docs/foundry/notepad/envelope-security/ |
-| Export | not copied | https://www.palantir.com/docs/foundry/notepad/export/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/notepad/getting-started/ |
-| Markdown features | not copied | https://www.palantir.com/docs/foundry/notepad/markdown-features/ |
-| Add documents and templates to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/notepad/marketplace-notepad/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/notepad/overview/ |
-| Lock widget data | not copied | https://www.palantir.com/docs/foundry/notepad/snapshot-widgets/ |
-| Configure space template generation limits | not copied | https://www.palantir.com/docs/foundry/notepad/templates-configuration/ |
-| Connect inputs to widget | not copied | https://www.palantir.com/docs/foundry/notepad/templates-connect-inputs/ |
-| Create a template | not copied | https://www.palantir.com/docs/foundry/notepad/templates-create/ |
-| Add template inputs | not copied | https://www.palantir.com/docs/foundry/notepad/templates-inputs/ |
-| Notepad templates | not copied | https://www.palantir.com/docs/foundry/notepad/templates-overview/ |
-| Publish a template | not copied | https://www.palantir.com/docs/foundry/notepad/templates-publish/ |
-| Version history | not copied | https://www.palantir.com/docs/foundry/notepad/version-history/ |
-| Anchor link | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-anchor-link/ |
-| Code Workbook chart | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-code-workbook-chart/ |
-| Command | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-command/ |
-| Conditional section | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-conditional-section/ |
-| Contour chart | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-contour-chart/ |
-| Current date | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-current-date/ |
-| Functions | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-functions/ |
-| Horizontal rule | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-horizontal-rule/ |
-| Image | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-image/ |
-| LaTeX | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-latex/ |
-| Map | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-map/ |
-| Object card | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-card/ |
-| Object media preview | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-image/ |
-| Object property Markdown editor | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-property-markdown-editor/ |
-| Object property | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-property/ |
-| Page break | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-page-break/ |
-| Quiver chart | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-quiver-chart/ |
-| Quiver dashboard | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-quiver-dashboard/ |
-| Resource link | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-resource-link/ |
-| Section generator | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-section-generator/ |
-| Solution Designer Diagram | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-solution-designer-diagram/ |
-| Table row generator | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-table-row-generator/ |
-| Table | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-table/ |
-| User mention | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-user-mention/ |
-| Value embed | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-value-embed/ |
-| Vertex graph | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-vertex-graph/ |
-| Embed a document | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-embed/ |
-| Export existing Notepad documents | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-export/ |
-| Show documents linked to objects | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-objects/ |
-| Generate and export documents | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-templates/ |
+| AIP features | palantir/docs/foundry/notepad/aip-features.md | https://www.palantir.com/docs/foundry/notepad/aip-features/ |
+| Custom functions | palantir/docs/foundry/notepad/custom-functions.md | https://www.palantir.com/docs/foundry/notepad/custom-functions/ |
+| Document outline | palantir/docs/foundry/notepad/document-outline.md | https://www.palantir.com/docs/foundry/notepad/document-outline/ |
+| Embed widgets | palantir/docs/foundry/notepad/embed-widgets.md | https://www.palantir.com/docs/foundry/notepad/embed-widgets/ |
+| Envelope security | palantir/docs/foundry/notepad/envelope-security.md | https://www.palantir.com/docs/foundry/notepad/envelope-security/ |
+| Export | palantir/docs/foundry/notepad/export.md | https://www.palantir.com/docs/foundry/notepad/export/ |
+| Getting started | palantir/docs/foundry/notepad/getting-started.md | https://www.palantir.com/docs/foundry/notepad/getting-started/ |
+| Markdown features | palantir/docs/foundry/notepad/markdown-features.md | https://www.palantir.com/docs/foundry/notepad/markdown-features/ |
+| Add documents and templates to a Marketplace product | palantir/docs/foundry/notepad/marketplace-notepad.md | https://www.palantir.com/docs/foundry/notepad/marketplace-notepad/ |
+| Overview | palantir/docs/foundry/notepad/overview.md | https://www.palantir.com/docs/foundry/notepad/overview/ |
+| Lock widget data | palantir/docs/foundry/notepad/snapshot-widgets.md | https://www.palantir.com/docs/foundry/notepad/snapshot-widgets/ |
+| Configure space template generation limits | palantir/docs/foundry/notepad/templates-configuration.md | https://www.palantir.com/docs/foundry/notepad/templates-configuration/ |
+| Connect inputs to widget | palantir/docs/foundry/notepad/templates-connect-inputs.md | https://www.palantir.com/docs/foundry/notepad/templates-connect-inputs/ |
+| Create a template | palantir/docs/foundry/notepad/templates-create.md | https://www.palantir.com/docs/foundry/notepad/templates-create/ |
+| Add template inputs | palantir/docs/foundry/notepad/templates-inputs.md | https://www.palantir.com/docs/foundry/notepad/templates-inputs/ |
+| Notepad templates | palantir/docs/foundry/notepad/templates-overview.md | https://www.palantir.com/docs/foundry/notepad/templates-overview/ |
+| Publish a template | palantir/docs/foundry/notepad/templates-publish.md | https://www.palantir.com/docs/foundry/notepad/templates-publish/ |
+| Version history | palantir/docs/foundry/notepad/version-history.md | https://www.palantir.com/docs/foundry/notepad/version-history/ |
+| Anchor link | palantir/docs/foundry/notepad/widgets-anchor-link.md | https://www.palantir.com/docs/foundry/notepad/widgets-anchor-link/ |
+| Code Workbook chart | palantir/docs/foundry/notepad/widgets-code-workbook-chart.md | https://www.palantir.com/docs/foundry/notepad/widgets-code-workbook-chart/ |
+| Command | palantir/docs/foundry/notepad/widgets-command.md | https://www.palantir.com/docs/foundry/notepad/widgets-command/ |
+| Conditional section | palantir/docs/foundry/notepad/widgets-conditional-section.md | https://www.palantir.com/docs/foundry/notepad/widgets-conditional-section/ |
+| Contour chart | palantir/docs/foundry/notepad/widgets-contour-chart.md | https://www.palantir.com/docs/foundry/notepad/widgets-contour-chart/ |
+| Current date | palantir/docs/foundry/notepad/widgets-current-date.md | https://www.palantir.com/docs/foundry/notepad/widgets-current-date/ |
+| Functions | palantir/docs/foundry/notepad/widgets-functions.md | https://www.palantir.com/docs/foundry/notepad/widgets-functions/ |
+| Horizontal rule | palantir/docs/foundry/notepad/widgets-horizontal-rule.md | https://www.palantir.com/docs/foundry/notepad/widgets-horizontal-rule/ |
+| Image | palantir/docs/foundry/notepad/widgets-image.md | https://www.palantir.com/docs/foundry/notepad/widgets-image/ |
+| LaTeX | palantir/docs/foundry/notepad/widgets-latex.md | https://www.palantir.com/docs/foundry/notepad/widgets-latex/ |
+| Map | palantir/docs/foundry/notepad/widgets-map.md | https://www.palantir.com/docs/foundry/notepad/widgets-map/ |
+| Object card | palantir/docs/foundry/notepad/widgets-object-card.md | https://www.palantir.com/docs/foundry/notepad/widgets-object-card/ |
+| Object media preview | palantir/docs/foundry/notepad/widgets-object-image.md | https://www.palantir.com/docs/foundry/notepad/widgets-object-image/ |
+| Object property Markdown editor | palantir/docs/foundry/notepad/widgets-object-property-markdown-editor.md | https://www.palantir.com/docs/foundry/notepad/widgets-object-property-markdown-editor/ |
+| Object property | palantir/docs/foundry/notepad/widgets-object-property.md | https://www.palantir.com/docs/foundry/notepad/widgets-object-property/ |
+| Page break | palantir/docs/foundry/notepad/widgets-page-break.md | https://www.palantir.com/docs/foundry/notepad/widgets-page-break/ |
+| Quiver chart | palantir/docs/foundry/notepad/widgets-quiver-chart.md | https://www.palantir.com/docs/foundry/notepad/widgets-quiver-chart/ |
+| Quiver dashboard | palantir/docs/foundry/notepad/widgets-quiver-dashboard.md | https://www.palantir.com/docs/foundry/notepad/widgets-quiver-dashboard/ |
+| Resource link | palantir/docs/foundry/notepad/widgets-resource-link.md | https://www.palantir.com/docs/foundry/notepad/widgets-resource-link/ |
+| Section generator | palantir/docs/foundry/notepad/widgets-section-generator.md | https://www.palantir.com/docs/foundry/notepad/widgets-section-generator/ |
+| Solution Designer Diagram | palantir/docs/foundry/notepad/widgets-solution-designer-diagram.md | https://www.palantir.com/docs/foundry/notepad/widgets-solution-designer-diagram/ |
+| Table row generator | palantir/docs/foundry/notepad/widgets-table-row-generator.md | https://www.palantir.com/docs/foundry/notepad/widgets-table-row-generator/ |
+| Table | palantir/docs/foundry/notepad/widgets-table.md | https://www.palantir.com/docs/foundry/notepad/widgets-table/ |
+| User mention | palantir/docs/foundry/notepad/widgets-user-mention.md | https://www.palantir.com/docs/foundry/notepad/widgets-user-mention/ |
+| Value embed | palantir/docs/foundry/notepad/widgets-value-embed.md | https://www.palantir.com/docs/foundry/notepad/widgets-value-embed/ |
+| Vertex graph | palantir/docs/foundry/notepad/widgets-vertex-graph.md | https://www.palantir.com/docs/foundry/notepad/widgets-vertex-graph/ |
+| Embed a document | palantir/docs/foundry/notepad/workshop-embed.md | https://www.palantir.com/docs/foundry/notepad/workshop-embed/ |
+| Export existing Notepad documents | palantir/docs/foundry/notepad/workshop-export.md | https://www.palantir.com/docs/foundry/notepad/workshop-export/ |
+| Show documents linked to objects | palantir/docs/foundry/notepad/workshop-objects.md | https://www.palantir.com/docs/foundry/notepad/workshop-objects/ |
+| Generate and export documents | palantir/docs/foundry/notepad/workshop-templates.md | https://www.palantir.com/docs/foundry/notepad/workshop-templates/ |
 
 #### foundry/object-backend (4/4 copied)
 
@@ -2557,26 +2558,26 @@ Hierarchical catalog of documentation pages and other official publications.
 | Manage schema changes | palantir/docs/foundry/object-edits/schema-migrations.md | https://www.palantir.com/docs/foundry/object-edits/schema-migrations/ |
 | Enable user edit history | palantir/docs/foundry/object-edits/user-edit-history.md | https://www.palantir.com/docs/foundry/object-edits/user-edit-history/ |
 
-#### foundry/object-explorer (0/16 copied)
+#### foundry/object-explorer (16/16 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Analyze using SQL | not copied | https://www.palantir.com/docs/foundry/object-explorer/analyze-sql/ |
-| Apply Actions | not copied | https://www.palantir.com/docs/foundry/object-explorer/apply-actions/ |
-| Compare object sets | not copied | https://www.palantir.com/docs/foundry/object-explorer/compare-object-sets/ |
-| Configure Object Explorer | not copied | https://www.palantir.com/docs/foundry/object-explorer/configure/ |
-| Explore with charts | not copied | https://www.palantir.com/docs/foundry/object-explorer/explore-charts/ |
-| Filter results | not copied | https://www.palantir.com/docs/foundry/object-explorer/filter-results/ |
-| Generate Object Explorer URLs | not copied | https://www.palantir.com/docs/foundry/object-explorer/generate-urls/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/object-explorer/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/object-explorer/overview/ |
-| Pivot to explore linked objects | not copied | https://www.palantir.com/docs/foundry/object-explorer/pivot-linked/ |
-| Save explorations | not copied | https://www.palantir.com/docs/foundry/object-explorer/save-explorations/ |
-| Save lists | not copied | https://www.palantir.com/docs/foundry/object-explorer/save-lists/ |
-| Search for objects | not copied | https://www.palantir.com/docs/foundry/object-explorer/search-objects/ |
-| Search syntax | not copied | https://www.palantir.com/docs/foundry/object-explorer/search-syntax/ |
-| Understanding text search | not copied | https://www.palantir.com/docs/foundry/object-explorer/understanding-text-search/ |
-| View results | not copied | https://www.palantir.com/docs/foundry/object-explorer/view-results/ |
+| Analyze using SQL | palantir/docs/foundry/object-explorer/analyze-sql.md | https://www.palantir.com/docs/foundry/object-explorer/analyze-sql/ |
+| Apply Actions | palantir/docs/foundry/object-explorer/apply-actions.md | https://www.palantir.com/docs/foundry/object-explorer/apply-actions/ |
+| Compare object sets | palantir/docs/foundry/object-explorer/compare-object-sets.md | https://www.palantir.com/docs/foundry/object-explorer/compare-object-sets/ |
+| Configure Object Explorer | palantir/docs/foundry/object-explorer/configure.md | https://www.palantir.com/docs/foundry/object-explorer/configure/ |
+| Explore with charts | palantir/docs/foundry/object-explorer/explore-charts.md | https://www.palantir.com/docs/foundry/object-explorer/explore-charts/ |
+| Filter results | palantir/docs/foundry/object-explorer/filter-results.md | https://www.palantir.com/docs/foundry/object-explorer/filter-results/ |
+| Generate Object Explorer URLs | palantir/docs/foundry/object-explorer/generate-urls.md | https://www.palantir.com/docs/foundry/object-explorer/generate-urls/ |
+| Getting started | palantir/docs/foundry/object-explorer/getting-started.md | https://www.palantir.com/docs/foundry/object-explorer/getting-started/ |
+| Overview | palantir/docs/foundry/object-explorer/overview.md | https://www.palantir.com/docs/foundry/object-explorer/overview/ |
+| Pivot to explore linked objects | palantir/docs/foundry/object-explorer/pivot-linked.md | https://www.palantir.com/docs/foundry/object-explorer/pivot-linked/ |
+| Save explorations | palantir/docs/foundry/object-explorer/save-explorations.md | https://www.palantir.com/docs/foundry/object-explorer/save-explorations/ |
+| Save lists | palantir/docs/foundry/object-explorer/save-lists.md | https://www.palantir.com/docs/foundry/object-explorer/save-lists/ |
+| Search for objects | palantir/docs/foundry/object-explorer/search-objects.md | https://www.palantir.com/docs/foundry/object-explorer/search-objects/ |
+| Search syntax | palantir/docs/foundry/object-explorer/search-syntax.md | https://www.palantir.com/docs/foundry/object-explorer/search-syntax/ |
+| Understanding text search | palantir/docs/foundry/object-explorer/understanding-text-search.md | https://www.palantir.com/docs/foundry/object-explorer/understanding-text-search/ |
+| View results | palantir/docs/foundry/object-explorer/view-results.md | https://www.palantir.com/docs/foundry/object-explorer/view-results/ |
 
 #### foundry/object-indexing (6/6 copied)
 
