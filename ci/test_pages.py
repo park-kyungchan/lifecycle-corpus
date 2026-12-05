@@ -417,6 +417,42 @@ class ReleasesSiteCommunityTest(Scratch):
         self.assertTrue(r3.stdout.startswith("no_page "))
         self.assertFalse((self.tmp / "missing.md").exists())
 
+    def test_site_renders_entries_without_a_rule_of_their_own_and_leaves_editor_names_out(self):
+        def entry(ct, **fields):
+            return {"sys": {"contentType": {"sys": {"id": ct}}}, "fields": fields}
+        def doc(*paras):
+            return {"nodeType": "document", "content": list(paras)}
+        def para(text, *inline):
+            return {"nodeType": "paragraph",
+                    "content": [{"nodeType": "text", "value": text, "marks": []}, *inline]}
+        accordion = entry("accordion", title="Editor name of the accordion",
+                          content=entry("paragraph", title="Editor name of the paragraph",
+                                        text=doc(para("Crates are stamped at the dock."))))
+        page = {"sys": {"updatedAt": "2026-03-01T12:00:00Z", "space": {"sys": {"id": "yardspace1"}}},
+                "fields": {"pageTitle": "Yard Panels", "blocks": [
+                    entry("panel", title="Editor name of the panel", label="Keyed crates",
+                          value=doc(para("Every crate carries a key.",
+                                         {"nodeType": "embedded-entry-inline", "data": {"target": accordion},
+                                          "content": []}))),
+                    entry("quotation", value="The yard never loses a crate.", attribution="A yard master"),
+                    entry("link", text="Read the yard manual", url="https://www.example.org/manual"),
+                    entry("image", title="Hero Image Cropped", altText="Docs Image", fileName="hero.png")]}}
+        html = ('<html><body><script id="__NEXT_DATA__" type="application/json">'
+                + json.dumps({"props": {"pageProps": {"page": page}}}) + "</script></body></html>")
+        src = self.tmp / "panels.html"
+        src.write_text(html, encoding="utf-8")
+        out = self.tmp / "panels.md"
+        r = pages("site", "--input", str(src), "--url", "https://www.palantir.com/yard-panels/",
+                  "--out", str(out), "--date", "2026-12-05")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        text = out.read_text(encoding="utf-8")
+        for shown in ("### Keyed crates", "Every crate carries a key.", "Crates are stamped at the dock.",
+                      "> The yard never loses a crate.", "> -- A yard master",
+                      "- [Read the yard manual](https://www.example.org/manual)"):
+            self.assertIn(shown, text)
+        for hidden in ("Editor name", "Hero Image Cropped", "Docs Image", "hero.png"):
+            self.assertNotIn(hidden, text)
+
     def test_community_renders_staff_posts_without_usernames_and_refuses_non_staff(self):
         out = self.tmp / "t99.md"
         r = pages("community", "--input", str(FIXTURES / "community_staff.json"),
