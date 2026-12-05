@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 1358 | 3314 |
+| `docs/foundry` | 1475 | 3329 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -1163,82 +1163,82 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/boardroom/overview.md | https://www.palantir.com/docs/foundry/boardroom/overview/ |
 | Use skills and templates | palantir/docs/foundry/boardroom/skills-and-templates.md | https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/ |
 
-#### foundry/building-pipelines (0/43 copied)
+#### foundry/building-pipelines (43/43 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Branching and release process | not copied | https://www.palantir.com/docs/foundry/building-pipelines/branching-release-process/ |
-| Building a production pipeline | not copied | https://www.palantir.com/docs/foundry/building-pipelines/building-production-pipeline/ |
-| Common scheduling configurations | not copied | https://www.palantir.com/docs/foundry/building-pipelines/common-schedules/ |
-| Compass File Lister | not copied | https://www.palantir.com/docs/foundry/building-pipelines/compass-file-lister/ |
-| Considerations: Pipeline Builder and Code Repositories | not copied | https://www.palantir.com/docs/foundry/building-pipelines/considerations-pb-cr/ |
-| Create a connected flow | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-a-connected-flow/ |
-| Create a media set batch pipeline with Code Repositories | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-cr-media-sets/ |
-| Create a dataset batch pipeline with Code Repositories | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-cr/ |
-| Create a media set batch pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb-media-set/ |
-| Create a dataset batch pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb/ |
-| External pipelines with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-external-pipeline-pb/ |
-| Faster pipelines with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-faster-pipeline-pb/ |
-| Create an incremental pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-incremental-pipeline-pb/ |
-| Creating incremental syncs | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-incremental-syncs/ |
-| Create a schedule | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-schedule/ |
-| Create a streaming pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-stream-pipeline-pb/ |
-| Development best practices | not copied | https://www.palantir.com/docs/foundry/building-pipelines/development-best-practices/ |
-| Find and manage schedules | not copied | https://www.palantir.com/docs/foundry/building-pipelines/find-manage-schedules/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/incremental-overview/ |
-| Infer a schema for CSV or JSON files | not copied | https://www.palantir.com/docs/foundry/building-pipelines/infer-schema/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/logic-flows-overview/ |
-| Maintaining high performance | not copied | https://www.palantir.com/docs/foundry/building-pipelines/maintaining-incremental-performance/ |
-| Add schedule to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/building-pipelines/marketplace-schedules/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/overview/ |
-| Parameterization | not copied | https://www.palantir.com/docs/foundry/building-pipelines/parameterization/ |
-| Types of pipelines | not copied | https://www.palantir.com/docs/foundry/building-pipelines/pipeline-types/ |
-| Recommended Project and team structure | not copied | https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure/ |
-| Remove inherited markings and organizations | not copied | https://www.palantir.com/docs/foundry/building-pipelines/remove-inherited-markings/ |
-| Guidance on removing markings | not copied | https://www.palantir.com/docs/foundry/building-pipelines/remove-markings/ |
-| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/building-pipelines/schedule-troubleshooting/ |
-| Scheduling best practices | not copied | https://www.palantir.com/docs/foundry/building-pipelines/scheduling-best-practices/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/scheduling-overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/security-overview/ |
-| Comparison: Streaming vs. batch | not copied | https://www.palantir.com/docs/foundry/building-pipelines/stream-vs-batch/ |
-| Streaming compute usage | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-compute-usage/ |
-| Keys | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-keys/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-overview/ |
-| Performance considerations | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-performance-considerations/ |
-| Streaming stateful transforms | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-stateful-transforms/ |
-| Supported languages | not copied | https://www.palantir.com/docs/foundry/building-pipelines/supported-languages/ |
-| Trigger types reference | not copied | https://www.palantir.com/docs/foundry/building-pipelines/triggers-reference/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/unstructured-overview/ |
-| View and modify schedules | not copied | https://www.palantir.com/docs/foundry/building-pipelines/view-modify-schedules/ |
+| Branching and release process | palantir/docs/foundry/building-pipelines/branching-release-process.md | https://www.palantir.com/docs/foundry/building-pipelines/branching-release-process/ |
+| Building a production pipeline | palantir/docs/foundry/building-pipelines/building-production-pipeline.md | https://www.palantir.com/docs/foundry/building-pipelines/building-production-pipeline/ |
+| Common scheduling configurations | palantir/docs/foundry/building-pipelines/common-schedules.md | https://www.palantir.com/docs/foundry/building-pipelines/common-schedules/ |
+| Compass File Lister | palantir/docs/foundry/building-pipelines/compass-file-lister.md | https://www.palantir.com/docs/foundry/building-pipelines/compass-file-lister/ |
+| Considerations: Pipeline Builder and Code Repositories | palantir/docs/foundry/building-pipelines/considerations-pb-cr.md | https://www.palantir.com/docs/foundry/building-pipelines/considerations-pb-cr/ |
+| Create a connected flow | palantir/docs/foundry/building-pipelines/create-a-connected-flow.md | https://www.palantir.com/docs/foundry/building-pipelines/create-a-connected-flow/ |
+| Create a media set batch pipeline with Code Repositories | palantir/docs/foundry/building-pipelines/create-batch-pipeline-cr-media-sets.md | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-cr-media-sets/ |
+| Create a dataset batch pipeline with Code Repositories | palantir/docs/foundry/building-pipelines/create-batch-pipeline-cr.md | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-cr/ |
+| Create a media set batch pipeline with Pipeline Builder | palantir/docs/foundry/building-pipelines/create-batch-pipeline-pb-media-set.md | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb-media-set/ |
+| Create a dataset batch pipeline with Pipeline Builder | palantir/docs/foundry/building-pipelines/create-batch-pipeline-pb.md | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb/ |
+| External pipelines with Pipeline Builder | palantir/docs/foundry/building-pipelines/create-external-pipeline-pb.md | https://www.palantir.com/docs/foundry/building-pipelines/create-external-pipeline-pb/ |
+| Faster pipelines with Pipeline Builder | palantir/docs/foundry/building-pipelines/create-faster-pipeline-pb.md | https://www.palantir.com/docs/foundry/building-pipelines/create-faster-pipeline-pb/ |
+| Create an incremental pipeline with Pipeline Builder | palantir/docs/foundry/building-pipelines/create-incremental-pipeline-pb.md | https://www.palantir.com/docs/foundry/building-pipelines/create-incremental-pipeline-pb/ |
+| Creating incremental syncs | palantir/docs/foundry/building-pipelines/create-incremental-syncs.md | https://www.palantir.com/docs/foundry/building-pipelines/create-incremental-syncs/ |
+| Create a schedule | palantir/docs/foundry/building-pipelines/create-schedule.md | https://www.palantir.com/docs/foundry/building-pipelines/create-schedule/ |
+| Create a streaming pipeline with Pipeline Builder | palantir/docs/foundry/building-pipelines/create-stream-pipeline-pb.md | https://www.palantir.com/docs/foundry/building-pipelines/create-stream-pipeline-pb/ |
+| Development best practices | palantir/docs/foundry/building-pipelines/development-best-practices.md | https://www.palantir.com/docs/foundry/building-pipelines/development-best-practices/ |
+| Find and manage schedules | palantir/docs/foundry/building-pipelines/find-manage-schedules.md | https://www.palantir.com/docs/foundry/building-pipelines/find-manage-schedules/ |
+| Overview | palantir/docs/foundry/building-pipelines/incremental-overview.md | https://www.palantir.com/docs/foundry/building-pipelines/incremental-overview/ |
+| Infer a schema for CSV or JSON files | palantir/docs/foundry/building-pipelines/infer-schema.md | https://www.palantir.com/docs/foundry/building-pipelines/infer-schema/ |
+| Overview | palantir/docs/foundry/building-pipelines/logic-flows-overview.md | https://www.palantir.com/docs/foundry/building-pipelines/logic-flows-overview/ |
+| Maintaining high performance | palantir/docs/foundry/building-pipelines/maintaining-incremental-performance.md | https://www.palantir.com/docs/foundry/building-pipelines/maintaining-incremental-performance/ |
+| Add schedule to a Marketplace product | palantir/docs/foundry/building-pipelines/marketplace-schedules.md | https://www.palantir.com/docs/foundry/building-pipelines/marketplace-schedules/ |
+| Overview | palantir/docs/foundry/building-pipelines/overview.md | https://www.palantir.com/docs/foundry/building-pipelines/overview/ |
+| Parameterization | palantir/docs/foundry/building-pipelines/parameterization.md | https://www.palantir.com/docs/foundry/building-pipelines/parameterization/ |
+| Types of pipelines | palantir/docs/foundry/building-pipelines/pipeline-types.md | https://www.palantir.com/docs/foundry/building-pipelines/pipeline-types/ |
+| Recommended Project and team structure | palantir/docs/foundry/building-pipelines/recommended-project-structure.md | https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure/ |
+| Remove inherited markings and organizations | palantir/docs/foundry/building-pipelines/remove-inherited-markings.md | https://www.palantir.com/docs/foundry/building-pipelines/remove-inherited-markings/ |
+| Guidance on removing markings | palantir/docs/foundry/building-pipelines/remove-markings.md | https://www.palantir.com/docs/foundry/building-pipelines/remove-markings/ |
+| Troubleshooting reference | palantir/docs/foundry/building-pipelines/schedule-troubleshooting.md | https://www.palantir.com/docs/foundry/building-pipelines/schedule-troubleshooting/ |
+| Scheduling best practices | palantir/docs/foundry/building-pipelines/scheduling-best-practices.md | https://www.palantir.com/docs/foundry/building-pipelines/scheduling-best-practices/ |
+| Overview | palantir/docs/foundry/building-pipelines/scheduling-overview.md | https://www.palantir.com/docs/foundry/building-pipelines/scheduling-overview/ |
+| Overview | palantir/docs/foundry/building-pipelines/security-overview.md | https://www.palantir.com/docs/foundry/building-pipelines/security-overview/ |
+| Comparison: Streaming vs. batch | palantir/docs/foundry/building-pipelines/stream-vs-batch.md | https://www.palantir.com/docs/foundry/building-pipelines/stream-vs-batch/ |
+| Streaming compute usage | palantir/docs/foundry/building-pipelines/streaming-compute-usage.md | https://www.palantir.com/docs/foundry/building-pipelines/streaming-compute-usage/ |
+| Keys | palantir/docs/foundry/building-pipelines/streaming-keys.md | https://www.palantir.com/docs/foundry/building-pipelines/streaming-keys/ |
+| Overview | palantir/docs/foundry/building-pipelines/streaming-overview.md | https://www.palantir.com/docs/foundry/building-pipelines/streaming-overview/ |
+| Performance considerations | palantir/docs/foundry/building-pipelines/streaming-performance-considerations.md | https://www.palantir.com/docs/foundry/building-pipelines/streaming-performance-considerations/ |
+| Streaming stateful transforms | palantir/docs/foundry/building-pipelines/streaming-stateful-transforms.md | https://www.palantir.com/docs/foundry/building-pipelines/streaming-stateful-transforms/ |
+| Supported languages | palantir/docs/foundry/building-pipelines/supported-languages.md | https://www.palantir.com/docs/foundry/building-pipelines/supported-languages/ |
+| Trigger types reference | palantir/docs/foundry/building-pipelines/triggers-reference.md | https://www.palantir.com/docs/foundry/building-pipelines/triggers-reference/ |
+| Overview | palantir/docs/foundry/building-pipelines/unstructured-overview.md | https://www.palantir.com/docs/foundry/building-pipelines/unstructured-overview/ |
+| View and modify schedules | palantir/docs/foundry/building-pipelines/view-modify-schedules.md | https://www.palantir.com/docs/foundry/building-pipelines/view-modify-schedules/ |
 
-#### foundry/carbon (0/24 copied)
+#### foundry/carbon (24/24 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| YAML configuration example | not copied | https://www.palantir.com/docs/foundry/carbon/code-example/ |
-| YAML configuration reference | not copied | https://www.palantir.com/docs/foundry/carbon/code-reference/ |
-| Access configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-access/ |
-| General configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-general/ |
-| Home configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-home/ |
-| Menu bar configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-menu-bar/ |
-| Enable dark mode for an organization | not copied | https://www.palantir.com/docs/foundry/carbon/dark-mode/ |
-| Example workspaces | not copied | https://www.palantir.com/docs/foundry/carbon/example-workspaces/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/carbon/getting-started/ |
-| Add Carbon workspace to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/carbon/marketplace-carbon-workspace/ |
-| Configure module discovery | not copied | https://www.palantir.com/docs/foundry/carbon/modules-discovery/ |
-| Configure navigation between modules | not copied | https://www.palantir.com/docs/foundry/carbon/modules-navigation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/carbon/modules-overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/carbon/overview/ |
-| Configure permissions | not copied | https://www.palantir.com/docs/foundry/carbon/permissions-configure/ |
-| Set a default workspace | not copied | https://www.palantir.com/docs/foundry/carbon/permissions-default-workspace/ |
-| Set Carbon as the Foundry landing page | not copied | https://www.palantir.com/docs/foundry/carbon/permissions-landing-page/ |
-| Restrict navigation out of a workspace | not copied | https://www.palantir.com/docs/foundry/carbon/restrict-workspace-nav/ |
-| Create a workspace | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-create/ |
-| Edit a workspace | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-edit/ |
-| View version history | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-history/ |
-| Configure navigation between workspaces | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-navigation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-overview/ |
-| Configure workspace updates | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-updates/ |
+| YAML configuration example | palantir/docs/foundry/carbon/code-example.md | https://www.palantir.com/docs/foundry/carbon/code-example/ |
+| YAML configuration reference | palantir/docs/foundry/carbon/code-reference.md | https://www.palantir.com/docs/foundry/carbon/code-reference/ |
+| Access configuration | palantir/docs/foundry/carbon/configuration-access.md | https://www.palantir.com/docs/foundry/carbon/configuration-access/ |
+| General configuration | palantir/docs/foundry/carbon/configuration-general.md | https://www.palantir.com/docs/foundry/carbon/configuration-general/ |
+| Home configuration | palantir/docs/foundry/carbon/configuration-home.md | https://www.palantir.com/docs/foundry/carbon/configuration-home/ |
+| Menu bar configuration | palantir/docs/foundry/carbon/configuration-menu-bar.md | https://www.palantir.com/docs/foundry/carbon/configuration-menu-bar/ |
+| Enable dark mode for an organization | palantir/docs/foundry/carbon/dark-mode.md | https://www.palantir.com/docs/foundry/carbon/dark-mode/ |
+| Example workspaces | palantir/docs/foundry/carbon/example-workspaces.md | https://www.palantir.com/docs/foundry/carbon/example-workspaces/ |
+| Getting started | palantir/docs/foundry/carbon/getting-started.md | https://www.palantir.com/docs/foundry/carbon/getting-started/ |
+| Add Carbon workspace to a Marketplace product | palantir/docs/foundry/carbon/marketplace-carbon-workspace.md | https://www.palantir.com/docs/foundry/carbon/marketplace-carbon-workspace/ |
+| Configure module discovery | palantir/docs/foundry/carbon/modules-discovery.md | https://www.palantir.com/docs/foundry/carbon/modules-discovery/ |
+| Configure navigation between modules | palantir/docs/foundry/carbon/modules-navigation.md | https://www.palantir.com/docs/foundry/carbon/modules-navigation/ |
+| Overview | palantir/docs/foundry/carbon/modules-overview.md | https://www.palantir.com/docs/foundry/carbon/modules-overview/ |
+| Overview | palantir/docs/foundry/carbon/overview.md | https://www.palantir.com/docs/foundry/carbon/overview/ |
+| Configure permissions | palantir/docs/foundry/carbon/permissions-configure.md | https://www.palantir.com/docs/foundry/carbon/permissions-configure/ |
+| Set a default workspace | palantir/docs/foundry/carbon/permissions-default-workspace.md | https://www.palantir.com/docs/foundry/carbon/permissions-default-workspace/ |
+| Set Carbon as the Foundry landing page | palantir/docs/foundry/carbon/permissions-landing-page.md | https://www.palantir.com/docs/foundry/carbon/permissions-landing-page/ |
+| Restrict navigation out of a workspace | palantir/docs/foundry/carbon/restrict-workspace-nav.md | https://www.palantir.com/docs/foundry/carbon/restrict-workspace-nav/ |
+| Create a workspace | palantir/docs/foundry/carbon/workspaces-create.md | https://www.palantir.com/docs/foundry/carbon/workspaces-create/ |
+| Edit a workspace | palantir/docs/foundry/carbon/workspaces-edit.md | https://www.palantir.com/docs/foundry/carbon/workspaces-edit/ |
+| View version history | palantir/docs/foundry/carbon/workspaces-history.md | https://www.palantir.com/docs/foundry/carbon/workspaces-history/ |
+| Configure navigation between workspaces | palantir/docs/foundry/carbon/workspaces-navigation.md | https://www.palantir.com/docs/foundry/carbon/workspaces-navigation/ |
+| Overview | palantir/docs/foundry/carbon/workspaces-overview.md | https://www.palantir.com/docs/foundry/carbon/workspaces-overview/ |
+| Configure workspace updates | palantir/docs/foundry/carbon/workspaces-updates.md | https://www.palantir.com/docs/foundry/carbon/workspaces-updates/ |
 
 #### foundry/chatbot-studio (12/12 copied)
 
@@ -1282,45 +1282,65 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/cipher/overview.md | https://www.palantir.com/docs/foundry/cipher/overview/ |
 | Use Cipher for visual obfuscation | palantir/docs/foundry/cipher/visual-obfuscation.md | https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/ |
 
-#### foundry/code-repositories (0/35 copied)
+#### foundry/code-examples (15/15 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-repositories/admin-overview/ |
-| Advanced repository settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/advanced-settings/ |
-| AIP features | not copied | https://www.palantir.com/docs/foundry/code-repositories/aip-features/ |
-| Anaconda | not copied | https://www.palantir.com/docs/foundry/code-repositories/anaconda/ |
-| Analyze the impact of changes | not copied | https://www.palantir.com/docs/foundry/code-repositories/analyze-impact/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-nav/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-overview/ |
-| Artifact settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/artifact-settings/ |
-| Branch settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/branch-settings/ |
-| Compute Usage | not copied | https://www.palantir.com/docs/foundry/code-repositories/compute-usage/ |
-| Configure Code Repositories settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/code-repositories/configure-repositories-in-control-panel/ |
-| Create an Artifact repository | not copied | https://www.palantir.com/docs/foundry/code-repositories/create-artifact-repository/ |
-| Create transforms | not copied | https://www.palantir.com/docs/foundry/code-repositories/create-transforms/ |
-| Custom CI | not copied | https://www.palantir.com/docs/foundry/code-repositories/custom-ci/ |
-| Debug transforms | not copied | https://www.palantir.com/docs/foundry/code-repositories/debug-transforms/ |
-| Delete an Artifact repository | not copied | https://www.palantir.com/docs/foundry/code-repositories/delete-artifact-repository/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/code-repositories/faq/ |
-| Python transforms [Legacy] | not copied | https://www.palantir.com/docs/foundry/code-repositories/legacy-editing/ |
-| Libraries | not copied | https://www.palantir.com/docs/foundry/code-repositories/libraries/ |
-| Manage permissions | not copied | https://www.palantir.com/docs/foundry/code-repositories/manage-permissions/ |
-| Add dataset transformation to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/code-repositories/marketplace-dataset-transformation/ |
-| Pin Spark modules in-platform | not copied | https://www.palantir.com/docs/foundry/code-repositories/module-pinning/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/code-repositories/navigation/ |
-| Ontology imports | not copied | https://www.palantir.com/docs/foundry/code-repositories/ontology-imports/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/code-repositories/overview/ |
-| Prepare datasets for download | not copied | https://www.palantir.com/docs/foundry/code-repositories/prepare-datasets-download/ |
-| Preview transforms | not copied | https://www.palantir.com/docs/foundry/code-repositories/preview-transforms/ |
-| Publish an Artifact | not copied | https://www.palantir.com/docs/foundry/code-repositories/publish-artifact/ |
-| Documentation | not copied | https://www.palantir.com/docs/foundry/code-repositories/readme/ |
-| Recall an Artifact | not copied | https://www.palantir.com/docs/foundry/code-repositories/recall-artifact/ |
-| Repository settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/repository-settings/ |
-| Repository upgrades | not copied | https://www.palantir.com/docs/foundry/code-repositories/repository-upgrades/ |
-| Spark profiles | not copied | https://www.palantir.com/docs/foundry/code-repositories/spark-profiles/ |
-| Unit tests | not copied | https://www.palantir.com/docs/foundry/code-repositories/unit-tests/ |
-| Use project references | not copied | https://www.palantir.com/docs/foundry/code-repositories/use-project-references/ |
+| Code Repositories | palantir/docs/foundry/code-examples/common-operations-code-repositories.md | https://www.palantir.com/docs/foundry/code-examples/common-operations-code-repositories/ |
+| Functions on Objects | palantir/docs/foundry/code-examples/common-operations-functions-on-objects.md | https://www.palantir.com/docs/foundry/code-examples/common-operations-functions-on-objects/ |
+| Transforms | palantir/docs/foundry/code-examples/common-operations-transforms.md | https://www.palantir.com/docs/foundry/code-examples/common-operations-transforms/ |
+| Code Repositories | palantir/docs/foundry/code-examples/dataset-metadata-operations-code-repositories.md | https://www.palantir.com/docs/foundry/code-examples/dataset-metadata-operations-code-repositories/ |
+| Local environment | palantir/docs/foundry/code-examples/dataset-metadata-operations-local-environment.md | https://www.palantir.com/docs/foundry/code-examples/dataset-metadata-operations-local-environment/ |
+| Transforms | palantir/docs/foundry/code-examples/external-transforms-transforms.md | https://www.palantir.com/docs/foundry/code-examples/external-transforms-transforms/ |
+| Local environment | palantir/docs/foundry/code-examples/foundry-apis-local-environment.md | https://www.palantir.com/docs/foundry/code-examples/foundry-apis-local-environment/ |
+| Functions on Objects | palantir/docs/foundry/code-examples/functions-on-objects-functions-on-objects.md | https://www.palantir.com/docs/foundry/code-examples/functions-on-objects-functions-on-objects/ |
+| Transforms | palantir/docs/foundry/code-examples/fuzzy-matching-transforms.md | https://www.palantir.com/docs/foundry/code-examples/fuzzy-matching-transforms/ |
+| Transforms | palantir/docs/foundry/code-examples/geospatial-computation-transforms.md | https://www.palantir.com/docs/foundry/code-examples/geospatial-computation-transforms/ |
+| Functions on Objects | palantir/docs/foundry/code-examples/graph-and-tree-structured-datasets-functions-on-objects.md | https://www.palantir.com/docs/foundry/code-examples/graph-and-tree-structured-datasets-functions-on-objects/ |
+| Transforms | palantir/docs/foundry/code-examples/graph-and-tree-structured-datasets-transforms.md | https://www.palantir.com/docs/foundry/code-examples/graph-and-tree-structured-datasets-transforms/ |
+| Transforms | palantir/docs/foundry/code-examples/incremental-transforms-transforms.md | https://www.palantir.com/docs/foundry/code-examples/incremental-transforms-transforms/ |
+| Transforms | palantir/docs/foundry/code-examples/notional-data-generation-transforms.md | https://www.palantir.com/docs/foundry/code-examples/notional-data-generation-transforms/ |
+| Transforms | palantir/docs/foundry/code-examples/raw-file-parsing-transforms.md | https://www.palantir.com/docs/foundry/code-examples/raw-file-parsing-transforms/ |
+
+#### foundry/code-repositories (35/35 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | palantir/docs/foundry/code-repositories/admin-overview.md | https://www.palantir.com/docs/foundry/code-repositories/admin-overview/ |
+| Advanced repository settings | palantir/docs/foundry/code-repositories/advanced-settings.md | https://www.palantir.com/docs/foundry/code-repositories/advanced-settings/ |
+| AIP features | palantir/docs/foundry/code-repositories/aip-features.md | https://www.palantir.com/docs/foundry/code-repositories/aip-features/ |
+| Anaconda | palantir/docs/foundry/code-repositories/anaconda.md | https://www.palantir.com/docs/foundry/code-repositories/anaconda/ |
+| Analyze the impact of changes | palantir/docs/foundry/code-repositories/analyze-impact.md | https://www.palantir.com/docs/foundry/code-repositories/analyze-impact/ |
+| Navigation | palantir/docs/foundry/code-repositories/artifact-repositories-nav.md | https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-nav/ |
+| Overview | palantir/docs/foundry/code-repositories/artifact-repositories-overview.md | https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-overview/ |
+| Artifact settings | palantir/docs/foundry/code-repositories/artifact-settings.md | https://www.palantir.com/docs/foundry/code-repositories/artifact-settings/ |
+| Branch settings | palantir/docs/foundry/code-repositories/branch-settings.md | https://www.palantir.com/docs/foundry/code-repositories/branch-settings/ |
+| Compute Usage | palantir/docs/foundry/code-repositories/compute-usage.md | https://www.palantir.com/docs/foundry/code-repositories/compute-usage/ |
+| Configure Code Repositories settings in Control Panel | palantir/docs/foundry/code-repositories/configure-repositories-in-control-panel.md | https://www.palantir.com/docs/foundry/code-repositories/configure-repositories-in-control-panel/ |
+| Create an Artifact repository | palantir/docs/foundry/code-repositories/create-artifact-repository.md | https://www.palantir.com/docs/foundry/code-repositories/create-artifact-repository/ |
+| Create transforms | palantir/docs/foundry/code-repositories/create-transforms.md | https://www.palantir.com/docs/foundry/code-repositories/create-transforms/ |
+| Custom CI | palantir/docs/foundry/code-repositories/custom-ci.md | https://www.palantir.com/docs/foundry/code-repositories/custom-ci/ |
+| Debug transforms | palantir/docs/foundry/code-repositories/debug-transforms.md | https://www.palantir.com/docs/foundry/code-repositories/debug-transforms/ |
+| Delete an Artifact repository | palantir/docs/foundry/code-repositories/delete-artifact-repository.md | https://www.palantir.com/docs/foundry/code-repositories/delete-artifact-repository/ |
+| FAQ | palantir/docs/foundry/code-repositories/faq.md | https://www.palantir.com/docs/foundry/code-repositories/faq/ |
+| Python transforms [Legacy] | palantir/docs/foundry/code-repositories/legacy-editing.md | https://www.palantir.com/docs/foundry/code-repositories/legacy-editing/ |
+| Libraries | palantir/docs/foundry/code-repositories/libraries.md | https://www.palantir.com/docs/foundry/code-repositories/libraries/ |
+| Manage permissions | palantir/docs/foundry/code-repositories/manage-permissions.md | https://www.palantir.com/docs/foundry/code-repositories/manage-permissions/ |
+| Add dataset transformation to a Marketplace product | palantir/docs/foundry/code-repositories/marketplace-dataset-transformation.md | https://www.palantir.com/docs/foundry/code-repositories/marketplace-dataset-transformation/ |
+| Pin Spark modules in-platform | palantir/docs/foundry/code-repositories/module-pinning.md | https://www.palantir.com/docs/foundry/code-repositories/module-pinning/ |
+| Navigation | palantir/docs/foundry/code-repositories/navigation.md | https://www.palantir.com/docs/foundry/code-repositories/navigation/ |
+| Ontology imports | palantir/docs/foundry/code-repositories/ontology-imports.md | https://www.palantir.com/docs/foundry/code-repositories/ontology-imports/ |
+| Overview | palantir/docs/foundry/code-repositories/overview.md | https://www.palantir.com/docs/foundry/code-repositories/overview/ |
+| Prepare datasets for download | palantir/docs/foundry/code-repositories/prepare-datasets-download.md | https://www.palantir.com/docs/foundry/code-repositories/prepare-datasets-download/ |
+| Preview transforms | palantir/docs/foundry/code-repositories/preview-transforms.md | https://www.palantir.com/docs/foundry/code-repositories/preview-transforms/ |
+| Publish an Artifact | palantir/docs/foundry/code-repositories/publish-artifact.md | https://www.palantir.com/docs/foundry/code-repositories/publish-artifact/ |
+| Documentation | palantir/docs/foundry/code-repositories/readme.md | https://www.palantir.com/docs/foundry/code-repositories/readme/ |
+| Recall an Artifact | palantir/docs/foundry/code-repositories/recall-artifact.md | https://www.palantir.com/docs/foundry/code-repositories/recall-artifact/ |
+| Repository settings | palantir/docs/foundry/code-repositories/repository-settings.md | https://www.palantir.com/docs/foundry/code-repositories/repository-settings/ |
+| Repository upgrades | palantir/docs/foundry/code-repositories/repository-upgrades.md | https://www.palantir.com/docs/foundry/code-repositories/repository-upgrades/ |
+| Spark profiles | palantir/docs/foundry/code-repositories/spark-profiles.md | https://www.palantir.com/docs/foundry/code-repositories/spark-profiles/ |
+| Unit tests | palantir/docs/foundry/code-repositories/unit-tests.md | https://www.palantir.com/docs/foundry/code-repositories/unit-tests/ |
+| Use project references | palantir/docs/foundry/code-repositories/use-project-references.md | https://www.palantir.com/docs/foundry/code-repositories/use-project-references/ |
 
 #### foundry/code-workbook (0/42 copied)
 
