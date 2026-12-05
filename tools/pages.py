@@ -7,6 +7,7 @@
   python3 -I -B tools/pages.py api --raw <dir> --out <dir> --date <YYYY-MM-DD>
   python3 -I -B tools/pages.py site --input <html-file> --url <url> --out <md-file> --date <YYYY-MM-DD>
   python3 -I -B tools/pages.py community --input <json-file> --out <md-file> --date <YYYY-MM-DD> [--mode staff|op-only|all]
+  python3 -I -B tools/pages.py blog --input <html-or-rss-file> --url <post-url> --out <md-file> --date <YYYY-MM-DD> [--via <raw-url>] [--rss]
 
 fetch     runs `<program> extract get <url> <out>/palantir/raw/pages/<path>.html --timeout 40` for each
           URL of the file (one a line) and appends one line {url, state, bytes, sha256, fetched_at} to
@@ -31,6 +32,10 @@ api       renders a REST API reference page from <raw>/palantir/raw/pages/**/*.h
           (specs/palantir.md R57). Never overwrites.
 site      renders Contentful pageProps.page JSON from a fetched www.palantir.com HTML file into Markdown.
 community renders Discourse topic JSON (staff-authored OP) into Markdown without usernames.
+blog      renders a Medium post of blog.palantir.com, from its page's <article> (fetched as is, or from a
+          Wayback Machine snapshot named by --via) or, with --rss, from its item of the publication's feed,
+          into Markdown: title, subtitle, author line and date as published, then the body; Medium's
+          header, buttons and footer left out, images by URL. Prints no_post when the input holds no post.
 
 Python 3, standard library only.
 """
@@ -45,6 +50,7 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import xml.etree.ElementTree
 
 DETECTOR = "corpus-pages-compare"
 PUBLISHER = "Palantir (Foundry documentation)"
@@ -1076,6 +1082,464 @@ def community(args):
     return 0
 
 
+BLOG_PUBLISHER = "Palantir Blog (blog.palantir.com, Medium)"
+BLOG_URL = "https://blog.palantir.com"
+BLOG_KEYS = ("title", "subtitle", "author", "source_url", "publisher", "kind", "date_published", "date_copied",
+             "content_type", "raw_sha256", "raw_url", "extractor", "authenticity", "use_restriction", "notes")
+_VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+_BLOCK = frozenset("p h1 h2 h3 h4 h5 h6 ul ol li pre blockquote figure figcaption div section table hr".split())
+_TEXT_TAGS = frozenset("p h1 h2 h3 h4 h5 h6".split())
+_SKIP_TAGS = frozenset("svg button input label script style noscript template".split())
+_CHROME_TESTIDS = frozenset(("storyTitle", "authorPhoto", "authorName", "storyReadTime", "storyPublishDate",
+                             "headerClapButton", "headerBookmarkButton", "headerSocialShareButton",
+                             "audioPlayButton", "publicationName", "publicationPhoto"))
+_MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+
+
+class _Node:
+    __slots__ = ("tag", "attrs", "children", "parent")
+
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.children, self.parent = tag, attrs, [], parent
+
+    def cls(self):
+        return (self.attrs.get("class") or "").split()
+
+    def text(self):
+        return "".join(c if isinstance(c, str) else c.text() for c in self.children)
+
+    def iter(self):
+        yield self
+        for c in self.children:
+            if isinstance(c, _Node):
+                yield from c.iter()
+
+
+class _Tree(html.parser.HTMLParser):
+    """A plain element tree; an end tag closes the nearest open element of its name."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _Node("#root", {}, None)
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        node = _Node(tag, {k: (v or "") for k, v in attrs}, self.cur)
+        self.cur.children.append(node)
+        if tag not in _VOID:
+            self.cur = node
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.children.append(_Node(tag, {k: (v or "") for k, v in attrs}, self.cur))
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n is not None and n.tag != tag:
+            n = n.parent
+        if n is not None and n.parent is not None:
+            self.cur = n.parent
+
+    def handle_data(self, data):
+        self.cur.children.append(data)
+
+
+def _tree(text):
+    t = _Tree()
+    t.feed(text)
+    t.close()
+    return t.root
+
+
+def _abs_url(href, base=BLOG_URL + "/"):
+    href = (href or "").strip()
+    if not href or href.startswith(("data:", "javascript:")):
+        return ""
+    if href.startswith("mailto:"):
+        return href
+    u = urllib.parse.urljoin(base, href)
+    p = urllib.parse.urlsplit(u)
+    if p.netloc.endswith(("medium.com", "blog.palantir.com")) and p.query:
+        q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if k not in ("source", "sk", "gi")]
+        u = urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), p.fragment))
+    return u.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+
+
+def _img_url(fig):
+    """The largest image URL of a figure or picture: an img src, else the last srcset entry of a source."""
+    for n in fig.iter():
+        if n.tag == "img":
+            src = n.attrs.get("src", "")
+            if src and not src.startswith("data:"):
+                return _abs_url(src), n.attrs.get("alt", "")
+    alt = next((n.attrs.get("alt", "") for n in fig.iter() if n.tag == "img"), "")
+    sources = [n for n in fig.iter() if n.tag == "source" and n.attrs.get("srcset")]
+    sources.sort(key=lambda n: n.attrs.get("type", "") == "image/webp")  # the original format first
+    for n in sources:
+        entries = [e.strip().split(" ")[0] for e in n.attrs.get("srcset", "").split(",") if e.strip()]
+        if entries and not entries[-1].startswith("data:"):
+            return _abs_url(entries[-1]), alt
+    return "", alt
+
+
+class _BlogMd:
+    """Renders a Medium post body (its article element, or an RSS content:encoded) as Markdown."""
+
+    def __init__(self, heading_shift, ids_required=False):
+        self.shift = heading_shift  # level of a body heading hN in the copy is N + shift
+        self.ids_required = ids_required  # a page's paragraphs and headings of the post carry an id
+
+    def inline(self, node):
+        out = []
+        for c in node.children:
+            if isinstance(c, str):
+                out.append(c)
+                continue
+            if self.skipped(c):
+                continue
+            t = c.tag
+            if t == "br":
+                out.append("\n")
+            elif t in ("strong", "b"):
+                out.append(self.wrap(self.inline(c), "**"))
+            elif t in ("em", "i"):
+                out.append(self.wrap(self.inline(c), "*"))
+            elif t == "code":
+                out.append(self.wrap(c.text(), "`"))
+            elif t == "a":
+                inner = self.inline(c)
+                href = _abs_url(c.attrs.get("href", ""))
+                if href and inner.strip():
+                    lead = inner[:len(inner) - len(inner.lstrip())]
+                    trail = inner[len(inner.rstrip()):]
+                    out.append(f"{lead}[{inner.strip()}]({href}){trail}")
+                else:
+                    out.append(inner)
+            elif t in ("img", "figure", "picture"):
+                url, alt = _img_url(c)
+                alt = self.clean(alt).replace("\n", " ")
+                if url:
+                    out.append(f"![{alt}]({url})")
+            else:
+                out.append(self.inline(c))
+        return "".join(out)
+
+    @staticmethod
+    def wrap(inner, mark):
+        s = inner.strip()
+        if not s:
+            return inner
+        lead = inner[:len(inner) - len(inner.lstrip())]
+        trail = inner[len(inner.rstrip()):]
+        return f"{lead}{mark}{s}{mark}{trail}"
+
+    def skipped(self, n):
+        if n.tag in _SKIP_TAGS:
+            return True
+        if n.attrs.get("data-testid") in _CHROME_TESTIDS:
+            return True
+        if self.ids_required and n.tag in _TEXT_TAGS and not n.attrs.get("id"):
+            return True  # a box of Medium's inside the article (subscribe, sign in)
+        c = n.cls()
+        return any(k in c for k in ("speechify-ignore", "pw-subtitle-paragraph", "pw-post-title", "pw-author",
+                                     "pw-published-date", "pw-reading-time"))
+
+    @staticmethod
+    def clean(s):
+        s = re.sub(r"[ \t]*\n[ \t]*", "\n", s.replace(" ", " "))
+        s = re.sub(r"[ \t]+", " ", s)
+        return s.strip()
+
+    def blocks(self, node, out):
+        """Appends the Markdown blocks of node's children to out."""
+        run = []
+
+        # on a page, the post's text is in its paragraphs, headings, list items, quotes and figures:
+        # loose text beside them (a byline, a read time, a button's label) is Medium's
+        loose = not self.ids_required or node.tag in ("blockquote", "li", "figcaption")
+
+        def flush():
+            text = self.clean("".join(run))
+            if text and loose:
+                out.append(text)
+            run.clear()
+
+        for c in node.children:
+            if isinstance(c, str):
+                run.append(c)
+                continue
+            if self.skipped(c):
+                continue
+            if c.tag not in _BLOCK and c.tag != "iframe" and not (c.tag == "a" and self.has_block(c)) \
+                    and c.attrs.get("role") != "separator":
+                run.append(self.inline(_Wrap(c)))
+                continue
+            flush()
+            self.block(c, out)
+        flush()
+
+    @staticmethod
+    def has_block(n):
+        return any(d.tag in _BLOCK for d in n.iter() if d is not n)
+
+    def block(self, c, out):
+        t = c.tag
+        if t in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            text = self.clean(self.inline(c)).replace("\n", " ")
+            if text:
+                out.append("#" * max(2, min(6, int(t[1]) + self.shift)) + " " + text)
+        elif t in ("p", "figcaption"):
+            text = self.clean(self.inline(c))
+            if text:
+                out.append(text)
+        elif t in ("ul", "ol"):
+            text = self.list_md(c, 0)
+            if text.strip():
+                out.append(text)
+        elif t == "pre":
+            code = self.pre_text(c).strip("\n")
+            fence = "```"
+            while fence in code:
+                fence += "`"
+            out.append(f"{fence}\n{code}\n{fence}")
+        elif t == "blockquote":
+            inner = []
+            self.blocks(c, inner)
+            if inner:
+                out.append("\n>\n".join("\n".join("> " + ln if ln else ">" for ln in b.split("\n")) for b in inner))
+        elif t == "hr" or c.attrs.get("role") == "separator":
+            out.append("* * *")
+        elif t == "iframe":
+            src = _abs_url(c.attrs.get("src", "") or c.attrs.get("data-src", ""))
+            if src:
+                out.append(f"[{self.clean(c.attrs.get('title', '')) or 'Embedded media'}]({src})")
+        elif t == "figure":
+            frame = next((n for n in c.iter() if n.tag == "iframe"), None)
+            if frame is not None:
+                self.block(frame, out)
+            else:
+                url, alt = _img_url(c)
+                if url:
+                    out.append(f"![{self.clean(alt)}]({url})")
+            for n in c.iter():
+                if n.tag == "figcaption":
+                    self.block(n, out)
+        elif t == "a":
+            parts = [self.clean(self.inline(h)) for h in c.iter() if h.tag in ("h1", "h2", "h3", "h4", "p")]
+            text = " — ".join(p.replace("\n", " ") for p in parts if p) or self.clean(c.text())
+            href = _abs_url(c.attrs.get("href", ""))
+            if text and href:
+                out.append(f"[{text}]({href})")
+        elif t == "table":
+            rows = [[self.clean(self.inline(td)).replace("\n", " ").replace("|", "\\|") for td in tr.iter()
+                     if td.tag in ("td", "th")] for tr in c.iter() if tr.tag == "tr"]
+            rows = [r for r in rows if r]
+            if rows:
+                cols = max(len(r) for r in rows)
+                lines = ["| " + " | ".join(r + [""] * (cols - len(r))) + " |" for r in rows]
+                lines.insert(1, "| " + " | ".join(["---"] * cols) + " |")
+                out.append("\n".join(lines))
+        else:  # div, section, li outside a list
+            self.blocks(c, out)
+
+    def pre_text(self, n):
+        out = []
+        for c in n.children:
+            if isinstance(c, str):
+                out.append(c)
+            elif c.tag == "br":
+                out.append("\n")
+            elif not self.skipped(c):
+                out.append(self.pre_text(c))
+        return "".join(out)
+
+    def list_md(self, lst, depth):
+        lines = []
+        num = 0
+        for li in lst.children:
+            if not isinstance(li, _Node) or li.tag != "li":
+                continue
+            num += 1
+            mark = f"{num}. " if lst.tag == "ol" else "- "
+            pad = "  " * depth
+            flat = _Node("li", {}, None)
+            flat.children = [n for n in li.children if not (isinstance(n, _Node) and n.tag in ("ul", "ol"))]
+            text = self.clean(self.inline(flat)).replace("\n", "\n" + pad + " " * len(mark))
+            lines.append(pad + mark + text)
+            for n in li.children:
+                if isinstance(n, _Node) and n.tag in ("ul", "ol"):
+                    lines.append(self.list_md(n, depth + 1))
+        return "\n".join(lines)
+
+
+class _Wrap(_Node):
+    """A node seen as the only child of a parent, so inline() renders the node itself."""
+    __slots__ = ()
+
+    def __init__(self, node):
+        super().__init__("#wrap", {}, None)
+        self.children = [node]
+
+
+def _heading_shift(nodes):
+    """The shift that makes the largest heading level of a post's body a level-2 heading of the copy."""
+    levels = [int(n.tag[1]) for n in nodes if n.tag in _TEXT_TAGS and n.tag != "p"]
+    return 2 - min(levels) if levels else 0
+
+
+def _iso_date(text):
+    """YYYY-MM-DD of an ISO timestamp, an RFC 822 date or a Medium date like "Jun 19, 2024"; else None."""
+    text = (text or "").strip()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", text)
+    if m:
+        return m.group(0)
+    m = re.search(r"(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", text)
+    if m and m.group(2) in _MONTHS:
+        return f"{m.group(3)}-{_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+    m = re.match(r"([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})\Z", text)
+    if m and m.group(1) in _MONTHS:
+        return f"{m.group(3)}-{_MONTHS[m.group(1)]:02d}-{int(m.group(2)):02d}"
+    return None
+
+
+def _ld_json(text):
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text, re.S):
+        try:
+            obj = json.loads(m.group(1))
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and obj.get("datePublished"):
+            return obj
+    return {}
+
+
+def read_blog_html(text):
+    """(title, subtitle, author, date shown, ISO date, body Markdown) of a Medium post page; None without one."""
+    root = _tree(text)
+    art = next((n for n in root.iter() if n.tag == "article"), None)
+    if art is None:
+        return None
+    title_node = next((n for n in art.iter() if n.attrs.get("data-testid") == "storyTitle"
+                       or "pw-post-title" in n.cls()), None)
+    if title_node is None:
+        return None
+    clean = _BlogMd.clean
+    sub = next((n for n in art.iter() if "pw-subtitle-paragraph" in n.cls()), None)
+    # the byline: data-testid in Medium's markup since 2023, pw- classes before
+    author = next((n for n in art.iter() if n.attrs.get("data-testid") == "authorName"), None) \
+        or next((a for n in art.iter() if "pw-author" in n.cls() for a in n.iter() if a.tag == "a"), None)
+    shown = next((n for n in art.iter() if n.attrs.get("data-testid") == "storyPublishDate"
+                  or "pw-published-date" in n.cls()), None)
+    out = []
+    _BlogMd(_heading_shift(n for n in art.iter() if n.attrs.get("id") and "pw-post-title" not in n.cls()
+                           and "pw-subtitle-paragraph" not in n.cls()), True).blocks(art, out)
+    shown_text = clean(shown.text()) if shown is not None else ""
+    iso = _iso_date(_ld_json(text).get("datePublished", "")) or _iso_date(shown_text)
+    # an embed (a video, a gist) is a figure the browser fills: the page as served holds it empty
+    embeds = sum(1 for n in art.iter() if n.tag == "figure" and not clean(n.text())
+                 and not any(d.tag in ("img", "source", "iframe") for d in n.iter()))
+    return (clean(title_node.text()).replace("\n", " "),
+            clean(sub.text()).replace("\n", " ") if sub is not None else "",
+            clean(author.text()) if author is not None else "", shown_text, iso, "\n\n".join(out), embeds)
+
+
+def read_blog_rss(raw_bytes, url):
+    """(title, subtitle, author, date shown, ISO date, body Markdown) of the feed's item for url; None without one."""
+    try:
+        channel = xml.etree.ElementTree.fromstring(raw_bytes)
+    except xml.etree.ElementTree.ParseError:
+        return None
+    ns = {"content": "http://purl.org/rss/1.0/modules/content/", "dc": "http://purl.org/dc/elements/1.1/"}
+    for item in channel.iter("item"):
+        link = urllib.parse.unquote((item.findtext("link") or "").split("?")[0])
+        if link != urllib.parse.unquote(url):
+            continue
+        tree = _tree(item.findtext("content:encoded", namespaces=ns) or "")
+        for n in list(tree.iter()):
+            if n.tag == "img" and "/_/stat" in n.attrs.get("src", ""):  # the feed's view counter
+                n.attrs["src"] = ""
+        # the feed gives a post's subtitle as the small heading that opens the body
+        first = next((c for c in tree.children if isinstance(c, _Node) or c.strip()), None)
+        subtitle = ""
+        if isinstance(first, _Node) and first.tag == "h4":
+            subtitle = _BlogMd.clean(first.text()).replace("\n", " ")
+            tree.children.remove(first)
+        out = []
+        _BlogMd(_heading_shift(tree.iter())).blocks(tree, out)
+        if out and " was originally published in " in out[-1]:  # the feed's own footer line
+            out.pop()
+            if out and out[-1] == "* * *":
+                out.pop()
+        shown = (item.findtext("pubDate") or "").strip()
+        return ((item.findtext("title") or "").strip(), subtitle, (item.findtext("dc:creator", namespaces=ns) or "").strip(),
+                shown, _iso_date(shown), "\n\n".join(out), 0)
+    return None
+
+
+def blog(args):
+    if os.path.exists(args.out):
+        print(f"exists {args.out}")
+        return 0
+    try:
+        with open(args.input, "rb") as f:
+            raw_bytes = f.read()
+    except OSError:
+        print(f"no_post {args.input}")
+        return 0
+    if args.rss:
+        post = read_blog_rss(raw_bytes, args.url)
+        content_type = "medium rss content:encoded -> markdown"
+    else:
+        post = read_blog_html(raw_bytes.decode("utf-8", errors="replace"))
+        content_type = "medium article html -> markdown"
+    if post is None or not post[5].strip():
+        print(f"no_post {args.input}")
+        return 0
+    title, subtitle, author, shown, iso, body_md, embeds = post
+    raw_url = args.via or args.url
+    if args.rss:
+        how = "the publication's RSS feed"
+    elif "web.archive.org/web/" in raw_url:
+        how = "a Wayback Machine snapshot of the post's URL"
+    else:
+        how = "the post's URL"
+    values = {
+        "title": title,
+        "subtitle": subtitle or NOT_SHOWN,
+        "author": author or NOT_SHOWN,
+        "source_url": args.url,
+        "publisher": BLOG_PUBLISHER,
+        "kind": "blog",
+        "date_published": iso or NOT_SHOWN,
+        "date_copied": args.date,
+        "content_type": content_type,
+        "raw_sha256": hashlib.sha256(raw_bytes).hexdigest(),
+        "raw_url": raw_url,
+        "extractor": f"tools/pages.py blog {sha256(__file__)}",
+        "authenticity": f"post of the Medium publication at blog.palantir.com, read from {how}",
+        "use_restriction": "none",
+        "notes": ("The post's title, subtitle, author line and date as published, then its body; Medium's"
+                  " header, clap, follow, share, sign-in, related posts and footer left out; images by URL."
+                  + (f" {embeds} embedded media element(s), empty in the page as served, are not in the copy."
+                     if embeds else "")),
+    }
+    fm = "".join(line + "\n" for line in
+                 ["---"] + [f"{k}: {json.dumps(values[k], ensure_ascii=False)}" for k in BLOG_KEYS] + ["---"])
+    head = [f"# {title}"]
+    if subtitle:
+        head.append(f"*{subtitle}*")
+    shown = shown or iso or ""  # a page captured soon after the post says "4 days ago": its structured date then
+    byline = "\n".join(s for s in (f"Author: {author}" if author else "", f"Published: {shown}" if shown else "") if s)
+    if byline:
+        head.append(byline)
+    body = "\n\n".join(head + [body_md]) + "\n"
+    parent = os.path.dirname(args.out)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(args.out, "xb") as f:
+        f.write((fm + body).encode("utf-8"))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="pages.py", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="command", required=True)
@@ -1116,8 +1580,16 @@ def main(argv=None):
     p.add_argument("--date", required=True)
     p.add_argument("--mode", choices=("staff", "op-only", "all"), default="staff")
     p.set_defaults(run=community)
+    p = sub.add_parser("blog")
+    p.add_argument("--input", required=True)
+    p.add_argument("--url", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--date", required=True)
+    p.add_argument("--via", default="")
+    p.add_argument("--rss", action="store_true")
+    p.set_defaults(run=blog)
     args = ap.parse_args(argv)
-    if args.command in ("extract", "releases", "site", "community") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
+    if args.command in ("extract", "releases", "site", "community", "blog") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
         ap.error("--date must be YYYY-MM-DD")
     return args.run(args)
 

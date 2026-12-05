@@ -7,7 +7,7 @@ Every known page of the publisher's documentation and every known other publicat
 - `docs/apollo` (docs copies): 282 of 282 copied: palantir/maps/sources/docs-apollo.md
 - `docs/foundry` (docs copies): 3798 of 3803 copied: palantir/maps/sources/docs-foundry.md
 - `docs/gotham` (docs copies): 9 of 9 copied: palantir/maps/sources/docs-gotham.md
-- `blog` (publisher writing): 4 of 283 copied: palantir/maps/sources/blog.md
+- `blog` (publisher writing): 283 of 283 copied: palantir/maps/sources/blog.md
 - `community` (community threads): 1382 of 1382 copied: palantir/maps/sources/community.md
 - `site` (publisher writing): 149 of 157 copied: palantir/maps/sources/site.md
 - `talk-video` (talk transcripts): 104 of 142 copied: palantir/maps/sources/talk-video.md
