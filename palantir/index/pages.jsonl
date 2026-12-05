@@ -668,220 +668,221 @@
 {"url": "https://www.palantir.com/docs/foundry/autopilot/workbench-graph/", "section": "foundry/autopilot", "title": "Dependency graph view", "path": "palantir/docs/foundry/autopilot/workbench-graph.md"}
 {"url": "https://www.palantir.com/docs/foundry/autopilot/workbench-kanban/", "section": "foundry/autopilot", "title": "Kanban board view", "path": "palantir/docs/foundry/autopilot/workbench-kanban.md"}
 {"url": "https://www.palantir.com/docs/foundry/autopilot/workbench/", "section": "foundry/autopilot", "title": "Workbench", "path": "palantir/docs/foundry/autopilot/workbench.md"}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/act!-crm/", "section": "foundry/available-connectors", "title": "Act! CRM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/act-on/", "section": "foundry/available-connectors", "title": "Act-On", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/activecampaign/", "section": "foundry/available-connectors", "title": "ActiveCampaign", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/acumatica/", "section": "foundry/available-connectors", "title": "Acumatica", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/adobe-analytics/", "section": "foundry/available-connectors", "title": "Adobe Analytics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/adobe-commerce/", "section": "foundry/available-connectors", "title": "Adobe Commerce", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/adp/", "section": "foundry/available-connectors", "title": "ADP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/airtable/", "section": "foundry/available-connectors", "title": "Airtable", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/alloydb/", "section": "foundry/available-connectors", "title": "AlloyDB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-dynamodb/", "section": "foundry/available-connectors", "title": "Amazon DynamoDB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-kinesis/", "section": "foundry/available-connectors", "title": "Amazon Kinesis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-marketplace/", "section": "foundry/available-connectors", "title": "Amazon Marketplace", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-s3/", "section": "foundry/available-connectors", "title": "Amazon S3", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-couchdb/", "section": "foundry/available-connectors", "title": "Apache CouchDB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-hbase/", "section": "foundry/available-connectors", "title": "Apache HBase", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-hive/", "section": "foundry/available-connectors", "title": "Apache Hive", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-phoenix/", "section": "foundry/available-connectors", "title": "Apache Phoenix", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/asana/", "section": "foundry/available-connectors", "title": "Asana", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/authorize-net/", "section": "foundry/available-connectors", "title": "Authorize.Net", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/avalara/", "section": "foundry/available-connectors", "title": "Avalara", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/aws-redshift/", "section": "foundry/available-connectors", "title": "AWS Redshift", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-active-directory/", "section": "foundry/available-connectors", "title": "Azure Active Directory", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-cosmos-db/", "section": "foundry/available-connectors", "title": "Azure Cosmos DB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-data-catalog/", "section": "foundry/available-connectors", "title": "Azure Data Catalog", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-devops/", "section": "foundry/available-connectors", "title": "Azure DevOps", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-synapse/", "section": "foundry/available-connectors", "title": "Azure Synapse", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-table-storage/", "section": "foundry/available-connectors", "title": "Azure Table Storage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/basecamp/", "section": "foundry/available-connectors", "title": "Basecamp", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/bigcommerce/", "section": "foundry/available-connectors", "title": "BigCommerce", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/bigquery/", "section": "foundry/available-connectors", "title": "BigQuery", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt/", "section": "foundry/available-connectors", "title": "Blackbaud Raisers Edge NXT", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/bugzilla/", "section": "foundry/available-connectors", "title": "Bugzilla", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/bullhorn-crm/", "section": "foundry/available-connectors", "title": "Bullhorn CRM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/cassandra/", "section": "foundry/available-connectors", "title": "Cassandra", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/certinia/", "section": "foundry/available-connectors", "title": "Certinia", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/cloudant/", "section": "foundry/available-connectors", "title": "Cloudant", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/cockroachdb/", "section": "foundry/available-connectors", "title": "CockroachDB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/confluence/", "section": "foundry/available-connectors", "title": "Confluence", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/couchbase/", "section": "foundry/available-connectors", "title": "Couchbase", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/custom-jdbc-sources/", "section": "foundry/available-connectors", "title": "JDBC (custom)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/databricks/", "section": "foundry/available-connectors", "title": "Databricks", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/db2/", "section": "foundry/available-connectors", "title": "Db2", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/directory/", "section": "foundry/available-connectors", "title": "Directory", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/docusign/", "section": "foundry/available-connectors", "title": "DocuSign", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/domino/", "section": "foundry/available-connectors", "title": "Domino", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/ebay-analytics/", "section": "foundry/available-connectors", "title": "eBay Analytics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/ebay/", "section": "foundry/available-connectors", "title": "eBay", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/enterprisedb/", "section": "foundry/available-connectors", "title": "EnterpriseDB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/epicor-kinetic/", "section": "foundry/available-connectors", "title": "Epicor Kinetic", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/exact-online/", "section": "foundry/available-connectors", "title": "Exact Online", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/facebook-ads/", "section": "foundry/available-connectors", "title": "Facebook Ads", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/facebook/", "section": "foundry/available-connectors", "title": "Facebook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/filesystem/", "section": "foundry/available-connectors", "title": "Agent-level filesystem", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/foundry/", "section": "foundry/available-connectors", "title": "Foundry", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/freshbooks/", "section": "foundry/available-connectors", "title": "FreshBooks", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/freshdesk/", "section": "foundry/available-connectors", "title": "Freshdesk", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/ftps/", "section": "foundry/available-connectors", "title": "FTP/FTPS", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/generic/", "section": "foundry/available-connectors", "title": "Generic connector", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/github/", "section": "foundry/available-connectors", "title": "GitHub", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/gmail/", "section": "foundry/available-connectors", "title": "Gmail", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-campaign-manager/", "section": "foundry/available-connectors", "title": "Google Campaign Manager", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-cloud-storage/", "section": "foundry/available-connectors", "title": "Google Cloud Storage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-contacts/", "section": "foundry/available-connectors", "title": "Google Contacts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-data-catalog/", "section": "foundry/available-connectors", "title": "Google Data Catalog", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-directory/", "section": "foundry/available-connectors", "title": "Google Directory", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-drive/", "section": "foundry/available-connectors", "title": "Google Drive", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-search/", "section": "foundry/available-connectors", "title": "Google Search", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-sheets/", "section": "foundry/available-connectors", "title": "Google Sheets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-spanner/", "section": "foundry/available-connectors", "title": "Google Spanner", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/graphql/", "section": "foundry/available-connectors", "title": "GraphQL", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/greenplum/", "section": "foundry/available-connectors", "title": "Greenplum", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/hdfs/", "section": "foundry/available-connectors", "title": "HDFS", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/highrise/", "section": "foundry/available-connectors", "title": "Highrise", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/hubspot/", "section": "foundry/available-connectors", "title": "HubSpot", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-data-engine/", "section": "foundry/available-connectors", "title": "IBM Cloud Data Engine", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-object-storage/", "section": "foundry/available-connectors", "title": "IBM Cloud Object Storage", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/instagram/", "section": "foundry/available-connectors", "title": "Instagram", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/jira-service-management/", "section": "foundry/available-connectors", "title": "Jira Service Management", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/kafka/", "section": "foundry/available-connectors", "title": "Kafka", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/kintone/", "section": "foundry/available-connectors", "title": "Kintone", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog/", "section": "foundry/available-connectors", "title": "Lakehouse Iceberg REST catalog", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/ldap/", "section": "foundry/available-connectors", "title": "LDAP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/linkedin-marketing-solutions/", "section": "foundry/available-connectors", "title": "LinkedIn Marketing Solutions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/linkedin/", "section": "foundry/available-connectors", "title": "LinkedIn", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/magritte-rest-v2/", "section": "foundry/available-connectors", "title": "REST API plugin (legacy)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/mailchimp/", "section": "foundry/available-connectors", "title": "Mailchimp", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/marketo/", "section": "foundry/available-connectors", "title": "Marketo", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/marklogic/", "section": "foundry/available-connectors", "title": "MarkLogic", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-access/", "section": "foundry/available-connectors", "title": "Microsoft Access", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-ads/", "section": "foundry/available-connectors", "title": "Microsoft Ads", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-bing/", "section": "foundry/available-connectors", "title": "Microsoft Bing", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dataverse/", "section": "foundry/available-connectors", "title": "Microsoft Dataverse", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365-business-central/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics 365 Business Central", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics 365", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-crm/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics CRM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-gp/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics GP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-nav/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics NAV", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel-online/", "section": "foundry/available-connectors", "title": "Microsoft Excel Online", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel/", "section": "foundry/available-connectors", "title": "Microsoft Excel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-exchange/", "section": "foundry/available-connectors", "title": "Microsoft Exchange", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-office-365/", "section": "foundry/available-connectors", "title": "Microsoft Office 365", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-onedrive/", "section": "foundry/available-connectors", "title": "Microsoft OneDrive", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-onenote/", "section": "foundry/available-connectors", "title": "Microsoft OneNote", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-planner/", "section": "foundry/available-connectors", "title": "Microsoft Planner", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-power-bi-xmla/", "section": "foundry/available-connectors", "title": "Microsoft Power BI® XMLA", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-project/", "section": "foundry/available-connectors", "title": "Microsoft Project", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint-excel/", "section": "foundry/available-connectors", "title": "Microsoft SharePoint Excel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint/", "section": "foundry/available-connectors", "title": "Microsoft SharePoint", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server-analysis-services/", "section": "foundry/available-connectors", "title": "Microsoft SQL Server Analysis Services", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server/", "section": "foundry/available-connectors", "title": "Microsoft SQL Server", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-teams/", "section": "foundry/available-connectors", "title": "Microsoft Teams", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/monday/", "section": "foundry/available-connectors", "title": "Monday", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/myob/", "section": "foundry/available-connectors", "title": "MYOB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-overview/", "section": "foundry/available-connectors", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteanalytics/", "section": "foundry/available-connectors", "title": "NetSuite SuiteAnalytics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteql-jdbc/", "section": "foundry/available-connectors", "title": "NetSuite SuiteQL (JDBC)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-suitetalk-jdbc/", "section": "foundry/available-connectors", "title": "NetSuite SuiteTalk (JDBC)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/nfs/", "section": "foundry/available-connectors", "title": "NFS", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/nosql-stores/", "section": "foundry/available-connectors", "title": "NoSQL stores", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/odata/", "section": "foundry/available-connectors", "title": "OData", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/odoo/", "section": "foundry/available-connectors", "title": "Odoo", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/onelake-and-azure-blob-filesystem/", "section": "foundry/available-connectors", "title": "OneLake and Azure Blob Filesystem (ABFS)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-eloqua/", "section": "foundry/available-connectors", "title": "Oracle Eloqua", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-financials/", "section": "foundry/available-connectors", "title": "Oracle Fusion Cloud Financials", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-hcm/", "section": "foundry/available-connectors", "title": "Oracle Fusion Cloud HCM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-scm/", "section": "foundry/available-connectors", "title": "Oracle Fusion Cloud SCM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-sales/", "section": "foundry/available-connectors", "title": "Oracle Sales", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-service-cloud/", "section": "foundry/available-connectors", "title": "Oracle Service Cloud", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle/", "section": "foundry/available-connectors", "title": "Oracle Database", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/other-source-types/", "section": "foundry/available-connectors", "title": "Other source types", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/outreach/", "section": "foundry/available-connectors", "title": "Outreach", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/paylocity/", "section": "foundry/available-connectors", "title": "Paylocity", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/paypal/", "section": "foundry/available-connectors", "title": "PayPal", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/pi/", "section": "foundry/available-connectors", "title": "PI System", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/pinterest/", "section": "foundry/available-connectors", "title": "Pinterest", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/pipedrive/", "section": "foundry/available-connectors", "title": "Pipedrive", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/postgresql/", "section": "foundry/available-connectors", "title": "PostgreSQL", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/presto/", "section": "foundry/available-connectors", "title": "Presto", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/pubsub/", "section": "foundry/available-connectors", "title": "Google Pub/Sub", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbase/", "section": "foundry/available-connectors", "title": "Quickbase", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbooks-desktop/", "section": "foundry/available-connectors", "title": "QuickBooks Desktop", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbooks-online/", "section": "foundry/available-connectors", "title": "QuickBooks Online", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbooks-pos/", "section": "foundry/available-connectors", "title": "QuickBooks POS", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/raisers-edge-nxt/", "section": "foundry/available-connectors", "title": "Raisers Edge NXT", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/reckon-accounts-hosted/", "section": "foundry/available-connectors", "title": "Reckon Accounts Hosted", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/reckon/", "section": "foundry/available-connectors", "title": "Reckon", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/redis/", "section": "foundry/available-connectors", "title": "Redis", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/rest-apis/", "section": "foundry/available-connectors", "title": "REST APIs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/rss/", "section": "foundry/available-connectors", "title": "RSS", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-200/", "section": "foundry/available-connectors", "title": "Sage 200", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-300/", "section": "foundry/available-connectors", "title": "Sage 300", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-50-uk/", "section": "foundry/available-connectors", "title": "Sage 50 UK", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-business-cloud-accounting/", "section": "foundry/available-connectors", "title": "Sage Business Cloud Accounting", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud-account-engagement/", "section": "foundry/available-connectors", "title": "Salesforce Marketing Cloud Account Engagement", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud/", "section": "foundry/available-connectors", "title": "Salesforce Marketing Cloud", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce/", "section": "foundry/available-connectors", "title": "Salesforce", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesloft/", "section": "foundry/available-connectors", "title": "Salesloft", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-ariba-procurement/", "section": "foundry/available-connectors", "title": "SAP Ariba Procurement", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-business-one/", "section": "foundry/available-connectors", "title": "SAP Business One", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-businessobjects-bi/", "section": "foundry/available-connectors", "title": "SAP BusinessObjects BI", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-bydesign/", "section": "foundry/available-connectors", "title": "SAP ByDesign", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-cloud-for-customer/", "section": "foundry/available-connectors", "title": "SAP Cloud for Customer", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-concur/", "section": "foundry/available-connectors", "title": "SAP Concur", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-custom-source/", "section": "foundry/available-connectors", "title": "SAP (Custom source)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-erp/", "section": "foundry/available-connectors", "title": "SAP ERP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-fieldglass/", "section": "foundry/available-connectors", "title": "SAP Fieldglass", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-hana-xsa/", "section": "foundry/available-connectors", "title": "SAP HANA XSA", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-slt/", "section": "foundry/available-connectors", "title": "SAP SLT", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-successfactors/", "section": "foundry/available-connectors", "title": "SAP SuccessFactors", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sas-data-sets/", "section": "foundry/available-connectors", "title": "SAS Data Sets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sas-xpt/", "section": "foundry/available-connectors", "title": "SAS Xpt", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sendgrid/", "section": "foundry/available-connectors", "title": "SendGrid", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sftp/", "section": "foundry/available-connectors", "title": "SFTP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sharepoint-online/", "section": "foundry/available-connectors", "title": "SharePoint Online", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/shipstation/", "section": "foundry/available-connectors", "title": "ShipStation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/shopify/", "section": "foundry/available-connectors", "title": "Shopify", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/singlestore/", "section": "foundry/available-connectors", "title": "SingleStore", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/slack/", "section": "foundry/available-connectors", "title": "Slack", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/smartsheet/", "section": "foundry/available-connectors", "title": "Smartsheet", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/smb/", "section": "foundry/available-connectors", "title": "SMB", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/snapchat-ads/", "section": "foundry/available-connectors", "title": "Snapchat Ads", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/snowflake/", "section": "foundry/available-connectors", "title": "Snowflake", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/spark-sql/", "section": "foundry/available-connectors", "title": "Spark SQL", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/splunk/", "section": "foundry/available-connectors", "title": "Splunk", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/square/", "section": "foundry/available-connectors", "title": "Square", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/streak/", "section": "foundry/available-connectors", "title": "Streak", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/stripe/", "section": "foundry/available-connectors", "title": "Stripe", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sugarcrm/", "section": "foundry/available-connectors", "title": "SugarCRM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/suitecrm/", "section": "foundry/available-connectors", "title": "SuiteCRM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/surveymonkey/", "section": "foundry/available-connectors", "title": "SurveyMonkey", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/sybaseiq/", "section": "foundry/available-connectors", "title": "SybaseIQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/tableau-crm-analytics/", "section": "foundry/available-connectors", "title": "Tableau CRM Analytics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/tally/", "section": "foundry/available-connectors", "title": "Tally", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/taxjar/", "section": "foundry/available-connectors", "title": "TaxJar", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/trello/", "section": "foundry/available-connectors", "title": "Trello", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/tsheets/", "section": "foundry/available-connectors", "title": "TSheets", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/twilio/", "section": "foundry/available-connectors", "title": "Twilio", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/twitter-ads/", "section": "foundry/available-connectors", "title": "Twitter Ads", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/veeva-vault/", "section": "foundry/available-connectors", "title": "Veeva Vault", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/wave-financial/", "section": "foundry/available-connectors", "title": "Wave Financial", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/wfs/", "section": "foundry/available-connectors", "title": "Web Feature Service (WFS)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/woocommerce/", "section": "foundry/available-connectors", "title": "WooCommerce", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/wordpress/", "section": "foundry/available-connectors", "title": "WordPress", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/xbase/", "section": "foundry/available-connectors", "title": "xBase", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/xero-workflowmax/", "section": "foundry/available-connectors", "title": "Xero WorkflowMax", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/xero/", "section": "foundry/available-connectors", "title": "Xero", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/youtube-analytics/", "section": "foundry/available-connectors", "title": "YouTube Analytics", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zendesk/", "section": "foundry/available-connectors", "title": "Zendesk", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-books/", "section": "foundry/available-connectors", "title": "Zoho Books", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-creator/", "section": "foundry/available-connectors", "title": "Zoho Creator", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-crm/", "section": "foundry/available-connectors", "title": "Zoho CRM", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-inventory/", "section": "foundry/available-connectors", "title": "Zoho Inventory", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-projects/", "section": "foundry/available-connectors", "title": "Zoho Projects", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/available-connectors/zuora/", "section": "foundry/available-connectors", "title": "Zuora", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/act!-crm/", "section": "foundry/available-connectors", "title": "Act! CRM", "path": "palantir/docs/foundry/available-connectors/act!-crm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/act-on/", "section": "foundry/available-connectors", "title": "Act-On", "path": "palantir/docs/foundry/available-connectors/act-on.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/activecampaign/", "section": "foundry/available-connectors", "title": "ActiveCampaign", "path": "palantir/docs/foundry/available-connectors/activecampaign.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/acumatica/", "section": "foundry/available-connectors", "title": "Acumatica", "path": "palantir/docs/foundry/available-connectors/acumatica.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/adobe-analytics/", "section": "foundry/available-connectors", "title": "Adobe Analytics", "path": "palantir/docs/foundry/available-connectors/adobe-analytics.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/adobe-commerce/", "section": "foundry/available-connectors", "title": "Adobe Commerce", "path": "palantir/docs/foundry/available-connectors/adobe-commerce.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/adp/", "section": "foundry/available-connectors", "title": "ADP", "path": "palantir/docs/foundry/available-connectors/adp.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/airtable/", "section": "foundry/available-connectors", "title": "Airtable", "path": "palantir/docs/foundry/available-connectors/airtable.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/alloydb/", "section": "foundry/available-connectors", "title": "AlloyDB", "path": "palantir/docs/foundry/available-connectors/alloydb.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-dynamodb/", "section": "foundry/available-connectors", "title": "Amazon DynamoDB", "path": "palantir/docs/foundry/available-connectors/amazon-dynamodb.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-kinesis/", "section": "foundry/available-connectors", "title": "Amazon Kinesis", "path": "palantir/docs/foundry/available-connectors/amazon-kinesis.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-marketplace/", "section": "foundry/available-connectors", "title": "Amazon Marketplace", "path": "palantir/docs/foundry/available-connectors/amazon-marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/amazon-s3/", "section": "foundry/available-connectors", "title": "Amazon S3", "path": "palantir/docs/foundry/available-connectors/amazon-s3.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-couchdb/", "section": "foundry/available-connectors", "title": "Apache CouchDB", "path": "palantir/docs/foundry/available-connectors/apache-couchdb.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-hbase/", "section": "foundry/available-connectors", "title": "Apache HBase", "path": "palantir/docs/foundry/available-connectors/apache-hbase.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-hive/", "section": "foundry/available-connectors", "title": "Apache Hive", "path": "palantir/docs/foundry/available-connectors/apache-hive.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/apache-phoenix/", "section": "foundry/available-connectors", "title": "Apache Phoenix", "path": "palantir/docs/foundry/available-connectors/apache-phoenix.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/asana/", "section": "foundry/available-connectors", "title": "Asana", "path": "palantir/docs/foundry/available-connectors/asana.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/authorize-net/", "section": "foundry/available-connectors", "title": "Authorize.Net", "path": "palantir/docs/foundry/available-connectors/authorize-net.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/avalara/", "section": "foundry/available-connectors", "title": "Avalara", "path": "palantir/docs/foundry/available-connectors/avalara.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/aws-redshift/", "section": "foundry/available-connectors", "title": "AWS Redshift", "path": "palantir/docs/foundry/available-connectors/aws-redshift.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-active-directory/", "section": "foundry/available-connectors", "title": "Azure Active Directory", "path": "palantir/docs/foundry/available-connectors/azure-active-directory.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-cosmos-db/", "section": "foundry/available-connectors", "title": "Azure Cosmos DB", "path": "palantir/docs/foundry/available-connectors/azure-cosmos-db.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-data-catalog/", "section": "foundry/available-connectors", "title": "Azure Data Catalog", "path": "palantir/docs/foundry/available-connectors/azure-data-catalog.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-devops/", "section": "foundry/available-connectors", "title": "Azure DevOps", "path": "palantir/docs/foundry/available-connectors/azure-devops.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-synapse/", "section": "foundry/available-connectors", "title": "Azure Synapse", "path": "palantir/docs/foundry/available-connectors/azure-synapse.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/azure-table-storage/", "section": "foundry/available-connectors", "title": "Azure Table Storage", "path": "palantir/docs/foundry/available-connectors/azure-table-storage.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/basecamp/", "section": "foundry/available-connectors", "title": "Basecamp", "path": "palantir/docs/foundry/available-connectors/basecamp.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/bigcommerce/", "section": "foundry/available-connectors", "title": "BigCommerce", "path": "palantir/docs/foundry/available-connectors/bigcommerce.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/bigquery/", "section": "foundry/available-connectors", "title": "BigQuery", "path": "palantir/docs/foundry/available-connectors/bigquery.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt/", "section": "foundry/available-connectors", "title": "Blackbaud Raisers Edge NXT", "path": "palantir/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/bugzilla/", "section": "foundry/available-connectors", "title": "Bugzilla", "path": "palantir/docs/foundry/available-connectors/bugzilla.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/bullhorn-crm/", "section": "foundry/available-connectors", "title": "Bullhorn CRM", "path": "palantir/docs/foundry/available-connectors/bullhorn-crm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/cassandra/", "section": "foundry/available-connectors", "title": "Cassandra", "path": "palantir/docs/foundry/available-connectors/cassandra.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/certinia/", "section": "foundry/available-connectors", "title": "Certinia", "path": "palantir/docs/foundry/available-connectors/certinia.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/cloudant/", "section": "foundry/available-connectors", "title": "Cloudant", "path": "palantir/docs/foundry/available-connectors/cloudant.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/cockroachdb/", "section": "foundry/available-connectors", "title": "CockroachDB", "path": "palantir/docs/foundry/available-connectors/cockroachdb.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/confluence/", "section": "foundry/available-connectors", "title": "Confluence", "path": "palantir/docs/foundry/available-connectors/confluence.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/couchbase/", "section": "foundry/available-connectors", "title": "Couchbase", "path": "palantir/docs/foundry/available-connectors/couchbase.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/custom-jdbc-sources/", "section": "foundry/available-connectors", "title": "JDBC (custom)", "path": "palantir/docs/foundry/available-connectors/custom-jdbc-sources.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/databricks/", "section": "foundry/available-connectors", "title": "Databricks", "path": "palantir/docs/foundry/available-connectors/databricks.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/db2/", "section": "foundry/available-connectors", "title": "Db2", "path": "palantir/docs/foundry/available-connectors/db2.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/directory/", "section": "foundry/available-connectors", "title": "Directory", "path": "palantir/docs/foundry/available-connectors/directory.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/docusign/", "section": "foundry/available-connectors", "title": "DocuSign", "path": "palantir/docs/foundry/available-connectors/docusign.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/domino/", "section": "foundry/available-connectors", "title": "Domino", "path": "palantir/docs/foundry/available-connectors/domino.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/ebay-analytics/", "section": "foundry/available-connectors", "title": "eBay Analytics", "path": "palantir/docs/foundry/available-connectors/ebay-analytics.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/ebay/", "section": "foundry/available-connectors", "title": "eBay", "path": "palantir/docs/foundry/available-connectors/ebay.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/enterprisedb/", "section": "foundry/available-connectors", "title": "EnterpriseDB", "path": "palantir/docs/foundry/available-connectors/enterprisedb.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/epicor-kinetic/", "section": "foundry/available-connectors", "title": "Epicor Kinetic", "path": "palantir/docs/foundry/available-connectors/epicor-kinetic.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/exact-online/", "section": "foundry/available-connectors", "title": "Exact Online", "path": "palantir/docs/foundry/available-connectors/exact-online.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/facebook-ads/", "section": "foundry/available-connectors", "title": "Facebook Ads", "path": "palantir/docs/foundry/available-connectors/facebook-ads.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/facebook/", "section": "foundry/available-connectors", "title": "Facebook", "path": "palantir/docs/foundry/available-connectors/facebook.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/filesystem/", "section": "foundry/available-connectors", "title": "Agent-level filesystem", "path": "palantir/docs/foundry/available-connectors/filesystem.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/foundry/", "section": "foundry/available-connectors", "title": "Foundry", "path": "palantir/docs/foundry/available-connectors/foundry.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/freshbooks/", "section": "foundry/available-connectors", "title": "FreshBooks", "path": "palantir/docs/foundry/available-connectors/freshbooks.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/freshdesk/", "section": "foundry/available-connectors", "title": "Freshdesk", "path": "palantir/docs/foundry/available-connectors/freshdesk.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/ftps/", "section": "foundry/available-connectors", "title": "FTP/FTPS", "path": "palantir/docs/foundry/available-connectors/ftps.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/generic/", "section": "foundry/available-connectors", "title": "Generic connector", "path": "palantir/docs/foundry/available-connectors/generic.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/github/", "section": "foundry/available-connectors", "title": "GitHub", "path": "palantir/docs/foundry/available-connectors/github.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/gmail/", "section": "foundry/available-connectors", "title": "Gmail", "path": "palantir/docs/foundry/available-connectors/gmail.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-campaign-manager/", "section": "foundry/available-connectors", "title": "Google Campaign Manager", "path": "palantir/docs/foundry/available-connectors/google-campaign-manager.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-cloud-storage/", "section": "foundry/available-connectors", "title": "Google Cloud Storage", "path": "palantir/docs/foundry/available-connectors/google-cloud-storage.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-contacts/", "section": "foundry/available-connectors", "title": "Google Contacts", "path": "palantir/docs/foundry/available-connectors/google-contacts.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-data-catalog/", "section": "foundry/available-connectors", "title": "Google Data Catalog", "path": "palantir/docs/foundry/available-connectors/google-data-catalog.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-directory/", "section": "foundry/available-connectors", "title": "Google Directory", "path": "palantir/docs/foundry/available-connectors/google-directory.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-drive/", "section": "foundry/available-connectors", "title": "Google Drive", "path": "palantir/docs/foundry/available-connectors/google-drive.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-search/", "section": "foundry/available-connectors", "title": "Google Search", "path": "palantir/docs/foundry/available-connectors/google-search.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-sheets/", "section": "foundry/available-connectors", "title": "Google Sheets", "path": "palantir/docs/foundry/available-connectors/google-sheets.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/google-spanner/", "section": "foundry/available-connectors", "title": "Google Spanner", "path": "palantir/docs/foundry/available-connectors/google-spanner.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/graphql/", "section": "foundry/available-connectors", "title": "GraphQL", "path": "palantir/docs/foundry/available-connectors/graphql.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/greenplum/", "section": "foundry/available-connectors", "title": "Greenplum", "path": "palantir/docs/foundry/available-connectors/greenplum.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/hdfs/", "section": "foundry/available-connectors", "title": "HDFS", "path": "palantir/docs/foundry/available-connectors/hdfs.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/highrise/", "section": "foundry/available-connectors", "title": "Highrise", "path": "palantir/docs/foundry/available-connectors/highrise.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/hubspot/", "section": "foundry/available-connectors", "title": "HubSpot", "path": "palantir/docs/foundry/available-connectors/hubspot.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-data-engine/", "section": "foundry/available-connectors", "title": "IBM Cloud Data Engine", "path": "palantir/docs/foundry/available-connectors/ibm-cloud-data-engine.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-object-storage/", "section": "foundry/available-connectors", "title": "IBM Cloud Object Storage", "path": "palantir/docs/foundry/available-connectors/ibm-cloud-object-storage.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/instagram/", "section": "foundry/available-connectors", "title": "Instagram", "path": "palantir/docs/foundry/available-connectors/instagram.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/jira-service-management/", "section": "foundry/available-connectors", "title": "Jira Service Management", "path": "palantir/docs/foundry/available-connectors/jira-service-management.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/kafka/", "section": "foundry/available-connectors", "title": "Kafka", "path": "palantir/docs/foundry/available-connectors/kafka.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/kintone/", "section": "foundry/available-connectors", "title": "Kintone", "path": "palantir/docs/foundry/available-connectors/kintone.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog/", "section": "foundry/available-connectors", "title": "Lakehouse Iceberg REST catalog", "path": "palantir/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/ldap/", "section": "foundry/available-connectors", "title": "LDAP", "path": "palantir/docs/foundry/available-connectors/ldap.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/linkedin-marketing-solutions/", "section": "foundry/available-connectors", "title": "LinkedIn Marketing Solutions", "path": "palantir/docs/foundry/available-connectors/linkedin-marketing-solutions.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/linkedin/", "section": "foundry/available-connectors", "title": "LinkedIn", "path": "palantir/docs/foundry/available-connectors/linkedin.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/magritte-rest-v2/", "section": "foundry/available-connectors", "title": "REST API plugin (legacy)", "path": "palantir/docs/foundry/available-connectors/magritte-rest-v2.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/mailchimp/", "section": "foundry/available-connectors", "title": "Mailchimp", "path": "palantir/docs/foundry/available-connectors/mailchimp.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/marketo/", "section": "foundry/available-connectors", "title": "Marketo", "path": "palantir/docs/foundry/available-connectors/marketo.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/marklogic/", "section": "foundry/available-connectors", "title": "MarkLogic", "path": "palantir/docs/foundry/available-connectors/marklogic.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-access/", "section": "foundry/available-connectors", "title": "Microsoft Access", "path": "palantir/docs/foundry/available-connectors/microsoft-access.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-ads/", "section": "foundry/available-connectors", "title": "Microsoft Ads", "path": "palantir/docs/foundry/available-connectors/microsoft-ads.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-bing/", "section": "foundry/available-connectors", "title": "Microsoft Bing", "path": "palantir/docs/foundry/available-connectors/microsoft-bing.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dataverse/", "section": "foundry/available-connectors", "title": "Microsoft Dataverse", "path": "palantir/docs/foundry/available-connectors/microsoft-dataverse.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365-business-central/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics 365 Business Central", "path": "palantir/docs/foundry/available-connectors/microsoft-dynamics-365-business-central.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics 365", "path": "palantir/docs/foundry/available-connectors/microsoft-dynamics-365.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-crm/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics CRM", "path": "palantir/docs/foundry/available-connectors/microsoft-dynamics-crm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-gp/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics GP", "path": "palantir/docs/foundry/available-connectors/microsoft-dynamics-gp.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-nav/", "section": "foundry/available-connectors", "title": "Microsoft Dynamics NAV", "path": "palantir/docs/foundry/available-connectors/microsoft-dynamics-nav.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel-online/", "section": "foundry/available-connectors", "title": "Microsoft Excel Online", "path": "palantir/docs/foundry/available-connectors/microsoft-excel-online.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel/", "section": "foundry/available-connectors", "title": "Microsoft Excel", "path": "palantir/docs/foundry/available-connectors/microsoft-excel.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-exchange/", "section": "foundry/available-connectors", "title": "Microsoft Exchange", "path": "palantir/docs/foundry/available-connectors/microsoft-exchange.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-office-365/", "section": "foundry/available-connectors", "title": "Microsoft Office 365", "path": "palantir/docs/foundry/available-connectors/microsoft-office-365.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-onedrive/", "section": "foundry/available-connectors", "title": "Microsoft OneDrive", "path": "palantir/docs/foundry/available-connectors/microsoft-onedrive.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-onenote/", "section": "foundry/available-connectors", "title": "Microsoft OneNote", "path": "palantir/docs/foundry/available-connectors/microsoft-onenote.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-planner/", "section": "foundry/available-connectors", "title": "Microsoft Planner", "path": "palantir/docs/foundry/available-connectors/microsoft-planner.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-power-bi-xmla/", "section": "foundry/available-connectors", "title": "Microsoft Power BI® XMLA", "path": "palantir/docs/foundry/available-connectors/microsoft-power-bi-xmla.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-project/", "section": "foundry/available-connectors", "title": "Microsoft Project", "path": "palantir/docs/foundry/available-connectors/microsoft-project.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint-excel/", "section": "foundry/available-connectors", "title": "Microsoft SharePoint Excel", "path": "palantir/docs/foundry/available-connectors/microsoft-sharepoint-excel.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint/", "section": "foundry/available-connectors", "title": "Microsoft SharePoint", "path": "palantir/docs/foundry/available-connectors/microsoft-sharepoint.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server-analysis-services/", "section": "foundry/available-connectors", "title": "Microsoft SQL Server Analysis Services", "path": "palantir/docs/foundry/available-connectors/microsoft-sql-server-analysis-services.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server/", "section": "foundry/available-connectors", "title": "Microsoft SQL Server", "path": "palantir/docs/foundry/available-connectors/microsoft-sql-server.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/microsoft-teams/", "section": "foundry/available-connectors", "title": "Microsoft Teams", "path": "palantir/docs/foundry/available-connectors/microsoft-teams.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/monday/", "section": "foundry/available-connectors", "title": "Monday", "path": "palantir/docs/foundry/available-connectors/monday.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/myob/", "section": "foundry/available-connectors", "title": "MYOB", "path": "palantir/docs/foundry/available-connectors/myob.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-overview/", "section": "foundry/available-connectors", "title": "Overview", "path": "palantir/docs/foundry/available-connectors/netsuite-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteanalytics/", "section": "foundry/available-connectors", "title": "NetSuite SuiteAnalytics", "path": "palantir/docs/foundry/available-connectors/netsuite-suiteanalytics.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteql-jdbc/", "section": "foundry/available-connectors", "title": "NetSuite SuiteQL (JDBC)", "path": "palantir/docs/foundry/available-connectors/netsuite-suiteql-jdbc.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/netsuite-suitetalk-jdbc/", "section": "foundry/available-connectors", "title": "NetSuite SuiteTalk (JDBC)", "path": "palantir/docs/foundry/available-connectors/netsuite-suitetalk-jdbc.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/nfs/", "section": "foundry/available-connectors", "title": "NFS", "path": "palantir/docs/foundry/available-connectors/nfs.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/nosql-stores/", "section": "foundry/available-connectors", "title": "NoSQL stores", "path": "palantir/docs/foundry/available-connectors/nosql-stores.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/odata/", "section": "foundry/available-connectors", "title": "OData", "path": "palantir/docs/foundry/available-connectors/odata.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/odoo/", "section": "foundry/available-connectors", "title": "Odoo", "path": "palantir/docs/foundry/available-connectors/odoo.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/onelake-and-azure-blob-filesystem/", "section": "foundry/available-connectors", "title": "OneLake and Azure Blob Filesystem (ABFS)", "path": "palantir/docs/foundry/available-connectors/onelake-and-azure-blob-filesystem.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-eloqua/", "section": "foundry/available-connectors", "title": "Oracle Eloqua", "path": "palantir/docs/foundry/available-connectors/oracle-eloqua.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-financials/", "section": "foundry/available-connectors", "title": "Oracle Fusion Cloud Financials", "path": "palantir/docs/foundry/available-connectors/oracle-fusion-cloud-financials.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-hcm/", "section": "foundry/available-connectors", "title": "Oracle Fusion Cloud HCM", "path": "palantir/docs/foundry/available-connectors/oracle-fusion-cloud-hcm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-scm/", "section": "foundry/available-connectors", "title": "Oracle Fusion Cloud SCM", "path": "palantir/docs/foundry/available-connectors/oracle-fusion-cloud-scm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-sales/", "section": "foundry/available-connectors", "title": "Oracle Sales", "path": "palantir/docs/foundry/available-connectors/oracle-sales.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle-service-cloud/", "section": "foundry/available-connectors", "title": "Oracle Service Cloud", "path": "palantir/docs/foundry/available-connectors/oracle-service-cloud.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/oracle/", "section": "foundry/available-connectors", "title": "Oracle Database", "path": "palantir/docs/foundry/available-connectors/oracle.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/other-source-types/", "section": "foundry/available-connectors", "title": "Other source types", "path": "palantir/docs/foundry/available-connectors/other-source-types.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/outreach/", "section": "foundry/available-connectors", "title": "Outreach", "path": "palantir/docs/foundry/available-connectors/outreach.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/paylocity/", "section": "foundry/available-connectors", "title": "Paylocity", "path": "palantir/docs/foundry/available-connectors/paylocity.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/paypal/", "section": "foundry/available-connectors", "title": "PayPal", "path": "palantir/docs/foundry/available-connectors/paypal.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/pi/", "section": "foundry/available-connectors", "title": "PI System", "path": "palantir/docs/foundry/available-connectors/pi.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/pinterest/", "section": "foundry/available-connectors", "title": "Pinterest", "path": "palantir/docs/foundry/available-connectors/pinterest.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/pipedrive/", "section": "foundry/available-connectors", "title": "Pipedrive", "path": "palantir/docs/foundry/available-connectors/pipedrive.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/postgresql/", "section": "foundry/available-connectors", "title": "PostgreSQL", "path": "palantir/docs/foundry/available-connectors/postgresql.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/presto/", "section": "foundry/available-connectors", "title": "Presto", "path": "palantir/docs/foundry/available-connectors/presto.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/pubsub/", "section": "foundry/available-connectors", "title": "Google Pub/Sub", "path": "palantir/docs/foundry/available-connectors/pubsub.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbase/", "section": "foundry/available-connectors", "title": "Quickbase", "path": "palantir/docs/foundry/available-connectors/quickbase.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbooks-desktop/", "section": "foundry/available-connectors", "title": "QuickBooks Desktop", "path": "palantir/docs/foundry/available-connectors/quickbooks-desktop.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbooks-online/", "section": "foundry/available-connectors", "title": "QuickBooks Online", "path": "palantir/docs/foundry/available-connectors/quickbooks-online.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/quickbooks-pos/", "section": "foundry/available-connectors", "title": "QuickBooks POS", "path": "palantir/docs/foundry/available-connectors/quickbooks-pos.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/raisers-edge-nxt/", "section": "foundry/available-connectors", "title": "Raisers Edge NXT", "path": "palantir/docs/foundry/available-connectors/raisers-edge-nxt.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/reckon-accounts-hosted/", "section": "foundry/available-connectors", "title": "Reckon Accounts Hosted", "path": "palantir/docs/foundry/available-connectors/reckon-accounts-hosted.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/reckon/", "section": "foundry/available-connectors", "title": "Reckon", "path": "palantir/docs/foundry/available-connectors/reckon.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/redis/", "section": "foundry/available-connectors", "title": "Redis", "path": "palantir/docs/foundry/available-connectors/redis.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/rest-apis/", "section": "foundry/available-connectors", "title": "REST APIs", "path": "palantir/docs/foundry/available-connectors/rest-apis.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/rss/", "section": "foundry/available-connectors", "title": "RSS", "path": "palantir/docs/foundry/available-connectors/rss.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-200/", "section": "foundry/available-connectors", "title": "Sage 200", "path": "palantir/docs/foundry/available-connectors/sage-200.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-300/", "section": "foundry/available-connectors", "title": "Sage 300", "path": "palantir/docs/foundry/available-connectors/sage-300.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-50-uk/", "section": "foundry/available-connectors", "title": "Sage 50 UK", "path": "palantir/docs/foundry/available-connectors/sage-50-uk.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sage-business-cloud-accounting/", "section": "foundry/available-connectors", "title": "Sage Business Cloud Accounting", "path": "palantir/docs/foundry/available-connectors/sage-business-cloud-accounting.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud-account-engagement/", "section": "foundry/available-connectors", "title": "Salesforce Marketing Cloud Account Engagement", "path": "palantir/docs/foundry/available-connectors/salesforce-marketing-cloud-account-engagement.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud/", "section": "foundry/available-connectors", "title": "Salesforce Marketing Cloud", "path": "palantir/docs/foundry/available-connectors/salesforce-marketing-cloud.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce-v2/", "section": "foundry/available-connectors", "title": "Salesforce V2", "path": "palantir/docs/foundry/available-connectors/salesforce-v2.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesforce/", "section": "foundry/available-connectors", "title": "Salesforce", "path": "palantir/docs/foundry/available-connectors/salesforce.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/salesloft/", "section": "foundry/available-connectors", "title": "Salesloft", "path": "palantir/docs/foundry/available-connectors/salesloft.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-ariba-procurement/", "section": "foundry/available-connectors", "title": "SAP Ariba Procurement", "path": "palantir/docs/foundry/available-connectors/sap-ariba-procurement.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-business-one/", "section": "foundry/available-connectors", "title": "SAP Business One", "path": "palantir/docs/foundry/available-connectors/sap-business-one.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-businessobjects-bi/", "section": "foundry/available-connectors", "title": "SAP BusinessObjects BI", "path": "palantir/docs/foundry/available-connectors/sap-businessobjects-bi.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-bydesign/", "section": "foundry/available-connectors", "title": "SAP ByDesign", "path": "palantir/docs/foundry/available-connectors/sap-bydesign.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-cloud-for-customer/", "section": "foundry/available-connectors", "title": "SAP Cloud for Customer", "path": "palantir/docs/foundry/available-connectors/sap-cloud-for-customer.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-concur/", "section": "foundry/available-connectors", "title": "SAP Concur", "path": "palantir/docs/foundry/available-connectors/sap-concur.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-custom-source/", "section": "foundry/available-connectors", "title": "SAP (Custom source)", "path": "palantir/docs/foundry/available-connectors/sap-custom-source.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-erp/", "section": "foundry/available-connectors", "title": "SAP ERP", "path": "palantir/docs/foundry/available-connectors/sap-erp.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-fieldglass/", "section": "foundry/available-connectors", "title": "SAP Fieldglass", "path": "palantir/docs/foundry/available-connectors/sap-fieldglass.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-hana-xsa/", "section": "foundry/available-connectors", "title": "SAP HANA XSA", "path": "palantir/docs/foundry/available-connectors/sap-hana-xsa.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-slt/", "section": "foundry/available-connectors", "title": "SAP SLT", "path": "palantir/docs/foundry/available-connectors/sap-slt.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sap-successfactors/", "section": "foundry/available-connectors", "title": "SAP SuccessFactors", "path": "palantir/docs/foundry/available-connectors/sap-successfactors.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sas-data-sets/", "section": "foundry/available-connectors", "title": "SAS Data Sets", "path": "palantir/docs/foundry/available-connectors/sas-data-sets.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sas-xpt/", "section": "foundry/available-connectors", "title": "SAS Xpt", "path": "palantir/docs/foundry/available-connectors/sas-xpt.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sendgrid/", "section": "foundry/available-connectors", "title": "SendGrid", "path": "palantir/docs/foundry/available-connectors/sendgrid.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sftp/", "section": "foundry/available-connectors", "title": "SFTP", "path": "palantir/docs/foundry/available-connectors/sftp.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sharepoint-online/", "section": "foundry/available-connectors", "title": "SharePoint Online", "path": "palantir/docs/foundry/available-connectors/sharepoint-online.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/shipstation/", "section": "foundry/available-connectors", "title": "ShipStation", "path": "palantir/docs/foundry/available-connectors/shipstation.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/shopify/", "section": "foundry/available-connectors", "title": "Shopify", "path": "palantir/docs/foundry/available-connectors/shopify.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/singlestore/", "section": "foundry/available-connectors", "title": "SingleStore", "path": "palantir/docs/foundry/available-connectors/singlestore.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/slack/", "section": "foundry/available-connectors", "title": "Slack", "path": "palantir/docs/foundry/available-connectors/slack.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/smartsheet/", "section": "foundry/available-connectors", "title": "Smartsheet", "path": "palantir/docs/foundry/available-connectors/smartsheet.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/smb/", "section": "foundry/available-connectors", "title": "SMB", "path": "palantir/docs/foundry/available-connectors/smb.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/snapchat-ads/", "section": "foundry/available-connectors", "title": "Snapchat Ads", "path": "palantir/docs/foundry/available-connectors/snapchat-ads.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/snowflake/", "section": "foundry/available-connectors", "title": "Snowflake", "path": "palantir/docs/foundry/available-connectors/snowflake.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/spark-sql/", "section": "foundry/available-connectors", "title": "Spark SQL", "path": "palantir/docs/foundry/available-connectors/spark-sql.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/splunk/", "section": "foundry/available-connectors", "title": "Splunk", "path": "palantir/docs/foundry/available-connectors/splunk.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/square/", "section": "foundry/available-connectors", "title": "Square", "path": "palantir/docs/foundry/available-connectors/square.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/streak/", "section": "foundry/available-connectors", "title": "Streak", "path": "palantir/docs/foundry/available-connectors/streak.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/stripe/", "section": "foundry/available-connectors", "title": "Stripe", "path": "palantir/docs/foundry/available-connectors/stripe.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sugarcrm/", "section": "foundry/available-connectors", "title": "SugarCRM", "path": "palantir/docs/foundry/available-connectors/sugarcrm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/suitecrm/", "section": "foundry/available-connectors", "title": "SuiteCRM", "path": "palantir/docs/foundry/available-connectors/suitecrm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/surveymonkey/", "section": "foundry/available-connectors", "title": "SurveyMonkey", "path": "palantir/docs/foundry/available-connectors/surveymonkey.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/sybaseiq/", "section": "foundry/available-connectors", "title": "SybaseIQ", "path": "palantir/docs/foundry/available-connectors/sybaseiq.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/tableau-crm-analytics/", "section": "foundry/available-connectors", "title": "Tableau CRM Analytics", "path": "palantir/docs/foundry/available-connectors/tableau-crm-analytics.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/tally/", "section": "foundry/available-connectors", "title": "Tally", "path": "palantir/docs/foundry/available-connectors/tally.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/taxjar/", "section": "foundry/available-connectors", "title": "TaxJar", "path": "palantir/docs/foundry/available-connectors/taxjar.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/trello/", "section": "foundry/available-connectors", "title": "Trello", "path": "palantir/docs/foundry/available-connectors/trello.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/tsheets/", "section": "foundry/available-connectors", "title": "TSheets", "path": "palantir/docs/foundry/available-connectors/tsheets.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/twilio/", "section": "foundry/available-connectors", "title": "Twilio", "path": "palantir/docs/foundry/available-connectors/twilio.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/twitter-ads/", "section": "foundry/available-connectors", "title": "Twitter Ads", "path": "palantir/docs/foundry/available-connectors/twitter-ads.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/veeva-vault/", "section": "foundry/available-connectors", "title": "Veeva Vault", "path": "palantir/docs/foundry/available-connectors/veeva-vault.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/wave-financial/", "section": "foundry/available-connectors", "title": "Wave Financial", "path": "palantir/docs/foundry/available-connectors/wave-financial.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/wfs/", "section": "foundry/available-connectors", "title": "Web Feature Service (WFS)", "path": "palantir/docs/foundry/available-connectors/wfs.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/woocommerce/", "section": "foundry/available-connectors", "title": "WooCommerce", "path": "palantir/docs/foundry/available-connectors/woocommerce.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/wordpress/", "section": "foundry/available-connectors", "title": "WordPress", "path": "palantir/docs/foundry/available-connectors/wordpress.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/xbase/", "section": "foundry/available-connectors", "title": "xBase", "path": "palantir/docs/foundry/available-connectors/xbase.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/xero-workflowmax/", "section": "foundry/available-connectors", "title": "Xero WorkflowMax", "path": "palantir/docs/foundry/available-connectors/xero-workflowmax.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/xero/", "section": "foundry/available-connectors", "title": "Xero", "path": "palantir/docs/foundry/available-connectors/xero.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/youtube-analytics/", "section": "foundry/available-connectors", "title": "YouTube Analytics", "path": "palantir/docs/foundry/available-connectors/youtube-analytics.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zendesk/", "section": "foundry/available-connectors", "title": "Zendesk", "path": "palantir/docs/foundry/available-connectors/zendesk.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-books/", "section": "foundry/available-connectors", "title": "Zoho Books", "path": "palantir/docs/foundry/available-connectors/zoho-books.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-creator/", "section": "foundry/available-connectors", "title": "Zoho Creator", "path": "palantir/docs/foundry/available-connectors/zoho-creator.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-crm/", "section": "foundry/available-connectors", "title": "Zoho CRM", "path": "palantir/docs/foundry/available-connectors/zoho-crm.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-inventory/", "section": "foundry/available-connectors", "title": "Zoho Inventory", "path": "palantir/docs/foundry/available-connectors/zoho-inventory.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zoho-projects/", "section": "foundry/available-connectors", "title": "Zoho Projects", "path": "palantir/docs/foundry/available-connectors/zoho-projects.md"}
+{"url": "https://www.palantir.com/docs/foundry/available-connectors/zuora/", "section": "foundry/available-connectors", "title": "Zuora", "path": "palantir/docs/foundry/available-connectors/zuora.md"}
 {"url": "https://www.palantir.com/docs/foundry/boardroom/configure-a-boardroom/", "section": "foundry/boardroom", "title": "Configure a boardroom", "path": "palantir/docs/foundry/boardroom/configure-a-boardroom.md"}
 {"url": "https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom/", "section": "foundry/boardroom", "title": "Create a boardroom", "path": "palantir/docs/foundry/boardroom/create-a-boardroom.md"}
 {"url": "https://www.palantir.com/docs/foundry/boardroom/modes/", "section": "foundry/boardroom", "title": "Boardroom modes", "path": "palantir/docs/foundry/boardroom/modes.md"}
