@@ -1,0 +1,69 @@
+---
+title: "Documentation | Pipeline Builder Expressions > Least"
+source_url: "https://www.palantir.com/docs/foundry/pb-functions-expression/leastV1/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+---
+# Least
+
+> Supported in: Batch, Faster, Streaming
+
+Computes the least value amongst all input columns, skipping null values.
+
+**Expression categories:** Boolean, Numeric
+
+## Declared arguments
+
+* **Expressions:** *no description*<br>*List\<Expression\<T>>*
+
+**Type variable bounds:** *T accepts ComparableType*
+
+**Output type:** *T*
+
+## Examples
+
+### Example 1: Base case
+
+**Argument values:**
+
+* **Expressions:** \[`a`, `b`, `c`]
+
+| a | b | c | **Output** |
+| ----- | ----- | ----- | ----- |
+| 1 | 2 | 3 | 1 |
+| 1 | 3 | 2 | 1 |
+| 3 | 2 | 1 | 1 |
+
+***
+
+### Example 2: Null case
+
+**Description:** Returns null if values of all inputs are null.
+
+**Argument values:**
+
+* **Expressions:** \[`a`, `b`]
+
+| a | b | **Output** |
+| ----- | ----- | ----- |
+| *null* | *null* | *null* |
+
+***
+
+### Example 3: Null case
+
+**Description:** Any null values are ignored for comparison purposes.
+
+**Argument values:**
+
+* **Expressions:** \[`a`, `b`]
+
+| a | b | **Output** |
+| ----- | ----- | ----- |
+| *null* | -2147483648 | -2147483648 |
+| *null* | 0 | 0 |
+| *null* | 2147483647 | 2147483647 |
+
+***

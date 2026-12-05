@@ -1,0 +1,53 @@
+---
+title: "Documentation | Pipeline Builder Expressions > Title case"
+source_url: "https://www.palantir.com/docs/foundry/pb-functions-expression/titleCaseV1/"
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
+---
+# Title case
+
+> Supported in: Batch, Faster, Streaming
+
+Converts the first character of each word to be uppercase and the rest lowercase.
+
+**Expression categories:** String
+
+## Declared arguments
+
+* **Expression:** The string to convert to title case.<br>*Expression\<String>*
+
+**Output type:** *String*
+
+## Examples
+
+### Example 1: Base case
+
+**Argument values:**
+
+* **Expression:** hello world
+
+**Output:** Hello World
+
+***
+
+### Example 2: Null case
+
+**Argument values:**
+
+* **Expression:** *null*
+
+**Output:** *null*
+
+***
+
+### Example 3: Edge case
+
+**Argument values:**
+
+* **Expression:** hello-world
+
+**Output:** Hello-world
+
+***
