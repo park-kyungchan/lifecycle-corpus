@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 2 | 282 |
-| `docs/foundry` | 341 | 3261 |
+| `docs/foundry` | 418 | 3261 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 2 | 2 |
@@ -560,45 +560,45 @@ Hierarchical catalog of documentation pages and other official publications.
 | Connect pro-code agents to external systems | palantir/docs/foundry/agents/sources.md | https://www.palantir.com/docs/foundry/agents/sources/ |
 | Use cases for pro-code agents | palantir/docs/foundry/agents/use-cases.md | https://www.palantir.com/docs/foundry/agents/use-cases/ |
 
-#### foundry/ai-fde (2/8 copied)
+#### foundry/ai-fde (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Admin configuration | not copied | https://www.palantir.com/docs/foundry/ai-fde/admin-configuration/ |
-| AIP skills | not copied | https://www.palantir.com/docs/foundry/ai-fde/aip-skills/ |
-| Best practices | not copied | https://www.palantir.com/docs/foundry/ai-fde/best-practices/ |
-| Modes and capabilities | not copied | https://www.palantir.com/docs/foundry/ai-fde/modes-and-capabilities/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/ai-fde/navigation/ |
+| Admin configuration | palantir/docs/foundry/ai-fde/admin-configuration.md | https://www.palantir.com/docs/foundry/ai-fde/admin-configuration/ |
+| AIP skills | palantir/docs/foundry/ai-fde/aip-skills.md | https://www.palantir.com/docs/foundry/ai-fde/aip-skills/ |
+| Best practices | palantir/docs/foundry/ai-fde/best-practices.md | https://www.palantir.com/docs/foundry/ai-fde/best-practices/ |
+| Modes and capabilities | palantir/docs/foundry/ai-fde/modes-and-capabilities.md | https://www.palantir.com/docs/foundry/ai-fde/modes-and-capabilities/ |
+| Navigation | palantir/docs/foundry/ai-fde/navigation.md | https://www.palantir.com/docs/foundry/ai-fde/navigation/ |
 | Overview | palantir/docs/foundry/ai-fde/overview.md | https://www.palantir.com/docs/foundry/ai-fde/overview/ |
-| Pre-fill sessions with URL parameters | not copied | https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/ |
+| Pre-fill sessions with URL parameters | palantir/docs/foundry/ai-fde/prefill-sessions.md | https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/ |
 | Security and governance | palantir/docs/foundry/ai-fde/security-and-governance.md | https://www.palantir.com/docs/foundry/ai-fde/security-and-governance/ |
 
-#### foundry/aip (3/22 copied)
+#### foundry/aip (22/22 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | Overview | palantir/docs/foundry/aip/agent-stack.md | https://www.palantir.com/docs/foundry/aip/agent-stack/ |
-| Compute usage with AIP | not copied | https://www.palantir.com/docs/foundry/aip/aip-compute-usage/ |
+| Compute usage with AIP | palantir/docs/foundry/aip/aip-compute-usage.md | https://www.palantir.com/docs/foundry/aip/aip-compute-usage/ |
 | AIP features | palantir/docs/foundry/aip/aip-features.md | https://www.palantir.com/docs/foundry/aip/aip-features/ |
-| Ontology and AIP observability | not copied | https://www.palantir.com/docs/foundry/aip/aip-observability/ |
-| AIP security and privacy | not copied | https://www.palantir.com/docs/foundry/aip/aip-security/ |
-| Best practices for LLM prompt engineering | not copied | https://www.palantir.com/docs/foundry/aip/best-practices-prompt-engineering/ |
-| Bring your own model to AIP | not copied | https://www.palantir.com/docs/foundry/aip/bring-your-own-model/ |
-| Build a proxy or federation layer with AIP | not copied | https://www.palantir.com/docs/foundry/aip/build-a-proxy-or-federation-layer/ |
-|  | not copied | https://www.palantir.com/docs/foundry/aip/chat-completion-function-interface-quickstart/ |
-| Models backed by compute modules | not copied | https://www.palantir.com/docs/foundry/aip/compute-module-backed-models/ |
-| Control LLM data access with Markings | not copied | https://www.palantir.com/docs/foundry/aip/control-llm-data-access-with-markings/ |
-| Enable AIP features | not copied | https://www.palantir.com/docs/foundry/aip/enable-aip-features/ |
-| AI ethics and governance | not copied | https://www.palantir.com/docs/foundry/aip/ethics-governance/ |
-| Get started with AIP | not copied | https://www.palantir.com/docs/foundry/aip/getting-started-with-aip/ |
-| LLM capacity management | not copied | https://www.palantir.com/docs/foundry/aip/llm-capacity-management/ |
-| LLM enrollment rate limits | not copied | https://www.palantir.com/docs/foundry/aip/llm-enrollment-rate-limits/ |
-| LLM-provider compatible APIs | not copied | https://www.palantir.com/docs/foundry/aip/llm-provider-compatible-apis/ |
+| Ontology and AIP observability | palantir/docs/foundry/aip/aip-observability.md | https://www.palantir.com/docs/foundry/aip/aip-observability/ |
+| AIP security and privacy | palantir/docs/foundry/aip/aip-security.md | https://www.palantir.com/docs/foundry/aip/aip-security/ |
+| Best practices for LLM prompt engineering | palantir/docs/foundry/aip/best-practices-prompt-engineering.md | https://www.palantir.com/docs/foundry/aip/best-practices-prompt-engineering/ |
+| Bring your own model to AIP | palantir/docs/foundry/aip/bring-your-own-model.md | https://www.palantir.com/docs/foundry/aip/bring-your-own-model/ |
+| Build a proxy or federation layer with AIP | palantir/docs/foundry/aip/build-a-proxy-or-federation-layer.md | https://www.palantir.com/docs/foundry/aip/build-a-proxy-or-federation-layer/ |
+|  | palantir/docs/foundry/aip/chat-completion-function-interface-quickstart.md | https://www.palantir.com/docs/foundry/aip/chat-completion-function-interface-quickstart/ |
+| Models backed by compute modules | palantir/docs/foundry/aip/compute-module-backed-models.md | https://www.palantir.com/docs/foundry/aip/compute-module-backed-models/ |
+| Control LLM data access with Markings | palantir/docs/foundry/aip/control-llm-data-access-with-markings.md | https://www.palantir.com/docs/foundry/aip/control-llm-data-access-with-markings/ |
+| Enable AIP features | palantir/docs/foundry/aip/enable-aip-features.md | https://www.palantir.com/docs/foundry/aip/enable-aip-features/ |
+| AI ethics and governance | palantir/docs/foundry/aip/ethics-governance.md | https://www.palantir.com/docs/foundry/aip/ethics-governance/ |
+| Get started with AIP | palantir/docs/foundry/aip/getting-started-with-aip.md | https://www.palantir.com/docs/foundry/aip/getting-started-with-aip/ |
+| LLM capacity management | palantir/docs/foundry/aip/llm-capacity-management.md | https://www.palantir.com/docs/foundry/aip/llm-capacity-management/ |
+| LLM enrollment rate limits | palantir/docs/foundry/aip/llm-enrollment-rate-limits.md | https://www.palantir.com/docs/foundry/aip/llm-enrollment-rate-limits/ |
+| LLM-provider compatible APIs | palantir/docs/foundry/aip/llm-provider-compatible-apis.md | https://www.palantir.com/docs/foundry/aip/llm-provider-compatible-apis/ |
 | Overview | palantir/docs/foundry/aip/overview.md | https://www.palantir.com/docs/foundry/aip/overview/ |
-| Models backed by external sources (REST API) | not copied | https://www.palantir.com/docs/foundry/aip/rest-api-backed-models/ |
-| Self-host models with AIP | not copied | https://www.palantir.com/docs/foundry/aip/self-host-models/ |
-| Supported LLMs | not copied | https://www.palantir.com/docs/foundry/aip/supported-llms/ |
-|  | not copied | https://www.palantir.com/docs/foundry/aip/use-registered-llm/ |
+| Models backed by external sources (REST API) | palantir/docs/foundry/aip/rest-api-backed-models.md | https://www.palantir.com/docs/foundry/aip/rest-api-backed-models/ |
+| Self-host models with AIP | palantir/docs/foundry/aip/self-host-models.md | https://www.palantir.com/docs/foundry/aip/self-host-models/ |
+| Supported LLMs | palantir/docs/foundry/aip/supported-llms.md | https://www.palantir.com/docs/foundry/aip/supported-llms/ |
+|  | palantir/docs/foundry/aip/use-registered-llm.md | https://www.palantir.com/docs/foundry/aip/use-registered-llm/ |
 
 #### foundry/aip-analyst (0/8 copied)
 
@@ -634,18 +634,18 @@ Hierarchical catalog of documentation pages and other official publications.
 | --- | --- | --- |
 | Overview | palantir/docs/foundry/aip-evolve/overview.md | https://www.palantir.com/docs/foundry/aip-evolve/overview/ |
 
-#### foundry/aip-observability (1/8 copied)
+#### foundry/aip-observability (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Log permissions | not copied | https://www.palantir.com/docs/foundry/aip-observability/log-permissioning/ |
-| Log search | not copied | https://www.palantir.com/docs/foundry/aip-observability/log-search/ |
-| Metrics | not copied | https://www.palantir.com/docs/foundry/aip-observability/metrics/ |
+| Log permissions | palantir/docs/foundry/aip-observability/log-permissioning.md | https://www.palantir.com/docs/foundry/aip-observability/log-permissioning/ |
+| Log search | palantir/docs/foundry/aip-observability/log-search.md | https://www.palantir.com/docs/foundry/aip-observability/log-search/ |
+| Metrics | palantir/docs/foundry/aip-observability/metrics.md | https://www.palantir.com/docs/foundry/aip-observability/metrics/ |
 |  | palantir/docs/foundry/aip-observability/overview.md | https://www.palantir.com/docs/foundry/aip-observability/overview/ |
-| Performance monitoring and optimization | not copied | https://www.palantir.com/docs/foundry/aip-observability/performance-monitoring-and-optimization/ |
-| Execution history | not copied | https://www.palantir.com/docs/foundry/aip-observability/run-history/ |
-| Logging and debugging | not copied | https://www.palantir.com/docs/foundry/aip-observability/service-logs-and-debugging/ |
-| Tracing | not copied | https://www.palantir.com/docs/foundry/aip-observability/trace-view/ |
+| Performance monitoring and optimization | palantir/docs/foundry/aip-observability/performance-monitoring-and-optimization.md | https://www.palantir.com/docs/foundry/aip-observability/performance-monitoring-and-optimization/ |
+| Execution history | palantir/docs/foundry/aip-observability/run-history.md | https://www.palantir.com/docs/foundry/aip-observability/run-history/ |
+| Logging and debugging | palantir/docs/foundry/aip-observability/service-logs-and-debugging.md | https://www.palantir.com/docs/foundry/aip-observability/service-logs-and-debugging/ |
+| Tracing | palantir/docs/foundry/aip-observability/trace-view.md | https://www.palantir.com/docs/foundry/aip-observability/trace-view/ |
 
 #### foundry/analytics (0/8 copied)
 
@@ -689,7 +689,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-setup/ |
 | Troubleshooting issues | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/troubleshooting-odbc-jdbc/ |
 
-#### foundry/announcements (1/54 copied)
+#### foundry/announcements (24/54 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -722,30 +722,30 @@ Hierarchical catalog of documentation pages and other official publications.
 | October 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-10/ |
 | November 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-11/ |
 | December 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-12/ |
-| January 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-01/ |
-| February 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-02/ |
-| March 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-03/ |
-| April 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-04/ |
-| May 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-05/ |
-| June 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-06/ |
-| July 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-07/ |
-| August 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-08/ |
-| September 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-09/ |
-| October 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-10/ |
-| November 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-11/ |
-| December 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-12/ |
-| January 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-01/ |
-| February 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-02/ |
-| March 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-03/ |
-| April 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-04/ |
-| May 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-05/ |
-| June 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-06/ |
-| July 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-07/ |
-| August 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-08/ |
-| September 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-09/ |
-| October 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-10/ |
+| January 2025 | palantir/docs/foundry/announcements/2025-01.md | https://www.palantir.com/docs/foundry/announcements/2025-01/ |
+| February 2025 | palantir/docs/foundry/announcements/2025-02.md | https://www.palantir.com/docs/foundry/announcements/2025-02/ |
+| March 2025 | palantir/docs/foundry/announcements/2025-03.md | https://www.palantir.com/docs/foundry/announcements/2025-03/ |
+| April 2025 | palantir/docs/foundry/announcements/2025-04.md | https://www.palantir.com/docs/foundry/announcements/2025-04/ |
+| May 2025 | palantir/docs/foundry/announcements/2025-05.md | https://www.palantir.com/docs/foundry/announcements/2025-05/ |
+| June 2025 | palantir/docs/foundry/announcements/2025-06.md | https://www.palantir.com/docs/foundry/announcements/2025-06/ |
+| July 2025 | palantir/docs/foundry/announcements/2025-07.md | https://www.palantir.com/docs/foundry/announcements/2025-07/ |
+| August 2025 | palantir/docs/foundry/announcements/2025-08.md | https://www.palantir.com/docs/foundry/announcements/2025-08/ |
+| September 2025 | palantir/docs/foundry/announcements/2025-09.md | https://www.palantir.com/docs/foundry/announcements/2025-09/ |
+| October 2025 | palantir/docs/foundry/announcements/2025-10.md | https://www.palantir.com/docs/foundry/announcements/2025-10/ |
+| November 2025 | palantir/docs/foundry/announcements/2025-11.md | https://www.palantir.com/docs/foundry/announcements/2025-11/ |
+| December 2025 | palantir/docs/foundry/announcements/2025-12.md | https://www.palantir.com/docs/foundry/announcements/2025-12/ |
+| January 2026 | palantir/docs/foundry/announcements/2026-01.md | https://www.palantir.com/docs/foundry/announcements/2026-01/ |
+| February 2026 | palantir/docs/foundry/announcements/2026-02.md | https://www.palantir.com/docs/foundry/announcements/2026-02/ |
+| March 2026 | palantir/docs/foundry/announcements/2026-03.md | https://www.palantir.com/docs/foundry/announcements/2026-03/ |
+| April 2026 | palantir/docs/foundry/announcements/2026-04.md | https://www.palantir.com/docs/foundry/announcements/2026-04/ |
+| May 2026 | palantir/docs/foundry/announcements/2026-05.md | https://www.palantir.com/docs/foundry/announcements/2026-05/ |
+| June 2026 | palantir/docs/foundry/announcements/2026-06.md | https://www.palantir.com/docs/foundry/announcements/2026-06/ |
+| July 2026 | palantir/docs/foundry/announcements/2026-07.md | https://www.palantir.com/docs/foundry/announcements/2026-07/ |
+| August 2026 | palantir/docs/foundry/announcements/2026-08.md | https://www.palantir.com/docs/foundry/announcements/2026-08/ |
+| September 2026 | palantir/docs/foundry/announcements/2026-09.md | https://www.palantir.com/docs/foundry/announcements/2026-09/ |
+| October 2026 | palantir/docs/foundry/announcements/2026-10.md | https://www.palantir.com/docs/foundry/announcements/2026-10/ |
 | November 2026 | palantir/docs/foundry/announcements/2026-11.md | https://www.palantir.com/docs/foundry/announcements/2026-11/ |
-| December 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
+| December 2026 | palantir/docs/foundry/announcements/2026-12.md | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | not copied | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
 
 #### foundry/api-reference (0/1 copied)
@@ -771,17 +771,17 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/approvals/overview/ |
 | Review a request | not copied | https://www.palantir.com/docs/foundry/approvals/review-a-request/ |
 
-#### foundry/architecture-center (3/7 copied)
+#### foundry/architecture-center (7/7 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | AIP architecture overview | palantir/docs/foundry/architecture-center/aip-architecture.md | https://www.palantir.com/docs/foundry/architecture-center/aip-architecture/ |
-| Interoperability | not copied | https://www.palantir.com/docs/foundry/architecture-center/interoperability/ |
-| The Multimodal Data Plane | not copied | https://www.palantir.com/docs/foundry/architecture-center/multimodal-data-plane/ |
+| Interoperability | palantir/docs/foundry/architecture-center/interoperability.md | https://www.palantir.com/docs/foundry/architecture-center/interoperability/ |
+| The Multimodal Data Plane | palantir/docs/foundry/architecture-center/multimodal-data-plane.md | https://www.palantir.com/docs/foundry/architecture-center/multimodal-data-plane/ |
 | The Ontology system | palantir/docs/foundry/architecture-center/ontology-system.md | https://www.palantir.com/docs/foundry/architecture-center/ontology-system/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/architecture-center/overview/ |
+| Overview | palantir/docs/foundry/architecture-center/overview.md | https://www.palantir.com/docs/foundry/architecture-center/overview/ |
 | AIP, Foundry, and Apollo | palantir/docs/foundry/architecture-center/platforms.md | https://www.palantir.com/docs/foundry/architecture-center/platforms/ |
-| The Rubix substrate | not copied | https://www.palantir.com/docs/foundry/architecture-center/rubix/ |
+| The Rubix substrate | palantir/docs/foundry/architecture-center/rubix.md | https://www.palantir.com/docs/foundry/architecture-center/rubix/ |
 
 #### foundry/assist (0/9 copied)
 
@@ -1186,21 +1186,21 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-overview/ |
 | Configure workspace updates | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-updates/ |
 
-#### foundry/chatbot-studio (1/12 copied)
+#### foundry/chatbot-studio (12/12 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Application state | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/application-state/ |
-| Chatbots as Functions | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/chatbots-as-functions/ |
-| Citations | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/citations/ |
-| Use commands as tools in AIP Chatbot Studio | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/commands-as-tools/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/core-concepts/ |
-| Use AIP Chatbots through Foundry APIs | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/foundry-apis/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/getting-started/ |
-| Distribute AIP Chatbots using Marketplace | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/marketplace/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/overview/ |
-| Context types | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/retrieval-context/ |
-| Session logging | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/ |
+| Application state | palantir/docs/foundry/chatbot-studio/application-state.md | https://www.palantir.com/docs/foundry/chatbot-studio/application-state/ |
+| Chatbots as Functions | palantir/docs/foundry/chatbot-studio/chatbots-as-functions.md | https://www.palantir.com/docs/foundry/chatbot-studio/chatbots-as-functions/ |
+| Citations | palantir/docs/foundry/chatbot-studio/citations.md | https://www.palantir.com/docs/foundry/chatbot-studio/citations/ |
+| Use commands as tools in AIP Chatbot Studio | palantir/docs/foundry/chatbot-studio/commands-as-tools.md | https://www.palantir.com/docs/foundry/chatbot-studio/commands-as-tools/ |
+| Core concepts | palantir/docs/foundry/chatbot-studio/core-concepts.md | https://www.palantir.com/docs/foundry/chatbot-studio/core-concepts/ |
+| Use AIP Chatbots through Foundry APIs | palantir/docs/foundry/chatbot-studio/foundry-apis.md | https://www.palantir.com/docs/foundry/chatbot-studio/foundry-apis/ |
+| Getting started | palantir/docs/foundry/chatbot-studio/getting-started.md | https://www.palantir.com/docs/foundry/chatbot-studio/getting-started/ |
+| Distribute AIP Chatbots using Marketplace | palantir/docs/foundry/chatbot-studio/marketplace.md | https://www.palantir.com/docs/foundry/chatbot-studio/marketplace/ |
+| Overview | palantir/docs/foundry/chatbot-studio/overview.md | https://www.palantir.com/docs/foundry/chatbot-studio/overview/ |
+| Context types | palantir/docs/foundry/chatbot-studio/retrieval-context.md | https://www.palantir.com/docs/foundry/chatbot-studio/retrieval-context/ |
+| Session logging | palantir/docs/foundry/chatbot-studio/session-logging.md | https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/ |
 | Overview | palantir/docs/foundry/chatbot-studio/tools.md | https://www.palantir.com/docs/foundry/chatbot-studio/tools/ |
 
 #### foundry/checkpoints (0/6 copied)
@@ -1710,17 +1710,17 @@ Hierarchical catalog of documentation pages and other official publications.
 | Email suppression management | not copied | https://www.palantir.com/docs/foundry/email/email-suppression-management/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/email/overview/ |
 
-#### foundry/evaluate-models (0/8 copied)
+#### foundry/evaluate-models (7/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Customize modeling objective metric views | not copied | https://www.palantir.com/docs/foundry/evaluate-models/customize-metric-views/ |
-| Binary classification | not copied | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-binary-classification/ |
-| Custom model evaluator | not copied | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-custom/ |
-| Regression | not copied | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-regression/ |
-| MetricSet reference | not copied | https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/ |
-| Automatically evaluate model performance | not copied | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/ |
-| Evaluate model performance in code | not copied | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/ |
+| Customize modeling objective metric views | palantir/docs/foundry/evaluate-models/customize-metric-views.md | https://www.palantir.com/docs/foundry/evaluate-models/customize-metric-views/ |
+| Binary classification | palantir/docs/foundry/evaluate-models/evaluator-binary-classification.md | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-binary-classification/ |
+| Custom model evaluator | palantir/docs/foundry/evaluate-models/evaluator-custom.md | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-custom/ |
+| Regression | palantir/docs/foundry/evaluate-models/evaluator-regression.md | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-regression/ |
+| MetricSet reference | palantir/docs/foundry/evaluate-models/metric-sets-reference.md | https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/ |
+| Automatically evaluate model performance | palantir/docs/foundry/evaluate-models/model-evaluation-automatic.md | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/ |
+| Evaluate model performance in code | palantir/docs/foundry/evaluate-models/model-evaluation-code.md | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/ |
 | Review model metrics in the evaluation dashboard | not copied | https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/ |
 
 #### foundry/flow-capture (0/3 copied)
