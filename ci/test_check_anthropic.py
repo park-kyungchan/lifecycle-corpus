@@ -283,6 +283,17 @@ class Rendering(Base):
         self.assertIn(f"- decides: {NEWS}:16-16 · Anthropic writing: news, published 2026-02-10, copied 2026-03-01"
                       " · § Pricing", text)
 
+    def test_cell_map_lists_the_routes_of_a_role_newest_first(self):
+        routes = self.rows(ROUTES) + [{"decision": "api.batch-price", "role": "decides", "path": ENG,
+                                       "lines": [20, 22], "quote": "finished twice as often as runs without one",
+                                       "basis": [{"path": ENG, "sha256": "0" * 64}]}]
+        self.put(ROUTES, routes, key=lambda r: (r["decision"], r["path"], r["lines"]))
+        self.refused()
+        text = self.read(MAPS + "cells/api.md")
+        a = text.index(f"- decides: {NEWS}:16-16 · Anthropic writing: news, published 2026-02-10")
+        b = text.index(f"- decides: {ENG}:20-22 · Anthropic writing: engineering post, published 2026-01-15")
+        self.assertLess(a, b)
+
     def test_sources_maps_list_every_publication_newest_first(self):
         text = self.read(MAPS + "sources/news.md")
         self.assertIn("# Publications: news", text)
