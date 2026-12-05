@@ -531,6 +531,108 @@ class ReleasesSiteCommunityTest(Scratch):
         for forbidden in ("quoted_staffer", "mentioned_user", "a.png", "Quinn Yardley"):
             self.assertNotIn(forbidden, text)
 
+    def test_blog_renders_a_medium_article_without_its_chrome(self):
+        page = ('<html><head><script type="application/ld+json">'
+                '{"@type":"NewsArticle","datePublished":"2024-06-19T11:39:13.003Z"}</script></head><body>'
+                '<nav>Open in app Sign up</nav><article><div class="l"><section><div>'
+                '<h1 class="pw-post-title" data-testid="storyTitle">Crates at Scale</h1>'
+                '<h2 class="pw-subtitle-paragraph">How the yard keys every crate</h2>'
+                '<div class="speechify-ignore ab"><a data-testid="authorName" href="/@yard">Yard Team</a>'
+                '<button><span>Follow</span></button><span data-testid="storyReadTime">6 min read</span>'
+                '<span data-testid="storyPublishDate">Jun 19, 2024</span>'
+                '<a data-testid="headerClapButton" href="https://medium.com/m/signin">clap</a>'
+                '<button aria-label="Listen"><p>Listen</p></button><button><p>Share</p></button></div>'
+                '<figure><picture><source type="image/webp" srcSet="https://miro.medium.com/v2/resize:fit:640/format:webp/1*a.png 640w"/>'
+                '<source data-testid="og" srcSet="https://miro.medium.com/v2/resize:fit:640/1*a.png 640w, '
+                'https://miro.medium.com/v2/resize:fit:1400/1*a.png 1400w"/><img alt="A yard" width="700"/></picture>'
+                '<figcaption id="c001">The yard at dawn</figcaption></figure>'
+                '<p id="a001" class="pw-post-body-paragraph">Every crate carries a <strong>durable</strong> key, see '
+                '<a href="/keys-1234abcd?source=post_page-----">the key post</a>.</p>'
+                '<h1 id="a002">Keys</h1><h2 id="a003">Small keys</h2>'
+                '<ul><li id="a004">stamped</li><li id="a005">checked <em>twice</em></li></ul>'
+                '<pre id="a006"><span>crate.stamp()<br/>crate.check()</span></pre>'
+                '<blockquote id="a007">The yard never loses a crate.</blockquote>'
+                '<figure><div class="rc"><div class="rd"></div></div></figure>'
+                '<div role="separator"><span></span></div>'
+                '<p id="a008"><img src="data:image/png;base64,AAAA"/>Last line.</p>'
+                '</div></section></div></article><footer>Written by Yard Team More from Medium</footer>'
+                '</body></html>')
+        src = self.tmp / "post.html"
+        src.write_text(page, encoding="utf-8")
+        out = self.tmp / "post.md"
+        snap = "https://web.archive.org/web/20250101000000id_/https://blog.palantir.com/crates-at-scale-1234abcd"
+        r = pages("blog", "--input", str(src), "--url", "https://blog.palantir.com/crates-at-scale-1234abcd",
+                  "--out", str(out), "--date", "2026-12-05", "--via", snap)
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+        text = out.read_text(encoding="utf-8")
+        for shown in ('title: "Crates at Scale"', 'subtitle: "How the yard keys every crate"',
+                      'author: "Yard Team"', 'kind: "blog"', 'date_published: "2024-06-19"',
+                      f'raw_url: "{snap}"', "Wayback Machine snapshot",
+                      "1 embedded media element(s), empty in the page as served, are not in the copy.",
+                      "---\n# Crates at Scale\n\n*How the yard keys every crate*\n\nAuthor: Yard Team\nPublished: Jun 19, 2024\n",
+                      "![A yard](https://miro.medium.com/v2/resize:fit:1400/1*a.png)\n\nThe yard at dawn",
+                      "Every crate carries a **durable** key, see [the key post](https://blog.palantir.com/keys-1234abcd).",
+                      "## Keys\n\n### Small keys\n\n- stamped\n- checked *twice*",
+                      "```\ncrate.stamp()\ncrate.check()\n```",
+                      "> The yard never loses a crate.\n\n* * *\n\nLast line.\n"):
+            self.assertIn(shown, text)
+        body = text.split("\n---\n", 1)[1]
+        for hidden in ("Follow", "min read", "clap", "Listen", "Share", "Sign up", "Written by", "base64", "webp"):
+            self.assertNotIn(hidden, body)
+        r2 = pages("blog", "--input", str(src), "--url", "https://blog.palantir.com/crates-at-scale-1234abcd",
+                   "--out", str(out), "--date", "2026-12-06")
+        self.assertEqual(r2.stdout, f"exists {out}\n")
+        old = self.tmp / "old.html"
+        old.write_text('<html><body><article><section><h1 class="pw-post-title">Old Crates</h1>'
+                       '<div class="pw-author"><div><a href="https://palantir.medium.com/">Yard Team</a></div>'
+                       '<a href="https://medium.com/m/signin">Follow</a></div>'
+                       '<p class="pw-published-date"><span>Jul 1, 2021</span></p><div class="pw-reading-time">13 min read</div>'
+                       '<p id="b001">Old body.</p></section></article></body></html>', encoding="utf-8")
+        r4 = pages("blog", "--input", str(old), "--url", "https://blog.palantir.com/old-crates-5678abcd",
+                   "--out", str(self.tmp / "old.md"), "--date", "2026-12-05")
+        self.assertEqual((r4.returncode, r4.stdout), (0, ""), r4.stderr)
+        old_text = (self.tmp / "old.md").read_text(encoding="utf-8")
+        self.assertIn('date_published: "2021-07-01"', old_text)
+        self.assertTrue(old_text.endswith("# Old Crates\n\nAuthor: Yard Team\nPublished: Jul 1, 2021\n\nOld body.\n"))
+        empty = self.tmp / "empty.html"
+        empty.write_text("<html><body><p>Just a moment...</p></body></html>", encoding="utf-8")
+        r3 = pages("blog", "--input", str(empty), "--url", "https://blog.palantir.com/x-1234abcd",
+                   "--out", str(self.tmp / "none.md"), "--date", "2026-12-05")
+        self.assertTrue(r3.stdout.startswith("no_post "))
+        self.assertFalse((self.tmp / "none.md").exists())
+
+    def test_blog_reads_an_rss_item_and_drops_the_feed_footer(self):
+        body = ('<h4>How the yard keys crates</h4><h3>Why keys</h3><p>Keys keep <a href="https://example.org/k">crates</a> apart.</p>'
+                '<figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/1*k.png" /></figure>'
+                '<img src="https://medium.com/_/stat?event=post.clientViewed&amp;postId=1234abcd" width="1" height="1" />'
+                '<hr><p><a href="https://blog.palantir.com/crates-1234abcd">Crates</a> was originally published in '
+                '<a href="https://blog.palantir.com">Palantir Blog</a> on Medium.</p>')
+        feed = ('<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" '
+                'xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel>'
+                '<item><title>Other</title><link>https://blog.palantir.com/other-9999aaaa?source=rss</link>'
+                '<content:encoded><![CDATA[<p>Other post</p>]]></content:encoded></item>'
+                '<item><title><![CDATA[Crates]]></title>'
+                '<link>https://blog.palantir.com/crates-1234abcd?source=rss----3c87dc14372f---4</link>'
+                '<dc:creator><![CDATA[Yard Team]]></dc:creator><pubDate>Tue, 24 Nov 2026 19:37:19 GMT</pubDate>'
+                f'<content:encoded><![CDATA[{body}]]></content:encoded></item></channel></rss>')
+        src = self.tmp / "feed.xml"
+        src.write_text(feed, encoding="utf-8")
+        out = self.tmp / "crates.md"
+        r = pages("blog", "--rss", "--input", str(src), "--url", "https://blog.palantir.com/crates-1234abcd",
+                  "--out", str(out), "--date", "2026-12-05", "--via", "https://blog.palantir.com/feed")
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+        text = out.read_text(encoding="utf-8")
+        for shown in ('title: "Crates"', 'subtitle: "How the yard keys crates"', 'author: "Yard Team"', 'date_published: "2026-11-24"', "RSS feed",
+                      "# Crates\n\n*How the yard keys crates*\n\nAuthor: Yard Team\nPublished: Tue, 24 Nov 2026 19:37:19 GMT\n\n## Why keys\n\n"
+                      "Keys keep [crates](https://example.org/k) apart.\n\n"
+                      "![](https://cdn-images-1.medium.com/max/1024/1*k.png)\n"):
+            self.assertIn(shown, text)
+        for hidden in ("_/stat", "originally published", "Other post", "* * *"):
+            self.assertNotIn(hidden, text)
+        r2 = pages("blog", "--rss", "--input", str(src), "--url", "https://blog.palantir.com/absent-0000ffff",
+                   "--out", str(self.tmp / "absent.md"), "--date", "2026-12-05")
+        self.assertTrue(r2.stdout.startswith("no_post "))
+
 
 class SourceTest(unittest.TestCase):
     def test_the_tool_imports_only_the_standard_library_and_starts_nothing_else(self):
