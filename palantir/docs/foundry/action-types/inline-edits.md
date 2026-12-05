@@ -3,7 +3,7 @@ title: "Documentation | Action types > Inline edits"
 source_url: "https://www.palantir.com/docs/foundry/action-types/inline-edits/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Inline edits
@@ -34,9 +34,17 @@ Not all action types can be used as inline edit action types. To be accepted, th
 * Visibility status and overrides can be set; however, they will be ignored if the inline edit is used in Object Explorer and Object Views.
 * [Side effect webhooks](/docs/foundry/action-types/webhooks/#webhooks-writeback-vs-side-effect) or [side effect notifications](/docs/foundry/action-types/notifications/) cannot be enabled.
 
+### Delete an action type used for inline edits
+
+Deleting an action type also removes the inline edit configuration from properties that use it. [Review and save these changes](/docs/foundry/ontology-manager/save-changes/#save-your-changes) together. To restore inline editing, [configure another action type](#configuration) for the affected properties.
+
+:::callout{theme="warning"}
+If you discard only the action type deletion, the removed inline edit configurations are not restored. Reconfigure the affected properties, or [discard all unsaved Ontology changes](/docs/foundry/ontology-manager/save-changes/#discard-your-changes) to restore the previously saved configuration. Discarding all changes also discards any other unsaved Ontology edits.
+:::
+
 ## Workshop inline edits
 
-No additional configuration is required to use an action type as an inline edit in Workshop, but not all actions are suitable for cell-level editing. For information on how to configure inline edits, see the [Workshop documentation](/docs/foundry/workshop/widgets-object-table/#inline-edits-cell-level-writeback).
+No additional configuration is required to use an action type as an inline edit in Workshop, but not all actions are suitable for cell-level editing. For information on how to configure inline edits, see the [Workshop documentation](/docs/foundry/workshop-widgets/object-table/#inline-edits-cell-level-writeback).
 
 ### Background
 

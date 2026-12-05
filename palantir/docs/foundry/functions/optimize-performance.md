@@ -3,7 +3,7 @@ title: "Documentation | Function consumption > Optimize performance"
 source_url: "https://www.palantir.com/docs/foundry/functions/optimize-performance/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Optimize performance
@@ -316,7 +316,7 @@ When you need to compute aggregates like counts, sums, or averages, use the Onto
 
 ## Prefer using the Objects API where possible
 
-[Workshop function-backed columns](/docs/foundry/workshop/widgets-object-table/#function-backed-columns) often calculate values by aggregating over each object's links, such as by counting related objects. Function-backed columns are distinct from [derived properties](/docs/foundry/workshop/derived-properties/), which are configured directly in Workshop without writing code.
+[Workshop function-backed columns](/docs/foundry/workshop-widgets/object-table/#function-backed-columns) often calculate values by aggregating over each object's links, such as by counting related objects. Function-backed columns are distinct from [derived properties](/docs/foundry/workshop/derived-properties/), which are configured directly in Workshop without writing code.
 
 Although the code below works, the function itself must retrieve all linked objects, and then perform an aggregation (in this case, calculating the length):
 
@@ -942,7 +942,7 @@ export default async function getDerivedColumnParallel(
 ### Advanced: Ontology filtering within computation
 
 For more complex cases where each object requires querying the Ontology, see the below examples.
-**Note:** The same applies with a `TwoDimensionalAggregation` that would populate a [Chart XY widget](/docs/foundry/workshop/widgets-chart/) in Workshop. You can pass a list of category strings (buckets) to compute, instead of a list of object instances. Below is an example:
+**Note:** The same applies with a `TwoDimensionalAggregation` that would populate a [Chart XY widget](/docs/foundry/workshop-widgets/xy-chart/) in Workshop. You can pass a list of category strings (buckets) to compute, instead of a list of object instances. Below is an example:
 
 ```typescript tab="TypeScript v1"
 /**
@@ -1064,7 +1064,7 @@ export default async function getDerivedColumnFilterOntology(
 
 ### Converting to TwoDimensionalAggregation
 
-For use with [Chart XY widgets](/docs/foundry/workshop/widgets-chart/) in Workshop, you can produce a `TwoDimensionalAggregation` from your computed results:
+For use with [Chart XY widgets](/docs/foundry/workshop-widgets/xy-chart/) in Workshop, you can produce a `TwoDimensionalAggregation` from your computed results:
 
 ```typescript tab="TypeScript v1"
 @Function()

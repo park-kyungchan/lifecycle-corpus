@@ -3,7 +3,7 @@ title: "Documentation | Semantic search > Use custom models to create a semantic
 source_url: "https://www.palantir.com/docs/foundry/ontology/using-custom-models-to-create-a-semantic-search-workflow/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Using custom models to create a semantic search workflow
@@ -404,8 +404,8 @@ At this point, we have a function that can run semantic search to query objects 
 The process to creating a semantic search for the documentation service in the example is as follows:
 
 1. Start by [creating a Workshop application](/docs/foundry/workshop/getting-started/).
-2. Add a [text input](/docs/foundry/workshop/widgets-text-input/) and a [string selector](/docs/foundry/workshop/widgets-string-selector/). The string selector will be used to choose a documentation category with which to filter. Both the text input and string selector will serve as inputs into the published KNN document fetch function.
-3. Finally, add an [object list widget](/docs/foundry/workshop/widgets-object-list/) with an input object set generated from the function and the selected inputs as shown below:
+2. Add a [text input](/docs/foundry/workshop-widgets/text-input/) and a [string selector](/docs/foundry/workshop-widgets/string-selector/). The string selector will be used to choose a documentation category with which to filter. Both the text input and string selector will serve as inputs into the published KNN document fetch function.
+3. Finally, add an [object list widget](/docs/foundry/workshop-widgets/object-list/) with an input object set generated from the function and the selected inputs as shown below:
 
 ![KNN Function to generate object set](/docs/resources/foundry/ontology/knn-function-workshop-panel.png)
 

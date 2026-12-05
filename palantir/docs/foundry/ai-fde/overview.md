@@ -1,26 +1,22 @@
 ---
-title: "AI FDE"
+title: "Documentation | AI FDE > Overview"
 source_url: "https://www.palantir.com/docs/foundry/ai-fde/overview/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-20"
-note: "Publisher text of the page body only; site navigation, sidebar, footer, previous/next links and the contents list removed; nothing rewritten. Fetched with Scrapling extract get --ai-targeted."
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
+![AI FDE overview header image.](/docs/resources/foundry/ai-fde/ai-fde-overview-hero.png)
 
 # AI FDE
 
-AI FDE
-======
-
 AI Forward Deployed Engineer (AI FDE) is an interactive agent that operates Foundry for you through conversational commands. AI FDE translates natural language requests into Foundry operations, allowing you to perform data transformations, manage code repositories, build and maintain your ontology, and more. You can also provide AI FDE with context from Foundry to facilitate and inform operations.
 
-Requirements
-------------
+## Requirements
 
 AI FDE requires [Artificial Intelligence Platform (AIP) to be enabled](/docs/foundry/aip/enable-aip-features/) on your enrollment. It is also recommended that [Global Branching](/docs/foundry/global-branching/overview/) be enabled to support Ontology edits from AI FDE. Contact your Palantir administrator to enable AIP and Global Branching for your enrollment.
 
-How AI FDE works
-----------------
+## How AI FDE works
 
 When you provide a request in natural language, AI FDE takes the following steps:
 
@@ -49,10 +45,10 @@ AI FDE can perform various actions to validate its own changes, including but no
 
 * Running a transform preview to validate transform code.
 * Running a function preview to validate function behavior.
+* Running [unit tests in Pipeline Builder](/docs/foundry/pipeline-builder/dataexpectations-unit-tests/) to validate pipeline logic.
 * Reviewing continuous integration (CI) checks to validate code written in Code Repositories.
 
-Capabilities
-------------
+## Capabilities
 
 AI FDE has access to several [modes and capabilities](/docs/foundry/ai-fde/modes-and-capabilities/) that allow it to perform a broad range of operations. You can customize the tools available to AI FDE in the **Tools** menu under the request input field.
 
@@ -65,15 +61,14 @@ AI FDE is able to perform a variety of tasks based on natural language descripti
 * **Exploration:** Read-only investigation; understanding what exists in your platform before making changes. Create [Workflow Lineage](/docs/foundry/workflow-lineage/refactor-and-understand-workflows/) graphs to understand and manage existing resources.
 * **Governance:** Auditing permissions, access control, markings, and data protection.
 * **OSDK React:** Building React applications or custom widgets that use the Ontology SDK (OSDK) to connect to Foundry data.
-* **Platform Q&A:** Asking general questions about how Foundry works.
+* **Platform Q\&A:** Asking general questions about how Foundry works.
 
 By default, AI FDE uses branching across all workflows. AI FDE will propose changes in a Global Branch proposal or Code Repository pull request for review.
 
-Model support
--------------
+## Model support
 
 To be used by AI FDE, a model must be enabled for your enrollment. AI FDE has first-class support for Anthropic, OpenAI, Google, and xAI models along with support for native tool APIs.
 
----
+***
 
 Note: AIP feature availability is subject to change and may differ between customers.

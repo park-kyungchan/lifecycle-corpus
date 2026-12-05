@@ -3,7 +3,7 @@ title: "Documentation | AIP Evals > Analyze run results"
 source_url: "https://www.palantir.com/docs/foundry/aip-evals/analyze-run-results/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Analyze run results
@@ -44,8 +44,9 @@ There are multiple ways to open the debug view for a test case. You can do it fr
 The debug view provides detailed information about test function execution and evaluator results. It allows you to:
 
 * Inspect test function inputs and outputs for a test case.
-* **TypeScript/Python functions:** Access syntax-highlighted code preview of executed code.
+* **TypeScript/Python functions and pro-code agents:** Access syntax-highlighted code preview of executed code.
 * **AIP Logic functions:** Trace the function execution step-by-step with the native Logic debugger.
+* **Agent Stack agents:** Inspect the agent session, including messages and tool calls, and open it in [Agent Manager](/docs/foundry/agent-manager/overview/).
 * **Evaluators:** Check input and output values, expected vs. actual evaluator results, and debug outputs from custom function evaluators and select built-in evaluators.
 
 ![Function output in AIP Evals debug view.](/docs/resources/foundry/aip-evals/aip-evals-debug-view-function-output.png)

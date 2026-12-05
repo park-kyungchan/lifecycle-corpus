@@ -3,10 +3,14 @@ title: "Documentation | AIP Evals > View results in metrics dashboard"
 source_url: "https://www.palantir.com/docs/foundry/aip-evals/metrics-dashboard/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Evaluations metrics dashboard
+
+:::callout{theme="warning" title="Legacy"}
+The evaluations metrics dashboard is in the [legacy](/docs/foundry/platform-overview/development-life-cycle/) phase of development, and no additional development is expected. We recommend using the **Results** tab in AIP Evals to view, compare, and debug evaluation suite run results. Learn more about [analyzing run results](/docs/foundry/aip-evals/analyze-run-results/).
+:::
 
 Metrics from evaluation suite runs are collected in reports that can be viewed in the AIP Evals metrics dashboard. Here, you can view charts and statistics or compare aggregate results from evaluation functions and/or results from individual test cases. Metric objectives are not supported in the dashboard view.
 

@@ -3,18 +3,18 @@ title: "Documentation | Action types > Debug conflict errors"
 source_url: "https://www.palantir.com/docs/foundry/action-types/debug-conflict-errors/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Debug conflict errors
 
-This page explains common causes of conflict errors and how to reduce conflict failures in your workflow.
+This page explains common causes of conflict errors and how to reduce conflict failures in your workflow. For background on isolation levels and how the platform detects conflicts, see [Consistency and isolation](/docs/foundry/action-types/consistency-guarantees/).
 
 ## Common causes
 
 ### Another action edits the same object
 
-An action can fail with `Actions:ConcurrentModification` or `Actions:ObjectVersionChanged` if another action changes the same object while it runs. In snapshot isolation mode, the platform rejects the edits to avoid overwriting the other action's changes. This applies even when the actions edit different properties.
+An action can fail with `Actions:ConcurrentModification` or `Actions:ObjectVersionChanged` if another action changes the same object while it runs. In [snapshot isolation](/docs/foundry/action-types/consistency-guarantees/#snapshot-isolation) mode, the platform rejects the edits to avoid overwriting the other action's changes. This applies even when the actions edit different properties. Learn more about [how conflict checks work](/docs/foundry/action-types/consistency-guarantees/#how-conflict-checks-work).
 
 **Example:** Imagine you have a `Ticket` object type with two properties: `priority` and `assignee`. You run two actions on the same ticket at the same time, both using snapshot isolation:
 
@@ -31,7 +31,7 @@ To resolve these conflicts:
 
 ### The backing datasource updates
 
-An action can fail with `Actions:ObjectVersionChanged` when the object type's backing datasource updates while the action is running. The conflict check tracks datasource updates for the whole object type. The action can fail even when the updated datasource rows do not correspond to the objects the action edits.
+An action can fail with `Actions:ObjectVersionChanged` when the object type's backing datasource updates while the action is running. The [conflict check](/docs/foundry/action-types/consistency-guarantees/#how-conflict-checks-work) tracks datasource updates for the whole object type. The action can fail even when the updated datasource rows do not correspond to the objects the action edits.
 
 **Example:** An action using snapshot isolation tries to change ticket A's `assignee`. While it runs, a datasource update changes the `priority` of tickets B and C. The action editing ticket A can fail, even though ticket A's values have not changed.
 
@@ -91,7 +91,7 @@ If you are building an OSDK application or calling the Actions API, inspect the 
 
 ### Investigate conflict sources
 
-[Enable **Track user edit history**](/docs/foundry/object-edits/user-edit-history/) on the object type's **Datasources** tab in Ontology Manager. Use the [**Edit History** widget](/docs/foundry/workshop/widgets-edits-history/) in Workshop or an object view to find edits to the same object while the failed action was running. This helps identify the successful action execution that caused the conflict. Display all properties, since an edit to a different property can still cause a conflict.
+[Enable **Track user edit history**](/docs/foundry/object-edits/user-edit-history/) on the object type's **Datasources** tab in Ontology Manager. Use the [**Edit History** widget](/docs/foundry/workshop-widgets/edits-history/) in Workshop or an object view to find edits to the same object while the failed action was running. This helps identify the successful action execution that caused the conflict. Display all properties, since an edit to a different property can still cause a conflict. An action can also [write to a property](/docs/foundry/action-types/consistency-guarantees/#what-counts-as-a-write-to-a-property) that the user did not change, such as a property mapped to a parameter with a default value.
 
 Edit history records edits made after it is enabled and does not include backing datasource updates.
 
@@ -107,7 +107,7 @@ If you are using Automate, choose the setting that matches where the actions ove
 
 ### Combine actions that update the same object
 
-If several actions in your workflow edit the same object, consider combining them into one action. If the combined action needs to read its own edits, use [staged writes](/docs/foundry/action-types/consistency-guarantees/#write-modes).
+If several actions in your workflow edit the same object, consider combining them into one action. If the combined action needs to read its own edits, use [staged writes](/docs/foundry/action-types/consistency-guarantees/#write-modes). Action types that use staged writes currently support only legacy isolation mode. Learn more about [current staged writes behavior](/docs/foundry/action-types/consistency-guarantees/#current-staged-writes-behavior).
 
 For example, a project has three tasks with `status` set to `Open`. Your workflow runs one action per task to mark it `Completed` and update the project's `completedTaskCount`. All three actions share and edit the same project, so they can conflict.
 

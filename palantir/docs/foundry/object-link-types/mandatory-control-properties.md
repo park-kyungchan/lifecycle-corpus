@@ -3,7 +3,7 @@ title: "Documentation | Properties > Mandatory control properties"
 source_url: "https://www.palantir.com/docs/foundry/object-link-types/mandatory-control-properties/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Mandatory control properties
@@ -20,6 +20,8 @@ Mandatory control properties can be enforced in one of two ways:
 * **[Restricted views](/docs/foundry/security/restricted-views/):** Back the object type with a marking-backed restricted view, and map the mandatory control property to the restricted view's marking column.
 
 Object security policies are recommended for most use cases. [Learn more about the benefits of object and property security policies.](/docs/foundry/object-permissioning/managing-object-security/#benefits-of-object-and-property-security-policies)
+
+If every row would store the same markings and the markings are one of several ways to gain access, such as within an **Any** (`OR`) group, you do not need a mandatory control property. Instead, [compare the user's markings to constant markings](/docs/foundry/object-permissioning/object-security-policies/#compare-user-markings-to-constant-markings) in the granular policy of an object or property security policy.
 
 ### Use mandatory control properties with object security policies
 

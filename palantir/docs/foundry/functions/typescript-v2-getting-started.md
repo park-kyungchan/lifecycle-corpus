@@ -3,7 +3,7 @@ title: "Documentation | TypeScript v2 > Getting started"
 source_url: "https://www.palantir.com/docs/foundry/functions/typescript-v2-getting-started/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Getting started with TypeScript v2 functions
@@ -17,6 +17,8 @@ Navigate to a project of your choice and create a new code repository by selecti
 ![Create a TypeScript v2 function code repository.](/docs/resources/foundry/functions/tsv2-functions-create-repo.png)
 
 Once the repository has been created, navigate to the `typescript-functions/src/functions/helloWorld.ts` file.
+
+To edit the source on your machine, [clone the repository locally](/docs/foundry/code-repositories/overview/#clone-a-repository-locally).
 
 Before you can import Ontology types into a function, add your object types and link types through the **Resource imports** sidebar, then generate and install the Ontology SDK. Refer to [Generate the Ontology SDK](/docs/foundry/functions/typescript-v2-migration/#generate-the-ontology-sdk) for these steps.
 

@@ -3,7 +3,7 @@ title: "Documentation | Structs > Designate struct main fields"
 source_url: "https://www.palantir.com/docs/foundry/object-link-types/struct-main-fields/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Struct main fields \[Beta]
@@ -45,7 +45,7 @@ Use struct main fields when:
 
 ## How struct main fields appear in applications
 
-Applications that support struct main fields display only the main fields in compact views, like the [Object Table](/docs/foundry/workshop/widgets-object-table/) and [Object List](/docs/foundry/workshop/widgets-object-list/) widgets in [Workshop](/docs/foundry/workshop/overview/), while providing access to the full struct through an expanded view or upon hover. This enables you to quickly scan the most important data without seeing every struct field, while still being able to inspect the complete struct when needed.
+Applications that support struct main fields display only the main fields in compact views, like the [Object Table](/docs/foundry/workshop-widgets/object-table/) and [Object List](/docs/foundry/workshop-widgets/object-list/) widgets in [Workshop](/docs/foundry/workshop/overview/), while providing access to the full struct through an expanded view or upon hover. This enables you to quickly scan the most important data without seeing every struct field, while still being able to inspect the complete struct when needed.
 
 Applications support struct main fields in several ways:
 

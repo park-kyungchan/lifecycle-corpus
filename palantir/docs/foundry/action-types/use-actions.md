@@ -3,7 +3,7 @@ title: "Documentation | Action types > Use actions in the platform"
 source_url: "https://www.palantir.com/docs/foundry/action-types/use-actions/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Use actions in the platform
@@ -55,7 +55,7 @@ Using the selected object(s), this dropdown is automatically populated with appl
 
 ## Workshop
 
-In [Workshop](/docs/foundry/workshop/overview/), Actions can be configured and applied using the [**Button group** widget](/docs/foundry/workshop/widgets-button-group/).
+In [Workshop](/docs/foundry/workshop/overview/), Actions can be configured and applied using the [**Button group** widget](/docs/foundry/workshop-widgets/button-group/).
 
 ![Button group widget in Workshop](/docs/resources/foundry/action-types/integrate_actions_workshop_button_group_widget.png)
 
@@ -69,4 +69,4 @@ And one difference:
 
 * A default value can be a [variable](/docs/foundry/workshop/concepts-variables/), the current user, or the current timestamp
 
-Read more about [Actions in Workshop](/docs/foundry/workshop/actions-use/), or read the full reference for the [Button Group widget](/docs/foundry/workshop/widgets-button-group/) to learn about all available configuration options.
+Read more about [Actions in Workshop](/docs/foundry/workshop/actions-use/), or read the full reference for the [Button Group widget](/docs/foundry/workshop-widgets/button-group/) to learn about all available configuration options.

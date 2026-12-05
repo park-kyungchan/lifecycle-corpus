@@ -3,7 +3,7 @@ title: "Documentation | Python > Use Python functions in Workshop"
 source_url: "https://www.palantir.com/docs/foundry/functions/python-functions-workshop/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-28"
+date_copied: "2026-12-05"
 note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
 # Use a Python function in Workshop
@@ -56,7 +56,7 @@ To create a function-backed column, you must publish a function that meets the f
 
 * The function's return type must be `dict[ObjectType, ColumnType]`, where `ColumnType` is the desired [type](/docs/foundry/functions/types-reference/#types-reference) for the column, or `dict[ObjectType, CustomType]` to return multiple columns from the function. Learn more about [custom types](/docs/foundry/functions/types-reference/#structcustom-type).
 
-Once a function that meets the above criteria is configured and published, you can configure a function-backed property column within the [Object Table](/docs/foundry/workshop/widgets-object-table/#features-of-function-backed-properties) widget configuration.
+Once a function that meets the above criteria is configured and published, you can configure a function-backed property column within the [Object Table](/docs/foundry/workshop-widgets/object-table/#features-of-function-backed-properties) widget configuration.
 
 An example of a function returning one column:
 

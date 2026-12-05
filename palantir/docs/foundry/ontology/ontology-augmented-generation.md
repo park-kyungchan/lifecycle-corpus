@@ -1,43 +1,35 @@
 ---
-title: "Ontology-augmented generation"
+title: "Documentation | Semantic search > Ontology augmented generation"
 source_url: "https://www.palantir.com/docs/foundry/ontology/ontology-augmented-generation/"
 publisher: "Palantir (Foundry documentation)"
 date_published: "not shown on the page"
-date_copied: "2026-11-20"
-note: "Publisher text of the page body only; site navigation, sidebar, footer, previous/next links and the contents list removed; nothing rewritten (code samples keep the page's copy-button text 'Copied!' and line-number digits as the extractor returned them). Fetched with Scrapling extract get --ai-targeted."
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Ontology-augmented generation
-
-Ontology-augmented generation
-=============================
 
 LLMs are immensely powerful when applied to business-specific context. When presented with a certain task, the first step is almost always to find the relevant context that should be given to the LLM. Finding the relevant context is often the most challenging part of designing a retrieval augmented generation system. This section outlines some common approaches for context retrieval. Note there is no singular "best approach", as the best solution will be highly dependent on the specifics of the data. However, the themes outlined here are a good starting point and can be modified and combined as appropriate.
 
 With new model generations' increased context lengths, you may not need to use semantic search at all and can instead pass the full context in the prompt. For example, a 128,000-token context window corresponds to 300+ pages of text. If your application's full context is within this limit, we recommend you start without search.
 
-Basic semantic search
----------------------
+## Basic semantic search
 
 To create a basic semantic search, do the following:
 
 1. Follow a [chunking](/docs/foundry/ontology/document-processing/#chunking) strategy.
 2. Create the chunk objects with a [media reference](/docs/foundry/data-integration/media-sets/) property.
 3. Search for the chunk as part of a [semantic search workflow](/docs/foundry/ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow/).
-4. Use the [PDF Viewer widget](/docs/foundry/workshop/widgets-pdf-viewer/) in Workshop, noting the configuration options.
+4. Use the [PDF Viewer widget](/docs/foundry/workshop-widgets/pdf-viewer/) in Workshop, noting the configuration options.
 
-Embeddings
-----------
+## Embeddings
 
 For more information on embeddings, [review the documentation on using a Palantir-provided model to create a semantic search workflow.](/docs/foundry/ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow/#generate-embeddings-and-create-object-type)
 
-Retrieval
----------
+## Retrieval
 
 For more information on retrieval, [review the documentation on using a Palantir-provided model to create a semantic search workflow.](/docs/foundry/ontology/using-palantir-provided-models-to-create-a-semantic-search-workflow/#create-a-function-to-semantically-search-across-objects-for-use-in-workshop-andor-aip-logic)
 
-Advanced retrieval
-------------------
+## Advanced retrieval
 
 If you are finding that your AIP-associated tool is failing to answer questions that should be found in the document corpus, you should first investigate whether the relevant context was retrieved and passed into the prompt. Often it is the retrieval step that fails to surface the most relevant context leading the LLM to respond appropriately in the subsequent step.
 
@@ -94,24 +86,7 @@ Animal collision is commonly insured in fully comprehensive packages...
 
 As the LLM's response is already “closer” to the real answer (structurally), it makes its embedding closer to the chunk that contains this real answer. Our semantic search in a function would then look like the following:
 
-```
-Copied!
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
+```TypeScript
 async searchChunksByEmbedding(query: string, k: Integer): Promise<Chunk[]> {
    // create the full prompt for the hypothetical
    const prompt = `...`
@@ -139,17 +114,7 @@ This is because the index that Object Storage v2 runs on already comes with a no
 
 Functions on Objects support ordering the results of Object queries by said relevance, so you can write a function like the following:
 
-```
-Copied!
-
-1
-2
-3
-4
-5
-6
-7
-8
+```TypeScript
 async searchChunksByKeywords(query: string, k: Integer): Promise<Chunk[]> {
     const chunks = Objects.search()
                     .chunks()
@@ -158,6 +123,7 @@ async searchChunksByKeywords(query: string, k: Integer): Promise<Chunk[]> {
                     .takeAsync(k)
     return chunks
 }
+
 ```
 
 However, this method abstracts away the semantic element of a semantic search. For example, if a user asks “How do we deal with **deer** collisions?” and we just input that directly into the function, we would not find chunks that talk about **animal** collision in general. LLMs can bring the semantic element back in through [query augmentation](#query-augmentation), described below.
@@ -193,22 +159,7 @@ This would allow users to find documents that never mention "deer collisions", b
 
 In code:
 
-```
-Copied!
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
+```TypeScript
 async searchChunksByAugmentedKeywords(query: string, k: Integer): Promise<Chunk[]> {
     // create the full prompt for the query augmentation
     const prompt = `...`
@@ -250,23 +201,7 @@ Deal with animal collisions.
 
 This response maximizes the semantic content of our query and increases the likelihood of stronger matching downstream once we run a semantic search. The above example could also be solved by removing stopwords only.
 
-```
-Copied!
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
+```TypeScript
 async searchChunksByExtractedQuery(query: string, k: Integer): Promise<Chunk[]> {
     // create the full prompt for the query augmentation
     const prompt = `...`
@@ -296,43 +231,7 @@ Reciprocal rank fusion (RRF) is a simple algorithm to combine results from multi
 `# r(d)is the rank/position of the document`
 ```
 
-```
-Copied!
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
+```TypeScript
 public combineResultsWithRRF(vectorSearchResults: Chunk[], keywordSearchResults: Chunk[], k: Integer = 60): Chunk[] {
 
     // define the RRF scoring function
@@ -371,20 +270,7 @@ public combineResultsWithRRF(vectorSearchResults: Chunk[], keywordSearchResults:
 
 A full hybrid search implementation would then look like the following:
 
-```
-Copied!
-
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
+```TypeScript
 async hybridSearch(query: string, k: Integer, n1: Integer, n2: Integer): Promise<Chunk[]> {
 
     // Start the keyword and vector searches in parallel

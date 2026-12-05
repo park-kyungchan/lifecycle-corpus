@@ -1,11 +1,11 @@
 ---
-title: "Core concepts"
+title: "Documentation | Global Branching > Core concepts"
 source_url: "https://www.palantir.com/docs/foundry/global-branching/core-concepts/"
-category: "Global branching"
-date_copied: "2026-11-19"
-notes: "Copied by the ws-lifecycle Opus Lead at the user's order of 2026-11-19 (the Ontology as the base of the life cycle), from the Markdown the page embeds in its page data."
+publisher: "Palantir (Foundry documentation)"
+date_published: "not shown on the page"
+date_copied: "2026-12-05"
+note: "The body is the page's own Markdown as the publisher serves it, nothing rewritten."
 ---
-
 # Core concepts
 
 ## Branching
@@ -90,6 +90,14 @@ Global Branching auto-resolves any non-conflicting changes during a rebase. For 
 
 ![Checks for branched resources.](/docs/resources/foundry/global-branching/proposal-page-checks.png)
 
+#### Dependency cycles
+
+A **Cycle detected** warning means the proposed merge contains a dependency loop. Select **View cycle** to inspect the resources involved.
+
+Some cycles exist only because of the builds that run when the proposal merges. Selecting **Do not build resources** in the merge dialog may resolve those cycles. With this option, no resources are built during the merge; you must build them manually afterward. See [Merge a proposal](#merge-a-proposal) for the build options.
+
+Any cycle that remains with resource builds disabled must be resolved on your branch before the proposal can be merged.
+
 #### Approval policies
 
 To merge your branch, all approval policies must be satisfied. Non-protected resources still require approval from a user with edit-level permissions, which may be granted automatically when the contributor satisfies the policy. Protected resources require a review from the required reviewers defined in the [resource protection and approval policies](/docs/foundry/global-branching/resource-protection-and-approval-policies/).
@@ -120,7 +128,7 @@ When merging a proposal, you can trigger builds for the affected resources, incl
 
 * **Build modified resources and everything in-between:** Both modified resources and any transforms between them will be built.
 * **Build modified resources only:** Only resources directly changed on this branch will be built. You may need to build resources manually if they depend on upstream changes to this branch.
-* **Do not build resources:** No resources will be built. You will be required to manually build resources after the proposal has merged.
+* **Do not build resources:** No resources will be built. You will be required to manually build resources after the proposal has merged. For guidance on cycles caused by merge builds, see [Dependency cycles](#dependency-cycles).
 
 ![Build options for a proposal merge.](/docs/resources/foundry/global-branching/build-dialog.png)
 
@@ -139,18 +147,15 @@ In case of a partial merge failure, the proposal page will show which resources 
 When a branch is created, its status is set to **Active**. From there, the branch can move into one of the following states: **Inactive**, **Archived**, or **Merged**. The four available branch states are defined as follows:
 
 * **Active:** A branch that is being worked on or going through the merge process. Data built or indexed on an active branch is retained while it stays active.
-
 * **Inactive:** A branch that is automatically marked as inactive after a configurable period of no activity. In this state, ontology resources are de-indexed, and data deletion follows after a specified number of days. Builds of resources on an inactive branch will immediately fail. When a branch is marked as inactive, branch owners will receive both an email notification and an in-platform notification.
-  * The period after which a branch is marked as inactive and data deletion is triggered is defined in **Control Panel**, under **Control Panel > Spaces > Actions > Global branch retention policy**. By default, branch inactivity is set to 35 days, and branch data deletion is triggered after 7 days.
-    ![Managing branch retention settings in Control Panel.](/docs/resources/foundry/global-branching/branch-retention-policy.png)
+  * The period after which a branch is marked as inactive and data deletion is triggered is defined in **Control Panel**, under **Control Panel > Spaces > Actions > Global branch retention policy**. By default, branch inactivity is set to 35 days, and branch data deletion is triggered after 7 days. <br><br>
+    ![Managing branch retention settings in Control Panel.](/docs/resources/foundry/global-branching/branch-retention-policy.png) <br><br>
   * To move an inactive branch back to an active state, you can manually remove the Inactive label on the branch.
-  * A dialog warns you that the branch is inactive when you open a resource on it. Select **Activate branch** to activate the branch. If you instead close the dialog, you can continue interacting with the resource, although this is not recommended.
-    ![Dialog shown when viewing a branched resource warning that the branch is inactive and prompting to activate it.](/docs/resources/foundry/global-branching/branch-inactive-dialog.png)
-
+  * A dialog warns you that the branch is inactive when you open a resource on it. Select **Activate branch** to activate the branch. If you instead close the dialog, you can continue interacting with the resource, although this is not recommended. <br><br>
+    ![Dialog shown when viewing a branched resource warning that the branch is inactive and prompting to activate it.](/docs/resources/foundry/global-branching/branch-inactive-dialog.png) <br><br>
 * **Archived:** A branch that is no longer being worked on; archiving is always manual. Branch owners will receive both an email notification and an in-platform notification. De-indexing, build failure, and data deletion on archived branches work in the same way as on inactive branches. Metadata, such as resources previously modified, is retained, and archived branches can be restored. Archived branches do not appear in the branch selector, but can be opened and restored in the Global Branching application.
-  * A dialog warns you that the branch is archived when you open a resource on it. Select **Restore branch** to restore the branch. If you instead close the dialog, you can continue interacting with the resource, although this is not recommended.
-    ![Dialog shown when viewing a branched resource warning that the branch is archived and prompting to restore it.](/docs/resources/foundry/global-branching/branch-archived-dialog.png)
-
+  * A dialog warns you that the branch is archived when you open a resource on it. Select **Restore branch** to restore the branch. If you instead close the dialog, you can continue interacting with the resource, although this is not recommended. <br><br>
+    ![Dialog shown when viewing a branched resource warning that the branch is archived and prompting to restore it.](/docs/resources/foundry/global-branching/branch-archived-dialog.png) <br><br>
 * **Merged:** A branch whose proposal has been merged. Merged branches are terminal: they cannot be restored, do not appear in the branch selector, and are only accessible from the Global Branching application.
 
 #### Preventing branch inactivity
@@ -184,4 +189,3 @@ A proposal can be in one of three states:
 * **Open:** A proposal that is in progress or approved.
 * **Merged:** A proposal that has been merged into the `main` branch.
 * **Closed:** A proposal that has been closed and was not merged.
-
