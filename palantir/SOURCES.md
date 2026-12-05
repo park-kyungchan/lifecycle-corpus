@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 3508 | 3512 |
+| `docs/foundry` | 3658 | 3662 |
 | `docs/gotham` | 9 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -749,7 +749,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | December 2026 | palantir/docs/foundry/announcements/2026-12.md | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | palantir/docs/foundry/announcements/release-notes.md | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
 
-#### foundry/api (150/150 copied)
+#### foundry/api (300/300 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -903,6 +903,156 @@ Hierarchical catalog of documentation pages and other official publications.
 | Branch basics | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/branch-basics.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/branch-basics/ |
 | Create Branch | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/create-branch.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/create-branch/ |
 | Delete Branch | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/delete-branch.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/delete-branch/ |
+| Get Branch Transaction History | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch-transaction-history.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch-transaction-history/ |
+| Get Branch | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch/ |
+| List Branches | palantir/docs/foundry/api/v2/datasets-v2-resources/branches/list-branches.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/branches/list-branches/ |
+| Create Dataset | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/create-dataset.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/create-dataset/ |
+| Dataset basics | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/dataset-basics.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/dataset-basics/ |
+| Get Dataset Health Check Reports | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-check-reports.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-check-reports/ |
+| Get Dataset Health Checks | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-checks.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-checks/ |
+| Get Dataset Jobs | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-jobs.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-jobs/ |
+| Get Dataset Schedules | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schedules.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schedules/ |
+| Get Dataset Schema | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schema.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schema/ |
+| Get Dataset | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset/ |
+| Get Schema Datasets Batch | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-schema-datasets-batch.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/get-schema-datasets-batch/ |
+| List Transactions Of Dataset | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/list-transactions-of-dataset.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/list-transactions-of-dataset/ |
+| Put Dataset Schema | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/put-dataset-schema.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/put-dataset-schema/ |
+| Read Table Dataset | palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/read-table-dataset.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/datasets/read-table-dataset/ |
+| Delete File | palantir/docs/foundry/api/v2/datasets-v2-resources/files/delete-file.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/files/delete-file/ |
+| File basics | palantir/docs/foundry/api/v2/datasets-v2-resources/files/file-basics.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/files/file-basics/ |
+| Get File Content | palantir/docs/foundry/api/v2/datasets-v2-resources/files/get-file-content.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/files/get-file-content/ |
+| Get File | palantir/docs/foundry/api/v2/datasets-v2-resources/files/get-file.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/files/get-file/ |
+| List Files | palantir/docs/foundry/api/v2/datasets-v2-resources/files/list-files.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/files/list-files/ |
+| Upload File | palantir/docs/foundry/api/v2/datasets-v2-resources/files/upload-file.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/files/upload-file/ |
+| Abort Transaction | palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/abort-transaction.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/transactions/abort-transaction/ |
+| Commit Transaction | palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/commit-transaction.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/transactions/commit-transaction/ |
+| Create Transaction | palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/create-transaction.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/transactions/create-transaction/ |
+| Get Transaction | palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/get-transaction.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/transactions/get-transaction/ |
+| Transaction basics | palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/transaction-basics.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/transactions/transaction-basics/ |
+| Add Backing Datasets | palantir/docs/foundry/api/v2/datasets-v2-resources/views/add-backing-datasets.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/add-backing-datasets/ |
+| Add Primary Key | palantir/docs/foundry/api/v2/datasets-v2-resources/views/add-primary-key.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/add-primary-key/ |
+| Create View | palantir/docs/foundry/api/v2/datasets-v2-resources/views/create-view.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/create-view/ |
+| Get View | palantir/docs/foundry/api/v2/datasets-v2-resources/views/get-view.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/get-view/ |
+| Remove Backing Datasets | palantir/docs/foundry/api/v2/datasets-v2-resources/views/remove-backing-datasets.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/remove-backing-datasets/ |
+| Replace Backing Datasets | palantir/docs/foundry/api/v2/datasets-v2-resources/views/replace-backing-datasets.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/replace-backing-datasets/ |
+| View basics | palantir/docs/foundry/api/v2/datasets-v2-resources/views/view-basics.md | https://www.palantir.com/docs/foundry/api/v2/datasets-v2-resources/views/view-basics/ |
+| Create Folder | palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/create-folder.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/create-folder/ |
+| Folder basics | palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/folder-basics.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/folder-basics/ |
+| Get Folder | palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folder.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folder/ |
+| Get Folders Batch | palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch/ |
+| List Children Of Folder | palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder/ |
+| Add Project Resource References | palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references/ |
+| List Project Resource References | palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references/ |
+| Project Resource Reference basics | palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics/ |
+| Remove Project Resource References | palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references/ |
+| Add Organizations | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations/ |
+| Create Project From Template | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template/ |
+| Create Project | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project/ |
+| Get Project | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project/ |
+| List Organizations Of Project | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/list-organizations-of-project.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/list-organizations-of-project/ |
+| Project basics | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/project-basics.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/project-basics/ |
+| Remove Organizations | palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/remove-organizations.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/remove-organizations/ |
+| Add Resource Roles | palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/add-resource-roles.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/add-resource-roles/ |
+| List Resource Roles | palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles/ |
+| Remove Resource Roles | palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles/ |
+| Resource Role basics | palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/resource-role-basics.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/resource-role-basics/ |
+| Add Markings | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings/ |
+| Delete Resource | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource/ |
+| Get Access Requirements | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements/ |
+| Get By Path Resources Batch | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path-resources-batch.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path-resources-batch/ |
+| Get By Path | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path/ |
+| Get Resource | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resource.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resource/ |
+| Get Resources Batch | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resources-batch.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resources-batch/ |
+| List Markings Of Resource | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/list-markings-of-resource.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/list-markings-of-resource/ |
+| Permanently Delete Resource | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/permanently-delete-resource.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/permanently-delete-resource/ |
+| Remove Markings | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/remove-markings.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/remove-markings/ |
+| Resource basics | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/resource-basics.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/resource-basics/ |
+| Restore Resource | palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/restore-resource.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/restore-resource/ |
+| List Spaces | palantir/docs/foundry/api/v2/filesystem-v2-resources/spaces/list-spaces.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/spaces/list-spaces/ |
+| Space basics | palantir/docs/foundry/api/v2/filesystem-v2-resources/spaces/space-basics.md | https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/spaces/space-basics/ |
+| Execute Query | palantir/docs/foundry/api/v2/functions-v2-resources/queries/execute-query.md | https://www.palantir.com/docs/foundry/api/v2/functions-v2-resources/queries/execute-query/ |
+| Get By Rid Queries Batch | palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid-queries-batch.md | https://www.palantir.com/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid-queries-batch/ |
+| Get By Rid | palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid.md | https://www.palantir.com/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid/ |
+| Get Query | palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-query.md | https://www.palantir.com/docs/foundry/api/v2/functions-v2-resources/queries/get-query/ |
+| Query basics | palantir/docs/foundry/api/v2/functions-v2-resources/queries/query-basics.md | https://www.palantir.com/docs/foundry/api/v2/functions-v2-resources/queries/query-basics/ |
+| Streaming Execute Query | palantir/docs/foundry/api/v2/functions-v2-resources/queries/streaming-execute-query.md | https://www.palantir.com/docs/foundry/api/v2/functions-v2-resources/queries/streaming-execute-query/ |
+| Authentication | palantir/docs/foundry/api/v2/general/overview/authentication.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/authentication/ |
+| Errors | palantir/docs/foundry/api/v2/general/overview/errors.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/errors/ |
+| Getting started | palantir/docs/foundry/api/v2/general/overview/getting-started.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/getting-started/ |
+| Introduction | palantir/docs/foundry/api/v2/general/overview/introduction.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/introduction/ |
+| Limits | palantir/docs/foundry/api/v2/general/overview/limits.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/limits/ |
+| Paging | palantir/docs/foundry/api/v2/general/overview/paging.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/paging/ |
+| Software development kit (SDK) | palantir/docs/foundry/api/v2/general/overview/sdks.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/sdks/ |
+| Versioning | palantir/docs/foundry/api/v2/general/overview/versioning.md | https://www.palantir.com/docs/foundry/api/v2/general/overview/versioning/ |
+| Anthropic Messages (Proxy) | palantir/docs/foundry/api/v2/llm-apis/models/anthropic-messages-proxy.md | https://www.palantir.com/docs/foundry/api/v2/llm-apis/models/anthropic-messages-proxy/ |
+| OpenAI Chat Completions (Proxy) | palantir/docs/foundry/api/v2/llm-apis/models/openai-chat-completions-proxy.md | https://www.palantir.com/docs/foundry/api/v2/llm-apis/models/openai-chat-completions-proxy/ |
+| OpenAI Embeddings (Proxy) | palantir/docs/foundry/api/v2/llm-apis/models/openai-embeddings-proxy.md | https://www.palantir.com/docs/foundry/api/v2/llm-apis/models/openai-embeddings-proxy/ |
+| OpenAI Responses (Proxy) | palantir/docs/foundry/api/v2/llm-apis/models/openai-responses-proxy.md | https://www.palantir.com/docs/foundry/api/v2/llm-apis/models/openai-responses-proxy/ |
+| Invocation Object basics | palantir/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/invocation-object-basics.md | https://www.palantir.com/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/invocation-object-basics/ |
+| Render Invocation Object | palantir/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/render-invocation-object.md | https://www.palantir.com/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/render-invocation-object/ |
+| Generic Symbol | palantir/docs/foundry/api/v2/map-rendering-v2-resources/symbols/generic-symbol.md | https://www.palantir.com/docs/foundry/api/v2/map-rendering-v2-resources/symbols/generic-symbol/ |
+| Symbol basics | palantir/docs/foundry/api/v2/map-rendering-v2-resources/symbols/symbol-basics.md | https://www.palantir.com/docs/foundry/api/v2/map-rendering-v2-resources/symbols/symbol-basics/ |
+| Abort Media Transaction | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/abort-media-transaction.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/abort-media-transaction/ |
+| Clear Media Item At Path | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/clear-media-item-at-path.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/clear-media-item-at-path/ |
+| Commit Media Transaction | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/commit-media-transaction.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/commit-media-transaction/ |
+| Create Media Transaction | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/create-media-transaction.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/create-media-transaction/ |
+| Get Media Item Info | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-info.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-info/ |
+| Get Media Item Metadata | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-metadata.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-metadata/ |
+| Get Media Item Reference | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-reference.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-reference/ |
+| Get Media Item Rid By Path | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-rid-by-path.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-rid-by-path/ |
+| Get Media Set | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-set.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-set/ |
+| Get Transformation Job Result | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-result.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-result/ |
+| Get Transformation Job Status | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-status.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-status/ |
+| Media Set basics | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/media-set-basics.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/media-set-basics/ |
+| Put Media Item | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/put-media-item.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/put-media-item/ |
+| Read Media Item | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-media-item.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-media-item/ |
+| Read Original Media Item | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-original-media-item.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-original-media-item/ |
+| Register Media Item | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/register-media-item.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/register-media-item/ |
+| Transform Media Item | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/transform-media-item.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/transform-media-item/ |
+| Upload Media | palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/upload-media.md | https://www.palantir.com/docs/foundry/api/v2/media-sets-v2-resources/media-sets/upload-media/ |
+| Experiment Artifact Table basics | palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/experiment-artifact-table-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/artifact-tables/experiment-artifact-table-basics/ |
+| Json Experiment Artifact Table | palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/json-experiment-artifact-table.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/artifact-tables/json-experiment-artifact-table/ |
+| Parquet Experiment Artifact Table | palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/parquet-experiment-artifact-table.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/artifact-tables/parquet-experiment-artifact-table/ |
+| Experiment Series basics | palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/experiment-series-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/experiment-series-list/experiment-series-basics/ |
+| Json Experiment Series | palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/json-experiment-series.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/experiment-series-list/json-experiment-series/ |
+| Parquet Experiment Series | palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/parquet-experiment-series.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/experiment-series-list/parquet-experiment-series/ |
+| Experiment basics | palantir/docs/foundry/api/v2/models-v2-resources/experiments/experiment-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/experiments/experiment-basics/ |
+| Get Experiment | palantir/docs/foundry/api/v2/models-v2-resources/experiments/get-experiment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/experiments/get-experiment/ |
+| Search Experiments | palantir/docs/foundry/api/v2/models-v2-resources/experiments/search-experiments.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/experiments/search-experiments/ |
+| Create Live Deployment | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/create-live-deployment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/create-live-deployment/ |
+| Disable Live Deployment | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment/ |
+| Get Live Deployment | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment/ |
+| List Live Deployments | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments/ |
+| Live Deployment basics | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics/ |
+| Replace Live Deployment | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/replace-live-deployment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/replace-live-deployment/ |
+| Start Live Deployment | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/start-live-deployment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/start-live-deployment/ |
+| Transform Json Live Deployment | palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/transform-json-live-deployment.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/live-deployments/transform-json-live-deployment/ |
+| Create Model Function | palantir/docs/foundry/api/v2/models-v2-resources/model-functions/create-model-function.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/create-model-function/ |
+| Get Model Function | palantir/docs/foundry/api/v2/models-v2-resources/model-functions/get-model-function.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/get-model-function/ |
+| Model Function basics | palantir/docs/foundry/api/v2/models-v2-resources/model-functions/model-function-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/model-function-basics/ |
+| Replace Model Function | palantir/docs/foundry/api/v2/models-v2-resources/model-functions/replace-model-function.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/replace-model-function/ |
+| Create Model Studio Config Version | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/create-model-studio-config-version.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/create-model-studio-config-version/ |
+| Get Model Studio Config Version | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/get-model-studio-config-version.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/get-model-studio-config-version/ |
+| Latest Model Studio Config Versions | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/latest-model-studio-config-versions.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/latest-model-studio-config-versions/ |
+| List Model Studio Config Versions | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/list-model-studio-config-versions.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/list-model-studio-config-versions/ |
+| Model Studio Config Version basics | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/model-studio-config-version-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/model-studio-config-version-basics/ |
+| List Model Studio Runs | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-runs/list-model-studio-runs.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-runs/list-model-studio-runs/ |
+| Model Studio Run basics | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-runs/model-studio-run-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-runs/model-studio-run-basics/ |
+| Get Model Studio Trainer | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-trainers/get-model-studio-trainer.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-trainers/get-model-studio-trainer/ |
+| List Model Studio Trainers | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-trainers/list-model-studio-trainers.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-trainers/list-model-studio-trainers/ |
+| Model Studio Trainer basics | palantir/docs/foundry/api/v2/models-v2-resources/model-studio-trainers/model-studio-trainer-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-trainers/model-studio-trainer-basics/ |
+| Create Model Studio | palantir/docs/foundry/api/v2/models-v2-resources/model-studios/create-model-studio.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studios/create-model-studio/ |
+| Get Model Studio | palantir/docs/foundry/api/v2/models-v2-resources/model-studios/get-model-studio.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studios/get-model-studio/ |
+| Launch Model Studio | palantir/docs/foundry/api/v2/models-v2-resources/model-studios/launch-model-studio.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studios/launch-model-studio/ |
+| Model Studio basics | palantir/docs/foundry/api/v2/models-v2-resources/model-studios/model-studio-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studios/model-studio-basics/ |
+| Get Model Version | palantir/docs/foundry/api/v2/models-v2-resources/model-versions/get-model-version.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-versions/get-model-version/ |
+| List Model Versions | palantir/docs/foundry/api/v2/models-v2-resources/model-versions/list-model-versions.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-versions/list-model-versions/ |
+| Model Version basics | palantir/docs/foundry/api/v2/models-v2-resources/model-versions/model-version-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-versions/model-version-basics/ |
+| Create Model | palantir/docs/foundry/api/v2/models-v2-resources/models/create-model.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/models/create-model/ |
+| Get Model | palantir/docs/foundry/api/v2/models-v2-resources/models/get-model.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/models/get-model/ |
+| Model basics | palantir/docs/foundry/api/v2/models-v2-resources/models/model-basics.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/models/model-basics/ |
+| Promote Version Model | palantir/docs/foundry/api/v2/models-v2-resources/models/promote-version-model.md | https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/models/promote-version-model/ |
+| Create Export Job | palantir/docs/foundry/api/v2/notepad-v2-resources/export-jobs/create-export-job.md | https://www.palantir.com/docs/foundry/api/v2/notepad-v2-resources/export-jobs/create-export-job/ |
 
 #### foundry/api-reference (52/53 copied)
 
