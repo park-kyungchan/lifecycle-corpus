@@ -380,13 +380,13 @@
 {"url": "https://www.palantir.com/docs/foundry/agents/scoped-permissions/", "section": "foundry/agents", "title": "Scoped permissions for pro-code agents", "path": "palantir/docs/foundry/agents/scoped-permissions.md"}
 {"url": "https://www.palantir.com/docs/foundry/agents/sources/", "section": "foundry/agents", "title": "Connect pro-code agents to external systems", "path": "palantir/docs/foundry/agents/sources.md"}
 {"url": "https://www.palantir.com/docs/foundry/agents/use-cases/", "section": "foundry/agents", "title": "Use cases for pro-code agents", "path": "palantir/docs/foundry/agents/use-cases.md"}
-{"url": "https://www.palantir.com/docs/foundry/ai-fde/admin-configuration/", "section": "foundry/ai-fde", "title": "Admin configuration", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ai-fde/aip-skills/", "section": "foundry/ai-fde", "title": "AIP skills", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ai-fde/best-practices/", "section": "foundry/ai-fde", "title": "Best practices", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ai-fde/modes-and-capabilities/", "section": "foundry/ai-fde", "title": "Modes and capabilities", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/ai-fde/navigation/", "section": "foundry/ai-fde", "title": "Navigation", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/ai-fde/admin-configuration/", "section": "foundry/ai-fde", "title": "Admin configuration", "path": "palantir/docs/foundry/ai-fde/admin-configuration.md"}
+{"url": "https://www.palantir.com/docs/foundry/ai-fde/aip-skills/", "section": "foundry/ai-fde", "title": "AIP skills", "path": "palantir/docs/foundry/ai-fde/aip-skills.md"}
+{"url": "https://www.palantir.com/docs/foundry/ai-fde/best-practices/", "section": "foundry/ai-fde", "title": "Best practices", "path": "palantir/docs/foundry/ai-fde/best-practices.md"}
+{"url": "https://www.palantir.com/docs/foundry/ai-fde/modes-and-capabilities/", "section": "foundry/ai-fde", "title": "Modes and capabilities", "path": "palantir/docs/foundry/ai-fde/modes-and-capabilities.md"}
+{"url": "https://www.palantir.com/docs/foundry/ai-fde/navigation/", "section": "foundry/ai-fde", "title": "Navigation", "path": "palantir/docs/foundry/ai-fde/navigation.md"}
 {"url": "https://www.palantir.com/docs/foundry/ai-fde/overview/", "section": "foundry/ai-fde", "title": "Overview", "path": "palantir/docs/foundry/ai-fde/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/", "section": "foundry/ai-fde", "title": "Pre-fill sessions with URL parameters", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/", "section": "foundry/ai-fde", "title": "Pre-fill sessions with URL parameters", "path": "palantir/docs/foundry/ai-fde/prefill-sessions.md"}
 {"url": "https://www.palantir.com/docs/foundry/ai-fde/security-and-governance/", "section": "foundry/ai-fde", "title": "Security and governance", "path": "palantir/docs/foundry/ai-fde/security-and-governance.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-analyst/admin-configuration/", "section": "foundry/aip-analyst", "title": "Admin configuration", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/aip-analyst/analysis-resources/", "section": "foundry/aip-analyst", "title": "Analysis resources", "path": null}
@@ -407,36 +407,36 @@
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/results-dataset/", "section": "foundry/aip-evals", "title": "Write run results to a dataset", "path": "palantir/docs/foundry/aip-evals/results-dataset.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evals/run-suite/", "section": "foundry/aip-evals", "title": "Run an evaluation suite", "path": "palantir/docs/foundry/aip-evals/run-suite.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-evolve/overview/", "section": "foundry/aip-evolve", "title": "Overview", "path": "palantir/docs/foundry/aip-evolve/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/log-permissioning/", "section": "foundry/aip-observability", "title": "Log permissions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/log-search/", "section": "foundry/aip-observability", "title": "Log search", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/metrics/", "section": "foundry/aip-observability", "title": "Metrics", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/log-permissioning/", "section": "foundry/aip-observability", "title": "Log permissions", "path": "palantir/docs/foundry/aip-observability/log-permissioning.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/log-search/", "section": "foundry/aip-observability", "title": "Log search", "path": "palantir/docs/foundry/aip-observability/log-search.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/metrics/", "section": "foundry/aip-observability", "title": "Metrics", "path": "palantir/docs/foundry/aip-observability/metrics.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip-observability/overview/", "section": "foundry/aip-observability", "title": "", "path": "palantir/docs/foundry/aip-observability/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/performance-monitoring-and-optimization/", "section": "foundry/aip-observability", "title": "Performance monitoring and optimization", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/run-history/", "section": "foundry/aip-observability", "title": "Execution history", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/service-logs-and-debugging/", "section": "foundry/aip-observability", "title": "Logging and debugging", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip-observability/trace-view/", "section": "foundry/aip-observability", "title": "Tracing", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/performance-monitoring-and-optimization/", "section": "foundry/aip-observability", "title": "Performance monitoring and optimization", "path": "palantir/docs/foundry/aip-observability/performance-monitoring-and-optimization.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/run-history/", "section": "foundry/aip-observability", "title": "Execution history", "path": "palantir/docs/foundry/aip-observability/run-history.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/service-logs-and-debugging/", "section": "foundry/aip-observability", "title": "Logging and debugging", "path": "palantir/docs/foundry/aip-observability/service-logs-and-debugging.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip-observability/trace-view/", "section": "foundry/aip-observability", "title": "Tracing", "path": "palantir/docs/foundry/aip-observability/trace-view.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip/agent-stack/", "section": "foundry/aip", "title": "Overview", "path": "palantir/docs/foundry/aip/agent-stack.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip/aip-compute-usage/", "section": "foundry/aip", "title": "Compute usage with AIP", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip/aip-compute-usage/", "section": "foundry/aip", "title": "Compute usage with AIP", "path": "palantir/docs/foundry/aip/aip-compute-usage.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip/aip-features/", "section": "foundry/aip", "title": "AIP features", "path": "palantir/docs/foundry/aip/aip-features.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip/aip-observability/", "section": "foundry/aip", "title": "Ontology and AIP observability", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/aip-security/", "section": "foundry/aip", "title": "AIP security and privacy", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/best-practices-prompt-engineering/", "section": "foundry/aip", "title": "Best practices for LLM prompt engineering", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/bring-your-own-model/", "section": "foundry/aip", "title": "Bring your own model to AIP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/build-a-proxy-or-federation-layer/", "section": "foundry/aip", "title": "Build a proxy or federation layer with AIP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/chat-completion-function-interface-quickstart/", "section": "foundry/aip", "title": "", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/compute-module-backed-models/", "section": "foundry/aip", "title": "Models backed by compute modules", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/control-llm-data-access-with-markings/", "section": "foundry/aip", "title": "Control LLM data access with Markings", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/enable-aip-features/", "section": "foundry/aip", "title": "Enable AIP features", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/ethics-governance/", "section": "foundry/aip", "title": "AI ethics and governance", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/getting-started-with-aip/", "section": "foundry/aip", "title": "Get started with AIP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/llm-capacity-management/", "section": "foundry/aip", "title": "LLM capacity management", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/llm-enrollment-rate-limits/", "section": "foundry/aip", "title": "LLM enrollment rate limits", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/llm-provider-compatible-apis/", "section": "foundry/aip", "title": "LLM-provider compatible APIs", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip/aip-observability/", "section": "foundry/aip", "title": "Ontology and AIP observability", "path": "palantir/docs/foundry/aip/aip-observability.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/aip-security/", "section": "foundry/aip", "title": "AIP security and privacy", "path": "palantir/docs/foundry/aip/aip-security.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/best-practices-prompt-engineering/", "section": "foundry/aip", "title": "Best practices for LLM prompt engineering", "path": "palantir/docs/foundry/aip/best-practices-prompt-engineering.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/bring-your-own-model/", "section": "foundry/aip", "title": "Bring your own model to AIP", "path": "palantir/docs/foundry/aip/bring-your-own-model.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/build-a-proxy-or-federation-layer/", "section": "foundry/aip", "title": "Build a proxy or federation layer with AIP", "path": "palantir/docs/foundry/aip/build-a-proxy-or-federation-layer.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/chat-completion-function-interface-quickstart/", "section": "foundry/aip", "title": "", "path": "palantir/docs/foundry/aip/chat-completion-function-interface-quickstart.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/compute-module-backed-models/", "section": "foundry/aip", "title": "Models backed by compute modules", "path": "palantir/docs/foundry/aip/compute-module-backed-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/control-llm-data-access-with-markings/", "section": "foundry/aip", "title": "Control LLM data access with Markings", "path": "palantir/docs/foundry/aip/control-llm-data-access-with-markings.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/enable-aip-features/", "section": "foundry/aip", "title": "Enable AIP features", "path": "palantir/docs/foundry/aip/enable-aip-features.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/ethics-governance/", "section": "foundry/aip", "title": "AI ethics and governance", "path": "palantir/docs/foundry/aip/ethics-governance.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/getting-started-with-aip/", "section": "foundry/aip", "title": "Get started with AIP", "path": "palantir/docs/foundry/aip/getting-started-with-aip.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/llm-capacity-management/", "section": "foundry/aip", "title": "LLM capacity management", "path": "palantir/docs/foundry/aip/llm-capacity-management.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/llm-enrollment-rate-limits/", "section": "foundry/aip", "title": "LLM enrollment rate limits", "path": "palantir/docs/foundry/aip/llm-enrollment-rate-limits.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/llm-provider-compatible-apis/", "section": "foundry/aip", "title": "LLM-provider compatible APIs", "path": "palantir/docs/foundry/aip/llm-provider-compatible-apis.md"}
 {"url": "https://www.palantir.com/docs/foundry/aip/overview/", "section": "foundry/aip", "title": "Overview", "path": "palantir/docs/foundry/aip/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/aip/rest-api-backed-models/", "section": "foundry/aip", "title": "Models backed by external sources (REST API)", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/self-host-models/", "section": "foundry/aip", "title": "Self-host models with AIP", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/supported-llms/", "section": "foundry/aip", "title": "Supported LLMs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/aip/use-registered-llm/", "section": "foundry/aip", "title": "", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/aip/rest-api-backed-models/", "section": "foundry/aip", "title": "Models backed by external sources (REST API)", "path": "palantir/docs/foundry/aip/rest-api-backed-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/self-host-models/", "section": "foundry/aip", "title": "Self-host models with AIP", "path": "palantir/docs/foundry/aip/self-host-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/supported-llms/", "section": "foundry/aip", "title": "Supported LLMs", "path": "palantir/docs/foundry/aip/supported-llms.md"}
+{"url": "https://www.palantir.com/docs/foundry/aip/use-registered-llm/", "section": "foundry/aip", "title": "", "path": "palantir/docs/foundry/aip/use-registered-llm.md"}
 {"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/architecture/", "section": "foundry/analytics-connectivity", "title": "Architecture", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/downloads/", "section": "foundry/analytics-connectivity", "title": "Downloads", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/analytics-connectivity/excel/", "section": "foundry/analytics-connectivity", "title": "Excel", "path": null}
@@ -499,30 +499,30 @@
 {"url": "https://www.palantir.com/docs/foundry/announcements/2024-10/", "section": "foundry/announcements", "title": "October 2024", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2024-11/", "section": "foundry/announcements", "title": "November 2024", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2024-12/", "section": "foundry/announcements", "title": "December 2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-01/", "section": "foundry/announcements", "title": "January 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-02/", "section": "foundry/announcements", "title": "February 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-03/", "section": "foundry/announcements", "title": "March 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-04/", "section": "foundry/announcements", "title": "April 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-05/", "section": "foundry/announcements", "title": "May 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-06/", "section": "foundry/announcements", "title": "June 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-07/", "section": "foundry/announcements", "title": "July 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-08/", "section": "foundry/announcements", "title": "August 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-09/", "section": "foundry/announcements", "title": "September 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-10/", "section": "foundry/announcements", "title": "October 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-11/", "section": "foundry/announcements", "title": "November 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2025-12/", "section": "foundry/announcements", "title": "December 2025", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-01/", "section": "foundry/announcements", "title": "January 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-02/", "section": "foundry/announcements", "title": "February 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-03/", "section": "foundry/announcements", "title": "March 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-04/", "section": "foundry/announcements", "title": "April 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-05/", "section": "foundry/announcements", "title": "May 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-06/", "section": "foundry/announcements", "title": "June 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-07/", "section": "foundry/announcements", "title": "July 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-08/", "section": "foundry/announcements", "title": "August 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-09/", "section": "foundry/announcements", "title": "September 2026", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-10/", "section": "foundry/announcements", "title": "October 2026", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-01/", "section": "foundry/announcements", "title": "January 2025", "path": "palantir/docs/foundry/announcements/2025-01.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-02/", "section": "foundry/announcements", "title": "February 2025", "path": "palantir/docs/foundry/announcements/2025-02.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-03/", "section": "foundry/announcements", "title": "March 2025", "path": "palantir/docs/foundry/announcements/2025-03.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-04/", "section": "foundry/announcements", "title": "April 2025", "path": "palantir/docs/foundry/announcements/2025-04.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-05/", "section": "foundry/announcements", "title": "May 2025", "path": "palantir/docs/foundry/announcements/2025-05.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-06/", "section": "foundry/announcements", "title": "June 2025", "path": "palantir/docs/foundry/announcements/2025-06.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-07/", "section": "foundry/announcements", "title": "July 2025", "path": "palantir/docs/foundry/announcements/2025-07.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-08/", "section": "foundry/announcements", "title": "August 2025", "path": "palantir/docs/foundry/announcements/2025-08.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-09/", "section": "foundry/announcements", "title": "September 2025", "path": "palantir/docs/foundry/announcements/2025-09.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-10/", "section": "foundry/announcements", "title": "October 2025", "path": "palantir/docs/foundry/announcements/2025-10.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-11/", "section": "foundry/announcements", "title": "November 2025", "path": "palantir/docs/foundry/announcements/2025-11.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2025-12/", "section": "foundry/announcements", "title": "December 2025", "path": "palantir/docs/foundry/announcements/2025-12.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-01/", "section": "foundry/announcements", "title": "January 2026", "path": "palantir/docs/foundry/announcements/2026-01.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-02/", "section": "foundry/announcements", "title": "February 2026", "path": "palantir/docs/foundry/announcements/2026-02.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-03/", "section": "foundry/announcements", "title": "March 2026", "path": "palantir/docs/foundry/announcements/2026-03.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-04/", "section": "foundry/announcements", "title": "April 2026", "path": "palantir/docs/foundry/announcements/2026-04.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-05/", "section": "foundry/announcements", "title": "May 2026", "path": "palantir/docs/foundry/announcements/2026-05.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-06/", "section": "foundry/announcements", "title": "June 2026", "path": "palantir/docs/foundry/announcements/2026-06.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-07/", "section": "foundry/announcements", "title": "July 2026", "path": "palantir/docs/foundry/announcements/2026-07.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-08/", "section": "foundry/announcements", "title": "August 2026", "path": "palantir/docs/foundry/announcements/2026-08.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-09/", "section": "foundry/announcements", "title": "September 2026", "path": "palantir/docs/foundry/announcements/2026-09.md"}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-10/", "section": "foundry/announcements", "title": "October 2026", "path": "palantir/docs/foundry/announcements/2026-10.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-11/", "section": "foundry/announcements", "title": "November 2026", "path": "palantir/docs/foundry/announcements/2026-11.md"}
-{"url": "https://www.palantir.com/docs/foundry/announcements/2026-12/", "section": "foundry/announcements", "title": "December 2026", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/announcements/2026-12/", "section": "foundry/announcements", "title": "December 2026", "path": "palantir/docs/foundry/announcements/2026-12.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/release-notes/", "section": "foundry/announcements", "title": "Release notes", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/", "section": "foundry/api-reference", "title": "API Reference ↗", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/app-building/analytics-operations/", "section": "foundry/app-building", "title": "Connecting analytics to operations", "path": null}
@@ -533,12 +533,12 @@
 {"url": "https://www.palantir.com/docs/foundry/approvals/overview/", "section": "foundry/approvals", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/approvals/review-a-request/", "section": "foundry/approvals", "title": "Review a request", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/aip-architecture/", "section": "foundry/architecture-center", "title": "AIP architecture overview", "path": "palantir/docs/foundry/architecture-center/aip-architecture.md"}
-{"url": "https://www.palantir.com/docs/foundry/architecture-center/interoperability/", "section": "foundry/architecture-center", "title": "Interoperability", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/architecture-center/multimodal-data-plane/", "section": "foundry/architecture-center", "title": "The Multimodal Data Plane", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/architecture-center/interoperability/", "section": "foundry/architecture-center", "title": "Interoperability", "path": "palantir/docs/foundry/architecture-center/interoperability.md"}
+{"url": "https://www.palantir.com/docs/foundry/architecture-center/multimodal-data-plane/", "section": "foundry/architecture-center", "title": "The Multimodal Data Plane", "path": "palantir/docs/foundry/architecture-center/multimodal-data-plane.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/ontology-system/", "section": "foundry/architecture-center", "title": "The Ontology system", "path": "palantir/docs/foundry/architecture-center/ontology-system.md"}
-{"url": "https://www.palantir.com/docs/foundry/architecture-center/overview/", "section": "foundry/architecture-center", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/architecture-center/overview/", "section": "foundry/architecture-center", "title": "Overview", "path": "palantir/docs/foundry/architecture-center/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/architecture-center/platforms/", "section": "foundry/architecture-center", "title": "AIP, Foundry, and Apollo", "path": "palantir/docs/foundry/architecture-center/platforms.md"}
-{"url": "https://www.palantir.com/docs/foundry/architecture-center/rubix/", "section": "foundry/architecture-center", "title": "The Rubix substrate", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/architecture-center/rubix/", "section": "foundry/architecture-center", "title": "The Rubix substrate", "path": "palantir/docs/foundry/architecture-center/rubix.md"}
 {"url": "https://www.palantir.com/docs/foundry/assist/adding-documentation-to-aip-assist/", "section": "foundry/assist", "title": "Serve custom content sources to users", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/assist/agents-in-aip-assist/", "section": "foundry/assist", "title": "Deploy custom source-backed AIP Chatbots", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/assist/aip-assist-custom-docs-overview/", "section": "foundry/assist", "title": "Overview", "path": null}
@@ -902,17 +902,17 @@
 {"url": "https://www.palantir.com/docs/foundry/carbon/workspaces-navigation/", "section": "foundry/carbon", "title": "Configure navigation between workspaces", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/carbon/workspaces-overview/", "section": "foundry/carbon", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/carbon/workspaces-updates/", "section": "foundry/carbon", "title": "Configure workspace updates", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/application-state/", "section": "foundry/chatbot-studio", "title": "Application state", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/chatbots-as-functions/", "section": "foundry/chatbot-studio", "title": "Chatbots as Functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/citations/", "section": "foundry/chatbot-studio", "title": "Citations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/commands-as-tools/", "section": "foundry/chatbot-studio", "title": "Use commands as tools in AIP Chatbot Studio", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/core-concepts/", "section": "foundry/chatbot-studio", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/foundry-apis/", "section": "foundry/chatbot-studio", "title": "Use AIP Chatbots through Foundry APIs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/getting-started/", "section": "foundry/chatbot-studio", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/marketplace/", "section": "foundry/chatbot-studio", "title": "Distribute AIP Chatbots using Marketplace", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/overview/", "section": "foundry/chatbot-studio", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/retrieval-context/", "section": "foundry/chatbot-studio", "title": "Context types", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/", "section": "foundry/chatbot-studio", "title": "Session logging", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/application-state/", "section": "foundry/chatbot-studio", "title": "Application state", "path": "palantir/docs/foundry/chatbot-studio/application-state.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/chatbots-as-functions/", "section": "foundry/chatbot-studio", "title": "Chatbots as Functions", "path": "palantir/docs/foundry/chatbot-studio/chatbots-as-functions.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/citations/", "section": "foundry/chatbot-studio", "title": "Citations", "path": "palantir/docs/foundry/chatbot-studio/citations.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/commands-as-tools/", "section": "foundry/chatbot-studio", "title": "Use commands as tools in AIP Chatbot Studio", "path": "palantir/docs/foundry/chatbot-studio/commands-as-tools.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/core-concepts/", "section": "foundry/chatbot-studio", "title": "Core concepts", "path": "palantir/docs/foundry/chatbot-studio/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/foundry-apis/", "section": "foundry/chatbot-studio", "title": "Use AIP Chatbots through Foundry APIs", "path": "palantir/docs/foundry/chatbot-studio/foundry-apis.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/getting-started/", "section": "foundry/chatbot-studio", "title": "Getting started", "path": "palantir/docs/foundry/chatbot-studio/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/marketplace/", "section": "foundry/chatbot-studio", "title": "Distribute AIP Chatbots using Marketplace", "path": "palantir/docs/foundry/chatbot-studio/marketplace.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/overview/", "section": "foundry/chatbot-studio", "title": "Overview", "path": "palantir/docs/foundry/chatbot-studio/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/retrieval-context/", "section": "foundry/chatbot-studio", "title": "Context types", "path": "palantir/docs/foundry/chatbot-studio/retrieval-context.md"}
+{"url": "https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/", "section": "foundry/chatbot-studio", "title": "Session logging", "path": "palantir/docs/foundry/chatbot-studio/session-logging.md"}
 {"url": "https://www.palantir.com/docs/foundry/chatbot-studio/tools/", "section": "foundry/chatbot-studio", "title": "Overview", "path": "palantir/docs/foundry/chatbot-studio/tools.md"}
 {"url": "https://www.palantir.com/docs/foundry/checkpoints/checkpoint-types/", "section": "foundry/checkpoints", "title": "Checkpoint types", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace/", "section": "foundry/checkpoints", "title": "Add checkpoint configurations to a Marketplace product", "path": null}
@@ -1296,13 +1296,13 @@
 {"url": "https://www.palantir.com/docs/foundry/email/email-content-redaction/", "section": "foundry/email", "title": "Email content redaction", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/email/email-suppression-management/", "section": "foundry/email", "title": "Email suppression management", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/email/overview/", "section": "foundry/email", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/customize-metric-views/", "section": "foundry/evaluate-models", "title": "Customize modeling objective metric views", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/evaluator-binary-classification/", "section": "foundry/evaluate-models", "title": "Binary classification", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/evaluator-custom/", "section": "foundry/evaluate-models", "title": "Custom model evaluator", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/evaluator-regression/", "section": "foundry/evaluate-models", "title": "Regression", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/", "section": "foundry/evaluate-models", "title": "MetricSet reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/", "section": "foundry/evaluate-models", "title": "Automatically evaluate model performance", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/", "section": "foundry/evaluate-models", "title": "Evaluate model performance in code", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/customize-metric-views/", "section": "foundry/evaluate-models", "title": "Customize modeling objective metric views", "path": "palantir/docs/foundry/evaluate-models/customize-metric-views.md"}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/evaluator-binary-classification/", "section": "foundry/evaluate-models", "title": "Binary classification", "path": "palantir/docs/foundry/evaluate-models/evaluator-binary-classification.md"}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/evaluator-custom/", "section": "foundry/evaluate-models", "title": "Custom model evaluator", "path": "palantir/docs/foundry/evaluate-models/evaluator-custom.md"}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/evaluator-regression/", "section": "foundry/evaluate-models", "title": "Regression", "path": "palantir/docs/foundry/evaluate-models/evaluator-regression.md"}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/", "section": "foundry/evaluate-models", "title": "MetricSet reference", "path": "palantir/docs/foundry/evaluate-models/metric-sets-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/", "section": "foundry/evaluate-models", "title": "Automatically evaluate model performance", "path": "palantir/docs/foundry/evaluate-models/model-evaluation-automatic.md"}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/", "section": "foundry/evaluate-models", "title": "Evaluate model performance in code", "path": "palantir/docs/foundry/evaluate-models/model-evaluation-code.md"}
 {"url": "https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/", "section": "foundry/evaluate-models", "title": "Review model metrics in the evaluation dashboard", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/flow-capture/generate-documentation/", "section": "foundry/flow-capture", "title": "Generate documentation from a workflow", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/flow-capture/overview/", "section": "foundry/flow-capture", "title": "Overview", "path": null}
