@@ -8,14 +8,211 @@ Hierarchical catalog of documentation pages and other official publications.
 
 | Group | Copied | Total |
 | --- | --- | --- |
-| `docs/apollo` | 1 | 120 |
-| `docs/foundry` | 336 | 528 |
+| `docs/apollo` | 1 | 282 |
+| `docs/foundry` | 336 | 3261 |
+| `docs/gotham` | 0 | 9 |
 | `blog` | 4 | 4 |
 | `site` | 1 | 1 |
 
 ## Documentation
 
 ### apollo
+
+#### apollo/apollo-cli (0/127 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| apollo-cli | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli/ |
+| apollo-cli artifact-registry | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry/ |
+| apollo-cli artifact-registry list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry_list/ |
+| apollo-cli changerequest | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest/ |
+| apollo-cli changerequest approve | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_approve/ |
+| apollo-cli changerequest cancel | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_cancel/ |
+| apollo-cli changerequest comment | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_comment/ |
+| apollo-cli changerequest get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_get/ |
+| apollo-cli changerequest label | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label/ |
+| apollo-cli changerequest label add | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label_add/ |
+| apollo-cli changerequest label remove | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label_remove/ |
+| apollo-cli changerequest list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_list/ |
+| apollo-cli changerequest reject | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_reject/ |
+| apollo-cli changerequest reopen | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_reopen/ |
+| apollo-cli configure | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_configure/ |
+| apollo-cli cve | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve/ |
+| apollo-cli cve check | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_check/ |
+| apollo-cli cve grype | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_grype/ |
+| apollo-cli cve grype scan | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_grype_scan/ |
+| apollo-cli cve list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_list/ |
+| apollo-cli entity [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity/ |
+| apollo-cli entity aggregate [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_aggregate/ |
+| apollo-cli entity enforce [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_enforce/ |
+| apollo-cli entity get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_get/ |
+| apollo-cli entity install [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_install/ |
+| apollo-cli entity list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_list/ |
+| apollo-cli entity maintenancewindowoverride [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride/ |
+| apollo-cli entity maintenancewindowoverride create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride_create/ |
+| apollo-cli environment | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment/ |
+| apollo-cli environment artifact-registry | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry/ |
+| apollo-cli environment artifact-registry assign | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_assign/ |
+| apollo-cli environment artifact-registry list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_list/ |
+| apollo-cli environment artifact-registry unassign | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_unassign/ |
+| apollo-cli environment config | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config/ |
+| apollo-cli environment config apply | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config_apply/ |
+| apollo-cli environment config get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config_get/ |
+| apollo-cli environment create | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_create/ |
+| apollo-cli environment delete | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_delete/ |
+| apollo-cli environment get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_get/ |
+| apollo-cli environment list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_list/ |
+| apollo-cli environment manifest | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_manifest/ |
+| apollo-cli environment manifest generate | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_manifest_generate/ |
+| apollo-cli environment release-channel | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_release-channel/ |
+| apollo-cli environment release-channel set | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_release-channel_set/ |
+| apollo-cli environment setting [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting/ |
+| apollo-cli environment setting edit [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting_edit/ |
+| apollo-cli environment setting get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting_get/ |
+| apollo-cli environment version | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_version/ |
+| apollo-cli environment version compare | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_version_compare/ |
+| apollo-cli helm-chart [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_helm-chart/ |
+| apollo-cli helm-chart validate [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_helm-chart_validate/ |
+| apollo-cli interface [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface/ |
+| apollo-cli interface list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_list/ |
+| apollo-cli interface release [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release/ |
+| apollo-cli interface release create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release_create/ |
+| apollo-cli label [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label/ |
+| apollo-cli label delete [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_delete/ |
+| apollo-cli label get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_get/ |
+| apollo-cli label list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_list/ |
+| apollo-cli label set [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_set/ |
+| apollo-cli module | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module/ |
+| apollo-cli module create | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_create/ |
+| apollo-cli module diff [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_diff/ |
+| apollo-cli module evaluate [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_evaluate/ |
+| apollo-cli module flatten [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_flatten/ |
+| apollo-cli module get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_get/ |
+| apollo-cli module install [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_install/ |
+| apollo-cli module list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_list/ |
+| apollo-cli module lock | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_lock/ |
+| apollo-cli module update | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_update/ |
+| apollo-cli product-release | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release/ |
+| apollo-cli product-release asset | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_asset/ |
+| apollo-cli product-release asset publish | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_asset_publish/ |
+| apollo-cli product-release create | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_create/ |
+| apollo-cli product-release get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_get/ |
+| apollo-cli product-release helm-chart | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart/ |
+| apollo-cli product-release helm-chart init | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart_init/ |
+| apollo-cli product-release init | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_init/ |
+| apollo-cli product-release list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_list/ |
+| apollo-cli product-release release-channel | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel/ |
+| apollo-cli product-release release-channel edit | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel_edit/ |
+| apollo-cli product-release terraform | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_terraform/ |
+| apollo-cli product-release terraform init | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_terraform_init/ |
+| apollo-cli product-release verify | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_verify/ |
+| apollo-cli product | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product/ |
+| apollo-cli product list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_list/ |
+| apollo-cli product promotion [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion/ |
+| apollo-cli product promotion append [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_append/ |
+| apollo-cli product promotion disable [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_disable/ |
+| apollo-cli product promotion enable [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_enable/ |
+| apollo-cli product promotion get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_get/ |
+| apollo-cli product promotion set [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_set/ |
+| apollo-cli profile [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile/ |
+| apollo-cli profile create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_create/ |
+| apollo-cli profile delete [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_delete/ |
+| apollo-cli profile export [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_export/ |
+| apollo-cli profile import [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_import/ |
+| apollo-cli profile list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_list/ |
+| apollo-cli profile rename [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_rename/ |
+| apollo-cli profile show [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_show/ |
+| apollo-cli profile use [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_use/ |
+| apollo-cli release-channel [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel/ |
+| apollo-cli release-channel add [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_add/ |
+| apollo-cli release-channel create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_create/ |
+| apollo-cli release-channel diff [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_diff/ |
+| apollo-cli release-channel export [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_export/ |
+| apollo-cli release-channel get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_get/ |
+| apollo-cli release-channel list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_list/ |
+| apollo-cli release-channel remove [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_remove/ |
+| apollo-cli release-channel update [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_update/ |
+| apollo-cli target-hub [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub/ |
+| apollo-cli target-hub get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_get/ |
+| apollo-cli target-hub list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_list/ |
+| apollo-cli target-hub pipeline [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline/ |
+| apollo-cli target-hub pipeline list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline_list/ |
+| apollo-cli terminal [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal/ |
+| apollo-cli terminal grant [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant/ |
+| apollo-cli terminal grant list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant_list/ |
+| apollo-cli terminal grant request [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant_request/ |
+| apollo-cli terminal node [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_node/ |
+| apollo-cli terminal node list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_node_list/ |
+| apollo-cli terminal policy [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_policy/ |
+| apollo-cli terminal policy list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_policy_list/ |
+| apollo-cli terminal session [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session/ |
+| apollo-cli terminal session attach [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_attach/ |
+| apollo-cli terminal session create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_create/ |
+| apollo-cli terminal session list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_list/ |
+
+#### apollo/apollo-cli-deprecated (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| apollo-cli publish [Deprecated] | not copied | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish/ |
+| apollo-cli publish helm-chart [Deprecated] | not copied | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish_helm-chart/ |
+
+#### apollo/apollo-getting-started (0/13 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Getting started with the Apollo CLI | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/apollo-cli-getting-started/ |
+| Getting started with Apollo | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/getting-started-with-apollo/ |
+| Glossary | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/glossary/ |
+| Connect an Environment | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-environments/ |
+| Install a Release | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-install/ |
+| Set maintenance windows | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-maintenance/ |
+| Advanced Release creation | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-manifest/ |
+| Next steps | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-next-steps/ |
+| Create a new Product and Product Release | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-products/ |
+| Promote Releases | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-promotion/ |
+| Recall a Release | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-recall/ |
+| Welcome | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/introduction-welcome/ |
+| Set up your Apollo Hub | not copied | https://www.palantir.com/docs/apollo/apollo-getting-started/set-up-your-apollo-hub/ |
+
+#### apollo/apollo-mcp (0/1 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/apollo/apollo-mcp/overview/ |
+
+#### apollo/apollo-product-specification (0/9 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Annotations | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/annotations/ |
+| The Apollo Product Specification | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/apollo-product-spec-definition/ |
+| Container Images | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/container-images/ |
+| Health | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/health/ |
+| The Product Manifest | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/manifest/ |
+| Product Release Dependencies | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-dependencies/ |
+| Product Release Incompatibilities | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-incompatibilities/ |
+| Product Types | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-types/ |
+| Product Versions | not copied | https://www.palantir.com/docs/apollo/apollo-product-specification/product-versions/ |
+
+#### apollo/apollo-references (0/4 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Apollo API specification | not copied | https://www.palantir.com/docs/apollo/apollo-references/apollo-api-documentation/ |
+| Overview | not copied | https://www.palantir.com/docs/apollo/apollo-references/apollo-references/ |
+| Developer API limited support policies (v1.0) | not copied | https://www.palantir.com/docs/apollo/apollo-references/developer-api-limited-support-policies/ |
+| End-to-end workflow [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-references/experimental-end-to-end-workflow/ |
+
+#### apollo/cel-policies (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Auto-approve changes in development environments | not copied | https://www.palantir.com/docs/apollo/cel-policies/auto-approving-dev-environments/ |
+| Response types | not copied | https://www.palantir.com/docs/apollo/cel-policies/cel-functions/ |
+| Examples | not copied | https://www.palantir.com/docs/apollo/cel-policies/examples/ |
+| Change type API reference | not copied | https://www.palantir.com/docs/apollo/cel-policies/input-types/ |
+| Overview | not copied | https://www.palantir.com/docs/apollo/cel-policies/overview/ |
 
 #### apollo/core (1/23 copied)
 
@@ -106,7 +303,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Uninstalling and unmanaging Entities | not copied | https://www.palantir.com/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities/ |
 | Issuing commands | not copied | https://www.palantir.com/docs/apollo/managing-entities/user-issued-commands/ |
 
-#### apollo/managing-environments (0/12 copied)
+#### apollo/managing-environments (0/13 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -114,6 +311,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Create and connect a new Apollo Environment | not copied | https://www.palantir.com/docs/apollo/managing-environments/connect-new-environment/ |
 | Create maintenance window overrides | not copied | https://www.palantir.com/docs/apollo/managing-environments/create-maintenance-window-overrides/ |
 | Deleting an Environment | not copied | https://www.palantir.com/docs/apollo/managing-environments/delete-environment/ |
+| Detached mode | not copied | https://www.palantir.com/docs/apollo/managing-environments/detached-mode/ |
 | Editing Environment management settings | not copied | https://www.palantir.com/docs/apollo/managing-environments/editing-environment-management-settings/ |
 | Environment Config | not copied | https://www.palantir.com/docs/apollo/managing-environments/environment-config/ |
 | Configure Environment connection settings | not copied | https://www.palantir.com/docs/apollo/managing-environments/environment-connection-settings/ |
@@ -274,6 +472,54 @@ Hierarchical catalog of documentation pages and other official publications.
 | Use actions in the platform | palantir/docs/foundry/action-types/use-actions.md | https://www.palantir.com/docs/foundry/action-types/use-actions/ |
 | Webhooks | palantir/docs/foundry/action-types/webhooks.md | https://www.palantir.com/docs/foundry/action-types/webhooks/ |
 
+#### foundry/administration (0/43 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Analyze user activity metrics | not copied | https://www.palantir.com/docs/foundry/administration/analyze-user-activity-metrics/ |
+| Configure application access | not copied | https://www.palantir.com/docs/foundry/administration/configure-application-access/ |
+| Configure cloud identities | not copied | https://www.palantir.com/docs/foundry/administration/configure-cloud-identities/ |
+| Configure Code Workbook profiles | not copied | https://www.palantir.com/docs/foundry/administration/configure-code-workbook-profiles/ |
+| Configure Code Workspaces compute profiles | not copied | https://www.palantir.com/docs/foundry/administration/configure-code-workspaces-profiles/ |
+| Configure CORS (cross-origin resource sharing) | not copied | https://www.palantir.com/docs/foundry/administration/configure-cors/ |
+| Configure documentation provider | not copied | https://www.palantir.com/docs/foundry/administration/configure-documentation-provider/ |
+| Configure domains and certificates | not copied | https://www.palantir.com/docs/foundry/administration/configure-domains-and-certificates/ |
+| Configure egress certificates | not copied | https://www.palantir.com/docs/foundry/administration/configure-egress-certificates/ |
+| Configure egress | not copied | https://www.palantir.com/docs/foundry/administration/configure-egress/ |
+| Configure ingress | not copied | https://www.palantir.com/docs/foundry/administration/configure-ingress/ |
+| Configure logging | not copied | https://www.palantir.com/docs/foundry/administration/configure-logging/ |
+| Configure outbound applications | not copied | https://www.palantir.com/docs/foundry/administration/configure-outbound-applications/ |
+| Configure platform experience | not copied | https://www.palantir.com/docs/foundry/administration/configure-platform-experience/ |
+| Configure private link egress for AWS | not copied | https://www.palantir.com/docs/foundry/administration/configure-private-link-egress-aws/ |
+| Configure private link egress for Azure | not copied | https://www.palantir.com/docs/foundry/administration/configure-private-link-egress-azure/ |
+| Configure private link egress | not copied | https://www.palantir.com/docs/foundry/administration/configure-private-link-egress/ |
+| Configure remote Marketplace stores | not copied | https://www.palantir.com/docs/foundry/administration/configure-remote-marketplace-stores/ |
+| Configure RStudio® license | not copied | https://www.palantir.com/docs/foundry/administration/configure-rstudio-license/ |
+| Configure scoped sessions | not copied | https://www.palantir.com/docs/foundry/administration/configure-scoped-sessions/ |
+| Configure security presets | not copied | https://www.palantir.com/docs/foundry/administration/configure-security-presets/ |
+| Configure support teams | not copied | https://www.palantir.com/docs/foundry/administration/configure-support-teams/ |
+| Configure support types | not copied | https://www.palantir.com/docs/foundry/administration/configure-support-types/ |
+| Configure user and group visibility | not copied | https://www.palantir.com/docs/foundry/administration/configure-user-and-group-visibility/ |
+| Configure VPN ingress | not copied | https://www.palantir.com/docs/foundry/administration/configure-vpn-ingress/ |
+| Configure Workshop | not copied | https://www.palantir.com/docs/foundry/administration/configure-workshop/ |
+| Configure workspaces | not copied | https://www.palantir.com/docs/foundry/administration/configure-workspaces/ |
+| Connected hubs | not copied | https://www.palantir.com/docs/foundry/administration/connected-hubs/ |
+| Container governance | not copied | https://www.palantir.com/docs/foundry/administration/container-governance/ |
+| Container restrictions | not copied | https://www.palantir.com/docs/foundry/administration/container-restrictions/ |
+| Approvals in Control Panel | not copied | https://www.palantir.com/docs/foundry/administration/control-panel-approvals/ |
+| Control Panel | not copied | https://www.palantir.com/docs/foundry/administration/control-panel/ |
+| Embed resources externally | not copied | https://www.palantir.com/docs/foundry/administration/embed-foundry-externally/ |
+| Managing access | not copied | https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-access/ |
+| Permissions | not copied | https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-permissions/ |
+| Retention policies | not copied | https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations-retention/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/administration/enrollments-and-organizations/ |
+| Internal dataset export | not copied | https://www.palantir.com/docs/foundry/administration/internal-dataset-export/ |
+| Network egress observability | not copied | https://www.palantir.com/docs/foundry/administration/network-egress-observability/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/administration/overview/ |
+| Configure contact information | not copied | https://www.palantir.com/docs/foundry/administration/platform-communications/ |
+| Configure secure tunnel ingress | not copied | https://www.palantir.com/docs/foundry/administration/secure-tunnels-ingress/ |
+| Configure secure tunnels | not copied | https://www.palantir.com/docs/foundry/administration/secure-tunnels/ |
+
 #### foundry/agent-builder (3/3 copied)
 
 | Title | Copy | URL |
@@ -386,17 +632,142 @@ Hierarchical catalog of documentation pages and other official publications.
 | --- | --- | --- |
 | Overview | not copied | https://www.palantir.com/docs/foundry/aip-evolve/overview/ |
 
-#### foundry/aip-observability (1/1 copied)
+#### foundry/aip-observability (1/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Log permissions | not copied | https://www.palantir.com/docs/foundry/aip-observability/log-permissioning/ |
+| Log search | not copied | https://www.palantir.com/docs/foundry/aip-observability/log-search/ |
+| Metrics | not copied | https://www.palantir.com/docs/foundry/aip-observability/metrics/ |
 |  | palantir/docs/foundry/aip-observability/overview.md | https://www.palantir.com/docs/foundry/aip-observability/overview/ |
+| Performance monitoring and optimization | not copied | https://www.palantir.com/docs/foundry/aip-observability/performance-monitoring-and-optimization/ |
+| Execution history | not copied | https://www.palantir.com/docs/foundry/aip-observability/run-history/ |
+| Logging and debugging | not copied | https://www.palantir.com/docs/foundry/aip-observability/service-logs-and-debugging/ |
+| Tracing | not copied | https://www.palantir.com/docs/foundry/aip-observability/trace-view/ |
 
-#### foundry/announcements (0/1 copied)
+#### foundry/analytics (0/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Dashboards | not copied | https://www.palantir.com/docs/foundry/analytics/dashboards/ |
+| Datasets and Object Sets | not copied | https://www.palantir.com/docs/foundry/analytics/datasets-object-sets/ |
+| Exporting outputs | not copied | https://www.palantir.com/docs/foundry/analytics/exporting-outputs/ |
+| Models | not copied | https://www.palantir.com/docs/foundry/analytics/models/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/analytics/overview/ |
+| Reporting | not copied | https://www.palantir.com/docs/foundry/analytics/reporting/ |
+| Reusable logic | not copied | https://www.palantir.com/docs/foundry/analytics/reusable-logic/ |
+| Types of analysis | not copied | https://www.palantir.com/docs/foundry/analytics/types-of-analysis/ |
+
+#### foundry/analytics-connectivity (0/24 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Architecture | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/architecture/ |
+| Downloads | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/downloads/ |
+| Excel | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/excel/ |
+| Identify a dataset's RID or filepath | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/identify-dataset-rid/ |
+| MicroStrategy | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/microstrategy/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-overview/ |
+| Setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/msft-report-builder-setup/ |
+| ODBC & JDBC drivers for Foundry datasets | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/odbc-jdbc-drivers/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/overview/ |
+| FAQs | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-faqs/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-overview/ |
+| REST Connector setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-rest/ |
+| Setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-setup/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-overview/ |
+| Server setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/qlik-sense-setup/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-getting-started/ |
+| OAuth setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-oauth-setup/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-overview/ |
+| Tableau Server setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-server-setup/ |
+| Setup | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/tableau-setup/ |
+| Troubleshooting issues | not copied | https://www.palantir.com/docs/foundry/analytics-connectivity/troubleshooting-odbc-jdbc/ |
+
+#### foundry/announcements (0/54 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| August 2022 | not copied | https://www.palantir.com/docs/foundry/announcements/2022-08/ |
+| September 2022 | not copied | https://www.palantir.com/docs/foundry/announcements/2022-09/ |
+| October 2022 | not copied | https://www.palantir.com/docs/foundry/announcements/2022-10/ |
+| November 2022 | not copied | https://www.palantir.com/docs/foundry/announcements/2022-11/ |
+| December 2022 | not copied | https://www.palantir.com/docs/foundry/announcements/2022-12/ |
+| January 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-01/ |
+| February 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-02/ |
+| March 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-03/ |
+| April 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-04/ |
+| May 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-05/ |
+| June 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-06/ |
+| July 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-07/ |
+| August 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-08/ |
+| September 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-09/ |
+| October 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-10/ |
+| November 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-11/ |
+| December 2023 | not copied | https://www.palantir.com/docs/foundry/announcements/2023-12/ |
+| January 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-01/ |
+| February 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-02/ |
+| March 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-03/ |
+| April 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-04/ |
+| May 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-05/ |
+| June 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-06/ |
+| July 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-07/ |
+| August 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-08/ |
+| September 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-09/ |
+| October 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-10/ |
+| November 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-11/ |
+| December 2024 | not copied | https://www.palantir.com/docs/foundry/announcements/2024-12/ |
+| January 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-01/ |
+| February 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-02/ |
+| March 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-03/ |
+| April 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-04/ |
+| May 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-05/ |
+| June 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-06/ |
+| July 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-07/ |
+| August 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-08/ |
+| September 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-09/ |
+| October 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-10/ |
+| November 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-11/ |
+| December 2025 | not copied | https://www.palantir.com/docs/foundry/announcements/2025-12/ |
+| January 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-01/ |
+| February 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-02/ |
+| March 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-03/ |
+| April 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-04/ |
+| May 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-05/ |
+| June 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-06/ |
+| July 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-07/ |
+| August 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-08/ |
+| September 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-09/ |
+| October 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-10/ |
+| November 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-11/ |
+| December 2026 | not copied | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | not copied | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
+
+#### foundry/api-reference (0/1 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| API Reference ↗ | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/ |
+
+#### foundry/app-building (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Connecting analytics to operations | not copied | https://www.palantir.com/docs/foundry/app-building/analytics-operations/ |
+| Curating apps in Applications Portal | not copied | https://www.palantir.com/docs/foundry/app-building/curating-apps/ |
+| What is an operational application? | not copied | https://www.palantir.com/docs/foundry/app-building/operational-apps/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/app-building/overview/ |
+| Conduct sentiment analysis with AIP | not copied | https://www.palantir.com/docs/foundry/app-building/sentiment-analysis/ |
+
+#### foundry/approvals (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/approvals/overview/ |
+| Review a request | not copied | https://www.palantir.com/docs/foundry/approvals/review-a-request/ |
 
 #### foundry/architecture-center (3/7 copied)
 
@@ -424,12 +795,307 @@ Hierarchical catalog of documentation pages and other official publications.
 | Custom content source best practices | not copied | https://www.palantir.com/docs/foundry/assist/custom-documentation-best-practices/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/assist/overview/ |
 
-#### foundry/automate (2/2 copied)
+#### foundry/authentication (0/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Group assignment | not copied | https://www.palantir.com/docs/foundry/authentication/group-assignment/ |
+| Host settings | not copied | https://www.palantir.com/docs/foundry/authentication/host-settings/ |
+| Intake forms | not copied | https://www.palantir.com/docs/foundry/authentication/intake-forms/ |
+| Multi-factor authentication | not copied | https://www.palantir.com/docs/foundry/authentication/multi-factor-auth/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/authentication/oidc-getting-started/ |
+| Organization assignment | not copied | https://www.palantir.com/docs/foundry/authentication/org-assignment/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/authentication/overview/ |
+| Entra ID (Azure AD) | not copied | https://www.palantir.com/docs/foundry/authentication/saml-azure-ad/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/authentication/saml-getting-started/ |
+| Okta | not copied | https://www.palantir.com/docs/foundry/authentication/saml-okta/ |
+| Other identity providers | not copied | https://www.palantir.com/docs/foundry/authentication/saml-other-idp/ |
+| SAML provider updates in Control Panel | not copied | https://www.palantir.com/docs/foundry/authentication/saml-provider-update/ |
+| Common questions and issues | not copied | https://www.palantir.com/docs/foundry/authentication/scim-common-issues/ |
+| Enabling SCIM on a Foundry authentication provider | not copied | https://www.palantir.com/docs/foundry/authentication/scim-enable/ |
+| Provisioning with Microsoft Entra ID | not copied | https://www.palantir.com/docs/foundry/authentication/scim-entra-id/ |
+| Using other identity providers | not copied | https://www.palantir.com/docs/foundry/authentication/scim-other-idp/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/authentication/scim-overview/ |
+| Enable and test identity provider integration | not copied | https://www.palantir.com/docs/foundry/authentication/test-provider-integration/ |
+| Configure hardware passkeys for FIPS and AAL3 | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-government/ |
+| Configure passkey profiles | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-profiles/ |
+| Manage users within your enrollment | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory/ |
+
+#### foundry/automate (2/38 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Automation administrators | not copied | https://www.palantir.com/docs/foundry/automate/automation-administrators/ |
+| Automation dependencies | not copied | https://www.palantir.com/docs/foundry/automate/automation-dependencies/ |
+| Automations on Ontology scenarios | not copied | https://www.palantir.com/docs/foundry/automate/automations-on-ontology-scenarios/ |
+| Branching automations | not copied | https://www.palantir.com/docs/foundry/automate/branching-automations/ |
+| Dataset condition | not copied | https://www.palantir.com/docs/foundry/automate/condition-dataset/ |
+| Object set conditions | not copied | https://www.palantir.com/docs/foundry/automate/condition-objects/ |
+| Condition settings | not copied | https://www.palantir.com/docs/foundry/automate/condition-settings/ |
+| Time condition | not copied | https://www.palantir.com/docs/foundry/automate/condition-time/ |
+| Action effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-actions/ |
+| Fallback effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-fallback/ |
+| Function effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-function/ |
+| Logic effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-logic/ |
+| Notification effects | not copied | https://www.palantir.com/docs/foundry/automate/effect-notification/ |
+| Effect settings | not copied | https://www.palantir.com/docs/foundry/automate/effect-settings/ |
 |  | palantir/docs/foundry/automate/effects.md | https://www.palantir.com/docs/foundry/automate/effects/ |
+| Error reference | not copied | https://www.palantir.com/docs/foundry/automate/errors/ |
+| Evaluation frequency | not copied | https://www.palantir.com/docs/foundry/automate/evaluation-frequency/ |
+| Notify contract owner when status changes | not copied | https://www.palantir.com/docs/foundry/automate/example-dynamic-contract-owner/ |
+| Close tickets after a specified time | not copied | https://www.palantir.com/docs/foundry/automate/example-relative-time-condition/ |
+| Send a weekly report | not copied | https://www.palantir.com/docs/foundry/automate/example-weekly-report/ |
+| Execution settings | not copied | https://www.palantir.com/docs/foundry/automate/execution-settings/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/automate/getting-started/ |
+| History visibility and scope | not copied | https://www.palantir.com/docs/foundry/automate/history-visibility-and-scope/ |
+| Automation history | not copied | https://www.palantir.com/docs/foundry/automate/history/ |
+| Integrations | not copied | https://www.palantir.com/docs/foundry/automate/integrations/ |
+| Limits | not copied | https://www.palantir.com/docs/foundry/automate/limits/ |
+| Manual executions | not copied | https://www.palantir.com/docs/foundry/automate/manual-execution/ |
+| Add an automation to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/automate/marketplace-automate/ |
+| Muting, pausing, and expiration | not copied | https://www.palantir.com/docs/foundry/automate/muting-pausing-expiration/ |
+| Notification settings | not copied | https://www.palantir.com/docs/foundry/automate/notification-settings/ |
 |  | palantir/docs/foundry/automate/overview.md | https://www.palantir.com/docs/foundry/automate/overview/ |
+| Performance best practices | not copied | https://www.palantir.com/docs/foundry/automate/performance-best-practices/ |
+| Permissions | not copied | https://www.palantir.com/docs/foundry/automate/permissions/ |
+| Manual and automatic retries | not copied | https://www.palantir.com/docs/foundry/automate/retries/ |
+| Security | not copied | https://www.palantir.com/docs/foundry/automate/security/ |
+| Streaming | not copied | https://www.palantir.com/docs/foundry/automate/streaming/ |
+| Third-party application ownership | not copied | https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/ |
+| Troubleshooting performance | not copied | https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/ |
+
+#### foundry/autopilot (0/9 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Automation events | not copied | https://www.palantir.com/docs/foundry/autopilot/automation-events/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/autopilot/getting-started/ |
+| Integrations | not copied | https://www.palantir.com/docs/foundry/autopilot/integrations/ |
+| Object timeline | not copied | https://www.palantir.com/docs/foundry/autopilot/object-timeline/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/autopilot/overview/ |
+| Telemetry Navigation Agent | not copied | https://www.palantir.com/docs/foundry/autopilot/telemetry-agent/ |
+| Dependency graph view | not copied | https://www.palantir.com/docs/foundry/autopilot/workbench-graph/ |
+| Kanban board view | not copied | https://www.palantir.com/docs/foundry/autopilot/workbench-kanban/ |
+| Workbench | not copied | https://www.palantir.com/docs/foundry/autopilot/workbench/ |
+
+#### foundry/available-connectors (0/214 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Act! CRM | not copied | https://www.palantir.com/docs/foundry/available-connectors/act!-crm/ |
+| Act-On | not copied | https://www.palantir.com/docs/foundry/available-connectors/act-on/ |
+| ActiveCampaign | not copied | https://www.palantir.com/docs/foundry/available-connectors/activecampaign/ |
+| Acumatica | not copied | https://www.palantir.com/docs/foundry/available-connectors/acumatica/ |
+| Adobe Analytics | not copied | https://www.palantir.com/docs/foundry/available-connectors/adobe-analytics/ |
+| Adobe Commerce | not copied | https://www.palantir.com/docs/foundry/available-connectors/adobe-commerce/ |
+| ADP | not copied | https://www.palantir.com/docs/foundry/available-connectors/adp/ |
+| Airtable | not copied | https://www.palantir.com/docs/foundry/available-connectors/airtable/ |
+| AlloyDB | not copied | https://www.palantir.com/docs/foundry/available-connectors/alloydb/ |
+| Amazon DynamoDB | not copied | https://www.palantir.com/docs/foundry/available-connectors/amazon-dynamodb/ |
+| Amazon Kinesis | not copied | https://www.palantir.com/docs/foundry/available-connectors/amazon-kinesis/ |
+| Amazon Marketplace | not copied | https://www.palantir.com/docs/foundry/available-connectors/amazon-marketplace/ |
+| Amazon S3 | not copied | https://www.palantir.com/docs/foundry/available-connectors/amazon-s3/ |
+| Apache CouchDB | not copied | https://www.palantir.com/docs/foundry/available-connectors/apache-couchdb/ |
+| Apache HBase | not copied | https://www.palantir.com/docs/foundry/available-connectors/apache-hbase/ |
+| Apache Hive | not copied | https://www.palantir.com/docs/foundry/available-connectors/apache-hive/ |
+| Apache Phoenix | not copied | https://www.palantir.com/docs/foundry/available-connectors/apache-phoenix/ |
+| Asana | not copied | https://www.palantir.com/docs/foundry/available-connectors/asana/ |
+| Authorize.Net | not copied | https://www.palantir.com/docs/foundry/available-connectors/authorize-net/ |
+| Avalara | not copied | https://www.palantir.com/docs/foundry/available-connectors/avalara/ |
+| AWS Redshift | not copied | https://www.palantir.com/docs/foundry/available-connectors/aws-redshift/ |
+| Azure Active Directory | not copied | https://www.palantir.com/docs/foundry/available-connectors/azure-active-directory/ |
+| Azure Cosmos DB | not copied | https://www.palantir.com/docs/foundry/available-connectors/azure-cosmos-db/ |
+| Azure Data Catalog | not copied | https://www.palantir.com/docs/foundry/available-connectors/azure-data-catalog/ |
+| Azure DevOps | not copied | https://www.palantir.com/docs/foundry/available-connectors/azure-devops/ |
+| Azure Synapse | not copied | https://www.palantir.com/docs/foundry/available-connectors/azure-synapse/ |
+| Azure Table Storage | not copied | https://www.palantir.com/docs/foundry/available-connectors/azure-table-storage/ |
+| Basecamp | not copied | https://www.palantir.com/docs/foundry/available-connectors/basecamp/ |
+| BigCommerce | not copied | https://www.palantir.com/docs/foundry/available-connectors/bigcommerce/ |
+| BigQuery | not copied | https://www.palantir.com/docs/foundry/available-connectors/bigquery/ |
+| Blackbaud Raisers Edge NXT | not copied | https://www.palantir.com/docs/foundry/available-connectors/blackbaud-raisers-edge-nxt/ |
+| Bugzilla | not copied | https://www.palantir.com/docs/foundry/available-connectors/bugzilla/ |
+| Bullhorn CRM | not copied | https://www.palantir.com/docs/foundry/available-connectors/bullhorn-crm/ |
+| Cassandra | not copied | https://www.palantir.com/docs/foundry/available-connectors/cassandra/ |
+| Certinia | not copied | https://www.palantir.com/docs/foundry/available-connectors/certinia/ |
+| Cloudant | not copied | https://www.palantir.com/docs/foundry/available-connectors/cloudant/ |
+| CockroachDB | not copied | https://www.palantir.com/docs/foundry/available-connectors/cockroachdb/ |
+| Confluence | not copied | https://www.palantir.com/docs/foundry/available-connectors/confluence/ |
+| Couchbase | not copied | https://www.palantir.com/docs/foundry/available-connectors/couchbase/ |
+| JDBC (custom) | not copied | https://www.palantir.com/docs/foundry/available-connectors/custom-jdbc-sources/ |
+| Databricks | not copied | https://www.palantir.com/docs/foundry/available-connectors/databricks/ |
+| Db2 | not copied | https://www.palantir.com/docs/foundry/available-connectors/db2/ |
+| Directory | not copied | https://www.palantir.com/docs/foundry/available-connectors/directory/ |
+| DocuSign | not copied | https://www.palantir.com/docs/foundry/available-connectors/docusign/ |
+| Domino | not copied | https://www.palantir.com/docs/foundry/available-connectors/domino/ |
+| eBay Analytics | not copied | https://www.palantir.com/docs/foundry/available-connectors/ebay-analytics/ |
+| eBay | not copied | https://www.palantir.com/docs/foundry/available-connectors/ebay/ |
+| EnterpriseDB | not copied | https://www.palantir.com/docs/foundry/available-connectors/enterprisedb/ |
+| Epicor Kinetic | not copied | https://www.palantir.com/docs/foundry/available-connectors/epicor-kinetic/ |
+| Exact Online | not copied | https://www.palantir.com/docs/foundry/available-connectors/exact-online/ |
+| Facebook Ads | not copied | https://www.palantir.com/docs/foundry/available-connectors/facebook-ads/ |
+| Facebook | not copied | https://www.palantir.com/docs/foundry/available-connectors/facebook/ |
+| Agent-level filesystem | not copied | https://www.palantir.com/docs/foundry/available-connectors/filesystem/ |
+| Foundry | not copied | https://www.palantir.com/docs/foundry/available-connectors/foundry/ |
+| FreshBooks | not copied | https://www.palantir.com/docs/foundry/available-connectors/freshbooks/ |
+| Freshdesk | not copied | https://www.palantir.com/docs/foundry/available-connectors/freshdesk/ |
+| FTP/FTPS | not copied | https://www.palantir.com/docs/foundry/available-connectors/ftps/ |
+| Generic connector | not copied | https://www.palantir.com/docs/foundry/available-connectors/generic/ |
+| GitHub | not copied | https://www.palantir.com/docs/foundry/available-connectors/github/ |
+| Gmail | not copied | https://www.palantir.com/docs/foundry/available-connectors/gmail/ |
+| Google Campaign Manager | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-campaign-manager/ |
+| Google Cloud Storage | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-cloud-storage/ |
+| Google Contacts | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-contacts/ |
+| Google Data Catalog | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-data-catalog/ |
+| Google Directory | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-directory/ |
+| Google Drive | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-drive/ |
+| Google Search | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-search/ |
+| Google Sheets | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-sheets/ |
+| Google Spanner | not copied | https://www.palantir.com/docs/foundry/available-connectors/google-spanner/ |
+| GraphQL | not copied | https://www.palantir.com/docs/foundry/available-connectors/graphql/ |
+| Greenplum | not copied | https://www.palantir.com/docs/foundry/available-connectors/greenplum/ |
+| HDFS | not copied | https://www.palantir.com/docs/foundry/available-connectors/hdfs/ |
+| Highrise | not copied | https://www.palantir.com/docs/foundry/available-connectors/highrise/ |
+| HubSpot | not copied | https://www.palantir.com/docs/foundry/available-connectors/hubspot/ |
+| IBM Cloud Data Engine | not copied | https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-data-engine/ |
+| IBM Cloud Object Storage | not copied | https://www.palantir.com/docs/foundry/available-connectors/ibm-cloud-object-storage/ |
+| Instagram | not copied | https://www.palantir.com/docs/foundry/available-connectors/instagram/ |
+| Jira Service Management | not copied | https://www.palantir.com/docs/foundry/available-connectors/jira-service-management/ |
+| Kafka | not copied | https://www.palantir.com/docs/foundry/available-connectors/kafka/ |
+| Kintone | not copied | https://www.palantir.com/docs/foundry/available-connectors/kintone/ |
+| Lakehouse Iceberg REST catalog | not copied | https://www.palantir.com/docs/foundry/available-connectors/lakehouse-iceberg-rest-catalog/ |
+| LDAP | not copied | https://www.palantir.com/docs/foundry/available-connectors/ldap/ |
+| LinkedIn Marketing Solutions | not copied | https://www.palantir.com/docs/foundry/available-connectors/linkedin-marketing-solutions/ |
+| LinkedIn | not copied | https://www.palantir.com/docs/foundry/available-connectors/linkedin/ |
+| REST API plugin (legacy) | not copied | https://www.palantir.com/docs/foundry/available-connectors/magritte-rest-v2/ |
+| Mailchimp | not copied | https://www.palantir.com/docs/foundry/available-connectors/mailchimp/ |
+| Marketo | not copied | https://www.palantir.com/docs/foundry/available-connectors/marketo/ |
+| MarkLogic | not copied | https://www.palantir.com/docs/foundry/available-connectors/marklogic/ |
+| Microsoft Access | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-access/ |
+| Microsoft Ads | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-ads/ |
+| Microsoft Bing | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-bing/ |
+| Microsoft Dataverse | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-dataverse/ |
+| Microsoft Dynamics 365 Business Central | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365-business-central/ |
+| Microsoft Dynamics 365 | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-365/ |
+| Microsoft Dynamics CRM | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-crm/ |
+| Microsoft Dynamics GP | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-gp/ |
+| Microsoft Dynamics NAV | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-dynamics-nav/ |
+| Microsoft Excel Online | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel-online/ |
+| Microsoft Excel | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-excel/ |
+| Microsoft Exchange | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-exchange/ |
+| Microsoft Office 365 | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-office-365/ |
+| Microsoft OneDrive | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-onedrive/ |
+| Microsoft OneNote | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-onenote/ |
+| Microsoft Planner | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-planner/ |
+| Microsoft Power BI® XMLA | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-power-bi-xmla/ |
+| Microsoft Project | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-project/ |
+| Microsoft SharePoint Excel | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint-excel/ |
+| Microsoft SharePoint | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-sharepoint/ |
+| Microsoft SQL Server Analysis Services | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server-analysis-services/ |
+| Microsoft SQL Server | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-sql-server/ |
+| Microsoft Teams | not copied | https://www.palantir.com/docs/foundry/available-connectors/microsoft-teams/ |
+| Monday | not copied | https://www.palantir.com/docs/foundry/available-connectors/monday/ |
+| MYOB | not copied | https://www.palantir.com/docs/foundry/available-connectors/myob/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/available-connectors/netsuite-overview/ |
+| NetSuite SuiteAnalytics | not copied | https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteanalytics/ |
+| NetSuite SuiteQL (JDBC) | not copied | https://www.palantir.com/docs/foundry/available-connectors/netsuite-suiteql-jdbc/ |
+| NetSuite SuiteTalk (JDBC) | not copied | https://www.palantir.com/docs/foundry/available-connectors/netsuite-suitetalk-jdbc/ |
+| NFS | not copied | https://www.palantir.com/docs/foundry/available-connectors/nfs/ |
+| NoSQL stores | not copied | https://www.palantir.com/docs/foundry/available-connectors/nosql-stores/ |
+| OData | not copied | https://www.palantir.com/docs/foundry/available-connectors/odata/ |
+| Odoo | not copied | https://www.palantir.com/docs/foundry/available-connectors/odoo/ |
+| OneLake and Azure Blob Filesystem (ABFS) | not copied | https://www.palantir.com/docs/foundry/available-connectors/onelake-and-azure-blob-filesystem/ |
+| Oracle Eloqua | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle-eloqua/ |
+| Oracle Fusion Cloud Financials | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-financials/ |
+| Oracle Fusion Cloud HCM | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-hcm/ |
+| Oracle Fusion Cloud SCM | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle-fusion-cloud-scm/ |
+| Oracle Sales | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle-sales/ |
+| Oracle Service Cloud | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle-service-cloud/ |
+| Oracle Database | not copied | https://www.palantir.com/docs/foundry/available-connectors/oracle/ |
+| Other source types | not copied | https://www.palantir.com/docs/foundry/available-connectors/other-source-types/ |
+| Outreach | not copied | https://www.palantir.com/docs/foundry/available-connectors/outreach/ |
+| Paylocity | not copied | https://www.palantir.com/docs/foundry/available-connectors/paylocity/ |
+| PayPal | not copied | https://www.palantir.com/docs/foundry/available-connectors/paypal/ |
+| PI System | not copied | https://www.palantir.com/docs/foundry/available-connectors/pi/ |
+| Pinterest | not copied | https://www.palantir.com/docs/foundry/available-connectors/pinterest/ |
+| Pipedrive | not copied | https://www.palantir.com/docs/foundry/available-connectors/pipedrive/ |
+| PostgreSQL | not copied | https://www.palantir.com/docs/foundry/available-connectors/postgresql/ |
+| Presto | not copied | https://www.palantir.com/docs/foundry/available-connectors/presto/ |
+| Google Pub/Sub | not copied | https://www.palantir.com/docs/foundry/available-connectors/pubsub/ |
+| Quickbase | not copied | https://www.palantir.com/docs/foundry/available-connectors/quickbase/ |
+| QuickBooks Desktop | not copied | https://www.palantir.com/docs/foundry/available-connectors/quickbooks-desktop/ |
+| QuickBooks Online | not copied | https://www.palantir.com/docs/foundry/available-connectors/quickbooks-online/ |
+| QuickBooks POS | not copied | https://www.palantir.com/docs/foundry/available-connectors/quickbooks-pos/ |
+| Raisers Edge NXT | not copied | https://www.palantir.com/docs/foundry/available-connectors/raisers-edge-nxt/ |
+| Reckon Accounts Hosted | not copied | https://www.palantir.com/docs/foundry/available-connectors/reckon-accounts-hosted/ |
+| Reckon | not copied | https://www.palantir.com/docs/foundry/available-connectors/reckon/ |
+| Redis | not copied | https://www.palantir.com/docs/foundry/available-connectors/redis/ |
+| REST APIs | not copied | https://www.palantir.com/docs/foundry/available-connectors/rest-apis/ |
+| RSS | not copied | https://www.palantir.com/docs/foundry/available-connectors/rss/ |
+| Sage 200 | not copied | https://www.palantir.com/docs/foundry/available-connectors/sage-200/ |
+| Sage 300 | not copied | https://www.palantir.com/docs/foundry/available-connectors/sage-300/ |
+| Sage 50 UK | not copied | https://www.palantir.com/docs/foundry/available-connectors/sage-50-uk/ |
+| Sage Business Cloud Accounting | not copied | https://www.palantir.com/docs/foundry/available-connectors/sage-business-cloud-accounting/ |
+| Salesforce Marketing Cloud Account Engagement | not copied | https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud-account-engagement/ |
+| Salesforce Marketing Cloud | not copied | https://www.palantir.com/docs/foundry/available-connectors/salesforce-marketing-cloud/ |
+| Salesforce | not copied | https://www.palantir.com/docs/foundry/available-connectors/salesforce/ |
+| Salesloft | not copied | https://www.palantir.com/docs/foundry/available-connectors/salesloft/ |
+| SAP Ariba Procurement | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-ariba-procurement/ |
+| SAP Business One | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-business-one/ |
+| SAP BusinessObjects BI | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-businessobjects-bi/ |
+| SAP ByDesign | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-bydesign/ |
+| SAP Cloud for Customer | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-cloud-for-customer/ |
+| SAP Concur | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-concur/ |
+| SAP (Custom source) | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-custom-source/ |
+| SAP ERP | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-erp/ |
+| SAP Fieldglass | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-fieldglass/ |
+| SAP HANA XSA | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-hana-xsa/ |
+| SAP SLT | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-slt/ |
+| SAP SuccessFactors | not copied | https://www.palantir.com/docs/foundry/available-connectors/sap-successfactors/ |
+| SAS Data Sets | not copied | https://www.palantir.com/docs/foundry/available-connectors/sas-data-sets/ |
+| SAS Xpt | not copied | https://www.palantir.com/docs/foundry/available-connectors/sas-xpt/ |
+| SendGrid | not copied | https://www.palantir.com/docs/foundry/available-connectors/sendgrid/ |
+| SFTP | not copied | https://www.palantir.com/docs/foundry/available-connectors/sftp/ |
+| SharePoint Online | not copied | https://www.palantir.com/docs/foundry/available-connectors/sharepoint-online/ |
+| ShipStation | not copied | https://www.palantir.com/docs/foundry/available-connectors/shipstation/ |
+| Shopify | not copied | https://www.palantir.com/docs/foundry/available-connectors/shopify/ |
+| SingleStore | not copied | https://www.palantir.com/docs/foundry/available-connectors/singlestore/ |
+| Slack | not copied | https://www.palantir.com/docs/foundry/available-connectors/slack/ |
+| Smartsheet | not copied | https://www.palantir.com/docs/foundry/available-connectors/smartsheet/ |
+| SMB | not copied | https://www.palantir.com/docs/foundry/available-connectors/smb/ |
+| Snapchat Ads | not copied | https://www.palantir.com/docs/foundry/available-connectors/snapchat-ads/ |
+| Snowflake | not copied | https://www.palantir.com/docs/foundry/available-connectors/snowflake/ |
+| Spark SQL | not copied | https://www.palantir.com/docs/foundry/available-connectors/spark-sql/ |
+| Splunk | not copied | https://www.palantir.com/docs/foundry/available-connectors/splunk/ |
+| Square | not copied | https://www.palantir.com/docs/foundry/available-connectors/square/ |
+| Streak | not copied | https://www.palantir.com/docs/foundry/available-connectors/streak/ |
+| Stripe | not copied | https://www.palantir.com/docs/foundry/available-connectors/stripe/ |
+| SugarCRM | not copied | https://www.palantir.com/docs/foundry/available-connectors/sugarcrm/ |
+| SuiteCRM | not copied | https://www.palantir.com/docs/foundry/available-connectors/suitecrm/ |
+| SurveyMonkey | not copied | https://www.palantir.com/docs/foundry/available-connectors/surveymonkey/ |
+| SybaseIQ | not copied | https://www.palantir.com/docs/foundry/available-connectors/sybaseiq/ |
+| Tableau CRM Analytics | not copied | https://www.palantir.com/docs/foundry/available-connectors/tableau-crm-analytics/ |
+| Tally | not copied | https://www.palantir.com/docs/foundry/available-connectors/tally/ |
+| TaxJar | not copied | https://www.palantir.com/docs/foundry/available-connectors/taxjar/ |
+| Trello | not copied | https://www.palantir.com/docs/foundry/available-connectors/trello/ |
+| TSheets | not copied | https://www.palantir.com/docs/foundry/available-connectors/tsheets/ |
+| Twilio | not copied | https://www.palantir.com/docs/foundry/available-connectors/twilio/ |
+| Twitter Ads | not copied | https://www.palantir.com/docs/foundry/available-connectors/twitter-ads/ |
+| Veeva Vault | not copied | https://www.palantir.com/docs/foundry/available-connectors/veeva-vault/ |
+| Wave Financial | not copied | https://www.palantir.com/docs/foundry/available-connectors/wave-financial/ |
+| Web Feature Service (WFS) | not copied | https://www.palantir.com/docs/foundry/available-connectors/wfs/ |
+| WooCommerce | not copied | https://www.palantir.com/docs/foundry/available-connectors/woocommerce/ |
+| WordPress | not copied | https://www.palantir.com/docs/foundry/available-connectors/wordpress/ |
+| xBase | not copied | https://www.palantir.com/docs/foundry/available-connectors/xbase/ |
+| Xero WorkflowMax | not copied | https://www.palantir.com/docs/foundry/available-connectors/xero-workflowmax/ |
+| Xero | not copied | https://www.palantir.com/docs/foundry/available-connectors/xero/ |
+| YouTube Analytics | not copied | https://www.palantir.com/docs/foundry/available-connectors/youtube-analytics/ |
+| Zendesk | not copied | https://www.palantir.com/docs/foundry/available-connectors/zendesk/ |
+| Zoho Books | not copied | https://www.palantir.com/docs/foundry/available-connectors/zoho-books/ |
+| Zoho Creator | not copied | https://www.palantir.com/docs/foundry/available-connectors/zoho-creator/ |
+| Zoho CRM | not copied | https://www.palantir.com/docs/foundry/available-connectors/zoho-crm/ |
+| Zoho Inventory | not copied | https://www.palantir.com/docs/foundry/available-connectors/zoho-inventory/ |
+| Zoho Projects | not copied | https://www.palantir.com/docs/foundry/available-connectors/zoho-projects/ |
+| Zuora | not copied | https://www.palantir.com/docs/foundry/available-connectors/zuora/ |
 
 #### foundry/boardroom (0/5 copied)
 
@@ -440,6 +1106,83 @@ Hierarchical catalog of documentation pages and other official publications.
 | Boardroom modes | not copied | https://www.palantir.com/docs/foundry/boardroom/modes/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/boardroom/overview/ |
 | Use skills and templates | not copied | https://www.palantir.com/docs/foundry/boardroom/skills-and-templates/ |
+
+#### foundry/building-pipelines (0/43 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Branching and release process | not copied | https://www.palantir.com/docs/foundry/building-pipelines/branching-release-process/ |
+| Building a production pipeline | not copied | https://www.palantir.com/docs/foundry/building-pipelines/building-production-pipeline/ |
+| Common scheduling configurations | not copied | https://www.palantir.com/docs/foundry/building-pipelines/common-schedules/ |
+| Compass File Lister | not copied | https://www.palantir.com/docs/foundry/building-pipelines/compass-file-lister/ |
+| Considerations: Pipeline Builder and Code Repositories | not copied | https://www.palantir.com/docs/foundry/building-pipelines/considerations-pb-cr/ |
+| Create a connected flow | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-a-connected-flow/ |
+| Create a media set batch pipeline with Code Repositories | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-cr-media-sets/ |
+| Create a dataset batch pipeline with Code Repositories | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-cr/ |
+| Create a media set batch pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb-media-set/ |
+| Create a dataset batch pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb/ |
+| External pipelines with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-external-pipeline-pb/ |
+| Faster pipelines with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-faster-pipeline-pb/ |
+| Create an incremental pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-incremental-pipeline-pb/ |
+| Creating incremental syncs | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-incremental-syncs/ |
+| Create a schedule | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-schedule/ |
+| Create a streaming pipeline with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/building-pipelines/create-stream-pipeline-pb/ |
+| Development best practices | not copied | https://www.palantir.com/docs/foundry/building-pipelines/development-best-practices/ |
+| Find and manage schedules | not copied | https://www.palantir.com/docs/foundry/building-pipelines/find-manage-schedules/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/incremental-overview/ |
+| Infer a schema for CSV or JSON files | not copied | https://www.palantir.com/docs/foundry/building-pipelines/infer-schema/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/logic-flows-overview/ |
+| Maintaining high performance | not copied | https://www.palantir.com/docs/foundry/building-pipelines/maintaining-incremental-performance/ |
+| Add schedule to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/building-pipelines/marketplace-schedules/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/overview/ |
+| Parameterization | not copied | https://www.palantir.com/docs/foundry/building-pipelines/parameterization/ |
+| Types of pipelines | not copied | https://www.palantir.com/docs/foundry/building-pipelines/pipeline-types/ |
+| Recommended Project and team structure | not copied | https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure/ |
+| Remove inherited markings and organizations | not copied | https://www.palantir.com/docs/foundry/building-pipelines/remove-inherited-markings/ |
+| Guidance on removing markings | not copied | https://www.palantir.com/docs/foundry/building-pipelines/remove-markings/ |
+| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/building-pipelines/schedule-troubleshooting/ |
+| Scheduling best practices | not copied | https://www.palantir.com/docs/foundry/building-pipelines/scheduling-best-practices/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/scheduling-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/security-overview/ |
+| Comparison: Streaming vs. batch | not copied | https://www.palantir.com/docs/foundry/building-pipelines/stream-vs-batch/ |
+| Streaming compute usage | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-compute-usage/ |
+| Keys | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-keys/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-overview/ |
+| Performance considerations | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-performance-considerations/ |
+| Streaming stateful transforms | not copied | https://www.palantir.com/docs/foundry/building-pipelines/streaming-stateful-transforms/ |
+| Supported languages | not copied | https://www.palantir.com/docs/foundry/building-pipelines/supported-languages/ |
+| Trigger types reference | not copied | https://www.palantir.com/docs/foundry/building-pipelines/triggers-reference/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/building-pipelines/unstructured-overview/ |
+| View and modify schedules | not copied | https://www.palantir.com/docs/foundry/building-pipelines/view-modify-schedules/ |
+
+#### foundry/carbon (0/24 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| YAML configuration example | not copied | https://www.palantir.com/docs/foundry/carbon/code-example/ |
+| YAML configuration reference | not copied | https://www.palantir.com/docs/foundry/carbon/code-reference/ |
+| Access configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-access/ |
+| General configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-general/ |
+| Home configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-home/ |
+| Menu bar configuration | not copied | https://www.palantir.com/docs/foundry/carbon/configuration-menu-bar/ |
+| Enable dark mode for an organization | not copied | https://www.palantir.com/docs/foundry/carbon/dark-mode/ |
+| Example workspaces | not copied | https://www.palantir.com/docs/foundry/carbon/example-workspaces/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/carbon/getting-started/ |
+| Add Carbon workspace to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/carbon/marketplace-carbon-workspace/ |
+| Configure module discovery | not copied | https://www.palantir.com/docs/foundry/carbon/modules-discovery/ |
+| Configure navigation between modules | not copied | https://www.palantir.com/docs/foundry/carbon/modules-navigation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/carbon/modules-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/carbon/overview/ |
+| Configure permissions | not copied | https://www.palantir.com/docs/foundry/carbon/permissions-configure/ |
+| Set a default workspace | not copied | https://www.palantir.com/docs/foundry/carbon/permissions-default-workspace/ |
+| Set Carbon as the Foundry landing page | not copied | https://www.palantir.com/docs/foundry/carbon/permissions-landing-page/ |
+| Restrict navigation out of a workspace | not copied | https://www.palantir.com/docs/foundry/carbon/restrict-workspace-nav/ |
+| Create a workspace | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-create/ |
+| Edit a workspace | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-edit/ |
+| View version history | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-history/ |
+| Configure navigation between workspaces | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-navigation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-overview/ |
+| Configure workspace updates | not copied | https://www.palantir.com/docs/foundry/carbon/workspaces-updates/ |
 
 #### foundry/chatbot-studio (1/12 copied)
 
@@ -457,6 +1200,118 @@ Hierarchical catalog of documentation pages and other official publications.
 | Context types | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/retrieval-context/ |
 | Session logging | not copied | https://www.palantir.com/docs/foundry/chatbot-studio/session-logging/ |
 | Overview | palantir/docs/foundry/chatbot-studio/tools.md | https://www.palantir.com/docs/foundry/chatbot-studio/tools/ |
+
+#### foundry/checkpoints (0/6 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Checkpoint types | not copied | https://www.palantir.com/docs/foundry/checkpoints/checkpoint-types/ |
+| Add checkpoint configurations to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace/ |
+| Configure checkpoints | not copied | https://www.palantir.com/docs/foundry/checkpoints/configure-checkpoints/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/checkpoints/core-concepts/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/checkpoints/overview/ |
+| Review checkpoint records | not copied | https://www.palantir.com/docs/foundry/checkpoints/review-checkpoint-records/ |
+
+#### foundry/cipher (0/9 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Apply operations on columns of datasets | not copied | https://www.palantir.com/docs/foundry/cipher/apply-operations/ |
+| Add Cipher to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/cipher/cipher-marketplace/ |
+| Use CipherText properties in Functions and Actions | not copied | https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/cipher/core-concepts/ |
+| Decrypt individual values across applications | not copied | https://www.palantir.com/docs/foundry/cipher/decrypt-individual-values/ |
+| Example use case | not copied | https://www.palantir.com/docs/foundry/cipher/example-use-case/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/cipher/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/cipher/overview/ |
+| Use Cipher for visual obfuscation | not copied | https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/ |
+
+#### foundry/code-repositories (0/35 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-repositories/admin-overview/ |
+| Advanced repository settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/advanced-settings/ |
+| AIP features | not copied | https://www.palantir.com/docs/foundry/code-repositories/aip-features/ |
+| Anaconda | not copied | https://www.palantir.com/docs/foundry/code-repositories/anaconda/ |
+| Analyze the impact of changes | not copied | https://www.palantir.com/docs/foundry/code-repositories/analyze-impact/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-nav/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-overview/ |
+| Artifact settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/artifact-settings/ |
+| Branch settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/branch-settings/ |
+| Compute Usage | not copied | https://www.palantir.com/docs/foundry/code-repositories/compute-usage/ |
+| Configure Code Repositories settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/code-repositories/configure-repositories-in-control-panel/ |
+| Create an Artifact repository | not copied | https://www.palantir.com/docs/foundry/code-repositories/create-artifact-repository/ |
+| Create transforms | not copied | https://www.palantir.com/docs/foundry/code-repositories/create-transforms/ |
+| Custom CI | not copied | https://www.palantir.com/docs/foundry/code-repositories/custom-ci/ |
+| Debug transforms | not copied | https://www.palantir.com/docs/foundry/code-repositories/debug-transforms/ |
+| Delete an Artifact repository | not copied | https://www.palantir.com/docs/foundry/code-repositories/delete-artifact-repository/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/code-repositories/faq/ |
+| Python transforms [Legacy] | not copied | https://www.palantir.com/docs/foundry/code-repositories/legacy-editing/ |
+| Libraries | not copied | https://www.palantir.com/docs/foundry/code-repositories/libraries/ |
+| Manage permissions | not copied | https://www.palantir.com/docs/foundry/code-repositories/manage-permissions/ |
+| Add dataset transformation to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/code-repositories/marketplace-dataset-transformation/ |
+| Pin Spark modules in-platform | not copied | https://www.palantir.com/docs/foundry/code-repositories/module-pinning/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/code-repositories/navigation/ |
+| Ontology imports | not copied | https://www.palantir.com/docs/foundry/code-repositories/ontology-imports/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-repositories/overview/ |
+| Prepare datasets for download | not copied | https://www.palantir.com/docs/foundry/code-repositories/prepare-datasets-download/ |
+| Preview transforms | not copied | https://www.palantir.com/docs/foundry/code-repositories/preview-transforms/ |
+| Publish an Artifact | not copied | https://www.palantir.com/docs/foundry/code-repositories/publish-artifact/ |
+| Documentation | not copied | https://www.palantir.com/docs/foundry/code-repositories/readme/ |
+| Recall an Artifact | not copied | https://www.palantir.com/docs/foundry/code-repositories/recall-artifact/ |
+| Repository settings | not copied | https://www.palantir.com/docs/foundry/code-repositories/repository-settings/ |
+| Repository upgrades | not copied | https://www.palantir.com/docs/foundry/code-repositories/repository-upgrades/ |
+| Spark profiles | not copied | https://www.palantir.com/docs/foundry/code-repositories/spark-profiles/ |
+| Unit tests | not copied | https://www.palantir.com/docs/foundry/code-repositories/unit-tests/ |
+| Use project references | not copied | https://www.palantir.com/docs/foundry/code-repositories/use-project-references/ |
+
+#### foundry/code-workbook (0/42 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Available fonts | not copied | https://www.palantir.com/docs/foundry/code-workbook/available-fonts/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-getting-started/ |
+| Choose imported dataset branch | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-imported-datasets/ |
+| Merging branches | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-merging/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/branching-overview/ |
+| Comparison: Code Repositories vs. Code Workbook vs. Code Workspaces | not copied | https://www.palantir.com/docs/foundry/code-workbook/code-products-comparison/ |
+| Exporting to a Code Repository | not copied | https://www.palantir.com/docs/foundry/code-workbook/code-repositories-export/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/code-workbook/core-concepts/ |
+| Batch builds and interactive builds | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-batch-interactive/ |
+| Environment creation overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-creation-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-overview/ |
+| Code Workbook profiles | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-profiles/ |
+| Troubleshooting guide | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-troubleshooting/ |
+| View resolved environment | not copied | https://www.palantir.com/docs/foundry/code-workbook/environment-view-resolved/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/code-workbook/faq/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workbook/getting-started/ |
+| Hidden code repositories | not copied | https://www.palantir.com/docs/foundry/code-workbook/hidden-repository/ |
+| Keyboard shortcuts | not copied | https://www.palantir.com/docs/foundry/code-workbook/keyboard-shortcuts/ |
+| Optional data persistence | not copied | https://www.palantir.com/docs/foundry/code-workbook/optional-data-persistence/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/overview/ |
+| Present visualizations | not copied | https://www.palantir.com/docs/foundry/code-workbook/present-visualizations/ |
+| Project references | not copied | https://www.palantir.com/docs/foundry/code-workbook/project-references/ |
+| PySpark reference | not copied | https://www.palantir.com/docs/foundry/code-workbook/pyspark-reference/ |
+| R Filesystem API | not copied | https://www.palantir.com/docs/foundry/code-workbook/r-filesystem/ |
+| Session history and session pinning | not copied | https://www.palantir.com/docs/foundry/code-workbook/session-history-pinning/ |
+| SparkR reference | not copied | https://www.palantir.com/docs/foundry/code-workbook/sparkr-reference/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-getting-started/ |
+| Multi-node templates | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-multi-node/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-overview/ |
+| Suggested templates | not copied | https://www.palantir.com/docs/foundry/code-workbook/templates-suggested/ |
+| Transforms FAQ | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-overview/ |
+| Spark | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-spark/ |
+| Access unstructured files | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-unstructured/ |
+| Visualize data | not copied | https://www.palantir.com/docs/foundry/code-workbook/transforms-visualize/ |
+| Console | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-console/ |
+| Duplicate nodes | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-duplicate-nodes/ |
+| Global code | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-global-code/ |
+| Inputs and outputs | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-input-output-types/ |
+| Supported languages | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-languages/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-overview/ |
+| Moving to production | not copied | https://www.palantir.com/docs/foundry/code-workbook/workbooks-production/ |
 
 #### foundry/code-workspaces (0/14 copied)
 
@@ -476,6 +1331,21 @@ Hierarchical catalog of documentation pages and other official publications.
 | Security | not copied | https://www.palantir.com/docs/foundry/code-workspaces/security/ |
 | Train and interact with models | not copied | https://www.palantir.com/docs/foundry/code-workspaces/training-models/ |
 | Troubleshooting | not copied | https://www.palantir.com/docs/foundry/code-workspaces/troubleshooting/ |
+
+#### foundry/compass (0/10 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create a Project | not copied | https://www.palantir.com/docs/foundry/compass/create-a-project/ |
+| Data Catalog | not copied | https://www.palantir.com/docs/foundry/compass/data-catalog/ |
+| Manually upload data | not copied | https://www.palantir.com/docs/foundry/compass/manually-upload-data/ |
+| Move and share resources | not copied | https://www.palantir.com/docs/foundry/compass/move-and-share-resources/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/compass/overview/ |
+| Quicksearch | not copied | https://www.palantir.com/docs/foundry/compass/quicksearch/ |
+| Resource status | not copied | https://www.palantir.com/docs/foundry/compass/resource-status/ |
+| Tags | not copied | https://www.palantir.com/docs/foundry/compass/tags/ |
+| Use Project details panel | not copied | https://www.palantir.com/docs/foundry/compass/use-project-details-panel/ |
+| Use Project navigation panel | not copied | https://www.palantir.com/docs/foundry/compass/use-project-navigation-panel/ |
 
 #### foundry/compute-modules (0/17 copied)
 
@@ -499,6 +1369,56 @@ Hierarchical catalog of documentation pages and other official publications.
 | Usage and pricing | not copied | https://www.palantir.com/docs/foundry/compute-modules/usage/ |
 | Volumes | not copied | https://www.palantir.com/docs/foundry/compute-modules/volumes/ |
 
+#### foundry/consumer-mode (0/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Client credentials applications | not copied | https://www.palantir.com/docs/foundry/consumer-mode/client-credentials-setup/ |
+| Configure Foundry for consumer mode | not copied | https://www.palantir.com/docs/foundry/consumer-mode/foundry-consumer-setup/ |
+| Foundry-hosted OAuth applications | not copied | https://www.palantir.com/docs/foundry/consumer-mode/oauth-application-setup/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/consumer-mode/overview/ |
+| What are Public Applications? | not copied | https://www.palantir.com/docs/foundry/consumer-mode/public-application-overview/ |
+| Set up a Public Application | not copied | https://www.palantir.com/docs/foundry/consumer-mode/public-application-setup/ |
+| Currently supported features | not copied | https://www.palantir.com/docs/foundry/consumer-mode/public-application-supported-features/ |
+| In-platform consumer applications | not copied | https://www.palantir.com/docs/foundry/consumer-mode/workspace-application-setup/ |
+
+#### foundry/contour (0/32 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create a path | not copied | https://www.palantir.com/docs/foundry/contour/analysis-create-path/ |
+| Parameterize your analysis | not copied | https://www.palantir.com/docs/foundry/contour/analysis-parameterize/ |
+| Share and collaborate on an analysis | not copied | https://www.palantir.com/docs/foundry/contour/analysis-share-collaborate/ |
+| Share results | not copied | https://www.palantir.com/docs/foundry/contour/analysis-share-results/ |
+| Switch to aggregated data | not copied | https://www.palantir.com/docs/foundry/contour/analysis-switch-aggregated/ |
+| Add a board | not copied | https://www.palantir.com/docs/foundry/contour/boards-add/ |
+| Board descriptions | not copied | https://www.palantir.com/docs/foundry/contour/boards-descriptions/ |
+| Filter data | not copied | https://www.palantir.com/docs/foundry/contour/boards-filter/ |
+| Join datasets | not copied | https://www.palantir.com/docs/foundry/contour/boards-join/ |
+| Map board | not copied | https://www.palantir.com/docs/foundry/contour/boards-map/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/contour/boards-overview/ |
+| Verify results | not copied | https://www.palantir.com/docs/foundry/contour/boards-verify-results/ |
+| Change input dataset version | not copied | https://www.palantir.com/docs/foundry/contour/change-dataset-version/ |
+| Compute Usage | not copied | https://www.palantir.com/docs/foundry/contour/compute-usage/ |
+| Export logic to Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/contour/convert-to-pipeline-builder/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/contour/core-concepts/ |
+| Non-determinism in Contour | not copied | https://www.palantir.com/docs/foundry/contour/correctness-non-determinism/ |
+| Timezones in Contour | not copied | https://www.palantir.com/docs/foundry/contour/correctness-timezones/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/contour/dashboards-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/contour/dashboards-overview/ |
+| Save as dataset | not copied | https://www.palantir.com/docs/foundry/contour/datasets-save/ |
+| Array functions | not copied | https://www.palantir.com/docs/foundry/contour/expressions-arrays/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/contour/expressions-overview/ |
+| Derive relative dates | not copied | https://www.palantir.com/docs/foundry/contour/expressions-relative-dates/ |
+| Syntax and supported functions | not copied | https://www.palantir.com/docs/foundry/contour/expressions-syntax/ |
+| Use the expression board | not copied | https://www.palantir.com/docs/foundry/contour/expressions-use-board/ |
+| Window functions | not copied | https://www.palantir.com/docs/foundry/contour/expressions-window-functions/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/contour/faq/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/contour/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/contour/overview/ |
+| Optimizing your analysis | not copied | https://www.palantir.com/docs/foundry/contour/performance-optimize/ |
+| Project references | not copied | https://www.palantir.com/docs/foundry/contour/project-references/ |
+
 #### foundry/cross-app-interactivity (0/11 copied)
 
 | Title | Copy | URL |
@@ -515,6 +1435,23 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/overview/ |
 | Create a drag-and-drop integration point | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/tutorial/ |
 
+#### foundry/custom-docs (0/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add callouts to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-callouts/ |
+| Add images or media to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-images/ |
+| Add links to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-links/ |
+| Create custom docs bundle | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-new-bundle/ |
+| Add pages to custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/add-new-pages/ |
+| Create custom docs repository | not copied | https://www.palantir.com/docs/foundry/custom-docs/create-custom-docs-repository/ |
+| Custom docs bundle structure | not copied | https://www.palantir.com/docs/foundry/custom-docs/custom-docs-bundle-structure/ |
+| Permissions for custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/custom-docs-permissions/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/custom-docs/faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/custom-docs/overview/ |
+| Preview custom docs in Code Repositories | not copied | https://www.palantir.com/docs/foundry/custom-docs/preview-markdown/ |
+| Publish custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/publish-custom-docs/ |
+
 #### foundry/custom-endpoints (0/6 copied)
 
 | Title | Copy | URL |
@@ -525,6 +1462,165 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/overview/ |
 | Publish and deploy an endpoint set | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/publish/ |
 | Use custom endpoints in your applications | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/use-custom-endpoints/ |
+
+#### foundry/custom-widgets (0/18 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add an additional widget to a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/additional-widget/ |
+| Auto sizing | not copied | https://www.palantir.com/docs/foundry/custom-widgets/auto-sizing/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/custom-widgets/core-concepts/ |
+| Create a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/create/ |
+| Dark theme support | not copied | https://www.palantir.com/docs/foundry/custom-widgets/dark-theme/ |
+| Develop a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/development/ |
+| Embedding a widget in Workshop | not copied | https://www.palantir.com/docs/foundry/custom-widgets/embedding-in-workshop/ |
+| Hotkey forwarding | not copied | https://www.palantir.com/docs/foundry/custom-widgets/hotkey-forwarding/ |
+| Enable additional iframe attributes | not copied | https://www.palantir.com/docs/foundry/custom-widgets/iframe-attributes/ |
+| Manage Node.js version in a Foundry code repository | not copied | https://www.palantir.com/docs/foundry/custom-widgets/manage-node-version-in-foundry-code-repository/ |
+| Display map tiles | not copied | https://www.palantir.com/docs/foundry/custom-widgets/map-tiles/ |
+| Add widget set to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/custom-widgets/marketplace/ |
+| Open a URL in Workshop | not copied | https://www.palantir.com/docs/foundry/custom-widgets/open-url-in-workshop/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/custom-widgets/overview/ |
+| Parameters and events | not copied | https://www.palantir.com/docs/foundry/custom-widgets/parameters-and-events/ |
+| Publish a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/publish/ |
+| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/custom-widgets/troubleshooting/ |
+| Use Ontology SDK (OSDK) in a widget set | not copied | https://www.palantir.com/docs/foundry/custom-widgets/use-osdk/ |
+
+#### foundry/data-connection (0/56 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Agent configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-configuration-reference/ |
+| Agent proxy runtime configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-proxy-runtime/ |
+| Agent proxy configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-proxy/ |
+| Agent worker runtime configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-worker-runtime/ |
+| Agent worker configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agent-worker/ |
+| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/data-connection/agents-troubleshooting/ |
+| Architecture | not copied | https://www.palantir.com/docs/foundry/data-connection/architecture/ |
+| Compute modes | not copied | https://www.palantir.com/docs/foundry/data-connection/compute-modes/ |
+| Connection security | not copied | https://www.palantir.com/docs/foundry/data-connection/connection-security/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/data-connection/core-concepts/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/export-overview/ |
+| Export tasks [Legacy] | not copied | https://www.palantir.com/docs/foundry/data-connection/export-tasks/ |
+| External functions | not copied | https://www.palantir.com/docs/foundry/data-connection/external-functions/ |
+| Legacy external transforms | not copied | https://www.palantir.com/docs/foundry/data-connection/external-transforms-legacy/ |
+| External transforms | not copied | https://www.palantir.com/docs/foundry/data-connection/external-transforms/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/data-connection/faq/ |
+| File-based syncs | not copied | https://www.palantir.com/docs/foundry/data-connection/file-based-syncs/ |
+| Foundry worker vs. agent worker | not copied | https://www.palantir.com/docs/foundry/data-connection/foundry-worker-vs-agent-worker/ |
+| Initial setup overview | not copied | https://www.palantir.com/docs/foundry/data-connection/initial-setup-overview/ |
+| Security | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-email-security/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-email/ |
+| Event processing | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-event-processing/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-generic/ |
+| Set up a Google Pub/Sub listener | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-google-pub-sub/ |
+| Security | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-https-security/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-https/ |
+| Set up a Jira listener | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-jira/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-overview/ |
+| Create an AI-powered Slack bot | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-slack-bot/ |
+| Set up a Slack listener | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-slack/ |
+| Listener subdomains | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-subdomains/ |
+| Set up Foundry authentication | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket-foundry-auth/ |
+| Security | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket-security/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/listeners-websocket/ |
+| Add sync to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/data-connection/marketplace-data-connection/ |
+| Add virtual tables to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/data-connection/marketplace-virtual-tables/ |
+| Set up a media set sync | not copied | https://www.palantir.com/docs/foundry/data-connection/media-set-sync/ |
+| Migrate to Foundry worker | not copied | https://www.palantir.com/docs/foundry/data-connection/migrate-to-foundry-worker/ |
+| OpenID Connect (OIDC) authentication | not copied | https://www.palantir.com/docs/foundry/data-connection/oidc/ |
+| Optimize JDBC syncs | not copied | https://www.palantir.com/docs/foundry/data-connection/optimize-jdbc-syncs/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/overview/ |
+| Permissions reference | not copied | https://www.palantir.com/docs/foundry/data-connection/permissions/ |
+| Push data into a stream | not copied | https://www.palantir.com/docs/foundry/data-connection/push-based-ingestion/ |
+| Set up an agent | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-agent/ |
+| Set up a direct connection | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-direct-connection/ |
+| Set up a source | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-source/ |
+| Set up a streaming sync | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-streaming-sync/ |
+| Set up a sync | not copied | https://www.palantir.com/docs/foundry/data-connection/set-up-sync/ |
+| Source exploration | not copied | https://www.palantir.com/docs/foundry/data-connection/source-exploration/ |
+| Sources in Python environments | not copied | https://www.palantir.com/docs/foundry/data-connection/sources-in-python/ |
+| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/data-connection/syncs-troubleshooting/ |
+| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/data-connection/troubleshooting/ |
+| Set up a webhook for the Microsoft Graph API | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-microsoft-graph-api/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-overview/ |
+| Configuration reference | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-reference/ |
+| Set up a webhook | not copied | https://www.palantir.com/docs/foundry/data-connection/webhooks-setup/ |
+
+#### foundry/data-integration (0/23 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Application reference | not copied | https://www.palantir.com/docs/foundry/data-integration/application-reference/ |
+| Branching | not copied | https://www.palantir.com/docs/foundry/data-integration/branching/ |
+| Builds | not copied | https://www.palantir.com/docs/foundry/data-integration/builds/ |
+| Change data capture (CDC) | not copied | https://www.palantir.com/docs/foundry/data-integration/change-data-capture/ |
+| Connecting to data | not copied | https://www.palantir.com/docs/foundry/data-integration/connecting-to-data/ |
+| What is a data pipeline? | not copied | https://www.palantir.com/docs/foundry/data-integration/data-pipeline/ |
+| Datasets | not copied | https://www.palantir.com/docs/foundry/data-integration/datasets/ |
+| Flink fundamentals | not copied | https://www.palantir.com/docs/foundry/data-integration/flink-streaming/ |
+| Palantir-provided drivers for JDBC sources | not copied | https://www.palantir.com/docs/foundry/data-integration/foundry-provided-drivers/ |
+| S3-compatible API for Foundry datasets | not copied | https://www.palantir.com/docs/foundry/data-integration/foundry-s3-api/ |
+| Health checks | not copied | https://www.palantir.com/docs/foundry/data-integration/health-checks/ |
+| Iceberg tables | not copied | https://www.palantir.com/docs/foundry/data-integration/iceberg-tables/ |
+| Media sets (unstructured data) | not copied | https://www.palantir.com/docs/foundry/data-integration/media-sets/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-integration/overview/ |
+| Reset stream | not copied | https://www.palantir.com/docs/foundry/data-integration/reset-stream/ |
+| Schedules | not copied | https://www.palantir.com/docs/foundry/data-integration/schedules/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-integration/source-type-overview/ |
+| Stream monitoring | not copied | https://www.palantir.com/docs/foundry/data-integration/stream-monitoring/ |
+| Streaming | not copied | https://www.palantir.com/docs/foundry/data-integration/streaming-guide/ |
+| Streaming profiles | not copied | https://www.palantir.com/docs/foundry/data-integration/streaming-profiles/ |
+| Streams | not copied | https://www.palantir.com/docs/foundry/data-integration/streams/ |
+| Views | not copied | https://www.palantir.com/docs/foundry/data-integration/views/ |
+| Virtual tables | not copied | https://www.palantir.com/docs/foundry/data-integration/virtual-tables/ |
+
+#### foundry/data-lifetime (0/9 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/data-lifetime/FAQ/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/data-lifetime/core-concepts-data-lifetime/ |
+| Create a deletion policy | not copied | https://www.palantir.com/docs/foundry/data-lifetime/creating-a-deletion-policy/ |
+| Implications of deletion policies | not copied | https://www.palantir.com/docs/foundry/data-lifetime/deletion-policies-implications/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/data-lifetime/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-lifetime/overview/ |
+| Create a policy override | not copied | https://www.palantir.com/docs/foundry/data-lifetime/policy-overrides/ |
+| Remove a deletion policy | not copied | https://www.palantir.com/docs/foundry/data-lifetime/removing-a-policy/ |
+| View policy activity history | not copied | https://www.palantir.com/docs/foundry/data-lifetime/view-changes-applied-policy/ |
+
+#### foundry/data-lineage (0/19 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Branching data lineage | not copied | https://www.palantir.com/docs/foundry/data-lineage/branching-data-lineage/ |
+| Build datasets | not copied | https://www.palantir.com/docs/foundry/data-lineage/build-datasets/ |
+| View build timeline | not copied | https://www.palantir.com/docs/foundry/data-lineage/build-timeline/ |
+| Check resource permissions | not copied | https://www.palantir.com/docs/foundry/data-lineage/check-permissions/ |
+| View dataset preview and logic | not copied | https://www.palantir.com/docs/foundry/data-lineage/dataset-preview-logic/ |
+| Roll back a dataset | not copied | https://www.palantir.com/docs/foundry/data-lineage/dataset-rollback/ |
+| Graph elements reference | not copied | https://www.palantir.com/docs/foundry/data-lineage/elements-reference/ |
+| Explore artifacts and ontology entities | not copied | https://www.palantir.com/docs/foundry/data-lineage/explore-artifacts/ |
+| Explore data lineage | not copied | https://www.palantir.com/docs/foundry/data-lineage/explore-lineage/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/data-lineage/faq/ |
+| Find datasets with a given column | not copied | https://www.palantir.com/docs/foundry/data-lineage/find-column/ |
+| Manage schedules | not copied | https://www.palantir.com/docs/foundry/data-lineage/manage-schedules/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/data-lineage/navigation/ |
+| Node coloring | not copied | https://www.palantir.com/docs/foundry/data-lineage/node-coloring/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/data-lineage/overview/ |
+| Roll back a pipeline | not copied | https://www.palantir.com/docs/foundry/data-lineage/pipeline-rollback/ |
+| Save and share a graph | not copied | https://www.palantir.com/docs/foundry/data-lineage/save-share-graph/ |
+| See the impact of marking changes | not copied | https://www.palantir.com/docs/foundry/data-lineage/see-impact-marking-changes/ |
+| Understand out-of-date datasets | not copied | https://www.palantir.com/docs/foundry/data-lineage/stale-datasets/ |
+
+#### foundry/dataset-preview (0/4 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| CSV parsing | not copied | https://www.palantir.com/docs/foundry/dataset-preview/csv-parsing/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/dataset-preview/dataset-preview-faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/dataset-preview/overview/ |
+| Time Travel | not copied | https://www.palantir.com/docs/foundry/dataset-preview/time-travel/ |
 
 #### foundry/dev-toolchain (0/1 copied)
 
@@ -555,6 +1651,20 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/developer-console/overview.md | https://www.palantir.com/docs/foundry/developer-console/overview/ |
 | Permissions | not copied | https://www.palantir.com/docs/foundry/developer-console/permissions/ |
 
+#### foundry/devops (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/devops/core-concepts/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/devops/overview/ |
+
+#### foundry/devops-release-management (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/devops-release-management/overview/ |
+| Use DevOps for release management | not copied | https://www.palantir.com/docs/foundry/devops-release-management/use-devops-for-release-management/ |
+
 #### foundry/document-intelligence (0/5 copied)
 
 | Title | Copy | URL |
@@ -565,25 +1675,197 @@ Hierarchical catalog of documentation pages and other official publications.
 | Document-to-text media transformations | not copied | https://www.palantir.com/docs/foundry/document-intelligence/document-to-text/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/document-intelligence/overview/ |
 
-#### foundry/dynamic-scheduling (1/1 copied)
+#### foundry/dynamic-scheduling (1/19 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Widget configuration | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-configuration/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-overview/ |
+| Widget configuration | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-widget/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-concepts/ |
+| Drag and drop | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-and-drop/ |
+| Drag to create | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-to-create/ |
+| Scheduling Gantt Chart widget | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-gantt-chart-widget/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-getting-started/ |
+| Inline metrics | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-inline-metrics/ |
+| Ontology primitives | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-ontology-primitives/ |
 | Overview | palantir/docs/foundry/dynamic-scheduling/scheduling-overview.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-interactions-overview/ |
+| Triggering actions and events | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-triggering-actions-and-events/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-level-interactions/ |
+| Schedule layer (puck) styling | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-style/ |
+| Search Functions | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-search-functions/ |
+| Suggestion Functions | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions/ |
+| Validation rules | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-validation-rules/ |
 
-#### foundry/foundry-rules (0/1 copied)
+#### foundry/email (0/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Email allowlisting | not copied | https://www.palantir.com/docs/foundry/email/email-allowlisting/ |
+| Email content redaction | not copied | https://www.palantir.com/docs/foundry/email/email-content-redaction/ |
+| Email suppression management | not copied | https://www.palantir.com/docs/foundry/email/email-suppression-management/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/email/overview/ |
+
+#### foundry/evaluate-models (0/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Customize modeling objective metric views | not copied | https://www.palantir.com/docs/foundry/evaluate-models/customize-metric-views/ |
+| Binary classification | not copied | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-binary-classification/ |
+| Custom model evaluator | not copied | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-custom/ |
+| Regression | not copied | https://www.palantir.com/docs/foundry/evaluate-models/evaluator-regression/ |
+| MetricSet reference | not copied | https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/ |
+| Automatically evaluate model performance | not copied | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/ |
+| Evaluate model performance in code | not copied | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/ |
+| Review model metrics in the evaluation dashboard | not copied | https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/ |
+
+#### foundry/flow-capture (0/3 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Generate documentation from a workflow | not copied | https://www.palantir.com/docs/foundry/flow-capture/generate-documentation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/flow-capture/overview/ |
+| Record a workflow | not copied | https://www.palantir.com/docs/foundry/flow-capture/record-a-workflow/ |
+
+#### foundry/forms (0/18 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Attachments field | not copied | https://www.palantir.com/docs/foundry/forms/attachments-field/ |
+| Auto-populating fields | not copied | https://www.palantir.com/docs/foundry/forms/auto-populating-fields/ |
+| Code Editor | not copied | https://www.palantir.com/docs/foundry/forms/code-editor/ |
+| Create a form | not copied | https://www.palantir.com/docs/foundry/forms/create-a-form/ |
+| Data-backed fields | not copied | https://www.palantir.com/docs/foundry/forms/data-backed-fields/ |
+| FAQs | not copied | https://www.palantir.com/docs/foundry/forms/faqs/ |
+| Generate primary key | not copied | https://www.palantir.com/docs/foundry/forms/generate-primary-key/ |
+| Integrate with other applications | not copied | https://www.palantir.com/docs/foundry/forms/integrate/ |
+| Multiplicity | not copied | https://www.palantir.com/docs/foundry/forms/multiplicity/ |
+| Receive notifications | not copied | https://www.palantir.com/docs/foundry/forms/notifications/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/forms/overview/ |
+| Permissions | not copied | https://www.palantir.com/docs/foundry/forms/permissions/ |
+| Review and edit responses | not copied | https://www.palantir.com/docs/foundry/forms/review-edit-responses/ |
+| Share with other users | not copied | https://www.palantir.com/docs/foundry/forms/share-form/ |
+| Sheets | not copied | https://www.palantir.com/docs/foundry/forms/sheets/ |
+| Simple fields | not copied | https://www.palantir.com/docs/foundry/forms/simple-fields/ |
+| Transforms | not copied | https://www.palantir.com/docs/foundry/forms/transforms/ |
+| Validators | not copied | https://www.palantir.com/docs/foundry/forms/validators/ |
+
+#### foundry/foundry-adoption (0/11 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Governance processes | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/governance-processes/ |
+| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-1-roles/ |
+| Phase 1 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-1/ |
+| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-2-roles/ |
+| Phase 2 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-2/ |
+| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-3-roles/ |
+| Phase 3 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-3/ |
+| Roles and responsibilities | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-4-roles/ |
+| Phase 4 overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/phase-4/ |
+| Foundry Program overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/program-overview/ |
+| Program development phases | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/program-team-development-phases/ |
+
+#### foundry/foundry-devops (0/13 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create a product | not copied | https://www.palantir.com/docs/foundry/foundry-devops/create-products/ |
+| Export and import products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/export-import-products/ |
+| Track a source folder | not copied | https://www.palantir.com/docs/foundry/foundry-devops/folder-tracking/ |
+| Input API names | not copied | https://www.palantir.com/docs/foundry/foundry-devops/input-api-names/ |
+| Input presets | not copied | https://www.palantir.com/docs/foundry/foundry-devops/input-presets/ |
+| Linked products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/linked-products/ |
+| Manage products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/manage-products/ |
+| Manage store permissions | not copied | https://www.palantir.com/docs/foundry/foundry-devops/manage-store-permissions/ |
+| Manage store tags | not copied | https://www.palantir.com/docs/foundry/foundry-devops/manage-store-tags/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-devops/overview/ |
+| Package multiple products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/package-multiple-products/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-devops/product-groups/ |
+| Supported resources | not copied | https://www.palantir.com/docs/foundry/foundry-devops/supported-resources/ |
+
+#### foundry/foundry-rules (0/27 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add a custom property | not copied | https://www.palantir.com/docs/foundry/foundry-rules/add-a-custom-property/ |
+| Author and run a rule | not copied | https://www.palantir.com/docs/foundry/foundry-rules/author-and-run-a-rule/ |
+| Troubleshooting reference | not copied | https://www.palantir.com/docs/foundry/foundry-rules/common-issues/ |
+| Configure rule Actions | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-rule-actions/ |
+| Configure time series for Foundry Rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-timeseries-foundry-rules/ |
+| Configure transforms pipeline | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-transforms-pipeline/ |
+| Configure workflow | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-workflow/ |
+| Configure Workshop application | not copied | https://www.palantir.com/docs/foundry/foundry-rules/configure-workshop-app/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/core-concepts/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/customization/ |
+| Customize Foundry Rules pipeline | not copied | https://www.palantir.com/docs/foundry/foundry-rules/customize-foundry-rules-pipeline/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/deploy-foundry-rules/ |
+| Deploy time series Foundry Rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/deploy-timeseries-foundry-rules/ |
+| Deploy workflow | not copied | https://www.palantir.com/docs/foundry/foundry-rules/deploy-workflow/ |
+| Enable optional features | not copied | https://www.palantir.com/docs/foundry/foundry-rules/enable-optional-features/ |
+| Foundry Rules workflow configuration | not copied | https://www.palantir.com/docs/foundry/foundry-rules/foundry-rules-workflow-configuration/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/ |
+| Add Foundry Rules to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/foundry-rules/marketplace/ |
+| Migrate to Foundry Rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/migrate-to-foundry-rules/ |
+| Object model | not copied | https://www.palantir.com/docs/foundry/foundry-rules/object-model/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/foundry-rules/overview/ |
+| Permitted and default output values | not copied | https://www.palantir.com/docs/foundry/foundry-rules/permitted-and-default-output-values/ |
+| Rule logic | not copied | https://www.palantir.com/docs/foundry/foundry-rules/rule-logic/ |
+| Permissions for editing rules | not copied | https://www.palantir.com/docs/foundry/foundry-rules/rule-permissions/ |
+| Time series rules [Sunset] | not copied | https://www.palantir.com/docs/foundry/foundry-rules/timeseries-concepts/ |
+| Upgrade to use rule Actions | not copied | https://www.palantir.com/docs/foundry/foundry-rules/upgrade-to-use-rule-actions/ |
+| Workshop application | not copied | https://www.palantir.com/docs/foundry/foundry-rules/workshop-application/ |
 
-#### foundry/foundryts (0/1 copied)
+#### foundry/foundryts (0/42 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| FoundryTS | not copied | https://www.palantir.com/docs/foundry/foundryts/foundryts/ |
+| functions.cumulative_aggregate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-cumulative-aggregate/ |
+| functions.derivative | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-derivative/ |
+| functions.distribution | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-distribution/ |
+| functions.dsl | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-dsl/ |
+| functions.exponential_regression | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-exponential-regression/ |
+| functions.first_point | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-first-point/ |
+| functions.integral | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-integral/ |
+| functions.interpolate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-interpolate/ |
+| functions.last_point | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-last-point/ |
+| functions.linear_regression | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-linear-regression/ |
+| functions.mean | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-mean/ |
+| functions.periodic_aggregate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-periodic-aggregate/ |
+| functions.points | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-points/ |
+| functions.polynomial_regression | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-polynomial-regression/ |
+| functions.rolling_aggregate | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-rolling-aggregate/ |
+| functions.scale | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-scale/ |
+| functions.scatter | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-scatter/ |
+| functions.series | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-series/ |
+| functions.skip_nonfinite | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-skip-nonfinite/ |
+| functions.statistics | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-statistics/ |
+| functions.sum | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-sum/ |
+| functions.time_extent | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-extent/ |
+| functions.time_range | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-range/ |
+| functions.time_series_search | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-series-search/ |
+| functions.time_shift | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-shift/ |
+| functions.time_weighted | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-time-weighted/ |
+| functions.timestamp_scale | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-timestamp-scale/ |
+| functions.udf | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-udf/ |
+| functions.unit_conversion | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-unit-conversion/ |
+| functions.value_shift | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-value-shift/ |
+| functions.where | not copied | https://www.palantir.com/docs/foundry/foundryts/functions-where/ |
+| Interval | not copied | https://www.palantir.com/docs/foundry/foundryts/interval/ |
+| NodeCollection | not copied | https://www.palantir.com/docs/foundry/foundryts/node-collection/ |
+| nodes.FunctionNode | not copied | https://www.palantir.com/docs/foundry/foundryts/nodes-function-node/ |
+| nodes.SummarizerNode | not copied | https://www.palantir.com/docs/foundry/foundryts/nodes-summarizer-node/ |
+| objects.FoundryObject | not copied | https://www.palantir.com/docs/foundry/foundryts/objects-foundry-object/ |
+| objects.Object | not copied | https://www.palantir.com/docs/foundry/foundryts/objects-object/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/foundryts/overview/ |
+| search.ontology | not copied | https://www.palantir.com/docs/foundry/foundryts/search-ontology/ |
+| search.Property | not copied | https://www.palantir.com/docs/foundry/foundryts/search-property/ |
+| search.Search | not copied | https://www.palantir.com/docs/foundry/foundryts/search-search/ |
 
-#### foundry/functions (72/72 copied)
+#### foundry/functions (72/73 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -638,6 +1920,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Staged writes | palantir/docs/foundry/functions/python-staged-writes.md | https://www.palantir.com/docs/foundry/functions/python-staged-writes/ |
 | Publish and call query functions through API gateway | palantir/docs/foundry/functions/query-functions.md | https://www.palantir.com/docs/foundry/functions/query-functions/ |
 | Import resources into Code Repositories | palantir/docs/foundry/functions/resource-imports-sidebar.md | https://www.palantir.com/docs/foundry/functions/resource-imports-sidebar/ |
+| Use scoped mode | not copied | https://www.palantir.com/docs/foundry/functions/scoped-mode/ |
 | Source aliases | palantir/docs/foundry/functions/source-aliases.md | https://www.palantir.com/docs/foundry/functions/source-aliases/ |
 | Streaming functions | palantir/docs/foundry/functions/streaming-functions.md | https://www.palantir.com/docs/foundry/functions/streaming-functions/ |
 | Types reference | palantir/docs/foundry/functions/types-reference.md | https://www.palantir.com/docs/foundry/functions/types-reference/ |
@@ -659,6 +1942,49 @@ Hierarchical catalog of documentation pages and other official publications.
 | User-facing errors | palantir/docs/foundry/functions/user-facing-error.md | https://www.palantir.com/docs/foundry/functions/user-facing-error/ |
 | Version range dependencies | palantir/docs/foundry/functions/version-range-dependencies-for-functions.md | https://www.palantir.com/docs/foundry/functions/version-range-dependencies-for-functions/ |
 | Use webhooks | palantir/docs/foundry/functions/webhooks.md | https://www.palantir.com/docs/foundry/functions/webhooks/ |
+
+#### foundry/fusion (0/21 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Boolean logic | not copied | https://www.palantir.com/docs/foundry/fusion/boolean-logic/ |
+| Create templates | not copied | https://www.palantir.com/docs/foundry/fusion/create-templates/ |
+| Create and use table regions | not copied | https://www.palantir.com/docs/foundry/fusion/create-use-table-regions/ |
+| Data updates and edit history | not copied | https://www.palantir.com/docs/foundry/fusion/data-updates-edit-history/ |
+| Dropdowns, locked cells, and links | not copied | https://www.palantir.com/docs/foundry/fusion/dropdowns-locked-cells-links/ |
+| Find and use data | not copied | https://www.palantir.com/docs/foundry/fusion/find-and-use-data/ |
+| Format cells | not copied | https://www.palantir.com/docs/foundry/fusion/format-cells/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/fusion/formulas-overview/ |
+| Function library | not copied | https://www.palantir.com/docs/foundry/fusion/function-library/ |
+| Import XLS documents | not copied | https://www.palantir.com/docs/foundry/fusion/import-xls/ |
+| Index datasets | not copied | https://www.palantir.com/docs/foundry/fusion/index-datasets/ |
+| Lookup datasets | not copied | https://www.palantir.com/docs/foundry/fusion/lookup-datasets/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/fusion/overview/ |
+| Perform Actions | not copied | https://www.palantir.com/docs/foundry/fusion/perform-actions/ |
+| Presentation view | not copied | https://www.palantir.com/docs/foundry/fusion/presentation-view/ |
+| Project scope | not copied | https://www.palantir.com/docs/foundry/fusion/project-scope/ |
+| Resync a table to a dataset | not copied | https://www.palantir.com/docs/foundry/fusion/resync-table-dataset/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/fusion/sheets-overview/ |
+| Sync a table to a dataset | not copied | https://www.palantir.com/docs/foundry/fusion/sync-table-dataset/ |
+| Validate results | not copied | https://www.palantir.com/docs/foundry/fusion/validate-results/ |
+| Visualize time series | not copied | https://www.palantir.com/docs/foundry/fusion/visualize-time-series/ |
+
+#### foundry/geospatial (0/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add Ontology data to Gaia | not copied | https://www.palantir.com/docs/foundry/geospatial/add-ontology-data-to-gaia/ |
+| Coordinate reference systems and projections | not copied | https://www.palantir.com/docs/foundry/geospatial/coordinate-reference-systems-and-projections/ |
+| Data modeling | not copied | https://www.palantir.com/docs/foundry/geospatial/data-modeling/ |
+| Example workflows | not copied | https://www.palantir.com/docs/foundry/geospatial/example-workflows/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/geospatial/faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/geospatial/geotemporal-series-overview/ |
+| Integrate geotemporal series with the Ontology | not copied | https://www.palantir.com/docs/foundry/geospatial/integrate-geotemporal-series-with-the-ontology/ |
+| Use geospatial data in the Ontology | not copied | https://www.palantir.com/docs/foundry/geospatial/ontology/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/geospatial/overview/ |
+| Use raster data | not copied | https://www.palantir.com/docs/foundry/geospatial/raster-data/ |
+| Types of geospatial and geotemporal data | not copied | https://www.palantir.com/docs/foundry/geospatial/types-of-geospatial-and-geotemporal-data/ |
+| Use vector data in transforms [Legacy] | not copied | https://www.palantir.com/docs/foundry/geospatial/vector-data-in-transforms/ |
 
 #### foundry/getting-help (0/6 copied)
 
@@ -707,6 +2033,139 @@ Hierarchical catalog of documentation pages and other official publications.
 | Manage B2B and B2C collaboration | not copied | https://www.palantir.com/docs/foundry/guides-and-workflows/b2b-b2c-collaboration/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/guides-and-workflows/overview/ |
 
+#### foundry/health-checks (0/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Builds and checks FAQ | not copied | https://www.palantir.com/docs/foundry/health-checks/builds-checks-faq/ |
+| Check evaluation | not copied | https://www.palantir.com/docs/foundry/health-checks/check-evaluation/ |
+| Types of checks | not copied | https://www.palantir.com/docs/foundry/health-checks/check-types/ |
+| Checks reference | not copied | https://www.palantir.com/docs/foundry/health-checks/checks-reference/ |
+| Add health checks to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/health-checks/marketplace-data-health/ |
+| Notifications and issues | not copied | https://www.palantir.com/docs/foundry/health-checks/notifications/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/health-checks/overview/ |
+| Watching checks | not copied | https://www.palantir.com/docs/foundry/health-checks/watching-checks/ |
+
+#### foundry/hyperauto (0/15 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| AIP features | not copied | https://www.palantir.com/docs/foundry/hyperauto/aip/ |
+| Architecture | not copied | https://www.palantir.com/docs/foundry/hyperauto/architecture/ |
+| Configuration options | not copied | https://www.palantir.com/docs/foundry/hyperauto/configuration-options/ |
+| Folder-based SAP pipelines | not copied | https://www.palantir.com/docs/foundry/hyperauto/folder-based-sap/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/hyperauto/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/hyperauto/overview/ |
+| Making edits via proposals | not copied | https://www.palantir.com/docs/foundry/hyperauto/proposals/ |
+| Supported sources | not copied | https://www.palantir.com/docs/foundry/hyperauto/supported-sources/ |
+| Cockpit | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-cockpit/ |
+| Configuration reference | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-configuration-reference/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-faq/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-overview/ |
+| Source exploration | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-source-exploration/ |
+| Migrating from HyperAuto V1 to V2 | not copied | https://www.palantir.com/docs/foundry/hyperauto/v1-to-v2-differences/ |
+
+#### foundry/iceberg (0/31 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Advanced Iceberg APIs | not copied | https://www.palantir.com/docs/foundry/iceberg/advanced-apis/ |
+| Authenticating Iceberg clients | not copied | https://www.palantir.com/docs/foundry/iceberg/authentication/ |
+| Branching | not copied | https://www.palantir.com/docs/foundry/iceberg/branching/ |
+| Changelog API technical primer | not copied | https://www.palantir.com/docs/foundry/iceberg/changelog-primer/ |
+| Changelogs and CDC | not copied | https://www.palantir.com/docs/foundry/iceberg/changelogs/ |
+| Code examples | not copied | https://www.palantir.com/docs/foundry/iceberg/code-examples/ |
+| Data pipelines | not copied | https://www.palantir.com/docs/foundry/iceberg/data-pipelines/ |
+| Databricks catalog integration | not copied | https://www.palantir.com/docs/foundry/iceberg/databricks-iceberg-integration/ |
+| Configuring network access | not copied | https://www.palantir.com/docs/foundry/iceberg/external-client-ingress/ |
+| BYOB storage setup | not copied | https://www.palantir.com/docs/foundry/iceberg/iceberg-byob/ |
+| Configuring Iceberg settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/iceberg/iceberg-settings/ |
+| Iceberg tables & Foundry datasets | not copied | https://www.palantir.com/docs/foundry/iceberg/iceberg-vs-datasets/ |
+| Incremental code examples | not copied | https://www.palantir.com/docs/foundry/iceberg/incremental-code-examples/ |
+| Incremental Iceberg processing | not copied | https://www.palantir.com/docs/foundry/iceberg/incremental-overview/ |
+| Incremental Iceberg transforms | not copied | https://www.palantir.com/docs/foundry/iceberg/incremental-transforms/ |
+| Jupyter® in Code Workspaces | not copied | https://www.palantir.com/docs/foundry/iceberg/jupyter/ |
+| Jupyter® in local notebooks | not copied | https://www.palantir.com/docs/foundry/iceberg/local-jupyter/ |
+| Maintenance procedures | not copied | https://www.palantir.com/docs/foundry/iceberg/maintenance-page/ |
+| Markings | not copied | https://www.palantir.com/docs/foundry/iceberg/markings/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/iceberg/overview/ |
+| Permissions | not copied | https://www.palantir.com/docs/foundry/iceberg/permissions/ |
+| Properties | not copied | https://www.palantir.com/docs/foundry/iceberg/properties/ |
+| Transforms with Iceberg | not copied | https://www.palantir.com/docs/foundry/iceberg/python-transform-basics/ |
+| Resource usage | not copied | https://www.palantir.com/docs/foundry/iceberg/resource-usage/ |
+| Table retention | not copied | https://www.palantir.com/docs/foundry/iceberg/retention/ |
+| Snapshots | not copied | https://www.palantir.com/docs/foundry/iceberg/snapshots/ |
+| Snowflake catalog integration | not copied | https://www.palantir.com/docs/foundry/iceberg/snowflake-iceberg-integration/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/iceberg/storage/ |
+| Data Connection syncs | not copied | https://www.palantir.com/docs/foundry/iceberg/syncs/ |
+| Transactions | not copied | https://www.palantir.com/docs/foundry/iceberg/transactions/ |
+| Format versions | not copied | https://www.palantir.com/docs/foundry/iceberg/versions/ |
+
+#### foundry/insight (0/14 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Analysis panel | not copied | https://www.palantir.com/docs/foundry/insight/analysis-panel/ |
+| Branching in Insight | not copied | https://www.palantir.com/docs/foundry/insight/branching-insight/ |
+| Charts | not copied | https://www.palantir.com/docs/foundry/insight/charts-insight/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/insight/core-concepts/ |
+| Create and save a layout | not copied | https://www.palantir.com/docs/foundry/insight/create-and-save-layouts/ |
+| FAQ and troubleshooting | not copied | https://www.palantir.com/docs/foundry/insight/faq/ |
+| Filter card | not copied | https://www.palantir.com/docs/foundry/insight/filter-card/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/insight/getting-started/ |
+| Link card | not copied | https://www.palantir.com/docs/foundry/insight/link-card/ |
+| Maps | not copied | https://www.palantir.com/docs/foundry/insight/map-insight/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/insight/overview/ |
+| Save and share a workbook | not copied | https://www.palantir.com/docs/foundry/insight/save-and-share/ |
+| Tables | not copied | https://www.palantir.com/docs/foundry/insight/table-insight/ |
+| Transform card | not copied | https://www.palantir.com/docs/foundry/insight/transform-card/ |
+
+#### foundry/integrate-models (0/40 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| API: Model save and load | not copied | https://www.palantir.com/docs/foundry/integrate-models/auto-serialization-reference/ |
+| Example: Implement a container model adapter | not copied | https://www.palantir.com/docs/foundry/integrate-models/container-model-adapter-example/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/integrate-models/container-models-faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/container-overview/ |
+| API: Model evaluations | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluation-reference/ |
+| Built-in evaluators | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-builtin/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-overview/ |
+| Visualize evaluations | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-visualize/ |
+| Author and run evaluations | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-writing/ |
+| API: Model experiments | not copied | https://www.palantir.com/docs/foundry/integrate-models/experiment-reference/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/experiments-overview/ |
+| Visualize experiments | not copied | https://www.palantir.com/docs/foundry/integrate-models/experiments-visualize/ |
+| Example: Integrate a Databricks model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-databricks/ |
+| Example: Integrate an Open AI model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-open-ai/ |
+| Example: Integrate a SageMaker model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-sagemaker/ |
+| Example: Integrate a Vertex AI model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-vertex-ai/ |
+| Integrate an externally hosted model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection/ |
+| Import a Hugging Face model | not copied | https://www.palantir.com/docs/foundry/integrate-models/import-huggingface-models/ |
+| Instrumentation and telemetry | not copied | https://www.palantir.com/docs/foundry/integrate-models/instrumentation-telemetry/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/integrate-overview/ |
+| API: Language model adapters | not copied | https://www.palantir.com/docs/foundry/integrate-models/language-models-adapters/ |
+| API: Generic chat completion | not copied | https://www.palantir.com/docs/foundry/integrate-models/language-models-generic-chat-completion/ |
+| API: Language model transform inputs | not copied | https://www.palantir.com/docs/foundry/integrate-models/language-models-transforms-inputs/ |
+| Model API definition | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-api/ |
+| Creating model adapters | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-creation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-overview/ |
+| API: ModelAdapter reference | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-reference/ |
+| Example: Binary classification with scikit-learn | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories-sklearn/ |
+| Train in Code Repositories | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories/ |
+| Train in a Jupyter® notebook | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-workspaces/ |
+| Example: Upload a scikit-learn model | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-files-iris/ |
+| Upload a model from pre-trained files | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-files/ |
+| Model adapters in the Ontology | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-osdk/ |
+| Model serialization | not copied | https://www.palantir.com/docs/foundry/integrate-models/serialization/ |
+| Spark distributed model training | not copied | https://www.palantir.com/docs/foundry/integrate-models/spark-distributed-model-training/ |
+| Spark ML models | not copied | https://www.palantir.com/docs/foundry/integrate-models/spark-models/ |
+| API: ModelInput in transforms | not copied | https://www.palantir.com/docs/foundry/integrate-models/transform-model-input/ |
+| Upgrade Model Adapter Without Retraining | not copied | https://www.palantir.com/docs/foundry/integrate-models/upgrade-model-adapter/ |
+| Upload images with a container model | not copied | https://www.palantir.com/docs/foundry/integrate-models/upload-image-container-model/ |
+
 #### foundry/interfaces (9/9 copied)
 
 | Title | Copy | URL |
@@ -720,6 +2179,17 @@ Hierarchical catalog of documentation pages and other official publications.
 | Interface link types | palantir/docs/foundry/interfaces/interface-link-types-overview.md | https://www.palantir.com/docs/foundry/interfaces/interface-link-types-overview/ |
 | Metadata reference | palantir/docs/foundry/interfaces/interface-metadata.md | https://www.palantir.com/docs/foundry/interfaces/interface-metadata/ |
 | Overview | palantir/docs/foundry/interfaces/interface-overview.md | https://www.palantir.com/docs/foundry/interfaces/interface-overview/ |
+
+#### foundry/linter (0/6 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Impact tracking | not copied | https://www.palantir.com/docs/foundry/linter/impact-tracking/ |
+| Modes | not copied | https://www.palantir.com/docs/foundry/linter/modes/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/linter/overview/ |
+| Recommendations | not copied | https://www.palantir.com/docs/foundry/linter/recommendations/ |
+| Rules | not copied | https://www.palantir.com/docs/foundry/linter/rules/ |
+| Sweep schedules | not copied | https://www.palantir.com/docs/foundry/linter/sweep-schedules/ |
 
 #### foundry/logic (11/11 copied)
 
@@ -748,11 +2218,128 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | palantir/docs/foundry/machinery/overview.md | https://www.palantir.com/docs/foundry/machinery/overview/ |
 | Process mining | palantir/docs/foundry/machinery/process-mining.md | https://www.palantir.com/docs/foundry/machinery/process-mining/ |
 
-#### foundry/map (0/1 copied)
+#### foundry/maintaining-pipelines (0/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Define data expectations | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/define-data-expectations/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/overview/ |
+| Recommended health checks | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/recommended-health-checks/ |
+| Stability recommendations | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/stability-recommendations/ |
+| Recommended support processes | not copied | https://www.palantir.com/docs/foundry/maintaining-pipelines/support-processes/ |
+
+#### foundry/manage-models (0/17 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Archive models in an objective | not copied | https://www.palantir.com/docs/foundry/manage-models/archive-model/ |
+| Branching direct model deployments | not copied | https://www.palantir.com/docs/foundry/manage-models/branching-direct-model-deployments/ |
+| Live deployment compute usage | not copied | https://www.palantir.com/docs/foundry/manage-models/compute-usage/ |
+| Configure objective metadata | not copied | https://www.palantir.com/docs/foundry/manage-models/configure-objective-metadata/ |
+| Create a direct model deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/create-a-model-deployment/ |
+| Create a modeling objective | not copied | https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective/ |
+| API: Query a live deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/live-deployment-reference/ |
+| Modeling Objective live deployment FAQ | not copied | https://www.palantir.com/docs/foundry/manage-models/live-faq/ |
+| Model inference history | not copied | https://www.palantir.com/docs/foundry/manage-models/model-inference-history/ |
+| Modeling objective settings | not copied | https://www.palantir.com/docs/foundry/manage-models/modeling-objective-settings/ |
+| Models in the Ontology | not copied | https://www.palantir.com/docs/foundry/manage-models/models-in-the-ontology/ |
+| Release a model | not copied | https://www.palantir.com/docs/foundry/manage-models/release-model/ |
+| Review a model submission | not copied | https://www.palantir.com/docs/foundry/manage-models/review-model/ |
+| Set up a batch deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/set-up-batch/ |
+| Set up checks for all submissions | not copied | https://www.palantir.com/docs/foundry/manage-models/set-up-checks/ |
+| Set up and use a Modeling Objective live deployment | not copied | https://www.palantir.com/docs/foundry/manage-models/set-up-live/ |
+| Submit a model to an objective | not copied | https://www.palantir.com/docs/foundry/manage-models/submit-model/ |
+
+#### foundry/map (0/40 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Actions | not copied | https://www.palantir.com/docs/foundry/map/actions/ |
+| Add data to a map | not copied | https://www.palantir.com/docs/foundry/map/add-to-map/ |
+| Annotations | not copied | https://www.palantir.com/docs/foundry/map/annotations/ |
+| Default styles | not copied | https://www.palantir.com/docs/foundry/map/application-styles/ |
+| Control Panel | not copied | https://www.palantir.com/docs/foundry/map/control-panel/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/map/core-concepts/ |
+| Create and save maps | not copied | https://www.palantir.com/docs/foundry/map/create-save-maps/ |
+| Events | not copied | https://www.palantir.com/docs/foundry/map/events/ |
+| Function-based styling | not copied | https://www.palantir.com/docs/foundry/map/function-based-styling/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/map/getting-started/ |
+| Histogram and filtering | not copied | https://www.palantir.com/docs/foundry/map/histogram/ |
+| Ontology Actions for the map | not copied | https://www.palantir.com/docs/foundry/map/integrate-actions/ |
+| Use functions to customize maps | not copied | https://www.palantir.com/docs/foundry/map/integrate-functions/ |
+| Ontology objects for the map | not copied | https://www.palantir.com/docs/foundry/map/integrate-objects/ |
+| Search Arounds for the map | not copied | https://www.palantir.com/docs/foundry/map/integrate-searcharounds/ |
+| Map Layer Editor | not copied | https://www.palantir.com/docs/foundry/map/layer-editor/ |
+| Layer management | not copied | https://www.palantir.com/docs/foundry/map/layer-management/ |
+| Map interface overview | not copied | https://www.palantir.com/docs/foundry/map/map-overview/ |
+| Add Map templates to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/map/marketplace-map-templates/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/map/navigation/ |
+| Loading methods | not copied | https://www.palantir.com/docs/foundry/map/objects-loading-methods/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/map/overview/ |
+| Rendering functions | not copied | https://www.palantir.com/docs/foundry/map/rendering-functions/ |
+| Selection | not copied | https://www.palantir.com/docs/foundry/map/selection/ |
+| Series panel [Planned deprecation] | not copied | https://www.palantir.com/docs/foundry/map/series-panel/ |
+| Settings | not copied | https://www.palantir.com/docs/foundry/map/settings/ |
+| Shapes | not copied | https://www.palantir.com/docs/foundry/map/shapes/ |
+| Map templates | not copied | https://www.palantir.com/docs/foundry/map/templates/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/map/time-overview/ |
+| Time selection | not copied | https://www.palantir.com/docs/foundry/map/time-selection/ |
+| Time series | not copied | https://www.palantir.com/docs/foundry/map/time-series/ |
+| Timeline | not copied | https://www.palantir.com/docs/foundry/map/timeline/ |
+| Choropleths | not copied | https://www.palantir.com/docs/foundry/map/visualize-choropleths/ |
+| Clusters | not copied | https://www.palantir.com/docs/foundry/map/visualize-clusters/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/map/visualize-objects/ |
+| Points (icons and circles) | not copied | https://www.palantir.com/docs/foundry/map/visualize-points/ |
+| Lines and polygons | not copied | https://www.palantir.com/docs/foundry/map/visualize-polygons-lines/ |
+| Timeline events | not copied | https://www.palantir.com/docs/foundry/map/visualize-timeline/ |
+| Tracks (moving objects) | not copied | https://www.palantir.com/docs/foundry/map/visualize-tracks/ |
+| Embed a Map template in a Workshop module | not copied | https://www.palantir.com/docs/foundry/map/widget/ |
+
+#### foundry/marketplace (0/7 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Browse products | not copied | https://www.palantir.com/docs/foundry/marketplace/browse-products/ |
+| Foundry products | not copied | https://www.palantir.com/docs/foundry/marketplace/foundry-products/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/marketplace/getting-started/ |
+| Install a product | not copied | https://www.palantir.com/docs/foundry/marketplace/install-product/ |
+| Installations | not copied | https://www.palantir.com/docs/foundry/marketplace/installations/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/marketplace/overview/ |
+| Upgrades | not copied | https://www.palantir.com/docs/foundry/marketplace/upgrades/ |
+
+#### foundry/media-sets-advanced-formats (0/15 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Transcribe an audio media set | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-audio-transcription/ |
+| Add a DICOM media set | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/add-dicom-media-set/ |
+| Configure granular policies for media items | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/configure-granular-policies-media/ |
+| Display and annotate spreadsheets | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/display-annotate-spreadsheets/ |
+| Importing media | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/importing-media/ |
+| Using media in the Ontology | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-in-ontology/ |
+| Using media in Workshop | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-in-workshop/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-overview/ |
+| Advanced media set settings | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-set-settings/ |
+| Media usage costs and limits | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-usage-limits/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-workflows-overview/ |
+| Transforming media | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/transforming-media/ |
+| Upload media | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/upload-media/ |
+| Use media in OSDK applications | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/use-media-in-osdk/ |
+| Virtual media sets | not copied | https://www.palantir.com/docs/foundry/media-sets-advanced-formats/virtual-media-sets/ |
+
+#### foundry/microsoft-excel (0/1 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Transforms Excel Parser | not copied | https://www.palantir.com/docs/foundry/microsoft-excel/transforms-excel-parser/ |
+
+#### foundry/migrate-models (0/3 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Migration instructions: foundry_ml [planned deprecation] to palantir_models | not copied | https://www.palantir.com/docs/foundry/migrate-models/how-to/ |
+| Palantir models migration FAQ | not copied | https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/ |
+| Migrate to foundry_ml [planned deprecation] to palantir_models | not copied | https://www.palantir.com/docs/foundry/migrate-models/overview/ |
 
 #### foundry/model-catalog (0/2 copied)
 
@@ -760,6 +2347,112 @@ Hierarchical catalog of documentation pages and other official publications.
 | --- | --- | --- |
 | Model deprecation | not copied | https://www.palantir.com/docs/foundry/model-catalog/model-deprecation/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/model-catalog/overview/ |
+
+#### foundry/model-integration (0/20 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Evaluations | not copied | https://www.palantir.com/docs/foundry/model-integration/evaluations/ |
+| Experiments | not copied | https://www.palantir.com/docs/foundry/model-integration/experiments/ |
+| Functions on models | not copied | https://www.palantir.com/docs/foundry/model-integration/functions-on-models/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/model-integration/getting-started/ |
+| Train models with GPUs | not copied | https://www.palantir.com/docs/foundry/model-integration/gpu-training/ |
+| Deploy models with DevOps and Marketplace | not copied | https://www.palantir.com/docs/foundry/model-integration/marketplace-models/ |
+| Model functions | not copied | https://www.palantir.com/docs/foundry/model-integration/model-functions-guide/ |
+| Model Studio | not copied | https://www.palantir.com/docs/foundry/model-integration/model-studio/ |
+| Models | not copied | https://www.palantir.com/docs/foundry/model-integration/models/ |
+| Modeling Objectives | not copied | https://www.palantir.com/docs/foundry/model-integration/objectives/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/model-integration/overview/ |
+| Conclusion and next steps | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-conclusion/ |
+| Evaluate a model in the Modeling Objectives application | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-evaluate-manage-models/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-intro/ |
+| Productionize a model | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-productionize/ |
+| Set up a machine learning project in Foundry | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-set-up-project/ |
+| Train a model in Code Repositories | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-code-repositories/ |
+| Train a model in Jupyter® notebooks | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-jupyter-notebook/ |
+| Train a model in Model Studio | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-model-studio/ |
+| Selecting the right modeling tool | not copied | https://www.palantir.com/docs/foundry/model-integration/what-to-use/ |
+
+#### foundry/model-studio (0/11 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Branching | not copied | https://www.palantir.com/docs/foundry/model-studio/branching/ |
+| Compute resources | not copied | https://www.palantir.com/docs/foundry/model-studio/configuration-compute-resources/ |
+| Inputs | not copied | https://www.palantir.com/docs/foundry/model-studio/configuration-inputs/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/model-studio/core-concepts/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/model-studio/faq/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/model-studio/navigation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/model-studio/overview/ |
+| Classification | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-classification/ |
+| Regression | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-regression/ |
+| Time series forecasting | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/ |
+| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/model-studio/troubleshooting/ |
+
+#### foundry/monitoring-views (0/7 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Alert debug page | not copied | https://www.palantir.com/docs/foundry/monitoring-views/alert-debug-page/ |
+| Check groups [Sunset] | not copied | https://www.palantir.com/docs/foundry/monitoring-views/check-groups/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/monitoring-views/core-concepts/ |
+| Sending alerts to external systems | not copied | https://www.palantir.com/docs/foundry/monitoring-views/external-systems/ |
+| Monitoring FAQ | not copied | https://www.palantir.com/docs/foundry/monitoring-views/monitoring-faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/monitoring-views/overview/ |
+| Monitoring rules reference | not copied | https://www.palantir.com/docs/foundry/monitoring-views/rules-reference/ |
+
+#### foundry/notepad (0/48 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| AIP features | not copied | https://www.palantir.com/docs/foundry/notepad/aip-features/ |
+| Custom functions | not copied | https://www.palantir.com/docs/foundry/notepad/custom-functions/ |
+| Document outline | not copied | https://www.palantir.com/docs/foundry/notepad/document-outline/ |
+| Embed widgets | not copied | https://www.palantir.com/docs/foundry/notepad/embed-widgets/ |
+| Envelope security | not copied | https://www.palantir.com/docs/foundry/notepad/envelope-security/ |
+| Export | not copied | https://www.palantir.com/docs/foundry/notepad/export/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/notepad/getting-started/ |
+| Markdown features | not copied | https://www.palantir.com/docs/foundry/notepad/markdown-features/ |
+| Add documents and templates to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/notepad/marketplace-notepad/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/notepad/overview/ |
+| Lock widget data | not copied | https://www.palantir.com/docs/foundry/notepad/snapshot-widgets/ |
+| Configure space template generation limits | not copied | https://www.palantir.com/docs/foundry/notepad/templates-configuration/ |
+| Connect inputs to widget | not copied | https://www.palantir.com/docs/foundry/notepad/templates-connect-inputs/ |
+| Create a template | not copied | https://www.palantir.com/docs/foundry/notepad/templates-create/ |
+| Add template inputs | not copied | https://www.palantir.com/docs/foundry/notepad/templates-inputs/ |
+| Notepad templates | not copied | https://www.palantir.com/docs/foundry/notepad/templates-overview/ |
+| Publish a template | not copied | https://www.palantir.com/docs/foundry/notepad/templates-publish/ |
+| Version history | not copied | https://www.palantir.com/docs/foundry/notepad/version-history/ |
+| Anchor link | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-anchor-link/ |
+| Code Workbook chart | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-code-workbook-chart/ |
+| Command | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-command/ |
+| Conditional section | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-conditional-section/ |
+| Contour chart | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-contour-chart/ |
+| Current date | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-current-date/ |
+| Functions | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-functions/ |
+| Horizontal rule | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-horizontal-rule/ |
+| Image | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-image/ |
+| LaTeX | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-latex/ |
+| Map | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-map/ |
+| Object card | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-card/ |
+| Object media preview | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-image/ |
+| Object property Markdown editor | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-property-markdown-editor/ |
+| Object property | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-object-property/ |
+| Page break | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-page-break/ |
+| Quiver chart | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-quiver-chart/ |
+| Quiver dashboard | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-quiver-dashboard/ |
+| Resource link | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-resource-link/ |
+| Section generator | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-section-generator/ |
+| Solution Designer Diagram | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-solution-designer-diagram/ |
+| Table row generator | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-table-row-generator/ |
+| Table | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-table/ |
+| User mention | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-user-mention/ |
+| Value embed | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-value-embed/ |
+| Vertex graph | not copied | https://www.palantir.com/docs/foundry/notepad/widgets-vertex-graph/ |
+| Embed a document | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-embed/ |
+| Export existing Notepad documents | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-export/ |
+| Show documents linked to objects | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-objects/ |
+| Generate and export documents | not copied | https://www.palantir.com/docs/foundry/notepad/workshop-templates/ |
 
 #### foundry/object-backend (4/4 copied)
 
@@ -787,11 +2480,26 @@ Hierarchical catalog of documentation pages and other official publications.
 | Manage schema changes | palantir/docs/foundry/object-edits/schema-migrations.md | https://www.palantir.com/docs/foundry/object-edits/schema-migrations/ |
 | Enable user edit history | palantir/docs/foundry/object-edits/user-edit-history.md | https://www.palantir.com/docs/foundry/object-edits/user-edit-history/ |
 
-#### foundry/object-explorer (0/1 copied)
+#### foundry/object-explorer (0/16 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Analyze using SQL | not copied | https://www.palantir.com/docs/foundry/object-explorer/analyze-sql/ |
+| Apply Actions | not copied | https://www.palantir.com/docs/foundry/object-explorer/apply-actions/ |
+| Compare object sets | not copied | https://www.palantir.com/docs/foundry/object-explorer/compare-object-sets/ |
+| Configure Object Explorer | not copied | https://www.palantir.com/docs/foundry/object-explorer/configure/ |
+| Explore with charts | not copied | https://www.palantir.com/docs/foundry/object-explorer/explore-charts/ |
+| Filter results | not copied | https://www.palantir.com/docs/foundry/object-explorer/filter-results/ |
+| Generate Object Explorer URLs | not copied | https://www.palantir.com/docs/foundry/object-explorer/generate-urls/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/object-explorer/getting-started/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/object-explorer/overview/ |
+| Pivot to explore linked objects | not copied | https://www.palantir.com/docs/foundry/object-explorer/pivot-linked/ |
+| Save explorations | not copied | https://www.palantir.com/docs/foundry/object-explorer/save-explorations/ |
+| Save lists | not copied | https://www.palantir.com/docs/foundry/object-explorer/save-lists/ |
+| Search for objects | not copied | https://www.palantir.com/docs/foundry/object-explorer/search-objects/ |
+| Search syntax | not copied | https://www.palantir.com/docs/foundry/object-explorer/search-syntax/ |
+| Understanding text search | not copied | https://www.palantir.com/docs/foundry/object-explorer/understanding-text-search/ |
+| View results | not copied | https://www.palantir.com/docs/foundry/object-explorer/view-results/ |
 
 #### foundry/object-indexing (6/6 copied)
 
@@ -854,10 +2562,20 @@ Hierarchical catalog of documentation pages and other official publications.
 | Value type permissions | palantir/docs/foundry/object-link-types/value-types-permissions.md | https://www.palantir.com/docs/foundry/object-link-types/value-types-permissions/ |
 | Value type versions | palantir/docs/foundry/object-link-types/value-types-versions.md | https://www.palantir.com/docs/foundry/object-link-types/value-types-versions/ |
 
-#### foundry/object-monitors (0/1 copied)
+#### foundry/object-monitors (0/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Actions | not copied | https://www.palantir.com/docs/foundry/object-monitors/actions/ |
+| Activity | not copied | https://www.palantir.com/docs/foundry/object-monitors/activity/ |
+| Conditions | not copied | https://www.palantir.com/docs/foundry/object-monitors/condition/ |
+| Create a new object monitor | not copied | https://www.palantir.com/docs/foundry/object-monitors/create_new_object_monitor/ |
+| Error reference | not copied | https://www.palantir.com/docs/foundry/object-monitors/errors/ |
+| Evaluation | not copied | https://www.palantir.com/docs/foundry/object-monitors/evaluation/ |
+| Inputs | not copied | https://www.palantir.com/docs/foundry/object-monitors/input/ |
+| Monitoring limits | not copied | https://www.palantir.com/docs/foundry/object-monitors/limits/ |
+| Monitors | not copied | https://www.palantir.com/docs/foundry/object-monitors/monitor/ |
+| Notifications | not copied | https://www.palantir.com/docs/foundry/object-monitors/notifications/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/object-monitors/overview/ |
 
 #### foundry/object-permissioning (7/7 copied)
@@ -872,18 +2590,47 @@ Hierarchical catalog of documentation pages and other official publications.
 | Ontology permissions | palantir/docs/foundry/object-permissioning/ontology-permissions.md | https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions/ |
 | Overview | palantir/docs/foundry/object-permissioning/overview.md | https://www.palantir.com/docs/foundry/object-permissioning/overview/ |
 
-#### foundry/object-views (0/1 copied)
+#### foundry/object-views (0/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Branching object views | not copied | https://www.palantir.com/docs/foundry/object-views/branching-object-views/ |
+| Comment on objects | not copied | https://www.palantir.com/docs/foundry/object-views/comment-on-objects/ |
+| Configure the applications sidebar | not copied | https://www.palantir.com/docs/foundry/object-views/config-app-sidebar/ |
+| Configure legacy Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/config-legacy-object-views/ |
+| Configure full Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/config-object-views/ |
+| Configured Object View overview | not copied | https://www.palantir.com/docs/foundry/object-views/config-overview/ |
+| Configure panel Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/config-panel-views/ |
+| Configure profiles | not copied | https://www.palantir.com/docs/foundry/object-views/config-profiles/ |
+| Configure tabs | not copied | https://www.palantir.com/docs/foundry/object-views/config-tabs/ |
+| Generate Object View URLs | not copied | https://www.palantir.com/docs/foundry/object-views/generate-urls/ |
+| Manage configured Object View versions | not copied | https://www.palantir.com/docs/foundry/object-views/manage-versions/ |
+| Add Object Views to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/object-views/marketplace-object-views/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/object-views/overview/ |
+| Standard Object Views | not copied | https://www.palantir.com/docs/foundry/object-views/standard-object-views/ |
+| Use full Object Views in the platform | not copied | https://www.palantir.com/docs/foundry/object-views/use-full-views-in-platform/ |
+| Use panel Object Views in the platform | not copied | https://www.palantir.com/docs/foundry/object-views/use-panel-views-in-platform/ |
+| Apps and Files | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-apps-files/ |
+| Filtering | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-filtering/ |
+| Layout | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-layout/ |
+| Properties and Links | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/ |
+| Visualization | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-visualization/ |
 
-#### foundry/ontologies (10/10 copied)
+#### foundry/observability (0/3 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Dashboards | not copied | https://www.palantir.com/docs/foundry/observability/dashboards/ |
+| Data Health | not copied | https://www.palantir.com/docs/foundry/observability/data-health/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/observability/overview/ |
+
+#### foundry/ontologies (10/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | Overview | palantir/docs/foundry/ontologies/branching-ontology.md | https://www.palantir.com/docs/foundry/ontologies/branching-ontology/ |
 | Ontology indexing compute | palantir/docs/foundry/ontologies/compute-usage.md | https://www.palantir.com/docs/foundry/ontologies/compute-usage/ |
+| Indexing on a branch | not copied | https://www.palantir.com/docs/foundry/ontologies/indexing-on-branch/ |
 | Overview | palantir/docs/foundry/ontologies/ontologies-overview.md | https://www.palantir.com/docs/foundry/ontologies/ontologies-overview/ |
 |  | palantir/docs/foundry/ontologies/ontology-branches-legacy.md | https://www.palantir.com/docs/foundry/ontologies/ontology-branches-legacy/ |
 | Migrating between ontologies | palantir/docs/foundry/ontologies/ontology-migration.md | https://www.palantir.com/docs/foundry/ontologies/ontology-migration/ |
@@ -965,6 +2712,54 @@ Hierarchical catalog of documentation pages and other official publications.
 | Unsupported types for OSDK | palantir/docs/foundry/ontology-sdk/unsupported-types.md | https://www.palantir.com/docs/foundry/ontology-sdk/unsupported-types/ |
 | Subscribe to Ontology changes via WebSocket | palantir/docs/foundry/ontology-sdk/websocket-subscriptions.md | https://www.palantir.com/docs/foundry/ontology-sdk/websocket-subscriptions/ |
 
+#### foundry/ontology-sdk-react-applications (0/17 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Architecture and configuration | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-architecture/ |
+| Build an advanced to-do application with OSDK | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/advanced-todo-application-overview/ |
+| Development environment | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/development/ |
+| OSDK React components | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react-components/ |
+| OSDK React | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/osdk-react/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/overview/ |
+| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/troubleshooting/ |
+| UseAdmin hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-hook/ |
+| UseAdmin reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useadmin-tsx/ |
+| UseCodingTask hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-hook/ |
+| UseCodingTask reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usecodingtask-tsx/ |
+| UseLearningTask hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-hook/ |
+| UseLearningTask reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/uselearningtask-tsx/ |
+| UseProjects hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-hook/ |
+| UseProjects reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/useprojects-tsx/ |
+| UseTasks hook | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-hook/ |
+| UseTasks reference | not copied | https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/usetasks-tsx/ |
+
+#### foundry/optimizing-pipelines (0/21 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Apply Spark profiles | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/apply-spark-profiles/ |
+| Debug a failing job | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-job/ |
+| Debug a failing pipeline | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-pipeline/ |
+| Debug a failing stream | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/debug-stream/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/hive-style-partitioning/ |
+| Managed profiles | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/managed-profiles/ |
+| Native acceleration | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/native-acceleration/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/overview/ |
+| Advanced details | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-advanced/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-overview/ |
+| Set up a projection | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-setup/ |
+| Comparison with hive-style partitioning | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/projections-vs-hive-style-partitioning/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-concepts/ |
+| Spark optimization | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-optimization/ |
+| Spark profiles reference | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-profiles-reference/ |
+| Spark UI | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/spark-ui/ |
+| Troubleshoot out-of-memory errors | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/troubleshoot-ooms/ |
+| Troubleshooting schedules | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/troubleshoot-schedules/ |
+| Understand compute usage | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-compute/ |
+| Understand Spark details | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/understand-spark-details/ |
+| Usage optimization | not copied | https://www.palantir.com/docs/foundry/optimizing-pipelines/usage-optimization/ |
+
 #### foundry/palantir-extension-for-visual-studio-code (0/11 copied)
 
 | Title | Copy | URL |
@@ -993,6 +2788,589 @@ Hierarchical catalog of documentation pages and other official publications.
 | Security | palantir/docs/foundry/palantir-mcp/security.md | https://www.palantir.com/docs/foundry/palantir-mcp/security/ |
 | Tool search | palantir/docs/foundry/palantir-mcp/tool-search.md | https://www.palantir.com/docs/foundry/palantir-mcp/tool-search/ |
 
+#### foundry/pb-functions-expression (0/371 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Convert geocentric coordinates to WGS 84 geodesic coordinates | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/GeocentricToGeodesicV1/ |
+| Convert to hexadecimal | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/HexV1/ |
+| Convert from hexadecimal to string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/UnhexToStringV1/ |
+| Convert from hexadecimal | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/UnhexV1/ |
+| Absolute value | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/absV1/ |
+| Add or update map | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/addOrUpdateMapEntryV1/ |
+| Add or update struct field | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/addOrUpdateStructFieldV1/ |
+| Add numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/addV2/ |
+| All array elements satisfy | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/allArrayElementsSatisfyV1/ |
+| All of | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/allOfV2/ |
+| And | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/andV1/ |
+| Any array element satisfy | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/anyArrayElementSatisfyV1/ |
+| Any of | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/anyOfV2/ |
+| Approximate median | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/approxMedianV1/ |
+| Approximate percentile | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/approximatePercentileV1/ |
+| Arccos | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arccosV1/ |
+| Arccosh | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arccoshV1/ |
+| Arcsin | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arcsinV1/ |
+| Arcsinh | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arcsinhV1/ |
+| Arctan2 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arctan2V1/ |
+| Arctan | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arctanV1/ |
+| Arctanh | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arctanhV1/ |
+| Area | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/areaV1/ |
+| Array add | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayAddV1/ |
+| Array concat | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayConcatV1/ |
+| Array contains null | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayContainsNullV1/ |
+| Array contains | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayContainsV1/ |
+| Array difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayDifferenceV1/ |
+| Array distinct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayDistinctV1/ |
+| Array element | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayElementV1/ |
+| Array flatten | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayFlattenV2/ |
+| Array intersect | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayIntersectV1/ |
+| Join array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayJoinV1/ |
+| Array maximum | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayMaxV1/ |
+| Array minimum | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayMinV1/ |
+| Partition array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayPartitionV1/ |
+| Array position | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayPositionV1/ |
+| Array remove | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRemoveV1/ |
+| Array repeat element | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRepeatElementV1/ |
+| Array repeat | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayRepeatV1/ |
+| Array reverse | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayReverseV1/ |
+| Slice array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySliceV1/ |
+| Array sort by struct key | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySortByKeyV2/ |
+| Array sort | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySortV1/ |
+| Sum of array elements | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraySumV1/ |
+| Array union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arrayUnionV1/ |
+| Array cartesian product | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysCartesianProductV1/ |
+| Arrays have intersection | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysHaveIntersectionV1/ |
+| Arrays zip | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/arraysZipV1/ |
+| Transcribe audio into text | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/audioTranscriptionV1/ |
+| Base 64 decode to string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/base64DecodeToStringV1/ |
+| Base64 decode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/base64DecodeV1/ |
+| Base64 encode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/base64EncodeV1/ |
+| Convert to binary string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/binaryStringV1/ |
+| Bit count | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitCountV1/ |
+| Bit shift left | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftLeftV1/ |
+| Bit shift right unsigned | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftRightUnsignedV1/ |
+| Bit shift right | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitShiftRightV1/ |
+| Bitwise and | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseAndV1/ |
+| Bitwise not | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseNotV1/ |
+| Bitwise or | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseOrV1/ |
+| Bitwise xor | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/bitwiseXorV1/ |
+| Case | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/caseV2/ |
+| Cast media schema | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/castMediaSchemaV1/ |
+| Cast | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/castV2/ |
+| Parse classification string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cbacStringToGroupNamesV3/ |
+| Ceil | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/ceilV1/ |
+| Change timestamp time zone | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/changeTimestampTimeZoneV1/ |
+| Chunk string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/chunkStringV1/ |
+| Cipher decrypt | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherDecryptV1/ |
+| Cipher encrypt | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherEncryptV1/ |
+| Cipher hash | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cipherHashV1/ |
+| Clean string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cleanStringV1/ |
+| Collect array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/collectArrayV1/ |
+| Collect distinct array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/collectDistinctArrayV1/ |
+| Compact a set of H3 indices | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/compactH3SetV1/ |
+| Concatenate strings | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/concatStringsV1/ |
+| Construct delegated media Gotham identifier (GID) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/constructDelegatedMediaGidV1/ |
+| Create GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/constructGeoPointV1/ |
+| Create geotemporal series reference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/constructGeotemporalSeriesReferenceV1/ |
+| Convert between angle units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertAngleV1/ |
+| Convert base | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertBaseV1/ |
+| Convert between distance units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertDistanceV1/ |
+| Convert legacy OffsetDateTime | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertLegacyOffsetDateTimeV1/ |
+| Convert between time units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertTimeV1/ |
+| Convert between weight units | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/convertWeightV1/ |
+| Cosecant | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cosecantV1/ |
+| Cosine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cosineV1/ |
+| Cotangent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cotangentV1/ |
+| Covariance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/covarianceV1/ |
+| Transcribe audio into JSON using CPU | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cpuJsonAudioTranscriptionV1/ |
+| Create array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createArrayV1/ |
+| Create an empty array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createEmptyArrayV1/ |
+| Create ellipse geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoEllipseGeometryV1/ |
+| Create linestring geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoLineStringV1/ |
+| Create GeoPoint from coordinate system | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoPointFromCoordinateSystemV1/ |
+| Create range fan geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeoRangeFanGeometryV1/ |
+| Create geodesic line string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeodesicLineStringV1/ |
+| Create simple geometries from ordered rows of GeoPoints | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createGeometryFromOrderedGeoPointRowsV1/ |
+| Create null value | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createNullValueV1/ |
+| Convert to Ontology GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createOntologyGeopointV1/ |
+| Create time series reference values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createQualifiedTimeSeriesIdV1/ |
+| Create struct column | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/createStructV2/ |
+| Cube root | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/cubeRootV1/ |
+| Current date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/currentDateV1/ |
+| Current timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/currentTimestampV2/ |
+| Add value to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateAddV2/ |
+| Extract date part | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/datePartV1/ |
+| Date sequence | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateSequenceV1/ |
+| Subtract value from date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateSubV2/ |
+| Format date as string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateToStringV2/ |
+| Truncate date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dateTruncateV1/ |
+| Day of week | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dayOfWeekV1/ |
+| Decode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/decodeV1/ |
+| Dense rank | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/denseRankV1/ |
+| Distinct count | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/distinctCountV1/ |
+| Divide numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/divideV1/ |
+| Convert DMS to GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dmsToGeoPointV1/ |
+| Drop struct fields | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/dropStructFieldsV1/ |
+| Ends with | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/endsWithV1/ |
+| Epoch milliseconds to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochMillisToDateV1/ |
+| Epoch milliseconds to timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochMillisToTimestampV1/ |
+| Epoch seconds to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochSecondsToDateV1/ |
+| Epoch seconds to timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/epochSecondsToTimestampV1/ |
+| Equals | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/equalsV1/ |
+| Euler's number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/eulersNumberV1/ |
+| Explode array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeArrayV1/ |
+| Explode array with position | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeArrayWithPositionV2/ |
+| Explode map | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/explodeMapV1/ |
+| Exponential minus one | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/exponentialMinusOneV1/ |
+| Exponential | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/exponentialV1/ |
+| Extract email body | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractEmailBodyV1/ |
+| Extract map keys | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapKeysV1/ |
+| Extract map values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapValuesV1/ |
+| Extract offset from legacy OffsetDateTime | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/extractOffsetFromLegacyOffsetDateTimeV1/ |
+| Filter array elements | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/filterArrayElementV1/ |
+| First non null value (coalesce) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/firstNonNullV1/ |
+| First | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/firstV1/ |
+| Floor | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/floorV1/ |
+| Format number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/formatNumberV1/ |
+| Format string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/formatStringV1/ |
+| Convert GeoPoint to DMS | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToDmsV1/ |
+| Convert GeoPoint to Geohash | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeohashV1/ |
+| Convert GeoPoint to geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeometryV1/ |
+| Convert GeoPoint to MGRS | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToMgrsV1/ |
+| Decode Geobuf as GeoJSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geobufToGeometryExpressionV1/ |
+| Geometry 3d affine transformation | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometry3dAffineTransformationV1/ |
+| Geometry array line dissolve | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryArrayLineDissolveV1/ |
+| Geometry array (unary) union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryArrayUnionV1/ |
+| Geometry buffer | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryBufferV1/ |
+| Geometry centroid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryCentroidV1/ |
+| Geometry contains | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryContainsV1/ |
+| Get the convex hull of a geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryConvexHullV1/ |
+| Geometry difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryDifferenceV1/ |
+| Get geometry envelope | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryEnvelopeV1/ |
+| Geometry explode to array | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryExplodeToArrayV1/ |
+| Filter by geometry type | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryFilterV1/ |
+| Geometry intersection | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryIntersectionV1/ |
+| Geometries have intersection | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryIntersectsV1/ |
+| Geometry length | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryLengthV1/ |
+| Geometry rotate 2d | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryRotate2dV1/ |
+| Geometry set z-coordinate | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometrySetZCoordinateV1/ |
+| Geometry shortest distance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryShortestDistanceV1/ |
+| Geometry standardize | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryStandardizeV1/ |
+| Geometry symmetric difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometrySymmetricDifferenceV1/ |
+| Encode GeoJSON as Geobuf | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryToGeobufExpressionV1/ |
+| Geometry translate expression | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryTranslateV1/ |
+| Geometry union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/geometryUnionV1/ |
+| Extract audio metadata | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getAudioMetadataV1/ |
+| Get bearing from start point to end point | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getBearingV1/ |
+| Extract document metadata | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getDocumentMetadataV1/ |
+| Extract imagery metadata | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getImageryMetadataV1/ |
+| Get MIME type | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getMimeTypeV1/ |
+| Nth chain in polygon | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getNthChainFromPolygonV1/ |
+| Get PDF page dimensions | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getPdfPageDimensionsV1/ |
+| Get struct field | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getStructFieldV2/ |
+| Get timestamps for scene frames | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/getTimestampsForSceneFramesV1/ |
+| Transcribe audio into JSON using GPU | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/gpuJsonAudioTranscriptionV1/ |
+| Greater than or equals | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/greaterThanOrEqualsV2/ |
+| Greater than | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/greaterThanV2/ |
+| Greatest | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/greatestV1/ |
+| Grouped geometry envelope | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedGeometryEnvelopeV1/ |
+| Grouped geometry union | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedGeometryUnionV1/ |
+| Grouped latitude/longitude bounding box | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/groupedLatLonBoundingBoxV1/ |
+| Gzip decompress | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/gzipDecompressV1/ |
+| Buffer H3 indices | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3BufferV1/ |
+| H3 cell to children | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3CellToChildrenV1/ |
+| H3 cell to parent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3CellToParentV1/ |
+| Get H3 index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3IndexExpressionV1/ |
+| Get neighbors of an H3 index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3NeighborsV1/ |
+| Convert H3 index to GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3ToGeoPointV1/ |
+| H3 to geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/h3ToGeometryV1/ |
+| Has media schema | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hasMediaSchemaV1/ |
+| Calculate haversine distance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/haversineV1/ |
+| Hyperbolic cosine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicCosineV1/ |
+| Hyperbolic sine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicSineV1/ |
+| Hyperbolic tangent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hyperbolicTangentV1/ |
+| Hypotenuse | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/hypotenuseV1/ |
+| Extract layout-aware content from image | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/imageLayoutAwareContentExtractionV2/ |
+| Extract text from images (using OCR) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/imageOcrV2/ |
+| Image to embeddings | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/imageToEmbeddingsV1/ |
+| Interpolate geo point along linestring | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/interpolateGeoPointAlongLinestringV1/ |
+| Calculate destination point | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/inverseHaversineV1/ |
+| IPv6 to canonical format | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/ipV6ToCanonicalIpV6V1/ |
+| Array elements are distinct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isArrayUniqueV1/ |
+| Is empty struct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isEmptyStructV1/ |
+| Is in | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isInV1/ |
+| Is NaN | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isNaNV1/ |
+| Is not null | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isNotNullV1/ |
+| Is null | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isNullV1/ |
+| Is valid delegated media gid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidDelegatedMediaGidV1/ |
+| Is valid GeoJSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidGeoJsonV1/ |
+| Is valid Geohash | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidGeohashV1/ |
+| Is valid H3 index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidH3IndexV1/ |
+| Is valid IPv4 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidIpV4V1/ |
+| Is valid IPv6 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidIpV6V1/ |
+| Is valid media reference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMediaReferenceV2/ |
+| Is valid MGRS | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMgrsV1/ |
+| Is valid MIME type | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidMimeTypeV1/ |
+| Is valid Ontology GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidOntologyGeopointV1/ |
+| Is valid rid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidRidV1/ |
+| Is valid uuid | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/isValidUuidV1/ |
+| Convert data to JSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/jsonStringV2/ |
+| Lag | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lagV1/ |
+| Last day of the week/month/quarter/year | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lastDayV1/ |
+| Last | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lastV1/ |
+| Get lat/long bounding box struct | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/latLonBoundingBoxV1/ |
+| Lead | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leadV1/ |
+| Least | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leastV1/ |
+| Left pad string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leftPadV1/ |
+| Left of string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leftStringV1/ |
+| Left trim string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/leftTrimV1/ |
+| Length | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lengthV1/ |
+| Less than or equals | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lessThanOrEqualsV2/ |
+| Less than | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lessThanV2/ |
+| Edit distance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/levenshteinDistanceV2/ |
+| Linear regression gradient | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/linearRegressionGradientV2/ |
+| Nth point in linestring | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/linestringPointNV1/ |
+| Convert linestring to polygon | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/linestringToPolygonV1/ |
+| Logarithm with base | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logNV1/ |
+| Logarithm of one plus | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logOnePlusV1/ |
+| Logarithm | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logV1/ |
+| Logical type cast | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/logicalTypeCastV1/ |
+| Lowercase | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/lowercaseV1/ |
+| Map contains key | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mapContainsKeyV1/ |
+| Create map from arrays | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mapFromArraysV1/ |
+| Map values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mapValuesV2/ |
+| Max by | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/maxByV1/ |
+| Max | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/maxV1/ |
+| Mean | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/meanV1/ |
+| Median | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/medianV1/ |
+| Convert MGRS to GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/mgrsToGeoPointV1/ |
+| Min by | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/minByV1/ |
+| Min | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/minV1/ |
+| Mode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/modeV1/ |
+| Modulo | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/moduloV1/ |
+| Multiply numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/multiplyV2/ |
+| Natural random number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/naturalRandomV1/ |
+| Negate | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/negateV1/ |
+| Next day | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/nextDayV1/ |
+| Normal random number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/normalRandomV1/ |
+| Prepare geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/normalizeGeometryV4/ |
+| Not any | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/notAnyV1/ |
+| Not | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/notV1/ |
+| Nullify empty string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/nullifyEmptyStringV1/ |
+| Convert to octal | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/octalV1/ |
+| Convert from Ontology GeoPoint | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/ontologyGeopointToGeopointV1/ |
+| Or | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/orV1/ |
+| Parse duration | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseDurationV1/ |
+| Parse GeoJSON from a non-WGS 84 coordinate system | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseGeoJsonAsGeometryV1/ |
+| Parse JSON string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseJsonAsSchemaV3/ |
+| Parse KML string as geometry list | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseKmlAsGeometryListV1/ |
+| Parse KML string as geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseKmlAsGeometryV1/ |
+| Parse phone number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parsePhoneNumberV2/ |
+| Parse semantic version | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseSemanticVersionV1/ |
+| Parse well known binary as geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseWellKnownBinaryAsGeometryV1/ |
+| Parse well known text as geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseWellKnownTextAsGeometryV1/ |
+| Parse XML as schema | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/parseXmlAsSchemaV2/ |
+| Extract layout-aware content from PDF | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfLayoutAwareContentExtractionV2/ |
+| Extract text from PDF (using OCR) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfOcrV2/ |
+| Extract table of contents from PDF | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfTableOfContentsV1/ |
+| Extract text from PDF | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pdfTextExtractionV2/ |
+| Percent rank | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/percentRankV1/ |
+| Perimeter | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/perimeterV1/ |
+| Pi | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/piV1/ |
+| Pivot | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/pivotExpressionV1/ |
+| Get H3 indices covering a geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/polygonToH3V1/ |
+| Positive modulo | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/positiveModuloV1/ |
+| Power of | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/powerOfV1/ |
+| Product | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/productV1/ |
+| Rank | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rankV1/ |
+| Reduce array elements | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/reduceArrayElementsV1/ |
+| Extract all regex matches | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexExtractAllV1/ |
+| Regex extract | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexExtractV1/ |
+| Regex find | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexFindV1/ |
+| Regex index | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexIndexV2/ |
+| Regex match | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexMatchV2/ |
+| Regex replace | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/regexReplaceV1/ |
+| Remove map entry by key | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/removeMapEntryByKeyV1/ |
+| Rename struct field | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/renameStructFieldV1/ |
+| Repeat string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/repeatStringV1/ |
+| Replace NaN | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/replaceNanV1/ |
+| Reverse | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/reverseV1/ |
+| Right pad string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rightPadV1/ |
+| Right of string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rightStringV1/ |
+| Right trim string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rightTrimV1/ |
+| ROUGE score | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rougeScoreV1/ |
+| Round to even | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/roundToEvenV1/ |
+| Round number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/roundV1/ |
+| Row count | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rowCountV1/ |
+| Row number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/rowNumberV1/ |
+| Sample covariance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sampleCovarianceV1/ |
+| Sample variance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sampleVarianceV1/ |
+| Secant | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/secantV1/ |
+| Sentence case | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sentenceCaseV1/ |
+| Sequence | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sequenceV2/ |
+| Hash sha256 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sha256V1/ |
+| Sign | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/signV1/ |
+| Similarity score | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/similarityScoreV1/ |
+| Simplify geometry | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/simplifyGeometryV1/ |
+| Sine | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sineV1/ |
+| Skip bytes | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/skipBytesV1/ |
+| Soundex | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/soundexV1/ |
+| Split string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/splitStringV2/ |
+| Extract content from spreadsheets in JSON | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/spreadsheetJsonExtractionV1/ |
+| Square root | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sqrtV1/ |
+| Standard deviation | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/standardDeviationV1/ |
+| Starts with | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/startsWithV1/ |
+| String after delimiter | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringAfterDelimiterV1/ |
+| String before delimiter | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringBeforeDelimiterV1/ |
+| String contains | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringContainsV1/ |
+| Convert a string to date | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringToDateV3/ |
+| Convert a string to timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/stringToTimestampV3/ |
+| Substring | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/substringV1/ |
+| Subtract multiple expressions | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/subtractManyV1/ |
+| Subtract numbers | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/subtractV1/ |
+| Sum | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/sumV1/ |
+| Tangent | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/tangentV1/ |
+| Text segmentation | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/textSegmentationV1/ |
+| Text to embeddings | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/textToEmbeddingsV2/ |
+| Timestamp add | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampAddV1/ |
+| Timestamp difference | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampDiffV1/ |
+| Convert timestamp from UTC | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampFromUtcV1/ |
+| Extract timestamp part | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampPartV1/ |
+| Timestamp sequence | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampSequenceV1/ |
+| Timestamp subtract | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampSubtractV1/ |
+| Timestamp to epoch millis | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToEpochMillisV1/ |
+| Timestamp to epoch seconds | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToEpochSecondsV1/ |
+| Format timestamp as string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToStringV2/ |
+| Convert timestamp to UTC | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampToUtcV1/ |
+| Truncate timestamp | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/timestampTruncateV1/ |
+| Title case | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/titleCaseV1/ |
+| Token set ratio | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/tokenSetRatioV1/ |
+| Transform array element | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/transformArrayElementV1/ |
+| Transform map keys | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapKeysV1/ |
+| Transform map values | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapValuesV1/ |
+| Character-wise translate string | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/translateStringV1/ |
+| Trim whitespace | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/trimV1/ |
+| Uncompact a set of H3 indices | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uncompactH3SetV1/ |
+| Unicode normalize | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/unicodeNormalizeV1/ |
+| Uniform random number | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uniformRandomV1/ |
+| Uppercase | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uppercaseV1/ |
+| Url decode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/urlDecodeV1/ |
+| Url encode | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/urlEncodeV1/ |
+| Use LLM | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/useLlmV3/ |
+| Universally unique identifier (uuid) (unstable) | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uuidV1/ |
+| UUID V5 | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/uuidV5V1/ |
+| Value from map | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/valueFromMapV1/ |
+| Variance | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/varianceV1/ |
+| Width bucket | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/widthBucketV1/ |
+| Get XZ curve index of an envelope | not copied | https://www.palantir.com/docs/foundry/pb-functions-expression/xzCurveEncodeV1/ |
+
+#### foundry/pb-functions-transform (0/89 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Aggregate on condition | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/aggregateOnConditionV1/ |
+| Aggregate over window | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/aggregateOverWindowV2/ |
+| Aggregate | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/aggregateV1/ |
+| Apply expression | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/applyExpressionV1/ |
+| Apply over window | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/applyOverWindowV1/ |
+| Array elements to columns | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/arrayToColumnsV1/ |
+| Assign timestamps and watermarks | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/assignTimestampsAndWatermarksV1/ |
+| Coalesce data | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/coalesceV1/ |
+| Anti join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexAntiJoinV1/ |
+| Cross join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexCrossJoinV1/ |
+| Inner join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexInnerJoinV1/ |
+| KNN join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexKnnJoinV1/ |
+| Left join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexLeftJoinV1/ |
+| Outer join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexOuterJoinV1/ |
+| Semi join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/complexSemiJoinV1/ |
+| Compute if expression absent | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/computeExpressionIfAbsentV1/ |
+| Date distribution | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/dateDistributionV1/ |
+| Drop duplicates | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/dropDuplicatesV1/ |
+| Drop columns | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/dropV1/ |
+| Empty file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/emptyFileV1/ |
+| Empty media set file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/emptyMediaSetFileV1/ |
+| Empty table | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/emptyTableV1/ |
+| Extract rows from a dataset of email files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/extractEmailDataAsRowsV1/ |
+| Extract file metadata from dataset as rows | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/extractFileMetadataAsRowsV1/ |
+| Filter files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/filterFilesV1/ |
+| Filter | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/filterV1/ |
+| First union by name | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/firstUnionByNameV1/ |
+| Flatten struct | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/flattenStructV2/ |
+| Frequent pattern growth | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/fpGrowthV1/ |
+| Outer caching join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/frontendOuterCachingJoinV3/ |
+| Geo distance inner join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoDistanceInnerJoinV1/ |
+| Geo distance left join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoDistanceLeftJoinV1/ |
+| Geo intersection left anti join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionAntiJoinV1/ |
+| Geo intersection inner join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionInnerJoinV1/ |
+| Geometry intersection join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionJoinV1/ |
+| Geo intersection left join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionLeftJoinV1/ |
+| Geometry knn inner join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoKnnInnerJoinV1/ |
+| Geometry knn left join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoKnnLeftJoinV1/ |
+| GeoPoint-to-GeoPoint 3d distance inner join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/geoPointToPoint3dDistanceInnerJoinV1/ |
+| Extract many struct fields | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/getManyStructFieldsV1/ |
+| Heartbeat detection | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/heartbeatDetectionV2/ |
+| Join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/joinV2/ |
+| Keeps duplicates | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/keepDuplicatesV1/ |
+| Key by | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/keyByV3/ |
+| K-means clustering | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/kmeansV1/ |
+| Left lookup join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/leftLookupJoinV2/ |
+| Get media references (datasets) | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/loadMediaReferencesV1/ |
+| Convert media set to table rows | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/loadMediaSetReferencesV2/ |
+| Manually entered table | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/manuallyEnteredTableV1/ |
+| Mapping join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/mappingJoinV1/ |
+| Narrow union by name | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/narrowUnionByNameV1/ |
+| New operator chain | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/newOperatorChainV1/ |
+| Normalize column names | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/normalizeColumnNamesV1/ |
+| Numeric distribution | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/numericDistributionV2/ |
+| Outer caching join | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/outerCachingJoinV3/ |
+| Extract rows from a CSV file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseCsvV1/ |
+| Extract rows from an Excel file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseExcelV2/ |
+| Extract rows from a GeoJSON file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseGeoJsonV1/ |
+| Extract rows from a JSON file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseJsonV1/ |
+| Parse KML files into geometry lists | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseKmlFilesV1/ |
+| Extract rows from shapefile | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseShapefileV1/ |
+| Extract rows from a dataset of text files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/parseTextFileV1/ |
+| Pivot | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/pivotV1/ |
+| Apply to multiple columns | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/projectOnConditionV1/ |
+| Apply multiple expressions | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/projectV1/ |
+| Range | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/rangeV1/ |
+| Rename columns | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/renameColumnsV1/ |
+| Repartition data | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/repartitionV1/ |
+| Rollup | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/rollUpV1/ |
+| Row size | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/rowSizeV1/ |
+| Select columns | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/selectV1/ |
+| Sort | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/sortV2/ |
+| Split on condition | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/splitOnConditionV1/ |
+| Text block | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/textBlockV1/ |
+| Time bounded drop duplicates | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/timeBoundedDropDuplicatesV3/ |
+| Time bounded drop out of order | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/timeBoundedDropOutOfOrderTransformV1/ |
+| Time bounded event time sort | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/timeBoundedEventTimeSortV1/ |
+| Top rows | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/topRowV2/ |
+| Decompress gzip files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/ungzipFilesV1/ |
+| Union by name | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/unionByNameV1/ |
+| Union files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/unionFilesV1/ |
+| Unpivot | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/unpivotV1/ |
+| Decompress tar files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/untarFilesV1/ |
+| Unzip files | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/unzipFilesV1/ |
+| Uppercase column names | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/uppercaseColumnNamesV1/ |
+| Wide union by name | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/wideUnionByNameV1/ |
+| Window | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/windowV1/ |
+| Project over window | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/windowedProjectV1/ |
+| Extract rows from an XML file | not copied | https://www.palantir.com/docs/foundry/pb-functions-transform/xmlTagExtractV1/ |
+
+#### foundry/peer-manager (0/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Configure file peering | not copied | https://www.palantir.com/docs/foundry/peer-manager/configure-file-peering/ |
+| Configure Ontology peering | not copied | https://www.palantir.com/docs/foundry/peer-manager/configure-ontology-peering/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/peer-manager/core-concepts/ |
+| Create a peer connection | not copied | https://www.palantir.com/docs/foundry/peer-manager/create-a-peer-connection/ |
+| Establish a data relay connection | not copied | https://www.palantir.com/docs/foundry/peer-manager/establish-data-relay-connection/ |
+| Establish a Multipass exchanger connection | not copied | https://www.palantir.com/docs/foundry/peer-manager/establish-mpx-connection/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/peer-manager/faq/ |
+| Ontology peering | not copied | https://www.palantir.com/docs/foundry/peer-manager/ontology-peering-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/peer-manager/overview/ |
+| Update a peer connection's settings | not copied | https://www.palantir.com/docs/foundry/peer-manager/peer-connection-settings/ |
+| Peer profiles | not copied | https://www.palantir.com/docs/foundry/peer-manager/peer-profiles/ |
+| Peering jobs | not copied | https://www.palantir.com/docs/foundry/peer-manager/peering-jobs/ |
+
+#### foundry/pilot (0/15 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Branches, changes, and proposals | not copied | https://www.palantir.com/docs/foundry/pilot/branches-and-proposals/ |
+| Build a custom widget | not copied | https://www.palantir.com/docs/foundry/pilot/build-a-widget/ |
+| Build an application | not copied | https://www.palantir.com/docs/foundry/pilot/build-an-application/ |
+| Deploy a custom widget | not copied | https://www.palantir.com/docs/foundry/pilot/deploy-a-widget/ |
+| Deploy an application | not copied | https://www.palantir.com/docs/foundry/pilot/deploy-an-application/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/pilot/getting-started/ |
+| Import an existing project from outside Foundry | not copied | https://www.palantir.com/docs/foundry/pilot/import-a-project/ |
+| Models and agent modes | not copied | https://www.palantir.com/docs/foundry/pilot/models-and-modes/ |
+| Ontology tab | not copied | https://www.palantir.com/docs/foundry/pilot/ontology-tab/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pilot/overview/ |
+| Provide context and attachments | not copied | https://www.palantir.com/docs/foundry/pilot/provide-context/ |
+| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/pilot/troubleshooting/ |
+| Build a to-do application | not copied | https://www.palantir.com/docs/foundry/pilot/tutorial-todo-application/ |
+| Work with data | not copied | https://www.palantir.com/docs/foundry/pilot/work-with-data/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pilot/workspace-overview/ |
+
+#### foundry/pipeline-builder (0/65 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Approve a change | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/branches-approve-a-change/ |
+| Create a branch | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/branches-create-a-branch/ |
+| Fallback branches | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/branches-fallback-branches/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/branches-overview/ |
+| Propose a change | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/branches-propose-a-change/ |
+| Branch protection | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/branches-protected-branches/ |
+| Breaking changes | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/breaking-changes/ |
+| Bulk migrate pipelines | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/bulk-migrate-pipelines/ |
+| Compute profile permissions | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/compute-profile-permissions/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/core-concepts/ |
+| Configure data health checks | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/dataexpectations-configure-health-check/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/dataexpectations-overview/ |
+| Configure unit tests | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/dataexpectations-unit-tests/ |
+| Add datasets | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/datasets-add/ |
+| Computation modes for batch | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/datasets-computation-modes-for-batch/ |
+| Add generated data | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/datasets-generated/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/datasets-overview/ |
+| Configure sources and dataset syncs | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/datasets-sources/ |
+| Evaluation suite | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/evaluation-suite/ |
+| Export pipeline code | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/export-pipeline/ |
+| Functions Index | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/functions-index/ |
+| Build settings | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-build-settings/ |
+| Charts | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-charts/ |
+| Checkpoints | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-checkpoints/ |
+| Color groups | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-color-groups/ |
+| Create custom functions | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-create-custom-functions/ |
+| Folders in Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-file-tree/ |
+| Find and replace | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-find-and-replace/ |
+| Add an input sampling strategy | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-input-sampling/ |
+| Job groups | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-job-groups/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-overview/ |
+| Pipeline parameters | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-parameter-overview/ |
+| Show and hide nodes | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-show-hide-nodes/ |
+| Text nodes | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/management-text-nodes/ |
+| Add pipeline to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/marketplace-pipeline-builder/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/navigation/ |
+| Null handling | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/null-handling/ |
+| Add a dataset output | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-dataset-output/ |
+| Add a geotemporal series sync output | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-geotemporal-series-output/ |
+| Add a media set output | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-media-set-output/ |
+| Add an Ontology output | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-ontology-output/ |
+| Add a virtual table output | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-virtual-table-output/ |
+| Deliver pipeline | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-deliver-pipeline/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview/ |
+| Preview pipeline | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-preview-pipeline/ |
+| Remove markings on outputs and organizations | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/outputs-remove-markings-and-organizations/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/overview/ |
+| AIP features | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/pipeline-builder-aip/ |
+| Use LLM node | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/pipeline-builder-llm/ |
+| Create a schedule | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/schedules-create-schedule/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/schedules-overview/ |
+| Create a schedule with AIP | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/schedules-scheduler-aip/ |
+| Subgraphs | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/subgraphs/ |
+| Tips and tricks | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/tips-and-tricks/ |
+| Create geospatial transforms | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-geospatial/ |
+| Join data | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-join-data/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-overview/ |
+| Pattern mining | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-pattern-mining/ |
+| Split transform | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-split/ |
+| Joins in streaming pipelines | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-streaming-joins/ |
+| Trained model node | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-trained-model/ |
+| Transform data | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-transform-data/ |
+| Transform media | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-transform-media/ |
+| Union data | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/transforms-union-data/ |
+| Create unique IDs | not copied | https://www.palantir.com/docs/foundry/pipeline-builder/unique-id-creation/ |
+
+#### foundry/platform-announcements (0/1 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/platform-announcements/overview/ |
+
 #### foundry/platform-overview (1/5 copied)
 
 | Title | Copy | URL |
@@ -1003,12 +3381,616 @@ Hierarchical catalog of documentation pages and other official publications.
 | Interoperability | not copied | https://www.palantir.com/docs/foundry/platform-overview/interoperability/ |
 | Overview | palantir/docs/foundry/platform-overview/overview.md | https://www.palantir.com/docs/foundry/platform-overview/overview/ |
 
+#### foundry/platform-security-management (0/11 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Migrate from and disable "Ignore inherited permissions" setting [Planned deprecation] | not copied | https://www.palantir.com/docs/foundry/platform-security-management/disabling-ignore-inherited-permissions/ |
+| Migrate from and disable "Propagate view requirements" setting [Planned deprecation] | not copied | https://www.palantir.com/docs/foundry/platform-security-management/disabling-propagate-view-requirements/ |
+| Manage granular policies | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-granular-policies/ |
+| Manage groups | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-groups/ |
+| Manage markings | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-markings/ |
+| Manage organizations and spaces | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-orgs-and-spaces/ |
+| Manage Project constraints | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-project-constraints/ |
+| Manage Project templates | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates/ |
+| Manage restricted views | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-restricted-views/ |
+| Manage roles | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-roles/ |
+| Manage users | not copied | https://www.palantir.com/docs/foundry/platform-security-management/manage-users/ |
+
+#### foundry/platform-security-third-party (0/9 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Foundry third-party application & API guidance | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/3pa-api-guidance/ |
+| Authorizing third-party application access | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/authorizing-3pa-access/ |
+| Danger zone actions | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/danger-zone-actions/ |
+| Enabling third-party application access | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/enabling-3pa-access/ |
+| Managing third-party applications | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/manage-3pa/ |
+| Registering third-party applications | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/register-3pa/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/third-party-apps-overview/ |
+| User-generated tokens | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/user-generated-tokens/ |
+| Writing OAuth2 clients for Foundry | not copied | https://www.palantir.com/docs/foundry/platform-security-third-party/writing-oauth2-clients/ |
+
+#### foundry/preparation (0/7 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Advanced examples | not copied | https://www.palantir.com/docs/foundry/preparation/advanced-examples/ |
+| Basic examples | not copied | https://www.palantir.com/docs/foundry/preparation/basic-examples/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/preparation/faq/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/preparation/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/preparation/overview/ |
+| Create a simple preparation | not copied | https://www.palantir.com/docs/foundry/preparation/preparation-tutorial/ |
+| Project references | not copied | https://www.palantir.com/docs/foundry/preparation/project-references/ |
+
+#### foundry/privacy-civil-liberties (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/privacy-civil-liberties/overview/ |
+| Privacy and civil liberties in practice | not copied | https://www.palantir.com/docs/foundry/privacy-civil-liberties/pcl-in-practice/ |
+
+#### foundry/private-link (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| AWS Private Link | not copied | https://www.palantir.com/docs/foundry/private-link/aws-private-link/ |
+| Azure Private link | not copied | https://www.palantir.com/docs/foundry/private-link/azure-private-link/ |
+| Customer-owned domain with Private Link | not copied | https://www.palantir.com/docs/foundry/private-link/customer-owned-domain-private-link/ |
+| GCP Private Service Connect | not copied | https://www.palantir.com/docs/foundry/private-link/gcp-private-service-connect/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/private-link/overview/ |
+
+#### foundry/quiver (0/289 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Canvas mode | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-canvas/ |
+| Data model | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-data-model/ |
+| Global identifiers | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-global-identifiers/ |
+| Graph color groups | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-graph-color-groups/ |
+| Organize and filter the graph | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-graph-organization/ |
+| Graph mode | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-graph/ |
+| Saving and sharing | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-save-share/ |
+| Settings | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-settings/ |
+| Analysis toolbars | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-toolbars/ |
+| Analysis types | not copied | https://www.palantir.com/docs/foundry/quiver/analysis-types/ |
+| Action button | not copied | https://www.palantir.com/docs/foundry/quiver/card-action-button/ |
+| After | not copied | https://www.palantir.com/docs/foundry/quiver/card-after/ |
+| Align series to event set | not copied | https://www.palantir.com/docs/foundry/quiver/card-align-series-to-event-set/ |
+| Align to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-align-to-date/ |
+| Array contains | not copied | https://www.palantir.com/docs/foundry/quiver/card-array-contains/ |
+| Array end | not copied | https://www.palantir.com/docs/foundry/quiver/card-array-end/ |
+| Array join | not copied | https://www.palantir.com/docs/foundry/quiver/card-array-join/ |
+| Array length | not copied | https://www.palantir.com/docs/foundry/quiver/card-array-length/ |
+| Array sort | not copied | https://www.palantir.com/docs/foundry/quiver/card-array-sort/ |
+| Array start | not copied | https://www.palantir.com/docs/foundry/quiver/card-array-start/ |
+| Backing object from time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-backing-object-from-time-series/ |
+| Bar chart | not copied | https://www.palantir.com/docs/foundry/quiver/card-bar-chart/ |
+| Before | not copied | https://www.palantir.com/docs/foundry/quiver/card-before/ |
+| Between (inclusive) | not copied | https://www.palantir.com/docs/foundry/quiver/card-between-inclusive/ |
+| Bollinger bands | not copied | https://www.palantir.com/docs/foundry/quiver/card-bollinger-bands/ |
+| Boolean formula | not copied | https://www.palantir.com/docs/foundry/quiver/card-boolean-formula/ |
+| Boolean parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-boolean-parameter/ |
+| Categorical formula plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-categorical-formula-plot/ |
+| Categorical plot from dataset | not copied | https://www.palantir.com/docs/foundry/quiver/card-categorical-plot-dataset/ |
+| Categorical scatter plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-categorical-scatter-plot/ |
+| Ceiling | not copied | https://www.palantir.com/docs/foundry/quiver/card-ceiling/ |
+| Coalesce time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-coalesce-time-series/ |
+| Coalesce | not copied | https://www.palantir.com/docs/foundry/quiver/card-coalesce/ |
+| Code function object set | not copied | https://www.palantir.com/docs/foundry/quiver/card-code-function-object-set/ |
+| Code function time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-code-function-timeseries/ |
+| Code function value | not copied | https://www.palantir.com/docs/foundry/quiver/card-code-function-value/ |
+| Combine time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-combine-time-series/ |
+| Concatenate | not copied | https://www.palantir.com/docs/foundry/quiver/card-concatenate/ |
+| Contains | not copied | https://www.palantir.com/docs/foundry/quiver/card-contains/ |
+| Correlation matrix | not copied | https://www.palantir.com/docs/foundry/quiver/card-correlation-matrix/ |
+| Create array | not copied | https://www.palantir.com/docs/foundry/quiver/card-create-array/ |
+| Create range | not copied | https://www.palantir.com/docs/foundry/quiver/card-create-range/ |
+| Create values | not copied | https://www.palantir.com/docs/foundry/quiver/card-create-values/ |
+| Cross filter | not copied | https://www.palantir.com/docs/foundry/quiver/card-cross-filter/ |
+| Cross join transform tables | not copied | https://www.palantir.com/docs/foundry/quiver/card-cross-join-transform-tables/ |
+| Cumulative aggregate | not copied | https://www.palantir.com/docs/foundry/quiver/card-cumulative-aggregate/ |
+| Custom plot (transform table) | not copied | https://www.palantir.com/docs/foundry/quiver/card-custom-plot/ |
+| Dataset SQL | not copied | https://www.palantir.com/docs/foundry/quiver/card-dataset-sql/ |
+| Date difference | not copied | https://www.palantir.com/docs/foundry/quiver/card-date-difference/ |
+| Date to string | not copied | https://www.palantir.com/docs/foundry/quiver/card-date-to-string/ |
+| Date/time parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-datetime-parameter/ |
+| Date/time range parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-datetime-range-parameter/ |
+| Day of month | not copied | https://www.palantir.com/docs/foundry/quiver/card-day-of-month/ |
+| Day of week | not copied | https://www.palantir.com/docs/foundry/quiver/card-day-of-week/ |
+| Day of year | not copied | https://www.palantir.com/docs/foundry/quiver/card-day-of-year/ |
+| Day to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-day-to-date/ |
+| Deduplicate event set | not copied | https://www.palantir.com/docs/foundry/quiver/card-deduplicate-event-set/ |
+| Defined by property | not copied | https://www.palantir.com/docs/foundry/quiver/card-defined-by-property/ |
+| Derivative | not copied | https://www.palantir.com/docs/foundry/quiver/card-derivative/ |
+| Derived property from function on objects | not copied | https://www.palantir.com/docs/foundry/quiver/card-derived-property-from-function-on-objects/ |
+| Does not contain | not copied | https://www.palantir.com/docs/foundry/quiver/card-does-not-contain/ |
+| DSP filter | not copied | https://www.palantir.com/docs/foundry/quiver/card-dsp-filter/ |
+| Duration unit parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-duration-unit-parameter/ |
+| Edit values | not copied | https://www.palantir.com/docs/foundry/quiver/card-edit-values/ |
+| Ends with | not copied | https://www.palantir.com/docs/foundry/quiver/card-ends-with/ |
+| Enum value at time | not copied | https://www.palantir.com/docs/foundry/quiver/card-enum-value-at-time/ |
+| Equal to | not copied | https://www.palantir.com/docs/foundry/quiver/card-equal-to/ |
+| Event comparison plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-event-comparison-plot/ |
+| Event indicator series | not copied | https://www.palantir.com/docs/foundry/quiver/card-event-indicator-series/ |
+| Event set from ranges | not copied | https://www.palantir.com/docs/foundry/quiver/card-event-set-from-ranges/ |
+| Event set from tabular data | not copied | https://www.palantir.com/docs/foundry/quiver/card-event-set-from-tabular-data/ |
+| Event statistics | not copied | https://www.palantir.com/docs/foundry/quiver/card-event-statistics/ |
+| Expression | not copied | https://www.palantir.com/docs/foundry/quiver/card-expression/ |
+| Extract time series bound | not copied | https://www.palantir.com/docs/foundry/quiver/card-extract-time-series-bound/ |
+| Filter dataset | not copied | https://www.palantir.com/docs/foundry/quiver/card-filter-dataset/ |
+| Filter object set | not copied | https://www.palantir.com/docs/foundry/quiver/card-filter-object-set/ |
+| Filter time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-filter-time-series/ |
+| Filter transform table | not copied | https://www.palantir.com/docs/foundry/quiver/card-filter-transform-table/ |
+| Find and replace | not copied | https://www.palantir.com/docs/foundry/quiver/card-find-and-replace/ |
+| Floor | not copied | https://www.palantir.com/docs/foundry/quiver/card-floor/ |
+| Foundry dataset | not copied | https://www.palantir.com/docs/foundry/quiver/card-foundry-dataset-beta/ |
+| Code function categorical plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-function-on-objects-plot/ |
+| Greater than or equal to | not copied | https://www.palantir.com/docs/foundry/quiver/card-greater-than-or-equal-to/ |
+| Greater than | not copied | https://www.palantir.com/docs/foundry/quiver/card-greater-than/ |
+| Group by | not copied | https://www.palantir.com/docs/foundry/quiver/card-group-by/ |
+| Grouped time series plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-grouped-time-series-plot/ |
+| Heat grid | not copied | https://www.palantir.com/docs/foundry/quiver/card-heat-grid/ |
+| Hour of day | not copied | https://www.palantir.com/docs/foundry/quiver/card-hour-of-day/ |
+| Import saved object set | not copied | https://www.palantir.com/docs/foundry/quiver/card-import-saved-object-set/ |
+| Integral | not copied | https://www.palantir.com/docs/foundry/quiver/card-integral/ |
+| Is not | not copied | https://www.palantir.com/docs/foundry/quiver/card-is-not/ |
+| Is | not copied | https://www.palantir.com/docs/foundry/quiver/card-is/ |
+| Join datasets | not copied | https://www.palantir.com/docs/foundry/quiver/card-join-datasets/ |
+| Join to linked objects | not copied | https://www.palantir.com/docs/foundry/quiver/card-join-to-linked-objects/ |
+| Join to transform table | not copied | https://www.palantir.com/docs/foundry/quiver/card-join-to-transform-table/ |
+| Joined group by | not copied | https://www.palantir.com/docs/foundry/quiver/card-joined-group-by/ |
+| Latest value for enum time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-latest-value-for-enum-time-series/ |
+| Less than or equal to | not copied | https://www.palantir.com/docs/foundry/quiver/card-less-than-or-equal-to/ |
+| Less than | not copied | https://www.palantir.com/docs/foundry/quiver/card-less-than/ |
+| Line chart | not copied | https://www.palantir.com/docs/foundry/quiver/card-line-chart/ |
+| Linear aggregation | not copied | https://www.palantir.com/docs/foundry/quiver/card-linear-aggregation/ |
+| Linked event set | not copied | https://www.palantir.com/docs/foundry/quiver/card-linked-event-set/ |
+| Linked series aggregation | not copied | https://www.palantir.com/docs/foundry/quiver/card-linked-series-aggregation/ |
+| List | not copied | https://www.palantir.com/docs/foundry/quiver/card-list/ |
+| Manual entry transform table | not copied | https://www.palantir.com/docs/foundry/quiver/card-manual-entry-transform-table/ |
+| Map | not copied | https://www.palantir.com/docs/foundry/quiver/card-map/ |
+| Media property | not copied | https://www.palantir.com/docs/foundry/quiver/card-media-property/ |
+| Month to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-month-to-date/ |
+| Month | not copied | https://www.palantir.com/docs/foundry/quiver/card-month/ |
+| Multi chart time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-multi-chart-time-series/ |
+| Multipass attribute | not copied | https://www.palantir.com/docs/foundry/quiver/card-multipass-attribute/ |
+| Not equal to | not copied | https://www.palantir.com/docs/foundry/quiver/card-not-equal-to/ |
+| Not on | not copied | https://www.palantir.com/docs/foundry/quiver/card-not-on/ |
+| Number array aggregation | not copied | https://www.palantir.com/docs/foundry/quiver/card-number-array-aggregation/ |
+| Number to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-number-to-date/ |
+| Numeric aggregation (dataset) | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation-dataset/ |
+| Numeric aggregation | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation/ |
+| Numeric formula | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-formula/ |
+| Numeric parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-parameter/ |
+| Numeric range parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-range-parameter/ |
+| Numeric range to date range | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-range-to-date-range/ |
+| Numeric series formula | not copied | https://www.palantir.com/docs/foundry/quiver/card-numeric-series-formula/ |
+| Numerical scatter plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-numerical-scatter-plot/ |
+| Object property | not copied | https://www.palantir.com/docs/foundry/quiver/card-object-property/ |
+| Object selector | not copied | https://www.palantir.com/docs/foundry/quiver/card-object-selector/ |
+| Object set dataset | not copied | https://www.palantir.com/docs/foundry/quiver/card-object-set-dataset/ |
+| Object view | not copied | https://www.palantir.com/docs/foundry/quiver/card-object-view/ |
+| On or after | not copied | https://www.palantir.com/docs/foundry/quiver/card-on-or-after/ |
+| On or before | not copied | https://www.palantir.com/docs/foundry/quiver/card-on-or-before/ |
+| On | not copied | https://www.palantir.com/docs/foundry/quiver/card-on/ |
+| Ontology SQL | not copied | https://www.palantir.com/docs/foundry/quiver/card-ontology-sql/ |
+| Overlay chart | not copied | https://www.palantir.com/docs/foundry/quiver/card-overlay-chart/ |
+| Periodic aggregate | not copied | https://www.palantir.com/docs/foundry/quiver/card-periodic-aggregate/ |
+| Pie chart | not copied | https://www.palantir.com/docs/foundry/quiver/card-pie-chart/ |
+| Pivot table | not copied | https://www.palantir.com/docs/foundry/quiver/card-pivot-table/ |
+| Pivot transform table | not copied | https://www.palantir.com/docs/foundry/quiver/card-pivot-transform-table/ |
+| Property value select parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-property-value-select-parameter/ |
+| Range end | not copied | https://www.palantir.com/docs/foundry/quiver/card-range-end/ |
+| Range start | not copied | https://www.palantir.com/docs/foundry/quiver/card-range-start/ |
+| Reference profile bounds | not copied | https://www.palantir.com/docs/foundry/quiver/card-reference-profile-bounds/ |
+| Relative time [Sunset] | not copied | https://www.palantir.com/docs/foundry/quiver/card-relative-time-series/ |
+| Rename columns | not copied | https://www.palantir.com/docs/foundry/quiver/card-rename-columns/ |
+| Rolling aggregate | not copied | https://www.palantir.com/docs/foundry/quiver/card-rolling-aggregate/ |
+| Row number | not copied | https://www.palantir.com/docs/foundry/quiver/card-row-number/ |
+| Sample | not copied | https://www.palantir.com/docs/foundry/quiver/card-sample/ |
+| Scatter plot regression coefficients | not copied | https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression-coefficients/ |
+| Scatter plot regression | not copied | https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression/ |
+| Segment formula plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-segment-formula-plot/ |
+| Segment statistics [Sunset] | not copied | https://www.palantir.com/docs/foundry/quiver/card-segment-statistics/ |
+| Select columns | not copied | https://www.palantir.com/docs/foundry/quiver/card-select-columns/ |
+| Set math (dataset) | not copied | https://www.palantir.com/docs/foundry/quiver/card-set-math-dataset/ |
+| Set math | not copied | https://www.palantir.com/docs/foundry/quiver/card-set-math/ |
+| Shift date/time | not copied | https://www.palantir.com/docs/foundry/quiver/card-shift-datetime/ |
+| Shift time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-shift-time-series/ |
+| Split | not copied | https://www.palantir.com/docs/foundry/quiver/card-split/ |
+| Starts with | not copied | https://www.palantir.com/docs/foundry/quiver/card-starts-with/ |
+| Static time | not copied | https://www.palantir.com/docs/foundry/quiver/card-static-time/ |
+| Status filter | not copied | https://www.palantir.com/docs/foundry/quiver/card-status-filter/ |
+| Stepped array | not copied | https://www.palantir.com/docs/foundry/quiver/card-stepped-array/ |
+| String array parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-string-array-parameter/ |
+| String parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-string-parameter/ |
+| String selector | not copied | https://www.palantir.com/docs/foundry/quiver/card-string-selector/ |
+| String to Boolean | not copied | https://www.palantir.com/docs/foundry/quiver/card-string-to-boolean/ |
+| String to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-string-to-date/ |
+| String to number | not copied | https://www.palantir.com/docs/foundry/quiver/card-string-to-number/ |
+| Strings to booleans | not copied | https://www.palantir.com/docs/foundry/quiver/card-strings-to-booleans/ |
+| Strings to dates | not copied | https://www.palantir.com/docs/foundry/quiver/card-strings-to-dates/ |
+| Strings to numbers | not copied | https://www.palantir.com/docs/foundry/quiver/card-strings-to-numbers/ |
+| Substring | not copied | https://www.palantir.com/docs/foundry/quiver/card-substring/ |
+| Switch to linked object set | not copied | https://www.palantir.com/docs/foundry/quiver/card-switch-to-linked-object-set/ |
+| Table | not copied | https://www.palantir.com/docs/foundry/quiver/card-table/ |
+| Tabular time series | not copied | https://www.palantir.com/docs/foundry/quiver/card-tabular-time-series/ |
+| Time series bounds | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-bounds/ |
+| Time series distribution | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-distribution/ |
+| Time series end date | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-end-date/ |
+| Time series forecast | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-forecast/ |
+| Time series formula | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-formula/ |
+| Time series heat grid | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-heat-grid/ |
+| Time series numeric aggregation | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-numeric-aggregation/ |
+| Time series property | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-property/ |
+| Time series regression coefficients | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-regression-coefficients/ |
+| Time series regression | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-regression/ |
+| Time series scatter plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-scatter-plot/ |
+| Time series search | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-search/ |
+| Time series start date | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-start-date/ |
+| Time series sync | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-sync/ |
+| Time series unit | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-series-unit/ |
+| Time shift event set | not copied | https://www.palantir.com/docs/foundry/quiver/card-time-shift-event-set/ |
+| To lower case | not copied | https://www.palantir.com/docs/foundry/quiver/card-to-lower-case/ |
+| To upper case | not copied | https://www.palantir.com/docs/foundry/quiver/card-to-upper-case/ |
+| Transform table aggregation | not copied | https://www.palantir.com/docs/foundry/quiver/card-transform-table-aggregation/ |
+| Transform table column values | not copied | https://www.palantir.com/docs/foundry/quiver/card-transform-table-column-values/ |
+| Categorical plot from transform table | not copied | https://www.palantir.com/docs/foundry/quiver/card-transform-table-plot/ |
+| Transform table row selector | not copied | https://www.palantir.com/docs/foundry/quiver/card-transform-table-row-selector/ |
+| Transform table | not copied | https://www.palantir.com/docs/foundry/quiver/card-transform-table/ |
+| Union (transform table) | not copied | https://www.palantir.com/docs/foundry/quiver/card-union-transform-table/ |
+| Unique column values (dataset) | not copied | https://www.palantir.com/docs/foundry/quiver/card-unique-column-values-dataset/ |
+| Unique property values | not copied | https://www.palantir.com/docs/foundry/quiver/card-unique-property-values/ |
+| Unique values | not copied | https://www.palantir.com/docs/foundry/quiver/card-unique-values/ |
+| Value at index | not copied | https://www.palantir.com/docs/foundry/quiver/card-value-at-index/ |
+| Value at time | not copied | https://www.palantir.com/docs/foundry/quiver/card-value-at-time/ |
+| Vega plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-vega-plot/ |
+| Visual function boolean | not copied | https://www.palantir.com/docs/foundry/quiver/card-visual-function-boolean/ |
+| Visual function date/time | not copied | https://www.palantir.com/docs/foundry/quiver/card-visual-function-datetime/ |
+| Visual function metric | not copied | https://www.palantir.com/docs/foundry/quiver/card-visual-function-metric/ |
+| Visual function property select | not copied | https://www.palantir.com/docs/foundry/quiver/card-visual-function-property-select/ |
+| Visual function string | not copied | https://www.palantir.com/docs/foundry/quiver/card-visual-function-string/ |
+| Visual function time range | not copied | https://www.palantir.com/docs/foundry/quiver/card-visual-function-time-range/ |
+| Waterfall plot | not copied | https://www.palantir.com/docs/foundry/quiver/card-waterfall-plot/ |
+| Week to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-week-to-date/ |
+| X/Y range parameter | not copied | https://www.palantir.com/docs/foundry/quiver/card-xy-range-parameter/ |
+| Year to date | not copied | https://www.palantir.com/docs/foundry/quiver/card-year-to-date/ |
+| Year | not copied | https://www.palantir.com/docs/foundry/quiver/card-year/ |
+| Formula syntax | not copied | https://www.palantir.com/docs/foundry/quiver/cards-formula-syntax/ |
+| Formulas | not copied | https://www.palantir.com/docs/foundry/quiver/cards-formulas/ |
+| Array | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-array/ |
+| Boolean | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-boolean/ |
+| Chart | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-charts/ |
+| Dataset | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-datasets/ |
+| Date/Time | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-datetime/ |
+| Display | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-display/ |
+| Event set | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-event-sets/ |
+| Numeric | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-numeric/ |
+| Object | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-objects/ |
+| String | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-string/ |
+| Table | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-tables/ |
+| Time series | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-time-series/ |
+| Writeback | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index-writeback/ |
+| Index of cards | not copied | https://www.palantir.com/docs/foundry/quiver/cards-index/ |
+| Interpolation | not copied | https://www.palantir.com/docs/foundry/quiver/cards-interpolation-usage/ |
+| Parameters | not copied | https://www.palantir.com/docs/foundry/quiver/cards-parameters/ |
+| Array operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-array-operations/ |
+| Boolean comparisons | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons/ |
+| Boolean operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-operations/ |
+| Edit columns | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-edit-columns/ |
+| Filter | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-filter/ |
+| Functions | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-functions/ |
+| Group | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-group/ |
+| Join | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-join/ |
+| Null/error handling | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-null-error-handling/ |
+| Number comparisons | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-comparisons/ |
+| Number operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-operations/ |
+| Range operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-range-operations/ |
+| String comparisons | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-comparisons/ |
+| String operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-operations/ |
+| Time comparisons | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-comparisons/ |
+| Time operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-operations/ |
+| Time series operations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-timeseries-operations/ |
+| User information | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-user-info/ |
+| Index of transform table transformations | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index/ |
+| Transform tables | not copied | https://www.palantir.com/docs/foundry/quiver/cards-transform-table/ |
+| Vega plots | not copied | https://www.palantir.com/docs/foundry/quiver/cards-vega-plot/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/quiver/core-concepts/ |
+| Add to a Carbon workspace | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-carbon/ |
+| Create a dashboard | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-create/ |
+| Use a dashboard within an analysis | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-in-analysis/ |
+| Add Quiver dashboard to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-marketplace/ |
+| Add to a Notepad document | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-notepad/ |
+| Embed in an Object View | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-object-view/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-overview/ |
+| Publish and share a dashboard | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-publish-share/ |
+| Embed in a Workshop module | not copied | https://www.palantir.com/docs/foundry/quiver/dashboards-workshop/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/quiver/getting-started/ |
+| Visualize objects with charts | not copied | https://www.palantir.com/docs/foundry/quiver/objects-chart-drilldown/ |
+| Filter object sets | not copied | https://www.palantir.com/docs/foundry/quiver/objects-filter/ |
+| Export an object set | not copied | https://www.palantir.com/docs/foundry/quiver/objects-import-export/ |
+| Search around to linked objects | not copied | https://www.palantir.com/docs/foundry/quiver/objects-import-linked/ |
+| Add objects | not copied | https://www.palantir.com/docs/foundry/quiver/objects-overview/ |
+| Drill down to objects and properties | not copied | https://www.palantir.com/docs/foundry/quiver/objects-property-drilldown/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/quiver/overview/ |
+| AIP features | not copied | https://www.palantir.com/docs/foundry/quiver/quiver-aip/ |
+| Best practices | not copied | https://www.palantir.com/docs/foundry/quiver/quiver-best-practices/ |
+| Convert a canvas template [Deprecated] to a dashboard | not copied | https://www.palantir.com/docs/foundry/quiver/templates-convert-to-dashboard/ |
+| Time series aggregations | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-aggregations/ |
+| Analyze events data | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-analyze-events-data/ |
+| Batch analyze time series | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-batch-analyze/ |
+| Time series metrics | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-metric-cards/ |
+| Add time series | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-overview/ |
+| Parameterize and pivot time series | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-parameterize-pivot/ |
+| Time and value ranges | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-ranges/ |
+| Reference profiles | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-reference-profiles/ |
+| Compare series in relative time | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-relative-time/ |
+| Search for anomalies | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-search-anomalies/ |
+| Transform time series | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-transform/ |
+| Visualize time series | not copied | https://www.palantir.com/docs/foundry/quiver/timeseries-visualize/ |
+| Transform table computation differences | not copied | https://www.palantir.com/docs/foundry/quiver/transform-table-computation-differences/ |
+| Create and use visual functions | not copied | https://www.palantir.com/docs/foundry/quiver/visual-functions-create/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/quiver/visual-functions-overview/ |
+| Time series X/Y plots | not copied | https://www.palantir.com/docs/foundry/quiver/xy-plots/ |
+
 #### foundry/realtime-audio (0/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | Build a voice-enabled OSDK application | not copied | https://www.palantir.com/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/realtime-audio/overview/ |
+
+#### foundry/recipes (0/6 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Configure notifications | not copied | https://www.palantir.com/docs/foundry/recipes/configure-notifications/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/recipes/core-concepts/ |
+| Create a recipe | not copied | https://www.palantir.com/docs/foundry/recipes/create-a-recipe/ |
+| Edit a recipe | not copied | https://www.palantir.com/docs/foundry/recipes/edit-a-recipe/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/recipes/overview/ |
+| View all recipes | not copied | https://www.palantir.com/docs/foundry/recipes/view-recipes/ |
+
+#### foundry/release-notes (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| 2022 | not copied | https://www.palantir.com/docs/foundry/release-notes/2022/ |
+| 2023 | not copied | https://www.palantir.com/docs/foundry/release-notes/2023/ |
+| 2024 | not copied | https://www.palantir.com/docs/foundry/release-notes/2024/ |
+| 2025 | not copied | https://www.palantir.com/docs/foundry/release-notes/2025/ |
+| 2026 | not copied | https://www.palantir.com/docs/foundry/release-notes/2026/ |
+
+#### foundry/reports (0/21 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add content from other Foundry applications | not copied | https://www.palantir.com/docs/foundry/reports/add-content-from-other-apps/ |
+| Add content | not copied | https://www.palantir.com/docs/foundry/reports/add-content/ |
+| Add a parameter | not copied | https://www.palantir.com/docs/foundry/reports/add-parameter/ |
+| Change a parameter | not copied | https://www.palantir.com/docs/foundry/reports/change-parameter/ |
+| Add a title | not copied | https://www.palantir.com/docs/foundry/reports/change-title/ |
+| Change width and height | not copied | https://www.palantir.com/docs/foundry/reports/change-width-and-height/ |
+| Collaborate on a report | not copied | https://www.palantir.com/docs/foundry/reports/collaborate/ |
+| Copy a report's text as markdown | not copied | https://www.palantir.com/docs/foundry/reports/copy-as-markdown/ |
+| Duplicate a report | not copied | https://www.palantir.com/docs/foundry/reports/duplicate-report/ |
+| Export a board's data to CSV | not copied | https://www.palantir.com/docs/foundry/reports/export-board-to-csv/ |
+| Export to PDF or PowerPoint | not copied | https://www.palantir.com/docs/foundry/reports/export-to-pdf-ppt/ |
+| Merge multiple parameters | not copied | https://www.palantir.com/docs/foundry/reports/merge-multiple-parameters/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/reports/overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/reports/parameters-overview/ |
+| Reorder widgets | not copied | https://www.palantir.com/docs/foundry/reports/reorder-widgets/ |
+| Convert legacy reports | not copied | https://www.palantir.com/docs/foundry/reports/report-conversion/ |
+| Share a report with others | not copied | https://www.palantir.com/docs/foundry/reports/share/ |
+| Show and hide content | not copied | https://www.palantir.com/docs/foundry/reports/show-and-hide-content/ |
+| Show suggested values | not copied | https://www.palantir.com/docs/foundry/reports/show-suggested-values/ |
+| Update data automatically | not copied | https://www.palantir.com/docs/foundry/reports/update-data-automatically/ |
+| Use a parameter as a widget title prefix | not copied | https://www.palantir.com/docs/foundry/reports/use-a-parameter-as-widget-title-prefix/ |
+
+#### foundry/resource-management (0/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Analysis | not copied | https://www.palantir.com/docs/foundry/resource-management/analysis/ |
+| Anomaly detection | not copied | https://www.palantir.com/docs/foundry/resource-management/anomaly-detection/ |
+| Budgets | not copied | https://www.palantir.com/docs/foundry/resource-management/budgets/ |
+| Configure access | not copied | https://www.palantir.com/docs/foundry/resource-management/configure-access/ |
+| Ecosystem | not copied | https://www.palantir.com/docs/foundry/resource-management/ecosystem/ |
+| Foundry usage and limits | not copied | https://www.palantir.com/docs/foundry/resource-management/foundry-usage-and-limits/ |
+| Monitors | not copied | https://www.palantir.com/docs/foundry/resource-management/monitors/ |
+| Overview tab | not copied | https://www.palantir.com/docs/foundry/resource-management/overview-tab/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/resource-management/overview/ |
+| Project usage | not copied | https://www.palantir.com/docs/foundry/resource-management/project-usage/ |
+| Resource Queues | not copied | https://www.palantir.com/docs/foundry/resource-management/resource-queues/ |
+| Usage types | not copied | https://www.palantir.com/docs/foundry/resource-management/usage-types/ |
+
+#### foundry/retention (0/6 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Dataset selectors | not copied | https://www.palantir.com/docs/foundry/retention/dataset-selectors/ |
+| Managing retention policies | not copied | https://www.palantir.com/docs/foundry/retention/manage-retention-policies/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/retention/navigation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/retention/overview/ |
+| Policy execution | not copied | https://www.palantir.com/docs/foundry/retention/policy-execution/ |
+| Transaction selectors | not copied | https://www.palantir.com/docs/foundry/retention/transaction-selectors/ |
+
+#### foundry/sap (0/25 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add-on parameters | not copied | https://www.palantir.com/docs/foundry/sap/addon-parameters/ |
+| Architecture | not copied | https://www.palantir.com/docs/foundry/sap/architecture/ |
+| Add-on authorization roles | not copied | https://www.palantir.com/docs/foundry/sap/authorization-roles/ |
+| Add-on backup and restore | not copied | https://www.palantir.com/docs/foundry/sap/backup-restore/ |
+| Configure custom authorizations and role management | not copied | https://www.palantir.com/docs/foundry/sap/configure-custom-authorizations/ |
+| Configure extractors | not copied | https://www.palantir.com/docs/foundry/sap/configure-extractors/ |
+| Configure SAP SLT | not copied | https://www.palantir.com/docs/foundry/sap/configure-sap-slt/ |
+| Create an RFC connection | not copied | https://www.palantir.com/docs/foundry/sap/create-sap-rfc-connection/ |
+| SAP Data Accelerator | not copied | https://www.palantir.com/docs/foundry/sap/data-accelerator/ |
+| Download | not copied | https://www.palantir.com/docs/foundry/sap/download-sap-addon/ |
+| Extract long text from SAP | not copied | https://www.palantir.com/docs/foundry/sap/extract-long-text/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/sap/faq/ |
+| Add-on housekeeping | not copied | https://www.palantir.com/docs/foundry/sap/housekeeping/ |
+| Ingest HANA views from SAP | not copied | https://www.palantir.com/docs/foundry/sap/ingest-hana-views/ |
+| Install the Connector | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-connector/ |
+| Install a Fix Pack | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-fixpack/ |
+| Install a Remote Agent for 4.6C/620/640 | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent-620/ |
+| Install a Remote Agent | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent/ |
+| Install a Support Package | not copied | https://www.palantir.com/docs/foundry/sap/install-sap-support-package/ |
+| Installation overview | not copied | https://www.palantir.com/docs/foundry/sap/install-sap/ |
+| Use OData for SAP SLT syncs | not copied | https://www.palantir.com/docs/foundry/sap/migrate-slt-to-odata/ |
+| User-attributed SAP writeback with OAuth 2.0 | not copied | https://www.palantir.com/docs/foundry/sap/oauth2-writeback/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/sap/overview/ |
+| Add-on Cockpit | not copied | https://www.palantir.com/docs/foundry/sap/sap-cockpit/ |
+| Uninstall the Connector or Remote Agent | not copied | https://www.palantir.com/docs/foundry/sap/uninstall-sap/ |
+
+#### foundry/security (0/45 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Access control propagation | not copied | https://www.palantir.com/docs/foundry/security/access-control-propagation/ |
+| View audit log details | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-log-details/ |
+| Audit Explorer [Beta] | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-overview/ |
+| Review audit log results | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-review-results/ |
+| Search and filter audit logs | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-search/ |
+| Explore user sessions | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-sessions/ |
+| Set up Audit Explorer | not copied | https://www.palantir.com/docs/foundry/security/audit-explorer-set-up/ |
+| Audit log categories | not copied | https://www.palantir.com/docs/foundry/security/audit-log-categories/ |
+| Audit logs | not copied | https://www.palantir.com/docs/foundry/security/audit-logs-overview/ |
+| Branching restricted views | not copied | https://www.palantir.com/docs/foundry/security/branching-restricted-views/ |
+| Checking permissions | not copied | https://www.palantir.com/docs/foundry/security/checking-permissions/ |
+| Classification-based Access Controls | not copied | https://www.palantir.com/docs/foundry/security/classification-based-access-controls/ |
+| Code scanning overview | not copied | https://www.palantir.com/docs/foundry/security/code-scanning-overview/ |
+| Cover pages | not copied | https://www.palantir.com/docs/foundry/security/cover-pages/ |
+| Cross-Organization collaboration | not copied | https://www.palantir.com/docs/foundry/security/cross-organization-collaboration/ |
+| Data protection and governance | not copied | https://www.palantir.com/docs/foundry/security/data-protection-and-governance/ |
+| Disaster recovery | not copied | https://www.palantir.com/docs/foundry/security/disaster-recovery/ |
+| Download controls | not copied | https://www.palantir.com/docs/foundry/security/download-controls/ |
+| Emulation mode | not copied | https://www.palantir.com/docs/foundry/security/emulation-mode/ |
+| Enable code scanning | not copied | https://www.palantir.com/docs/foundry/security/enable-code-scanning/ |
+| Manage code scanning rules | not copied | https://www.palantir.com/docs/foundry/security/manage-code-scanning-rules/ |
+| Markings | not copied | https://www.palantir.com/docs/foundry/security/markings/ |
+| Monitor audit logs | not copied | https://www.palantir.com/docs/foundry/security/monitor-audit-logs/ |
+| Monitoring for vulnerabilities | not copied | https://www.palantir.com/docs/foundry/security/monitor-for-vulnerabilities/ |
+| Organizations and spaces | not copied | https://www.palantir.com/docs/foundry/security/orgs-and-spaces/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/security/overview/ |
+| Portfolios | not copied | https://www.palantir.com/docs/foundry/security/portfolios/ |
+| Project constraints | not copied | https://www.palantir.com/docs/foundry/security/project-constraints/ |
+| Projects and roles | not copied | https://www.palantir.com/docs/foundry/security/projects-and-roles/ |
+| Property security markings | not copied | https://www.palantir.com/docs/foundry/security/property-security-markings/ |
+| Protecting your on-premise Foundry Data Connector | not copied | https://www.palantir.com/docs/foundry/security/protect-data-connector-installation/ |
+| Protecting your self-hosted Foundry installation | not copied | https://www.palantir.com/docs/foundry/security/protect-foundry-installation/ |
+| Protecting against malicious files | not copied | https://www.palantir.com/docs/foundry/security/protect-malicious-files/ |
+| Protecting against phishing | not copied | https://www.palantir.com/docs/foundry/security/protect-phishing/ |
+| Protecting tokens and API keys | not copied | https://www.palantir.com/docs/foundry/security/protect-tokens-api-keys/ |
+| Protecting sensitive data | not copied | https://www.palantir.com/docs/foundry/security/protecting-sensitive-data/ |
+| Reporting security concerns | not copied | https://www.palantir.com/docs/foundry/security/report-security-concerns/ |
+| Requesting justification for sensitive actions | not copied | https://www.palantir.com/docs/foundry/security/requesting-justification-for-sensitive-actions/ |
+| Restricted views | not copied | https://www.palantir.com/docs/foundry/security/restricted-views/ |
+| Securing a business application | not copied | https://www.palantir.com/docs/foundry/security/securing-a-business-application/ |
+| Securing a data foundation | not copied | https://www.palantir.com/docs/foundry/security/securing-a-data-foundation/ |
+| Security glossary | not copied | https://www.palantir.com/docs/foundry/security/security-glossary/ |
+| Shared security responsibility model | not copied | https://www.palantir.com/docs/foundry/security/shared-security-responsibility-model/ |
+| Protecting identity | not copied | https://www.palantir.com/docs/foundry/security/single-sign-on-security/ |
+| Users and groups | not copied | https://www.palantir.com/docs/foundry/security/users-and-groups/ |
+
+#### foundry/sensitive-data-scanner (0/7 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Best practices | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/best-practices/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/core-concepts/ |
+| Create a sensitive data scan | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan/ |
+| Create match actions | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-actions/ |
+| Create match conditions | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-conditions/ |
+| Media set scanning | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/media-set-scanning/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/sensitive-data-scanner/overview/ |
+
+#### foundry/slate (0/47 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create applications | not copied | https://www.palantir.com/docs/foundry/slate/applications-create/ |
+| Debug applications | not copied | https://www.palantir.com/docs/foundry/slate/applications-debug-problems/ |
+| View application dependencies | not copied | https://www.palantir.com/docs/foundry/slate/applications-dependencies/ |
+| Import, export, and duplicate applications | not copied | https://www.palantir.com/docs/foundry/slate/applications-import-export/ |
+| Merge application changes | not copied | https://www.palantir.com/docs/foundry/slate/applications-merging/ |
+| Pages | not copied | https://www.palantir.com/docs/foundry/slate/applications-pages/ |
+| Custom styles on widgets | not copied | https://www.palantir.com/docs/foundry/slate/applications-style-text/ |
+| Application types | not copied | https://www.palantir.com/docs/foundry/slate/applications-types/ |
+| Manage application versions | not copied | https://www.palantir.com/docs/foundry/slate/applications-versioning/ |
+| Write back data with Actions | not copied | https://www.palantir.com/docs/foundry/slate/applications-writeback/ |
+| Understand dependencies | not copied | https://www.palantir.com/docs/foundry/slate/best-practices-app-functionality/ |
+| Build complex layouts | not copied | https://www.palantir.com/docs/foundry/slate/best-practices-complex-layouts/ |
+| Enable user interaction | not copied | https://www.palantir.com/docs/foundry/slate/best-practices-user-interaction/ |
+| Events and actions index | not copied | https://www.palantir.com/docs/foundry/slate/concepts-events-and-actions-index/ |
+| Configure Events and Actions | not copied | https://www.palantir.com/docs/foundry/slate/concepts-events/ |
+| Use Foundry Functions in Slate | not copied | https://www.palantir.com/docs/foundry/slate/concepts-foundry-functions/ |
+| Define and run Slate functions | not copied | https://www.palantir.com/docs/foundry/slate/concepts-functions/ |
+| Access values with Handlebars | not copied | https://www.palantir.com/docs/foundry/slate/concepts-handlebars/ |
+| Retrieve individual objects | not copied | https://www.palantir.com/docs/foundry/slate/concepts-object-context/ |
+| Create or retrieve object sets | not copied | https://www.palantir.com/docs/foundry/slate/concepts-object-sets/ |
+| Use the Ontology SDK (OSDK) in Slate | not copied | https://www.palantir.com/docs/foundry/slate/concepts-osdk/ |
+| Use the Platform SDK (PSDK) in Slate | not copied | https://www.palantir.com/docs/foundry/slate/concepts-psdk/ |
+| Read and write to data systems | not copied | https://www.palantir.com/docs/foundry/slate/concepts-queries/ |
+| Configure and apply styles | not copied | https://www.palantir.com/docs/foundry/slate/concepts-styles/ |
+| Store values in variables | not copied | https://www.palantir.com/docs/foundry/slate/concepts-variables/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/slate/faq/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/slate/logic-overview/ |
+| Add Slate application to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/slate/marketplace-slate/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/slate/navigation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/slate/overview/ |
+| Upload data for public applications | not copied | https://www.palantir.com/docs/foundry/slate/public-applications-data-upload/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/slate/read-write-overview/ |
+| Convert between row and column schemas | not copied | https://www.palantir.com/docs/foundry/slate/references-convert-rows-columns/ |
+| Handlebar helpers | not copied | https://www.palantir.com/docs/foundry/slate/references-helpers/ |
+| Optimize indexes and schema design | not copied | https://www.palantir.com/docs/foundry/slate/references-indexes/ |
+| Optimize queries in Postgres | not copied | https://www.palantir.com/docs/foundry/slate/references-query-perf/ |
+| Write back data to Phonograph | not copied | https://www.palantir.com/docs/foundry/slate/references-writeback/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/slate/style-overview/ |
+| Global stylesheets | not copied | https://www.palantir.com/docs/foundry/slate/styles-global-stylesheet/ |
+| Advanced | not copied | https://www.palantir.com/docs/foundry/slate/widgets-advanced/ |
+| Chart | not copied | https://www.palantir.com/docs/foundry/slate/widgets-chart/ |
+| Container | not copied | https://www.palantir.com/docs/foundry/slate/widgets-container/ |
+| Control | not copied | https://www.palantir.com/docs/foundry/slate/widgets-control/ |
+| Platform | not copied | https://www.palantir.com/docs/foundry/slate/widgets-platform/ |
+| Text | not copied | https://www.palantir.com/docs/foundry/slate/widgets-text/ |
+| Time | not copied | https://www.palantir.com/docs/foundry/slate/widgets-time/ |
+| Visualization | not copied | https://www.palantir.com/docs/foundry/slate/widgets-visualization/ |
+
+#### foundry/solution-designer (0/7 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| AIP Architect | not copied | https://www.palantir.com/docs/foundry/solution-designer/aip-architect/ |
+| AIP Critic | not copied | https://www.palantir.com/docs/foundry/solution-designer/aip-critic/ |
+| Diagrams | not copied | https://www.palantir.com/docs/foundry/solution-designer/diagrams/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/solution-designer/navigation/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/solution-designer/overview/ |
+| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/solution-designer/troubleshooting/ |
+| Tutorial: Create your first diagram | not copied | https://www.palantir.com/docs/foundry/solution-designer/tutorial-create-your-first-diagram/ |
+
+#### foundry/sql-warehousing (0/15 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Arrow Flight SQL | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/arrow-flight-sql/ |
+| Compute usage | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/compute-usage/ |
+| Furnace | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/furnace/ |
+| Ad hoc Iceberg metadata updates | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/iceberg-metadata/ |
+| Add SQL worksheets to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/marketplace-sql-worksheets/ |
+| Ontology SQL | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/overview/ |
+| SQL console | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-console/ |
+| Manage SQL definitions for an output | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-definitions/ |
+| SQL dialect | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-dialect/ |
+| SQL examples | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-examples/ |
+| Ontology SQL functions | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/ |
+| SQL permissions | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-permissions/ |
+| SQL Studio | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/sql-studio/ |
+| SQL worksheets | not copied | https://www.palantir.com/docs/foundry/sql-warehousing/worksheets/ |
 
 #### foundry/superrepo (9/9 copied)
 
@@ -1031,11 +4013,276 @@ Hierarchical catalog of documentation pages and other official publications.
 | Getting started | not copied | https://www.palantir.com/docs/foundry/threads/getting-started/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/threads/overview/ |
 
-#### foundry/vertex (0/1 copied)
+#### foundry/time-series (0/41 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
+| Advanced setup | not copied | https://www.palantir.com/docs/foundry/time-series/advanced-setup/ |
+| Additional configurations | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-additional-configurations/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-common-questions/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-overview/ |
+| Set up a time series alerting automation | not copied | https://www.palantir.com/docs/foundry/time-series/alerting-setup/ |
+| Compute usage | not copied | https://www.palantir.com/docs/foundry/time-series/compute-usage/ |
+| Create or select a time series object type | not copied | https://www.palantir.com/docs/foundry/time-series/create-or-select-ts-ot/ |
+| Sensor object type setup | not copied | https://www.palantir.com/docs/foundry/time-series/create-sensor-ot/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-common-questions/ |
+| Create derived series | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-create/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-overview/ |
+| Derived series permissions | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-permissions/ |
+| Embed in a Workshop module | not copied | https://www.palantir.com/docs/foundry/time-series/derived-series-widget/ |
+| FAQ | not copied | https://www.palantir.com/docs/foundry/time-series/faqs/ |
+| Work with time series in FoundryTS | not copied | https://www.palantir.com/docs/foundry/time-series/foundryts/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-overview/ |
+| Create geospatial time series objects with Ontology Manager | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-ontology/ |
+| Create geospatial time series properties with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-pipeline/ |
+| Visualize geospatial time series objects on a map | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case-map/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case/ |
+| Time series interpolation | not copied | https://www.palantir.com/docs/foundry/time-series/interpolation-overview/ |
+| Manage derived series | not copied | https://www.palantir.com/docs/foundry/time-series/manage-derived-series/ |
+| Manually save derived series to the Ontology | not copied | https://www.palantir.com/docs/foundry/time-series/manual-ontology-saving/ |
+| Create sensor object types with Ontology Manager | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-ontology/ |
+| Use sensor object type time series data in Workshop and Quiver | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-operational/ |
+| Create sensor object type data in Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-pipeline/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end/ |
+| Concepts glossary | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-concepts-glossary/ |
+| Use time series in Functions | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-in-functions/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-overview/ |
+| Time series permissions | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-permissions/ |
+| Add time series properties to objects with Ontology Manager | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-ontology/ |
+| Use time series properties on objects in a Workshop module and Quiver analysis | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-operational/ |
+| Create time series properties with Pipeline Builder | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-pipeline/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case/ |
+| Time series properties | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-properties/ |
+| Set up a time series | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-setup/ |
+| Time series syncs | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-syncs/ |
+| Time Series Catalog | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-time-series-catalog/ |
+| Use time series in Foundry | not copied | https://www.palantir.com/docs/foundry/time-series/time-series-usage/ |
+
+#### foundry/transforms-common (0/3 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Local preview | not copied | https://www.palantir.com/docs/foundry/transforms-common/local-preview/ |
+| Optimize multi-output transforms | not copied | https://www.palantir.com/docs/foundry/transforms-common/optimize-multi-output-transforms/ |
+| Transforms versions | not copied | https://www.palantir.com/docs/foundry/transforms-common/transforms-versions/ |
+
+#### foundry/transforms-container (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-container/container-overview/ |
+| Spark sidecar transforms | not copied | https://www.palantir.com/docs/foundry/transforms-container/transforms-sidecar/ |
+
+#### foundry/transforms-java (0/12 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Advanced configuration | not copied | https://www.palantir.com/docs/foundry/transforms-java/advanced-configuration/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-java/getting-started/ |
+| Incremental transforms | not copied | https://www.palantir.com/docs/foundry/transforms-java/incremental-transforms/ |
+| Set up local development | not copied | https://www.palantir.com/docs/foundry/transforms-java/local-development/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-java/overview/ |
+| Share code across repositories | not copied | https://www.palantir.com/docs/foundry/transforms-java/share-code/ |
+| Syntax cheat sheet | not copied | https://www.palantir.com/docs/foundry/transforms-java/spark-syntax/ |
+| Examples | not copied | https://www.palantir.com/docs/foundry/transforms-java/transforms-examples/ |
+| Transforms and pipelines | not copied | https://www.palantir.com/docs/foundry/transforms-java/transforms-pipelines/ |
+| Unit tests | not copied | https://www.palantir.com/docs/foundry/transforms-java/unit-tests/ |
+| Read and write unstructured files | not copied | https://www.palantir.com/docs/foundry/transforms-java/unstructured-files/ |
+| User-defined functions | not copied | https://www.palantir.com/docs/foundry/transforms-java/user-defined-functions/ |
+
+#### foundry/transforms-python (0/39 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Abort transactions | not copied | https://www.palantir.com/docs/foundry/transforms-python/abort-transactions/ |
+| Advanced compute options | not copied | https://www.palantir.com/docs/foundry/transforms-python/advanced-compute/ |
+| Bring your own container | not copied | https://www.palantir.com/docs/foundry/transforms-python/bring-container/ |
+| Compute engine selection | not copied | https://www.palantir.com/docs/foundry/transforms-python/compute-engines/ |
+| Configure resources | not copied | https://www.palantir.com/docs/foundry/transforms-python/configure-resources/ |
+| Create historical dataset from snapshots | not copied | https://www.palantir.com/docs/foundry/transforms-python/create-historical-dataset/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-python/data-expectations-getting-started/ |
+| Data expectations reference | not copied | https://www.palantir.com/docs/foundry/transforms-python/data-expectations-reference/ |
+| Debugging | not copied | https://www.palantir.com/docs/foundry/transforms-python/debugging/ |
+| DuckDB API | not copied | https://www.palantir.com/docs/foundry/transforms-python/duckdb/ |
+| Environment creation overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/environment-creation-overview/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/environment-overview/ |
+| Troubleshooting guide | not copied | https://www.palantir.com/docs/foundry/transforms-python/environment-troubleshooting/ |
+| File processing | not copied | https://www.palantir.com/docs/foundry/transforms-python/file-processing/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-python/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/incremental-overview/ |
+| Usage guide | not copied | https://www.palantir.com/docs/foundry/transforms-python/incremental-usage/ |
+| Single-node API evolution | not copied | https://www.palantir.com/docs/foundry/transforms-python/lightweight-api-evolution/ |
+| Set up local development | not copied | https://www.palantir.com/docs/foundry/transforms-python/local-development/ |
+| Media set transforms API reference | not copied | https://www.palantir.com/docs/foundry/transforms-python/media-set-transforms-api/ |
+| Use media sets with Python transforms | not copied | https://www.palantir.com/docs/foundry/transforms-python/media-sets/ |
+| Metrics | not copied | https://www.palantir.com/docs/foundry/transforms-python/metrics/ |
+| Output column metadata | not copied | https://www.palantir.com/docs/foundry/transforms-python/output-column-metadata/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/overview/ |
+| Pipelines | not copied | https://www.palantir.com/docs/foundry/transforms-python/pipelines/ |
+| Polars lazy API | not copied | https://www.palantir.com/docs/foundry/transforms-python/polars-lazy/ |
+| Project structure | not copied | https://www.palantir.com/docs/foundry/transforms-python/project-structure/ |
+| Python version support | not copied | https://www.palantir.com/docs/foundry/transforms-python/python-versions/ |
+| Share Python libraries | not copied | https://www.palantir.com/docs/foundry/transforms-python/share-python-libraries/ |
+| API reference | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-api/ |
+| BigQuery compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-bigquery/ |
+| Compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-compute-pushdown/ |
+| Databricks compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-databricks/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-overview/ |
+| Snowflake compute pushdown | not copied | https://www.palantir.com/docs/foundry/transforms-python/tables-snowflake/ |
+| Transforms | not copied | https://www.palantir.com/docs/foundry/transforms-python/transforms/ |
+| Unit tests | not copied | https://www.palantir.com/docs/foundry/transforms-python/unit-tests/ |
+| Unstructured files | not copied | https://www.palantir.com/docs/foundry/transforms-python/unstructured-files/ |
+| Discover and use Python libraries | not copied | https://www.palantir.com/docs/foundry/transforms-python/use-python-libraries/ |
+
+#### foundry/transforms-python-spark (0/25 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Examples | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-examples/ |
+| Incremental media sets | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-media-sets/ |
+| Limit batch size of incremental inputs | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-transaction-limits/ |
+| Output column metadata | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/output-column-metadata/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/overview/ |
+| Use Palantir-provided language models within transforms | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/palantir-provided-models/ |
+| Aggregation and pivot tables | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-aggregation/ |
+| Concept: Columns | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-columns/ |
+| Coming from Python | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-coming-from-python/ |
+| Dates and timestamps | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-dates/ |
+| Filtering | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-filtering/ |
+| Joins | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-joins/ |
+| Logging | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-logging/ |
+| Math | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-math/ |
+| Other | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-other/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-overview/ |
+| Concept: Queries | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-queries/ |
+| Strings | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-strings/ |
+| Style guide | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-style-guide/ |
+| Syntax cheat sheet | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-syntax-cheat-sheet/ |
+| Concept: User-defined functions | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-udfs/ |
+| Window | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-window/ |
+| Read files in a repository | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/read-files-repository/ |
+| Foundry connectors | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/transforms-python-foundry-connectors/ |
+| Accelerate Spark with Velox | not copied | https://www.palantir.com/docs/foundry/transforms-python-spark/velox-overview/ |
+
+#### foundry/transforms-r (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/transforms-r/getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-r/overview/ |
+
+#### foundry/transforms-sql (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/foundry/transforms-sql/overview/ |
+| Spark SQL Reference | not copied | https://www.palantir.com/docs/foundry/transforms-sql/spark-reference/ |
+
+#### foundry/upgrade-assistant (0/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Ignore resources | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/ignore-resources/ |
+| Identify impacted resources | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/impacted-resources/ |
+| Notifications | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/notifications/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/overview/ |
+| Platform changes | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/platform-changes/ |
+| Resource assignment | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-assignment/ |
+| Resource type | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/resource-type/ |
+| Maintenance Operators | not copied | https://www.palantir.com/docs/foundry/upgrade-assistant/technical-maintenance-operators/ |
+
+#### foundry/use-case-examples (0/19 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Drive revenue with integrated pricing | not copied | https://www.palantir.com/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing/ |
+| Adjust sales and marketing pipelines on the fly | not copied | https://www.palantir.com/docs/foundry/use-case-examples/effectively-adjusting-sales-and-marketing-pipelines-on-the-fly/ |
+| Improve customer satisfaction and retention through intelligent task management | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-customer-satisfaction-and-retention-through-intelligent-task-management/ |
+| Improve decision-making through holistic power grid network modeling | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-decision-making-through-holistic-power-grid-network-modelling/ |
+| Improve invoice collection through intelligent dispute resolution | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-invoice-collection-through-intelligent-dispute-resolution/ |
+| Improve production yield through standardized KPI reporting | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting/ |
+| Improve profitability of EV chargepoints through integrated location optimization | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-profitability-of-ev-chargepoints-through-integrated-location-optimization/ |
+| Improve retention and collection performance through intelligent repricing | not copied | https://www.palantir.com/docs/foundry/use-case-examples/improving-retention-and-collection-performance-through-intelligent-repricing/ |
+| Increase client engagement with integrated campaign management | not copied | https://www.palantir.com/docs/foundry/use-case-examples/increasing-client-engagement-through-integrated-campaign-management/ |
+| Optimize claims & reduce spend through warranty analytics | not copied | https://www.palantir.com/docs/foundry/use-case-examples/optimize-claims-reduce-spend-through-warranty-analytics/ |
+| Optimize production with ERP data across the supply chain | not copied | https://www.palantir.com/docs/foundry/use-case-examples/optimizing-production-with-erp-data-across-the-supply-chain/ |
+| Prevent transformer failure via alerting and investigation support | not copied | https://www.palantir.com/docs/foundry/use-case-examples/preventing-transformer-failure-via-alerting-and-investigation-support/ |
+| Public safety power shutoff (PSPS) scoping | not copied | https://www.palantir.com/docs/foundry/use-case-examples/public-safety-power-shutoff-psps-scoping/ |
+| Reduce rail disruptions through intelligent maintenance prioritization | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reduce-rail-disruptions-through-intelligent-maintenance-prioritization/ |
+| Reduce cost by analyzing and alerting on provider performance | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reducing-cost-from-health-network-providers-through-alerting-and-understanding-provider-performance/ |
+| Reduce over- and under-payments to health care providers | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reducing-over-and-under-payments-to-health-care-providers/ |
+| Reduce number of containers shipped by optimizing utilization | not copied | https://www.palantir.com/docs/foundry/use-case-examples/reducing-the-number-of-containers-shipped-by-optimizing-their-utilization/ |
+| Respond to global security incidents with integrated alerting and triaging | not copied | https://www.palantir.com/docs/foundry/use-case-examples/responding-to-global-security-incidents-via-an-integrated-alerting-and-triaging-application/ |
+| Translate from OMOP to FHIR to bridge the gap between electronic health record formats | not copied | https://www.palantir.com/docs/foundry/use-case-examples/translating-from-omop-to-fhir-to-bridge-the-gap-between-electronic-health-record-formats/ |
+
+#### foundry/use-case-life-cycle (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Distilling functional requirements | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/distilling-functional-requirements/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/overview/ |
+| Sequencing development | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/sequencing-development/ |
+| Solution Design | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/solution-design/ |
+| Use case roles | not copied | https://www.palantir.com/docs/foundry/use-case-life-cycle/use-case-roles/ |
+
+#### foundry/use-case-patterns (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Alerting workflow | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow/ |
+| Investigation and cohorting | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/investigation-and-cohorting/ |
+| Multi-organization ecosystems | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/multi-organization-ecosystems/ |
+| Operational process coordination | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/ |
+| Resource allocation & optimization | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/ |
+
+#### foundry/use-cases (0/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Add application resources | not copied | https://www.palantir.com/docs/foundry/use-cases/add-application-resources/ |
+| Edit metadata | not copied | https://www.palantir.com/docs/foundry/use-cases/edit-metadata/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/use-cases/getting-started/ |
+| Migrate an existing Project | not copied | https://www.palantir.com/docs/foundry/use-cases/migrate-existing-project/ |
+| Navigation | not copied | https://www.palantir.com/docs/foundry/use-cases/navigation/ |
+| Permission a use case | not copied | https://www.palantir.com/docs/foundry/use-cases/permission-use-case/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/use-cases/use-case-overview/ |
+| View resources | not copied | https://www.palantir.com/docs/foundry/use-cases/view-resources/ |
+
+#### foundry/vertex (0/30 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Configure chained models [Sunset] | not copied | https://www.palantir.com/docs/foundry/vertex/chained-models/ |
+| Configure events | not copied | https://www.palantir.com/docs/foundry/vertex/configure-events/ |
+| Configure thresholds | not copied | https://www.palantir.com/docs/foundry/vertex/configure-thresholds/ |
+| Derive properties using Functions | not copied | https://www.palantir.com/docs/foundry/vertex/derive-property-functions/ |
+| Create and edit diagrams | not copied | https://www.palantir.com/docs/foundry/vertex/diagrams/ |
+| Embed a graph in a Workshop module | not copied | https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/vertex/events-overview/ |
+| Example use cases | not copied | https://www.palantir.com/docs/foundry/vertex/example-use-cases/ |
+| Explore object relationships | not copied | https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/ |
+| Explore related events | not copied | https://www.palantir.com/docs/foundry/vertex/explore-related-events/ |
+| Explore related time series | not copied | https://www.palantir.com/docs/foundry/vertex/explore-time-series/ |
+| Generate a graph from other applications | not copied | https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/ |
+| Generate graphs using Functions | not copied | https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/ |
+| Object and edge display options | not copied | https://www.palantir.com/docs/foundry/vertex/graphs-display-options/ |
+| Explore existing graphs | not copied | https://www.palantir.com/docs/foundry/vertex/graphs-explore/ |
+| Create a graph template | not copied | https://www.palantir.com/docs/foundry/vertex/graphs-template/ |
+| Configure link merging | not copied | https://www.palantir.com/docs/foundry/vertex/link-merging/ |
+| Add Vertex graph templates to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/ |
+| Media layers and image annotations | not copied | https://www.palantir.com/docs/foundry/vertex/media-layers/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/vertex/overview/ |
+| Read-only mode | not copied | https://www.palantir.com/docs/foundry/vertex/read-only-mode/ |
+| Save, share, and collaborate | not copied | https://www.palantir.com/docs/foundry/vertex/save-share/ |
+| Saved Search Around V1 | not copied | https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/ |
+| Saved Search Around V2 | not copied | https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/ |
+| Scenario options | not copied | https://www.palantir.com/docs/foundry/vertex/scenarios-options/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/vertex/scenarios-overview/ |
+| View and filter events on a timeline | not copied | https://www.palantir.com/docs/foundry/vertex/timeline/ |
+| Use time selection | not copied | https://www.palantir.com/docs/foundry/vertex/use-time-selection/ |
+| Configure settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/ |
 
 #### foundry/vs-code (0/6 copied)
 
@@ -1056,6 +4303,186 @@ Hierarchical catalog of documentation pages and other official publications.
 | Schema reference | not copied | https://www.palantir.com/docs/foundry/vulcan/schema-reference/ |
 | Tools | not copied | https://www.palantir.com/docs/foundry/vulcan/tool-overview/ |
 | Embed Vulcan in a Workshop module | not copied | https://www.palantir.com/docs/foundry/vulcan/widget/ |
+
+#### foundry/walkthroughs (0/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Create a walkthrough | not copied | https://www.palantir.com/docs/foundry/walkthroughs/create-a-walkthrough/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/walkthroughs/overview/ |
+| Walkthrough metrics | not copied | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-metrics/ |
+| Walkthrough types | not copied | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/ |
+| Workshop integration | not copied | https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/ |
+
+#### foundry/workflow-builder (0/2 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/workflow-builder/core-concepts/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workflow-builder/overview/ |
+
+#### foundry/workflow-lineage (0/7 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| AIP usage metrics and observability | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/aip-usage-observability/ |
+| Branching support | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/branching-workflow-lineage/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/getting-started/ |
+| Keyboard shortcuts | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/keyboard-shortcuts/ |
+| Manage security | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/manage-security/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/overview/ |
+| Perform refactors and understand your workflows | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/ |
+
+#### foundry/workshop (0/60 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Use actions in Workshop | not copied | https://www.palantir.com/docs/foundry/workshop/actions-use/ |
+| Application design best practices | not copied | https://www.palantir.com/docs/foundry/workshop/application-design-best-practices/ |
+| Component-specific best practices | not copied | https://www.palantir.com/docs/foundry/workshop/application-design-components/ |
+| FAQs | not copied | https://www.palantir.com/docs/foundry/workshop/application-design-faqs/ |
+| Auto-refresh | not copied | https://www.palantir.com/docs/foundry/workshop/auto-refresh/ |
+| Branching Workshop modules | not copied | https://www.palantir.com/docs/foundry/workshop/branching-integration/ |
+| Embedded resources | not copied | https://www.palantir.com/docs/foundry/workshop/capabilities-embedded-resources/ |
+| Changelog panel | not copied | https://www.palantir.com/docs/foundry/workshop/changelog/ |
+| Commands | not copied | https://www.palantir.com/docs/foundry/workshop/commands/ |
+| Events | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-events/ |
+| Layouts | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-layouts/ |
+| Permissions | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-permissions/ |
+| Variables | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-variables/ |
+| Widgets | not copied | https://www.palantir.com/docs/foundry/workshop/concepts-widgets/ |
+| Derived properties | not copied | https://www.palantir.com/docs/foundry/workshop/derived-properties/ |
+| Drag and drop | not copied | https://www.palantir.com/docs/foundry/workshop/drag-and-drop/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/embedding-workshop-modules-overview/ |
+| Example applications | not copied | https://www.palantir.com/docs/foundry/workshop/example-applications/ |
+| Use functions in Workshop | not copied | https://www.palantir.com/docs/foundry/workshop/functions-use/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/workshop/getting-started/ |
+| Kiosk mode | not copied | https://www.palantir.com/docs/foundry/workshop/kiosk-mode/ |
+| Loop layouts | not copied | https://www.palantir.com/docs/foundry/workshop/loop-layouts/ |
+| Add Workshop application to a Marketplace product | not copied | https://www.palantir.com/docs/foundry/workshop/marketplace-workshop/ |
+| Network access and authentication | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-access/ |
+| Application launcher | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-app-launcher/ |
+| Design best practices | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-design/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-getting-started/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/mobile-overview/ |
+| Module interface | not copied | https://www.palantir.com/docs/foundry/workshop/module-interface/ |
+| Object set filter variables | not copied | https://www.palantir.com/docs/foundry/workshop/object-set-filter-variables/ |
+| Ontology interfaces | not copied | https://www.palantir.com/docs/foundry/workshop/ontology-interfaces/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/overview/ |
+| Performance and compute profiling | not copied | https://www.palantir.com/docs/foundry/workshop/performance-profiler/ |
+| Set up a read-only dashboard | not copied | https://www.palantir.com/docs/foundry/workshop/read-only-dashboard/ |
+| Redact mode | not copied | https://www.palantir.com/docs/foundry/workshop/redact-mode/ |
+| Routing | not copied | https://www.palantir.com/docs/foundry/workshop/routing/ |
+| Apply scenarios | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-apply/ |
+| Core concepts | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-concepts/ |
+| Configure a domain | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-configure-domain/ |
+| Getting started | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-getting-started/ |
+| Load scenarios | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-load/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-overview/ |
+| Save scenarios | not copied | https://www.palantir.com/docs/foundry/workshop/scenarios-save/ |
+| SQL query variables | not copied | https://www.palantir.com/docs/foundry/workshop/sql-query-variables/ |
+| State saving | not copied | https://www.palantir.com/docs/foundry/workshop/state-saving/ |
+| Struct variables | not copied | https://www.palantir.com/docs/foundry/workshop/struct-variables/ |
+| Time series properties | not copied | https://www.palantir.com/docs/foundry/workshop/time-series-properties/ |
+| Translations | not copied | https://www.palantir.com/docs/foundry/workshop/translations/ |
+| Typography | not copied | https://www.palantir.com/docs/foundry/workshop/typography/ |
+| Unsupported object properties | not copied | https://www.palantir.com/docs/foundry/workshop/unsupported-object-properties/ |
+| Usage metrics | not copied | https://www.palantir.com/docs/foundry/workshop/usage-metrics/ |
+| Used colors | not copied | https://www.palantir.com/docs/foundry/workshop/used-colors/ |
+| Variable-backed layouts | not copied | https://www.palantir.com/docs/foundry/workshop/variable-backed-layouts/ |
+| Variable folders | not copied | https://www.palantir.com/docs/foundry/workshop/variable-folders/ |
+| Variable recompute behavior | not copied | https://www.palantir.com/docs/foundry/workshop/variable-recompute/ |
+| Variable transformations | not copied | https://www.palantir.com/docs/foundry/workshop/variable-transformations/ |
+| Publishing and versioning | not copied | https://www.palantir.com/docs/foundry/workshop/versions/ |
+| Widget display optimization | not copied | https://www.palantir.com/docs/foundry/workshop/widget-display-optimization/ |
+| App pairing | not copied | https://www.palantir.com/docs/foundry/workshop/widgets-app-pairing/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workshop/workshop-cross-app-interactivity/ |
+
+#### foundry/workshop-widgets (0/60 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Action Log Timeline | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/action-log-timeline/ |
+| AIP Analyst | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/aip-analyst/ |
+| AIP Chatbot | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/aip-chatbot/ |
+| AIP Generated Content | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/aip-generated-content/ |
+| Audio and Transcription Display | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/audio-display/ |
+| Audio Recorder | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/audio-recorder/ |
+| Button Group | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/button-group/ |
+| Comments | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/comments/ |
+| Current Location Manager | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/current-location/ |
+| Custom widget | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/custom-widget/ |
+| Data Freshness | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/data-freshness/ |
+| Date and Time Picker | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/date-time-picker/ |
+| Edits History | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/edits-history/ |
+| Embedded Module | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/embedded-module/ |
+| Exploration Filter Pills | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/exploration-filter-pills/ |
+| Exploration Search Bar | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/exploration-search-bar/ |
+| Filter List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/filter-list/ |
+| Free-form Analysis | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/free-form-analysis/ |
+| Gantt Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/gantt-chart/ |
+| Iframe | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/iframe/ |
+| Image Annotation | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/image-annotation/ |
+| Inline Action Form | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/inline-action-form/ |
+| Linked Compass Resources | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/linked-compass-resources/ |
+| Links | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/links/ |
+| Map [Legacy] | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/map-legacy/ |
+| Map | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/map/ |
+| Markdown | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/markdown/ |
+| Media Preview | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/media-preview/ |
+| Media Uploader | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/media-uploader/ |
+| Metric Card | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/metric-card/ |
+| Mobile Navigation Bar | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/mobile-navbar/ |
+| Numeric Input | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/numeric-input/ |
+| Object Dropdown | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-dropdown/ |
+| Object List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-list/ |
+| Object Set Title | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-set-title/ |
+| Object Table | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-table/ |
+| Object View | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/object-view/ |
+| Observability Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/observability-chart/ |
+| Overview | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/overview/ |
+| PDF Viewer | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/pdf-viewer/ |
+| Pie Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/pie-chart/ |
+| Pivot Table | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/pivot-table/ |
+| Prominent Terms [Beta] | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/prominent-terms/ |
+| Property List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/property-list/ |
+| QR Code Reader | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/qr-reader/ |
+| Resource List | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/resource-list/ |
+| Scenario Manager | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-manager/ |
+| Scenario Selector | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-selector/ |
+| Scenario Summary | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/scenario-summary/ |
+| Spreadsheet Display | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/spreadsheet-display/ |
+| Stepper | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/stepper/ |
+| String Selector | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/string-selector/ |
+| Tabs | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/tabs/ |
+| Text Input | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/text-input/ |
+| Time Series Analysis | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/time-series-analysis/ |
+| Timeline | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/timeline/ |
+| User Select | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/user-select/ |
+| Vega Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/vega-chart/ |
+| Video Display | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/video-display/ |
+| XY Chart | not copied | https://www.palantir.com/docs/foundry/workshop-widgets/xy-chart/ |
+
+### gotham
+
+#### gotham/platform-security-third-party (0/8 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Authorizing third-party application access | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/authorizing-3pa-access/ |
+| Danger zone actions | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/danger-zone-actions/ |
+| Enabling third-party applications | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/enabling-3pa-access/ |
+| Managing third-party applications | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/manage-3pa/ |
+| Registering third-party applications | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/register-3pa/ |
+| Overview | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/third-party-apps-overview/ |
+| User-generated tokens | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/user-generated-tokens/ |
+| Writing OAuth2 clients | not copied | https://www.palantir.com/docs/gotham/platform-security-third-party/writing-oauth2-clients/ |
+
+#### gotham/security (0/1 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Overview | not copied | https://www.palantir.com/docs/gotham/security/overview/ |
 
 ## Other publications
 
