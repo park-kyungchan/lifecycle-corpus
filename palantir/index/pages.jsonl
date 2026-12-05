@@ -3178,13 +3178,13 @@
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/furnace/", "section": "foundry/sql-warehousing", "title": "Furnace", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/iceberg-metadata/", "section": "foundry/sql-warehousing", "title": "Ad hoc Iceberg metadata updates", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/marketplace-sql-worksheets/", "section": "foundry/sql-warehousing", "title": "Add SQL worksheets to a Marketplace product", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/", "section": "foundry/sql-warehousing", "title": "Ontology SQL", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/sql-warehousing/overview/", "section": "foundry/sql-warehousing", "title": "Overview", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/", "section": "foundry/sql-warehousing", "title": "Ontology SQL", "path": "palantir/docs/foundry/sql-warehousing/ontology-sql.md"}
+{"url": "https://www.palantir.com/docs/foundry/sql-warehousing/overview/", "section": "foundry/sql-warehousing", "title": "Overview", "path": "palantir/docs/foundry/sql-warehousing/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-console/", "section": "foundry/sql-warehousing", "title": "SQL console", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-definitions/", "section": "foundry/sql-warehousing", "title": "Manage SQL definitions for an output", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-dialect/", "section": "foundry/sql-warehousing", "title": "SQL dialect", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-examples/", "section": "foundry/sql-warehousing", "title": "SQL examples", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/", "section": "foundry/sql-warehousing", "title": "Ontology SQL functions", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/", "section": "foundry/sql-warehousing", "title": "Ontology SQL functions", "path": "palantir/docs/foundry/sql-warehousing/sql-functions.md"}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-permissions/", "section": "foundry/sql-warehousing", "title": "SQL permissions", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/sql-studio/", "section": "foundry/sql-warehousing", "title": "SQL Studio", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/sql-warehousing/worksheets/", "section": "foundry/sql-warehousing", "title": "SQL worksheets", "path": null}
