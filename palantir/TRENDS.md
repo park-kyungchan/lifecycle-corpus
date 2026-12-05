@@ -351,3 +351,34 @@ From the newest event: its session files, then the routes of role said by cell, 
 | `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:101-101 | not documented yet |
 | `agents.suspend-await`: How does an agent wait hours or weeks for a human, an event or an object's state without holding resources? | palantir/talks/devcon5/devcon5-04-JDtWhYXHj5k.md:106-108 | palantir/docs/foundry/agent-sdk/advanced-customization.md |
 | `agents.tools`: Which tools should an agent get over the Ontology: actions, fixed queries, SQL or code, and how are they typed? | palantir/talks/devcon5/devcon5-08-0tdfM8SIbz8.md:79-79 | palantir/docs/foundry/agent-builder/core-concepts.md |
+
+## devcon4
+
+| File | Title | Session type | Duration |
+| --- | --- | --- | --- |
+| palantir/talks/devcon4/devcon4-02-3-fIzVDnpvw.md | Code in Production: AI FDE x Lear & Trinity Industries \| DevCon 4 | code-in-prod | 18:04 |
+| palantir/talks/devcon4/devcon4-06-QMKRMEuCoaU.md | Product Launch: AIP Agents and Ontology-MCP \| DevCon 4 | product-launch | 16:22 (last timestamp of the transcript) |
+
+### Said, by cell
+
+No route of role said yet.
+
+## devcon3
+
+| File | Title | Session type | Duration |
+| --- | --- | --- | --- |
+| palantir/talks/devcon3/devcon3-02-SDqkGVuL1b8.md | Product Launch: AI FDE \| DevCon 3 | product-launch | 16:09 (last timestamp of the transcript) |
+
+### Said, by cell
+
+No route of role said yet.
+
+## devcon2
+
+| File | Title | Session type | Duration |
+| --- | --- | --- | --- |
+| palantir/talks/devcon2/devcon2-02-TySnDdKz-DY.md | Product Launch: Ontology-Driven Agents \| DevCon 2 | product-launch | 23:09 |
+
+### Said, by cell
+
+No route of role said yet.
