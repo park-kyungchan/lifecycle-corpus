@@ -2,8 +2,8 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 
 # Docs map: foundry/api (part 1 of 2)
 
-One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names. API endpoint pages are listed by title and path only: below
-  their description lines, each holds the endpoint's JSON body, which is not for reading whole.
+One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names. API endpoint pages are listed by title and path only: each
+  holds its description lines and ends with a line naming the raw file of its JSON body (palantir/raw/api-json/, never cited).
 
 Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/docs/foundry/api-02.md.
 
@@ -278,4 +278,3 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md · Live Deployment basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/replace-live-deployment.md · Replace Live Deployment · copied 2026-12-05 · 25 lines

@@ -81,6 +81,9 @@ MARKS = (("rename", re.compile(r"(?i:\brenam|\bnow (?:called|named|known as)\b|\
 MONTH_FILE = re.compile(r"palantir/docs/([^/]+)/announcements/([0-9]{4}-[0-9]{2})\.md\Z")
 YEAR_FILE = re.compile(r"palantir/docs/([^/]+)/release-notes/([0-9]{4})\.md\Z")
 SERVED = "## Content as served"
+API_JSON = "palantir/raw/api-json/"
+API_PAGE = re.compile(r"palantir/docs/[^/]+/api/.+\.md\Z")
+POINTER = re.compile(r"Content as served \(([^)\n]*)\), as JSON: (\S*)\Z")
 _NAMED = r"(?:[\"“*_`]+[A-Za-z.]|\[?[A-Z])"
 _CAPITAL = r"[\"“*_`]*\[?[A-Z]"
 RENAME = re.compile("|".join((
@@ -110,8 +113,9 @@ DOCS_LEGEND = ("One line a copy: path, title, copy date, length; then its level-
                " heading's line to the line before the next heading. Read only those lines (`sed -n"
                " 'a,bp' path`) and cite `path:a-b`; a copy marked \"same body as\" is cited by"
                " the copy it names.")
-DOCS_API = (" API endpoint pages are listed by title and path only: below their description lines,"
-            " each holds the endpoint's JSON body, which is not for reading whole.")
+DOCS_API = (" API endpoint pages are listed by title and path only: each holds its description lines"
+            " and ends with a line naming the raw file of its JSON body (palantir/raw/api-json/, never"
+            " cited).")
 CHANGES_LEGEND = ("Each entry: the date it was published, its `path:a-b` in a docs copy, its"
                   " heading, [rename], [deprecation] or [GA] where its heading or type says so, and for a"
                   " release note its application and type. Give that date when you cite a change, and"
@@ -416,6 +420,13 @@ def superseded_path(path, sha):
     return f"{SUPERSEDED}{stem}@{sha[:12]}" + (f".{ext}" if ext else "")
 
 
+def api_json_path(path):
+    """R57: the raw file of an API endpoint page's JSON body: palantir/raw/api-json/<path under palantir/>
+    with .json for its .md."""
+    rel = path[len(P):] if path.startswith(P) else path
+    return f"{API_JSON}{rel[:-3] if rel.endswith('.md') else rel}.json"
+
+
 def prose(text):
     """(line number, line) of a Markdown text outside its front matter and code fences, up to the
     JSON body of an API page (a line beginning `## Content as served`)."""
@@ -502,6 +513,7 @@ def check(root, rendering=False):
         check_cards(s)
     check_silence(s)
     check_duplicates(s)
+    check_api(s)
     check_outside(s)
     return s
 
@@ -917,6 +929,26 @@ def check_duplicates(s):
         for rel in paths[1:]:
             if primary(rel) != first:
                 s.refuse("duplicate_body", rel)
+
+
+def check_api(s):
+    """R57: an API endpoint page holds no JSON body; its last line names the raw file that holds it."""
+    for rel in s.files:
+        if not API_PAGE.match(rel):
+            continue
+        lines = read_text(s.root / rel).split("\n")
+        if lines and lines[-1] == "":
+            lines.pop()
+        for n, line in enumerate(lines, 1):
+            if line.startswith(SERVED):
+                s.refuse("api_json_inline", rel, n)
+                break
+            if line.startswith("Content as served ("):
+                m = POINTER.match(line)
+                if (m is None or n != len(lines) or m.group(2) != api_json_path(rel)
+                        or not (s.root / m.group(2)).is_file()):
+                    s.refuse("api_json_missing", rel, n)
+                break
 
 
 def check_outside(s):
@@ -1594,7 +1626,7 @@ class Render:
         out += ["", "## Search", ""]
         out += wrap_line("When no map names the passage, search from the corpus root (the directory that"
                          " holds palantir/) with the documented search; never a plain recursive grep, which"
-                         " also reads raw/, the indexes and the API JSON bodies.")
+                         " also reads raw/ (the API JSON bodies are under raw/api-json/) and the indexes.")
         out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N]",
                 "python3 -I -B tools/find.py \"Search Around\" limit", "```", ""]
         out += wrap_line("Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names"
