@@ -20,42 +20,88 @@ import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-P = "palantir/"
-MANIFEST = "palantir/index/manifest.jsonl"
-PAGES = "palantir/index/pages.jsonl"
-SOURCES_INDEX = "palantir/index/sources.jsonl"
-CONCEPTS = "palantir/index/concepts.json"
-DECISIONS = "palantir/index/decisions.jsonl"
-ROUTES = "palantir/index/routes.jsonl"
-ALIASES = "palantir/index/aliases.jsonl"
-CONFLICTS = "palantir/index/conflicts.jsonl"
-CHANGES = "palantir/index/changes.jsonl"
-CARDS = "palantir/index/cards.jsonl"
-SUPERSEDED = "palantir/raw/superseded/"
-INDEX = "palantir/INDEX.md"
-TRENDS = "palantir/TRENDS.md"
-SOURCES = "palantir/SOURCES.md"
-TALKS_INDEX = "palantir/talks/INDEX.md"
-TALKS_README = "palantir/talks/README.md"
-START = "palantir/START.md"
-MAPS = "palantir/maps/"
-ALIASES_MAP = "palantir/maps/aliases.md"
-RENDERED = (INDEX, TRENDS, SOURCES, TALKS_INDEX, START)
-BOUNDED = frozenset((INDEX, TRENDS, SOURCES, START))
+
+class Root:
+    """A root of the corpus, as the engine of this program reads it (designs/anthropic.md section 3).
+
+    name: the root's directory; places: the class of each directory directly under it (a place not
+    named has no class, R4); top_index: the files directly under it of class index; cells: the ids of
+    concepts.json; source_kinds: the kinds of sources.jsonl, and kind_class the label of each kind;
+    required: the index files that must exist; index_files: every file index/ may hold; deciding: the
+    classes on which a route of role decides decides its decision (R25) and whose titles and headings a
+    silent decision's search reads (R50); rendered: the rendered files outside maps/ (sha256 null,
+    R13), bounded: those of them with a byte bound (R41); outside: (word, name pattern) of R38, or None;
+    renderer: the class that renders the navigation (Render, or a subclass of it); program: the path of
+    the program that renders it; sources_title: the heading of a kind's sources map; usage: the text
+    printed on a usage error (None: this module's own).
+    """
+
+    def __init__(self, name, *, places, top_index, cells, source_kinds, kind_class, required, index_files,
+                 deciding, rendered, bounded, outside=None, renderer=None, program="ci/check_palantir.py",
+                 sources_title="Other publications", usage=None):
+        self.name, self.places, self.top_index, self.cells = name, dict(places), tuple(top_index), frozenset(cells)
+        self.source_kinds, self.kind_class = tuple(source_kinds), dict(kind_class)
+        self.required, self.index_files = tuple(required), tuple(index_files)
+        self.deciding, self.rendered, self.bounded = tuple(deciding), tuple(rendered), tuple(bounded)
+        self.outside, self.renderer, self.program = outside, renderer, program
+        self.sources_title, self.usage = sources_title, usage
+
+
+PALANTIR = Root(
+    "palantir",
+    places={"docs": "documentation", "writing": "writing", "talks": "talk", "index": "index", "maps": "index",
+            "raw": "raw"},
+    top_index=("README.md", "START.md", "INDEX.md", "TRENDS.md", "SOURCES.md"),
+    cells=["why", "method", "agents"] + [f"{layer}-{facet}" for layer in ("language", "engine", "toolchain")
+                                         for facet in ("data", "logic", "action", "security")],
+    source_kinds=("blog", "site", "whitepaper", "community", "talk-video"),
+    kind_class={"blog": "publisher writing", "site": "publisher writing", "whitepaper": "publisher writing",
+                "community": "community threads", "talk-video": "talk transcripts"},
+    required=("README.md", "index/concepts.json", "index/pages.jsonl", "index/sources.jsonl",
+              "index/decisions.jsonl", "index/routes.jsonl"),
+    index_files=("manifest.jsonl", "concepts.json", "pages.jsonl", "sources.jsonl", "decisions.jsonl",
+                 "routes.jsonl", "aliases.jsonl", "conflicts.jsonl", "changes.jsonl", "cards.jsonl"),
+    deciding=("documentation",),
+    rendered=("INDEX.md", "TRENDS.md", "SOURCES.md", "talks/INDEX.md", "START.md"),
+    bounded=("INDEX.md", "TRENDS.md", "SOURCES.md", "START.md"),
+    outside=("palantir", re.compile(r"1[1-9]-")))
+
+
+def use(root):
+    """Bind the names of the root-dependent paths, patterns and sets of this module to a root: every
+    function below reads them when it runs. The module binds PALANTIR when it loads."""
+    p = root.name + "/"
+    g = globals()
+    g.update(
+        ROOT_CONFIG=root, ROOT_NAME=root.name, P=p,
+        MANIFEST=p + "index/manifest.jsonl", PAGES=p + "index/pages.jsonl",
+        SOURCES_INDEX=p + "index/sources.jsonl", CONCEPTS=p + "index/concepts.json",
+        DECISIONS=p + "index/decisions.jsonl", ROUTES=p + "index/routes.jsonl",
+        ALIASES=p + "index/aliases.jsonl", CONFLICTS=p + "index/conflicts.jsonl",
+        CHANGES=p + "index/changes.jsonl", CARDS=p + "index/cards.jsonl", SUPERSEDED=p + "raw/superseded/",
+        INDEX=p + "INDEX.md", TRENDS=p + "TRENDS.md", SOURCES=p + "SOURCES.md", TALKS_INDEX=p + "talks/INDEX.md",
+        TALKS_README=p + "talks/README.md", START=p + "START.md", MAPS=p + "maps/",
+        ALIASES_MAP=p + "maps/aliases.md",
+        RENDERED=tuple(p + x for x in root.rendered), BOUNDED=frozenset(p + x for x in root.bounded),
+        REQUIRED=tuple(p + x for x in root.required),
+        INDEX_FILES=frozenset(p + "index/" + x for x in root.index_files),
+        PLACES=root.places, TOP_INDEX=root.top_index, SOURCE_KINDS=root.source_kinds, CELL_IDS=root.cells,
+        KIND_CLASS=root.kind_class, DECIDING=root.deciding, OUTSIDE=root.outside,
+        RENDER_COMMAND=f"python3 -I -B {root.program} --render",
+        NAME=re.compile(re.escape(p) + r"[^\s`|;:,()\[\]<>\"'*]+"),
+        MONTH_FILE=re.compile(re.escape(p) + r"docs/([^/]+)/announcements/([0-9]{4}-[0-9]{2})\.md\Z"),
+        YEAR_FILE=re.compile(re.escape(p) + r"docs/([^/]+)/release-notes/([0-9]{4})\.md\Z"),
+        API_JSON=p + "raw/api-json/", API_PAGE=re.compile(re.escape(p) + r"docs/[^/]+/api/.+\.md\Z"))
+
+
+use(PALANTIR)
 BOUND = 40960
 LINE_MAX = 400
 START_LINES = 150
 START_MONTHS = 6
-REQUIRED = ("palantir/README.md", CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES)
-INDEX_FILES = frozenset((MANIFEST, CONCEPTS, PAGES, SOURCES_INDEX, DECISIONS, ROUTES, ALIASES, CONFLICTS,
-                         CHANGES, CARDS))
 START_ALIAS_LINES = 6
 
 CLASSES = ("documentation", "writing", "talk", "index", "raw")
-SOURCE_KINDS = ("blog", "site", "whitepaper", "community", "talk-video")
-CELL_IDS = frozenset(["why", "method", "agents"] + [
-    f"{layer}-{facet}" for layer in ("language", "engine", "toolchain")
-    for facet in ("data", "logic", "action", "security")])
 TALK_KEYS = ("event", "title", "session_type", "duration", "video_id", "url", "transcript_source",
              "writer_model", "synthesized")
 TRANSCRIPT_SOURCES = ("asr", "youtube-captions", "gemini-video")
@@ -64,10 +110,7 @@ HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 ROLES = ("decides", "also", "said")
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\Z")
-OUTSIDE_NAME = re.compile(r"1[1-9]-")
-RENDER_COMMAND = "python3 -I -B ci/check_palantir.py --render"
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
-NAME = re.compile(r"palantir/[^\s`|;:,()\[\]<>\"'*]+")
 PUBLISHED = re.compile(r"Date published:[\s*_]*([0-9]{4}-[0-9]{2}-[0-9]{2})")
 RELEASE_DATE = re.compile(r"- Date: ([A-Z][a-z]+) ([0-9]{1,2}), ([0-9]{4})((?: \|[^|]*)*)\Z")
 MONTH_NAMES = {name: i for i, name in enumerate(
@@ -78,11 +121,7 @@ MARKS = (("rename", re.compile(r"(?i:\brenam|\bnow (?:called|named|known as)\b|\
          ("deprecation", re.compile(r"(?i:deprecat|\bsunset|end[- ]of[- ](?:life|support)"
                                     r"|\bretir(?:e|ed|es|ing|ement)\b|\bno longer (?:available|supported))")),
          ("GA", re.compile(r"\bGA\b|(?i:generally available|general availability)")))
-MONTH_FILE = re.compile(r"palantir/docs/([^/]+)/announcements/([0-9]{4}-[0-9]{2})\.md\Z")
-YEAR_FILE = re.compile(r"palantir/docs/([^/]+)/release-notes/([0-9]{4})\.md\Z")
 SERVED = "## Content as served"
-API_JSON = "palantir/raw/api-json/"
-API_PAGE = re.compile(r"palantir/docs/[^/]+/api/.+\.md\Z")
 POINTER = re.compile(r"Content as served \(([^)\n]*)\), as JSON: (\S*)\Z")
 _NAMED = r"(?:[\"“*_`]+[A-Za-z.]|\[?[A-Z])"
 _CAPITAL = r"[\"“*_`]*\[?[A-Z]"
@@ -97,8 +136,6 @@ RENAME_WORD = re.compile(r"(?i:formerly|previously|renamed|now (?:called|named|k
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 MARKUP = re.compile(r"[*_`\"“”'’\\\[\]]")
 WRITING_KINDS = {"blog": "blog", "site": "site", "whitepapers": "whitepaper"}
-KIND_CLASS = {"blog": "publisher writing", "site": "publisher writing", "whitepaper": "publisher writing",
-              "community": "community threads", "talk-video": "talk transcripts"}
 CELL_LEGEND = ("Each decision: its routes as `role: path:a-b · class · § the heading the lines are"
                " under`. decides: the docs passage that decides it; also: a passage that adds to it;"
                " said: what a talk said (a talk, never documentation), the latest first. Read only those"
@@ -186,19 +223,11 @@ def class_of(path):
         return None
     parts = path[len(P):].split("/")
     if len(parts) == 1:
-        return "index" if parts[0] in ("README.md", "START.md", "INDEX.md", "TRENDS.md", "SOURCES.md") else None
-    top = parts[0]
-    if top == "docs":
-        return "documentation"
-    if top == "writing":
-        return "writing"
-    if top == "talks":
-        return "index" if len(parts) == 2 or parts[-1] == "README.md" else "talk"
-    if top in ("index", "maps"):
+        return "index" if parts[0] in TOP_INDEX else None
+    cls = PLACES.get(parts[0])
+    if cls == "talk" and (len(parts) == 2 or parts[-1] == "README.md"):
         return "index"
-    if top == "raw":
-        return "raw"
-    return None
+    return cls
 
 
 def unquote(value):
@@ -503,9 +532,9 @@ def check(root, rendering=False):
     if not (root / MANIFEST).is_file():
         return None
     s = State(root)
-    base = root / "palantir"
+    base = root / P
     s.files = sorted(p.relative_to(root).as_posix() for p in base.rglob("*") if p.is_file())
-    for d in sorted(p for p in (root / "palantir" / "index").rglob("*") if p.is_dir()):
+    for d in sorted(p for p in (root / P / "index").rglob("*") if p.is_dir()):
         s.refuse("index_directory", d.relative_to(root).as_posix())
     check_places(s)
     for rel in REQUIRED:
@@ -538,10 +567,10 @@ def check(root, rendering=False):
 
 def check_places(s):
     for rel in s.files:
-        if rel.startswith("palantir/index/") and rel not in INDEX_FILES:
+        if rel.startswith(P + "index/") and rel not in INDEX_FILES:
             s.refuse("index_file_unknown", rel)
         parts = rel.split("/")
-        if len(parts) == 3 and parts[1] == "talks" and rel not in (TALKS_README, TALKS_INDEX):
+        if len(parts) == 3 and parts[1] == "talks" and "talks" in PLACES and rel not in (TALKS_README, TALKS_INDEX):
             s.refuse("hand_index", rel)
         cls = class_of(rel)
         fm = None
@@ -727,7 +756,7 @@ def check_routes(s):
                 s.refuse("said_event_differs", ROUTES, n)
         if s.records[path][1].get("same_as") is not None:
             s.refuse("same_as_routed", ROUTES, n)
-        if role == "decides" and cls == "documentation":
+        if role == "decides" and cls in DECIDING:
             decided.add(obj["decision"])
         if role == "decides" and stale(s, obj["basis"], [path]):
             s.refuse("basis_stale", ROUTES, n)
@@ -888,14 +917,14 @@ def check_cards(s):
 
 def check_silence(s):
     """R50: no term of a silent decision's search is in the title or a level-1 to level-3 heading of a
-    documentation copy."""
+    copy of a deciding class (documentation for palantir/)."""
     silent = [(n, d) for n, d in s.decisions if d["silent"] is not False and d.get("search")]
     if not silent:
         return
     names = []
     for rel in s.files:
         rec = s.records.get(rel)
-        if class_of(rel) != "documentation" or rec is None or rec[1].get("same_as"):
+        if class_of(rel) not in DECIDING or rec is None or rec[1].get("same_as"):
             continue
         names.append(rec[1].get("title") or "")
         names += [h for _, level, h in outline(read_text(s.root / rel))[1] if level <= 3]
@@ -970,6 +999,9 @@ def check_api(s):
 
 
 def check_outside(s):
+    if OUTSIDE is None:
+        return
+    word, outside_name = OUTSIDE
     for top in ("docs", "sources", "text"):
         d = s.root / top
         if not d.is_dir():
@@ -978,7 +1010,7 @@ def check_outside(s):
             if not p.is_file():
                 continue
             rel = p.relative_to(s.root).as_posix()
-            if "palantir" in rel.lower() or (top != "docs" and OUTSIDE_NAME.match(p.name)):
+            if word in rel.lower() or (top != "docs" and outside_name.match(p.name)):
                 s.refuse("outside_root", rel)
 
 
@@ -1137,7 +1169,11 @@ def marks(*texts):
 
 
 class Render:
-    """The rendering of every navigation file: path -> text."""
+    """The rendering of every navigation file: path -> text. A root's renderer may be a subclass that
+    runs other maps and its own START.md (Root.renderer)."""
+
+    cell_legend = CELL_LEGEND
+    aliases_legend = ALIASES_LEGEND
 
     def __init__(self, s):
         self.s = s
@@ -1284,7 +1320,8 @@ class Render:
 
     # -- the maps
 
-    def cells(self):
+    def cells(self, index=True):
+        """The map of each cell; with index, INDEX.md, one line a cell."""
         s = self.s
         rows = []
         for c in s.cells:
@@ -1322,7 +1359,7 @@ class Render:
             for k in known:
                 blocks.append((k["id"], wrap_line(f"## Conflict `{k['id']}`: {k['fact']}") + [""]
                                + self.conflict_lines(k, "") + [""]))
-            intro = wrap_line(c.get("definition", "")) + [""] + wrap_line(CELL_LEGEND)
+            intro = wrap_line(c.get("definition", "")) + [""] + wrap_line(self.cell_legend)
             rel = self.parts(f"{MAPS}cells/{cid}", f"{title} (`{cid}`)",
                              f"{CONCEPTS}, {DECISIONS}, {ROUTES} and {CONFLICTS}", intro, blocks)
             silent = sum(1 for d in ds if d["silent"] is not False)
@@ -1340,7 +1377,8 @@ class Render:
             known = f", {nk} known conflict{'' if nk == 1 else 's'}" if nk else ""
             out += wrap_line(f"- `{cid}` {title}: {nd} decision{'' if nd == 1 else 's'} ({ns} silent),"
                              f" {nr} route{'' if nr == 1 else 's'}{known}: {rel}")
-        self.emit(INDEX, out)
+        if index:
+            self.emit(INDEX, out)
         return rows
 
     def docs(self):
@@ -1554,7 +1592,7 @@ class Render:
             groups.setdefault((a["new"], a["old"]), []).append(a)
         blocks = [(new, wrap_line(f"- {new}, formerly {old}: " + ", ".join(ref(a) for a in rows)))
                   for (new, old), rows in groups.items()]
-        self.parts(f"{MAPS}aliases", "Also known as", ALIASES, wrap_line(ALIASES_LEGEND),
+        self.parts(f"{MAPS}aliases", "Also known as", ALIASES, wrap_line(self.aliases_legend),
                    blocks or [("none", ["No alias yet."])])
         names = {}
         for (new, old), rows in groups.items():
@@ -1562,7 +1600,8 @@ class Render:
             names[plain(new)] = (shown, olds + [old] if plain(old) not in map(plain, olds) else olds, n + len(rows))
         return sorted(names.values(), key=lambda x: (-x[2], by_bytes(x[0])))
 
-    def sources(self):
+    def sources(self, summary=True):
+        """The map of each product's pages and of each kind's publications; with summary, SOURCES.md."""
         s = self.s
 
         def product_of(page):
@@ -1606,7 +1645,7 @@ class Render:
                                wrap_line(f"- {r['date_published'] or 'undated'} · {r['title'] or '(no title)'} ·"
                                          f" {r['path'] or 'not copied'} · {r['url']}")))
             rel = self.parts(f"{MAPS}sources/{re.sub(r'[^A-Za-z0-9._-]', '-', kind)}",
-                             f"Other publications: {kind}", SOURCES_INDEX,
+                             f"{ROOT_CONFIG.sources_title}: {kind}", SOURCES_INDEX,
                              wrap_line(SOURCES_KIND_LEGEND), blocks)
             rows.append((kind, KIND_CLASS.get(kind, kind), sum(1 for r in ordered if r["path"] is not None),
                          len(ordered), rel))
@@ -1620,7 +1659,8 @@ class Render:
             out.append("No sources yet.")
         for group, label, copied, total, rel in rows:
             out += wrap_line(f"- `{group}` ({label}): {copied} of {total} copied: {rel}")
-        self.emit(SOURCES, out)
+        if summary:
+            self.emit(SOURCES, out)
         return rows
 
     def start(self, cells, products, months, events, talks, names):
@@ -1723,11 +1763,11 @@ class Render:
 
 
 def render(s):
-    return Render(s).run()
+    return (ROOT_CONFIG.renderer or Render)(s).run()
 
 
 def names_in(text):
-    """The paths under palantir/ that a text names."""
+    """The paths under the root that a text names."""
     return {m.group(0).rstrip(".") for m in NAME.finditer(text)}
 
 
@@ -1803,7 +1843,7 @@ def write_sums(root, texts, removed=()):
 # ---- the command -----------------------------------------------------------------------------
 
 def report(s):
-    print("\n".join(s.errors + [f"palantir: {len(s.files)} files, {len(s.routes)} routes,"
+    print("\n".join(s.errors + [f"{ROOT_NAME}: {len(s.files)} files, {len(s.routes)} routes,"
                                 f" {len(s.errors)} errors"]))
     return 1 if s.errors else 0
 
@@ -1821,16 +1861,16 @@ def main(argv, root=ROOT):
     if len(argv) == 2 and argv[0] == "--former":
         present = former(root, argv[1])
         if present is None:
-            print(f"palantir: no file had {argv[1]}", file=sys.stderr)
+            print(f"{ROOT_NAME}: no file had {argv[1]}", file=sys.stderr)
             return 1
         print(present)
         return 0
     if argv not in ([], ["--render"]):
-        print(__doc__.strip(), file=sys.stderr)
+        print((ROOT_CONFIG.usage or __doc__).strip(), file=sys.stderr)
         return 2
     s = check(root, rendering=argv == ["--render"])
     if s is None:
-        print("palantir: no root")
+        print(f"{ROOT_NAME}: no root")
         return 0
     if argv == ["--render"]:
         if s.errors:

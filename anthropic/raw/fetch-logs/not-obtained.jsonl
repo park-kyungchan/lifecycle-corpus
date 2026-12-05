@@ -1,0 +1,45 @@
+{"url":"https://www.anthropic.com/","status":"not collected","reason":"out of scope: not an article page (ld+json types ['Organization'])"}
+{"url":"https://www.anthropic.com/about-anthropic-interviewer","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/ai-for-science-program-rules","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/beneficial-deployments","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/candidate-ai-guidance","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/constitution","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/coordinated-vulnerability-disclosure","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/economic-futures","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/economic-futures/program","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/economic-futures/symposium-proposals","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/economic-index","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/glasswing","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/guest-investigator-program","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/institute","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/national-security-and-public-sector-advisory-council","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/announcements","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/features","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/models","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/partnerships","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/policy","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/product","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/safeguards","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/news/security","status":"not collected","reason":"out of scope: listing page, no article (ld+json types [])"}
+{"url":"https://www.anthropic.com/path-to-hope","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/policy","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/policy-on-the-ai-exponential","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/project/glasswing","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/responsible-disclosure-policy","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/responsible-scaling-policy","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/responsible-scaling-policy/roadmap","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/responsible-scaling-policy/updates","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/science","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/startup-program-official-terms","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/system-cards","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/threat-intelligence","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/threat-intelligence-report-september-2026","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/transparency","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url":"https://www.anthropic.com/vc-partner-program-official-terms","status":"not collected","reason":"out of scope: not an article page (ld+json types [])"}
+{"url_pattern":"https://claude.com/{ko,ja,de,fr,es,it}/...","count":1811,"reason":"out of scope: localized duplicates of English pages (English canonical collected)","status":"not fetched (scope)"}
+{"url_pattern":"https://claude.com/resources/webinars/*, /resources/webinar-series/*, /resources/videos","count":132,"reason":"out of scope: video/webinar event pages (no article text; user excluded video)","status":"not fetched (scope)"}
+{"url_pattern":"https://claude.com/changelog/*","count":276,"reason":"out of scope: product release notes (product documentation family), not blog/news/resources","status":"not fetched (scope)"}
+{"url_pattern":"https://claude.com/code-with-claude/session/*","count":139,"reason":"out of scope: conference session/video pages","status":"not fetched (scope)"}
+{"url_pattern":"https://claude.com/resources/collections/*, category listings (/resources/insights, /perspectives, ...)","count":14,"reason":"listing pages only; their items are collected individually","status":"not fetched (scope)"}
+{"url_pattern":"https://www.anthropic.com/research/team/*","count":5,"reason":"out of scope: team listing pages","status":"not fetched (scope)"}
+{"url_pattern":"https://www.anthropic.com/{legal,careers,events,claude,claude-corps,company}/*","count":50,"reason":"out of scope: legal terms, jobs, events, product and company pages","status":"not fetched (scope)"}

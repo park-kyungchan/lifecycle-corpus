@@ -1,0 +1,91 @@
+Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/sources.jsonl; do not edit it by hand.
+
+# Publications: customer-story (part 2 of 2)
+
+Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
+
+Part 2 of 2, listed in anthropic/maps/sources/customer-story.md; previous anthropic/maps/sources/customer-story-01.md.
+
+- undated · Inside Rakuten’s plan to turn every employee into a builder with Claude Managed Agents · anthropic/writing/resources/customer-stories/rakuten-qa.md · https://claude.com/customers/rakuten-qa
+- undated · How Ramp’s engineering operates at hyperspeed with Claude Code · anthropic/writing/resources/customer-stories/ramp.md · https://claude.com/customers/ramp
+- undated · Office Hours: Building for the model that doesn’t exist yet · anthropic/writing/resources/customer-stories/ramp-boris-office-hours.md · https://claude.com/customers/ramp-boris-office-hours
+- undated · Replit democratizes software development with Claude on Google Cloud · anthropic/writing/resources/customer-stories/replit.md · https://claude.com/customers/replit
+- undated · Reversia translates e-commerce stores across 110+ languages with Claude · anthropic/writing/resources/customer-stories/reversia.md · https://claude.com/customers/reversia
+- undated · RileyBot creates safe AI learning experiences for students with Claude · anthropic/writing/resources/customer-stories/rileybot.md · https://claude.com/customers/rileybot
+- undated · Rising Academies’ chatbot tutors reach 150,000+ students across Sub-Saharan Africa with Claude · anthropic/writing/resources/customer-stories/rising-academies.md · https://claude.com/customers/rising-academies
+- undated · Rocket generates agency-grade websites from a single prompt with Claude · anthropic/writing/resources/customer-stories/rocket.md · https://claude.com/customers/rocket
+- undated · How Rocket Money built its personal finance agent with Claude · anthropic/writing/resources/customer-stories/rocket-money.md · https://claude.com/customers/rocket-money
+- undated · Rocket Money on building agents that fix their own code · anthropic/writing/resources/customer-stories/rocket-money-qa.md · https://claude.com/customers/rocket-money-qa
+- undated · How Rogo evaluates frontier models for institutional finance · anthropic/writing/resources/customer-stories/rogo.md · https://claude.com/customers/rogo
+- undated · Re-engineering how a global enterprise builds itself · anthropic/writing/resources/customer-stories/salesforce.md · https://claude.com/customers/salesforce
+- undated · How Satispay’s engineers write 75% of their code with Claude · anthropic/writing/resources/customer-stories/satispay.md · https://claude.com/customers/satispay
+- undated · Scribd, Inc. boosts content discovery and engagement with Claude · anthropic/writing/resources/customer-stories/scribd.md · https://claude.com/customers/scribd
+- undated · Section helps companies navigate AI transformation with Claude · anthropic/writing/resources/customer-stories/section.md · https://claude.com/customers/section
+- undated · How Semgrep delivers AI-powered code security with Claude in Amazon Bedrock · anthropic/writing/resources/customer-stories/semgrep.md · https://claude.com/customers/semgrep
+- undated · How Sentry built end-to-end bug fixing with Claude Managed Agents · anthropic/writing/resources/customer-stories/sentry.md · https://claude.com/customers/sentry
+- undated · Sett scales gaming ad production with Claude · anthropic/writing/resources/customer-stories/sett.md · https://claude.com/customers/sett
+- undated · How Shopify uses Anthropic’s Claude on Google Cloud to supercharge Sidekick · anthropic/writing/resources/customer-stories/shopify.md · https://claude.com/customers/shopify
+- undated · How Shortcut uses Opus 4.6 to tackle complex spreadsheet work for enterprises · anthropic/writing/resources/customer-stories/shortcut.md · https://claude.com/customers/shortcut
+- undated · Skillfully transforms hiring through AI-powered skill simulations with Claude · anthropic/writing/resources/customer-stories/skillfully.md · https://claude.com/customers/skillfully
+- undated · SK Telecom enhances customer support for millions of Koreans with Claude in Amazon Bedrock · anthropic/writing/resources/customer-stories/skt.md · https://claude.com/customers/skt
+- undated · How Slack, a Salesforce company, unlocks organizational knowledge with Claude · anthropic/writing/resources/customer-stories/slack.md · https://claude.com/customers/slack
+- undated · Smartsheet builds conversational AI into work management with Claude · anthropic/writing/resources/customer-stories/smartsheet.md · https://claude.com/customers/smartsheet
+- undated · Snowflake powers enterprise data intelligence with Claude · anthropic/writing/resources/customer-stories/snowflake.md · https://claude.com/customers/snowflake
+- undated · Solve Intelligence delivers quality and efficiency gains in patent work with Claude · anthropic/writing/resources/customer-stories/solve-intelligence.md · https://claude.com/customers/solve-intelligence
+- undated · Solvely.ai transforms global learning with Claude · anthropic/writing/resources/customer-stories/solvely.md · https://claude.com/customers/solvely
+- undated · Sourcegraph enhances the intelligence and speed of their AI-powered coding assistant with Claude · anthropic/writing/resources/customer-stories/sourcegraph.md · https://claude.com/customers/sourcegraph
+- undated · Sourcegraph streamlines product and community insights with Claude · anthropic/writing/resources/customer-stories/sourcegraph-claude-for-work.md · https://claude.com/customers/sourcegraph-claude-for-work
+- undated · Spellbook runs 530,000 contract reviews a month with Claude · anthropic/writing/resources/customer-stories/spellbook.md · https://claude.com/customers/spellbook
+- undated · Spotify cuts migration time by 90% with Claude Agent SDK · anthropic/writing/resources/customer-stories/spotify.md · https://claude.com/customers/spotify
+- undated · Office Hours: Asynchronous coding and the end of the IDE with Spotify · anthropic/writing/resources/customer-stories/spotify-boris-office-hours.md · https://claude.com/customers/spotify-boris-office-hours
+- undated · Spring.new empowers business application development with Claude on Google Cloud's Vertex AI · anthropic/writing/resources/customer-stories/spring-new.md · https://claude.com/customers/spring-new
+- undated · Stairwell protects companies from sophisticated cybersecurity threats with Claude · anthropic/writing/resources/customer-stories/stairwell.md · https://claude.com/customers/stairwell
+- undated · Steno helps attorneys find the critical insights in legal transcripts with Claude · anthropic/writing/resources/customer-stories/steno.md · https://claude.com/customers/steno
+- undated · Stripe deploys Claude Code to 1,370 engineers with zero-configuration enterprise rollout · anthropic/writing/resources/customer-stories/stripe.md · https://claude.com/customers/stripe
+- undated · StubHub transforms live event ticketing with Claude · anthropic/writing/resources/customer-stories/stubhub.md · https://claude.com/customers/stubhub
+- undated · StudyFetch powers AI-driven personalized learning for millions of students with Claude · anthropic/writing/resources/customer-stories/studyfetch.md · https://claude.com/customers/studyfetch
+- undated · Super Teacher offers elementary schools a personalized AI Tutor with Claude · anthropic/writing/resources/customer-stories/super-teacher.md · https://claude.com/customers/super-teacher
+- undated · Supermetrics lets marketers manage ad campaigns from a conversation with Claude · anthropic/writing/resources/customer-stories/supermetrics.md · https://claude.com/customers/supermetrics
+- undated · How Syracuse University deployed Claude to every student, faculty member, and staff · anthropic/writing/resources/customer-stories/syracuse.md · https://claude.com/customers/syracuse
+- undated · Why Syracuse University gave Claude to 30,000 students, faculty, and staff · anthropic/writing/resources/customer-stories/syracuse-university.md · https://claude.com/customers/syracuse-university
+- undated · Tabnine solves developers’ pain points and enhances productivity with Claude · anthropic/writing/resources/customer-stories/tabnine.md · https://claude.com/customers/tabnine
+- undated · Tahoe Lead Removal Project cleans up Lake Tahoe with Claude · anthropic/writing/resources/customer-stories/tahoe-lead-removal-project.md · https://claude.com/customers/tahoe-lead-removal-project
+- undated · How Tasklet built 24/7 business automation with Claude · anthropic/writing/resources/customer-stories/tasklet.md · https://claude.com/customers/tasklet
+- undated · TELUS boosts workplace innovation with Claude · anthropic/writing/resources/customer-stories/telus.md · https://claude.com/customers/telus
+- undated · Thomson Reuters enhances tax guidance with Claude in Amazon Bedrock · anthropic/writing/resources/customer-stories/thomson-reuters.md · https://claude.com/customers/thomson-reuters
+- undated · Thomson Reuters CTO on piloting Cowork with Claude Enterprise · anthropic/writing/resources/customer-stories/thomson-reuters-qa.md · https://claude.com/customers/thomson-reuters-qa
+- undated · Tidio automates customer support at scale with Claude · anthropic/writing/resources/customer-stories/tidio.md · https://claude.com/customers/tidio
+- undated · Tines transforms workflow automation with Claude in Amazon Bedrock · anthropic/writing/resources/customer-stories/tines.md · https://claude.com/customers/tines
+- undated · tl;dv boosts revenue 500% from AI-powered meeting intelligence with Claude · anthropic/writing/resources/customer-stories/tldv.md · https://claude.com/customers/tldv
+- undated · Tome uncovers strategic insights for sales teams with Claude · anthropic/writing/resources/customer-stories/tome.md · https://claude.com/customers/tome
+- undated · Deepening risk expertise through AI · anthropic/writing/resources/customer-stories/travelers.md · https://claude.com/customers/travelers
+- undated · Trellix deploys autonomous security agents with Claude in Amazon Bedrock · anthropic/writing/resources/customer-stories/trellix.md · https://claude.com/customers/trellix
+- undated · A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude · anthropic/writing/resources/customer-stories/tribe-ai.md · https://claude.com/customers/tribe-ai
+- undated · Triple Whale drives business growth with Claude · anthropic/writing/resources/customer-stories/triple-whale.md · https://claude.com/customers/triple-whale
+- undated · TRY accelerates creative excellence with Claude · anthropic/writing/resources/customer-stories/try.md · https://claude.com/customers/try
+- undated · A Twilio PM on building a self-learning development platform with Claude Code · anthropic/writing/resources/customer-stories/twilio-qa.md · https://claude.com/customers/twilio-qa
+- undated · Strengthening the foundations of global infrastructure · anthropic/writing/resources/customer-stories/ust-case-study.md · https://claude.com/customers/ust-case-study
+- undated · Vambe powers conversational commerce across Latin America with Claude · anthropic/writing/resources/customer-stories/vambe.md · https://claude.com/customers/vambe
+- undated · Vanta streamlines compliance remediation with Claude · anthropic/writing/resources/customer-stories/vanta.md · https://claude.com/customers/vanta
+- undated · Vapi turns natural language into production voice agents with Claude · anthropic/writing/resources/customer-stories/vapi.md · https://claude.com/customers/vapi
+- undated · Vega’s cyber defense platform returns 67% of analysts’ time with Claude · anthropic/writing/resources/customer-stories/vega.md · https://claude.com/customers/vega
+- undated · How Vercel built an ecosystem on the open skills standard · anthropic/writing/resources/customer-stories/vercel-qa.md · https://claude.com/customers/vercel-qa
+- undated · Vibecode accelerates mobile app development with Claude · anthropic/writing/resources/customer-stories/vibecode.md · https://claude.com/customers/vibecode
+- undated · Warp rebuilds the terminal for AI coding with Claude · anthropic/writing/resources/customer-stories/warp.md · https://claude.com/customers/warp
+- undated · Wedia Group advances digital asset management with Claude · anthropic/writing/resources/customer-stories/wedia-group.md · https://claude.com/customers/wedia-group
+- undated · Windsurf enables collaborative software development agents with Claude · anthropic/writing/resources/customer-stories/windsurf.md · https://claude.com/customers/windsurf
+- undated · Wiz migrates a 50,000-line codebase with Claude Code, achieving 2x performance gains · anthropic/writing/resources/customer-stories/wiz.md · https://claude.com/customers/wiz
+- undated · Wondr Health scales trusted health coaching with Claude · anthropic/writing/resources/customer-stories/wondr-health.md · https://claude.com/customers/wondr-health
+- undated · Wordsmith uses Claude to transform legal operations from 4-day bottlenecks to 4-minute workflows · anthropic/writing/resources/customer-stories/wordsmith.md · https://claude.com/customers/wordsmith
+- undated · Workato connects enterprise AI agents to business systems with Claude · anthropic/writing/resources/customer-stories/workato.md · https://claude.com/customers/workato
+- undated · WRTN pioneers AI entertainment and storytelling across Asia with Claude · anthropic/writing/resources/customer-stories/wrtn.md · https://claude.com/customers/wrtn
+- undated · How YMCA South Australia is building an AI-powered nonprofit with Claude · anthropic/writing/resources/customer-stories/ymca-south-australia.md · https://claude.com/customers/ymca-south-australia
+- undated · Yoodli turns high-stakes sales conversations into repeatable practice with Claude · anthropic/writing/resources/customer-stories/yoodli.md · https://claude.com/customers/yoodli
+- undated · You.com enhances search and productivity with Claude · anthropic/writing/resources/customer-stories/you-dot-com.md · https://claude.com/customers/you-dot-com
+- undated · Zapia powers local commerce for millions across Latin America with Claude and Google Cloud · anthropic/writing/resources/customer-stories/zapia.md · https://claude.com/customers/zapia
+- undated · Zapier builds an AI-first remote culture with Claude Enterprise · anthropic/writing/resources/customer-stories/zapier.md · https://claude.com/customers/zapier
+- undated · How Zapier’s marketing and engineering teams use Claude Cowork to delegate real work · anthropic/writing/resources/customer-stories/zapier-cowork-qa.md · https://claude.com/customers/zapier-cowork-qa
+- undated · Zencoder unlocks double-digit productivity gains with Claude Code SDK · anthropic/writing/resources/customer-stories/zencoder.md · https://claude.com/customers/zencoder
+- undated · Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks · anthropic/writing/resources/customer-stories/zendesk.md · https://claude.com/customers/zendesk
+- undated · How Zingage automates care coordination for 400+ home care agencies with Claude · anthropic/writing/resources/customer-stories/zingage.md · https://claude.com/customers/zingage
+- undated · Zoom AI Companion boosts user engagement and satisfaction with Claude · anthropic/writing/resources/customer-stories/zoom.md · https://claude.com/customers/zoom

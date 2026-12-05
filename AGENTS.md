@@ -15,8 +15,9 @@ Run `./check` until it prints `check: ok` as its last line. It runs, in order, a
 1. `python3 -I -B check-routes.py`: every `path:a-b` of `ROUTES.md` names an existing file and lines inside it.
 2. `sha256sum -c --quiet SHA256SUMS`: every file's bytes equal its line.
 3. `python3 -I -B ci/check_palantir.py`: the root `palantir/` against `specs/palantir.md`; it prints `palantir: no root` while `palantir/index/manifest.jsonl` does not exist.
-4. `python3 -I -B ci/check_official.py`: the root `official/` against `specs/official.md` (each row of `official/README.md` names a file with its bytes and sha256, no file outside the table); it prints `official: no root` while `official/README.md` does not exist.
-5. every `ci/test_*.py` with `python3 -I -B -m unittest`.
+4. `python3 -I -B ci/check_anthropic.py`: the root `anthropic/` against `specs/anthropic.md`, with the engine of `ci/check_palantir.py`; it prints `anthropic: no root` while `anthropic/index/manifest.jsonl` does not exist.
+5. `python3 -I -B ci/check_official.py`: the root `official/` against `specs/official.md` (each row of `official/README.md` names a file with its bytes and sha256, no file outside the table); it prints `official: no root` while `official/README.md` does not exist.
+6. every `ci/test_*.py` with `python3 -I -B -m unittest`.
 
 GitHub runs the same command as the required status `rust` (`.github/workflows/check.yml`). The Git `pre-commit` hook runs steps 1 and 2.
 
@@ -27,6 +28,7 @@ GitHub runs the same command as the required status `rust` (`.github/workflows/c
 - `SHA256SUMS`: `sha256sum` of every file but itself, sorted by path (`LC_ALL=C`); a file added or changed is followed by a new list.
 - The specification `specs/corpus.md`: its numbered requirements say what the check and a reviewer hold. Change it with the rule it states.
 - The specification `specs/palantir.md`: the tree, the records and the rendered indexes of the root `palantir/`. `palantir/INDEX.md` and `palantir/TRENDS.md` are rendered by `python3 -I -B ci/check_palantir.py --render`, never edited by hand; `--former <path>` gives the present path of a file that moved.
+- The specification `specs/anthropic.md`: the root `anthropic/` (Anthropic's writing), the same contract generalized (`designs/anthropic.md`). `anthropic/START.md` and `anthropic/maps/` are rendered by `python3 -I -B ci/check_anthropic.py --render`, never edited by hand; `--former <path>` gives the present copy of a file once under `docs/anthropic/`.
 - The specification `specs/official.md`: the root `official/`, the publishers' routing documents byte for byte. A file there changes only by `python3 -I -B tools/refresh_official.py`, which rewrites the file, its row and its line of `SHA256SUMS`; nothing analysed or summarised is added there.
 
 The files whose names begin with `00-` under `docs/` are syntheses written on this host, not copies; they may be revised, and are cited by the primary lines they cite, never as the publisher's words.

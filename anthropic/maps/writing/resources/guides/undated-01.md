@@ -1,0 +1,207 @@
+Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/manifest.jsonl, anthropic/index/sources.jsonl and the copies under anthropic/writing/resources/guides/; do not edit it by hand.
+
+# Writing map: resource guide, undated (part 1 of 2)
+
+One block a copy, newest first: path, title, published date (`undated` when the page shows none), copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy
+  it names.
+
+Part 1 of 2, listed in anthropic/maps/writing/resources/guides/undated.md; next anthropic/maps/writing/resources/guides/undated-02.md.
+
+- anthropic/writing/resources/guides/2026-agentic-coding-trends-report--capability-trends-what-agents-can-do.md · Capability trends: What agents can do · undated · copied 2026-12-05 · 103 lines
+  - 16 Trend 2: Single agents evolve into coordinated teams · 41 › Prediction · 49 Trend 3: Long-running agents build complete systems · 53 › Predictions · 64 Trend 4: Human oversight scales through intelligent collaboration · 68 › Predictions · 74 › The collaboration paradox · 86 Trend 5: Agentic coding expands to new surfaces and users · 90 › Predictions · 95 › Everyone becomes more full-stack
+- anthropic/writing/resources/guides/2026-agentic-coding-trends-report--foreword-from-assistance-to-collaboration.md · Foreword: From assistance to collaboration · undated · copied 2026-12-05 · 30 lines
+- anthropic/writing/resources/guides/2026-agentic-coding-trends-report--foundation-trends-the-tectonic-shift.md · Foundation trends: The tectonic shift · undated · copied 2026-12-05 · 70 lines
+  - 16 Trend 1: The software development lifecycle changes dramatically · 46 › Predictions · 52 › The collaborative reality · 58 › Role transformation: From implementer to orchestrator · 62 › Onboarding revolution
+- anthropic/writing/resources/guides/2026-agentic-coding-trends-report--impact-trends-what-agents-may-change-in-2026.md · Impact trends: What agents may change in 2026 · undated · copied 2026-12-05 · 64 lines
+  - 16 Trend 6: Productivity gains reshape software development economics · 20 › Predictions · 26 › Productivity through output volume, not just speed · 36 Trend 7: Non-technical use cases expand across organizations · 40 › Predictions · 54 Trend 8: Agentic coding improves security defenses—but also offensive uses · 58 › Predictions
+- anthropic/writing/resources/guides/2026-agentic-coding-trends-report--priorities-for-the-year-ahead.md · Priorities for the year ahead · undated · copied 2026-12-05 · 37 lines
+  - 29 Enjoyed the report?
+- anthropic/writing/resources/guides/2026-agentic-coding-trends-report.md · 2026 Agentic Coding Trends Report · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/building-effective-ai-agents--common-architecture-patterns.md · Common architecture patterns · undated · copied 2026-12-05 · 469 lines
+  - 22 Agent design best practices · 67 Single-agent systems · 83 › Example: Single-agent research agent · 132 Multi-agent systems · 148 › Architecture patterns · 160 › Hierarchical/supervisory systems · 180 › Example: Multi-agent hierarchical workflow - Marketing campaign development · 200 › Collaborative systems
+  - 216 › Example: Multi-agent collaborative workflow - Competitive Intelligence Gathering · 234 Agentic workflows · 238 › Sequential workflows · 256 › Example: Multi-agent sequential workflow - automated data science insights · 272 › Parallel workflows · 288 › Example: Multi-agent parallel workflow - financial risk assessment · 307 › Evaluator-optimizer
+  - 317 › Example: Multi-agent evaluator workflow - API documentation creator · 333 Emerging patterns · 337 › Agent pattern: Dynamic agent generation · 343 › Architecture pattern: Network/peer-to-peer systems · 347 Decision framework: Which pattern for which use case · 351 › The three critical questions · 409 › Pattern selection guide · 441 › Real-world evolution: An e-commerce platform's journey
+  - 451 › Hybrid architecture strategies · 455 › Common hybrid patterns
+- anthropic/writing/resources/guides/building-effective-ai-agents--common-use-cases-and-applications-for-ai-agents.md · Common use cases and applications for AI agents · undated · copied 2026-12-05 · 44 lines
+  - 18 Coding · 22 Data analysis · 26 Customer support and operations · 32 Legal · 38 Marketing · 42 Vertical spotlight: Financial services
+- anthropic/writing/resources/guides/building-effective-ai-agents--executive-summary.md · Executive summary · undated · copied 2026-12-05 · 51 lines
+  - 16 Generative AI answers questions. AI agents solve problems · 28 The business case for AI agents · 38 What organizations are achieving
+- anthropic/writing/resources/guides/building-effective-ai-agents--looking-forward-the-future-of-building-ai-agents.md · Looking forward: the future of building AI agents · undated · copied 2026-12-05 · 43 lines
+  - 24 Next steps · 35 Enjoyed the guide?
+- anthropic/writing/resources/guides/building-effective-ai-agents.md · Building Effective AI Agents: Architecture Patterns and Implementation Frameworks · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/claude-cowork-product-guide--best-practices-and-tips.md · Best practices and tips · undated · copied 2026-12-05 · 50 lines
+  - 20 › Research and synthesis · 25 › Inbox and messaging · 30 › Document creation · 35 › Calendar and meeting prep
+- anthropic/writing/resources/guides/claude-cowork-product-guide--extending-claude-cowork-with-plugins.md · Extending Claude Cowork with plugins · undated · copied 2026-12-05 · 50 lines
+  - 20 What's inside a plugin · 28 When to reach for a plugin · 38 Installing a plugin · 42 Building your own plugins · 46 A quick example
+- anthropic/writing/resources/guides/claude-cowork-product-guide--getting-started.md · Getting started · undated · copied 2026-12-05 · 64 lines
+  - 18 System requirements · 24 How to install · 30 Setting up your first task · 38 What to expect during a task · 44 Global and folder instructions · 56 What to try in your first ten minutes
+- anthropic/writing/resources/guides/claude-cowork-product-guide--popular-use-cases.md · Popular use cases · undated · copied 2026-12-05 · 112 lines
+  - 18 Turning a messy folder of research into a synthesized brief · 22 › What to ask Claude Cowork · 26 › What you'll get back · 30 › Tips · 34 Preparing for a meeting using scattered context · 38 › What to ask Claude Cowork · 42 › What you'll get back · 46 › Tips · 50 Drafting a recurring report from source files · 54 › What to ask Claude Cowork · 58 › What you'll get back · 62 › Tips
+  - 66 Inbox triage with context · 70 › What to ask Claude Cowork · 74 › What you'll get back · 78 › Tips · 82 Building a project plan from a kickoff doc · 86 › What to ask Claude Cowork · 90 › What you'll get back · 94 › Tips · 98 Comparing options across documents · 102 › What to ask Claude Cowork · 106 › What you'll get back · 110 › Tips
+- anthropic/writing/resources/guides/claude-cowork-product-guide--product-overview.md · Product overview · undated · copied 2026-12-05 · 35 lines
+  - 18 Key capabilities · 27 Claude product matrix: when to use what
+- anthropic/writing/resources/guides/claude-cowork-product-guide--upleveling-your-work-with-claude-cowork.md · Upleveling your work with Claude Cowork · undated · copied 2026-12-05 · 39 lines
+  - 24 Additional resources · 31 Enjoyed the guide?
+- anthropic/writing/resources/guides/claude-cowork-product-guide--what-is-claude-cowork.md · What is Claude Cowork? · undated · copied 2026-12-05 · 27 lines
+- anthropic/writing/resources/guides/claude-cowork-product-guide.md · Claude Cowork product guide · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/claude-for-the-financial-industry--claude-adoption-roadmap.md · Claude adoption roadmap · undated · copied 2026-12-05 · 96 lines
+  - 18 Phase 1: Lay the foundation · 30 Phase 2: Pilot · 40 Phase 3: Scale · 58 Industry use cases · 64 › Investment banking and private equity · 73 › Retail and commercial banking · 81 › Wealth and asset management · 90 › Insurance
+- anthropic/writing/resources/guides/claude-for-the-financial-industry--foreword.md · Foreword · undated · copied 2026-12-05 · 24 lines
+- anthropic/writing/resources/guides/claude-for-the-financial-industry--getting-started.md · Getting started · undated · copied 2026-12-05 · 37 lines
+  - 20 Resources · 29 Enjoyed the guide?
+- anthropic/writing/resources/guides/claude-for-the-financial-industry--product-overview.md · Product overview · undated · copied 2026-12-05 · 132 lines
+  - 16 › Pillar 01: Chat · 26 › Pillar 02: Cowork · 36 › Pillar 03: Code · 48 › Claude Chat · 52 › Claude Cowork · 56 › Claude Code · 60 › Claude for Microsoft 365 · 64 › Claude Platform · 68 › Claude Managed Agents · 72 Claude product matrix: when to use what · 85 Customizing Claude: connectors, skills, and plugins · 89 › MCP Connectors · 93 › Skills
+  - 110 Pre-built finance agent reference architectures
+- anthropic/writing/resources/guides/claude-for-the-financial-industry--real-world-examples.md · Building an AI-first financial enterprise: real-world examples · undated · copied 2026-12-05 · 40 lines
+- anthropic/writing/resources/guides/claude-for-the-financial-industry.md · Claude for the financial industry · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/claude-for-the-legal-industry--claude-for-legal-adoption-roadmap.md · Claude for legal adoption roadmap · undated · copied 2026-12-05 · 134 lines
+  - 18 Phase 1: Lay the foundation · 30 Phase 2: Pilot · 40 Phase 3: Scale · 58 Practice and segment use cases · 62 › In-house legal departments · 74 › Transactional review · 84 › Litigation and disputes · 94 › Compliance and regulatory · 104 Frequently asked questions for CIOs and IT leaders
+- anthropic/writing/resources/guides/claude-for-the-legal-industry--foreword.md · Foreword · undated · copied 2026-12-05 · 26 lines
+- anthropic/writing/resources/guides/claude-for-the-legal-industry--getting-started.md · Getting started · undated · copied 2026-12-05 · 35 lines
+  - 20 Resources · 27 Enjoyed the guide?
+- anthropic/writing/resources/guides/claude-for-the-legal-industry--how-anthropics-legal-team-uses-claude.md · How Anthropic's Legal team uses Claude · undated · copied 2026-12-05 · 40 lines
+  - 18 Marketing review · 24 Outside business activity review · 30 Privacy impact assessments · 36 Contract redlining
+- anthropic/writing/resources/guides/claude-for-the-legal-industry--product-overview.md · Product overview · undated · copied 2026-12-05 · 108 lines
+  - 18 › Claude Chat · 22 › Claude Cowork · 30 › Claude for Microsoft 365 · 34 › Claude Platform · 38 › Claude Managed Agents · 42 Claude product matrix: when to use what · 54 Customizing Claude: connectors, skills, and plugins · 58 › MCP Connectors · 62 › Skills · 81 › Subagents · 87 › Plugins
+- anthropic/writing/resources/guides/claude-for-the-legal-industry.md · Claude for the legal industry · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/claude-science-product-guide--building-an-ai-first-life-sciences-organization.md · Building an AI-first life sciences organization: real-world examples · undated · copied 2026-12-05 · 38 lines
+- anthropic/writing/resources/guides/claude-science-product-guide--claude-science-adoption-roadmap.md · Claude Science adoption roadmap · undated · copied 2026-12-05 · 60 lines
+  - 18 Phase 1: Lay the foundation · 32 Phase 2: Pilot · 44 Phase 3: Scale
+- anthropic/writing/resources/guides/claude-science-product-guide--claude-science-product-overview.md · Claude Science product overview · undated · copied 2026-12-05 · 149 lines
+  - 20 How it works · 26 Domain expertise, ready on day one · 36 › Genes, variants, and annotation · 47 › Expression and single-cell · 57 › Oncology · 66 › Pharmacology and safety · 75 › Metabolomics · 84 › Neuroscience · 93 › Multi-database toolkits · 109 Analysis that holds up under review · 113 › Persistent kernels · 117 › Full provenance on every artifact · 121 › A background reviewer
+  - 125 › Plans before actions, permissions you can see · 129 › Built-in biosecurity safeguards · 133 Working with results · 139 MCP connectors and extensions · 147 › When to use a skill vs. a connector
+- anthropic/writing/resources/guides/claude-science-product-guide--foreword.md · Foreword · undated · copied 2026-12-05 · 24 lines
+- anthropic/writing/resources/guides/claude-science-product-guide--frequently-asked-questions-for-cios-and-it-leaders.md · Frequently asked questions for CIOs and IT leaders · undated · copied 2026-12-05 · 91 lines
+  - 18 › Where does Claude Science run, and where does our data go? · 22 › What does Claude Science install on user endpoints? · 26 › How is code execution and file access controlled? · 30 › How does Claude Science reach our HPC cluster or GPU hosts? · 34 › Can Claude Science be used with NIH controlled-access or patient-level data? · 38 › Is Claude Science HIPAA-ready?
+  - 42 › How is Claude Science priced, and how heavy is usage? · 46 › What biosecurity controls are in place? · 50 › What retention controls are available? · 54 › What identity and access controls do you support? · 58 › How does Claude Science integrate with our ELN or internal services? · 62 › Can Claude Science be used in GxP-regulated workflows?
+  - 66 › Where are Claude.ai and Claude Cowork hosted? · 70 › Who are the subprocessors? · 76 Resources · 83 Enjoyed the guide?
+- anthropic/writing/resources/guides/claude-science-product-guide--function-and-workflow-use-cases.md · Function and workflow use cases · undated · copied 2026-12-05 · 56 lines
+  - 18 Discover and plan · 28 Analyze · 40 Polish and publish · 49 Adjacent document and regulatory work *(Cowork, Microsoft 365)*
+- anthropic/writing/resources/guides/claude-science-product-guide--when-to-use-which-claude-surface.md · When to use which Claude surface · undated · copied 2026-12-05 · 42 lines
+  - 30 Claude product matrix: when to use what
+- anthropic/writing/resources/guides/claude-science-product-guide.md · Claude Science product guide · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--adoption-at-scale.md · Driving Claude Cowork adoption at scale · undated · copied 2026-12-05 · 62 lines
+  - 28 Month 1: Evaluate · 36 Months 2-3: Pilot · 44 Months 4-6: Scale · 52 › Zapier: Skills that travel between projects
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--foreword.md · Foreword: The evolution of AI at work · undated · copied 2026-12-05 · 32 lines
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--getting-started.md · Getting started with Claude Cowork · undated · copied 2026-12-05 · 70 lines
+  - 20 Choosing your first use case · 31 › Structure your evaluation · 45 › Starting points by function · 60 › Jamf: A custom app in 45 minutes, without the engineers
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--how-anthropic-teams-use-cowork.md · How teams at Anthropic use Claude Cowork · undated · copied 2026-12-05 · 96 lines
+  - 18 Finance and strategy · 20 › The problem · 24 › The approach · 30 › The impact · 36 Legal · 38 › The problem · 42 › The approach · 50 › The impact · 60 Sales · 62 › The problem · 66 › The approach · 72 › The impact · 80 Product management · 82 › The problem · 86 › The approach · 92 › The impact
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--introducing-claude-cowork.md · Introducing Claude Cowork · undated · copied 2026-12-05 · 82 lines
+  - 32 Chat, Cowork, or Code: choosing the right Claude surface · 52 Why Claude Cowork · 56 › Speed · 60 › Quality · 64 › Scale · 68 › Capacity for work you weren't doing · 72 Customizing Claude Cowork with plugins
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--leveling-up.md · Leveling up with Claude Cowork · undated · copied 2026-12-05 · 50 lines
+  - 22 Additional resources · 42 Enjoyed the guide?
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization--maturity-model.md · A maturity model: Claude Cowork in five levels · undated · copied 2026-12-05 · 42 lines
+  - 36 › Thomson Reuters: Moving judgment up the stack
+- anthropic/writing/resources/guides/deploying-claude-across-your-organization.md · Deploying Claude across your organization: How Anthropic uses Cowork · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--agentic-use-cases.md · Agentic use cases for financial services · undated · copied 2026-12-05 · 54 lines
+  - 18 Fraud detection and prevention · 26 Customer service automation · 36 Portfolio optimization and advisory · 46 Code modernization and legacy system migration
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--agents-in-the-real-world.md · Financial services agents in the real world · undated · copied 2026-12-05 · 42 lines
+  - 16 Transforming the world's largest sovereign wealth fund with AI · 18 › Challenge and solution overview · 24 › Implementation journey · 30 › Results and ROI
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--architecture-patterns.md · Architecture patterns and agentic system design · undated · copied 2026-12-05 · 32 lines
+  - 18 Single-agent deployment model · 24 Scale up: multi-agent orchestration
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--better-together.md · Better together: How Anthropic and AWS power autonomous AI agents · undated · copied 2026-12-05 · 112 lines
+  - 31 Choose the right Claude model for your needs · 43 › Building trust with explainable AI · 47 › Achieve superior financial reasoning and analysis · 55 Deploy Claude at enterprise-scale with Amazon Bedrock · 59 › Ensure security and meet compliance requirements · 67 › Scale seamlessly and optimize performance · 75 Accelerate financial analysis with Anthropic's Financial Analysis Solution
+  - 89 Provide contextual awareness with Model Context Protocol · 102 Build flexible agentic systems with Strands Agents · 108 Deploy agents in production with Amazon Bedrock AgentCore
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--executive-summary.md · Executive summary · undated · copied 2026-12-05 · 33 lines
+  - 16 Your team is stuck between two worlds.
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--getting-started.md · Getting started · undated · copied 2026-12-05 · 42 lines
+  - 26 › Resources to get started · 34 Enjoyed the guide?
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--implementation-roadmap.md · Building your implementation roadmap, timelines, and team · undated · copied 2026-12-05 · 83 lines
+  - 18 Implementation roadmap · 20 › Phase 1: Prove value with a pilot · 26 › Phase 2: Expand strategically · 32 › Phase 3: Scale across the enterprise · 38 Realistic timelines for your planning · 50 › Implementation timeline template · 61 Building your team · 65 › Resourcing suggestions
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents--why-ai-agents-now.md · Why financial services institutions need AI agents (now) · undated · copied 2026-12-05 · 38 lines
+  - 18 The cost of the status quo · 22 › Your people are buried in repetitive tasks · 26 › Customers leave for better experiences · 30 › Compliance keeps getting more complex (and expensive) · 34 How autonomous AI agents change the game
+- anthropic/writing/resources/guides/financial-services-guide-to-building-autonomous-ai-agents.md · The Financial Services Guide to Building Autonomous AI Agents · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--appendix.md · Appendix · undated · copied 2026-12-05 · 818 lines
+  - 16 Project-level CLAUDE.md structure example · 45 Test-driven development with Claude Code: User authentication system example · 47 › Step 1: Define requirements with Claude Code · 205 › Step 2: Run tests (they should fail) · 214 › Step 3: Generate implementation with Claude Code · 429 › Step 4: Run tests again (green phase) · 437 › Step 5: Refactor and enhance with Claude Code
+  - 443 Content-rich prompt example · 445 › Define requirements with Claude Code · 620 Well-structured prompt example · 622 › Comprehensive Claude Code prompt: Building a REST API for user management · 628 › Project requirements · 640 › Functional requirements · 810 Enjoyed the guide?
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--avoiding-common-challenges-to-adoption.md · Avoiding common challenges to adoption · undated · copied 2026-12-05 · 70 lines
+  - 18 › Don't fall into the "do everything" trap · 34 › Overcome the context gap · 50 › Prioritize prompt engineering · 54 › Mastering Claude Code communication
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--beyond-the-obvious-innovative-agentic-coding-applications.md · Beyond the obvious: innovative agentic coding applications · undated · copied 2026-12-05 · 42 lines
+  - 32 Looking forward
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--foreword.md · Foreword · undated · copied 2026-12-05 · 26 lines
+  - 16 › How to transform your engineering organization with Claude Code, from pilot to production
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--measuring-roi.md · Measuring ROI · undated · copied 2026-12-05 · 44 lines
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--rolling-out-agentic-coding-at-your-organization.md · Rolling out agentic coding at your organization · undated · copied 2026-12-05 · 53 lines
+  - 18 › Start with power users · 31 › Launch with a hackathon · 35 › Scale through internal expertise · 39 › Sharing CLAUDE.md files
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--security-first-protecting-your-codebase.md · Security first: protecting your codebase · undated · copied 2026-12-05 · 56 lines
+  - 30 › MCP server management · 42 › Code review evolution
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization--what-is-agentic-coding.md · What is agentic coding? · undated · copied 2026-12-05 · 34 lines
+  - 18 › Modernize legacy codebases · 22 › Accelerate onboarding · 26 › Automate incident response · 30 › Enable non-technical contributors
+- anthropic/writing/resources/guides/scaling-agentic-coding-across-your-organization.md · Scaling Agentic Coding Across Your Organization · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report--ai-agents-in-production.md · AI agents in production · undated · copied 2026-12-05 · 361 lines
+  - 22 Healthcare and life sciences · 26 › Novo Nordisk transforms clinical documentation from months to minutes · 52 › Doctolib cuts engineering cycle time from weeks to hours · 76 Retail · 80 › L'Oréal achieves 99.9% customer analytics accuracy with AI agents · 106 Technology · 110 › Shopify transforms merchant empowerment with AI commerce assistant
+  - 134 › Lovable enables users to ship code 20x faster than manual development · 156 Startups · 160 › Replit enables deployment in minutes from any device · 184 › Parcha reduces customer due diligence from 3 months to 5 minutes · 214 Financial Services · 218 › NBIM manages $1.7 trillion with 20% time savings · 246 › N26 achieves 70% automation across targeted processes in one year
+  - 272 Cybersecurity · 276 › eSentire compresses threat analysis from 5 hours to 7 minutes · 304 › Palo Alto Networks accelerates junior developer integration by 70% · 332 Legal · 336 › Thomson Reuters delivers comprehensive legal analysis in minutes
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report--foreword.md · Foreword · undated · copied 2026-12-05 · 36 lines
+  - 34 Survey methodology
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report--outlooks-and-perspectives.md · Outlooks and perspectives · undated · copied 2026-12-05 · 112 lines
+  - 18 Accenture: Conversational interfaces will define enterprise AI · 32 Boston Consulting Group (BCG): 2026 will be the year agents drive real business impact · 42 Deloitte: Workforce transformation will determine who wins · 52 Perspectives from Anthropic's 2025 Economic Index · 56 › Enterprises are delegating, not collaborating · 60 › Capability matters more than cost
+  - 64 › Context is the real bottleneck · 68 › Usage is concentrated in predictable places · 72 › The shift from augmentation to automation is accelerating · 76 › Geographic maturity predicts usage diversity · 80 › The strategic takeaway · 84 Additional resources · 88 › Guides · 94 › Blog articles · 100 Start building with Claude · 104 Enjoyed the report?
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report--research-insights-part-i-the-current-landscape.md · The current landscape · undated · copied 2026-12-05 · 98 lines
+  - 18 More than half of businesses are deploying AI agents with multi-step workflows · 20 › Trend summary · 34 › Why this matters · 38 Nearly all organizations are adopting coding agents · 40 › Trend summary · 56 › Why this matters · 60 AI coding agents boost developer productivity · 62 › Trend summary · 78 › Why this matters
+  - 82 Leaders favor hybrid approaches to agentic development over building from scratch · 84 › Trend summary · 96 › Why this matters
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report--research-insights-part-ii-going-deeper.md · Going deeper · undated · copied 2026-12-05 · 132 lines
+  - 18 Agentic use cases are expanding beyond coding · 20 › Trend summary · 36 › Why this matters · 40 In addition to coding, data analysis and process automation are the enterprise's most impactful agentic use cases · 42 › Trend summary · 57 › Why this matters · 61 Efficiency gains are the primary unlock from AI agents · 63 › Trend summary · 81 › Why this matters
+  - 85 Leaders expect AI agents to drive ROI across the company · 87 › Trend summary · 104 › Why this matters · 108 80% of leaders say AI agents are delivering financial value today · 110 › Trend summary · 130 › Why this matters
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report--research-insights-part-iii-the-path-forward.md · The path forward · undated · copied 2026-12-05 · 98 lines
+  - 18 Leaders are optimistic about the business impact of AI agents · 20 › Trend summary · 34 › Why this matters · 38 Data quality and integration are the biggest barriers to AI agent adoption · 40 › Trend summary · 56 › Why this matters · 60 AI agents are shifting employee time away from rote tasks and toward strategic work · 62 › Trend summary · 75 › Why this matters
+  - 79 8 in 10 businesses plan to implement more complex agents in 2026 · 81 › Trend summary · 96 › Why this matters
+- anthropic/writing/resources/guides/the-2026-state-of-ai-agents-report.md · The 2026 State of AI Agents Report · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/the-ai-investment-firm--advancing-your-firm-s-ai-maturity.md · Advancing your firm’s AI maturity · undated · copied 2026-12-05 · 32 lines
+- anthropic/writing/resources/guides/the-ai-investment-firm--back-office-engineering-data-and-security.md · Back office: Engineering, data, and security · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Running Claude Code under the firm’s controls · 24 › Building systems for agents as well as people · 28 › Modernizing legacy systems · 32 › Working with Claude across the software lifecycle
+- anthropic/writing/resources/guides/the-ai-investment-firm--back-office-fund-finance-and-treasury.md · Back office: Fund finance and treasury · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Preparing the month-end close for review · 24 › Checking the administrator’s NAV · 28 › Recalculating fees, carry, and waterfalls · 32 › Tracking margin and cash, and supporting regulatory filings
+- anthropic/writing/resources/guides/the-ai-investment-firm--back-office-investor-relations.md · Back office: Investor relations · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Drafting questionnaires from a governed answer bank · 24 › Drafting investor letters and quarterly commentary · 28 › Building decks and factsheets · 32 › Preparing for meetings and handling investor requests
+- anthropic/writing/resources/guides/the-ai-investment-firm--front-office-portfolio-management-and-deals.md · Front office: Portfolio management and deals · undated · copied 2026-12-05 · 40 lines
+  - 18 Main use cases · 20 › Generating a morning brief, ranked by exposure · 24 › Answering questions about positions and portfolio companies · 28 › Running what-if scenarios in the analyst’s model · 32 › Checking diligence files for completeness · 36 › Creating dashboards on demand
+- anthropic/writing/resources/guides/the-ai-investment-firm--front-office-quantitative-research.md · Front office: Quantitative research · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Exploring and backtesting signals in the firm’s data and tools · 24 › Replicating papers on internal data · 28 › Running the research loop with agents · 32 › Querying an analyst assistant in plain English
+- anthropic/writing/resources/guides/the-ai-investment-firm--front-office-research-and-diligence.md · Front office: Research and diligence · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Updating and building models in Excel · 24 › Processing events overnight · 28 › Researching the team’s archives · 32 › Conducting deep research, diligence, and red-teaming
+- anthropic/writing/resources/guides/the-ai-investment-firm--front-office-trading-and-execution.md · Front office: Trading and execution · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Running trader analyses in a sandbox · 24 › Investigating execution problems · 28 › Answering cross-asset questions through market-data connectors · 32 › Parsing dealer runs, broker email, and chat into structured quotes
+- anthropic/writing/resources/guides/the-ai-investment-firm--how-the-work-is-controlled.md · How the work is controlled · undated · copied 2026-12-05 · 56 lines
+  - 16 › Access follows existing permissions · 20 › Exact calculations run as code · 24 › Agents stay out of production paths · 28 › A person signs off · 32 › Everything is recorded · 36 Where to start · 38 › Pick one process. · 42 › Record the baseline. · 46 › Build the eval and write the skill. · 50 › Connect the systems and name the owners. · 54 › Move up a stage when the evals say so.
+- anthropic/writing/resources/guides/the-ai-investment-firm--key-implementations-by-strategy.md · Key implementations by strategy · undated · copied 2026-12-05 · 30 lines
+- anthropic/writing/resources/guides/the-ai-investment-firm--middle-office-compliance-and-legal.md · Middle office: Compliance and legal · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Reviewing surveillance alerts and expert-call transcripts · 24 › Relaying pre-clearance decisions and answering policy questions · 28 › Reviewing agreements and tracking investor obligations · 32 › Keeping records of AI use, reviewing marketing materials, and tracking regulatory change
+- anthropic/writing/resources/guides/the-ai-investment-firm--middle-office-operations.md · Middle office: Operations · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Reconciling positions and investigating breaks · 24 › Handing shared-inbox triage to an agent · 28 › Checking reports, notices, and confirms against the firm’s records · 32 › Briefing the team before market open
+- anthropic/writing/resources/guides/the-ai-investment-firm--middle-office-risk-management.md · Middle office: Risk management · undated · copied 2026-12-05 · 36 lines
+  - 18 Main use cases · 20 › Drafting daily risk commentary · 24 › Investigating limit breaches · 28 › Designing and testing new stress scenarios · 32 › Validating models and monitoring counterparties
+- anthropic/writing/resources/guides/the-ai-investment-firm--resources.md · Resources · undated · copied 2026-12-05 · 58 lines
+  - 16 Webinars and walkthroughs for investment teams · 28 Set up and scale Claude at your firm · 52 Ready to roll out Claude at your firm?
+- anthropic/writing/resources/guides/the-ai-investment-firm--the-ai-investment-firm-in-practice.md · The AI investment firm in practice · undated · copied 2026-12-05 · 44 lines
+  - 20 Practices at leading firms · 22 › Record baselines · 26 › Test agents on the team’s work · 30 › Write down methods as skills · 34 › Redesign roles for human-agent work · 38 › Have Claude write the code for calculations that must be exact · 42 › Switch to a new model once it matches the current one on evals
+- anthropic/writing/resources/guides/the-ai-investment-firm--the-claude-stack-on-the-buy-side.md · The Claude stack on the buy side · undated · copied 2026-12-05 · 46 lines
+  - 18 Claude products · 20 › Claude Code · 24 › Claude and Claude Enterprise · 28 › Claude for Microsoft 365 · 32 › Claude Design and Claude Slides · 36 › Claude Agent SDK and Claude Managed Agents · 40 › Claude Tag: @Claude in Slack · 44 › Open-source plugins
+- anthropic/writing/resources/guides/the-ai-investment-firm--the-new-operating-model.md · The new operating model · undated · copied 2026-12-05 · 38 lines
+  - 18 A day at any seat at the firm
+- anthropic/writing/resources/guides/the-ai-investment-firm.md · The AI investment firm · undated · copied 2026-12-05 · 17 lines
+- anthropic/writing/resources/guides/the-code-modernization-playbook--choosing-the-right-agentic-coding-solution.md · Choosing the right agentic coding solution · undated · copied 2026-12-05 · 36 lines
+  - 18 Deep codebase awareness · 22 Working with all your tools · 26 Running anywhere: flexible deployment · 30 Secure by design · 34 Advanced features
+- anthropic/writing/resources/guides/the-code-modernization-playbook--getting-started-with-code-modernization.md · Getting started with code modernization · undated · copied 2026-12-05 · 82 lines
+  - 18 Assessing organizational readiness · 22 Choosing the right implementation approach · 28 Building momentum through phases · 41 Treating AI like a thought partner · 47 The modernization maturity model · 60 Resources & next steps · 74 Enjoyed the guide?
+- anthropic/writing/resources/guides/the-code-modernization-playbook--modernize-or-get-left-behind.md · Modernize – or get left behind · undated · copied 2026-12-05 · 36 lines
+  - 26 The case for agentic code modernization
+- anthropic/writing/resources/guides/the-code-modernization-playbook--real-world-code-modernization-use-cases.md · Real-world code modernization use cases · undated · copied 2026-12-05 · 317 lines
+  - 18 Language migration · 91 Platform modernization · 152 Architecture transformation · 233 Integration modernization
+- anthropic/writing/resources/guides/the-code-modernization-playbook--the-rise-of-code-modernization.md · The rise of code modernization · undated · copied 2026-12-05 · 60 lines
+  - 20 The three pillars of code modernization · 24 › Architecture transformation · 30 › Technology stack modernization · 36 › Development practice evolution · 42 Industries ripe for disruption · 46 › Financial services · 50 › Healthcare and pharma · 54 › Retail · 58 › Manufacturing
+- anthropic/writing/resources/guides/the-code-modernization-playbook--the-roi-of-code-modernization.md · The ROI of code modernization · undated · copied 2026-12-05 · 32 lines
+  - 18 Speed and scale · 22 Risk reduction · 26 Knowledge preservation · 30 Financial impact
+- anthropic/writing/resources/guides/the-code-modernization-playbook--three-trends-blocking-digital-transformation.md · Three trends blocking digital transformation · undated · copied 2026-12-05 · 42 lines
+  - 20 Decreasing developer productivity · 24 Talent acquisition and retention · 28 Rising technical debt and security risks · 36 The root cause: legacy engineering practices
+- anthropic/writing/resources/guides/the-code-modernization-playbook.md · The Code Modernization Playbook · undated · copied 2026-12-05 · 15 lines
+- anthropic/writing/resources/guides/the-complete-guide-to-building-skills-for-claude--distribution-and-sharing.md · Distribution and sharing · undated · copied 2026-12-05 · 127 lines
+  - 18 Current distribution model (January 2026) · 20 › How individual users get skills · 27 › Organization-level skills · 33 An open standard · 37 Using skills via API · 48 › When to use skills via the API vs. Claude.ai · 69 Recommended approach today · 105 Positioning your skill
+- anthropic/writing/resources/guides/the-complete-guide-to-building-skills-for-claude--fundamentals.md · Fundamentals · undated · copied 2026-12-05 · 86 lines
+  - 16 What is a skill? · 25 Core design principles · 27 › Progressive disclosure · 37 › Composability · 41 › Portability · 45 For MCP builders: Skills + Connectors · 53 › The kitchen analogy · 71 Why this matters for your MCP users
+- anthropic/writing/resources/guides/the-complete-guide-to-building-skills-for-claude--introduction.md · Introduction · undated · copied 2026-12-05 · 41 lines
+  - 35 › Two paths through this guide
+- anthropic/writing/resources/guides/the-complete-guide-to-building-skills-for-claude--patterns-and-troubleshooting.md · Patterns and troubleshooting · undated · copied 2026-12-05 · 390 lines
+  - 18 Choosing your approach: problem-first vs. tool-first · 29 Pattern 1: Sequential workflow orchestration · 62 Pattern 2: Multi-MCP coordination · 96 Pattern 3: Iterative refinement · 136 Pattern 4: Context-aware tool selection · 169 Pattern 5: Domain-specific intelligence · 208 Troubleshooting · 210 › Skill won't upload · 255 › Skill doesn't trigger · 273 › Skill triggers too often
+  - 301 › MCP connection issues · 327 › Instructions not followed · 369 › Large context issues

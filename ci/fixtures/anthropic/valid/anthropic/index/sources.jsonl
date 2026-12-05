@@ -1,0 +1,5 @@
+{"url": "https://academy.example.org/courses/intro", "kind": "academy", "title": "Introduction to crates", "date_published": null, "path": "anthropic/writing/academy/intro.md"}
+{"url": "https://news.example.org/engineering/crate-harness", "kind": "engineering", "title": "A harness for long crate runs", "date_published": "2026-01-15", "path": "anthropic/writing/engineering/crate-harness.md"}
+{"url": "https://news.example.org/news/not-copied", "kind": "news", "title": "A post not copied", "date_published": "2025-12-01", "path": null}
+{"url": "https://news.example.org/news/widget-launch", "kind": "news", "title": "Introducing Widget Seven", "date_published": "2026-02-10", "path": "anthropic/writing/news/widget-launch.md"}
+{"url": "https://site.example.org/customers/acme", "kind": "customer-story", "title": "Acme keeps crates with Widget", "date_published": null, "path": "anthropic/writing/resources/customer-stories/acme.md"}

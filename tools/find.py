@@ -1,6 +1,10 @@
 """Search the Palantir copies and talk transcripts with Python re: ranked path:a-b with heading context.
 
-  python3 -I -B tools/find.py <words...> [--max N]
+  python3 -I -B tools/find.py <words...> [--max N] [--root NAME]
+
+--root names the root searched: palantir (the default) or anthropic (specs/anthropic.md R17). The
+checklist of anthropic/ is built the same way from its records; its hits are all writing, so it gives
+no classes line.
 
 Each argument is a word; an argument that holds white space (quoted in the shell) is a phrase, its
 words in order with only white space between them. A word or phrase matches case-insensitively where
@@ -54,13 +58,7 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-P = "palantir/"
-MANIFEST = "palantir/index/manifest.jsonl"
-SOURCES_INDEX = "palantir/index/sources.jsonl"
-ALIASES = "palantir/index/aliases.jsonl"
-CONFLICTS = "palantir/index/conflicts.jsonl"
-CHANGES_MAPS = "palantir/maps/changes/"
-SEARCHED = ("docs", "writing", "talks")
+ROOTS = {"palantir": ("docs", "writing", "talks"), "anthropic": ("writing",)}
 LIMIT = 20480
 DEFAULT_MAX = 20
 PER_FILE = 3
@@ -85,14 +83,26 @@ MONTHS = {name: i for i, name in enumerate(
      "November", "December"), 1)}
 LINK = re.compile(r"\]\(\s*<?([^()\s<>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
-CHANGE_COPY = re.compile(r"palantir/docs/[^/]+/(?:announcements|release-notes)/[^/]+\.md\Z")
 MONTH_FILE = re.compile(r"/([0-9]{4}-[0-9]{2})\.md\Z")
 RULE_LINES = ("", "***", "---", "* * *", "___")
 API_BODY = re.compile(r"\n(?:## Content as served|Content as served \([^)\n]*\), as JSON: )")
 HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
 CLASS_RANK = {"documentation": 0, "writing": 1, "community": 1, "talk transcript": 2}
-USAGE = "usage: python3 -I -B tools/find.py <words...> [--max N]\n"
+USAGE = "usage: python3 -I -B tools/find.py <words...> [--max N] [--root palantir|anthropic]\n"
+
+
+def use(name):
+    """Bind the paths of this module to the root of that name (one of ROOTS)."""
+    p = name + "/"
+    globals().update(
+        ROOT_NAME=name, P=p, MANIFEST=p + "index/manifest.jsonl", SOURCES_INDEX=p + "index/sources.jsonl",
+        ALIASES=p + "index/aliases.jsonl", CONFLICTS=p + "index/conflicts.jsonl", CHANGES_MAPS=p + "maps/changes/",
+        SEARCHED=ROOTS[name],
+        CHANGE_COPY=re.compile(re.escape(p) + r"docs/[^/]+/(?:announcements|release-notes)/[^/]+\.md\Z"))
+
+
+use("palantir")
 
 
 class UsageError(Exception):
@@ -100,11 +110,16 @@ class UsageError(Exception):
 
 
 def parse(argv):
-    """(terms, max): each term a list of its lower-case words."""
-    terms, cap, args = [], DEFAULT_MAX, list(argv)
+    """(terms, max, root): each term a list of its lower-case words."""
+    terms, cap, root, args = [], DEFAULT_MAX, "palantir", list(argv)
     while args:
         a = args.pop(0)
-        if a == "--max" or a.startswith("--max="):
+        if a == "--root" or a.startswith("--root="):
+            v = a[7:] if a.startswith("--root=") else (args.pop(0) if args else "")
+            if v not in ROOTS:
+                raise UsageError(f"--root wants one of {', '.join(ROOTS)}, not {v!r}")
+            root = v
+        elif a == "--max" or a.startswith("--max="):
             v = a[6:] if a.startswith("--max=") else (args.pop(0) if args else "")
             if not v.isdigit() or int(v) < 1:
                 raise UsageError(f"--max wants a positive whole number, not {v!r}")
@@ -117,7 +132,7 @@ def parse(argv):
                 terms.append([w.lower() for w in words])
     if not terms:
         raise UsageError("no words to search for")
-    return terms, cap
+    return terms, cap, root
 
 
 def shown(terms):
@@ -267,7 +282,7 @@ def outline(lines, start):
 def region(rel, lines, start, paths, heads):
     """[first, end) of the searched lines of a file: a talk's "## Transcript" section, else the
     lines after the front matter."""
-    if not rel.startswith("palantir/talks/"):
+    if not rel.startswith(P + "talks/"):
         return start, len(lines)
     for k, (i, level) in enumerate(heads):
         if level == 2 and paths[i][-1] == (2, "Transcript"):
@@ -293,17 +308,23 @@ def section(i, lines, sects, heads, first, end):
 
 
 def class_name(rel):
-    if rel.startswith("palantir/docs/"):
+    if rel.startswith(P + "docs/"):
         return "documentation"
-    if rel.startswith("palantir/writing/community/"):
+    if rel.startswith(P + "writing/community/"):
         return "community"
-    if rel.startswith("palantir/writing/"):
+    if rel.startswith(P + "writing/") and ROOT_NAME == "anthropic":
+        return "writing: " + rel[len(P + "writing/"):].rsplit("/", 1)[0]
+    if rel.startswith(P + "writing/"):
         return "writing"
     return "talk transcript"
 
 
 def date_of(rel, rec, fm, dates):
-    if rel.startswith("palantir/talks/"):
+    if ROOT_NAME == "anthropic":
+        d = dates.get(rec.get("source") or "")
+        c = rec.get("copied") or fm.get("date_copied")
+        return (f"published {d}" if d else "undated") + (f", copied {c}" if c else ", copy date not recorded")
+    if rel.startswith(P + "talks/"):
         d = fm.get("date") or dates.get(rec.get("source") or fm.get("url") or "")
         event = fm.get("event") or rel.split("/")[2]
         return f"{event}, {d}" if d else f"{event}, date not recorded"
@@ -362,7 +383,7 @@ def search_file(root, rel, rec, dates, regs, needles):
 
 
 def rank(h):
-    return (-h["title"], -h["head"], -h["density"], CLASS_RANK[h["cls"]], h["rel"].encode("utf-8"), h["i"])
+    return (-h["title"], -h["head"], -h["density"], CLASS_RANK[h["cls"].split(":")[0]], h["rel"].encode("utf-8"), h["i"])
 
 
 def block(h, notes=()):
@@ -406,7 +427,7 @@ def link_keys(rel, target):
     if SCHEME.match(t):
         return url_keys(t) if t.lower().startswith(("http://", "https://")) else set()
     if t.startswith("/"):
-        return {norm_key(t), norm_key("palantir/docs" + t)}
+        return {norm_key(t), norm_key(P + "docs" + t)}
     return {norm_key(posixpath.normpath(posixpath.join(posixpath.dirname(rel), t)))}
 
 
@@ -618,7 +639,7 @@ def conflict_notes(h, confs, shown, regs, room, facts=None):
         facts.append(("conflict", c["id"]))
     left = len(near + far) - len(out)
     if out and left > 0:
-        out[-1] += f" (+{left} more conflict{'s' if left > 1 else ''} on this page: palantir/START.md, Known conflicts)"
+        out[-1] += f" (+{left} more conflict{'s' if left > 1 else ''} on this page: {P}START.md, Known conflicts)"
     return out
 
 
@@ -675,7 +696,7 @@ class Aliases:
                       key=lambda s: (s.lower(), s))
         if not keep:
             return []
-        more = f" · +{len(keep) - 2} more: palantir/maps/aliases.md" if len(keep) > 2 else ""
+        more = f" · +{len(keep) - 2} more: {P}maps/aliases.md" if len(keep) > 2 else ""
         facts.extend(("alias", n) for n in keep[:2])
         return ["also known as: " + " · ".join(self.item(n, shown) for n in keep[:2]) + more]
 
@@ -702,10 +723,10 @@ def registry(terms, regs, confs, al):
         facts.append(("alias", new))
     left = max(0, len(cs) - REGISTRY_EACH) + max(0, len(pairs) - REGISTRY_EACH)
     if left:
-        lines.append(f"+{left} more: palantir/START.md (Known conflicts) and palantir/maps/aliases.md")
+        lines.append(f"+{left} more: {P}START.md (Known conflicts) and {P}maps/aliases.md")
     if not lines:
         return "", shown, shown_names, facts
-    return ("registry: what palantir/index/ records on these words (never cite it; cite the passages it"
+    return (f"registry: what {P}index/ records on these words (never cite it; cite the passages it"
             " names):\n" + "".join(f"  {x}\n" for x in lines)), shown, shown_names, facts
 
 
@@ -786,7 +807,7 @@ def checklist(facts, shown_hits, confs, al):
     if len(ids) > room:
         lines[-1] += f" (+{len(ids) - room} more conflicts above: the same for each)"
     body = [clip(x, "") if len(x) > CHECKLIST_SHOWN else x for x in lines + tail]
-    return ("answer checklist: the answer form of palantir/START.md, from what this output showed:\n"
+    return (f"answer checklist: the answer form of {P}START.md, from what this output showed:\n"
             + "".join(f"  - {x}\n" for x in body))
 
 
@@ -839,10 +860,11 @@ def find(root, terms, cap):
 
 def main(argv, root=ROOT):
     try:
-        terms, cap = parse(argv)
+        terms, cap, name = parse(argv)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
+    use(name)
     code, text = find(root, terms, cap)
     sys.stdout.buffer.write(text.encode("utf-8"))
     sys.stdout.flush()
