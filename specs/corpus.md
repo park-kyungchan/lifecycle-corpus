@@ -29,6 +29,7 @@ Purpose: The corpus holds the design sources of the host as evidence: copies of 
 - `./check`: exit 0 and a last line `check: ok` when the corpus is true; otherwise a non-zero exit and the output of the first failing step.
 - The status `rust` of GitHub Actions on a pull request's head: the required check of the repository's ruleset.
 - `AGENTS.md` names the check for an agent; `REVIEW.md` names what a reviewer blocks.
+- `python3 -I -B tools/refresh_all.py`: the refresh of the roots from their publishers, `specs/refresh.md`.
 
 ## Not included
 

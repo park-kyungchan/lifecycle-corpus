@@ -1,0 +1,186 @@
+"""Source palantir-blog: the posts of the Medium publication at blog.palantir.com, root palantir/,
+records palantir/index/sources.jsonl of kind blog (specs/palantir.md R4, R20b).
+
+discover  the publication's sitemap https://blog.palantir.com/sitemap/sitemap.xml (its post URLs, one
+          path segment ending in Medium's hexadecimal id, with lastmod) and its feed
+          https://blog.palantir.com/feed (the ten newest posts, with their dates). When the sitemap does
+          not answer, its newest Wayback Machine snapshot is read instead, and the listing is then not
+          complete (a copied post it lacks is unlisted, not removed).
+fetch     a post's page is behind Cloudflare's bot check: it is read from the Wayback Machine,
+          https://web.archive.org/web/<year>id_/<url> (the snapshot nearest the run's year, the page as
+          archived without the archive's toolbar; curl --compressed). A post that has no snapshot yet and
+          is in the feed is read from the feed (route rss).
+convert   tools/pages.py blog (--via the snapshot URL, or --rss).
+diff      the body after the front matter. Posts are not fetched again to compare unless --recheck.
+apply     a new post: palantir/writing/blog/<slug as a file name>.md, its manifest record and its
+          sources.jsonl record (kind blog); a changed post through tools/refresh.py.
+"""
+import argparse
+import contextlib
+import io
+import re
+import unicodedata
+import urllib.parse
+import xml.etree.ElementTree
+
+import importlib.util
+import pathlib
+import sys
+
+if "corpus_refresh_common" not in sys.modules:  # loaded alone, as in the tests
+    _spec = importlib.util.spec_from_file_location("corpus_refresh_common", pathlib.Path(__file__).with_name("common.py"))
+    sys.modules["corpus_refresh_common"] = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(sys.modules["corpus_refresh_common"])
+common = sys.modules["corpus_refresh_common"]
+
+NAME = "palantir-blog"
+ROOT = "palantir"
+COMPLETE = True  # the live sitemap lists every post; set False when only a snapshot of it was read
+RECHECK = False
+BLOG = "https://blog.palantir.com"
+SITEMAP = BLOG + "/sitemap/sitemap.xml"
+FEED = BLOG + "/feed"
+WAYBACK = "https://web.archive.org/web/{stamp}id_/{url}"
+POST = re.compile(r"https://blog\.palantir\.com/[^/?#]+-[0-9a-f]{8,12}")
+TR = {ord("ł"): "l", ord("Ł"): "L", ord("ø"): "o", ord("Ø"): "O", ord("æ"): "ae", ord("ß"): "ss", ord("đ"): "d"}
+
+
+def pages():
+    return common.load("pages_tool", common.REPO / "tools" / "pages.py")
+
+
+def file_name(url):
+    """The copy's file name of a post URL: its last segment, unquoted, accents and case folded, every run
+    of other characters one hyphen (the names of the collection of 2026-12-05)."""
+    slug = urllib.parse.unquote(url.rstrip("/").rsplit("/", 1)[1])
+    s = unicodedata.normalize("NFKD", slug.translate(TR))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def feed_items(data):
+    """(post URL without query, title, YYYY-MM-DD) of each item of the feed."""
+    try:
+        channel = xml.etree.ElementTree.fromstring(data)
+    except xml.etree.ElementTree.ParseError:
+        return []
+    out = []
+    for item in channel.iter("item"):
+        link = (item.findtext("link") or "").split("?")[0]
+        out.append((link, (item.findtext("title") or "").strip(), pages()._iso_date(item.findtext("pubDate") or "")))
+    return out
+
+
+def discover(ctx):
+    known_by_key = {urllib.parse.unquote(u): u for u in known(ctx)}
+
+    def as_known(u):
+        return known_by_key.get(urllib.parse.unquote(u), u)
+
+    items = {}
+    meta = ctx.http.fetch(SITEMAP, ctx.dir / "discover" / "sitemap.xml")
+    sm_file = ctx.dir / "discover" / "sitemap.xml"
+    if not meta or meta.get("status") != 200 or b"<urlset" not in sm_file.read_bytes()[:2000]:
+        ctx.say(f"  discover: {SITEMAP} gave {meta and meta.get('status')}; reading its newest Wayback snapshot")
+        meta = ctx.http.fetch(WAYBACK.format(stamp=ctx.date[:4] + "1231", url=SITEMAP),
+                              ctx.dir / "discover" / "sitemap-wayback.xml")
+        sm_file = ctx.dir / "discover" / "sitemap-wayback.xml"
+        ctx.complete = False
+    if meta and meta.get("status") == 200:
+        for loc, lastmod in common.sitemap_urls(sm_file.read_bytes()):
+            loc = loc.split("?")[0]
+            if POST.fullmatch(loc):
+                items[as_known(loc)] = {"url": as_known(loc), "kind": "blog", "date": lastmod, "title": None}
+    meta = ctx.http.fetch(FEED, ctx.dir / "discover" / "feed.xml")
+    if meta and meta.get("status") == 200:
+        for link, title, date in feed_items((ctx.dir / "discover" / "feed.xml").read_bytes()):
+            if POST.fullmatch(link):
+                u = as_known(link)
+                items[u] = {"url": u, "kind": "blog", "date": date or (items.get(u) or {}).get("date"),
+                            "title": title or None, "in_feed": True}
+    return list(items.values())
+
+
+def known(ctx):
+    return {r["url"]: {"path": r.get("path"), "kind": "blog", "title": r.get("title"), "date": r.get("date_published")}
+            for r in common.read_jsonl(ctx.repo / "palantir/index/sources.jsonl") if r.get("kind") == "blog"}
+
+
+def in_scope(url):
+    return bool(POST.fullmatch(url))
+
+
+def wants_recheck(ctx, item, rec):
+    return True  # only with --recheck (RECHECK is False)
+
+
+def raw_file(ctx, url, route):
+    return ctx.dir / "raw" / route / (file_name(url) + (".xml" if route == "rss" else ".html"))
+
+
+def fetch_one(ctx, entry):
+    url = entry["url"]
+    via = WAYBACK.format(stamp=ctx.date[:4], url=url)
+    meta = ctx.http.fetch(via, raw_file(ctx, url, "wayback"))
+    rec = {"url": url, "state": "failed", "route": "wayback", "raw_url": via}
+    if meta and meta.get("status") == 200:
+        text = raw_file(ctx, url, "wayback").read_text("utf-8", "replace")
+        if pages().read_blog_html(text) is not None:
+            rec.update(state="ok", raw_url=meta.get("final") or via, status=200, bytes=meta.get("bytes"),
+                       sha256=meta.get("sha256"), fetched_at=meta.get("fetched_at"), file=str(raw_file(ctx, url, "wayback")))
+            return rec
+        rec["reason"] = "the snapshot holds no post"
+    else:
+        rec["reason"] = (meta or {}).get("reason") or f"wayback http {(meta or {}).get('status')}"
+    feed = ctx.dir / "discover" / "feed.xml"
+    if feed.is_file() and any(link == url for link, _, _ in feed_items(feed.read_bytes())):
+        data = feed.read_bytes()
+        rec.update(state="ok", route="rss", raw_url=FEED, status=200, bytes=len(data), sha256=common.sha256(data),
+                   fetched_at=(ctx.http.fetch(FEED, feed) or {}).get("fetched_at"), file=str(feed))
+        rec.pop("reason", None)
+    return rec
+
+
+def convert_one(ctx, fetched, rec, entry):
+    url = fetched["url"]
+    rel = (rec or {}).get("path") or f"palantir/writing/blog/{file_name(url)}.md"
+    tmp = ctx.dir / "tmp" / (file_name(url) + ".md")
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp.unlink(missing_ok=True)
+    args = argparse.Namespace(input=fetched["file"], url=url, out=str(tmp), date=ctx.date,
+                              via="" if fetched.get("route") == "rss" else fetched.get("raw_url", ""),
+                              rss=fetched.get("route") == "rss")
+    with contextlib.redirect_stdout(io.StringIO()) as said:
+        pages().blog(args)
+    if not tmp.is_file():
+        return {"state": "failed", "reason": said.getvalue().strip() or "no_post"}
+    data = tmp.read_bytes()
+    tmp.unlink()
+    fm = common.front_matter(data)
+    date = fm.get("date_published")
+    return {"state": "ok", "rel": rel, "files": {rel: data}, "title": fm.get("title"), "kind": "blog",
+            "date_published": date if date and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else None}
+
+
+def compare(ctx, rec, conv):
+    return common.compare_bodies(ctx, rec, conv)
+
+
+def apply_plan(ctx, todo):
+    converted = {c["url"]: c for c in common.read_jsonl(ctx.dir / "converted.jsonl")}
+    knownrecs = known(ctx)
+    adds, changes = [], []
+    for e in todo:
+        c = converted[e["url"]]
+        data = (ctx.dir / "out" / c["rel"]).read_bytes()
+        if e["state"] == "changed":
+            changes.append((c["rel"], data))
+            continue
+        old = knownrecs.get(e["url"]) or {}
+        adds.append({"rel": c["rel"], "data": data, "class": "writing", "source": e["url"], "title": c["title"],
+                     "source_record": {"url": e["url"], "kind": "blog", "title": c["title"],
+                                       "date_published": c["date_published"] or old.get("date"), "path": c["rel"]}})
+    written = common.add_copies(ctx, ROOT, adds, sources="sources.jsonl") if adds else []
+    written += common.replace_copies(ctx, ROOT, changes)
+    written += common.fetch_log(ctx, ROOT, [e["url"] for e in todo])
+    return written

@@ -1,0 +1,550 @@
+"""tools/refresh_all.py and tools/refresh/ on invented fixtures, without network (specs/refresh.md).
+
+A stand-in for curl answers each URL from a dictionary; the repository a test refreshes is a scratch
+tree (the invented fixture ci/fixtures/anthropic/valid, or a few files made here), never this one.
+"""
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REFRESH = ROOT / "tools" / "refresh"
+
+
+def load(name, path):
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+common = load("corpus_refresh_common", REFRESH / "common.py")
+refresh_all = load("refresh_all_under_test", ROOT / "tools" / "refresh_all.py")
+docs = common.load("palantir_docs")
+blog = common.load("palantir_blog")
+talks = common.load("palantir_talks")
+anthropic = common.load("anthropic")
+youtube = common.load("youtube")
+DATE = "2026-12-05"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def next_page(props):
+    return ('<html><head></head><body><script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps({"props": {"pageProps": props}}) + "</script></body></html>").encode()
+
+
+def link(url, text):
+    return {"type": "pageLink", "link": {"type": "urlLink", "text": text, "url": url}}
+
+
+class Web:
+    """A stand-in for curl: url -> (status, body); every call recorded."""
+
+    def __init__(self, pages):
+        self.pages = dict(pages)
+        self.calls = []
+
+    def __call__(self, url):
+        self.calls.append(url)
+        if url in self.pages:
+            status, body = self.pages[url]
+            return status, url, "text/html", body if isinstance(body, bytes) else body.encode()
+        return 404, url, "text/html", b"not found"
+
+
+def write(root, rel, data):
+    f = pathlib.Path(root) / rel
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(data if isinstance(data, bytes) else data.encode())
+
+
+def tree(root):
+    return {str(p.relative_to(root)): sha(p.read_bytes()) for p in sorted(pathlib.Path(root).rglob("*")) if p.is_file()}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = pathlib.Path(tmp.name)
+        self.repo = self.tmp / "repo"
+        self.cache = self.tmp / "cache"
+        self.repo.mkdir()
+
+    def ctx(self, source, web, **kw):
+        lines = []
+        http = common.Http(self.cache / "http", get=web)
+        c = common.Ctx(source, self.repo, self.cache, http=http, date=DATE, out=lines.append, **kw)
+        c.dir.mkdir(parents=True, exist_ok=True)
+        return c, lines
+
+    def run_all(self, argv, web):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = refresh_all.main(["--cache", str(self.cache), "--date", DATE] + argv, repo=self.repo,
+                                    http=common.Http(self.cache / "http", get=web))
+        return code, out.getvalue()
+
+
+# ---------------------------------------------------------------- fixtures: Palantir documentation
+
+DOCS = "https://www.palantir.com/docs"
+
+
+def docs_site():
+    bar = {"items": [{"type": "pageGroup", "pages": [
+        {"type": "dropdownNavLink", "id": "ontology", "link": {"type": "urlLink", "text": "Ontology", "url": "/foundry/ontology/overview/"}}]}]}
+    side = {"items": [link("/foundry/ontology/overview/", "Overview"), link("/foundry/ontology/objects/", "Objects"),
+                      {"type": "section", "items": [link("/foundry/ontology/links/", "Links")]}]}
+    page = lambda md, title, slug, **extra: next_page(dict(navBarProps=bar, sidebarNavProps=side, markdown=md,
+                                                           metadata={"data": {"pageTitle": title, "slug": slug}}, **extra))
+    return {
+        DOCS + "/foundry/": (200, page("# Foundry\n", "Foundry", "/foundry/")),
+        DOCS + "/apollo/": (404, b""),
+        DOCS + "/gotham/": (404, b""),
+        DOCS + "/foundry/ontology/overview/": (200, page("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview",
+                                                         "/foundry/ontology/overview/")),
+        DOCS + "/foundry/ontology/objects/": (200, page("# Objects\n\nObjects, changed.\n", "Documentation | Ontology > Objects",
+                                                        "/foundry/ontology/objects/")),
+        DOCS + "/foundry/ontology/links/": (200, page("# Links\n", "Documentation | Ontology > Links", "/foundry/ontology/links/")),
+    }
+
+
+def docs_repo(repo):
+    pp = docs.pages()
+    copies = {"overview": ("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview"),
+              "objects": ("# Objects\n\nObjects.\n", "Documentation | Ontology > Objects"),
+              "gone": ("# Gone\n", "Documentation | Ontology > Gone")}
+    pages, manifest = [], []
+    for name, (md, title) in copies.items():
+        rel = f"palantir/docs/foundry/ontology/{name}.md"
+        data = (pp.front_matter(title, f"/foundry/ontology/{name}/", "2026-11-01") + md).encode()
+        write(repo, rel, data)
+        url = f"{DOCS}/foundry/ontology/{name}/"
+        pages.append({"url": url, "section": "foundry/ontology", "title": name, "path": rel})
+        manifest.append({"path": rel, "sha256": sha(data), "class": "documentation", "source": url,
+                         "copied": "2026-11-01", "title": title, "former": []})
+    write(repo, "palantir/index/pages.jsonl", common.dump_jsonl(pages))
+    write(repo, "palantir/index/manifest.jsonl", common.dump_jsonl(sorted(manifest, key=lambda r: r["path"])))
+
+
+class TestEntryPoint(Base):
+    # R1
+    def test_usage_refuses_an_unknown_source_and_a_cache_inside_the_repository(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as e:
+                refresh_all.main(["--cache", str(self.cache), "--source", "nowhere"], repo=self.repo)
+            self.assertEqual(e.exception.code, 2)
+            with self.assertRaises(SystemExit) as e:
+                refresh_all.main(["--cache", str(self.repo / "cache")], repo=self.repo)
+            self.assertEqual(e.exception.code, 2)
+            with self.assertRaises(SystemExit) as e:
+                refresh_all.main(["--cache", str(self.cache), "--step", "apply"], repo=self.repo)
+            self.assertEqual(e.exception.code, 2)
+
+    # R2
+    def test_dry_run_fetches_only_the_listing_writes_nothing_in_the_repository_and_reports_the_delta(self):
+        docs_repo(self.repo)
+        before = tree(self.repo)
+        web = Web(docs_site())
+        code, out = self.run_all(["--source", "palantir-docs", "--dry-run", "--show", "1"], web)
+        self.assertEqual(code, 0)
+        self.assertEqual(tree(self.repo), before)
+        page_urls = [u for u in web.calls if "/ontology/" in u and u != DOCS + "/foundry/ontology/overview/"]
+        self.assertEqual(page_urls, [])  # the category page is the listing; no other page fetched
+        self.assertIn("palantir-docs diff (dry run): new 1, recheck 2, removed 1", out)
+        self.assertIn("  new: " + DOCS + "/foundry/ontology/links/", out)
+        self.assertIn("  recheck: ... 1 more", out)
+        self.assertIn("palantir-docs fetch (dry run): to fetch 3", out)
+        self.assertIn("palantir-docs: new 1, changed 0, removed 1; recheck 2; 0 files written", out)
+        self.assertTrue(out.rstrip().endswith("check: not run (nothing applied)"))
+
+    # R3, R4
+    def test_a_run_from_the_same_cache_is_identical_and_fetches_nothing_again(self):
+        docs_repo(self.repo)
+        web = Web(docs_site())
+        self.run_all(["--source", "palantir-docs"], web)
+        plan = (self.cache / "palantir-docs" / "plan.jsonl").read_bytes()
+        n = len(web.calls)
+        _, out2 = self.run_all(["--source", "palantir-docs"], web)
+        self.assertEqual(len(web.calls), n)
+        self.assertEqual((self.cache / "palantir-docs" / "plan.jsonl").read_bytes(), plan)
+        _, out3 = self.run_all(["--source", "palantir-docs"], web)
+        strip = lambda s: re.sub(r"; [0-9]+ s$", "", s, flags=re.M)
+        self.assertEqual(strip(out2), strip(out3))
+
+
+class TestHttp(Base):
+    # R5
+    def test_robots_txt_is_read_first_and_obeyed_and_one_host_waits(self):
+        web = Web({"https://a.example/robots.txt": (200, "User-agent: *\nDisallow: /private/\n"),
+                   "https://a.example/ok": (200, "fine")})
+        http = common.Http(self.cache / "http", get=web)
+        self.assertEqual(http.fetch("https://a.example/ok", self.cache / "ok")["status"], 200)
+        refused = http.fetch("https://a.example/private/x", self.cache / "x")
+        self.assertIsNone(refused["status"])
+        self.assertEqual(web.calls, ["https://a.example/robots.txt", "https://a.example/ok"])
+        down = Web({"https://b.example/robots.txt": (503, "")})
+        http = common.Http(self.cache / "http2", get=down)
+        self.assertIsNone(http.fetch("https://b.example/page", self.cache / "p")["status"])  # unreachable: nothing
+        none = Web({"https://c.example/page": (200, "x")})
+        http = common.Http(self.cache / "http3", get=none)
+        self.assertEqual(http.fetch("https://c.example/page", self.cache / "q")["status"], 200)  # 404: all allowed
+        slept = []
+        http = common.Http(self.cache / "http4", get=None, pause=1.0)
+        http.last["d.example"] = common.time.monotonic()
+        real = common.time.sleep
+        common.time.sleep = slept.append
+        try:
+            http.wait("d.example")
+        finally:
+            common.time.sleep = real
+        self.assertTrue(slept and 0 < slept[0] <= 1.0)
+        self.assertNotRegex(common.USER_AGENT, r"@|github|/home|/root")
+
+
+class TestDiff(Base):
+    # R6, R7
+    def test_each_state_and_the_order_and_limit_of_the_fetch(self):
+        class Source:
+            NAME, COMPLETE, RECHECK = "fake", True, True
+
+            @staticmethod
+            def known(ctx):
+                return {"https://x.example/copied": {"path": "c.md"}, "https://x.example/uncopied": {"path": None},
+                        "https://x.example/gone": {"path": "g.md"}, "https://y.example/other": {"path": "o.md"},
+                        "https://x.example/same": {"path": "s.md"}, "https://x.example/stale": {"path": "t.md"}}
+
+            @staticmethod
+            def excluded(ctx):
+                return {"https://x.example/listing"}
+
+            in_scope = staticmethod(lambda u: u.startswith("https://x.example/"))
+            wants_recheck = staticmethod(lambda ctx, item, rec: item["url"].endswith("stale"))
+            compare = staticmethod(lambda ctx, rec, conv: "unchanged" if rec["path"] == "s.md" else "changed")
+
+        ctx, lines = self.ctx(Source, Web({}))
+        common.write_jsonl(ctx.dir / "discovered.jsonl", [{"url": f"https://x.example/{n}"} for n in
+                                                          ("copied", "uncopied", "new", "listing", "same", "stale", "broken")])
+        common.write_jsonl(ctx.dir / "converted.jsonl", [
+            {"url": "https://x.example/copied", "state": "ok", "rel": "c.md"},
+            {"url": "https://x.example/same", "state": "ok", "rel": "s.md"},
+            {"url": "https://x.example/broken", "state": "failed", "reason": "no_markdown"}])
+        plan = {e["url"].rsplit("/", 1)[1]: e["state"] for e in common.diff(ctx)}
+        self.assertEqual(plan, {"copied": "changed", "uncopied": "uncopied", "new": "new", "listing": "excluded",
+                                "same": "unchanged", "stale": "recheck", "gone": "removed", "other": "unlisted",
+                                "broken": "failed"})
+        self.assertEqual(lines[0], "fake diff: new 1, changed 1, unchanged 1, recheck 1, uncopied 1, removed 1, "
+                                   "unlisted 1, excluded 1, failed 1")
+        fetched = []
+        Source.fetch_one = staticmethod(lambda ctx, e: fetched.append(e["url"]) or {"url": e["url"], "state": "ok"})
+        ctx.limit = 2
+        common.fetch(ctx)
+        self.assertEqual(fetched, ["https://x.example/new", "https://x.example/uncopied"])
+
+
+class TestPalantirDocs(Base):
+    # R8, R9
+    def test_discover_walks_the_navigation_and_the_diff_compares_the_body_of_the_page(self):
+        docs_repo(self.repo)
+        ctx, lines = self.ctx(docs, Web(docs_site()))
+        found = {i["url"]: i for i in common.discover(ctx)}
+        self.assertEqual(sorted(found), [DOCS + "/foundry/ontology/links/", DOCS + "/foundry/ontology/objects/",
+                                         DOCS + "/foundry/ontology/overview/"])
+        self.assertEqual(found[DOCS + "/foundry/ontology/links/"]["section"], "foundry/ontology")
+        common.diff(ctx)
+        common.fetch(ctx)
+        common.convert(ctx)
+        plan = {e["url"].rsplit("/", 2)[1]: e["state"] for e in common.diff(ctx)}
+        self.assertEqual(plan, {"links": "new", "objects": "changed", "overview": "unchanged", "gone": "removed"})
+        out = (ctx.dir / "out" / "palantir/docs/foundry/ontology/links.md").read_bytes()
+        self.assertTrue(out.startswith(b'---\ntitle: "Documentation | Ontology > Links"\n'))
+        self.assertIn(b'date_copied: "2026-12-05"\n', out)
+        self.assertTrue(out.endswith(b"---\n# Links\n"))
+
+    # R12, R13
+    def test_apply_adds_the_new_page_with_its_records_and_replaces_the_changed_one(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir()
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        ctx, lines = self.ctx(docs, Web(docs_site()))
+        for step in ("discover", "diff", "fetch", "convert", "diff"):
+            common.STEPS[step](ctx)
+        old = (self.repo / "palantir/docs/foundry/ontology/objects.md").read_bytes()
+        written = common.apply(ctx)
+        new_rel = "palantir/docs/foundry/ontology/links.md"
+        self.assertEqual((self.repo / new_rel).read_bytes(), (ctx.dir / "out" / new_rel).read_bytes())
+        pages = {r["url"]: r for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl")}
+        self.assertEqual(pages[DOCS + "/foundry/ontology/links/"],
+                         {"url": DOCS + "/foundry/ontology/links/", "section": "foundry/ontology", "title": "Links",
+                          "path": new_rel})
+        kept = f"palantir/raw/superseded/docs/foundry/ontology/objects@{sha(old)[:12]}.md"
+        self.assertEqual((self.repo / kept).read_bytes(), old)
+        self.assertIn(b"Objects, changed.", (self.repo / "palantir/docs/foundry/ontology/objects.md").read_bytes())
+        self.assertTrue((self.repo / "palantir/docs/foundry/ontology/gone.md").is_file())  # removed: kept
+        self.assertIn(f"palantir-docs apply: add 1, removed (kept, a reviewer decides) 1, replace 1"
+                      f" ({len(set(written))} files written)", lines)
+        sums = (self.repo / "SHA256SUMS").read_text()
+        for rel in (new_rel, kept, "palantir/index/pages.jsonl", "palantir/index/changes.jsonl",
+                    f"palantir/raw/fetch-logs/refresh-{DATE}-palantir-docs.jsonl"):
+            self.assertIn(f"  {rel}\n", sums)
+
+
+class TestPalantirBlog(Base):
+    POST = "https://blog.palantir.com/a-new-post-0123456789ab"
+    OLD = "https://blog.palantir.com/an-old-post-ba9876543210"
+
+    def site(self, wayback=True):
+        article = ('<html><head><script type="application/ld+json">{"datePublished": "2026-12-01T10:00:00Z"}</script></head>'
+                   '<body><article><h1 data-testid="storyTitle" id="a1">A New Post</h1>'
+                   '<p id="b2">The body of the post.</p></article></body></html>')
+        feed = ('<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+                'xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><item><title>A New Post</title>'
+                f'<link>{self.POST}?source=rss</link><dc:creator>Palantir</dc:creator>'
+                '<pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate>'
+                '<content:encoded><![CDATA[<p>The body of the post.</p>]]></content:encoded></item></channel></rss>')
+        sitemap = ('<?xml version="1.0"?><urlset><url><loc>https://blog.palantir.com/tagged/ai</loc></url>'
+                   f'<url><loc>{self.POST}</loc><lastmod>2026-12-01</lastmod></url>'
+                   f'<url><loc>{self.OLD}</loc><lastmod>2020-01-01</lastmod></url></urlset>')
+        pages = {blog.SITEMAP: (200, sitemap), blog.FEED: (200, feed)}
+        if wayback:
+            pages["https://web.archive.org/web/2026id_/" + self.POST] = (200, article)
+        return pages
+
+    def repo_with_old_post(self):
+        rel = "palantir/writing/blog/an-old-post-ba9876543210.md"
+        write(self.repo, rel, "---\ntitle: \"An Old Post\"\n---\n# An Old Post\n")
+        write(self.repo, "palantir/index/sources.jsonl", common.dump_jsonl([
+            {"url": self.OLD, "kind": "blog", "title": "An Old Post", "date_published": "2020-01-01", "path": rel},
+            {"url": "https://www.palantir.com/site", "kind": "site", "title": "x", "date_published": None, "path": None}]))
+
+    # R10
+    def test_a_new_post_is_read_from_the_wayback_id_form_and_named_as_the_collection_named_them(self):
+        self.repo_with_old_post()
+        web = Web(self.site())
+        ctx, _ = self.ctx(blog, web)
+        for step in ("discover", "diff", "fetch", "convert", "diff"):
+            common.STEPS[step](ctx)
+        self.assertIn("https://web.archive.org/web/2026id_/" + self.POST, web.calls)
+        self.assertFalse(any(u.startswith(self.POST) for u in web.calls))  # the post itself: never
+        plan = {e["url"]: e for e in common.read_jsonl(ctx.dir / "plan.jsonl")}
+        self.assertEqual(plan[self.POST]["state"], "new")
+        self.assertEqual(plan[self.POST]["copy"], "palantir/writing/blog/a-new-post-0123456789ab.md")
+        data = (ctx.dir / "out" / plan[self.POST]["copy"]).read_bytes()
+        self.assertIn(b'raw_url: "https://web.archive.org/web/2026id_/' + self.POST.encode(), data)
+        self.assertIn(b"The body of the post.", data)
+        self.assertEqual(blog.file_name("https://blog.palantir.com/au-del%C3%A0-de-lanonymisation-no-3-b0af71e4c980"),
+                         "au-dela-de-lanonymisation-no-3-b0af71e4c980")
+
+    def test_a_post_without_a_snapshot_is_read_from_the_feed(self):
+        self.repo_with_old_post()
+        ctx, _ = self.ctx(blog, Web(self.site(wayback=False)))
+        for step in ("discover", "diff", "fetch", "convert"):
+            common.STEPS[step](ctx)
+        rec = common.read_jsonl(ctx.dir / "fetched.jsonl")[0]
+        self.assertEqual((rec["route"], rec["state"]), ("rss", "ok"))
+        conv = common.read_jsonl(ctx.dir / "converted.jsonl")[0]
+        self.assertIn(b"medium rss content:encoded", (ctx.dir / "out" / conv["rel"]).read_bytes())
+
+
+ARTICLE = ('<html><head><title>x</title><script type="application/ld+json">'
+           '{"@type": "NewsArticle", "headline": "Widget Eight", "datePublished": "2026-12-02T00:00:00.000Z"}'
+           '</script></head><body><main><article class="abcdef_Article x"><h1>Widget Eight</h1>'
+           '<p>We are introducing <strong>Widget Eight</strong>.</p></article></main></body></html>')
+LISTING = '<html><body><main><h1>News</h1><p>All the news.</p></main></body></html>'
+
+
+class TestAnthropic(Base):
+    NEWS = "https://www.anthropic.com/news/widget-eight"
+
+    def site(self):
+        sm = ('<?xml version="1.0"?><urlset>'
+              f'<url><loc>{self.NEWS}</loc><lastmod>2026-12-02T00:00:00.000Z</lastmod></url>'
+              '<url><loc>https://www.anthropic.com/news/models</loc></url>'
+              '<url><loc>https://www.anthropic.com/news/tagged</loc></url>'
+              '<url><loc>https://www.anthropic.com/legal/terms</loc></url>'
+              '<url><loc>https://www.anthropic.com/research/team/alignment</loc></url></urlset>')
+        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
+                anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"), self.NEWS: (200, ARTICLE),
+                "https://www.anthropic.com/news/tagged": (200, LISTING)}
+
+    def fixture(self):
+        shutil.copytree(ROOT / "ci" / "fixtures" / "anthropic" / "valid", self.repo, dirs_exist_ok=True)
+        (self.repo / "ci").mkdir()
+        for name in ("check_palantir.py", "check_anthropic.py"):
+            shutil.copy2(ROOT / "ci" / name, self.repo / "ci" / name)
+        write(self.repo, "anthropic/raw/fetch-logs/not-obtained.jsonl",
+              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n')
+        rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+        rows.append({"path": "anthropic/raw/fetch-logs/not-obtained.jsonl",
+                     "sha256": sha((self.repo / "anthropic/raw/fetch-logs/not-obtained.jsonl").read_bytes()),
+                     "class": "raw", "source": None, "copied": None, "title": None, "former": []})
+        common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(rows, key=lambda r: r["path"]))
+        write(self.repo, "check", "#!/bin/sh\nset -eu\ncd \"$(dirname \"$0\")\"\npython3 -I -B ci/check_anthropic.py\necho \"check: ok\"\n")
+        (self.repo / "check").chmod(0o755)
+        subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py", "--render"], cwd=self.repo, capture_output=True)
+        write(self.repo, "SHA256SUMS", "".join(f"{h}  {p}\n" for p, h in sorted(tree(self.repo).items()) if p != "SHA256SUMS"))
+
+    # R11
+    def test_scope_exclusions_and_recheck_by_lastmod(self):
+        self.assertTrue(anthropic.in_scope(self.NEWS))
+        self.assertFalse(anthropic.in_scope("https://www.anthropic.com/legal/terms"))
+        self.assertFalse(anthropic.in_scope("https://www.anthropic.com/research/team/alignment"))
+        self.assertFalse(anthropic.in_scope("https://claude.com/ko/customers/acme"))
+        self.assertTrue(anthropic.in_scope("https://claude.com/resources/guides/a-guide/a-chapter"))
+        self.assertTrue(anthropic.wants_recheck(None, {"date": "2026-12-02"}, {"copied": "2026-12-01"}))
+        self.assertFalse(anthropic.wants_recheck(None, {"date": "2026-11-30"}, {"copied": "2026-12-01"}))
+        self.assertTrue(anthropic.wants_recheck(None, {"date": None}, {"copied": "2026-12-01"}))
+        res = anthropic.html().page(self.NEWS, ARTICLE.encode(), DATE)
+        self.assertEqual((res["kind"], res["slug"], res["date_published"]), ("news", "widget-eight", "2026-12-02"))
+        self.assertTrue(res["data"].startswith(
+            b'---\ntitle: "Widget Eight"\nurl: https://www.anthropic.com/news/widget-eight\nkind: news\n'
+            b'date_published: "2026-12-02"\ndate_copied: 2026-12-05\nroute: direct\n---\n\n# Widget Eight\n'))
+        self.assertEqual(anthropic.html().page("https://www.anthropic.com/news/tagged", LISTING.encode(), DATE)["state"],
+                         "excluded")
+
+    # R12, R17
+    def test_apply_adds_the_copy_its_records_and_sums_then_renders_and_checks(self):
+        self.fixture()
+        code, out = self.run_all(["--source", "anthropic", "--apply"], Web(self.site()))
+        self.assertEqual(code, 0)
+        rel = "anthropic/writing/news/widget-eight.md"
+        self.assertTrue((self.repo / rel).is_file())
+        src = {r["url"]: r for r in common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")}
+        self.assertEqual(src[self.NEWS], {"url": self.NEWS, "kind": "news", "title": "Widget Eight",
+                                          "date_published": "2026-12-02", "path": rel})
+        man = {r["path"]: r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")}
+        self.assertEqual((man[rel]["class"], man[rel]["copied"], man[rel]["source"]), ("writing", DATE, self.NEWS))
+        log = common.read_jsonl(self.repo / f"anthropic/raw/fetch-logs/refresh-{DATE}-anthropic.jsonl")
+        self.assertEqual({r["url"]: r["state"] for r in log},
+                         {self.NEWS: "ok", "https://www.anthropic.com/news/tagged": "excluded"})
+        sums = dict(reversed(line.split("  ", 1)) for line in (self.repo / "SHA256SUMS").read_text().splitlines())
+        self.assertEqual(sums[rel], sha((self.repo / rel).read_bytes()))
+        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 2, failed 1, unlisted 4; 4 files written", out)
+        self.assertIn("anthropic convert: excluded 1, converted 1", out)
+        self.assertIn("render anthropic: exit 0", out)
+        self.assertTrue(out.rstrip().endswith("check: check: ok"), out[-500:])
+        # the same cache after the apply: the new copy is unchanged, the listing page excluded
+        code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
+        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 2, failed 1", out)
+        # a new cache: the listing page is excluded by the fetch log of the apply
+        shutil.rmtree(self.cache)
+        code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
+        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 2", out)
+
+    # R13, R14
+    def test_a_changed_copy_is_replaced_through_tools_refresh_py_with_root_anthropic(self):
+        self.fixture()
+        rel = "anthropic/writing/resources/customer-stories/acme.md"
+        old = (self.repo / rel).read_bytes()
+        ctx, lines = self.ctx(anthropic, Web({}))
+        url = "https://site.example.org/customers/acme"
+        new = old + b"\nA correction.\n"
+        write(ctx.dir / "out", rel, new)
+        common.write_jsonl(ctx.dir / "plan.jsonl", [{"url": url, "state": "changed", "path": rel, "copy": rel}])
+        common.write_jsonl(ctx.dir / "converted.jsonl", [{"url": url, "state": "ok", "rel": rel, "written": [rel]}])
+        common.write_jsonl(ctx.dir / "fetched.jsonl", [{"url": url, "state": "ok", "file": "/x"}])
+        written = common.apply(ctx)
+        kept = f"anthropic/raw/superseded/writing/resources/customer-stories/acme@{sha(old)[:12]}.md"
+        self.assertEqual((self.repo / rel).read_bytes(), new)
+        self.assertEqual((self.repo / kept).read_bytes(), old)
+        self.assertIn(kept, written)
+        change = common.read_jsonl(self.repo / "anthropic/index/changes.jsonl")
+        self.assertEqual(change, [{"path": rel, "old_sha": sha(old), "new_sha": sha(new), "date": DATE}])
+        done = subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py", "--render"], cwd=self.repo,
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout[-800:])
+        # the command line form
+        write(self.repo, "new.md", new + b"Again.\n")
+        tool = load("refresh_tool_under_test", ROOT / "tools" / "refresh.py")
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            self.assertEqual(tool.main(["--root", "anthropic", rel, str(self.repo / "new.md"), "--date", DATE],
+                                       base=self.repo), 0)
+        self.assertRegex(said.getvalue(), r"^refresh: anthropic/writing/resources/customer-stories/acme.md [0-9a-f]{12} -> [0-9a-f]{12}\n$")
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(tool.main(["--root", "nowhere", rel, "new.md"], base=self.repo), 2)
+
+
+class TestTalks(Base):
+    # R15
+    def test_new_videos_of_talk_playlists_are_reported_and_nothing_is_written(self):
+        def page(entries):
+            return f"<script>var ytInitialData = {json.dumps({'contents': entries})};</script>"
+        lists = page([{"lockupViewModel": {"contentId": "PLtalks", "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+                                           "metadata": {"lockupMetadataViewModel": {"title": {"content": "AIPCon 12 | 2027"}}}}},
+                      {"lockupViewModel": {"contentId": "PLother", "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+                                           "metadata": {"lockupMetadataViewModel": {"title": {"content": "People"}}}}}])
+        videos = page([{"playlistVideoRenderer": {"videoId": "AAAAAAAAAAA", "title": {"runs": [{"text": "Known"}]}}},
+                       {"playlistVideoRenderer": {"videoId": "BBBBBBBBBBB", "title": {"runs": [{"text": "New talk"}]}}}])
+        web = Web({"https://www.youtube.com/@palantirtech/playlists": (200, lists),
+                   "https://www.youtube.com/playlist?list=PLtalks": (200, videos)})
+        write(self.repo, "palantir/index/sources.jsonl", common.dump_jsonl([
+            {"url": "https://www.youtube.com/watch?v=AAAAAAAAAAA", "kind": "talk-video", "title": "Known",
+             "date_published": None, "path": "palantir/talks/aipcon12/aipcon12-01-AAAAAAAAAAA.md"}]))
+        before = tree(self.repo)
+        code, out = self.run_all(["--source", "palantir-talks"], web)
+        self.assertNotIn("https://www.youtube.com/playlist?list=PLother", web.calls)
+        self.assertFalse(any("/feeds/" in u for u in web.calls))
+        self.assertIn("palantir-talks diff: new 1", out)
+        self.assertIn("  to transcribe by hand (AIPCon 12 | 2027): https://www.youtube.com/watch?v=BBBBBBBBBBB", out)
+        self.assertEqual(tree(self.repo), before)
+
+
+class TestYoutube(Base):
+    # R16
+    def test_the_dl_directory_is_read_and_youtube_build_runs_only_on_apply(self):
+        dl = self.tmp / "dl"
+        write(dl, "AAAAAAAAAAA.info.json", json.dumps({"id": "AAAAAAAAAAA", "channel": "Chan", "upload_date": "20261201",
+                                                        "title": "Old"}))
+        write(dl, "BBBBBBBBBBB.info.json", json.dumps({"id": "BBBBBBBBBBB", "channel": "Chan", "upload_date": "20261202",
+                                                        "title": "New"}))
+        write(dl, "BBBBBBBBBBB.en.vtt", "WEBVTT\n")
+        write(self.repo, "youtube/chan/2026-12-01-AAAAAAAAAAA.md", "---\nvideo_id: AAAAAAAAAAA\n---\n")
+        write(self.repo, "tools/youtube_build.py",
+              "import pathlib, sys\npathlib.Path('youtube/chan/built.txt').write_text(' '.join(sys.argv[1:]))\n")
+        write(self.repo, "SHA256SUMS", "")
+        before = tree(self.repo)
+        code, out = self.run_all(["--source", "youtube", "--dry-run", "--dl", str(dl), "--de16", "de16.txt"], Web({}))
+        self.assertIn("youtube diff (dry run): new 1", out)
+        self.assertIn(f"would run: python3 -I -B tools/youtube_build.py {dl} --de16 de16.txt", out)
+        self.assertEqual(tree(self.repo), before)
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        code, out = self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
+        self.assertEqual((self.repo / "youtube/chan/built.txt").read_text(), str(dl))
+        self.assertIn("youtube/chan/built.txt", (self.repo / "SHA256SUMS").read_text())
+        self.assertIn("youtube: new 1, changed 0, removed 0; 1 files written", out)
+
+
+class TestTools(unittest.TestCase):
+    # R18
+    def test_the_tools_import_only_the_standard_library_and_start_only_curl_and_python(self):
+        allowed = set(sys.stdlib_module_names)
+        for f in [ROOT / "tools" / "refresh_all.py"] + sorted(REFRESH.glob("*.py")):
+            text = f.read_text(encoding="utf-8")
+            for m in re.finditer(r"^\s*(?:import|from)\s+([A-Za-z_][\w]*)", text, re.M):
+                self.assertIn(m.group(1), allowed, f"{f.name}: {m.group(0).strip()}")
+            for m in re.finditer(r"subprocess\.run\(\s*(\[[^\]]*\]|[a-z_]+\(ctx\))", text):
+                self.assertRegex(m.group(1), r'"curl"|sys\.executable|"\./check"|command\(ctx\)', f.name)
+            self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
+
+
+if __name__ == "__main__":
+    unittest.main()
