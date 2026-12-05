@@ -472,6 +472,9 @@ def _render_rich(node, parts):
         txt = _render_rich_inline(node.get("content")).strip()
         if txt:
             parts.append(txt)
+        _render_embedded(node.get("content"), parts)
+    elif nt == "embedded-entry-block":
+        _render_cf_block((node.get("data") or {}).get("target"), parts)
     elif nt == "blockquote":
         inner = []
         for child in node.get("content") or []:
@@ -492,6 +495,13 @@ def _render_rich(node, parts):
             parts.append("\n".join(items))
     elif nt == "hr":
         parts.append("---")
+
+
+def _render_embedded(nodes, parts):
+    """An entry embedded inline in rich text (an accordion, a card) is rendered after its paragraph."""
+    for n in nodes or []:
+        if isinstance(n, dict) and n.get("nodeType") == "embedded-entry-inline":
+            _render_cf_block((n.get("data") or {}).get("target"), parts)
 
 
 def _render_cta(cta):
@@ -534,12 +544,7 @@ def _render_cf_block(entry, parts):
             parts.append(f["subheadingText"].strip())
         return
     if ct == "paragraph":
-        for k in ("text", "text2"):
-            v = f.get(k)
-            if isinstance(v, dict):
-                _render_rich(v, parts)
-            elif isinstance(v, str) and v.strip():
-                parts.append(v.strip())
+        _render_cf_fields(f, parts)
         return
     if ct == "layoutImpactStudyCarousel":
         t = (f.get("title") or "").strip() if isinstance(f.get("title"), str) else ""
@@ -595,24 +600,54 @@ def _render_cf_block(entry, parts):
         return
     if ct in ("fullBleedImage", "image"):
         return
-    # Generic fallback for other Contentful entries
-    for k in ("headlineText", "headingText", "title", "subtitle"):
-        v = f.get(k)
-        if isinstance(v, str) and v.strip():
-            parts.append(f"### {v.strip()}")
-    for k in ("description", "text", "text2", "copy", "body"):
-        v = f.get(k)
-        if isinstance(v, dict):
+    if ct == "quotation":
+        q = f.get("value") if isinstance(f.get("value"), str) else ""
+        if q.strip():
+            parts.append("> " + " ".join(q.split()))
+        who = f.get("attribution") if isinstance(f.get("attribution"), str) else ""
+        if who.strip():
+            parts.append("> -- " + who.strip())
+        return
+    if ct == "link":
+        link = _render_cta(entry)
+        if link:
+            parts.append(f"- {link}")
+        return
+    # An entry type without a rule of its own: its headline, then its fields in the
+    # order served (rich text, display text, links, nested entries). Editor names
+    # (title, internal names, file names, alt text) and SEO fields are left out.
+    head = next((f[k].strip() for k in _CF_HEAD if isinstance(f.get(k), str) and f[k].strip()), "")
+    if head:
+        parts.append(f"### {head}")
+    _render_cf_fields(f, parts)
+
+
+_CF_HEAD = ("headlineText", "headingText", "heading", "label", "eyebrow")
+_CF_TEXT = ("text", "text2", "description", "copy", "body", "subheadingText", "subtitle",
+            "value", "content", "quote", "attribution", "caption", "summary", "dataPoint",
+            "stat", "statistic", "number", "detail", "details")
+_CF_SKIP = {"title", "internalTitle", "internalName", "name", "fileName", "altText", "slug",
+            "id", "url", "theme", "variant", "file", "contentType"}
+
+
+def _render_cf_fields(f, parts):
+    for k, v in f.items():
+        if k in _CF_HEAD or k in _CF_SKIP or k.lower().startswith(("seo", "social", "commonseo")):
+            continue
+        if k == "cta":
+            link = _render_cta(v)
+            if link:
+                parts.append(f"- Link: {link}")
+        elif isinstance(v, dict) and v.get("nodeType") == "document":
             _render_rich(v, parts)
-        elif isinstance(v, str) and v.strip():
+        elif isinstance(v, dict) and isinstance(v.get("sys"), dict) and "contentType" in v["sys"]:
+            _render_cf_block(v, parts)
+        elif isinstance(v, list):
+            for sub in v:
+                if isinstance(sub, dict) and isinstance(sub.get("sys"), dict) and "contentType" in sub["sys"]:
+                    _render_cf_block(sub, parts)
+        elif isinstance(v, str) and k in _CF_TEXT and v.strip() and not v.strip().startswith(("http", "/")):
             parts.append(v.strip())
-    link = _render_cta(f.get("cta"))
-    if link:
-        parts.append(f"- Link: {link}")
-    for k in ("blocks", "cards", "items"):
-        if isinstance(f.get(k), list):
-            for sub in f[k]:
-                _render_cf_block(sub, parts)
 
 
 def render_site_page(page):

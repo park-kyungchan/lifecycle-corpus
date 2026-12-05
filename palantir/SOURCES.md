@@ -13,8 +13,8 @@ Hierarchical catalog of documentation pages and other official publications.
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
-| `site` | 5 | 6 |
-| `whitepaper` | 6 | 7 |
+| `site` | 46 | 47 |
+| `whitepaper` | 18 | 22 |
 
 ## Documentation
 
@@ -4509,25 +4509,81 @@ Hierarchical catalog of documentation pages and other official publications.
 | 2025-02-11 | [Worksheet] Evals Field Manual | palantir/writing/community/2855-worksheet-evals-field-manual.md | https://community.palantir.com/t/2855 |
 | 2025-02-11 | [Guide] Writing Effective Evals | palantir/writing/community/2856-guide-writing-effective-evals.md | https://community.palantir.com/t/2856 |
 
-### site (5/6 copied)
+### site (46/47 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
+| 2026-11-06 | Foundry | palantir/writing/site/platforms/foundry.md | https://www.palantir.com/platforms/foundry/ |
+| 2026-11-05 | AIP Support | palantir/writing/site/aip/support.md | https://www.palantir.com/aip/support/ |
+| 2026-10-21 | AIP for Developers | palantir/writing/site/aip/developers.md | https://www.palantir.com/aip/developers/ |
+| 2026-10-21 | Palantir for Developers | palantir/writing/site/developers.md | https://www.palantir.com/developers/ |
 | 2026-09-09 | Palantir Sovereign AI OS Reference Architecture with NVIDIA | palantir/writing/site/sovereignaios.md | https://www.palantir.com/sovereignaios/ |
 | 2026-07-07 | AI Sovereignty Is Your Alpha | palantir/writing/site/ai-sovereignty-is-your-alpha.md | https://www.palantir.com/ai-sovereignty-is-your-alpha/ |
 | 2026-06-29 | Open Model Engine | palantir/writing/site/sovereignaios-modelengine.md | https://www.palantir.com/sovereignaios-modelengine/ |
 | 2026-06-15 | Sovereign AI | palantir/writing/site/protect-your-sovereignty.md | https://www.palantir.com/protect-your-sovereignty/ |
+| 2026-02-24 | AIP AgentCamp | palantir/writing/site/platforms/aip/agentcamp.md | https://www.palantir.com/platforms/aip/agentcamp/ |
+| 2026-01-12 | Ontology | palantir/writing/site/platforms/foundry/foundry-ontology.md | https://www.palantir.com/platforms/foundry/foundry-ontology/ |
+| 2026-01-12 | Ontology | palantir/writing/site/platforms/ontology.md | https://www.palantir.com/platforms/ontology/ |
+| 2025-05-08 | PCL | palantir/writing/site/pcl.md | https://www.palantir.com/pcl/ |
+| 2025-05-07 | Palantir PCL \| Thought Leadership | palantir/writing/site/pcl/thought-leadership.md | https://www.palantir.com/pcl/thought-leadership/ |
+| 2025-05-02 | PCL \| Team | palantir/writing/site/pcl/team.md | https://www.palantir.com/pcl/team/ |
+| 2024-04-18 | AIP for Defense | palantir/writing/site/platforms/aip/defense.md | https://www.palantir.com/platforms/aip/defense/ |
+| 2024-03-21 | AIP \| Artificial Intelligence Platform | palantir/writing/site/platforms/aip.md | https://www.palantir.com/platforms/aip/ |
+| 2023-10-26 | AIP Bootcamp Program | palantir/writing/site/platforms/aip/bootcamp.md | https://www.palantir.com/platforms/aip/bootcamp/ |
+| 2023-08-22 | Gotham | palantir/writing/site/platforms/gotham.md | https://www.palantir.com/platforms/gotham/ |
+| 2023-06-08 | Apollo | palantir/writing/site/platforms/apollo.md | https://www.palantir.com/platforms/apollo/ |
+| 2023-05-18 | Apollo \| Solutions | palantir/writing/site/platforms/apollo/solutions.md | https://www.palantir.com/platforms/apollo/solutions/ |
+| 2023-05-02 | Foundry Process Mining & Automation | palantir/writing/site/platforms/foundry/process-mining.md | https://www.palantir.com/platforms/foundry/process-mining/ |
+| 2023-04-14 | Apollo \| Product | palantir/writing/site/platforms/apollo/product.md | https://www.palantir.com/platforms/apollo/product/ |
+| 2023-04-11 | BI / Analytics Integrations | palantir/writing/site/platforms/foundry/integrations/bi-analytics.md | https://www.palantir.com/platforms/foundry/integrations/bi-analytics/ |
+| 2023-04-11 | Data Platform / Data Warehouse / Data Lake Integrations | palantir/writing/site/platforms/foundry/integrations/data-platforms.md | https://www.palantir.com/platforms/foundry/integrations/data-platforms/ |
+| 2023-03-14 | Foundry Dynamic Scheduling | palantir/writing/site/platforms/foundry/dynamic-scheduling.md | https://www.palantir.com/platforms/foundry/dynamic-scheduling/ |
+| 2023-03-10 | Palantir AI Policy Contributions | palantir/writing/site/pcl/palantir-ai-policy-contributions.md | https://www.palantir.com/pcl/palantir-ai-policy-contributions/ |
+| 2023-03-07 | Foundry Streaming | palantir/writing/site/platforms/foundry/streaming.md | https://www.palantir.com/platforms/foundry/streaming/ |
+| 2023-03-03 | Foundry Marketplace | palantir/writing/site/platforms/foundry/marketplace.md | https://www.palantir.com/platforms/foundry/marketplace/ |
+| 2023-03-02 | PCL \| AI Ethics | palantir/writing/site/pcl/palantir-ai-ethics.md | https://www.palantir.com/pcl/palantir-ai-ethics/ |
+| 2023-03-02 | PCL \| Principles | palantir/writing/site/pcl/principles.md | https://www.palantir.com/pcl/principles/ |
+| 2023-03-02 | Foundry Rules & Real-Time Alerting | palantir/writing/site/platforms/foundry/foundry-rules.md | https://www.palantir.com/platforms/foundry/foundry-rules/ |
+| 2022-12-03 | Foundry Pipeline Builder | palantir/writing/site/platforms/foundry/data-integration/pipeline-builder.md | https://www.palantir.com/platforms/foundry/data-integration/pipeline-builder/ |
+| 2022-12-03 | Palantir Foundry \| Digital Twin | palantir/writing/site/platforms/foundry/digital-twin.md | https://www.palantir.com/platforms/foundry/digital-twin/ |
+| 2022-11-08 | Palantir Foundry \| Data Integration (Spotlight) | palantir/writing/site/platforms/foundry/data-integration.md | https://www.palantir.com/platforms/foundry/data-integration/ |
+| 2022-11-01 | Foundry Open Architecture | palantir/writing/site/platforms/foundry/open-architecture.md | https://www.palantir.com/platforms/foundry/open-architecture/ |
+| 2022-10-06 | Apollo \| Content Hub | palantir/writing/site/platforms/apollo/content-hub.md | https://www.palantir.com/platforms/apollo/content-hub/ |
+| 2022-10-06 | Apollo \| Get Started | palantir/writing/site/platforms/apollo/get-started.md | https://www.palantir.com/platforms/apollo/get-started/ |
+| 2022-10-04 | Palantir Gotham Europa | palantir/writing/site/platforms/gotham/europa.md | https://www.palantir.com/platforms/gotham/europa/ |
+| 2022-09-22 | PCL Data Protection \| Data Lineage and Deletion | palantir/writing/site/pcl/data-protection/deletion.md | https://www.palantir.com/pcl/data-protection/deletion/ |
+| 2022-09-20 | Palantir Foundry \| Integrations Offering | palantir/writing/site/platforms/foundry/integrations.md | https://www.palantir.com/platforms/foundry/integrations/ |
+| 2022-09-20 | Palantir Foundry \| Integration Types | palantir/writing/site/platforms/foundry/integrations/integration-types.md | https://www.palantir.com/platforms/foundry/integrations/integration-types/ |
+| 2022-05-19 | Data Science / AI, ML, OTP Integrations | palantir/writing/site/platforms/foundry/integrations/data-science.md | https://www.palantir.com/platforms/foundry/integrations/data-science/ |
+| 2021-11-11 | PCL \| Advisors | palantir/writing/site/pcl/advisors.md | https://www.palantir.com/pcl/advisors/ |
+| 2021-11-11 | PCL \| Technologies | palantir/writing/site/pcl/technologies.md | https://www.palantir.com/pcl/technologies/ |
+| 2021-08-05 | Foundry \| Plans | palantir/writing/site/platforms/foundry/plans.md | https://www.palantir.com/platforms/foundry/plans/ |
 | — | Palantir Platforms | palantir/writing/site/platforms.md | https://www.palantir.com/platforms/ |
 | — | sovereign (redirects to /404 on 2026-12-05) | not copied | https://www.palantir.com/sovereign/ |
 
-### whitepaper (6/7 copied)
+### whitepaper (18/22 copied)
 
 | Date | Title | Copy | URL |
 | --- | --- | --- | --- |
 | — | How Institutions Make Their Decision Systems Digital, Sovereign, and Compounding | palantir/writing/whitepapers/1H8mpHbFf9NazSNp9OJzOJ/How_Institutions_Make_Their_Decision_Systems_Digital__Sovereign__and_Compounding.md | https://www.palantir.com/assets/xrfr7uokpv1b/1H8mpHbFf9NazSNp9OJzOJ/a5422292d41ea098df3d1a6b5a2354ed/How_Institutions_Make_Their_Decision_Systems_Digital__Sovereign__and_Compounding.pdf |
 | — | How to Avoid Transferring Your Alpha to a Hosted Model Provider | palantir/writing/whitepapers/1UfmQ3gDLQvpbWoQnop7G9/How_to_Avoid_Transferring_Your_Alpha_to_a_Hosted_Model_Provider.md | https://www.palantir.com/assets/xrfr7uokpv1b/1UfmQ3gDLQvpbWoQnop7G9/7f12d488b73af8f8be7ff55ff6fea539/How_to_Avoid_Transferring_Your_Alpha_to_a_Hosted_Model_Provider.pdf |
+| — | Designing for Deletion: Tactics for Building an Effective Framework | palantir/writing/whitepapers/1vVMtC2km80oV596Gd4wHi/Designing_for_Deletion-_Tactics_for_Building_an_Effective_Framework.md | https://www.palantir.com/assets/xrfr7uokpv1b/1vVMtC2km80oV596Gd4wHi/2e0bed7f7c9c899ef2086b3eced949da/Designing_for_Deletion-_Tactics_for_Building_an_Effective_Framework.pdf |
+| — | Foundry_Technical_Intro.pdf (redirects to /platforms/foundry/plans on 2026-12-05) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/2zAnKGE9fiyJNTZjHoKbDw/61d29e74c722ec9c45402950ccf0fe30/Foundry_Technical_Intro.pdf |
+| — | Whitepaper_Foundry_Security_Overview.pdf (redirects to /platforms/foundry/plans on 2026-12-05) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/32WkbyZ8b2jNwfLXEfHKTs/1f87e937dcf54ece9c5c5f46e3ab17ed/Whitepaper_Foundry_Security_Overview.pdf |
+| — | Palantir Apollo Technical White Paper | palantir/writing/whitepapers/3B5KbQ9ujsiDCX4Tnfz3Hy/PalantirApolloTechnicalWhitePaper.md | https://www.palantir.com/assets/xrfr7uokpv1b/3B5KbQ9ujsiDCX4Tnfz3Hy/8d3ee9a6911665f036ce3d28c19cfa0d/PalantirApolloTechnicalWhitePaper.pdf |
+| — | Apollo for Builders | palantir/writing/whitepapers/4TA6uSCJQAnPGQ2642uSKU/Apollo_for_Builders.md | https://www.palantir.com/assets/xrfr7uokpv1b/4TA6uSCJQAnPGQ2642uSKU/3a38de562968e3a2a9c99f8d96425c5f/Apollo_for_Builders.pdf |
+| — | Connecting AI and Machine Learning with Operations | palantir/writing/whitepapers/4mSNoWcwpgo5G8lRmBSnbk/Connecting_AI___Machine_Learning_with_Operations.md | https://www.palantir.com/assets/xrfr7uokpv1b/4mSNoWcwpgo5G8lRmBSnbk/2d33af8f6c717377197aae56d683f82d/Connecting_AI___Machine_Learning_with_Operations.pdf |
 | — | Evals as the Substrate for Sovereign AI | palantir/writing/whitepapers/4mztHRLrQU3T5CoNpX7QUH/Evals_as_the_Substrate_for_Sovereign_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/4mztHRLrQU3T5CoNpX7QUH/3e1ecde0ca3344937b813e55e8ea118b/Evals_as_the_Substrate_for_Sovereign_AI.pdf |
+| — | AI on RAILs: A Responsible AI Lifecycle Framework | palantir/writing/whitepapers/4nVc0FDbOrqeVHUZQdIcwZ/RAILS_Whitepaper-FINAL-.md | https://www.palantir.com/assets/xrfr7uokpv1b/4nVc0FDbOrqeVHUZQdIcwZ/21b4e3f13479ecf87c4da4fcc0e8c1a0/RAILS_Whitepaper-FINAL-.pdf |
 | — | Agentic_Governance_White_Paper.pdf (redirects to /404 on 2026-12-04) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/5mrqbUZiSS4sqXwJYIGlkt/8b5288fb15bd175a694c700a49c330db/Agentic_Governance_White_Paper.pdf |
+| — | AI Use Case Manager (one-pager) | palantir/writing/whitepapers/5qoigHZHwyIWyMVZDNrIwD/One-Pager_-_PCL_AI_Use_Case_Manager.md | https://www.palantir.com/assets/xrfr7uokpv1b/5qoigHZHwyIWyMVZDNrIwD/f0cd4fa5806195e9a2a65b58b4ddadd5/One-Pager_-_PCL_AI_Use_Case_Manager.pdf |
+| — | Trust in Data: Strategies to manage data quality, integrity, and transparency (US edition) | palantir/writing/whitepapers/621jZEFhAkzeFjj6fndeW/Trust_in_Data_Whitepaper__US_.md | https://www.palantir.com/assets/xrfr7uokpv1b/621jZEFhAkzeFjj6fndeW/f8e96ca8a08ee8afb50ad61ea3ff10a0/Trust_in_Data_Whitepaper__US_.pdf |
+| — | Palantir Privacy and Governance Whitepaper | palantir/writing/whitepapers/6pey1VnYHULqeggNbPKqP0/Palantir_Privacy_and_Governance_Whitepaper__1_.md | https://www.palantir.com/assets/xrfr7uokpv1b/6pey1VnYHULqeggNbPKqP0/9f577de3e3dfb9fc031bd75dc7526517/Palantir_Privacy_and_Governance_Whitepaper__1_.pdf |
 | — | AutoResearch and the Fine-Tuning Ontology | palantir/writing/whitepapers/71GBpNOzMizxDnonP5d7ea/AutoResearch_and_the_Fine-Tuning_Ontology.md | https://www.palantir.com/assets/xrfr7uokpv1b/71GBpNOzMizxDnonP5d7ea/67a9967e58df7b8703269d0b60a33401/AutoResearch_and_the_Fine-Tuning_Ontology.pdf |
 | — | Palantir - Institutional Sovereignty in the Age of AI | palantir/writing/whitepapers/7BF74dqccPeVFMHRmy7FO3/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/7BF74dqccPeVFMHRmy7FO3/2a33ff9b4f9e11ba904445e637095960/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI.pdf |
+| — | Enabling Interoperability and Embracing Openness with Foundry | palantir/writing/whitepapers/7BxLPkTqJU9QhLTQCjJMo6/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.md | https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf |
+| — | Trust in Data: Strategies to manage data quality, integrity, and transparency (UK edition) | palantir/writing/whitepapers/7IZiLHYZth2kOPg75hfoYQ/Trust_in_Data_Whitepaper__UK_.md | https://www.palantir.com/assets/xrfr7uokpv1b/7IZiLHYZth2kOPg75hfoYQ/a962e4ef287b2443da2cf4b759905e79/Trust_in_Data_Whitepaper__UK_.pdf |
+| — | Apollo for the Edge | palantir/writing/whitepapers/ECuz16kcqKOQ2P0jBBnVy/ApolloForEdge.md | https://www.palantir.com/assets/xrfr7uokpv1b/ECuz16kcqKOQ2P0jBBnVy/fd84e054ee75b9baf9151851d1c30bf9/ApolloForEdge.pdf |
+| — | Palantir Edge AI | palantir/writing/whitepapers/SobaEwwQdZKESeUTytnNP/Whitepaper_-_Palantir_Edge_AI.md | https://www.palantir.com/assets/xrfr7uokpv1b/SobaEwwQdZKESeUTytnNP/82aa2096b43f063f32f421717a5f50aa/Whitepaper_-_Palantir_Edge_AI.pdf |
+| — | Palantir Edge AI (same bytes as Whitepaper_-_Palantir_Edge_AI.pdf of this asset) | not copied | https://www.palantir.com/assets/xrfr7uokpv1b/SobaEwwQdZKESeUTytnNP/ce4fbcda43b858b8901384f80659a464/whitepaper-palantir-edge-ai.pdf |
 | — | Palantir - Institutional Sovereignty in the Age of AI | palantir/writing/whitepapers/yF0AXklHQd7K3SqKICNTM/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI_1.md | https://www.palantir.com/assets/xrfr7uokpv1b/yF0AXklHQd7K3SqKICNTM/1514cc94c2969a12c3292f1775c95a43/Palantir_-_Institutional_Sovereignty_in_the_Age_of_AI_1.pdf |
