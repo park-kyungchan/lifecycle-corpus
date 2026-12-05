@@ -77,6 +77,29 @@ A refusal is printed as one line `<code>@<path>[:<line>]`, the path from the cor
 - R38: Once the manifest exists, a file whose path under `docs/`, `sources/` or `text/` holds `palantir` in any case, or whose name begins with one of `11-` to `19-` under `sources/` or `text/`, is refused `outside_root`. Held by `ci/check_palantir.py` through `test_outside_root`.
 - R39: `check-routes.py` reads a route of `ROUTES.md` whose path begins with `docs/` or `palantir/` (a `palantir/` not inside a longer path), with every range it read before. Held by step 1 of `./check` through `ci/test_check.py` (`test_route_into_palantir`).
 
+### Agent use (design `designs/palantir-agentuse.md`) [draft]
+
+These lines are the contract of the objective `corpus-palantir-agentuse`; each becomes held, with its test, in the unit that implements it.
+
+- R40 [draft]: `palantir/START.md` is class `index` and rendered by `--render`, at most 150 lines: the answer order, the use of `tools/find.py`, the rules of the classes (a talk's synthesized sections and every file under `index/`, `maps/` and `raw/` are never cited; an answer names the date of a change, the passage it supersedes and the class of each source), and the summaries of silent decisions and registered conflicts. A difference from its rendering is refused `render_differs`.
+- R41 [draft]: `palantir/INDEX.md`, `TRENDS.md`, `SOURCES.md`, `START.md` and every file under `palantir/maps/` are rendered; each is at most 40,960 bytes with no line over 400 characters, else refused `size_exceeded`. `INDEX.md` holds one line per cell pointing to `maps/cells/<cell>.md`, and `SOURCES.md` one line per kind pointing to `maps/sources/<kind>.md`.
+- R42 [draft]: `palantir/maps/docs/<product>/<section>.md` holds one line per copy of that section: title, path, `copied`, `same_as` when set, and the copy's level-2 and level-3 headings with their line numbers.
+- R43 [draft]: `palantir/maps/changes/<YYYY-MM>.md` holds the headings of that month's announcement copy with their `Date published` and line ranges, and the copies replaced in that month from `index/changes.jsonl`.
+- R44 [draft]: A file of class `documentation`, `writing` or `talk` that no rendered file reachable from `START.md` names is refused `orphan`.
+- R45 [draft]: A file of class `talk` also holds non-empty `video_id`, `url`, `transcript_source` (`asr`, `youtube-captions` or `gemini-video`), `writer_model` and `synthesized` (the list of its section headings written by a model), else refused `talk_front_matter_missing`; a front-matter value under `palantir/` that is an absolute path is refused `foreign_path`.
+- R46 [draft]: A route whose lines fall in a section a talk's `synthesized` names is refused `route_into_synthesis`.
+- R47 [draft]: A manifest record may hold `same_as` (the path of the primary copy of the same body). A route to a record with `same_as` is refused `same_as_routed`; two files of class `documentation` or `writing` whose bodies are equal after the front matter, with neither naming the other in `same_as`, are refused `duplicate_body`.
+- R48 [draft]: `palantir/index/` may also hold `aliases.jsonl`, `conflicts.jsonl`, `changes.jsonl` and `cards.jsonl` (an amendment of R10).
+- R49 [draft]: A decision, a route of role `decides`, a silence, a conflict, an alias and a card carry `basis`, a list of `{path, sha256}`; a basis whose `sha256` differs from its path's manifest record is refused `basis_stale`.
+- R50 [draft]: A silent decision holds `search`, its terms; a term found in the title or a level-1 to level-3 heading of a file of class `documentation` is refused `silent_has_hits`.
+- R51 [draft]: A record of `conflicts.jsonl` holds `fact`, `values` (each `{value, path, lines, date}`), `current` and `basis`; each is rendered in `START.md` and in the rows of the cells its paths belong to.
+- R52 [draft]: A record of `aliases.jsonl` holds `old`, `new`, `path`, `lines` and `basis`; a line of a `documentation` copy saying a name was formerly, previously or is now known as another, with no alias record of that path, is refused `alias_missing`.
+- R53 [draft]: Directly under `palantir/talks/` there is no file but `README.md` and the rendered `INDEX.md`; any other is refused `hand_index`.
+- R54 [draft]: `python3 -I -B tools/find.py <words>` searches with Python `re` the copies and talk transcripts, leaving out `raw/`, `index/`, `maps/` and `same_as` records, maps the words through `aliases.jsonl`, and prints at most 20,480 bytes: ranked `path:a-b` with the heading each range is under.
+- R55 [draft]: `python3 -I -B tools/rebase.py` rewrites `lines` and `basis` of each route whose quote is no longer at its lines but occurs exactly once in its copy, and lists every other route refused `quote_not_found` or `basis_stale`.
+- R56 [draft]: A copy replaced by a refresh is kept as `palantir/raw/superseded/<path>@<sha12>.md`; its manifest record gets `former_sha`, and `index/changes.jsonl` gets `{path, old_sha, new_sha, date}`.
+- R57 [draft]: A copy of an API endpoint page keeps its description lines; the endpoint's JSON body is kept at `palantir/raw/api-json/<path>.json`.
+
 ## Interface
 
 - `python3 -I -B ci/check_palantir.py`: the check; exit 0 or 1 and the last line `palantir: no root` or `palantir: <n> files, <m> routes, <k> errors`.
