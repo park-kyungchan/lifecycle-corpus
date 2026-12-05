@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 282 | 282 |
-| `docs/foundry` | 1056 | 3264 |
+| `docs/foundry` | 1143 | 3313 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
 | `community` | 1379 | 1379 |
@@ -749,24 +749,73 @@ Hierarchical catalog of documentation pages and other official publications.
 | December 2026 | palantir/docs/foundry/announcements/2026-12.md | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | palantir/docs/foundry/announcements/release-notes.md | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
 
-#### foundry/api-reference (0/4 copied)
+#### foundry/api-reference (52/53 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | API Reference ↗ | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/ |
-| @configure annotation | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-configure/ |
-| @lightweight decorator | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform/ |
-| transform input types | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transforminput/ |
+| BooleanParam | palantir/docs/foundry/api-reference/transforms-python-library/api-booleanparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-booleanparam/ |
+| Check | palantir/docs/foundry/api-reference/transforms-python-library/api-check.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-check/ |
+| ComputeBackend | palantir/docs/foundry/api-reference/transforms-python-library/api-computebackend.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-computebackend/ |
+| @configure annotation | palantir/docs/foundry/api-reference/transforms-python-library/api-configure.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-configure/ |
+| ContainerTransform | palantir/docs/foundry/api-reference/transforms-python-library/api-containertransform.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-containertransform/ |
+| ContainerTransformsConfiguration | palantir/docs/foundry/api-reference/transforms-python-library/api-containertransformsconfiguration.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-containertransformsconfiguration/ |
+| Dataset | palantir/docs/foundry/api-reference/transforms-python-library/api-dataset.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-dataset/ |
+| FileStatus | palantir/docs/foundry/api-reference/transforms-python-library/api-filestatus.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-filestatus/ |
+| FileSystem | palantir/docs/foundry/api-reference/transforms-python-library/api-filesystem.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-filesystem/ |
+| FloatParam | palantir/docs/foundry/api-reference/transforms-python-library/api-floatparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-floatparam/ |
+| FoundryDataSidecarFile | palantir/docs/foundry/api-reference/transforms-python-library/api-foundrydatasidecarfile.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-foundrydatasidecarfile/ |
+| FoundryDataSidecarFileSystem | palantir/docs/foundry/api-reference/transforms-python-library/api-foundrydatasidecarfilesystem.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-foundrydatasidecarfilesystem/ |
+| FoundryInputParam | palantir/docs/foundry/api-reference/transforms-python-library/api-foundryinputparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-foundryinputparam/ |
+| FoundryOutputParam | palantir/docs/foundry/api-reference/transforms-python-library/api-foundryoutputparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-foundryoutputparam/ |
+| incremental | palantir/docs/foundry/api-reference/transforms-python-library/api-incremental.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incremental/ |
+| IncrementalLightweightInput | palantir/docs/foundry/api-reference/transforms-python-library/api-incrementallightweightinput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementallightweightinput/ |
+| IncrementalLightweightOutput | palantir/docs/foundry/api-reference/transforms-python-library/api-incrementallightweightoutput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementallightweightoutput/ |
+| IncrementalTableTransformInput | palantir/docs/foundry/api-reference/transforms-python-library/api-incrementaltabletransforminput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementaltabletransforminput/ |
+| IncrementalTransformContext | palantir/docs/foundry/api-reference/transforms-python-library/api-incrementaltransformcontext.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementaltransformcontext/ |
+| IncrementalTransformInput | palantir/docs/foundry/api-reference/transforms-python-library/api-incrementaltransforminput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementaltransforminput/ |
+| IncrementalTransformOutput | palantir/docs/foundry/api-reference/transforms-python-library/api-incrementaltransformoutput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementaltransformoutput/ |
+| Input | palantir/docs/foundry/api-reference/transforms-python-library/api-input.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-input/ |
+| InputSet | palantir/docs/foundry/api-reference/transforms-python-library/api-inputset.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-inputset/ |
+| IntegerParam | palantir/docs/foundry/api-reference/transforms-python-library/api-integerparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-integerparam/ |
+| lightweight | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweight.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweight/ |
+| LightweightContext | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightcontext.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightcontext/ |
+| LightweightException | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightexception.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightexception/ |
+| LightweightInput | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightinput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightinput/ |
+| LightweightInputParam | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightinputparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightinputparam/ |
+| LightweightNotImplementedError | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightnotimplementederror.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightnotimplementederror/ |
+| LightweightOutput | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightoutput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightoutput/ |
+| LightweightOutputParam | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightoutputparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightoutputparam/ |
+| LightweightTypeError | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweighttypeerror.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweighttypeerror/ |
+| LightweightValueError | palantir/docs/foundry/api-reference/transforms-python-library/api-lightweightvalueerror.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-lightweightvalueerror/ |
+| Markings | palantir/docs/foundry/api-reference/transforms-python-library/api-markings.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-markings/ |
+| OrgMarkings | palantir/docs/foundry/api-reference/transforms-python-library/api-orgmarkings.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-orgmarkings/ |
+| Output | palantir/docs/foundry/api-reference/transforms-python-library/api-output.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-output/ |
+| OutputSet | palantir/docs/foundry/api-reference/transforms-python-library/api-outputset.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-outputset/ |
+| Overview | palantir/docs/foundry/api-reference/transforms-python-library/api-overview.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-overview/ |
+| Param | palantir/docs/foundry/api-reference/transforms-python-library/api-param.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-param/ |
+| ParamContext | palantir/docs/foundry/api-reference/transforms-python-library/api-paramcontext.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-paramcontext/ |
+| ParamValueInput | palantir/docs/foundry/api-reference/transforms-python-library/api-paramvalueinput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-paramvalueinput/ |
+| Pipeline | palantir/docs/foundry/api-reference/transforms-python-library/api-pipeline.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-pipeline/ |
+| StringParam | palantir/docs/foundry/api-reference/transforms-python-library/api-stringparam.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-stringparam/ |
+| TableTransformInput | palantir/docs/foundry/api-reference/transforms-python-library/api-tabletransforminput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-tabletransforminput/ |
+| transform_df | palantir/docs/foundry/api-reference/transforms-python-library/api-transform-df.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform-df/ |
+| transform_pandas | palantir/docs/foundry/api-reference/transforms-python-library/api-transform-pandas.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform-pandas/ |
+| transform_polars | palantir/docs/foundry/api-reference/transforms-python-library/api-transform-polars.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform-polars/ |
+| @lightweight decorator | palantir/docs/foundry/api-reference/transforms-python-library/api-transform.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform/ |
+| TransformContext | palantir/docs/foundry/api-reference/transforms-python-library/api-transformcontext.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transformcontext/ |
+| transform input types | palantir/docs/foundry/api-reference/transforms-python-library/api-transforminput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transforminput/ |
+| TransformOutput | palantir/docs/foundry/api-reference/transforms-python-library/api-transformoutput.md | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transformoutput/ |
 
-#### foundry/app-building (0/5 copied)
+#### foundry/app-building (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Connecting analytics to operations | not copied | https://www.palantir.com/docs/foundry/app-building/analytics-operations/ |
-| Curating apps in Applications Portal | not copied | https://www.palantir.com/docs/foundry/app-building/curating-apps/ |
-| What is an operational application? | not copied | https://www.palantir.com/docs/foundry/app-building/operational-apps/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/app-building/overview/ |
-| Conduct sentiment analysis with AIP | not copied | https://www.palantir.com/docs/foundry/app-building/sentiment-analysis/ |
+| Connecting analytics to operations | palantir/docs/foundry/app-building/analytics-operations.md | https://www.palantir.com/docs/foundry/app-building/analytics-operations/ |
+| Curating apps in Applications Portal | palantir/docs/foundry/app-building/curating-apps.md | https://www.palantir.com/docs/foundry/app-building/curating-apps/ |
+| What is an operational application? | palantir/docs/foundry/app-building/operational-apps.md | https://www.palantir.com/docs/foundry/app-building/operational-apps/ |
+| Overview | palantir/docs/foundry/app-building/overview.md | https://www.palantir.com/docs/foundry/app-building/overview/ |
+| Conduct sentiment analysis with AIP | palantir/docs/foundry/app-building/sentiment-analysis.md | https://www.palantir.com/docs/foundry/app-building/sentiment-analysis/ |
 
 #### foundry/approvals (2/2 copied)
 
@@ -801,31 +850,31 @@ Hierarchical catalog of documentation pages and other official publications.
 | Custom content source best practices | palantir/docs/foundry/assist/custom-documentation-best-practices.md | https://www.palantir.com/docs/foundry/assist/custom-documentation-best-practices/ |
 | Overview | palantir/docs/foundry/assist/overview.md | https://www.palantir.com/docs/foundry/assist/overview/ |
 
-#### foundry/authentication (0/21 copied)
+#### foundry/authentication (21/21 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Group assignment | not copied | https://www.palantir.com/docs/foundry/authentication/group-assignment/ |
-| Host settings | not copied | https://www.palantir.com/docs/foundry/authentication/host-settings/ |
-| Intake forms | not copied | https://www.palantir.com/docs/foundry/authentication/intake-forms/ |
-| Multi-factor authentication | not copied | https://www.palantir.com/docs/foundry/authentication/multi-factor-auth/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/authentication/oidc-getting-started/ |
-| Organization assignment | not copied | https://www.palantir.com/docs/foundry/authentication/org-assignment/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/authentication/overview/ |
-| Entra ID (Azure AD) | not copied | https://www.palantir.com/docs/foundry/authentication/saml-azure-ad/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/authentication/saml-getting-started/ |
-| Okta | not copied | https://www.palantir.com/docs/foundry/authentication/saml-okta/ |
-| Other identity providers | not copied | https://www.palantir.com/docs/foundry/authentication/saml-other-idp/ |
-| SAML provider updates in Control Panel | not copied | https://www.palantir.com/docs/foundry/authentication/saml-provider-update/ |
-| Common questions and issues | not copied | https://www.palantir.com/docs/foundry/authentication/scim-common-issues/ |
-| Enabling SCIM on a Foundry authentication provider | not copied | https://www.palantir.com/docs/foundry/authentication/scim-enable/ |
-| Provisioning with Microsoft Entra ID | not copied | https://www.palantir.com/docs/foundry/authentication/scim-entra-id/ |
-| Using other identity providers | not copied | https://www.palantir.com/docs/foundry/authentication/scim-other-idp/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/authentication/scim-overview/ |
-| Enable and test identity provider integration | not copied | https://www.palantir.com/docs/foundry/authentication/test-provider-integration/ |
-| Configure hardware passkeys for FIPS and AAL3 | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-government/ |
-| Configure passkey profiles | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-profiles/ |
-| Manage users within your enrollment | not copied | https://www.palantir.com/docs/foundry/authentication/user-directory/ |
+| Group assignment | palantir/docs/foundry/authentication/group-assignment.md | https://www.palantir.com/docs/foundry/authentication/group-assignment/ |
+| Host settings | palantir/docs/foundry/authentication/host-settings.md | https://www.palantir.com/docs/foundry/authentication/host-settings/ |
+| Intake forms | palantir/docs/foundry/authentication/intake-forms.md | https://www.palantir.com/docs/foundry/authentication/intake-forms/ |
+| Multi-factor authentication | palantir/docs/foundry/authentication/multi-factor-auth.md | https://www.palantir.com/docs/foundry/authentication/multi-factor-auth/ |
+| Getting started | palantir/docs/foundry/authentication/oidc-getting-started.md | https://www.palantir.com/docs/foundry/authentication/oidc-getting-started/ |
+| Organization assignment | palantir/docs/foundry/authentication/org-assignment.md | https://www.palantir.com/docs/foundry/authentication/org-assignment/ |
+| Overview | palantir/docs/foundry/authentication/overview.md | https://www.palantir.com/docs/foundry/authentication/overview/ |
+| Entra ID (Azure AD) | palantir/docs/foundry/authentication/saml-azure-ad.md | https://www.palantir.com/docs/foundry/authentication/saml-azure-ad/ |
+| Getting started | palantir/docs/foundry/authentication/saml-getting-started.md | https://www.palantir.com/docs/foundry/authentication/saml-getting-started/ |
+| Okta | palantir/docs/foundry/authentication/saml-okta.md | https://www.palantir.com/docs/foundry/authentication/saml-okta/ |
+| Other identity providers | palantir/docs/foundry/authentication/saml-other-idp.md | https://www.palantir.com/docs/foundry/authentication/saml-other-idp/ |
+| SAML provider updates in Control Panel | palantir/docs/foundry/authentication/saml-provider-update.md | https://www.palantir.com/docs/foundry/authentication/saml-provider-update/ |
+| Common questions and issues | palantir/docs/foundry/authentication/scim-common-issues.md | https://www.palantir.com/docs/foundry/authentication/scim-common-issues/ |
+| Enabling SCIM on a Foundry authentication provider | palantir/docs/foundry/authentication/scim-enable.md | https://www.palantir.com/docs/foundry/authentication/scim-enable/ |
+| Provisioning with Microsoft Entra ID | palantir/docs/foundry/authentication/scim-entra-id.md | https://www.palantir.com/docs/foundry/authentication/scim-entra-id/ |
+| Using other identity providers | palantir/docs/foundry/authentication/scim-other-idp.md | https://www.palantir.com/docs/foundry/authentication/scim-other-idp/ |
+| Overview | palantir/docs/foundry/authentication/scim-overview.md | https://www.palantir.com/docs/foundry/authentication/scim-overview/ |
+| Enable and test identity provider integration | palantir/docs/foundry/authentication/test-provider-integration.md | https://www.palantir.com/docs/foundry/authentication/test-provider-integration/ |
+| Configure hardware passkeys for FIPS and AAL3 | palantir/docs/foundry/authentication/user-directory-passkey-government.md | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-government/ |
+| Configure passkey profiles | palantir/docs/foundry/authentication/user-directory-passkey-profiles.md | https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-profiles/ |
+| Manage users within your enrollment | palantir/docs/foundry/authentication/user-directory.md | https://www.palantir.com/docs/foundry/authentication/user-directory/ |
 
 #### foundry/automate (38/38 copied)
 
@@ -870,19 +919,19 @@ Hierarchical catalog of documentation pages and other official publications.
 | Third-party application ownership | palantir/docs/foundry/automate/third-party-app-ownership.md | https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/ |
 | Troubleshooting performance | palantir/docs/foundry/automate/troubleshooting-performance.md | https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/ |
 
-#### foundry/autopilot (0/9 copied)
+#### foundry/autopilot (9/9 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Automation events | not copied | https://www.palantir.com/docs/foundry/autopilot/automation-events/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/autopilot/getting-started/ |
-| Integrations | not copied | https://www.palantir.com/docs/foundry/autopilot/integrations/ |
-| Object timeline | not copied | https://www.palantir.com/docs/foundry/autopilot/object-timeline/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/autopilot/overview/ |
-| Telemetry Navigation Agent | not copied | https://www.palantir.com/docs/foundry/autopilot/telemetry-agent/ |
-| Dependency graph view | not copied | https://www.palantir.com/docs/foundry/autopilot/workbench-graph/ |
-| Kanban board view | not copied | https://www.palantir.com/docs/foundry/autopilot/workbench-kanban/ |
-| Workbench | not copied | https://www.palantir.com/docs/foundry/autopilot/workbench/ |
+| Automation events | palantir/docs/foundry/autopilot/automation-events.md | https://www.palantir.com/docs/foundry/autopilot/automation-events/ |
+| Getting started | palantir/docs/foundry/autopilot/getting-started.md | https://www.palantir.com/docs/foundry/autopilot/getting-started/ |
+| Integrations | palantir/docs/foundry/autopilot/integrations.md | https://www.palantir.com/docs/foundry/autopilot/integrations/ |
+| Object timeline | palantir/docs/foundry/autopilot/object-timeline.md | https://www.palantir.com/docs/foundry/autopilot/object-timeline/ |
+| Overview | palantir/docs/foundry/autopilot/overview.md | https://www.palantir.com/docs/foundry/autopilot/overview/ |
+| Telemetry Navigation Agent | palantir/docs/foundry/autopilot/telemetry-agent.md | https://www.palantir.com/docs/foundry/autopilot/telemetry-agent/ |
+| Dependency graph view | palantir/docs/foundry/autopilot/workbench-graph.md | https://www.palantir.com/docs/foundry/autopilot/workbench-graph/ |
+| Kanban board view | palantir/docs/foundry/autopilot/workbench-kanban.md | https://www.palantir.com/docs/foundry/autopilot/workbench-kanban/ |
+| Workbench | palantir/docs/foundry/autopilot/workbench.md | https://www.palantir.com/docs/foundry/autopilot/workbench/ |
 
 #### foundry/available-connectors (0/214 copied)
 
