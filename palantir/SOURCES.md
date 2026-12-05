@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 153 | 282 |
-| `docs/foundry` | 586 | 3264 |
+| `docs/foundry` | 687 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
@@ -1352,27 +1352,27 @@ Hierarchical catalog of documentation pages and other official publications.
 | Use Project details panel | not copied | https://www.palantir.com/docs/foundry/compass/use-project-details-panel/ |
 | Use Project navigation panel | not copied | https://www.palantir.com/docs/foundry/compass/use-project-navigation-panel/ |
 
-#### foundry/compute-modules (0/17 copied)
+#### foundry/compute-modules (17/17 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create a custom compute module client (Advanced) | not copied | https://www.palantir.com/docs/foundry/compute-modules/advanced-custom-client/ |
-| Containers | not copied | https://www.palantir.com/docs/foundry/compute-modules/containers/ |
-| Debugging | not copied | https://www.palantir.com/docs/foundry/compute-modules/debugging/ |
-| Execution modes | not copied | https://www.palantir.com/docs/foundry/compute-modules/execution-modes/ |
-| Functions | not copied | https://www.palantir.com/docs/foundry/compute-modules/functions/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/compute-modules/get-started/ |
-| Compute module history | not copied | https://www.palantir.com/docs/foundry/compute-modules/history/ |
-| Java SDK | not copied | https://www.palantir.com/docs/foundry/compute-modules/java-sdk/ |
-| OSDK integration | not copied | https://www.palantir.com/docs/foundry/compute-modules/osdk-integration/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/compute-modules/overview/ |
-| Probes | not copied | https://www.palantir.com/docs/foundry/compute-modules/probes/ |
-| Python SDK | not copied | https://www.palantir.com/docs/foundry/compute-modules/python-sdk/ |
-| Scaling | not copied | https://www.palantir.com/docs/foundry/compute-modules/scaling/ |
-| Sources | not copied | https://www.palantir.com/docs/foundry/compute-modules/sources/ |
-| TypeScript SDK | not copied | https://www.palantir.com/docs/foundry/compute-modules/typescript-sdk/ |
-| Usage and pricing | not copied | https://www.palantir.com/docs/foundry/compute-modules/usage/ |
-| Volumes | not copied | https://www.palantir.com/docs/foundry/compute-modules/volumes/ |
+| Create a custom compute module client (Advanced) | palantir/docs/foundry/compute-modules/advanced-custom-client.md | https://www.palantir.com/docs/foundry/compute-modules/advanced-custom-client/ |
+| Containers | palantir/docs/foundry/compute-modules/containers.md | https://www.palantir.com/docs/foundry/compute-modules/containers/ |
+| Debugging | palantir/docs/foundry/compute-modules/debugging.md | https://www.palantir.com/docs/foundry/compute-modules/debugging/ |
+| Execution modes | palantir/docs/foundry/compute-modules/execution-modes.md | https://www.palantir.com/docs/foundry/compute-modules/execution-modes/ |
+| Functions | palantir/docs/foundry/compute-modules/functions.md | https://www.palantir.com/docs/foundry/compute-modules/functions/ |
+| Getting started | palantir/docs/foundry/compute-modules/get-started.md | https://www.palantir.com/docs/foundry/compute-modules/get-started/ |
+| Compute module history | palantir/docs/foundry/compute-modules/history.md | https://www.palantir.com/docs/foundry/compute-modules/history/ |
+| Java SDK | palantir/docs/foundry/compute-modules/java-sdk.md | https://www.palantir.com/docs/foundry/compute-modules/java-sdk/ |
+| OSDK integration | palantir/docs/foundry/compute-modules/osdk-integration.md | https://www.palantir.com/docs/foundry/compute-modules/osdk-integration/ |
+| Overview | palantir/docs/foundry/compute-modules/overview.md | https://www.palantir.com/docs/foundry/compute-modules/overview/ |
+| Probes | palantir/docs/foundry/compute-modules/probes.md | https://www.palantir.com/docs/foundry/compute-modules/probes/ |
+| Python SDK | palantir/docs/foundry/compute-modules/python-sdk.md | https://www.palantir.com/docs/foundry/compute-modules/python-sdk/ |
+| Scaling | palantir/docs/foundry/compute-modules/scaling.md | https://www.palantir.com/docs/foundry/compute-modules/scaling/ |
+| Sources | palantir/docs/foundry/compute-modules/sources.md | https://www.palantir.com/docs/foundry/compute-modules/sources/ |
+| TypeScript SDK | palantir/docs/foundry/compute-modules/typescript-sdk.md | https://www.palantir.com/docs/foundry/compute-modules/typescript-sdk/ |
+| Usage and pricing | palantir/docs/foundry/compute-modules/usage.md | https://www.palantir.com/docs/foundry/compute-modules/usage/ |
+| Volumes | palantir/docs/foundry/compute-modules/volumes.md | https://www.palantir.com/docs/foundry/compute-modules/volumes/ |
 
 #### foundry/consumer-mode (0/8 copied)
 
@@ -1424,21 +1424,21 @@ Hierarchical catalog of documentation pages and other official publications.
 | Optimizing your analysis | not copied | https://www.palantir.com/docs/foundry/contour/performance-optimize/ |
 | Project references | not copied | https://www.palantir.com/docs/foundry/contour/project-references/ |
 
-#### foundry/cross-app-interactivity (0/11 copied)
+#### foundry/cross-app-interactivity (11/11 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| App Pairing widget | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/app-pairing/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/commands-overview/ |
-| Design guidelines | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/design-guidelines/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/drag-and-drop-overview/ |
-| Drag and drop between Foundry and Gotham | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/enrichment-reference/ |
-| Implement drag and drop between Foundry and Gotham | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/enrichment-tutorial/ |
-| Object sets | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/object-sets/ |
-| Objects | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/objects/ |
-| Drag and drop between Ontology SDK applications | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/osdk-drag-and-drop/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/overview/ |
-| Create a drag-and-drop integration point | not copied | https://www.palantir.com/docs/foundry/cross-app-interactivity/tutorial/ |
+| App Pairing widget | palantir/docs/foundry/cross-app-interactivity/app-pairing.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/app-pairing/ |
+| Overview | palantir/docs/foundry/cross-app-interactivity/commands-overview.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/commands-overview/ |
+| Design guidelines | palantir/docs/foundry/cross-app-interactivity/design-guidelines.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/design-guidelines/ |
+| Overview | palantir/docs/foundry/cross-app-interactivity/drag-and-drop-overview.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/drag-and-drop-overview/ |
+| Drag and drop between Foundry and Gotham | palantir/docs/foundry/cross-app-interactivity/enrichment-reference.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/enrichment-reference/ |
+| Implement drag and drop between Foundry and Gotham | palantir/docs/foundry/cross-app-interactivity/enrichment-tutorial.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/enrichment-tutorial/ |
+| Object sets | palantir/docs/foundry/cross-app-interactivity/object-sets.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/object-sets/ |
+| Objects | palantir/docs/foundry/cross-app-interactivity/objects.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/objects/ |
+| Drag and drop between Ontology SDK applications | palantir/docs/foundry/cross-app-interactivity/osdk-drag-and-drop.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/osdk-drag-and-drop/ |
+| Overview | palantir/docs/foundry/cross-app-interactivity/overview.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/overview/ |
+| Create a drag-and-drop integration point | palantir/docs/foundry/cross-app-interactivity/tutorial.md | https://www.palantir.com/docs/foundry/cross-app-interactivity/tutorial/ |
 
 #### foundry/custom-docs (0/12 copied)
 
@@ -1457,16 +1457,16 @@ Hierarchical catalog of documentation pages and other official publications.
 | Preview custom docs in Code Repositories | not copied | https://www.palantir.com/docs/foundry/custom-docs/preview-markdown/ |
 | Publish custom docs | not copied | https://www.palantir.com/docs/foundry/custom-docs/publish-custom-docs/ |
 
-#### foundry/custom-endpoints (0/6 copied)
+#### foundry/custom-endpoints (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/core-concepts/ |
-| Create an endpoint set | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/create-endpoint-set/ |
-| Define custom endpoints | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/define-endpoints/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/overview/ |
-| Publish and deploy an endpoint set | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/publish/ |
-| Use custom endpoints in your applications | not copied | https://www.palantir.com/docs/foundry/custom-endpoints/use-custom-endpoints/ |
+| Core concepts | palantir/docs/foundry/custom-endpoints/core-concepts.md | https://www.palantir.com/docs/foundry/custom-endpoints/core-concepts/ |
+| Create an endpoint set | palantir/docs/foundry/custom-endpoints/create-endpoint-set.md | https://www.palantir.com/docs/foundry/custom-endpoints/create-endpoint-set/ |
+| Define custom endpoints | palantir/docs/foundry/custom-endpoints/define-endpoints.md | https://www.palantir.com/docs/foundry/custom-endpoints/define-endpoints/ |
+| Overview | palantir/docs/foundry/custom-endpoints/overview.md | https://www.palantir.com/docs/foundry/custom-endpoints/overview/ |
+| Publish and deploy an endpoint set | palantir/docs/foundry/custom-endpoints/publish.md | https://www.palantir.com/docs/foundry/custom-endpoints/publish/ |
+| Use custom endpoints in your applications | palantir/docs/foundry/custom-endpoints/use-custom-endpoints.md | https://www.palantir.com/docs/foundry/custom-endpoints/use-custom-endpoints/ |
 
 #### foundry/custom-widgets (0/18 copied)
 
@@ -1580,19 +1580,19 @@ Hierarchical catalog of documentation pages and other official publications.
 | Views | not copied | https://www.palantir.com/docs/foundry/data-integration/views/ |
 | Virtual tables | not copied | https://www.palantir.com/docs/foundry/data-integration/virtual-tables/ |
 
-#### foundry/data-lifetime (0/9 copied)
+#### foundry/data-lifetime (9/9 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/data-lifetime/FAQ/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/data-lifetime/core-concepts-data-lifetime/ |
-| Create a deletion policy | not copied | https://www.palantir.com/docs/foundry/data-lifetime/creating-a-deletion-policy/ |
-| Implications of deletion policies | not copied | https://www.palantir.com/docs/foundry/data-lifetime/deletion-policies-implications/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/data-lifetime/getting-started/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/data-lifetime/overview/ |
-| Create a policy override | not copied | https://www.palantir.com/docs/foundry/data-lifetime/policy-overrides/ |
-| Remove a deletion policy | not copied | https://www.palantir.com/docs/foundry/data-lifetime/removing-a-policy/ |
-| View policy activity history | not copied | https://www.palantir.com/docs/foundry/data-lifetime/view-changes-applied-policy/ |
+| FAQ | palantir/docs/foundry/data-lifetime/FAQ.md | https://www.palantir.com/docs/foundry/data-lifetime/FAQ/ |
+| Core concepts | palantir/docs/foundry/data-lifetime/core-concepts-data-lifetime.md | https://www.palantir.com/docs/foundry/data-lifetime/core-concepts-data-lifetime/ |
+| Create a deletion policy | palantir/docs/foundry/data-lifetime/creating-a-deletion-policy.md | https://www.palantir.com/docs/foundry/data-lifetime/creating-a-deletion-policy/ |
+| Implications of deletion policies | palantir/docs/foundry/data-lifetime/deletion-policies-implications.md | https://www.palantir.com/docs/foundry/data-lifetime/deletion-policies-implications/ |
+| Getting started | palantir/docs/foundry/data-lifetime/getting-started.md | https://www.palantir.com/docs/foundry/data-lifetime/getting-started/ |
+| Overview | palantir/docs/foundry/data-lifetime/overview.md | https://www.palantir.com/docs/foundry/data-lifetime/overview/ |
+| Create a policy override | palantir/docs/foundry/data-lifetime/policy-overrides.md | https://www.palantir.com/docs/foundry/data-lifetime/policy-overrides/ |
+| Remove a deletion policy | palantir/docs/foundry/data-lifetime/removing-a-policy.md | https://www.palantir.com/docs/foundry/data-lifetime/removing-a-policy/ |
+| View policy activity history | palantir/docs/foundry/data-lifetime/view-changes-applied-policy.md | https://www.palantir.com/docs/foundry/data-lifetime/view-changes-applied-policy/ |
 
 #### foundry/data-lineage (0/19 copied)
 
@@ -1627,82 +1627,82 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/dataset-preview/overview/ |
 | Time Travel | not copied | https://www.palantir.com/docs/foundry/dataset-preview/time-travel/ |
 
-#### foundry/dev-toolchain (0/1 copied)
+#### foundry/dev-toolchain (1/1 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/dev-toolchain/overview/ |
+| Overview | palantir/docs/foundry/dev-toolchain/overview.md | https://www.palantir.com/docs/foundry/dev-toolchain/overview/ |
 
-#### foundry/developer-console (1/18 copied)
+#### foundry/developer-console (18/18 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Application metrics | not copied | https://www.palantir.com/docs/foundry/developer-console/application-metrics/ |
-| Application restrictions | not copied | https://www.palantir.com/docs/foundry/developer-console/application-restrictions/ |
-| Branching Developer Console applications | not copied | https://www.palantir.com/docs/foundry/developer-console/branching-integration/ |
-| Create a new application | not copied | https://www.palantir.com/docs/foundry/developer-console/create-application/ |
-| Create an offline-capable application with the embedded ontology | not copied | https://www.palantir.com/docs/foundry/developer-console/create-embedded-ontology-application/ |
-| Hosting an application on Foundry | not copied | https://www.palantir.com/docs/foundry/developer-console/deploy-custom-application-on-foundry/ |
-| Add OSDK to an existing application | not copied | https://www.palantir.com/docs/foundry/developer-console/how-to-add-to-existing-typescript/ |
-| Bootstrap a Java application | not copied | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-java/ |
-| Bootstrap a Python application | not copied | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-python/ |
-| Bootstrap a back-end TypeScript application | not copied | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-server-side-typescript/ |
-| Bootstrap a TypeScript application | not copied | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-typescript/ |
-| Create an application in a different organization | not copied | https://www.palantir.com/docs/foundry/developer-console/how-to-create-backend-service-app-different-org/ |
-| Manage Node.js version in a Foundry code repository | not copied | https://www.palantir.com/docs/foundry/developer-console/manage-node-version-in-foundry-code-repository/ |
-| Install an application with Marketplace | not copied | https://www.palantir.com/docs/foundry/developer-console/marketplace-installation/ |
-| Standalone OAuth clients (legacy) | not copied | https://www.palantir.com/docs/foundry/developer-console/oauth-clients/ |
-| Ontology MCP | not copied | https://www.palantir.com/docs/foundry/developer-console/ontology-mcp/ |
+| Application metrics | palantir/docs/foundry/developer-console/application-metrics.md | https://www.palantir.com/docs/foundry/developer-console/application-metrics/ |
+| Application restrictions | palantir/docs/foundry/developer-console/application-restrictions.md | https://www.palantir.com/docs/foundry/developer-console/application-restrictions/ |
+| Branching Developer Console applications | palantir/docs/foundry/developer-console/branching-integration.md | https://www.palantir.com/docs/foundry/developer-console/branching-integration/ |
+| Create a new application | palantir/docs/foundry/developer-console/create-application.md | https://www.palantir.com/docs/foundry/developer-console/create-application/ |
+| Create an offline-capable application with the embedded ontology | palantir/docs/foundry/developer-console/create-embedded-ontology-application.md | https://www.palantir.com/docs/foundry/developer-console/create-embedded-ontology-application/ |
+| Hosting an application on Foundry | palantir/docs/foundry/developer-console/deploy-custom-application-on-foundry.md | https://www.palantir.com/docs/foundry/developer-console/deploy-custom-application-on-foundry/ |
+| Add OSDK to an existing application | palantir/docs/foundry/developer-console/how-to-add-to-existing-typescript.md | https://www.palantir.com/docs/foundry/developer-console/how-to-add-to-existing-typescript/ |
+| Bootstrap a Java application | palantir/docs/foundry/developer-console/how-to-bootstrapping-java.md | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-java/ |
+| Bootstrap a Python application | palantir/docs/foundry/developer-console/how-to-bootstrapping-python.md | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-python/ |
+| Bootstrap a back-end TypeScript application | palantir/docs/foundry/developer-console/how-to-bootstrapping-server-side-typescript.md | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-server-side-typescript/ |
+| Bootstrap a TypeScript application | palantir/docs/foundry/developer-console/how-to-bootstrapping-typescript.md | https://www.palantir.com/docs/foundry/developer-console/how-to-bootstrapping-typescript/ |
+| Create an application in a different organization | palantir/docs/foundry/developer-console/how-to-create-backend-service-app-different-org.md | https://www.palantir.com/docs/foundry/developer-console/how-to-create-backend-service-app-different-org/ |
+| Manage Node.js version in a Foundry code repository | palantir/docs/foundry/developer-console/manage-node-version-in-foundry-code-repository.md | https://www.palantir.com/docs/foundry/developer-console/manage-node-version-in-foundry-code-repository/ |
+| Install an application with Marketplace | palantir/docs/foundry/developer-console/marketplace-installation.md | https://www.palantir.com/docs/foundry/developer-console/marketplace-installation/ |
+| Standalone OAuth clients (legacy) | palantir/docs/foundry/developer-console/oauth-clients.md | https://www.palantir.com/docs/foundry/developer-console/oauth-clients/ |
+| Ontology MCP | palantir/docs/foundry/developer-console/ontology-mcp.md | https://www.palantir.com/docs/foundry/developer-console/ontology-mcp/ |
 | Overview | palantir/docs/foundry/developer-console/overview.md | https://www.palantir.com/docs/foundry/developer-console/overview/ |
-| Permissions | not copied | https://www.palantir.com/docs/foundry/developer-console/permissions/ |
+| Permissions | palantir/docs/foundry/developer-console/permissions.md | https://www.palantir.com/docs/foundry/developer-console/permissions/ |
 
-#### foundry/devops (0/2 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/devops/core-concepts/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/devops/overview/ |
-
-#### foundry/devops-release-management (0/2 copied)
+#### foundry/devops (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Overview | not copied | https://www.palantir.com/docs/foundry/devops-release-management/overview/ |
-| Use DevOps for release management | not copied | https://www.palantir.com/docs/foundry/devops-release-management/use-devops-for-release-management/ |
+| Core concepts | palantir/docs/foundry/devops/core-concepts.md | https://www.palantir.com/docs/foundry/devops/core-concepts/ |
+| Overview | palantir/docs/foundry/devops/overview.md | https://www.palantir.com/docs/foundry/devops/overview/ |
 
-#### foundry/document-intelligence (0/5 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/document-intelligence/core-concepts/ |
-| Deploy extraction strategies to Python functions | not copied | https://www.palantir.com/docs/foundry/document-intelligence/deploy-to-python-functions/ |
-| Deploy extraction strategies to Python transforms | not copied | https://www.palantir.com/docs/foundry/document-intelligence/deploy-to-python-transforms/ |
-| Document-to-text media transformations | not copied | https://www.palantir.com/docs/foundry/document-intelligence/document-to-text/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/document-intelligence/overview/ |
-
-#### foundry/dynamic-scheduling (1/19 copied)
+#### foundry/devops-release-management (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Widget configuration | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-configuration/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-overview/ |
-| Widget configuration | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-widget/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-concepts/ |
-| Drag and drop | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-and-drop/ |
-| Drag to create | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-to-create/ |
-| Scheduling Gantt Chart widget | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-gantt-chart-widget/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-getting-started/ |
-| Inline metrics | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-inline-metrics/ |
-| Ontology primitives | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-ontology-primitives/ |
+| Overview | palantir/docs/foundry/devops-release-management/overview.md | https://www.palantir.com/docs/foundry/devops-release-management/overview/ |
+| Use DevOps for release management | palantir/docs/foundry/devops-release-management/use-devops-for-release-management.md | https://www.palantir.com/docs/foundry/devops-release-management/use-devops-for-release-management/ |
+
+#### foundry/document-intelligence (5/5 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Core concepts | palantir/docs/foundry/document-intelligence/core-concepts.md | https://www.palantir.com/docs/foundry/document-intelligence/core-concepts/ |
+| Deploy extraction strategies to Python functions | palantir/docs/foundry/document-intelligence/deploy-to-python-functions.md | https://www.palantir.com/docs/foundry/document-intelligence/deploy-to-python-functions/ |
+| Deploy extraction strategies to Python transforms | palantir/docs/foundry/document-intelligence/deploy-to-python-transforms.md | https://www.palantir.com/docs/foundry/document-intelligence/deploy-to-python-transforms/ |
+| Document-to-text media transformations | palantir/docs/foundry/document-intelligence/document-to-text.md | https://www.palantir.com/docs/foundry/document-intelligence/document-to-text/ |
+| Overview | palantir/docs/foundry/document-intelligence/overview.md | https://www.palantir.com/docs/foundry/document-intelligence/overview/ |
+
+#### foundry/dynamic-scheduling (19/19 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Widget configuration | palantir/docs/foundry/dynamic-scheduling/program-scheduling-configuration.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-configuration/ |
+| Overview | palantir/docs/foundry/dynamic-scheduling/program-scheduling-overview.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/program-scheduling-overview/ |
+| Overview | palantir/docs/foundry/dynamic-scheduling/scheduling-calendar-overview.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-overview/ |
+| Widget configuration | palantir/docs/foundry/dynamic-scheduling/scheduling-calendar-widget.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-calendar-widget/ |
+| Core concepts | palantir/docs/foundry/dynamic-scheduling/scheduling-concepts.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-concepts/ |
+| Drag and drop | palantir/docs/foundry/dynamic-scheduling/scheduling-drag-and-drop.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-and-drop/ |
+| Drag to create | palantir/docs/foundry/dynamic-scheduling/scheduling-drag-to-create.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-drag-to-create/ |
+| Scheduling Gantt Chart widget | palantir/docs/foundry/dynamic-scheduling/scheduling-gantt-chart-widget.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-gantt-chart-widget/ |
+| Getting started | palantir/docs/foundry/dynamic-scheduling/scheduling-getting-started.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-getting-started/ |
+| Inline metrics | palantir/docs/foundry/dynamic-scheduling/scheduling-inline-metrics.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-inline-metrics/ |
+| Ontology primitives | palantir/docs/foundry/dynamic-scheduling/scheduling-ontology-primitives.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-ontology-primitives/ |
 | Overview | palantir/docs/foundry/dynamic-scheduling/scheduling-overview.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-overview/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-interactions-overview/ |
-| Triggering actions and events | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-triggering-actions-and-events/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-level-interactions/ |
-| Schedule layer (puck) styling | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-style/ |
-| Search Functions | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-search-functions/ |
-| Suggestion Functions | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions/ |
-| Validation rules | not copied | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-validation-rules/ |
+| Overview | palantir/docs/foundry/dynamic-scheduling/scheduling-row-level-interactions-overview.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-interactions-overview/ |
+| Triggering actions and events | palantir/docs/foundry/dynamic-scheduling/scheduling-row-level-triggering-actions-and-events.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-row-level-triggering-actions-and-events/ |
+| Overview | palantir/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-level-interactions.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-level-interactions/ |
+| Schedule layer (puck) styling | palantir/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-style.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-schedule-layer-style/ |
+| Search Functions | palantir/docs/foundry/dynamic-scheduling/scheduling-search-functions.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-search-functions/ |
+| Suggestion Functions | palantir/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-suggestion-functions/ |
+| Validation rules | palantir/docs/foundry/dynamic-scheduling/scheduling-validation-rules.md | https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-validation-rules/ |
 
 #### foundry/email (0/4 copied)
 
@@ -1773,23 +1773,23 @@ Hierarchical catalog of documentation pages and other official publications.
 | Foundry Program overview | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/program-overview/ |
 | Program development phases | not copied | https://www.palantir.com/docs/foundry/foundry-adoption/program-team-development-phases/ |
 
-#### foundry/foundry-devops (0/13 copied)
+#### foundry/foundry-devops (13/13 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Create a product | not copied | https://www.palantir.com/docs/foundry/foundry-devops/create-products/ |
-| Export and import products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/export-import-products/ |
-| Track a source folder | not copied | https://www.palantir.com/docs/foundry/foundry-devops/folder-tracking/ |
-| Input API names | not copied | https://www.palantir.com/docs/foundry/foundry-devops/input-api-names/ |
-| Input presets | not copied | https://www.palantir.com/docs/foundry/foundry-devops/input-presets/ |
-| Linked products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/linked-products/ |
-| Manage products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/manage-products/ |
-| Manage store permissions | not copied | https://www.palantir.com/docs/foundry/foundry-devops/manage-store-permissions/ |
-| Manage store tags | not copied | https://www.palantir.com/docs/foundry/foundry-devops/manage-store-tags/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-devops/overview/ |
-| Package multiple products | not copied | https://www.palantir.com/docs/foundry/foundry-devops/package-multiple-products/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/foundry-devops/product-groups/ |
-| Supported resources | not copied | https://www.palantir.com/docs/foundry/foundry-devops/supported-resources/ |
+| Create a product | palantir/docs/foundry/foundry-devops/create-products.md | https://www.palantir.com/docs/foundry/foundry-devops/create-products/ |
+| Export and import products | palantir/docs/foundry/foundry-devops/export-import-products.md | https://www.palantir.com/docs/foundry/foundry-devops/export-import-products/ |
+| Track a source folder | palantir/docs/foundry/foundry-devops/folder-tracking.md | https://www.palantir.com/docs/foundry/foundry-devops/folder-tracking/ |
+| Input API names | palantir/docs/foundry/foundry-devops/input-api-names.md | https://www.palantir.com/docs/foundry/foundry-devops/input-api-names/ |
+| Input presets | palantir/docs/foundry/foundry-devops/input-presets.md | https://www.palantir.com/docs/foundry/foundry-devops/input-presets/ |
+| Linked products | palantir/docs/foundry/foundry-devops/linked-products.md | https://www.palantir.com/docs/foundry/foundry-devops/linked-products/ |
+| Manage products | palantir/docs/foundry/foundry-devops/manage-products.md | https://www.palantir.com/docs/foundry/foundry-devops/manage-products/ |
+| Manage store permissions | palantir/docs/foundry/foundry-devops/manage-store-permissions.md | https://www.palantir.com/docs/foundry/foundry-devops/manage-store-permissions/ |
+| Manage store tags | palantir/docs/foundry/foundry-devops/manage-store-tags.md | https://www.palantir.com/docs/foundry/foundry-devops/manage-store-tags/ |
+| Overview | palantir/docs/foundry/foundry-devops/overview.md | https://www.palantir.com/docs/foundry/foundry-devops/overview/ |
+| Package multiple products | palantir/docs/foundry/foundry-devops/package-multiple-products.md | https://www.palantir.com/docs/foundry/foundry-devops/package-multiple-products/ |
+| Overview | palantir/docs/foundry/foundry-devops/product-groups.md | https://www.palantir.com/docs/foundry/foundry-devops/product-groups/ |
+| Supported resources | palantir/docs/foundry/foundry-devops/supported-resources.md | https://www.palantir.com/docs/foundry/foundry-devops/supported-resources/ |
 
 #### foundry/foundry-rules (0/27 copied)
 
