@@ -4,6 +4,7 @@
   python3 -I -B tools/pages.py extract --raw <dir> --out <dir> --date <YYYY-MM-DD>
   python3 -I -B tools/pages.py compare --manifest <file> --raw <dir>
   python3 -I -B tools/pages.py releases --raw <dir> --out <dir> --date <YYYY-MM-DD>
+  python3 -I -B tools/pages.py api --raw <dir> --out <dir> --date <YYYY-MM-DD>
   python3 -I -B tools/pages.py site --input <html-file> --url <url> --out <md-file> --date <YYYY-MM-DD>
   python3 -I -B tools/pages.py community --input <json-file> --out <md-file> --date <YYYY-MM-DD> [--mode staff|op-only|all]
 
@@ -23,6 +24,11 @@ compare   for each manifest record of class documentation with a source, prints 
           It writes nothing.
 releases  renders pageProps.releases JSON from <raw>/palantir/raw/pages/**/*.html into
           <out>/palantir/docs/<page-path>.md with each entry's text unchanged. Never overwrites.
+api       renders a REST API reference page from <raw>/palantir/raw/pages/**/*.html into
+          <out>/palantir/docs/<page-path>.md: a page of Markdown unchanged; an endpoint (or another
+          object) as its description text, ending with the line "Content as served (<kind>), as JSON:
+          palantir/raw/api-json/<page-path>.json", and that file, the whole content object as served
+          (specs/palantir.md R57). Never overwrites.
 site      renders Contentful pageProps.page JSON from a fetched www.palantir.com HTML file into Markdown.
 community renders Discourse topic JSON (staff-authored OP) into Markdown without usernames.
 
@@ -52,6 +58,7 @@ RELEASES_NOTE = "Rendered from pageProps.releases; each entry's title, metadata 
 NOT_SHOWN = "not shown on the page"
 RAW_PAGES = "palantir/raw/pages"
 COPIES = "palantir/docs"
+API_JSON = "palantir/raw/api-json"
 FETCH_TIMEOUT = "40"
 RUN_LIMIT = 180  # seconds a program may run, beyond its own --timeout
 KEYS = ("title", "source_url", "publisher", "date_published", "date_copied", "note")
@@ -351,7 +358,8 @@ def compare_one(root, raw, source, path, markdown_sha256=None):
         return "gone"
     page = read_page(raw_bytes)
     rel_page = None if page is not None else read_releases(raw_bytes)
-    api_page = None if page is not None or rel_page is not None else read_api(raw_bytes)
+    api_page = (None if page is not None or rel_page is not None
+                else read_api(raw_bytes, path if isinstance(path, str) else ""))
     if page is None and rel_page is None and api_page is None:
         return "gone"
     raw_copy = None
@@ -430,8 +438,17 @@ def _fence(text, ch="`"):
     return ch * max(3, longest + 1)
 
 
-def read_api(raw_bytes):
-    """(body, title, note) of a fetched REST API reference page, or None."""
+def api_json_rel(copy_rel):
+    """The raw file of an API page's JSON body (specs/palantir.md R57):
+    palantir/raw/api-json/<the copy's path under palantir/ without .md>.json."""
+    rel = copy_rel[len("palantir/"):] if copy_rel.startswith("palantir/") else copy_rel
+    return f"{API_JSON}/{rel[:-3] if rel.endswith('.md') else rel}.json"
+
+
+def read_api(raw_bytes, copy_rel):
+    """(body, title, note, json) of a fetched REST API reference page, or None. A page of Markdown is
+    its body (json None); else the body is its description, ending with the line that names
+    api_json_rel(copy_rel), and json the whole content object as served (R57)."""
     props = read_next_data(raw_bytes)
     page = props.get("page") if isinstance(props, dict) else None
     if not isinstance(page, dict):
@@ -441,7 +458,7 @@ def read_api(raw_bytes):
     if not (isinstance(title, str) and title.strip() and isinstance(content, dict)):
         return None
     if content.get("type") == "markdown" and isinstance(content.get("markdown"), str):
-        return content["markdown"], title, API_MD_NOTE
+        return content["markdown"], title, API_MD_NOTE, None
     kind = content.get("type")
     data = content.get(kind) if isinstance(kind, str) else None
     parts = [f"# {title}"]
@@ -455,9 +472,8 @@ def read_api(raw_bytes):
         if isinstance(data.get("description"), str) and data["description"].strip():
             parts.append(data["description"].strip())
     dump = json.dumps(content, ensure_ascii=False, indent=2)
-    fence = _fence(dump)
-    parts.append(f"## Content as served ({kind})\n\n{fence}json\n{dump}\n{fence}")
-    return "\n\n".join(parts) + "\n", title, API_DATA_NOTE
+    parts.append(f"Content as served ({kind}), as JSON: {api_json_rel(copy_rel)}")
+    return "\n\n".join(parts) + "\n", title, API_DATA_NOTE, dump + "\n"
 
 
 def api(args):
@@ -473,13 +489,13 @@ def api(args):
             own = clean_path(os.path.relpath(file, pages).replace(os.sep, "/")[:-len(".html")])
             try:
                 with open(file, "rb") as f:
-                    parsed = read_api(f.read())
+                    parsed = read_api(f.read(), f"{COPIES}/{own}.md" if own else "")
             except OSError:
                 parsed = None
             if own is None or parsed is None:
                 print(f"no_api_page {rel}")
                 continue
-            body, title, note = parsed
+            body, title, note, dump = parsed
             copy_rel = f"{COPIES}/{own}.md"
             copy = os.path.join(args.out, copy_rel)
             data = (front_matter(title, "/" + own + "/", args.date, note=note) + body).encode("utf-8")
@@ -490,6 +506,14 @@ def api(args):
                 written += 1
             except FileExistsError:
                 print(f"exists {copy_rel}")
+            if dump is not None:
+                json_rel = api_json_rel(copy_rel)
+                try:
+                    os.makedirs(os.path.dirname(os.path.join(args.out, json_rel)), exist_ok=True)
+                    with open(os.path.join(args.out, json_rel), "xb") as f:
+                        f.write(dump.encode("utf-8"))
+                except FileExistsError:
+                    print(f"exists {json_rel}")
     print(f"api: {written} copies written", file=sys.stderr)
     return 0
 

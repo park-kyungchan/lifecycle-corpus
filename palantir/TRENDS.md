@@ -6,7 +6,7 @@ Start at palantir/START.md. First every month of changes: the announcements and 
 
 ## Changes by month
 
-- 2026-12: 4 announcements, 27 release-note entries, 0 marked: palantir/maps/changes/2026-12.md
+- 2026-12: 4 announcements, 27 release-note entries, 0 marked, 334 copies replaced: palantir/maps/changes/2026-12.md
 - 2026-11: 21 announcements, 241 release-note entries, 9 marked: palantir/maps/changes/2026-11.md
 - 2026-10: 19 announcements, 140 release-note entries, 2 marked: palantir/maps/changes/2026-10.md
 - 2026-09: 26 announcements, 140 release-note entries, 7 marked: palantir/maps/changes/2026-09.md

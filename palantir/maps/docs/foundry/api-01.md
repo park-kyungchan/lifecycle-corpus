@@ -8,228 +8,228 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/docs/foundry/api-02.md.
 
 - palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics.md · Authentication Provider basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md · Get Authentication Provider · copied 2026-12-05 · 454 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md · List Authentication Providers · copied 2026-12-05 · 473 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group.md · Preregister Group · copied 2026-12-05 · 197 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user.md · Preregister User · copied 2026-12-05 · 299 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md · Get Authentication Provider · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md · List Authentication Providers · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group.md · Preregister Group · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user.md · Preregister User · copied 2026-12-05 · 26 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics.md · Cbac Banner basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner.md · Get Cbac Banner · copied 2026-12-05 · 233 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner.md · Get Cbac Banner · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics.md · Cbac Marking Restrictions basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions.md · Get Cbac Marking Restrictions · copied 2026-12-05 · 284 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments.md · Add Enrollment Role Assignments · copied 2026-12-05 · 191 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions.md · Get Cbac Marking Restrictions · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments.md · Add Enrollment Role Assignments · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics.md · Enrollment Role Assignment basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments.md · List Enrollment Role Assignments · copied 2026-12-05 · 195 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/remove-enrollment-role-assignments.md · Remove Enrollment Role Assignments · copied 2026-12-05 · 191 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments.md · List Enrollment Role Assignments · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/remove-enrollment-role-assignments.md · Remove Enrollment Role Assignments · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/enrollment-basics.md · Enrollment basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/get-current-enrollment.md · Get Current Enrollment · copied 2026-12-05 · 140 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/get-enrollment.md · Get Enrollment · copied 2026-12-05 · 150 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-members/add-group-members.md · Add Group Members · copied 2026-12-05 · 160 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/get-current-enrollment.md · Get Current Enrollment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/enrollments/get-enrollment.md · Get Enrollment · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-members/add-group-members.md · Add Group Members · copied 2026-12-05 · 17 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/group-members/group-member-basics.md · Group Member basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-members/list-group-members.md · List Group Members · copied 2026-12-05 · 265 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-members/remove-group-members.md · Remove Group Members · copied 2026-12-05 · 133 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/get-group-membership-expiration-policy.md · Get Group Membership Expiration Policy · copied 2026-12-05 · 145 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-members/list-group-members.md · List Group Members · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-members/remove-group-members.md · Remove Group Members · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/get-group-membership-expiration-policy.md · Get Group Membership Expiration Policy · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/group-membership-expiration-policy-basics.md · Group Membership Expiration Policy basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/replace-group-membership-expiration-policy.md · Replace Group Membership Expiration Policy · copied 2026-12-05 · 193 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-membership-expiration-policies/replace-group-membership-expiration-policy.md · Replace Group Membership Expiration Policy · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/group-memberships/group-membership-basics.md · Group Membership basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-memberships/list-group-memberships.md · List Group Memberships · copied 2026-12-05 · 212 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/get-group-provider-info.md · Get Group Provider Info · copied 2026-12-05 · 115 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-memberships/list-group-memberships.md · List Group Memberships · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/get-group-provider-info.md · Get Group Provider Info · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/group-provider-info-basics.md · Group Provider Info basics · copied 2026-12-05 · 12 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/replace-group-provider-info.md · Replace Group Provider Info · copied 2026-12-05 · 161 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/create-group.md · Create Group · copied 2026-12-05 · 412 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/delete-group.md · Delete Group · copied 2026-12-05 · 78 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/get-group.md · Get Group · copied 2026-12-05 · 254 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/get-groups-batch.md · Get Groups Batch · copied 2026-12-05 · 337 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/group-provider-infos/replace-group-provider-info.md · Replace Group Provider Info · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/create-group.md · Create Group · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/delete-group.md · Delete Group · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/get-group.md · Get Group · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/get-groups-batch.md · Get Groups Batch · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/groups/group-basics.md · Group basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/list-current-groups.md · List Current Groups · copied 2026-12-05 · 286 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/list-groups.md · List Groups · copied 2026-12-05 · 313 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/replace-group.md · Replace Group · copied 2026-12-05 · 439 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/groups/search-groups.md · Search Groups · copied 2026-12-05 · 377 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/list-current-groups.md · List Current Groups · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/list-groups.md · List Groups · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/replace-group.md · Replace Group · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/groups/search-groups.md · Search Groups · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/hosts/host-basics.md · Host basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/hosts/list-hosts.md · List Hosts · copied 2026-12-05 · 209 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/create-marking-category.md · Create Marking Category · copied 2026-12-05 · 445 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/get-marking-category.md · Get Marking Category · copied 2026-12-05 · 260 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/list-marking-categories.md · List Marking Categories · copied 2026-12-05 · 351 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/hosts/list-hosts.md · List Hosts · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/create-marking-category.md · Create Marking Category · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/get-marking-category.md · Get Marking Category · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/list-marking-categories.md · List Marking Categories · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/marking-category-basics.md · Marking Category basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/replace-marking-category.md · Replace Marking Category · copied 2026-12-05 · 329 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/add-marking-members.md · Add Marking Members · copied 2026-12-05 · 138 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/list-marking-members.md · List Marking Members · copied 2026-12-05 · 222 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-categories/replace-marking-category.md · Replace Marking Category · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/add-marking-members.md · Add Marking Members · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/list-marking-members.md · List Marking Members · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/marking-member-basics.md · Marking Member basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/remove-marking-members.md · Remove Marking Members · copied 2026-12-05 · 138 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/add-marking-role-assignments.md · Add Marking Role Assignments · copied 2026-12-05 · 187 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/list-marking-role-assignments.md · List Marking Role Assignments · copied 2026-12-05 · 219 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-members/remove-marking-members.md · Remove Marking Members · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/add-marking-role-assignments.md · Add Marking Role Assignments · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/list-marking-role-assignments.md · List Marking Role Assignments · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/marking-role-assignment-basics.md · Marking Role Assignment basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/remove-marking-role-assignments.md · Remove Marking Role Assignments · copied 2026-12-05 · 212 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/markings/create-marking.md · Create Marking · copied 2026-12-05 · 416 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/markings/get-marking.md · Get Marking · copied 2026-12-05 · 238 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/markings/get-markings-batch.md · Get Markings Batch · copied 2026-12-05 · 313 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/markings/list-markings.md · List Markings · copied 2026-12-05 · 329 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/marking-role-assignments/remove-marking-role-assignments.md · Remove Marking Role Assignments · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/markings/create-marking.md · Create Marking · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/markings/get-marking.md · Get Marking · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/markings/get-markings-batch.md · Get Markings Batch · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/markings/list-markings.md · List Markings · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/markings/marking-basics.md · Marking basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/markings/parse-classifications.md · Parse Classifications · copied 2026-12-05 · 215 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/markings/replace-marking.md · Replace Marking · copied 2026-12-05 · 311 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/add-organization-role-assignments.md · Add Organization Role Assignments · copied 2026-12-05 · 166 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/list-organization-role-assignments.md · List Organization Role Assignments · copied 2026-12-05 · 176 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/markings/parse-classifications.md · Parse Classifications · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/markings/replace-marking.md · Replace Marking · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/add-organization-role-assignments.md · Add Organization Role Assignments · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/list-organization-role-assignments.md · List Organization Role Assignments · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/organization-role-assignment-basics.md · Organization Role Assignment basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/remove-organization-role-assignments.md · Remove Organization Role Assignments · copied 2026-12-05 · 166 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/create-organization.md · Create Organization · copied 2026-12-05 · 296 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/get-organization.md · Get Organization · copied 2026-12-05 · 154 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/list-available-roles-organization.md · List Available Roles Organization · copied 2026-12-05 · 244 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organization-role-assignments/remove-organization-role-assignments.md · Remove Organization Role Assignments · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/create-organization.md · Create Organization · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/get-organization.md · Get Organization · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/list-available-roles-organization.md · List Available Roles Organization · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/organizations/organization-basics.md · Organization basics · copied 2026-12-05 · 20 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/replace-organization.md · Replace Organization · copied 2026-12-05 · 233 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/get-user-provider-info.md · Get User Provider Info · copied 2026-12-05 · 123 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/replace-user-provider-info.md · Replace User Provider Info · copied 2026-12-05 · 169 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/organizations/replace-organization.md · Replace Organization · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/get-user-provider-info.md · Get User Provider Info · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/replace-user-provider-info.md · Replace User Provider Info · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/user-provider-infos/user-provider-info-basics.md · User Provider Info basics · copied 2026-12-05 · 11 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/delete-user.md · Delete User · copied 2026-12-05 · 86 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-current-user.md · Get Current User · copied 2026-12-05 · 260 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-markings-user.md · Get Markings User · copied 2026-12-05 · 135 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-profile-picture-of-user.md · Get Profile Picture Of User · copied 2026-12-05 · 116 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-user.md · Get User · copied 2026-12-05 · 316 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-users-batch.md · Get Users Batch · copied 2026-12-05 · 382 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/list-users.md · List Users · copied 2026-12-05 · 366 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/revoke-all-tokens-user.md · Revoke All Tokens User · copied 2026-12-05 · 93 lines
-- palantir/docs/foundry/api/v2/admin-v2-resources/users/search-users.md · Search Users · copied 2026-12-05 · 405 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/delete-user.md · Delete User · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-current-user.md · Get Current User · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-markings-user.md · Get Markings User · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-profile-picture-of-user.md · Get Profile Picture Of User · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-user.md · Get User · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/get-users-batch.md · Get Users Batch · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/list-users.md · List Users · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/revoke-all-tokens-user.md · Revoke All Tokens User · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/admin-v2-resources/users/search-users.md · Search Users · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/users/user-basics.md · User basics · copied 2026-12-05 · 9 lines
 - palantir/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/agent-definition-version-basics.md · Agent Definition Version basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/get-agent-definition-version.md · Get Agent Definition Version · copied 2026-12-05 · 4139 lines
+- palantir/docs/foundry/api/v2/agents-v2-resources/agent-definition-versions/get-agent-definition-version.md · Get Agent Definition Version · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/agent-session-basics.md · Agent Session basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/create-agent-session.md · Create Agent Session · copied 2026-12-05 · 350 lines
-- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-agent-session.md · Get Agent Session · copied 2026-12-05 · 190 lines
-- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-session-state.md · Get Session State · copied 2026-12-05 · 479 lines
-- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/send-event.md · Send Event · copied 2026-12-05 · 249 lines
+- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/create-agent-session.md · Create Agent Session · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-agent-session.md · Get Agent Session · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/get-session-state.md · Get Session State · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/agents-v2-resources/agent-sessions/send-event.md · Send Event · copied 2026-12-05 · 26 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/agent-version-basics.md · Chatbot Studio Agent Version basics (formerly Agent Studio) · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/get-agent-version.md · Get Chatbot Studio Agent Version (formerly Agent Studio) · copied 2026-12-05 · 197 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/list-agent-versions.md · List Chatbot Studio Agent Versions (formerly Agent Studio) · copied 2026-12-05 · 233 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/get-agent-version.md · Get Chatbot Studio Agent Version (formerly Agent Studio) · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agent-versions/list-agent-versions.md · List Chatbot Studio Agent Versions (formerly Agent Studio) · copied 2026-12-05 · 26 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/agent-basics.md · Chatbot Studio Agent basics (formerly Agent Studio) · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/get-agent.md · Get Chatbot Studio Agent (formerly Agent Studio) · copied 2026-12-05 · 430 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/list-sessions-for-agents.md · List Sessions For Chatbot Studio Agents (formerly Agent Studio) · copied 2026-12-05 · 300 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/get-agent.md · Get Chatbot Studio Agent (formerly Agent Studio) · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/agents/list-sessions-for-agents.md · List Sessions For Chatbot Studio Agents (formerly Agent Studio) · copied 2026-12-05 · 26 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/content-basics.md · Content basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/get-content.md · Get Content · copied 2026-12-05 · 593 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/get-session-trace.md · Get Session Trace · copied 2026-12-05 · 811 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/contents/get-content.md · Get Content · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/get-session-trace.md · Get Session Trace · copied 2026-12-05 · 27 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/session-traces/session-trace-basics.md · Session Trace basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/blocking-continue-session.md · Blocking Continue Session · copied 2026-12-05 · 14956 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/cancel-session.md · Cancel Session · copied 2026-12-05 · 400 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/create-session.md · Create Session · copied 2026-12-05 · 375 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/delete-session.md · Delete Session · copied 2026-12-05 · 125 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-rag-context-for-session.md · Get Rag Context For Session · copied 2026-12-05 · 14617 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-session.md · Get Session · copied 2026-12-05 · 263 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/list-sessions.md · List Sessions · copied 2026-12-05 · 315 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/blocking-continue-session.md · Blocking Continue Session · copied 2026-12-05 · 30 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/cancel-session.md · Cancel Session · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/create-session.md · Create Session · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/delete-session.md · Delete Session · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-rag-context-for-session.md · Get Rag Context For Session · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/get-session.md · Get Session · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/list-sessions.md · List Sessions · copied 2026-12-05 · 28 lines
 - palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/session-basics.md · Session basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/streaming-continue-session.md · Streaming Continue Session · copied 2026-12-05 · 14725 lines
-- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/update-session-title.md · Update Session Title · copied 2026-12-05 · 154 lines
-- palantir/docs/foundry/api/v2/audit-v2-resources/log-files/get-log-file-content.md · Get Log File Content · copied 2026-12-05 · 100 lines
-- palantir/docs/foundry/api/v2/audit-v2-resources/log-files/list-log-files.md · List Log Files · copied 2026-12-05 · 211 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/streaming-continue-session.md · Streaming Continue Session · copied 2026-12-05 · 31 lines
+- palantir/docs/foundry/api/v2/aip-agents-v2-resources/sessions/update-session-title.md · Update Session Title · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/audit-v2-resources/log-files/get-log-file-content.md · Get Log File Content · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/audit-v2-resources/log-files/list-log-files.md · List Log Files · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/audit-v2-resources/log-files/log-file-basics.md · Log File basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/get-record.md · Get Record · copied 2026-12-05 · 2234 lines
-- palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/get-records-batch.md · Get Records Batch · copied 2026-12-05 · 2303 lines
+- palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/get-record.md · Get Record · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/get-records-batch.md · Get Records Batch · copied 2026-12-05 · 28 lines
 - palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/record-basics.md · Record basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/search-records.md · Search Records · copied 2026-12-05 · 3581 lines
+- palantir/docs/foundry/api/v2/checkpoints-v2-resources/records/search-records.md · Search Records · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/connection-basics.md · Connection basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/create-connection.md · Create Connection · copied 2026-12-05 · 5853 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration-connections-batch.md · Get Configuration Connections Batch · copied 2026-12-05 · 2952 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration.md · Get Configuration · copied 2026-12-05 · 2858 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-connection.md · Get Connection · copied 2026-12-05 · 3040 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/update-export-settings-for-connection.md · Update Export Settings For Connection · copied 2026-12-05 · 136 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/update-secrets-for-connection.md · Update Secrets For Connection · copied 2026-12-05 · 168 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/upload-custom-jdbc-drivers-connection.md · Upload Custom Jdbc Drivers Connection · copied 2026-12-05 · 3066 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/create-file-import.md · Create File Import · copied 2026-12-05 · 1176 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/delete-file-import.md · Delete File Import · copied 2026-12-05 · 99 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/execute-file-import.md · Execute File Import · copied 2026-12-05 · 116 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/create-connection.md · Create Connection · copied 2026-12-05 · 28 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration-connections-batch.md · Get Configuration Connections Batch · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-configuration.md · Get Configuration · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/get-connection.md · Get Connection · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/update-export-settings-for-connection.md · Update Export Settings For Connection · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/update-secrets-for-connection.md · Update Secrets For Connection · copied 2026-12-05 · 30 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/connections/upload-custom-jdbc-drivers-connection.md · Upload Custom Jdbc Drivers Connection · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/create-file-import.md · Create File Import · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/delete-file-import.md · Delete File Import · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/execute-file-import.md · Execute File Import · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/file-import-basics.md · File Import basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/get-file-import.md · Get File Import · copied 2026-12-05 · 616 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/list-file-imports.md · List File Imports · copied 2026-12-05 · 675 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/replace-file-import.md · Replace File Import · copied 2026-12-05 · 1140 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/create-table-import.md · Create Table Import · copied 2026-12-05 · 4892 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/delete-table-import.md · Delete Table Import · copied 2026-12-05 · 99 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/execute-table-import.md · Execute Table Import · copied 2026-12-05 · 116 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/get-table-import.md · Get Table Import · copied 2026-12-05 · 2501 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/list-table-imports.md · List Table Imports · copied 2026-12-05 · 2552 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/replace-table-import.md · Replace Table Import · copied 2026-12-05 · 4881 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/get-file-import.md · Get File Import · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/list-file-imports.md · List File Imports · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/file-imports/replace-file-import.md · Replace File Import · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/create-table-import.md · Create Table Import · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/delete-table-import.md · Delete Table Import · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/execute-table-import.md · Execute Table Import · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/get-table-import.md · Get Table Import · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/list-table-imports.md · List Table Imports · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/replace-table-import.md · Replace Table Import · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/connectivity-v2-resources/table-imports/table-import-basics.md · Table Import basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/create-virtual-table.md · Create Virtual Table · copied 2026-12-05 · 990 lines
+- palantir/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/create-virtual-table.md · Create Virtual Table · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/connectivity-v2-resources/virtual-tables/virtual-table-basics.md · Virtual Table basics · copied 2026-12-05 · 11 lines
 - palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/check-report-basics.md · Check Report basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-check-report.md · Get Check Report · copied 2026-12-05 · 3941 lines
-- palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-latest-check-reports.md · Get Latest Check Reports · copied 2026-12-05 · 3981 lines
+- palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-check-report.md · Get Check Report · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/data-health-v2-resources/check-reports/get-latest-check-reports.md · Get Latest Check Reports · copied 2026-12-05 · 26 lines
 - palantir/docs/foundry/api/v2/data-health-v2-resources/checks/check-basics.md · Check basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/create-check.md · Create Check · copied 2026-12-05 · 7499 lines
-- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/delete-check.md · Delete Check · copied 2026-12-05 · 97 lines
-- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/get-check.md · Get Check · copied 2026-12-05 · 3829 lines
-- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/replace-check.md · Replace Check · copied 2026-12-05 · 6642 lines
+- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/create-check.md · Create Check · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/delete-check.md · Delete Check · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/get-check.md · Get Check · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/data-health-v2-resources/checks/replace-check.md · Replace Check · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/datasets-v2-resources/branches/branch-basics.md · Branch basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/create-branch.md · Create Branch · copied 2026-12-05 · 215 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/delete-branch.md · Delete Branch · copied 2026-12-05 · 110 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch-transaction-history.md · Get Branch Transaction History · copied 2026-12-05 · 297 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch.md · Get Branch · copied 2026-12-05 · 138 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/list-branches.md · List Branches · copied 2026-12-05 · 207 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/create-dataset.md · Create Dataset · copied 2026-12-05 · 239 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/create-branch.md · Create Branch · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/delete-branch.md · Delete Branch · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch-transaction-history.md · Get Branch Transaction History · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/get-branch.md · Get Branch · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/branches/list-branches.md · List Branches · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/create-dataset.md · Create Dataset · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/dataset-basics.md · Dataset basics · copied 2026-12-05 · 13 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-check-reports.md · Get Dataset Health Check Reports · copied 2026-12-05 · 4019 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-checks.md · Get Dataset Health Checks · copied 2026-12-05 · 172 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-jobs.md · Get Dataset Jobs · copied 2026-12-05 · 560 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schedules.md · Get Dataset Schedules · copied 2026-12-05 · 197 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schema.md · Get Dataset Schema · copied 2026-12-05 · 463 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset.md · Get Dataset · copied 2026-12-05 · 140 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-schema-datasets-batch.md · Get Schema Datasets Batch · copied 2026-12-05 · 501 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/list-transactions-of-dataset.md · List Transactions Of Dataset · copied 2026-12-05 · 275 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/put-dataset-schema.md · Put Dataset Schema · copied 2026-12-05 · 712 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/read-table-dataset.md · Read Table Dataset · copied 2026-12-05 · 247 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/files/delete-file.md · Delete File · copied 2026-12-05 · 244 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-check-reports.md · Get Dataset Health Check Reports · copied 2026-12-05 · 31 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-health-checks.md · Get Dataset Health Checks · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-jobs.md · Get Dataset Jobs · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schedules.md · Get Dataset Schedules · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset-schema.md · Get Dataset Schema · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-dataset.md · Get Dataset · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/get-schema-datasets-batch.md · Get Schema Datasets Batch · copied 2026-12-05 · 23 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/list-transactions-of-dataset.md · List Transactions Of Dataset · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/put-dataset-schema.md · Put Dataset Schema · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/datasets/read-table-dataset.md · Read Table Dataset · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/files/delete-file.md · Delete File · copied 2026-12-05 · 29 lines
 - palantir/docs/foundry/api/v2/datasets-v2-resources/files/file-basics.md · File basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/files/get-file-content.md · Get File Content · copied 2026-12-05 · 240 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/files/get-file.md · Get File · copied 2026-12-05 · 287 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/files/list-files.md · List Files · copied 2026-12-05 · 348 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/files/upload-file.md · Upload File · copied 2026-12-05 · 349 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/abort-transaction.md · Abort Transaction · copied 2026-12-05 · 219 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/commit-transaction.md · Commit Transaction · copied 2026-12-05 · 219 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/create-transaction.md · Create Transaction · copied 2026-12-05 · 258 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/get-transaction.md · Get Transaction · copied 2026-12-05 · 199 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/files/get-file-content.md · Get File Content · copied 2026-12-05 · 36 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/files/get-file.md · Get File · copied 2026-12-05 · 35 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/files/list-files.md · List Files · copied 2026-12-05 · 37 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/files/upload-file.md · Upload File · copied 2026-12-05 · 32 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/abort-transaction.md · Abort Transaction · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/commit-transaction.md · Commit Transaction · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/create-transaction.md · Create Transaction · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/get-transaction.md · Get Transaction · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/datasets-v2-resources/transactions/transaction-basics.md · Transaction basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/views/add-backing-datasets.md · Add Backing Datasets · copied 2026-12-05 · 551 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/views/add-primary-key.md · Add Primary Key · copied 2026-12-05 · 637 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/views/create-view.md · Create View · copied 2026-12-05 · 806 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/views/get-view.md · Get View · copied 2026-12-05 · 401 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/views/remove-backing-datasets.md · Remove Backing Datasets · copied 2026-12-05 · 544 lines
-- palantir/docs/foundry/api/v2/datasets-v2-resources/views/replace-backing-datasets.md · Replace Backing Datasets · copied 2026-12-05 · 551 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/views/add-backing-datasets.md · Add Backing Datasets · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/views/add-primary-key.md · Add Primary Key · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/views/create-view.md · Create View · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/views/get-view.md · Get View · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/views/remove-backing-datasets.md · Remove Backing Datasets · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/api/v2/datasets-v2-resources/views/replace-backing-datasets.md · Replace Backing Datasets · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/datasets-v2-resources/views/view-basics.md · View basics · copied 2026-12-05 · 24 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/create-folder.md · Create Folder · copied 2026-12-05 · 383 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/create-folder.md · Create Folder · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/folder-basics.md · Folder basics · copied 2026-12-05 · 11 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folder.md · Get Folder · copied 2026-12-05 · 318 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch.md · Get Folders Batch · copied 2026-12-05 · 388 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder.md · List Children Of Folder · copied 2026-12-05 · 487 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references.md · Add Project Resource References · copied 2026-12-05 · 248 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references.md · List Project Resource References · copied 2026-12-05 · 354 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folder.md · Get Folder · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch.md · Get Folders Batch · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder.md · List Children Of Folder · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references.md · Add Project Resource References · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references.md · List Project Resource References · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics.md · Project Resource Reference basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references.md · Remove Project Resource References · copied 2026-12-05 · 138 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations.md · Add Organizations · copied 2026-12-05 · 143 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template.md · Create Project From Template · copied 2026-12-05 · 560 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project.md · Create Project · copied 2026-12-05 · 579 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project.md · Get Project · copied 2026-12-05 · 266 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/list-organizations-of-project.md · List Organizations Of Project · copied 2026-12-05 · 154 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references.md · Remove Project Resource References · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations.md · Add Organizations · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template.md · Create Project From Template · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project.md · Create Project · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project.md · Get Project · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/list-organizations-of-project.md · List Organizations Of Project · copied 2026-12-05 · 18 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/project-basics.md · Project basics · copied 2026-12-05 · 11 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/remove-organizations.md · Remove Organizations · copied 2026-12-05 · 151 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/add-resource-roles.md · Add Resource Roles · copied 2026-12-05 · 223 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles.md · List Resource Roles · copied 2026-12-05 · 273 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles.md · Remove Resource Roles · copied 2026-12-05 · 223 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/remove-organizations.md · Remove Organizations · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/add-resource-roles.md · Add Resource Roles · copied 2026-12-05 · 17 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles.md · List Resource Roles · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles.md · Remove Resource Roles · copied 2026-12-05 · 17 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/resource-role-basics.md · Resource Role basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings.md · Add Markings · copied 2026-12-05 · 159 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource.md · Delete Resource · copied 2026-12-05 · 104 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements.md · Get Access Requirements · copied 2026-12-05 · 232 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path-resources-batch.md · Get By Path Resources Batch · copied 2026-12-05 · 449 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path.md · Get By Path · copied 2026-12-05 · 419 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resource.md · Get Resource · copied 2026-12-05 · 400 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resources-batch.md · Get Resources Batch · copied 2026-12-05 · 472 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/list-markings-of-resource.md · List Markings Of Resource · copied 2026-12-05 · 154 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/permanently-delete-resource.md · Permanently Delete Resource · copied 2026-12-05 · 88 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/remove-markings.md · Remove Markings · copied 2026-12-05 · 159 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings.md · Add Markings · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource.md · Delete Resource · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements.md · Get Access Requirements · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path-resources-batch.md · Get By Path Resources Batch · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-by-path.md · Get By Path · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resource.md · Get Resource · copied 2026-12-05 · 19 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-resources-batch.md · Get Resources Batch · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/list-markings-of-resource.md · List Markings Of Resource · copied 2026-12-05 · 18 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/permanently-delete-resource.md · Permanently Delete Resource · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/remove-markings.md · Remove Markings · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/resource-basics.md · Resource basics · copied 2026-12-05 · 11 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/restore-resource.md · Restore Resource · copied 2026-12-05 · 88 lines
-- palantir/docs/foundry/api/v2/filesystem-v2-resources/spaces/list-spaces.md · List Spaces · copied 2026-12-05 · 312 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/restore-resource.md · Restore Resource · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/spaces/list-spaces.md · List Spaces · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/spaces/space-basics.md · Space basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/functions-v2-resources/queries/execute-query.md · Execute Query · copied 2026-12-05 · 266 lines
-- palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid-queries-batch.md · Get By Rid Queries Batch · copied 2026-12-05 · 7673 lines
-- palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid.md · Get By Rid · copied 2026-12-05 · 7606 lines
-- palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-query.md · Get Query · copied 2026-12-05 · 7626 lines
+- palantir/docs/foundry/api/v2/functions-v2-resources/queries/execute-query.md · Execute Query · copied 2026-12-05 · 35 lines
+- palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid-queries-batch.md · Get By Rid Queries Batch · copied 2026-12-05 · 29 lines
+- palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-by-rid.md · Get By Rid · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/functions-v2-resources/queries/get-query.md · Get Query · copied 2026-12-05 · 27 lines
 - palantir/docs/foundry/api/v2/functions-v2-resources/queries/query-basics.md · Query basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/functions-v2-resources/queries/streaming-execute-query.md · Streaming Execute Query · copied 2026-12-05 · 402 lines
+- palantir/docs/foundry/api/v2/functions-v2-resources/queries/streaming-execute-query.md · Streaming Execute Query · copied 2026-12-05 · 43 lines
 - palantir/docs/foundry/api/v2/general/overview/authentication.md · Authentication · copied 2026-12-05 · 82 lines
 - palantir/docs/foundry/api/v2/general/overview/errors.md · Errors · copied 2026-12-05 · 165 lines
 - palantir/docs/foundry/api/v2/general/overview/getting-started.md · Getting started · copied 2026-12-05 · 168 lines
@@ -243,37 +243,39 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/llm-apis/models/openai-embeddings-proxy.md · OpenAI Embeddings (Proxy) · copied 2026-12-05 · 104 lines
 - palantir/docs/foundry/api/v2/llm-apis/models/openai-responses-proxy.md · OpenAI Responses (Proxy) · copied 2026-12-05 · 103 lines
 - palantir/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/invocation-object-basics.md · Invocation Object basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/render-invocation-object.md · Render Invocation Object · copied 2026-12-05 · 9469 lines
-- palantir/docs/foundry/api/v2/map-rendering-v2-resources/symbols/generic-symbol.md · Generic Symbol · copied 2026-12-05 · 115 lines
+- palantir/docs/foundry/api/v2/map-rendering-v2-resources/invocation-objects/render-invocation-object.md · Render Invocation Object · copied 2026-12-05 · 22 lines
+- palantir/docs/foundry/api/v2/map-rendering-v2-resources/symbols/generic-symbol.md · Generic Symbol · copied 2026-12-05 · 22 lines
 - palantir/docs/foundry/api/v2/map-rendering-v2-resources/symbols/symbol-basics.md · Symbol basics · copied 2026-12-05 · 13 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/abort-media-transaction.md · Abort Media Transaction · copied 2026-12-05 · 97 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/clear-media-item-at-path.md · Clear Media Item At Path · copied 2026-12-05 · 162 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/commit-media-transaction.md · Commit Media Transaction · copied 2026-12-05 · 97 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/create-media-transaction.md · Create Media Transaction · copied 2026-12-05 · 112 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-info.md · Get Media Item Info · copied 2026-12-05 · 240 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-metadata.md · Get Media Item Metadata · copied 2026-12-05 · 2635 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-reference.md · Get Media Item Reference · copied 2026-12-05 · 236 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-rid-by-path.md · Get Media Item Rid By Path · copied 2026-12-05 · 171 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-set.md · Get Media Set · copied 2026-12-05 · 218 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-result.md · Get Transformation Job Result · copied 2026-12-05 · 129 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-status.md · Get Transformation Job Status · copied 2026-12-05 · 158 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/abort-media-transaction.md · Abort Media Transaction · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/clear-media-item-at-path.md · Clear Media Item At Path · copied 2026-12-05 · 32 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/commit-media-transaction.md · Commit Media Transaction · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/create-media-transaction.md · Create Media Transaction · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-info.md · Get Media Item Info · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-metadata.md · Get Media Item Metadata · copied 2026-12-05 · 21 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-reference.md · Get Media Item Reference · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-item-rid-by-path.md · Get Media Item Rid By Path · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-media-set.md · Get Media Set · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-result.md · Get Transformation Job Result · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/get-transformation-job-status.md · Get Transformation Job Status · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/media-set-basics.md · Media Set basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/put-media-item.md · Put Media Item · copied 2026-12-05 · 239 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-media-item.md · Read Media Item · copied 2026-12-05 · 96 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-original-media-item.md · Read Original Media Item · copied 2026-12-05 · 96 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/register-media-item.md · Register Media Item · copied 2026-12-05 · 215 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/transform-media-item.md · Transform Media Item · copied 2026-12-05 · 8390 lines
-- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/upload-media.md · Upload Media · copied 2026-12-05 · 237 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/put-media-item.md · Put Media Item · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-media-item.md · Read Media Item · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/read-original-media-item.md · Read Original Media Item · copied 2026-12-05 · 20 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/register-media-item.md · Register Media Item · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/transform-media-item.md · Transform Media Item · copied 2026-12-05 · 29 lines
+- palantir/docs/foundry/api/v2/media-sets-v2-resources/media-sets/upload-media.md · Upload Media · copied 2026-12-05 · 22 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/experiment-artifact-table-basics.md · Experiment Artifact Table basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/json-experiment-artifact-table.md · Json Experiment Artifact Table · copied 2026-12-05 · 186 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/parquet-experiment-artifact-table.md · Parquet Experiment Artifact Table · copied 2026-12-05 · 158 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/json-experiment-artifact-table.md · Json Experiment Artifact Table · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/artifact-tables/parquet-experiment-artifact-table.md · Parquet Experiment Artifact Table · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/experiment-series-basics.md · Experiment Series basics · copied 2026-12-05 · 9 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/json-experiment-series.md · Json Experiment Series · copied 2026-12-05 · 286 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/parquet-experiment-series.md · Parquet Experiment Series · copied 2026-12-05 · 158 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/json-experiment-series.md · Json Experiment Series · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/experiment-series-list/parquet-experiment-series.md · Parquet Experiment Series · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/experiments/experiment-basics.md · Experiment basics · copied 2026-12-05 · 10 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/experiments/get-experiment.md · Get Experiment · copied 2026-12-05 · 1028 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/experiments/search-experiments.md · Search Experiments · copied 2026-12-05 · 1880 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/create-live-deployment.md · Create Live Deployment · copied 2026-12-05 · 1009 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md · Disable Live Deployment · copied 2026-12-05 · 98 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 560 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 600 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/experiments/get-experiment.md · Get Experiment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/experiments/search-experiments.md · Search Experiments · copied 2026-12-05 · 27 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/create-live-deployment.md · Create Live Deployment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md · Disable Live Deployment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md · Live Deployment basics · copied 2026-12-05 · 9 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/replace-live-deployment.md · Replace Live Deployment · copied 2026-12-05 · 25 lines

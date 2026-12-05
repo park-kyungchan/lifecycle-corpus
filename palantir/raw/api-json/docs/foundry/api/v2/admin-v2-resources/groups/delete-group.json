@@ -1,0 +1,56 @@
+{
+  "type": "endpoint",
+  "endpoint": {
+    "operationId": "v2.deleteGroup",
+    "path": "/api/v2/admin/groups/{groupId}",
+    "operationType": {
+      "type": "delete",
+      "delete": {}
+    },
+    "description": "Delete the Group with the specified id.\n\nThird-party applications using this endpoint via OAuth2 must request the following operation scope: `api:admin-write`.\n",
+    "scopes": [
+      {
+        "name": "api:admin-write"
+      }
+    ],
+    "pathParameters": [
+      {
+        "name": "groupId",
+        "description": "A Foundry Group ID.",
+        "generalDescription": null,
+        "type": {
+          "type": "stringType",
+          "stringType": {}
+        },
+        "required": true,
+        "format": {
+          "type": "stringFormat",
+          "stringFormat": {}
+        },
+        "example": "0d1fe74e-2b70-4a93-9b1a-80070637788b",
+        "children": []
+      }
+    ],
+    "queryParameters": [],
+    "request": null,
+    "response": null,
+    "errorResponses": [
+      {
+        "name": "DeleteGroupPermissionDenied",
+        "errorCode": "PERMISSION_DENIED",
+        "description": "Could not delete the Group.",
+        "parameters": [
+          "groupId"
+        ]
+      },
+      {
+        "name": "GroupNotFound",
+        "errorCode": "NOT_FOUND",
+        "description": "The given Group could not be found.",
+        "parameters": [
+          "groupId"
+        ]
+      }
+    ]
+  }
+}

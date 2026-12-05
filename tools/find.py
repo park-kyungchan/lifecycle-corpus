@@ -8,9 +8,9 @@ it begins a word ("limit" finds "limits"). Every word must occur within WINDOW l
 line, or in the heading path above it. Words are expanded through palantir/index/aliases.jsonl when
 that file exists: a word or phrase equal to an alias's old or new name also finds the other name.
 
-Searched: palantir/docs/** (an API endpoint page under docs/<product>/api/ only above its
-"## Content as served" JSON body), palantir/writing/** and the "## Transcript" section of each
-palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every README.md and INDEX.md of talks/,
+Searched: palantir/docs/** (an API endpoint page under docs/<product>/api/ only above its last line
+"Content as served (<kind>), as JSON: <raw path>", R57, or above an inline "## Content as served"
+JSON body), palantir/writing/** and the "## Transcript" section of each palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every README.md and INDEX.md of talks/,
 and each copy whose manifest record holds same_as (cite the copy it names).
 
 One block a hit, ranked: words found in the title first, then in the heading path, then the density
@@ -41,7 +41,7 @@ PER_FILE = 3
 WINDOW = 3
 SPAN = 40
 LINE_SHOWN = 300
-API_BODY = "\n## Content as served"
+API_BODY = re.compile(r"\n(?:## Content as served|Content as served \([^)\n]*\), as JSON: )")
 HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
 CLASS_RANK = {"documentation": 0, "writing": 1, "community": 1, "talk transcript": 2}
@@ -260,9 +260,9 @@ def search_file(root, rel, rec, dates, regs, needles):
     if not all(any(n in low for n in ns) for ns in needles):
         return []
     if "/api/" in rel:
-        cut = text.find(API_BODY)
-        if cut >= 0:
-            text = text[:cut]
+        cut = API_BODY.search(text)
+        if cut:
+            text = text[:cut.start()]
     lines = text.split("\n")
     fm, start = front_matter(lines)
     paths, sects, heads = outline(lines, start)
