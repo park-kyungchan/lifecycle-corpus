@@ -525,6 +525,9 @@
 {"url": "https://www.palantir.com/docs/foundry/announcements/2026-12/", "section": "foundry/announcements", "title": "December 2026", "path": "palantir/docs/foundry/announcements/2026-12.md"}
 {"url": "https://www.palantir.com/docs/foundry/announcements/release-notes/", "section": "foundry/announcements", "title": "Release notes", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/", "section": "foundry/api-reference", "title": "API Reference ↗", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-configure/", "section": "foundry/api-reference", "title": "@configure annotation", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform/", "section": "foundry/api-reference", "title": "@lightweight decorator", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transforminput/", "section": "foundry/api-reference", "title": "transform input types", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/app-building/analytics-operations/", "section": "foundry/app-building", "title": "Connecting analytics to operations", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/app-building/curating-apps/", "section": "foundry/app-building", "title": "Curating apps in Applications Portal", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/app-building/operational-apps/", "section": "foundry/app-building", "title": "What is an operational application?", "path": null}
@@ -1303,7 +1306,7 @@
 {"url": "https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/", "section": "foundry/evaluate-models", "title": "MetricSet reference", "path": "palantir/docs/foundry/evaluate-models/metric-sets-reference.md"}
 {"url": "https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/", "section": "foundry/evaluate-models", "title": "Automatically evaluate model performance", "path": "palantir/docs/foundry/evaluate-models/model-evaluation-automatic.md"}
 {"url": "https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/", "section": "foundry/evaluate-models", "title": "Evaluate model performance in code", "path": "palantir/docs/foundry/evaluate-models/model-evaluation-code.md"}
-{"url": "https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/", "section": "foundry/evaluate-models", "title": "Review model metrics in the evaluation dashboard", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/", "section": "foundry/evaluate-models", "title": "Review model metrics in the evaluation dashboard", "path": "palantir/docs/foundry/evaluate-models/review-model-metrics.md"}
 {"url": "https://www.palantir.com/docs/foundry/flow-capture/generate-documentation/", "section": "foundry/flow-capture", "title": "Generate documentation from a workflow", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/flow-capture/overview/", "section": "foundry/flow-capture", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/flow-capture/record-a-workflow/", "section": "foundry/flow-capture", "title": "Record a workflow", "path": null}
@@ -1619,46 +1622,46 @@
 {"url": "https://www.palantir.com/docs/foundry/insight/save-and-share/", "section": "foundry/insight", "title": "Save and share a workbook", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/insight/table-insight/", "section": "foundry/insight", "title": "Tables", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/insight/transform-card/", "section": "foundry/insight", "title": "Transform card", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/auto-serialization-reference/", "section": "foundry/integrate-models", "title": "API: Model save and load", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/container-model-adapter-example/", "section": "foundry/integrate-models", "title": "Example: Implement a container model adapter", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/container-models-faq/", "section": "foundry/integrate-models", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/container-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluation-reference/", "section": "foundry/integrate-models", "title": "API: Model evaluations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-builtin/", "section": "foundry/integrate-models", "title": "Built-in evaluators", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-faq/", "section": "foundry/integrate-models", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-visualize/", "section": "foundry/integrate-models", "title": "Visualize evaluations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-writing/", "section": "foundry/integrate-models", "title": "Author and run evaluations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/experiment-reference/", "section": "foundry/integrate-models", "title": "API: Model experiments", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/experiments-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/experiments-visualize/", "section": "foundry/integrate-models", "title": "Visualize experiments", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-databricks/", "section": "foundry/integrate-models", "title": "Example: Integrate a Databricks model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-open-ai/", "section": "foundry/integrate-models", "title": "Example: Integrate an Open AI model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-sagemaker/", "section": "foundry/integrate-models", "title": "Example: Integrate a SageMaker model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-vertex-ai/", "section": "foundry/integrate-models", "title": "Example: Integrate a Vertex AI model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection/", "section": "foundry/integrate-models", "title": "Integrate an externally hosted model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/import-huggingface-models/", "section": "foundry/integrate-models", "title": "Import a Hugging Face model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/instrumentation-telemetry/", "section": "foundry/integrate-models", "title": "Instrumentation and telemetry", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/integrate-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/language-models-adapters/", "section": "foundry/integrate-models", "title": "API: Language model adapters", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/language-models-generic-chat-completion/", "section": "foundry/integrate-models", "title": "API: Generic chat completion", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/language-models-transforms-inputs/", "section": "foundry/integrate-models", "title": "API: Language model transform inputs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-api/", "section": "foundry/integrate-models", "title": "Model API definition", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-creation/", "section": "foundry/integrate-models", "title": "Creating model adapters", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-reference/", "section": "foundry/integrate-models", "title": "API: ModelAdapter reference", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories-sklearn/", "section": "foundry/integrate-models", "title": "Example: Binary classification with scikit-learn", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories/", "section": "foundry/integrate-models", "title": "Train in Code Repositories", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-workspaces/", "section": "foundry/integrate-models", "title": "Train in a Jupyter® notebook", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-files-iris/", "section": "foundry/integrate-models", "title": "Example: Upload a scikit-learn model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-files/", "section": "foundry/integrate-models", "title": "Upload a model from pre-trained files", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-osdk/", "section": "foundry/integrate-models", "title": "Model adapters in the Ontology", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/serialization/", "section": "foundry/integrate-models", "title": "Model serialization", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/spark-distributed-model-training/", "section": "foundry/integrate-models", "title": "Spark distributed model training", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/spark-models/", "section": "foundry/integrate-models", "title": "Spark ML models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/transform-model-input/", "section": "foundry/integrate-models", "title": "API: ModelInput in transforms", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/upgrade-model-adapter/", "section": "foundry/integrate-models", "title": "Upgrade Model Adapter Without Retraining", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/integrate-models/upload-image-container-model/", "section": "foundry/integrate-models", "title": "Upload images with a container model", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/auto-serialization-reference/", "section": "foundry/integrate-models", "title": "API: Model save and load", "path": "palantir/docs/foundry/integrate-models/auto-serialization-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/container-model-adapter-example/", "section": "foundry/integrate-models", "title": "Example: Implement a container model adapter", "path": "palantir/docs/foundry/integrate-models/container-model-adapter-example.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/container-models-faq/", "section": "foundry/integrate-models", "title": "FAQ", "path": "palantir/docs/foundry/integrate-models/container-models-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/container-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": "palantir/docs/foundry/integrate-models/container-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluation-reference/", "section": "foundry/integrate-models", "title": "API: Model evaluations", "path": "palantir/docs/foundry/integrate-models/evaluation-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-builtin/", "section": "foundry/integrate-models", "title": "Built-in evaluators", "path": "palantir/docs/foundry/integrate-models/evaluations-builtin.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-faq/", "section": "foundry/integrate-models", "title": "FAQ", "path": "palantir/docs/foundry/integrate-models/evaluations-faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": "palantir/docs/foundry/integrate-models/evaluations-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-visualize/", "section": "foundry/integrate-models", "title": "Visualize evaluations", "path": "palantir/docs/foundry/integrate-models/evaluations-visualize.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/evaluations-writing/", "section": "foundry/integrate-models", "title": "Author and run evaluations", "path": "palantir/docs/foundry/integrate-models/evaluations-writing.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/experiment-reference/", "section": "foundry/integrate-models", "title": "API: Model experiments", "path": "palantir/docs/foundry/integrate-models/experiment-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/experiments-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": "palantir/docs/foundry/integrate-models/experiments-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/experiments-visualize/", "section": "foundry/integrate-models", "title": "Visualize experiments", "path": "palantir/docs/foundry/integrate-models/experiments-visualize.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-databricks/", "section": "foundry/integrate-models", "title": "Example: Integrate a Databricks model", "path": "palantir/docs/foundry/integrate-models/external-model-connection-databricks.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-open-ai/", "section": "foundry/integrate-models", "title": "Example: Integrate an Open AI model", "path": "palantir/docs/foundry/integrate-models/external-model-connection-open-ai.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-sagemaker/", "section": "foundry/integrate-models", "title": "Example: Integrate a SageMaker model", "path": "palantir/docs/foundry/integrate-models/external-model-connection-sagemaker.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-vertex-ai/", "section": "foundry/integrate-models", "title": "Example: Integrate a Vertex AI model", "path": "palantir/docs/foundry/integrate-models/external-model-connection-vertex-ai.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/external-model-connection/", "section": "foundry/integrate-models", "title": "Integrate an externally hosted model", "path": "palantir/docs/foundry/integrate-models/external-model-connection.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/import-huggingface-models/", "section": "foundry/integrate-models", "title": "Import a Hugging Face model", "path": "palantir/docs/foundry/integrate-models/import-huggingface-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/instrumentation-telemetry/", "section": "foundry/integrate-models", "title": "Instrumentation and telemetry", "path": "palantir/docs/foundry/integrate-models/instrumentation-telemetry.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/integrate-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": "palantir/docs/foundry/integrate-models/integrate-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/language-models-adapters/", "section": "foundry/integrate-models", "title": "API: Language model adapters", "path": "palantir/docs/foundry/integrate-models/language-models-adapters.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/language-models-generic-chat-completion/", "section": "foundry/integrate-models", "title": "API: Generic chat completion", "path": "palantir/docs/foundry/integrate-models/language-models-generic-chat-completion.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/language-models-transforms-inputs/", "section": "foundry/integrate-models", "title": "API: Language model transform inputs", "path": "palantir/docs/foundry/integrate-models/language-models-transforms-inputs.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-api/", "section": "foundry/integrate-models", "title": "Model API definition", "path": "palantir/docs/foundry/integrate-models/model-adapter-api.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-creation/", "section": "foundry/integrate-models", "title": "Creating model adapters", "path": "palantir/docs/foundry/integrate-models/model-adapter-creation.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-overview/", "section": "foundry/integrate-models", "title": "Overview", "path": "palantir/docs/foundry/integrate-models/model-adapter-overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-adapter-reference/", "section": "foundry/integrate-models", "title": "API: ModelAdapter reference", "path": "palantir/docs/foundry/integrate-models/model-adapter-reference.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories-sklearn/", "section": "foundry/integrate-models", "title": "Example: Binary classification with scikit-learn", "path": "palantir/docs/foundry/integrate-models/model-asset-code-repositories-sklearn.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories/", "section": "foundry/integrate-models", "title": "Train in Code Repositories", "path": "palantir/docs/foundry/integrate-models/model-asset-code-repositories.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-workspaces/", "section": "foundry/integrate-models", "title": "Train in a Jupyter® notebook", "path": "palantir/docs/foundry/integrate-models/model-asset-code-workspaces.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-files-iris/", "section": "foundry/integrate-models", "title": "Example: Upload a scikit-learn model", "path": "palantir/docs/foundry/integrate-models/model-asset-files-iris.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-files/", "section": "foundry/integrate-models", "title": "Upload a model from pre-trained files", "path": "palantir/docs/foundry/integrate-models/model-asset-files.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/model-asset-osdk/", "section": "foundry/integrate-models", "title": "Model adapters in the Ontology", "path": "palantir/docs/foundry/integrate-models/model-asset-osdk.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/serialization/", "section": "foundry/integrate-models", "title": "Model serialization", "path": "palantir/docs/foundry/integrate-models/serialization.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/spark-distributed-model-training/", "section": "foundry/integrate-models", "title": "Spark distributed model training", "path": "palantir/docs/foundry/integrate-models/spark-distributed-model-training.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/spark-models/", "section": "foundry/integrate-models", "title": "Spark ML models", "path": "palantir/docs/foundry/integrate-models/spark-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/transform-model-input/", "section": "foundry/integrate-models", "title": "API: ModelInput in transforms", "path": "palantir/docs/foundry/integrate-models/transform-model-input.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/upgrade-model-adapter/", "section": "foundry/integrate-models", "title": "Upgrade Model Adapter Without Retraining", "path": "palantir/docs/foundry/integrate-models/upgrade-model-adapter.md"}
+{"url": "https://www.palantir.com/docs/foundry/integrate-models/upload-image-container-model/", "section": "foundry/integrate-models", "title": "Upload images with a container model", "path": "palantir/docs/foundry/integrate-models/upload-image-container-model.md"}
 {"url": "https://www.palantir.com/docs/foundry/interfaces/create-interface/", "section": "foundry/interfaces", "title": "Create an interface", "path": "palantir/docs/foundry/interfaces/create-interface.md"}
 {"url": "https://www.palantir.com/docs/foundry/interfaces/edit-interface-definition/", "section": "foundry/interfaces", "title": "Edit an interface definition", "path": "palantir/docs/foundry/interfaces/edit-interface-definition.md"}
 {"url": "https://www.palantir.com/docs/foundry/interfaces/edit-interface-implementation/", "section": "foundry/interfaces", "title": "Edit an interface implementation", "path": "palantir/docs/foundry/interfaces/edit-interface-implementation.md"}
@@ -1779,39 +1782,39 @@
 {"url": "https://www.palantir.com/docs/foundry/migrate-models/how-to/", "section": "foundry/migrate-models", "title": "Migration instructions: foundry_ml [planned deprecation] to palantir_models", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/", "section": "foundry/migrate-models", "title": "Palantir models migration FAQ", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/migrate-models/overview/", "section": "foundry/migrate-models", "title": "Migrate to foundry_ml [planned deprecation] to palantir_models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-catalog/model-deprecation/", "section": "foundry/model-catalog", "title": "Model deprecation", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-catalog/overview/", "section": "foundry/model-catalog", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/evaluations/", "section": "foundry/model-integration", "title": "Evaluations", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/experiments/", "section": "foundry/model-integration", "title": "Experiments", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/functions-on-models/", "section": "foundry/model-integration", "title": "Functions on models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/getting-started/", "section": "foundry/model-integration", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/gpu-training/", "section": "foundry/model-integration", "title": "Train models with GPUs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/marketplace-models/", "section": "foundry/model-integration", "title": "Deploy models with DevOps and Marketplace", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/model-functions-guide/", "section": "foundry/model-integration", "title": "Model functions", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/model-studio/", "section": "foundry/model-integration", "title": "Model Studio", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/models/", "section": "foundry/model-integration", "title": "Models", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/objectives/", "section": "foundry/model-integration", "title": "Modeling Objectives", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/overview/", "section": "foundry/model-integration", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-conclusion/", "section": "foundry/model-integration", "title": "Conclusion and next steps", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-evaluate-manage-models/", "section": "foundry/model-integration", "title": "Evaluate a model in the Modeling Objectives application", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-intro/", "section": "foundry/model-integration", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-productionize/", "section": "foundry/model-integration", "title": "Productionize a model", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-set-up-project/", "section": "foundry/model-integration", "title": "Set up a machine learning project in Foundry", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-train-code-repositories/", "section": "foundry/model-integration", "title": "Train a model in Code Repositories", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-train-jupyter-notebook/", "section": "foundry/model-integration", "title": "Train a model in Jupyter® notebooks", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-train-model-studio/", "section": "foundry/model-integration", "title": "Train a model in Model Studio", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-integration/what-to-use/", "section": "foundry/model-integration", "title": "Selecting the right modeling tool", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/branching/", "section": "foundry/model-studio", "title": "Branching", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/configuration-compute-resources/", "section": "foundry/model-studio", "title": "Compute resources", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/configuration-inputs/", "section": "foundry/model-studio", "title": "Inputs", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/core-concepts/", "section": "foundry/model-studio", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/faq/", "section": "foundry/model-studio", "title": "FAQ", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/navigation/", "section": "foundry/model-studio", "title": "Navigation", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/model-catalog/model-deprecation/", "section": "foundry/model-catalog", "title": "Model deprecation", "path": "palantir/docs/foundry/model-catalog/model-deprecation.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-catalog/overview/", "section": "foundry/model-catalog", "title": "Overview", "path": "palantir/docs/foundry/model-catalog/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/evaluations/", "section": "foundry/model-integration", "title": "Evaluations", "path": "palantir/docs/foundry/model-integration/evaluations.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/experiments/", "section": "foundry/model-integration", "title": "Experiments", "path": "palantir/docs/foundry/model-integration/experiments.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/functions-on-models/", "section": "foundry/model-integration", "title": "Functions on models", "path": "palantir/docs/foundry/model-integration/functions-on-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/getting-started/", "section": "foundry/model-integration", "title": "Getting started", "path": "palantir/docs/foundry/model-integration/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/gpu-training/", "section": "foundry/model-integration", "title": "Train models with GPUs", "path": "palantir/docs/foundry/model-integration/gpu-training.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/marketplace-models/", "section": "foundry/model-integration", "title": "Deploy models with DevOps and Marketplace", "path": "palantir/docs/foundry/model-integration/marketplace-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/model-functions-guide/", "section": "foundry/model-integration", "title": "Model functions", "path": "palantir/docs/foundry/model-integration/model-functions-guide.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/model-studio/", "section": "foundry/model-integration", "title": "Model Studio", "path": "palantir/docs/foundry/model-integration/model-studio.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/models/", "section": "foundry/model-integration", "title": "Models", "path": "palantir/docs/foundry/model-integration/models.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/objectives/", "section": "foundry/model-integration", "title": "Modeling Objectives", "path": "palantir/docs/foundry/model-integration/objectives.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/overview/", "section": "foundry/model-integration", "title": "Overview", "path": "palantir/docs/foundry/model-integration/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-conclusion/", "section": "foundry/model-integration", "title": "Conclusion and next steps", "path": "palantir/docs/foundry/model-integration/tutorial-conclusion.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-evaluate-manage-models/", "section": "foundry/model-integration", "title": "Evaluate a model in the Modeling Objectives application", "path": "palantir/docs/foundry/model-integration/tutorial-evaluate-manage-models.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-intro/", "section": "foundry/model-integration", "title": "Overview", "path": "palantir/docs/foundry/model-integration/tutorial-intro.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-productionize/", "section": "foundry/model-integration", "title": "Productionize a model", "path": "palantir/docs/foundry/model-integration/tutorial-productionize.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-set-up-project/", "section": "foundry/model-integration", "title": "Set up a machine learning project in Foundry", "path": "palantir/docs/foundry/model-integration/tutorial-set-up-project.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-train-code-repositories/", "section": "foundry/model-integration", "title": "Train a model in Code Repositories", "path": "palantir/docs/foundry/model-integration/tutorial-train-code-repositories.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-train-jupyter-notebook/", "section": "foundry/model-integration", "title": "Train a model in Jupyter® notebooks", "path": "palantir/docs/foundry/model-integration/tutorial-train-jupyter-notebook.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/tutorial-train-model-studio/", "section": "foundry/model-integration", "title": "Train a model in Model Studio", "path": "palantir/docs/foundry/model-integration/tutorial-train-model-studio.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-integration/what-to-use/", "section": "foundry/model-integration", "title": "Selecting the right modeling tool", "path": "palantir/docs/foundry/model-integration/what-to-use.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/branching/", "section": "foundry/model-studio", "title": "Branching", "path": "palantir/docs/foundry/model-studio/branching.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/configuration-compute-resources/", "section": "foundry/model-studio", "title": "Compute resources", "path": "palantir/docs/foundry/model-studio/configuration-compute-resources.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/configuration-inputs/", "section": "foundry/model-studio", "title": "Inputs", "path": "palantir/docs/foundry/model-studio/configuration-inputs.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/core-concepts/", "section": "foundry/model-studio", "title": "Core concepts", "path": "palantir/docs/foundry/model-studio/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/faq/", "section": "foundry/model-studio", "title": "FAQ", "path": "palantir/docs/foundry/model-studio/faq.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/navigation/", "section": "foundry/model-studio", "title": "Navigation", "path": "palantir/docs/foundry/model-studio/navigation.md"}
 {"url": "https://www.palantir.com/docs/foundry/model-studio/overview/", "section": "foundry/model-studio", "title": "Overview", "path": "palantir/docs/foundry/model-studio/overview.md"}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-classification/", "section": "foundry/model-studio", "title": "Classification", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-regression/", "section": "foundry/model-studio", "title": "Regression", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/", "section": "foundry/model-studio", "title": "Time series forecasting", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/model-studio/troubleshooting/", "section": "foundry/model-studio", "title": "Troubleshooting", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-classification/", "section": "foundry/model-studio", "title": "Classification", "path": "palantir/docs/foundry/model-studio/trainers-classification.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-regression/", "section": "foundry/model-studio", "title": "Regression", "path": "palantir/docs/foundry/model-studio/trainers-regression.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/", "section": "foundry/model-studio", "title": "Time series forecasting", "path": "palantir/docs/foundry/model-studio/trainers-timeseries-forecasting.md"}
+{"url": "https://www.palantir.com/docs/foundry/model-studio/troubleshooting/", "section": "foundry/model-studio", "title": "Troubleshooting", "path": "palantir/docs/foundry/model-studio/troubleshooting.md"}
 {"url": "https://www.palantir.com/docs/foundry/monitoring-views/alert-debug-page/", "section": "foundry/monitoring-views", "title": "Alert debug page", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/monitoring-views/check-groups/", "section": "foundry/monitoring-views", "title": "Check groups [Sunset]", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/monitoring-views/core-concepts/", "section": "foundry/monitoring-views", "title": "Core concepts", "path": null}
@@ -1984,8 +1987,8 @@
 {"url": "https://www.palantir.com/docs/foundry/object-views/widgets-layout/", "section": "foundry/object-views", "title": "Layout", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/", "section": "foundry/object-views", "title": "Properties and Links", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/object-views/widgets-visualization/", "section": "foundry/object-views", "title": "Visualization", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/observability/dashboards/", "section": "foundry/observability", "title": "Dashboards", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/observability/data-health/", "section": "foundry/observability", "title": "Data Health", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/observability/dashboards/", "section": "foundry/observability", "title": "Dashboards", "path": "palantir/docs/foundry/observability/dashboards.md"}
+{"url": "https://www.palantir.com/docs/foundry/observability/data-health/", "section": "foundry/observability", "title": "Data Health", "path": "palantir/docs/foundry/observability/data-health.md"}
 {"url": "https://www.palantir.com/docs/foundry/observability/overview/", "section": "foundry/observability", "title": "Overview", "path": "palantir/docs/foundry/observability/overview.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/branching-ontology/", "section": "foundry/ontologies", "title": "Overview", "path": "palantir/docs/foundry/ontologies/branching-ontology.md"}
 {"url": "https://www.palantir.com/docs/foundry/ontologies/compute-usage/", "section": "foundry/ontologies", "title": "Ontology indexing compute", "path": "palantir/docs/foundry/ontologies/compute-usage.md"}
@@ -2998,7 +3001,7 @@
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2022/", "section": "foundry/release-notes", "title": "2022", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2023/", "section": "foundry/release-notes", "title": "2023", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2024/", "section": "foundry/release-notes", "title": "2024", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/release-notes/2025/", "section": "foundry/release-notes", "title": "2025", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/release-notes/2025/", "section": "foundry/release-notes", "title": "2025", "path": "palantir/docs/foundry/release-notes/2025.md"}
 {"url": "https://www.palantir.com/docs/foundry/release-notes/2026/", "section": "foundry/release-notes", "title": "2026", "path": "palantir/docs/foundry/release-notes/2026.md"}
 {"url": "https://www.palantir.com/docs/foundry/reports/add-content-from-other-apps/", "section": "foundry/reports", "title": "Add content from other Foundry applications", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/reports/add-content/", "section": "foundry/reports", "title": "Add content", "path": null}

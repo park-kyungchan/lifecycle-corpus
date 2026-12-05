@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 2 | 282 |
-| `docs/foundry` | 418 | 3261 |
+| `docs/foundry` | 494 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 2 | 2 |
@@ -748,11 +748,14 @@ Hierarchical catalog of documentation pages and other official publications.
 | December 2026 | palantir/docs/foundry/announcements/2026-12.md | https://www.palantir.com/docs/foundry/announcements/2026-12/ |
 | Release notes | not copied | https://www.palantir.com/docs/foundry/announcements/release-notes/ |
 
-#### foundry/api-reference (0/1 copied)
+#### foundry/api-reference (0/4 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | API Reference ↗ | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/ |
+| @configure annotation | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-configure/ |
+| @lightweight decorator | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transform/ |
+| transform input types | not copied | https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transforminput/ |
 
 #### foundry/app-building (0/5 copied)
 
@@ -1710,7 +1713,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Email suppression management | not copied | https://www.palantir.com/docs/foundry/email/email-suppression-management/ |
 | Overview | not copied | https://www.palantir.com/docs/foundry/email/overview/ |
 
-#### foundry/evaluate-models (7/8 copied)
+#### foundry/evaluate-models (8/8 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
@@ -1721,7 +1724,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | MetricSet reference | palantir/docs/foundry/evaluate-models/metric-sets-reference.md | https://www.palantir.com/docs/foundry/evaluate-models/metric-sets-reference/ |
 | Automatically evaluate model performance | palantir/docs/foundry/evaluate-models/model-evaluation-automatic.md | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/ |
 | Evaluate model performance in code | palantir/docs/foundry/evaluate-models/model-evaluation-code.md | https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-code/ |
-| Review model metrics in the evaluation dashboard | not copied | https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/ |
+| Review model metrics in the evaluation dashboard | palantir/docs/foundry/evaluate-models/review-model-metrics.md | https://www.palantir.com/docs/foundry/evaluate-models/review-model-metrics/ |
 
 #### foundry/flow-capture (0/3 copied)
 
@@ -2123,50 +2126,50 @@ Hierarchical catalog of documentation pages and other official publications.
 | Tables | not copied | https://www.palantir.com/docs/foundry/insight/table-insight/ |
 | Transform card | not copied | https://www.palantir.com/docs/foundry/insight/transform-card/ |
 
-#### foundry/integrate-models (0/40 copied)
+#### foundry/integrate-models (40/40 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| API: Model save and load | not copied | https://www.palantir.com/docs/foundry/integrate-models/auto-serialization-reference/ |
-| Example: Implement a container model adapter | not copied | https://www.palantir.com/docs/foundry/integrate-models/container-model-adapter-example/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/integrate-models/container-models-faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/container-overview/ |
-| API: Model evaluations | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluation-reference/ |
-| Built-in evaluators | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-builtin/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-faq/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-overview/ |
-| Visualize evaluations | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-visualize/ |
-| Author and run evaluations | not copied | https://www.palantir.com/docs/foundry/integrate-models/evaluations-writing/ |
-| API: Model experiments | not copied | https://www.palantir.com/docs/foundry/integrate-models/experiment-reference/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/experiments-overview/ |
-| Visualize experiments | not copied | https://www.palantir.com/docs/foundry/integrate-models/experiments-visualize/ |
-| Example: Integrate a Databricks model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-databricks/ |
-| Example: Integrate an Open AI model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-open-ai/ |
-| Example: Integrate a SageMaker model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-sagemaker/ |
-| Example: Integrate a Vertex AI model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-vertex-ai/ |
-| Integrate an externally hosted model | not copied | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection/ |
-| Import a Hugging Face model | not copied | https://www.palantir.com/docs/foundry/integrate-models/import-huggingface-models/ |
-| Instrumentation and telemetry | not copied | https://www.palantir.com/docs/foundry/integrate-models/instrumentation-telemetry/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/integrate-overview/ |
-| API: Language model adapters | not copied | https://www.palantir.com/docs/foundry/integrate-models/language-models-adapters/ |
-| API: Generic chat completion | not copied | https://www.palantir.com/docs/foundry/integrate-models/language-models-generic-chat-completion/ |
-| API: Language model transform inputs | not copied | https://www.palantir.com/docs/foundry/integrate-models/language-models-transforms-inputs/ |
-| Model API definition | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-api/ |
-| Creating model adapters | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-creation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-overview/ |
-| API: ModelAdapter reference | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-reference/ |
-| Example: Binary classification with scikit-learn | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories-sklearn/ |
-| Train in Code Repositories | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories/ |
-| Train in a Jupyter® notebook | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-workspaces/ |
-| Example: Upload a scikit-learn model | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-files-iris/ |
-| Upload a model from pre-trained files | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-files/ |
-| Model adapters in the Ontology | not copied | https://www.palantir.com/docs/foundry/integrate-models/model-asset-osdk/ |
-| Model serialization | not copied | https://www.palantir.com/docs/foundry/integrate-models/serialization/ |
-| Spark distributed model training | not copied | https://www.palantir.com/docs/foundry/integrate-models/spark-distributed-model-training/ |
-| Spark ML models | not copied | https://www.palantir.com/docs/foundry/integrate-models/spark-models/ |
-| API: ModelInput in transforms | not copied | https://www.palantir.com/docs/foundry/integrate-models/transform-model-input/ |
-| Upgrade Model Adapter Without Retraining | not copied | https://www.palantir.com/docs/foundry/integrate-models/upgrade-model-adapter/ |
-| Upload images with a container model | not copied | https://www.palantir.com/docs/foundry/integrate-models/upload-image-container-model/ |
+| API: Model save and load | palantir/docs/foundry/integrate-models/auto-serialization-reference.md | https://www.palantir.com/docs/foundry/integrate-models/auto-serialization-reference/ |
+| Example: Implement a container model adapter | palantir/docs/foundry/integrate-models/container-model-adapter-example.md | https://www.palantir.com/docs/foundry/integrate-models/container-model-adapter-example/ |
+| FAQ | palantir/docs/foundry/integrate-models/container-models-faq.md | https://www.palantir.com/docs/foundry/integrate-models/container-models-faq/ |
+| Overview | palantir/docs/foundry/integrate-models/container-overview.md | https://www.palantir.com/docs/foundry/integrate-models/container-overview/ |
+| API: Model evaluations | palantir/docs/foundry/integrate-models/evaluation-reference.md | https://www.palantir.com/docs/foundry/integrate-models/evaluation-reference/ |
+| Built-in evaluators | palantir/docs/foundry/integrate-models/evaluations-builtin.md | https://www.palantir.com/docs/foundry/integrate-models/evaluations-builtin/ |
+| FAQ | palantir/docs/foundry/integrate-models/evaluations-faq.md | https://www.palantir.com/docs/foundry/integrate-models/evaluations-faq/ |
+| Overview | palantir/docs/foundry/integrate-models/evaluations-overview.md | https://www.palantir.com/docs/foundry/integrate-models/evaluations-overview/ |
+| Visualize evaluations | palantir/docs/foundry/integrate-models/evaluations-visualize.md | https://www.palantir.com/docs/foundry/integrate-models/evaluations-visualize/ |
+| Author and run evaluations | palantir/docs/foundry/integrate-models/evaluations-writing.md | https://www.palantir.com/docs/foundry/integrate-models/evaluations-writing/ |
+| API: Model experiments | palantir/docs/foundry/integrate-models/experiment-reference.md | https://www.palantir.com/docs/foundry/integrate-models/experiment-reference/ |
+| Overview | palantir/docs/foundry/integrate-models/experiments-overview.md | https://www.palantir.com/docs/foundry/integrate-models/experiments-overview/ |
+| Visualize experiments | palantir/docs/foundry/integrate-models/experiments-visualize.md | https://www.palantir.com/docs/foundry/integrate-models/experiments-visualize/ |
+| Example: Integrate a Databricks model | palantir/docs/foundry/integrate-models/external-model-connection-databricks.md | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-databricks/ |
+| Example: Integrate an Open AI model | palantir/docs/foundry/integrate-models/external-model-connection-open-ai.md | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-open-ai/ |
+| Example: Integrate a SageMaker model | palantir/docs/foundry/integrate-models/external-model-connection-sagemaker.md | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-sagemaker/ |
+| Example: Integrate a Vertex AI model | palantir/docs/foundry/integrate-models/external-model-connection-vertex-ai.md | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection-vertex-ai/ |
+| Integrate an externally hosted model | palantir/docs/foundry/integrate-models/external-model-connection.md | https://www.palantir.com/docs/foundry/integrate-models/external-model-connection/ |
+| Import a Hugging Face model | palantir/docs/foundry/integrate-models/import-huggingface-models.md | https://www.palantir.com/docs/foundry/integrate-models/import-huggingface-models/ |
+| Instrumentation and telemetry | palantir/docs/foundry/integrate-models/instrumentation-telemetry.md | https://www.palantir.com/docs/foundry/integrate-models/instrumentation-telemetry/ |
+| Overview | palantir/docs/foundry/integrate-models/integrate-overview.md | https://www.palantir.com/docs/foundry/integrate-models/integrate-overview/ |
+| API: Language model adapters | palantir/docs/foundry/integrate-models/language-models-adapters.md | https://www.palantir.com/docs/foundry/integrate-models/language-models-adapters/ |
+| API: Generic chat completion | palantir/docs/foundry/integrate-models/language-models-generic-chat-completion.md | https://www.palantir.com/docs/foundry/integrate-models/language-models-generic-chat-completion/ |
+| API: Language model transform inputs | palantir/docs/foundry/integrate-models/language-models-transforms-inputs.md | https://www.palantir.com/docs/foundry/integrate-models/language-models-transforms-inputs/ |
+| Model API definition | palantir/docs/foundry/integrate-models/model-adapter-api.md | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-api/ |
+| Creating model adapters | palantir/docs/foundry/integrate-models/model-adapter-creation.md | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-creation/ |
+| Overview | palantir/docs/foundry/integrate-models/model-adapter-overview.md | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-overview/ |
+| API: ModelAdapter reference | palantir/docs/foundry/integrate-models/model-adapter-reference.md | https://www.palantir.com/docs/foundry/integrate-models/model-adapter-reference/ |
+| Example: Binary classification with scikit-learn | palantir/docs/foundry/integrate-models/model-asset-code-repositories-sklearn.md | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories-sklearn/ |
+| Train in Code Repositories | palantir/docs/foundry/integrate-models/model-asset-code-repositories.md | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-repositories/ |
+| Train in a Jupyter® notebook | palantir/docs/foundry/integrate-models/model-asset-code-workspaces.md | https://www.palantir.com/docs/foundry/integrate-models/model-asset-code-workspaces/ |
+| Example: Upload a scikit-learn model | palantir/docs/foundry/integrate-models/model-asset-files-iris.md | https://www.palantir.com/docs/foundry/integrate-models/model-asset-files-iris/ |
+| Upload a model from pre-trained files | palantir/docs/foundry/integrate-models/model-asset-files.md | https://www.palantir.com/docs/foundry/integrate-models/model-asset-files/ |
+| Model adapters in the Ontology | palantir/docs/foundry/integrate-models/model-asset-osdk.md | https://www.palantir.com/docs/foundry/integrate-models/model-asset-osdk/ |
+| Model serialization | palantir/docs/foundry/integrate-models/serialization.md | https://www.palantir.com/docs/foundry/integrate-models/serialization/ |
+| Spark distributed model training | palantir/docs/foundry/integrate-models/spark-distributed-model-training.md | https://www.palantir.com/docs/foundry/integrate-models/spark-distributed-model-training/ |
+| Spark ML models | palantir/docs/foundry/integrate-models/spark-models.md | https://www.palantir.com/docs/foundry/integrate-models/spark-models/ |
+| API: ModelInput in transforms | palantir/docs/foundry/integrate-models/transform-model-input.md | https://www.palantir.com/docs/foundry/integrate-models/transform-model-input/ |
+| Upgrade Model Adapter Without Retraining | palantir/docs/foundry/integrate-models/upgrade-model-adapter.md | https://www.palantir.com/docs/foundry/integrate-models/upgrade-model-adapter/ |
+| Upload images with a container model | palantir/docs/foundry/integrate-models/upload-image-container-model.md | https://www.palantir.com/docs/foundry/integrate-models/upload-image-container-model/ |
 
 #### foundry/interfaces (9/9 copied)
 
@@ -2343,53 +2346,53 @@ Hierarchical catalog of documentation pages and other official publications.
 | Palantir models migration FAQ | not copied | https://www.palantir.com/docs/foundry/migrate-models/migration-reference-faq/ |
 | Migrate to foundry_ml [planned deprecation] to palantir_models | not copied | https://www.palantir.com/docs/foundry/migrate-models/overview/ |
 
-#### foundry/model-catalog (0/2 copied)
+#### foundry/model-catalog (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Model deprecation | not copied | https://www.palantir.com/docs/foundry/model-catalog/model-deprecation/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/model-catalog/overview/ |
+| Model deprecation | palantir/docs/foundry/model-catalog/model-deprecation.md | https://www.palantir.com/docs/foundry/model-catalog/model-deprecation/ |
+| Overview | palantir/docs/foundry/model-catalog/overview.md | https://www.palantir.com/docs/foundry/model-catalog/overview/ |
 
-#### foundry/model-integration (0/20 copied)
-
-| Title | Copy | URL |
-| --- | --- | --- |
-| Evaluations | not copied | https://www.palantir.com/docs/foundry/model-integration/evaluations/ |
-| Experiments | not copied | https://www.palantir.com/docs/foundry/model-integration/experiments/ |
-| Functions on models | not copied | https://www.palantir.com/docs/foundry/model-integration/functions-on-models/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/model-integration/getting-started/ |
-| Train models with GPUs | not copied | https://www.palantir.com/docs/foundry/model-integration/gpu-training/ |
-| Deploy models with DevOps and Marketplace | not copied | https://www.palantir.com/docs/foundry/model-integration/marketplace-models/ |
-| Model functions | not copied | https://www.palantir.com/docs/foundry/model-integration/model-functions-guide/ |
-| Model Studio | not copied | https://www.palantir.com/docs/foundry/model-integration/model-studio/ |
-| Models | not copied | https://www.palantir.com/docs/foundry/model-integration/models/ |
-| Modeling Objectives | not copied | https://www.palantir.com/docs/foundry/model-integration/objectives/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/model-integration/overview/ |
-| Conclusion and next steps | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-conclusion/ |
-| Evaluate a model in the Modeling Objectives application | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-evaluate-manage-models/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-intro/ |
-| Productionize a model | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-productionize/ |
-| Set up a machine learning project in Foundry | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-set-up-project/ |
-| Train a model in Code Repositories | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-code-repositories/ |
-| Train a model in Jupyter® notebooks | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-jupyter-notebook/ |
-| Train a model in Model Studio | not copied | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-model-studio/ |
-| Selecting the right modeling tool | not copied | https://www.palantir.com/docs/foundry/model-integration/what-to-use/ |
-
-#### foundry/model-studio (1/11 copied)
+#### foundry/model-integration (20/20 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Branching | not copied | https://www.palantir.com/docs/foundry/model-studio/branching/ |
-| Compute resources | not copied | https://www.palantir.com/docs/foundry/model-studio/configuration-compute-resources/ |
-| Inputs | not copied | https://www.palantir.com/docs/foundry/model-studio/configuration-inputs/ |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/model-studio/core-concepts/ |
-| FAQ | not copied | https://www.palantir.com/docs/foundry/model-studio/faq/ |
-| Navigation | not copied | https://www.palantir.com/docs/foundry/model-studio/navigation/ |
+| Evaluations | palantir/docs/foundry/model-integration/evaluations.md | https://www.palantir.com/docs/foundry/model-integration/evaluations/ |
+| Experiments | palantir/docs/foundry/model-integration/experiments.md | https://www.palantir.com/docs/foundry/model-integration/experiments/ |
+| Functions on models | palantir/docs/foundry/model-integration/functions-on-models.md | https://www.palantir.com/docs/foundry/model-integration/functions-on-models/ |
+| Getting started | palantir/docs/foundry/model-integration/getting-started.md | https://www.palantir.com/docs/foundry/model-integration/getting-started/ |
+| Train models with GPUs | palantir/docs/foundry/model-integration/gpu-training.md | https://www.palantir.com/docs/foundry/model-integration/gpu-training/ |
+| Deploy models with DevOps and Marketplace | palantir/docs/foundry/model-integration/marketplace-models.md | https://www.palantir.com/docs/foundry/model-integration/marketplace-models/ |
+| Model functions | palantir/docs/foundry/model-integration/model-functions-guide.md | https://www.palantir.com/docs/foundry/model-integration/model-functions-guide/ |
+| Model Studio | palantir/docs/foundry/model-integration/model-studio.md | https://www.palantir.com/docs/foundry/model-integration/model-studio/ |
+| Models | palantir/docs/foundry/model-integration/models.md | https://www.palantir.com/docs/foundry/model-integration/models/ |
+| Modeling Objectives | palantir/docs/foundry/model-integration/objectives.md | https://www.palantir.com/docs/foundry/model-integration/objectives/ |
+| Overview | palantir/docs/foundry/model-integration/overview.md | https://www.palantir.com/docs/foundry/model-integration/overview/ |
+| Conclusion and next steps | palantir/docs/foundry/model-integration/tutorial-conclusion.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-conclusion/ |
+| Evaluate a model in the Modeling Objectives application | palantir/docs/foundry/model-integration/tutorial-evaluate-manage-models.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-evaluate-manage-models/ |
+| Overview | palantir/docs/foundry/model-integration/tutorial-intro.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-intro/ |
+| Productionize a model | palantir/docs/foundry/model-integration/tutorial-productionize.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-productionize/ |
+| Set up a machine learning project in Foundry | palantir/docs/foundry/model-integration/tutorial-set-up-project.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-set-up-project/ |
+| Train a model in Code Repositories | palantir/docs/foundry/model-integration/tutorial-train-code-repositories.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-code-repositories/ |
+| Train a model in Jupyter® notebooks | palantir/docs/foundry/model-integration/tutorial-train-jupyter-notebook.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-jupyter-notebook/ |
+| Train a model in Model Studio | palantir/docs/foundry/model-integration/tutorial-train-model-studio.md | https://www.palantir.com/docs/foundry/model-integration/tutorial-train-model-studio/ |
+| Selecting the right modeling tool | palantir/docs/foundry/model-integration/what-to-use.md | https://www.palantir.com/docs/foundry/model-integration/what-to-use/ |
+
+#### foundry/model-studio (11/11 copied)
+
+| Title | Copy | URL |
+| --- | --- | --- |
+| Branching | palantir/docs/foundry/model-studio/branching.md | https://www.palantir.com/docs/foundry/model-studio/branching/ |
+| Compute resources | palantir/docs/foundry/model-studio/configuration-compute-resources.md | https://www.palantir.com/docs/foundry/model-studio/configuration-compute-resources/ |
+| Inputs | palantir/docs/foundry/model-studio/configuration-inputs.md | https://www.palantir.com/docs/foundry/model-studio/configuration-inputs/ |
+| Core concepts | palantir/docs/foundry/model-studio/core-concepts.md | https://www.palantir.com/docs/foundry/model-studio/core-concepts/ |
+| FAQ | palantir/docs/foundry/model-studio/faq.md | https://www.palantir.com/docs/foundry/model-studio/faq/ |
+| Navigation | palantir/docs/foundry/model-studio/navigation.md | https://www.palantir.com/docs/foundry/model-studio/navigation/ |
 | Overview | palantir/docs/foundry/model-studio/overview.md | https://www.palantir.com/docs/foundry/model-studio/overview/ |
-| Classification | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-classification/ |
-| Regression | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-regression/ |
-| Time series forecasting | not copied | https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/model-studio/troubleshooting/ |
+| Classification | palantir/docs/foundry/model-studio/trainers-classification.md | https://www.palantir.com/docs/foundry/model-studio/trainers-classification/ |
+| Regression | palantir/docs/foundry/model-studio/trainers-regression.md | https://www.palantir.com/docs/foundry/model-studio/trainers-regression/ |
+| Time series forecasting | palantir/docs/foundry/model-studio/trainers-timeseries-forecasting.md | https://www.palantir.com/docs/foundry/model-studio/trainers-timeseries-forecasting/ |
+| Troubleshooting | palantir/docs/foundry/model-studio/troubleshooting.md | https://www.palantir.com/docs/foundry/model-studio/troubleshooting/ |
 
 #### foundry/monitoring-views (0/7 copied)
 
@@ -2618,12 +2621,12 @@ Hierarchical catalog of documentation pages and other official publications.
 | Properties and Links | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-properties-links/ |
 | Visualization | not copied | https://www.palantir.com/docs/foundry/object-views/widgets-visualization/ |
 
-#### foundry/observability (1/3 copied)
+#### foundry/observability (3/3 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Dashboards | not copied | https://www.palantir.com/docs/foundry/observability/dashboards/ |
-| Data Health | not copied | https://www.palantir.com/docs/foundry/observability/data-health/ |
+| Dashboards | palantir/docs/foundry/observability/dashboards.md | https://www.palantir.com/docs/foundry/observability/dashboards/ |
+| Data Health | palantir/docs/foundry/observability/data-health.md | https://www.palantir.com/docs/foundry/observability/data-health/ |
 | Overview | palantir/docs/foundry/observability/overview.md | https://www.palantir.com/docs/foundry/observability/overview/ |
 
 #### foundry/ontologies (10/11 copied)
@@ -3754,14 +3757,14 @@ Hierarchical catalog of documentation pages and other official publications.
 | Overview | not copied | https://www.palantir.com/docs/foundry/recipes/overview/ |
 | View all recipes | not copied | https://www.palantir.com/docs/foundry/recipes/view-recipes/ |
 
-#### foundry/release-notes (1/5 copied)
+#### foundry/release-notes (2/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
 | 2022 | not copied | https://www.palantir.com/docs/foundry/release-notes/2022/ |
 | 2023 | not copied | https://www.palantir.com/docs/foundry/release-notes/2023/ |
 | 2024 | not copied | https://www.palantir.com/docs/foundry/release-notes/2024/ |
-| 2025 | not copied | https://www.palantir.com/docs/foundry/release-notes/2025/ |
+| 2025 | palantir/docs/foundry/release-notes/2025.md | https://www.palantir.com/docs/foundry/release-notes/2025/ |
 | 2026 | palantir/docs/foundry/release-notes/2026.md | https://www.palantir.com/docs/foundry/release-notes/2026/ |
 
 #### foundry/reports (0/21 copied)
