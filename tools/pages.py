@@ -879,6 +879,32 @@ def _is_staff_post(post):
             or post.get("moderator") is True)
 
 
+# Common English words that are also usernames of the forum: an occurrence is the word, not the user.
+_COMMON_WORDS = frozenset("""a about after all also an and any are as at be been but by can could did do does
+each for from get had has have he her here him his how i if in into is it its just like make many may me
+might more most much must my new no not now of on one only or other our out over said same see she should
+so some such than that the their them then there these they this those through to too up us use very was
+way we were what when where which while who will with would you your max min top key data set test user
+admin support help team system""".split())
+
+
+def _redact_people(posts, body):
+    """Each username and each full display name of the topic's posters, as a whole word, becomes [user]."""
+    names = set()
+    for p in posts:
+        if not isinstance(p, dict):
+            continue
+        u = p.get("username")
+        if isinstance(u, str) and len(u) >= 2 and u.lower() not in _COMMON_WORDS:
+            names.add(u)
+        n = p.get("name")
+        if isinstance(n, str) and len(n.split()) >= 2:
+            names.add(n.strip())
+    for name in sorted(names, key=len, reverse=True):
+        body = re.sub(r"(?<![A-Za-z0-9_])" + re.escape(name) + r"(?![A-Za-z0-9_])", "[user]", body)
+    return body
+
+
 def community(args):
     if os.path.exists(args.out):
         print(f"exists {args.out}")
@@ -934,7 +960,7 @@ def community(args):
                f"admin={bool(p.get('admin'))} moderator={bool(p.get('moderator'))} "
                f"created={p.get('created_at')} updated={p.get('updated_at')} -->")
         sections.append(hdr + "\n\n" + conv.markdown())
-    body = "\n\n---\n\n".join(sections) + "\n"
+    body = _redact_people(posts, "\n\n---\n\n".join(sections) + "\n")
     parent = os.path.dirname(args.out)
     if parent:
         os.makedirs(parent, exist_ok=True)
