@@ -12,8 +12,11 @@ products: [Foundry, Ontology Manager, Ontology, Code Repositories, Dev Console, 
 organizations: []
 summary: John previews the future of developer experience in Foundry. He first walks through the many UI steps needed today to build a full-stack app (ontology, function back end, Dev Console front end with an Ontology SDK). He then demos a new Foundry CLI that scaffolds the same stack as code in one repo (the "super repo") in about 8 seconds, runs it locally with the Embedded Ontology, and propagates code and ontology changes through the generated SDK into the React app with hot reload.
 keywords: [developer experience, foundry cli, super repo, embedded ontology, ontology sdk, dev console, code repositories, typescript, python, react, vite, hot reload, local-first, ontology as code]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-06-vckWTAbGly4.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-06-vckWTAbGly4.md
 corrections: 4
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Developer Experience | DevCon 5
 

@@ -12,8 +12,11 @@ products: [Agent Engine, Agent SDK, Orchestrator, Agent Builder, Agent Manager, 
 organizations: [Claude Code]
 summary: Natasha Armbrust introduces Agent Engine, the API and runtime layer that hosts agent primitives, and the Agent SDK built on top of it, running on Orchestrator. She explains design lessons: agents come in many shapes, the real world is asynchronous and concurrent, and every participant needs a different view. Using a patient discharge demo she introduces three primitives (context items, events, effects) that form a distributed state machine, adds nurse approval, a typed UI and invalidation when a new lab result arrives. The Agent SDK is in beta at DevCon, with Agent Builder and a management application coming.
 keywords: [agent engine, agent sdk, context items, events, effects, state machine, orchestrator, human-in-the-loop, multiplayer agents, patient discharge, ontology, agent builder, agent stack]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-04-mDGjptFvePY.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-04-mDGjptFvePY.md
 corrections: 8
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Agent Engine | DevCon 6
 

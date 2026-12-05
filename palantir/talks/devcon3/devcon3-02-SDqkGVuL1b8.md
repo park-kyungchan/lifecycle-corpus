@@ -15,6 +15,9 @@ summary: Ankit Shankar introduces AI FDE at DevCon 3, demonstrating how it opera
 keywords: [ai fde, forward deployed engineer, devcon 3, foundry, ontology, branching, human in the loop, code repositories, vs code, continue extension, mcp, transport for london, vibe coding, proactive agents]
 source: palantir/raw/talks/devcon3/devcon3-02-SDqkGVuL1b8.md
 corrections: 0
+transcript_source: gemini-video
+writer_model: gemini-4-hydrogen
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: AI FDE | DevCon 3
 

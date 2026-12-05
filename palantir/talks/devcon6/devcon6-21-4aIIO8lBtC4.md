@@ -13,8 +13,11 @@ products: [Foundry, Ontology, AIP]
 organizations: [Infiltrate Bio, Georgia Tech, IsoPlexis]
 summary: Jon Chen, CEO and co-founder of Infiltrate Bio, describes a platform that optimizes cell and immune therapies for solid tumors by recreating tumor blood vessel physiology on a chip and observing how cells behave. The platform produces large amounts of unstructured data, so the company built on Foundry, modeling sensor runs and cell tracks as ontology objects forming a digital twin. In about 8 weeks Foundry took them from an internal analysis tool toward a SaaS product. A dashboard demo compares cell products across development stages, with an AI analyst assisting reporting.
 keywords: [infiltrate bio, cell therapy, immunotherapy, solid tumors, foundry, ontology, digital twin, saas, unstructured data, ai analyst, car-t, startup fellowship]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-21-4aIIO8lBtC4.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-21-4aIIO8lBtC4.md
 corrections: 3
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Startup Fellowship 002: Infiltrate Bio
 

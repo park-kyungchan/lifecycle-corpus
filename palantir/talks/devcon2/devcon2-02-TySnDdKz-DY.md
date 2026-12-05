@@ -17,6 +17,9 @@ summary: Natasha Armbrust, a software engineer on Palantir's AIP Agents team, in
 keywords: [agents, ontology-driven agents, aip threads, aip agent studio, rag, evaluations, automate, workshop, citations, financial analysis, devcon 2]
 source: palantir/raw/talks/devcon2/devcon2-02-TySnDdKz-DY.md
 corrections: 3
+transcript_source: gemini-video
+writer_model: gemini-4-hydrogen
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Ontology-Driven Agents | DevCon 2
 

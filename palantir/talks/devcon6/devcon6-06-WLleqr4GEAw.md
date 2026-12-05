@@ -14,8 +14,11 @@ products: [AIP, AIP Evolve, AIP Logic, Ontology, OSDK]
 organizations: [Tampa General Hospital, Palantir]
 summary: A Tampa General Hospital physician leader explains why utilization reviews are costly, high-stakes documents and how AI built on the hospital Ontology raised staff capacity. He says mass deployment brought large AI bills, and AIP Evolve cut them by almost 70 percent. Colton Rusch demonstrates Evolve on the Utilization Management Review Hub: a model swap and prompt rewrite cut cost 68 percent with expert review preferring the new version 90 percent of the time, and a deterministic TypeScript function replaced GPT calls in 84 percent of cases.
 keywords: [tampa general hospital, utilization review, aip evolve, cost optimization, model swap, prompt optimization, expert review, osdk application, deterministic function, ontology, healthcare, evals]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-06-WLleqr4GEAw.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-06-WLleqr4GEAw.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Code in Prod: AIP Evolve x Tampa General Hospital for Optimized Care | DevCon 6
 

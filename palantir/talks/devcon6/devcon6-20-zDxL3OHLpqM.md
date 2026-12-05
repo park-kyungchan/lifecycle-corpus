@@ -13,8 +13,11 @@ products: [AIP Logic, AIP]
 organizations: []
 summary: Christian demonstrates the new native PDF extraction block in AIP Logic. The demo sets start and end pages to extract only the first page, shows raw text and markdown extraction, and shows a layout-preserving mode that splits each page into image blocks, text blocks and tables with bounding boxes, language data and reading order. This lets downstream LLMs consume unstructured data with better context.
 keywords: [aip logic, pdf extraction, text extract, markdown, layout, bounding boxes, reading order, unstructured data, llm, tables]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-20-zDxL3OHLpqM.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-20-zDxL3OHLpqM.md
 corrections: 1
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Text Extract in AIP Workflow Optimization
 

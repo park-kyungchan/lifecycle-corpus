@@ -12,8 +12,11 @@ products: [Ontology]
 organizations: []
 summary: Akshay Krishnaswamy opens DevCon 5, the fifth DevCon in about 15 months, by describing the human-computer symbiosis seen with coding agents and asking how to get the same leverage across enterprise operations. He argues that vibe-coded point applications do not compound, and that agents need an encoded decision space, secure sandboxed evolution and simulation of real-world consequences, which is the role of the Ontology. He calls for agent-composable integration, flexible orchestration and validation anchored in real operations, and closes on human-agent teaming that produces "alpha" rather than "beta".
 keywords: [opening remarks, coding agents, human-agent teaming, ontology, decision space, simulation, orchestration, validation, forward-deployed engineering, vibe coding, compounding value, tribal knowledge]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-02-4wJMa-wMBUA.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-02-4wJMa-wMBUA.md
 corrections: 5
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Akshay Krishnaswamy Opening Remarks | DevCon 5
 

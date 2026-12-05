@@ -13,8 +13,11 @@ products: [Workflow Lineage, Workflow Builder, AIP Logic]
 organizations: []
 summary: James from the Workflow Lineage and Workflow Builder team announces global branching in Workflow Lineage, including bulk editing, validation and branch-change color modes. Workflow Lineage also supports bulk model upgrading, letting users migrate all AIP Logic functions using one model to another in one click. Workflow Builder adds loop and subgraph node types, multi-run test runs, previews of past failed runs, and Marketplace and global branching support.
 keywords: [workflow lineage, workflow builder, global branching, bulk model upgrade, model migration, aip logic, loops, subgraphs, test runs, marketplace]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-19-U_KHJ5x5-8M.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-19-U_KHJ5x5-8M.md
 corrections: 0
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Global Branching & Bulk Model Migration in Workflow Lineage
 

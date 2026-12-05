@@ -12,8 +12,11 @@ products: [Orchestrator, Foundry, Cordite, Ontology, Palantir]
 organizations: []
 summary: Dan Becker launches Orchestrator, the durable-execution infrastructure layer of the Agent Stack. He builds a patient discharge agent and shows how it fails in production: lost state, non-deterministic context variables, duplicate side effects, inability to wait, and no replay. Orchestrator fixes these with two SDK methods, orchestrator.run (a durable ledger with exactly-once execution) and orchestrator.signal (suspension with no resources held). He covers microVM isolation, sub-agent orchestration, security and the architecture (queue, event loop, Cordite, signal services), then runs a TypeScript demo.
 keywords: [orchestrator, durable execution, ledger, suspension, signals, idempotency, microvm, cordite, sub-agents, trust, patient discharge, ontology, agent infrastructure]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-03-ZTw66mjYATo.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-03-ZTw66mjYATo.md
 corrections: 7
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Agent Infrastructure Layer: Orchestrator | DevCon 6
 

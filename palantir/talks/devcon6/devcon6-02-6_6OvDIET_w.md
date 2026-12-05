@@ -12,8 +12,11 @@ products: [Palantir, AIP, AIP Assist, AIP Analyst, Ontology, Orchestrator, Agent
 organizations: []
 summary: Opening remarks that frame DevCon 6 around agents doing real work in production. The speaker builds a trivial agent in code to show why production agents are hard: tool state machines, multiplayer interaction, untyped tool parameters, rendering sessions for decision-makers, durable execution, security, retries and model migration. He then launches the Agent Stack and walks through its layers: Orchestrator, Agent Engine, Agent SDK, Agent Builder, Agent Manager and AIP Evolve, all built on the Ontology.
 keywords: [agent stack, production agents, durable execution, orchestrator, agent engine, agent sdk, agent builder, agent manager, aip evolve, ontology, observability, trust]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-02-6_6OvDIET_w.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-02-6_6OvDIET_w.md
 corrections: 5
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Ankit Shankar Opening Remarks | DevCon 6
 

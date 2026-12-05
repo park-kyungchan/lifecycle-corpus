@@ -31,8 +31,11 @@ products: [AI FDE, AIP Logic, Orchestrator, Ontology, Scenarios, Foundry CLI, Su
 organizations: []
 summary: A short montage of clips from DevCon 5 speakers and attendees. Topics include building compounding agentic systems with AI FDE, AI FDE creating and modifying AIP Logic, the new Orchestrator for long-running function executions, Scenarios as a persistent sandbox in the Ontology, and pro-code developer tooling in Foundry (Foundry CLI, SuperRepo). It closes with a customer anecdote of an agent system built in two days through AI FDE.
 keywords: [hype reel, ai fde, agents, aip logic, orchestrator, ontology, scenarios, foundry cli, superrepo, pro-code, evals, agentic workflows]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-01-V_K0XM3_X94.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-01-V_K0XM3_X94.md
 corrections: 7
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Hype Reel | DevCon 5
 

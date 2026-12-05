@@ -15,8 +15,11 @@ products: [Foundry, Ontology, Embedded Ontology, OSDK, Ontology Manager, AIP, Mi
 organizations: [HD Hyundai, Palantir, Google]
 summary: HD Hyundai and Palantir show an offline progressive web app built with the OSDK on Embedded Ontology for ship sea trials, where connectivity is unreliable. The app reads and edits ontology data offline and syncs when reconnected. An open Gemma model downloaded from Foundry runs on-device through WebGPU to transcribe voice, fill forms, and generate titles and comments. The packaging is a Foundry artifact called Mimesis, offered to attendees.
 keywords: [edge ai, embedded ontology, osdk, offline, progressive web app, sea trials, hd hyundai, mimesis, gemma, webgpu, on-device llm, ontology sync]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-06-7iBVrkvlYR4.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-06-7iBVrkvlYR4.md
 corrections: 6
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Embedding LLMs at the Edge x HD Hyundai for Sea Trials | DevCon 7
 

@@ -13,8 +13,11 @@ products: [Foundry, AI FDE, AIP Logic, Ontology, Palantir, AI Hivemind]
 organizations: [Army Software Factory, U.S. Army]
 summary: Lieutenant Colonel Mark Escue introduces the Army Software Factory, and Alan Monahan demonstrates an agentic pipeline that converts legacy SAS forecasting code into Foundry transforms for an Army training-forecasting process. The pipeline has five stages: decompose, warnings, reconnaissance, decode to pseudocode, and encode into Foundry transforms with an assessment agent, orchestrator agent, transform contracts, subagents and a compilation agent. Humans review warnings and recon reports. The team reports converting a six-file model in about two weeks of effort and processing six files in about an hour, and shares best practices.
 keywords: [army software factory, sas, legacy code modernization, foundry transforms, ai fde, agentic workflows, pseudocode, ontology, human-in-the-loop, transform contract, subagents, code translation]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-10-Osa9yw_IFgc.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-10-Osa9yw_IFgc.md
 corrections: 12
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Deep Dive: Agentic Acceleration at Army Software Factory | DevCon 5
 

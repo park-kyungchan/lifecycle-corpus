@@ -15,8 +15,11 @@ products: [AIP, Agent Engine, AIP Evolve, AIP Evals, Ontology, Model Studio, Rub
 organizations: [McCarthy]
 summary: Gaurav and Alex present the observability, training and compute layers of the AIP agent stack. Telemetry storage moved to Iceberg tables with security marking propagation, and a trace curation service turns traces into datasets. Model Studio gains post-training (including LoRA adapters and RLVR), shown in a demo that fine-tunes a refund-triage agent on ontology-curated traces so it beats the base model and a frontier model. Regional GPU Hubs and Multi-Adapter Deployments are launched for deploying post-trained models cheaply.
 keywords: [observability, telemetry, iceberg, trace curation, model studio, post-training, lora, supervised fine-tuning, rlvr, ontology, regional gpu hubs, multi-adapter deployments, sovereignty, rubix]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-04-qxeQQFSyY6k.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-04-qxeQQFSyY6k.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Training & Compute Primitives | DevCon 7
 

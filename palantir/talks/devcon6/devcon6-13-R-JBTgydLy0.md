@@ -13,8 +13,11 @@ products: [Foundry, SQL Studio, AIP, Ontology]
 organizations: []
 summary: Daniel from the Data Plane team presents three launches since the last DevCon. SQL Studio is generally available as a dedicated SQL environment running on managed warm compute pools with routing to engines such as Trino. Incremental job debugging now has standardized reports across resource and compute types. Time Travel lets users inspect a table at different points in time, and Data Bisect searches history for the moment a value first appeared.
 keywords: [sql studio, incremental jobs, debugging, time travel, data bisect, trino, warm compute pools, sql worksheets, data plane, ontology]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-13-R-JBTgydLy0.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-13-R-JBTgydLy0.md
 corrections: 0
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: SQL Studio, Incremental Job Debugging & Time Travel in the Data Plane
 

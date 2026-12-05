@@ -15,8 +15,11 @@ products: [Apollo, AIP, AIP Logic, Foundry, Ontology, Nemotron, NVIDIA NIM]
 organizations: [NVIDIA]
 summary: Vasil of Palantir and Tim of NVIDIA present a joint approach to sovereign AI that avoids a trade-off between owning the stack and frontier capability. Tim covers the Nemotron 3 family, including the 550 billion parameter Nemotron 3 Ultra, and NVIDIA NIM microservices. Vasil explains Apollo as the operating system for software delivery with a hub-and-spoke architecture and no ingress to spokes. A demo imports the Nemotron-3-Ultra NIM into an Apollo hub through a Release Importer, deploys the AIP proxy, registers the model in AIP, and uses it in AIP Logic.
 keywords: [sovereign ai, apollo, nvidia, nemotron, nim, aip, hub-and-spoke, air-gapped, open models, model weights, release importer, aip proxy]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-10-IDZVaKc6MGQ.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-10-IDZVaKc6MGQ.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Code in Prod: Apollo x NVIDIA for Sovereign AI
 

@@ -17,8 +17,11 @@ products: [Agent Engine, Orchestrator, OSDK, AI FDE, Foundry, Ontology]
 organizations: [Palantir]
 summary: Three Palantir product designers present design patterns for human-agent collaboration, organized as common UX mistakes and fixes. The mistakes are opaque agent decisions, agent workflows separated from human workflows, and plain markdown responses that are dead ends. A bonus section addresses apps that look like AI slop, proposing a shared OSDK components library, design.md and agent skills, including skills as Foundry resources supported in AI FDE.
 keywords: [design patterns, human-agent collaboration, ux, trust, attribution, agent chat, multi-agent, ai slop, osdk components, design.md, agent skills, ai fde, storybook]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-11-O7aeOmnbCuo.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-11-O7aeOmnbCuo.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Deep Dive: Design Patterns for Human-Agent Collaboration
 

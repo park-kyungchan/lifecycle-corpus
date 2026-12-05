@@ -15,8 +15,11 @@ products: [Agent Builder, Agent Manager, Agent Engine, Orchestrator, Agent SDK, 
 organizations: [Palantir, Agent Air]
 summary: Natasha Armbrust and Xin Yi launch Agent Builder and Agent Manager, completing the Agent Stack introduced at the previous DevCon. Using an airline rebooking agent, they present five lessons from production agents and model the agent as a state machine built on sessions, context items and events. A demo shows a basic Agent Builder agent improved with logic before the agent runs, custom tools and a code execution sandbox, with a chart of speed, quality and cost across heavy, medium and light models. Natasha then shows Agent Manager debugging, an Agent SDK agent, Automate-driven live-update events and adapters for existing SDKs.
 keywords: [agent stack, agent builder, agent manager, agent engine, orchestrator, agent sdk, sessions, context items, events, code execution, custom tools, ontology, state machine, observability]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon7-02-ZZEv9ZwtVXw.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon7-02-ZZEv9ZwtVXw.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Agent Stack | DevCon 7
 

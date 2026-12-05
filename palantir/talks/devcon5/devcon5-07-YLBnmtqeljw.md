@@ -13,8 +13,11 @@ products: [AI Hivemind, Ontology, AIP Logic, AI FDE, Foundry]
 organizations: []
 summary: Ben presents AI Hivemind (session title "Mindkit"), a capability that dynamically creates swarms of agents on the fly, orchestrated through the Ontology, to solve complex problems. In a demo he plays a military operational planner responding to a natural disaster, where Hivemind frames the problem, generates ideas, spawns tailored critique and planning agents, and writes all work back to the Ontology. He explains the building blocks (AIP Logic functions on Automate conditions, deployed through Marketplace), the iterative "annealing" refinement process, and the hand-off of finished plans to AI FDE for execution.
 keywords: [ai hivemind, mindkit, agent swarms, dynamic agents, ontology orchestration, aip logic, automate, annealing, critique agents, ai fde, operational planning, gantt chart, marketplace]
-source: /home/palantirkc/work/palantir-devcon5/transcripts/devcon5-07-YLBnmtqeljw.md
+source: palantir/raw/talks/devcon5/transcripts/devcon5-07-YLBnmtqeljw.md
 corrections: 5
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Mindkit | DevCon 5
 

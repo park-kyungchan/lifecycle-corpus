@@ -13,8 +13,11 @@ products: [Workshop, Ontology, Ontology SQL, AIP]
 organizations: []
 summary: Landon, a group lead at Palantir, presents three Workshop features. SQL variables can be added directly to a Workshop app, built on upcoming SQL ontology functions. Widget display optimization gives control over mount and unmount behavior. A visual branch rebasing UX replaces line-by-line JSON comparison with no-code review in the UI.
 keywords: [workshop, sql, sql variable, ontology functions, widget mount, unmount, branching, rebasing, no-code, json]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-15-Czuw6QT16ws.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-15-Czuw6QT16ws.md
 corrections: 1
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Feature Release: Native SQL, Widget Controls & Visual Rebasing in Workshop
 

@@ -13,8 +13,11 @@ products: [AIP, AIP Autopilot, AIP Logic, Orchestrator, Agent Engine, AIP Inspec
 organizations: []
 summary: The session argues that "production ready" agents need observability and continuous optimization, not just primitives such as Agent Engine. A demo in AIP Autopilot follows a Delivery Fulfillment Agent handling an urgent work order, viewed through AIP Logic, the Orchestrator durable-compute ledger, AIP Inspect and Agent Timeline. The second half launches AIP Evolve, which hands an optimization goal, validation strategy and constraints to AI FDE. In the demo it cut latency on a work-order agent by 60 to 90 percent.
 keywords: [agent observability, production readiness, telemetry, opentelemetry, agent timeline, aip inspect, aip evolve, latency optimization, evals, model swap, deterministic logic, ontology, multiplayer workflow]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-05-GZHSCMz6Aio.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-05-GZHSCMz6Aio.md
 corrections: 9
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Product Launch: Agent Observability & Optimization | DevCon 6
 

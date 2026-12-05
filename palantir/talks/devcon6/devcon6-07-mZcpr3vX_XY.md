@@ -15,8 +15,11 @@ products: [Foundry, Ontology, Scenarios, Workshop]
 organizations: [HD Hyundai Oilbank, Palantir]
 summary: HD Hyundai Oilbank describes its Product Scheduling System (PSS), built on the Ontology, for refinery blending and shipping schedules. Frequent disruptions such as delayed vessels force costly manual replanning of hundreds of cells in Excel-like workflows. Palantir presents a rebuilt Scenarios feature, now a first-class Ontology primitive, in which an agent drafts, validates and cost-optimizes schedules in a sandbox before a human merges them to production. The session ends by announcing that scenario agents have shipped to everyone.
 keywords: [scenarios, scenario agents, hd hyundai oilbank, refinery scheduling, blending, ontology, sandbox, gantt chart, what-if analysis, validation logic, cost optimization, merge, human review]
-source: /home/palantirkc/work/palantir-devcon6-7/transcripts/devcon6-07-mZcpr3vX_XY.md
+source: palantir/raw/talks/devcon6-7/transcripts/devcon6-07-mZcpr3vX_XY.md
 corrections: 8
+transcript_source: gemini-video
+writer_model: unknown
+synthesized: [TL;DR, Outline, Key facts, Corrections log]
 ---
 # Code in Prod: Scenario Agents x HD Hyundai Oilbank for Blending Disruptions | DevCon 6
 
