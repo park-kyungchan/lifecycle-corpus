@@ -3357,11 +3357,11 @@
 {"url": "https://www.palantir.com/docs/foundry/use-case-life-cycle/sequencing-development/", "section": "foundry/use-case-life-cycle", "title": "Sequencing development", "path": "palantir/docs/foundry/use-case-life-cycle/sequencing-development.md"}
 {"url": "https://www.palantir.com/docs/foundry/use-case-life-cycle/solution-design/", "section": "foundry/use-case-life-cycle", "title": "Solution Design", "path": "palantir/docs/foundry/use-case-life-cycle/solution-design.md"}
 {"url": "https://www.palantir.com/docs/foundry/use-case-life-cycle/use-case-roles/", "section": "foundry/use-case-life-cycle", "title": "Use case roles", "path": "palantir/docs/foundry/use-case-life-cycle/use-case-roles.md"}
-{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow/", "section": "foundry/use-case-patterns", "title": "Alerting workflow", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/investigation-and-cohorting/", "section": "foundry/use-case-patterns", "title": "Investigation and cohorting", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/multi-organization-ecosystems/", "section": "foundry/use-case-patterns", "title": "Multi-organization ecosystems", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/", "section": "foundry/use-case-patterns", "title": "Operational process coordination", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/", "section": "foundry/use-case-patterns", "title": "Resource allocation & optimization", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow/", "section": "foundry/use-case-patterns", "title": "Alerting workflow", "path": "palantir/docs/foundry/use-case-patterns/alerting-workflow.md"}
+{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/investigation-and-cohorting/", "section": "foundry/use-case-patterns", "title": "Investigation and cohorting", "path": "palantir/docs/foundry/use-case-patterns/investigation-and-cohorting.md"}
+{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/multi-organization-ecosystems/", "section": "foundry/use-case-patterns", "title": "Multi-organization ecosystems", "path": "palantir/docs/foundry/use-case-patterns/multi-organization-ecosystems.md"}
+{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/", "section": "foundry/use-case-patterns", "title": "Operational process coordination", "path": "palantir/docs/foundry/use-case-patterns/operational-process-coordination.md"}
+{"url": "https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/", "section": "foundry/use-case-patterns", "title": "Resource allocation & optimization", "path": "palantir/docs/foundry/use-case-patterns/resource-allocation-optimization.md"}
 {"url": "https://www.palantir.com/docs/foundry/use-cases/add-application-resources/", "section": "foundry/use-cases", "title": "Add application resources", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/use-cases/edit-metadata/", "section": "foundry/use-cases", "title": "Edit metadata", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/use-cases/getting-started/", "section": "foundry/use-cases", "title": "Getting started", "path": null}
@@ -3400,12 +3400,12 @@
 {"url": "https://www.palantir.com/docs/foundry/vertex/timeline/", "section": "foundry/vertex", "title": "View and filter events on a timeline", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/vertex/use-time-selection/", "section": "foundry/vertex", "title": "Use time selection", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/", "section": "foundry/vertex", "title": "Configure settings in Control Panel", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vs-code/ai-development-tools/", "section": "foundry/vs-code", "title": "AI development tools", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vs-code/benefits/", "section": "foundry/vs-code", "title": "Benefits of VS Code workspaces", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vs-code/global-branching/", "section": "foundry/vs-code", "title": "Global Branching", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vs-code/local-vs-workspace-guide/", "section": "foundry/vs-code", "title": "Choose between local development and VS Code workspaces", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vs-code/overview/", "section": "foundry/vs-code", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/vs-code/troubleshooting/", "section": "foundry/vs-code", "title": "Troubleshooting", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/vs-code/ai-development-tools/", "section": "foundry/vs-code", "title": "AI development tools", "path": "palantir/docs/foundry/vs-code/ai-development-tools.md"}
+{"url": "https://www.palantir.com/docs/foundry/vs-code/benefits/", "section": "foundry/vs-code", "title": "Benefits of VS Code workspaces", "path": "palantir/docs/foundry/vs-code/benefits.md"}
+{"url": "https://www.palantir.com/docs/foundry/vs-code/global-branching/", "section": "foundry/vs-code", "title": "Global Branching", "path": "palantir/docs/foundry/vs-code/global-branching.md"}
+{"url": "https://www.palantir.com/docs/foundry/vs-code/local-vs-workspace-guide/", "section": "foundry/vs-code", "title": "Choose between local development and VS Code workspaces", "path": "palantir/docs/foundry/vs-code/local-vs-workspace-guide.md"}
+{"url": "https://www.palantir.com/docs/foundry/vs-code/overview/", "section": "foundry/vs-code", "title": "Overview", "path": "palantir/docs/foundry/vs-code/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/vs-code/troubleshooting/", "section": "foundry/vs-code", "title": "Troubleshooting", "path": "palantir/docs/foundry/vs-code/troubleshooting.md"}
 {"url": "https://www.palantir.com/docs/foundry/vulcan/overview/", "section": "foundry/vulcan", "title": "Overview", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/vulcan/schema-reference/", "section": "foundry/vulcan", "title": "Schema reference", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/vulcan/tool-overview/", "section": "foundry/vulcan", "title": "Tools", "path": null}
@@ -3415,15 +3415,15 @@
 {"url": "https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-metrics/", "section": "foundry/walkthroughs", "title": "Walkthrough metrics", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/", "section": "foundry/walkthroughs", "title": "Walkthrough types", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/", "section": "foundry/walkthroughs", "title": "Workshop integration", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-builder/core-concepts/", "section": "foundry/workflow-builder", "title": "Core concepts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-builder/overview/", "section": "foundry/workflow-builder", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/aip-usage-observability/", "section": "foundry/workflow-lineage", "title": "AIP usage metrics and observability", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/branching-workflow-lineage/", "section": "foundry/workflow-lineage", "title": "Branching support", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/getting-started/", "section": "foundry/workflow-lineage", "title": "Getting started", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/keyboard-shortcuts/", "section": "foundry/workflow-lineage", "title": "Keyboard shortcuts", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/manage-security/", "section": "foundry/workflow-lineage", "title": "Manage security", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/overview/", "section": "foundry/workflow-lineage", "title": "Overview", "path": null}
-{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/", "section": "foundry/workflow-lineage", "title": "Perform refactors and understand your workflows", "path": null}
+{"url": "https://www.palantir.com/docs/foundry/workflow-builder/core-concepts/", "section": "foundry/workflow-builder", "title": "Core concepts", "path": "palantir/docs/foundry/workflow-builder/core-concepts.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-builder/overview/", "section": "foundry/workflow-builder", "title": "Overview", "path": "palantir/docs/foundry/workflow-builder/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/aip-usage-observability/", "section": "foundry/workflow-lineage", "title": "AIP usage metrics and observability", "path": "palantir/docs/foundry/workflow-lineage/aip-usage-observability.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/branching-workflow-lineage/", "section": "foundry/workflow-lineage", "title": "Branching support", "path": "palantir/docs/foundry/workflow-lineage/branching-workflow-lineage.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/getting-started/", "section": "foundry/workflow-lineage", "title": "Getting started", "path": "palantir/docs/foundry/workflow-lineage/getting-started.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/keyboard-shortcuts/", "section": "foundry/workflow-lineage", "title": "Keyboard shortcuts", "path": "palantir/docs/foundry/workflow-lineage/keyboard-shortcuts.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/manage-security/", "section": "foundry/workflow-lineage", "title": "Manage security", "path": "palantir/docs/foundry/workflow-lineage/manage-security.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/overview/", "section": "foundry/workflow-lineage", "title": "Overview", "path": "palantir/docs/foundry/workflow-lineage/overview.md"}
+{"url": "https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/", "section": "foundry/workflow-lineage", "title": "Perform refactors and understand your workflows", "path": "palantir/docs/foundry/workflow-lineage/refactor-and-understand-workflows.md"}
 {"url": "https://www.palantir.com/docs/foundry/workshop-widgets/action-log-timeline/", "section": "foundry/workshop-widgets", "title": "Action Log Timeline", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-analyst/", "section": "foundry/workshop-widgets", "title": "AIP Analyst", "path": null}
 {"url": "https://www.palantir.com/docs/foundry/workshop-widgets/aip-chatbot/", "section": "foundry/workshop-widgets", "title": "AIP Chatbot", "path": null}

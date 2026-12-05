@@ -9,7 +9,7 @@ Hierarchical catalog of documentation pages and other official publications.
 | Group | Copied | Total |
 | --- | --- | --- |
 | `docs/apollo` | 153 | 282 |
-| `docs/foundry` | 931 | 3264 |
+| `docs/foundry` | 951 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 5 |
 | `community` | 3 | 3 |
@@ -4231,15 +4231,15 @@ Hierarchical catalog of documentation pages and other official publications.
 | Solution Design | palantir/docs/foundry/use-case-life-cycle/solution-design.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/solution-design/ |
 | Use case roles | palantir/docs/foundry/use-case-life-cycle/use-case-roles.md | https://www.palantir.com/docs/foundry/use-case-life-cycle/use-case-roles/ |
 
-#### foundry/use-case-patterns (0/5 copied)
+#### foundry/use-case-patterns (5/5 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Alerting workflow | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow/ |
-| Investigation and cohorting | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/investigation-and-cohorting/ |
-| Multi-organization ecosystems | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/multi-organization-ecosystems/ |
-| Operational process coordination | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/ |
-| Resource allocation & optimization | not copied | https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/ |
+| Alerting workflow | palantir/docs/foundry/use-case-patterns/alerting-workflow.md | https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow/ |
+| Investigation and cohorting | palantir/docs/foundry/use-case-patterns/investigation-and-cohorting.md | https://www.palantir.com/docs/foundry/use-case-patterns/investigation-and-cohorting/ |
+| Multi-organization ecosystems | palantir/docs/foundry/use-case-patterns/multi-organization-ecosystems.md | https://www.palantir.com/docs/foundry/use-case-patterns/multi-organization-ecosystems/ |
+| Operational process coordination | palantir/docs/foundry/use-case-patterns/operational-process-coordination.md | https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/ |
+| Resource allocation & optimization | palantir/docs/foundry/use-case-patterns/resource-allocation-optimization.md | https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/ |
 
 #### foundry/use-cases (0/8 copied)
 
@@ -4289,16 +4289,16 @@ Hierarchical catalog of documentation pages and other official publications.
 | Use time selection | not copied | https://www.palantir.com/docs/foundry/vertex/use-time-selection/ |
 | Configure settings in Control Panel | not copied | https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/ |
 
-#### foundry/vs-code (0/6 copied)
+#### foundry/vs-code (6/6 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| AI development tools | not copied | https://www.palantir.com/docs/foundry/vs-code/ai-development-tools/ |
-| Benefits of VS Code workspaces | not copied | https://www.palantir.com/docs/foundry/vs-code/benefits/ |
-| Global Branching | not copied | https://www.palantir.com/docs/foundry/vs-code/global-branching/ |
-| Choose between local development and VS Code workspaces | not copied | https://www.palantir.com/docs/foundry/vs-code/local-vs-workspace-guide/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/vs-code/overview/ |
-| Troubleshooting | not copied | https://www.palantir.com/docs/foundry/vs-code/troubleshooting/ |
+| AI development tools | palantir/docs/foundry/vs-code/ai-development-tools.md | https://www.palantir.com/docs/foundry/vs-code/ai-development-tools/ |
+| Benefits of VS Code workspaces | palantir/docs/foundry/vs-code/benefits.md | https://www.palantir.com/docs/foundry/vs-code/benefits/ |
+| Global Branching | palantir/docs/foundry/vs-code/global-branching.md | https://www.palantir.com/docs/foundry/vs-code/global-branching/ |
+| Choose between local development and VS Code workspaces | palantir/docs/foundry/vs-code/local-vs-workspace-guide.md | https://www.palantir.com/docs/foundry/vs-code/local-vs-workspace-guide/ |
+| Overview | palantir/docs/foundry/vs-code/overview.md | https://www.palantir.com/docs/foundry/vs-code/overview/ |
+| Troubleshooting | palantir/docs/foundry/vs-code/troubleshooting.md | https://www.palantir.com/docs/foundry/vs-code/troubleshooting/ |
 
 #### foundry/vulcan (0/4 copied)
 
@@ -4319,24 +4319,24 @@ Hierarchical catalog of documentation pages and other official publications.
 | Walkthrough types | not copied | https://www.palantir.com/docs/foundry/walkthroughs/walkthrough-types/ |
 | Workshop integration | not copied | https://www.palantir.com/docs/foundry/walkthroughs/workshop-integration/ |
 
-#### foundry/workflow-builder (0/2 copied)
+#### foundry/workflow-builder (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| Core concepts | not copied | https://www.palantir.com/docs/foundry/workflow-builder/core-concepts/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workflow-builder/overview/ |
+| Core concepts | palantir/docs/foundry/workflow-builder/core-concepts.md | https://www.palantir.com/docs/foundry/workflow-builder/core-concepts/ |
+| Overview | palantir/docs/foundry/workflow-builder/overview.md | https://www.palantir.com/docs/foundry/workflow-builder/overview/ |
 
-#### foundry/workflow-lineage (0/7 copied)
+#### foundry/workflow-lineage (7/7 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| AIP usage metrics and observability | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/aip-usage-observability/ |
-| Branching support | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/branching-workflow-lineage/ |
-| Getting started | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/getting-started/ |
-| Keyboard shortcuts | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/keyboard-shortcuts/ |
-| Manage security | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/manage-security/ |
-| Overview | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/overview/ |
-| Perform refactors and understand your workflows | not copied | https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/ |
+| AIP usage metrics and observability | palantir/docs/foundry/workflow-lineage/aip-usage-observability.md | https://www.palantir.com/docs/foundry/workflow-lineage/aip-usage-observability/ |
+| Branching support | palantir/docs/foundry/workflow-lineage/branching-workflow-lineage.md | https://www.palantir.com/docs/foundry/workflow-lineage/branching-workflow-lineage/ |
+| Getting started | palantir/docs/foundry/workflow-lineage/getting-started.md | https://www.palantir.com/docs/foundry/workflow-lineage/getting-started/ |
+| Keyboard shortcuts | palantir/docs/foundry/workflow-lineage/keyboard-shortcuts.md | https://www.palantir.com/docs/foundry/workflow-lineage/keyboard-shortcuts/ |
+| Manage security | palantir/docs/foundry/workflow-lineage/manage-security.md | https://www.palantir.com/docs/foundry/workflow-lineage/manage-security/ |
+| Overview | palantir/docs/foundry/workflow-lineage/overview.md | https://www.palantir.com/docs/foundry/workflow-lineage/overview/ |
+| Perform refactors and understand your workflows | palantir/docs/foundry/workflow-lineage/refactor-and-understand-workflows.md | https://www.palantir.com/docs/foundry/workflow-lineage/refactor-and-understand-workflows/ |
 
 #### foundry/workshop (0/60 copied)
 
