@@ -8,7 +8,7 @@ Hierarchical catalog of documentation pages and other official publications.
 
 | Group | Copied | Total |
 | --- | --- | --- |
-| `docs/apollo` | 153 | 282 |
+| `docs/apollo` | 282 | 282 |
 | `docs/foundry` | 951 | 3264 |
 | `docs/gotham` | 1 | 9 |
 | `blog` | 4 | 283 |
@@ -21,144 +21,144 @@ Hierarchical catalog of documentation pages and other official publications.
 
 ### apollo
 
-#### apollo/apollo-cli (0/127 copied)
+#### apollo/apollo-cli (127/127 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| apollo-cli | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli/ |
-| apollo-cli artifact-registry | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry/ |
-| apollo-cli artifact-registry list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry_list/ |
-| apollo-cli changerequest | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest/ |
-| apollo-cli changerequest approve | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_approve/ |
-| apollo-cli changerequest cancel | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_cancel/ |
-| apollo-cli changerequest comment | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_comment/ |
-| apollo-cli changerequest get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_get/ |
-| apollo-cli changerequest label | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label/ |
-| apollo-cli changerequest label add | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label_add/ |
-| apollo-cli changerequest label remove | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label_remove/ |
-| apollo-cli changerequest list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_list/ |
-| apollo-cli changerequest reject | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_reject/ |
-| apollo-cli changerequest reopen | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_reopen/ |
-| apollo-cli configure | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_configure/ |
-| apollo-cli cve | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve/ |
-| apollo-cli cve check | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_check/ |
-| apollo-cli cve grype | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_grype/ |
-| apollo-cli cve grype scan | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_grype_scan/ |
-| apollo-cli cve list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_list/ |
-| apollo-cli entity [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity/ |
-| apollo-cli entity aggregate [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_aggregate/ |
-| apollo-cli entity enforce [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_enforce/ |
-| apollo-cli entity get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_get/ |
-| apollo-cli entity install [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_install/ |
-| apollo-cli entity list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_list/ |
-| apollo-cli entity maintenancewindowoverride [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride/ |
-| apollo-cli entity maintenancewindowoverride create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride_create/ |
-| apollo-cli environment | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment/ |
-| apollo-cli environment artifact-registry | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry/ |
-| apollo-cli environment artifact-registry assign | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_assign/ |
-| apollo-cli environment artifact-registry list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_list/ |
-| apollo-cli environment artifact-registry unassign | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_unassign/ |
-| apollo-cli environment config | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config/ |
-| apollo-cli environment config apply | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config_apply/ |
-| apollo-cli environment config get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config_get/ |
-| apollo-cli environment create | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_create/ |
-| apollo-cli environment delete | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_delete/ |
-| apollo-cli environment get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_get/ |
-| apollo-cli environment list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_list/ |
-| apollo-cli environment manifest | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_manifest/ |
-| apollo-cli environment manifest generate | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_manifest_generate/ |
-| apollo-cli environment release-channel | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_release-channel/ |
-| apollo-cli environment release-channel set | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_release-channel_set/ |
-| apollo-cli environment setting [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting/ |
-| apollo-cli environment setting edit [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting_edit/ |
-| apollo-cli environment setting get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting_get/ |
-| apollo-cli environment version | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_version/ |
-| apollo-cli environment version compare | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_version_compare/ |
-| apollo-cli helm-chart [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_helm-chart/ |
-| apollo-cli helm-chart validate [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_helm-chart_validate/ |
-| apollo-cli interface [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface/ |
-| apollo-cli interface list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_list/ |
-| apollo-cli interface release [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release/ |
-| apollo-cli interface release create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release_create/ |
-| apollo-cli label [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label/ |
-| apollo-cli label delete [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_delete/ |
-| apollo-cli label get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_get/ |
-| apollo-cli label list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_list/ |
-| apollo-cli label set [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_set/ |
-| apollo-cli module | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module/ |
-| apollo-cli module create | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_create/ |
-| apollo-cli module diff [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_diff/ |
-| apollo-cli module evaluate [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_evaluate/ |
-| apollo-cli module flatten [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_flatten/ |
-| apollo-cli module get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_get/ |
-| apollo-cli module install [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_install/ |
-| apollo-cli module list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_list/ |
-| apollo-cli module lock | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_lock/ |
-| apollo-cli module update | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_update/ |
-| apollo-cli product-release | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release/ |
-| apollo-cli product-release asset | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_asset/ |
-| apollo-cli product-release asset publish | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_asset_publish/ |
-| apollo-cli product-release create | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_create/ |
-| apollo-cli product-release get | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_get/ |
-| apollo-cli product-release helm-chart | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart/ |
-| apollo-cli product-release helm-chart init | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart_init/ |
-| apollo-cli product-release init | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_init/ |
-| apollo-cli product-release list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_list/ |
-| apollo-cli product-release release-channel | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel/ |
-| apollo-cli product-release release-channel edit | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel_edit/ |
-| apollo-cli product-release terraform | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_terraform/ |
-| apollo-cli product-release terraform init | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_terraform_init/ |
-| apollo-cli product-release verify | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_verify/ |
-| apollo-cli product | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product/ |
-| apollo-cli product list | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_list/ |
-| apollo-cli product promotion [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion/ |
-| apollo-cli product promotion append [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_append/ |
-| apollo-cli product promotion disable [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_disable/ |
-| apollo-cli product promotion enable [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_enable/ |
-| apollo-cli product promotion get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_get/ |
-| apollo-cli product promotion set [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_set/ |
-| apollo-cli profile [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile/ |
-| apollo-cli profile create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_create/ |
-| apollo-cli profile delete [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_delete/ |
-| apollo-cli profile export [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_export/ |
-| apollo-cli profile import [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_import/ |
-| apollo-cli profile list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_list/ |
-| apollo-cli profile rename [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_rename/ |
-| apollo-cli profile show [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_show/ |
-| apollo-cli profile use [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_use/ |
-| apollo-cli release-channel [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel/ |
-| apollo-cli release-channel add [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_add/ |
-| apollo-cli release-channel create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_create/ |
-| apollo-cli release-channel diff [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_diff/ |
-| apollo-cli release-channel export [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_export/ |
-| apollo-cli release-channel get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_get/ |
-| apollo-cli release-channel list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_list/ |
-| apollo-cli release-channel remove [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_remove/ |
-| apollo-cli release-channel update [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_update/ |
-| apollo-cli target-hub [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub/ |
-| apollo-cli target-hub get [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_get/ |
-| apollo-cli target-hub list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_list/ |
-| apollo-cli target-hub pipeline [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline/ |
-| apollo-cli target-hub pipeline list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline_list/ |
-| apollo-cli terminal [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal/ |
-| apollo-cli terminal grant [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant/ |
-| apollo-cli terminal grant list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant_list/ |
-| apollo-cli terminal grant request [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant_request/ |
-| apollo-cli terminal node [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_node/ |
-| apollo-cli terminal node list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_node_list/ |
-| apollo-cli terminal policy [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_policy/ |
-| apollo-cli terminal policy list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_policy_list/ |
-| apollo-cli terminal session [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session/ |
-| apollo-cli terminal session attach [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_attach/ |
-| apollo-cli terminal session create [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_create/ |
-| apollo-cli terminal session list [Experimental] | not copied | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_list/ |
+| apollo-cli | palantir/docs/apollo/apollo-cli/apollo-cli.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli/ |
+| apollo-cli artifact-registry | palantir/docs/apollo/apollo-cli/apollo-cli_artifact-registry.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry/ |
+| apollo-cli artifact-registry list | palantir/docs/apollo/apollo-cli/apollo-cli_artifact-registry_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry_list/ |
+| apollo-cli changerequest | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest/ |
+| apollo-cli changerequest approve | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_approve.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_approve/ |
+| apollo-cli changerequest cancel | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_cancel.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_cancel/ |
+| apollo-cli changerequest comment | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_comment.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_comment/ |
+| apollo-cli changerequest get | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_get/ |
+| apollo-cli changerequest label | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_label.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label/ |
+| apollo-cli changerequest label add | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_label_add.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label_add/ |
+| apollo-cli changerequest label remove | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_label_remove.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_label_remove/ |
+| apollo-cli changerequest list | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_list/ |
+| apollo-cli changerequest reject | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_reject.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_reject/ |
+| apollo-cli changerequest reopen | palantir/docs/apollo/apollo-cli/apollo-cli_changerequest_reopen.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_changerequest_reopen/ |
+| apollo-cli configure | palantir/docs/apollo/apollo-cli/apollo-cli_configure.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_configure/ |
+| apollo-cli cve | palantir/docs/apollo/apollo-cli/apollo-cli_cve.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve/ |
+| apollo-cli cve check | palantir/docs/apollo/apollo-cli/apollo-cli_cve_check.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_check/ |
+| apollo-cli cve grype | palantir/docs/apollo/apollo-cli/apollo-cli_cve_grype.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_grype/ |
+| apollo-cli cve grype scan | palantir/docs/apollo/apollo-cli/apollo-cli_cve_grype_scan.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_grype_scan/ |
+| apollo-cli cve list | palantir/docs/apollo/apollo-cli/apollo-cli_cve_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_cve_list/ |
+| apollo-cli entity [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity/ |
+| apollo-cli entity aggregate [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_aggregate.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_aggregate/ |
+| apollo-cli entity enforce [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_enforce.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_enforce/ |
+| apollo-cli entity get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_get/ |
+| apollo-cli entity install [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_install.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_install/ |
+| apollo-cli entity list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_list/ |
+| apollo-cli entity maintenancewindowoverride [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride/ |
+| apollo-cli entity maintenancewindowoverride create [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_entity_maintenancewindowoverride_create/ |
+| apollo-cli environment | palantir/docs/apollo/apollo-cli/apollo-cli_environment.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment/ |
+| apollo-cli environment artifact-registry | palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry/ |
+| apollo-cli environment artifact-registry assign | palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_assign.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_assign/ |
+| apollo-cli environment artifact-registry list | palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_list/ |
+| apollo-cli environment artifact-registry unassign | palantir/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_unassign.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_artifact-registry_unassign/ |
+| apollo-cli environment config | palantir/docs/apollo/apollo-cli/apollo-cli_environment_config.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config/ |
+| apollo-cli environment config apply | palantir/docs/apollo/apollo-cli/apollo-cli_environment_config_apply.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config_apply/ |
+| apollo-cli environment config get | palantir/docs/apollo/apollo-cli/apollo-cli_environment_config_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_config_get/ |
+| apollo-cli environment create | palantir/docs/apollo/apollo-cli/apollo-cli_environment_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_create/ |
+| apollo-cli environment delete | palantir/docs/apollo/apollo-cli/apollo-cli_environment_delete.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_delete/ |
+| apollo-cli environment get | palantir/docs/apollo/apollo-cli/apollo-cli_environment_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_get/ |
+| apollo-cli environment list | palantir/docs/apollo/apollo-cli/apollo-cli_environment_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_list/ |
+| apollo-cli environment manifest | palantir/docs/apollo/apollo-cli/apollo-cli_environment_manifest.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_manifest/ |
+| apollo-cli environment manifest generate | palantir/docs/apollo/apollo-cli/apollo-cli_environment_manifest_generate.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_manifest_generate/ |
+| apollo-cli environment release-channel | palantir/docs/apollo/apollo-cli/apollo-cli_environment_release-channel.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_release-channel/ |
+| apollo-cli environment release-channel set | palantir/docs/apollo/apollo-cli/apollo-cli_environment_release-channel_set.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_release-channel_set/ |
+| apollo-cli environment setting [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_environment_setting.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting/ |
+| apollo-cli environment setting edit [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_environment_setting_edit.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting_edit/ |
+| apollo-cli environment setting get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_environment_setting_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_setting_get/ |
+| apollo-cli environment version | palantir/docs/apollo/apollo-cli/apollo-cli_environment_version.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_version/ |
+| apollo-cli environment version compare | palantir/docs/apollo/apollo-cli/apollo-cli_environment_version_compare.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_environment_version_compare/ |
+| apollo-cli helm-chart [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_helm-chart.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_helm-chart/ |
+| apollo-cli helm-chart validate [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_helm-chart_validate.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_helm-chart_validate/ |
+| apollo-cli interface [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_interface.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface/ |
+| apollo-cli interface list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_interface_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_list/ |
+| apollo-cli interface release [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_interface_release.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release/ |
+| apollo-cli interface release create [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release_create/ |
+| apollo-cli label [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_label.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label/ |
+| apollo-cli label delete [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_label_delete.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_delete/ |
+| apollo-cli label get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_label_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_get/ |
+| apollo-cli label list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_label_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_list/ |
+| apollo-cli label set [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_label_set.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_set/ |
+| apollo-cli module | palantir/docs/apollo/apollo-cli/apollo-cli_module.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module/ |
+| apollo-cli module create | palantir/docs/apollo/apollo-cli/apollo-cli_module_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_create/ |
+| apollo-cli module diff [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_module_diff.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_diff/ |
+| apollo-cli module evaluate [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_module_evaluate.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_evaluate/ |
+| apollo-cli module flatten [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_module_flatten.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_flatten/ |
+| apollo-cli module get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_module_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_get/ |
+| apollo-cli module install [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_module_install.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_install/ |
+| apollo-cli module list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_module_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_list/ |
+| apollo-cli module lock | palantir/docs/apollo/apollo-cli/apollo-cli_module_lock.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_lock/ |
+| apollo-cli module update | palantir/docs/apollo/apollo-cli/apollo-cli_module_update.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_module_update/ |
+| apollo-cli product-release | palantir/docs/apollo/apollo-cli/apollo-cli_product-release.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release/ |
+| apollo-cli product-release asset | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_asset.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_asset/ |
+| apollo-cli product-release asset publish | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_asset_publish.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_asset_publish/ |
+| apollo-cli product-release create | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_create/ |
+| apollo-cli product-release get | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_get/ |
+| apollo-cli product-release helm-chart | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart/ |
+| apollo-cli product-release helm-chart init | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart_init.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_helm-chart_init/ |
+| apollo-cli product-release init | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_init.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_init/ |
+| apollo-cli product-release list | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_list/ |
+| apollo-cli product-release release-channel | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel/ |
+| apollo-cli product-release release-channel edit | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel_edit.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_release-channel_edit/ |
+| apollo-cli product-release terraform | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_terraform.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_terraform/ |
+| apollo-cli product-release terraform init | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_terraform_init.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_terraform_init/ |
+| apollo-cli product-release verify | palantir/docs/apollo/apollo-cli/apollo-cli_product-release_verify.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product-release_verify/ |
+| apollo-cli product | palantir/docs/apollo/apollo-cli/apollo-cli_product.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product/ |
+| apollo-cli product list | palantir/docs/apollo/apollo-cli/apollo-cli_product_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_list/ |
+| apollo-cli product promotion [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion/ |
+| apollo-cli product promotion append [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_append.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_append/ |
+| apollo-cli product promotion disable [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_disable.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_disable/ |
+| apollo-cli product promotion enable [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_enable.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_enable/ |
+| apollo-cli product promotion get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_get/ |
+| apollo-cli product promotion set [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_product_promotion_set.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_product_promotion_set/ |
+| apollo-cli profile [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile/ |
+| apollo-cli profile create [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_create/ |
+| apollo-cli profile delete [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_delete.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_delete/ |
+| apollo-cli profile export [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_export.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_export/ |
+| apollo-cli profile import [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_import.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_import/ |
+| apollo-cli profile list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_list/ |
+| apollo-cli profile rename [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_rename.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_rename/ |
+| apollo-cli profile show [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_show.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_show/ |
+| apollo-cli profile use [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_profile_use.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_profile_use/ |
+| apollo-cli release-channel [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel/ |
+| apollo-cli release-channel add [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_add.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_add/ |
+| apollo-cli release-channel create [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_create/ |
+| apollo-cli release-channel diff [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_diff.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_diff/ |
+| apollo-cli release-channel export [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_export.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_export/ |
+| apollo-cli release-channel get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_get/ |
+| apollo-cli release-channel list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_list/ |
+| apollo-cli release-channel remove [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_remove.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_remove/ |
+| apollo-cli release-channel update [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_release-channel_update.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_release-channel_update/ |
+| apollo-cli target-hub [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_target-hub.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub/ |
+| apollo-cli target-hub get [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_get.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_get/ |
+| apollo-cli target-hub list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_list/ |
+| apollo-cli target-hub pipeline [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline/ |
+| apollo-cli target-hub pipeline list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_target-hub_pipeline_list/ |
+| apollo-cli terminal [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal/ |
+| apollo-cli terminal grant [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_grant.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant/ |
+| apollo-cli terminal grant list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_grant_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant_list/ |
+| apollo-cli terminal grant request [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_grant_request.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_grant_request/ |
+| apollo-cli terminal node [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_node.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_node/ |
+| apollo-cli terminal node list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_node_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_node_list/ |
+| apollo-cli terminal policy [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_policy.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_policy/ |
+| apollo-cli terminal policy list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_policy_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_policy_list/ |
+| apollo-cli terminal session [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session/ |
+| apollo-cli terminal session attach [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session_attach.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_attach/ |
+| apollo-cli terminal session create [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session_create.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_create/ |
+| apollo-cli terminal session list [Experimental] | palantir/docs/apollo/apollo-cli/apollo-cli_terminal_session_list.md | https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_terminal_session_list/ |
 
-#### apollo/apollo-cli-deprecated (0/2 copied)
+#### apollo/apollo-cli-deprecated (2/2 copied)
 
 | Title | Copy | URL |
 | --- | --- | --- |
-| apollo-cli publish [Deprecated] | not copied | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish/ |
-| apollo-cli publish helm-chart [Deprecated] | not copied | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish_helm-chart/ |
+| apollo-cli publish [Deprecated] | palantir/docs/apollo/apollo-cli-deprecated/apollo-cli_publish.md | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish/ |
+| apollo-cli publish helm-chart [Deprecated] | palantir/docs/apollo/apollo-cli-deprecated/apollo-cli_publish_helm-chart.md | https://www.palantir.com/docs/apollo/apollo-cli-deprecated/apollo-cli_publish_helm-chart/ |
 
 #### apollo/apollo-getting-started (13/13 copied)
 
