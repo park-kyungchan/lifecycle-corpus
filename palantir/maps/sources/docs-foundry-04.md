@@ -6,7 +6,7 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Part 4 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-03.md; next palantir/maps/sources/docs-foundry-05.md.
 
-## foundry/api (441/441 copied) (continued)
+## foundry/api (442/442 copied) (continued)
 - Get Ontology Value Type · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/get-ontology-value-type.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/get-ontology-value-type/
 - List Ontology Value Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/list-ontology-value-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/list-ontology-value-types/
 - Ontology Value Type basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/ontology-value-type-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/ontology-value-type-basics/

@@ -39,6 +39,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 179 › How can I limit the number of files being ingested in an incremental sync and guarantee the order in which the files are chosen? · 192 › Can Data Connection agents be installed on AWS Fargate (Serverless ECS or EKS) ? · 198 › How can we resolve the "Only single connections are supported" error when trying to connect to Databricks using a code-based external transform?
 - palantir/docs/foundry/questions-answers/foundry-metadata-community.md · Documentation | Product QAs > Foundry Metadata (Community) · copied 2026-12-05 · 17 lines
   - 11 › Is it possible to find version numbers of some Foundry services from within Foundry or using Foundry APIs?
+- palantir/docs/foundry/questions-answers/functions-community.md · Documentation | Product QAs > Functions (Community) · copied 2026-12-06 · 19 lines
+  - 11 › Does the Usage History in Functions also cover Actions?
 - palantir/docs/foundry/questions-answers/functions.md · Documentation | Product QAs > Functions · copied 2026-12-05 · 91 lines
   - 11 › How do you create and implement a many-to-many link within a function in Foundry? · 17 › Why can't a 'searchAround' type ID be resolved for an object set when triggering function-backed Actions from a pipeline using the API and an OAuth token? · 23 › In functions, is `Timestamp.now()` always in UTC? Can it be in another (local) timezone?
   - 29 › Is it possible to see all the places where a given function is being used to ensure it can be safely deleted? · 35 › How can I handle a large number of `Promises` in parallel without causing timeouts in my function? · 47 › Is it possible to create an object and access its `rid` within the same function?

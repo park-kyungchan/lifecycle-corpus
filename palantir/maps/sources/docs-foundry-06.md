@@ -115,7 +115,7 @@ Part 6 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - Overview · palantir/docs/foundry/cipher/overview.md · https://www.palantir.com/docs/foundry/cipher/overview/
 - Use Cipher for visual obfuscation · palantir/docs/foundry/cipher/visual-obfuscation.md · https://www.palantir.com/docs/foundry/cipher/visual-obfuscation/
 
-## foundry/code-examples (15/15 copied)
+## foundry/code-examples (16/16 copied)
 
 - Code Repositories · palantir/docs/foundry/code-examples/common-operations-code-repositories.md · https://www.palantir.com/docs/foundry/code-examples/common-operations-code-repositories/
 - Functions on Objects · palantir/docs/foundry/code-examples/common-operations-functions-on-objects.md · https://www.palantir.com/docs/foundry/code-examples/common-operations-functions-on-objects/
@@ -131,6 +131,7 @@ Part 6 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - Transforms · palantir/docs/foundry/code-examples/graph-and-tree-structured-datasets-transforms.md · https://www.palantir.com/docs/foundry/code-examples/graph-and-tree-structured-datasets-transforms/
 - Transforms · palantir/docs/foundry/code-examples/incremental-transforms-transforms.md · https://www.palantir.com/docs/foundry/code-examples/incremental-transforms-transforms/
 - Transforms · palantir/docs/foundry/code-examples/notional-data-generation-transforms.md · https://www.palantir.com/docs/foundry/code-examples/notional-data-generation-transforms/
+- Functions on Objects · palantir/docs/foundry/code-examples/raw-file-parsing-functions-on-objects.md · https://www.palantir.com/docs/foundry/code-examples/raw-file-parsing-functions-on-objects/
 - Transforms · palantir/docs/foundry/code-examples/raw-file-parsing-transforms.md · https://www.palantir.com/docs/foundry/code-examples/raw-file-parsing-transforms/
 
 ## foundry/code-repositories (35/35 copied)

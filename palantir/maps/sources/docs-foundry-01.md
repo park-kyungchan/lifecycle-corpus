@@ -298,8 +298,9 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - December 2026 · palantir/docs/foundry/announcements/2026-12.md · https://www.palantir.com/docs/foundry/announcements/2026-12/
 - Release notes · palantir/docs/foundry/announcements/release-notes.md · https://www.palantir.com/docs/foundry/announcements/release-notes/
 
-## foundry/api (441/441 copied)
+## foundry/api (442/442 copied)
 
+- REST API · palantir/docs/foundry/api/v2.md · https://www.palantir.com/docs/foundry/api/v2/
 - Authentication Provider basics · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics/
 - Get Authentication Provider · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider/
 - List Authentication Providers · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers/

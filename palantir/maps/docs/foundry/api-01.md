@@ -7,6 +7,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/docs/foundry/api-02.md.
 
+- palantir/docs/foundry/api/v2.md · Introduction · copied 2026-12-06 · 17 lines · same body as palantir/docs/foundry/api/v2/general/overview/introduction.md: cite that copy
 - palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics.md · Authentication Provider basics · copied 2026-12-05 · 10 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md · Get Authentication Provider · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md · List Authentication Providers · copied 2026-12-05 · 26 lines
@@ -277,4 +278,3 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md · Disable Live Deployment · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 25 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md · Live Deployment basics · copied 2026-12-05 · 9 lines
