@@ -6,7 +6,7 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Part 3 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-02.md; next palantir/maps/sources/docs-foundry-04.md.
 
-## foundry/api (441/441 copied) (continued)
+## foundry/api (442/442 copied) (continued)
 - Create Project From Template · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template/
 - Create Project · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project/
 - Get Project · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project/

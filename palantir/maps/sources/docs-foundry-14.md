@@ -6,7 +6,7 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Part 14 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-13.md; next palantir/maps/sources/docs-foundry-15.md.
 
-## foundry/questions-answers (31/31 copied)
+## foundry/questions-answers (32/32 copied)
 
 - Automate · palantir/docs/foundry/questions-answers/automate.md · https://www.palantir.com/docs/foundry/questions-answers/automate/
 - Builds · palantir/docs/foundry/questions-answers/builds.md · https://www.palantir.com/docs/foundry/questions-answers/builds/
@@ -19,6 +19,7 @@ Part 14 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palanti
 - Contour · palantir/docs/foundry/questions-answers/contour.md · https://www.palantir.com/docs/foundry/questions-answers/contour/
 - Data Connection · palantir/docs/foundry/questions-answers/data-connection.md · https://www.palantir.com/docs/foundry/questions-answers/data-connection/
 - Foundry Metadata (Community) · palantir/docs/foundry/questions-answers/foundry-metadata-community.md · https://www.palantir.com/docs/foundry/questions-answers/foundry-metadata-community/
+- Functions (Community) · palantir/docs/foundry/questions-answers/functions-community.md · https://www.palantir.com/docs/foundry/questions-answers/functions-community/
 - Functions · palantir/docs/foundry/questions-answers/functions.md · https://www.palantir.com/docs/foundry/questions-answers/functions/
 - Linter · palantir/docs/foundry/questions-answers/linter.md · https://www.palantir.com/docs/foundry/questions-answers/linter/
 - Media sets (Community) · palantir/docs/foundry/questions-answers/media-sets-community.md · https://www.palantir.com/docs/foundry/questions-answers/media-sets-community/
@@ -277,4 +278,3 @@ Part 14 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palanti
 - Boolean comparisons · palantir/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons/
 - Boolean operations · palantir/docs/foundry/quiver/cards-transform-table-index-boolean-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-operations/
 - Edit columns · palantir/docs/foundry/quiver/cards-transform-table-index-edit-columns.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-edit-columns/
-- Filter · palantir/docs/foundry/quiver/cards-transform-table-index-filter.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-filter/

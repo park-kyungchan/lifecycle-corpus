@@ -6,7 +6,7 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Part 2 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-01.md; next palantir/maps/sources/docs-foundry-03.md.
 
-## foundry/api (441/441 copied) (continued)
+## foundry/api (442/442 copied) (continued)
 - Add Enrollment Role Assignments · palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments/
 - Enrollment Role Assignment basics · palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics/
 - List Enrollment Role Assignments · palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments/

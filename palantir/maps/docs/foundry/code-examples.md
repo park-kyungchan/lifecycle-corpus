@@ -32,6 +32,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 11 Python · 13 › Fetch and update data incrementally from API using PySpark · 78 › Incremental helper · 99 › Incremental sum aggregation · 138 › Incremental transform in PySpark · 175 › Snapshot input to incremental output
 - palantir/docs/foundry/code-examples/notional-data-generation-transforms.md · Documentation | Notional data generation > Transforms · copied 2026-12-05 · 94 lines
   - 11 Python · 13 › Notional data generation
+- palantir/docs/foundry/code-examples/raw-file-parsing-functions-on-objects.md · Documentation | Raw file parsing > Functions on Objects · copied 2026-12-06 · 227 lines · same body as palantir/docs/foundry/code-examples/functions-on-objects-functions-on-objects.md: cite that copy
 - palantir/docs/foundry/code-examples/raw-file-parsing-transforms.md · Documentation | Raw file parsing > Transforms · copied 2026-12-05 · 782 lines
   - 11 Python · 13 › Parse excel file with Python · 88 › Combine shapefiles and convert to GeoJSON · 148 › Copy raw files between datasets · 197 › File processing · 282 › Load ORC file using PySpark · 305 › Parse SAS files using PySpark · 344 › Process and combine multiple files · 413 › Extracting content from DOCX files · 445 › Process zipped CSV · 494 › Unzipping and extracting files in dataset
   - 543 › Zip dataset files · 573 Java · 575 › Parse Excel files with complex, multi-row headers · 637 › Parse Excel files with non-tabular (form) data · 721 › Parse simple tabular Excel files

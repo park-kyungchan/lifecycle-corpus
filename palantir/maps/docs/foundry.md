@@ -2,7 +2,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 
 # Docs map: foundry
 
-3798 copies of the publisher's documentation of foundry, by section. Each section's map lists its copies with their headings and line numbers.
+3801 copies of the publisher's documentation of foundry, by section. Each section's map lists its copies with their headings and line numbers.
 
 - `action-types`: 39 copies: palantir/maps/docs/foundry/action-types.md
 - `administration`: 43 copies: palantir/maps/docs/foundry/administration.md
@@ -19,7 +19,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `analytics`: 8 copies: palantir/maps/docs/foundry/analytics.md
 - `analytics-connectivity`: 24 copies: palantir/maps/docs/foundry/analytics-connectivity.md
 - `announcements`: 54 copies: palantir/maps/docs/foundry/announcements.md
-- `api`: 441 copies: palantir/maps/docs/foundry/api.md
+- `api`: 442 copies: palantir/maps/docs/foundry/api.md
 - `api-reference`: 52 copies: palantir/maps/docs/foundry/api-reference.md
 - `app-building`: 5 copies: palantir/maps/docs/foundry/app-building.md
 - `approvals`: 2 copies: palantir/maps/docs/foundry/approvals.md
@@ -35,7 +35,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `chatbot-studio`: 12 copies: palantir/maps/docs/foundry/chatbot-studio.md
 - `checkpoints`: 6 copies: palantir/maps/docs/foundry/checkpoints.md
 - `cipher`: 9 copies: palantir/maps/docs/foundry/cipher.md
-- `code-examples`: 15 copies: palantir/maps/docs/foundry/code-examples.md
+- `code-examples`: 16 copies: palantir/maps/docs/foundry/code-examples.md
 - `code-repositories`: 35 copies: palantir/maps/docs/foundry/code-repositories.md
 - `code-workbook`: 42 copies: palantir/maps/docs/foundry/code-workbook.md
 - `code-workspaces`: 14 copies: palantir/maps/docs/foundry/code-workspaces.md
@@ -125,7 +125,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `preparation`: 7 copies: palantir/maps/docs/foundry/preparation.md
 - `privacy-civil-liberties`: 2 copies: palantir/maps/docs/foundry/privacy-civil-liberties.md
 - `private-link`: 5 copies: palantir/maps/docs/foundry/private-link.md
-- `questions-answers`: 31 copies: palantir/maps/docs/foundry/questions-answers.md
+- `questions-answers`: 32 copies: palantir/maps/docs/foundry/questions-answers.md
 - `quiver`: 289 copies: palantir/maps/docs/foundry/quiver.md
 - `realtime-audio`: 2 copies: palantir/maps/docs/foundry/realtime-audio.md
 - `recipes`: 6 copies: palantir/maps/docs/foundry/recipes.md

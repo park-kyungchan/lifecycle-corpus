@@ -7,6 +7,7 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 Part 15 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-14.md; next palantir/maps/sources/docs-foundry-16.md.
 
 ## foundry/quiver (289/289 copied) (continued)
+- Filter · palantir/docs/foundry/quiver/cards-transform-table-index-filter.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-filter/
 - Functions · palantir/docs/foundry/quiver/cards-transform-table-index-functions.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-functions/
 - Group · palantir/docs/foundry/quiver/cards-transform-table-index-group.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-group/
 - Join · palantir/docs/foundry/quiver/cards-transform-table-index-join.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-join/

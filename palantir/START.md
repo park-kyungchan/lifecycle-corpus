@@ -127,7 +127,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 ## Maps and indexes
 
 - Docs of apollo: 282 copies in 24 sections: palantir/maps/docs/apollo.md
-- Docs of foundry: 3798 copies in 158 sections: palantir/maps/docs/foundry.md
+- Docs of foundry: 3801 copies in 158 sections: palantir/maps/docs/foundry.md
 - Docs of gotham: 9 copies in 2 sections: palantir/maps/docs/gotham.md
 - Decisions, one line per cell: palantir/INDEX.md
 - Changes by month and talks by event: palantir/TRENDS.md
@@ -136,7 +136,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 4089; publisher writings: 475; community threads: 1382; talk transcripts: 135, of 19 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-05.
+Docs copies: 4092; publisher writings: 475; community threads: 1382; talk transcripts: 135, of 19 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-06.
 
 ## Silent decisions
 

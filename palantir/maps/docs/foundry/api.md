@@ -7,5 +7,5 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 Over 40960 bytes, so in 2 parts, in order:
 
-- palantir/maps/docs/foundry/api-01.md: v2/admin-v2-resources/authentication-providers/authentication-provider-basics to v2/models-v2-resources/live-deployments/live-deployment-basics
-- palantir/maps/docs/foundry/api-02.md: v2/models-v2-resources/live-deployments/replace-live-deployment to v2/workbench-v2-resources/board-objects/move-board-objects
+- palantir/maps/docs/foundry/api-01.md: v2 to v2/models-v2-resources/live-deployments/list-live-deployments
+- palantir/maps/docs/foundry/api-02.md: v2/models-v2-resources/live-deployments/live-deployment-basics to v2/workbench-v2-resources/board-objects/move-board-objects
