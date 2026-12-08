@@ -1,6 +1,7 @@
 """Build an incremental Contextual Retrieval SQLite vector index for reference-docs.
 
-  python3 -I -B tools/build_embeddings.py [--db PATH] [--roots LIST] [--batch-size N] [--limit N]
+  python3 -I -B tools/build_embeddings.py [--db PATH] [--roots LIST] [--dtype float16|float32] [--batch-size N] [--limit N]
+  python3 -I -B tools/build_embeddings.py --repack-float16 [--db PATH]
 
 Uses Python 3 standard library only (zero external packages). Calls Vertex AI
 `gemini-embedding-001` (us-central1, outputDimensionality=768, task_type=RETRIEVAL_DOCUMENT)
@@ -9,8 +10,10 @@ via `gcloud auth application-default print-access-token` (with HOME=/root fallba
 
 Grounded in Anthropic's Contextual Retrieval (anthropic/writing/engineering/contextual-retrieval.md:71-81):
 each chunk is prefixed with `[root | source_class | title | heading_path | date]` before embedding,
-and stored as an L2-normalized 768-dim float32 blob (`struct.pack('768f', ...)`) alongside exact
-1-based `start_line..end_line` and file `sha256` for incremental updates.
+and stored as an L2-normalized 768-dim float16 (`struct.pack('768e', ...)`, default) or float32
+(`struct.pack('768f', ...)`) blob alongside exact 1-based `start_line..end_line` and file `sha256`
+for incremental updates. Use `--repack-float16` to atomically convert an existing float32 DB to
+float16 offline with zero API calls ($0.00).
 """
 import argparse
 import concurrent.futures
@@ -41,6 +44,9 @@ DEFAULT_PROJECT = (
 DEFAULT_LOCATION = "us-central1"
 DEFAULT_MODEL = "gemini-embedding-001"
 DEFAULT_DIM = 768
+VALID_DTYPES = ("float16", "float32")
+DEFAULT_DTYPE = "float16"
+DTYPE_STRUCT_FMT = {"float16": "e", "float32": "f"}
 VALID_ROOTS = ("palantir", "anthropic", "docs", "youtube")
 SKIP_DIRS = frozenset({"raw", "index", "maps", "text", "sources"})
 COST_PER_MILLION_TOKENS = 0.15
@@ -515,14 +521,16 @@ def l2_normalize(values):
     return list(values)
 
 
-def pack_vector(values, dim=DEFAULT_DIM):
+def pack_vector(values, dim=DEFAULT_DIM, dtype=DEFAULT_DTYPE):
+    if dtype not in DTYPE_STRUCT_FMT:
+        raise ValueError(f"unsupported dtype {dtype!r}; valid: {', '.join(VALID_DTYPES)}")
     normed = l2_normalize(values)
     if len(normed) != dim:
         raise ValueError(f"expected embedding dimension {dim}, got {len(normed)}")
-    return struct.pack(f"{dim}f", *normed)
+    return struct.pack(f"{dim}{DTYPE_STRUCT_FMT[dtype]}", *normed)
 
 
-def embed_batch(texts, token_provider, url, dim=DEFAULT_DIM, task_type="RETRIEVAL_DOCUMENT"):
+def embed_batch(texts, token_provider, url, dim=DEFAULT_DIM, task_type="RETRIEVAL_DOCUMENT", dtype=DEFAULT_DTYPE):
     """Embed a list of texts via Vertex AI predict; auto-splits on HTTP 400 and retries 429/5xx.
 
     Returns (list_of_blobs, total_tokens).
@@ -559,7 +567,7 @@ def embed_batch(texts, token_provider, url, dim=DEFAULT_DIM, task_type="RETRIEVA
             tokens = 0
             for pred, txt in zip(preds, texts):
                 emb = pred["embeddings"]
-                blobs.append(pack_vector(emb["values"], dim=dim))
+                blobs.append(pack_vector(emb["values"], dim=dim, dtype=dtype))
                 stats = emb.get("statistics") or {}
                 tokens += int(stats.get("token_count") or max(1, len(txt) // 4))
             return blobs, tokens
@@ -572,12 +580,18 @@ def embed_batch(texts, token_provider, url, dim=DEFAULT_DIM, task_type="RETRIEVA
             if code == 400:
                 if len(texts) > 1:
                     mid = len(texts) // 2
-                    b1, t1 = embed_batch(texts[:mid], token_provider, url, dim=dim, task_type=task_type)
-                    b2, t2 = embed_batch(texts[mid:], token_provider, url, dim=dim, task_type=task_type)
+                    b1, t1 = embed_batch(
+                        texts[:mid], token_provider, url, dim=dim, task_type=task_type, dtype=dtype
+                    )
+                    b2, t2 = embed_batch(
+                        texts[mid:], token_provider, url, dim=dim, task_type=task_type, dtype=dtype
+                    )
                     return b1 + b2, t1 + t2
                 if len(texts[0]) > 400:
                     shorter = [texts[0][: int(len(texts[0]) * 0.7)]]
-                    return embed_batch(shorter, token_provider, url, dim=dim, task_type=task_type)
+                    return embed_batch(
+                        shorter, token_provider, url, dim=dim, task_type=task_type, dtype=dtype
+                    )
                 raise RuntimeError(f"Vertex AI HTTP 400 on single chunk: {err_body}") from None
             if code in (429, 500, 502, 503, 504) and attempt + 1 < max_retries:
                 delay = min(30.0, (1.5 ** attempt) + random.uniform(0.1, 0.7))
@@ -594,7 +608,9 @@ def embed_batch(texts, token_provider, url, dim=DEFAULT_DIM, task_type="RETRIEVA
     raise RuntimeError("Vertex AI embedding failed after retries")
 
 
-def init_db(db_path, model=DEFAULT_MODEL, dim=DEFAULT_DIM):
+def init_db(db_path, model=DEFAULT_MODEL, dim=DEFAULT_DIM, dtype=DEFAULT_DTYPE):
+    if dtype not in DTYPE_STRUCT_FMT:
+        raise ValueError(f"unsupported dtype {dtype!r}; valid: {', '.join(VALID_DTYPES)}")
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
     conn.execute("PRAGMA journal_mode=WAL")
@@ -634,11 +650,167 @@ def init_db(db_path, model=DEFAULT_MODEL, dim=DEFAULT_DIM):
         ("schema_version", "1"),
         ("model", model),
         ("dim", str(dim)),
+        ("dtype", dtype),
         ("normalized", "1"),
     ]
     conn.executemany("INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)", meta_rows)
     conn.commit()
     return conn
+
+
+def repack_float16(db_path):
+    """Atomically convert an existing float32 SQLite vector DB to float16 offline ($0 API calls).
+
+    Streams chunks into a fresh sibling SQLite DB (so disk size drops ~50% immediately with no
+    freelist bloat), preserves all row IDs, files, and metadata, and swaps atomically via os.replace.
+    """
+    db_path = pathlib.Path(db_path)
+    if not db_path.is_file():
+        raise FileNotFoundError(f"vector DB not found: {db_path}")
+
+    t0 = time.perf_counter()
+    src = sqlite3.connect(str(db_path))
+    try:
+        try:
+            src.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        except sqlite3.OperationalError:
+            pass
+        before_bytes = db_path.stat().st_size
+        meta = dict(src.execute("SELECT key, value FROM meta").fetchall())
+        dim = int(meta.get("dim", DEFAULT_DIM))
+        f32_bytes = dim * 4
+        f16_bytes = dim * 2
+        unpack_f32 = struct.Struct(f"{dim}f").unpack
+        pack_f16 = struct.Struct(f"{dim}e").pack
+
+        tmp_path = db_path.with_name(f".{db_path.name}.repack.{os.getpid()}.tmp")
+        if tmp_path.exists():
+            tmp_path.unlink()
+
+        dst = sqlite3.connect(str(tmp_path))
+        converted = 0
+        already_f16 = 0
+        total_chunks = 0
+        try:
+            dst.execute("PRAGMA journal_mode=MEMORY")
+            dst.execute("PRAGMA synchronous=OFF")
+            dst.executescript(
+                """
+                CREATE TABLE meta (
+                    key TEXT PRIMARY KEY,
+                    value TEXT NOT NULL
+                );
+                CREATE TABLE files (
+                    path TEXT PRIMARY KEY,
+                    root TEXT NOT NULL,
+                    sha256 TEXT NOT NULL,
+                    line_count INTEGER NOT NULL,
+                    chunk_count INTEGER NOT NULL,
+                    indexed_at TEXT NOT NULL
+                );
+                CREATE TABLE chunks (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    path TEXT NOT NULL,
+                    root TEXT NOT NULL,
+                    start_line INTEGER NOT NULL,
+                    end_line INTEGER NOT NULL,
+                    heading TEXT NOT NULL,
+                    source_class TEXT NOT NULL,
+                    doc_date TEXT NOT NULL,
+                    sha256 TEXT NOT NULL,
+                    preview TEXT NOT NULL,
+                    embedding BLOB NOT NULL
+                );
+                """
+            )
+            file_rows = src.execute(
+                "SELECT path, root, sha256, line_count, chunk_count, indexed_at FROM files"
+            ).fetchall()
+            if file_rows:
+                dst.executemany(
+                    "INSERT INTO files(path, root, sha256, line_count, chunk_count, indexed_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    file_rows,
+                )
+
+            cur = src.execute(
+                "SELECT id, path, root, start_line, end_line, heading, "
+                "source_class, doc_date, sha256, preview, embedding FROM chunks ORDER BY id"
+            )
+            while True:
+                batch = cur.fetchmany(4096)
+                if not batch:
+                    break
+                out_rows = []
+                for r in batch:
+                    blob = r[10]
+                    blen = len(blob) if blob is not None else 0
+                    if blen == f32_bytes:
+                        new_blob = pack_f16(*unpack_f32(blob))
+                        converted += 1
+                    elif blen == f16_bytes:
+                        new_blob = blob
+                        already_f16 += 1
+                    else:
+                        raise ValueError(
+                            f"unexpected embedding blob size {blen} for chunk id={r[0]} "
+                            f"(expected {f32_bytes} or {f16_bytes} for dim={dim})"
+                        )
+                    out_rows.append((*r[:10], new_blob))
+                dst.executemany(
+                    """
+                    INSERT INTO chunks(
+                        id, path, root, start_line, end_line, heading,
+                        source_class, doc_date, sha256, preview, embedding
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    out_rows,
+                )
+                total_chunks += len(out_rows)
+
+            dst.execute("CREATE INDEX idx_chunks_path ON chunks(path)")
+            dst.execute("CREATE INDEX idx_chunks_root ON chunks(root)")
+            now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            meta["dtype"] = "float16"
+            meta["repacked_at"] = now_iso
+            dst.executemany(
+                "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)",
+                list(meta.items()),
+            )
+            dst.commit()
+            dst.execute("PRAGMA journal_mode=DELETE")
+            dst.execute("PRAGMA synchronous=NORMAL")
+            dst.close()
+        except Exception:
+            dst.close()
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+            raise
+    finally:
+        src.close()
+
+    os.replace(tmp_path, db_path)
+    for suffix in ("-wal", "-shm"):
+        sidecar = pathlib.Path(str(db_path) + suffix)
+        try:
+            sidecar.unlink()
+        except FileNotFoundError:
+            pass
+
+    after_bytes = db_path.stat().st_size
+    elapsed = time.perf_counter() - t0
+    return {
+        "db": str(db_path),
+        "dim": dim,
+        "total_chunks": total_chunks,
+        "converted": converted,
+        "already_float16": already_f16,
+        "before_bytes": before_bytes,
+        "after_bytes": after_bytes,
+        "elapsed_s": elapsed,
+    }
 
 
 def build_batches(chunk_items, batch_size, max_batch_chars=MAX_BATCH_CHARS):
@@ -676,6 +848,17 @@ def parse_args(argv):
     p.add_argument("--location", default=DEFAULT_LOCATION, help="Vertex AI location (default us-central1)")
     p.add_argument("--model", default=DEFAULT_MODEL, help="Vertex AI embedding model")
     p.add_argument("--dim", type=int, default=DEFAULT_DIM, help="Output dimensionality (default 768)")
+    p.add_argument(
+        "--dtype",
+        choices=VALID_DTYPES,
+        default=DEFAULT_DTYPE,
+        help="Embedding storage dtype (default float16; float32 for legacy full precision)",
+    )
+    p.add_argument(
+        "--repack-float16",
+        action="store_true",
+        help="Atomically convert an existing float32 vector DB to float16 offline ($0 API calls)",
+    )
     p.add_argument("--corpus-root", type=pathlib.Path, default=CORPUS_ROOT, help="Corpus root directory")
     p.add_argument("--dry-run", action="store_true", help="Scan and chunk only; do not call Vertex AI or write DB")
     args = p.parse_args(argv)
@@ -696,6 +879,27 @@ def parse_args(argv):
 def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
     t0 = time.monotonic()
+
+    if args.repack_float16:
+        try:
+            stats = repack_float16(args.db)
+        except (FileNotFoundError, ValueError, sqlite3.Error) as exc:
+            sys.stderr.write(f"repack_float16: {exc}\n")
+            return 2
+        before_mb = stats["before_bytes"] / (1024 * 1024)
+        after_mb = stats["after_bytes"] / (1024 * 1024)
+        saved_pct = (
+            (1.0 - stats["after_bytes"] / stats["before_bytes"]) * 100.0
+            if stats["before_bytes"] > 0
+            else 0.0
+        )
+        print(
+            f"repack_float16: {stats['converted']:,} converted, {stats['already_float16']:,} already float16 "
+            f"({stats['total_chunks']:,} chunks, dim={stats['dim']}) | "
+            f"{before_mb:.2f} MB -> {after_mb:.2f} MB (-{saved_pct:.1f}%) | "
+            f"$0.00 API calls | {stats['elapsed_s']:.2f}s"
+        )
+        return 0
 
     discovered = discover_files(args.corpus_root, args.roots)
     if args.limit is not None:
@@ -719,7 +923,7 @@ def main(argv=None):
             print(f"  {r}: {nf} files, {nc} chunks")
         return 0
 
-    conn = init_db(args.db, model=args.model, dim=args.dim)
+    conn = init_db(args.db, model=args.model, dim=args.dim, dtype=args.dtype)
     placeholders = ",".join("?" for _ in args.roots)
     existing = dict(
         conn.execute(
@@ -794,6 +998,7 @@ def main(argv=None):
                     url,
                     args.dim,
                     "RETRIEVAL_DOCUMENT",
+                    args.dtype,
                 ): idx
                 for idx, batch in enumerate(batches)
             }
@@ -867,7 +1072,7 @@ def main(argv=None):
     est_cost = (total_tokens / 1_000_000.0) * COST_PER_MILLION_TOKENS
     db_mb = args.db.stat().st_size / (1024 * 1024) if args.db.exists() else 0.0
     print(
-        f"build_embeddings: indexed {indexed_files} files ({indexed_chunks} chunks), "
+        f"build_embeddings: indexed {indexed_files} files ({indexed_chunks} chunks, dtype={args.dtype}), "
         f"skipped {skipped_files}, deleted {deleted_count} | "
         f"DB totals: {total_files_db} files, {total_chunks_db} chunks ({db_mb:.1f} MB) | "
         f"tokens: {total_tokens:,} | est cost: ${est_cost:.4f} USD | elapsed: {elapsed:.1f}s"

@@ -64,8 +64,10 @@ import pathlib
 import posixpath
 import re
 import sqlite3
+import struct
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -107,6 +109,9 @@ HYBRID_ROOTS = ("palantir", "anthropic", "docs", "youtube")
 HYBRID_ROOT_CHOICES = HYBRID_ROOTS + ("all",)
 HYBRID_EXTRA_LABELS = ("synthesis", "docs", "transcript")
 DEFAULT_VECTOR_DB = "/var/lib/agent-platform/corpus-vectors.sqlite"
+DEFAULT_VECTOR_BACKEND = "sqlite"
+DEFAULT_VECTOR_WARN_CHUNKS = 150_000
+DEFAULT_VECTOR_WARN_MS = 800.0
 DEFAULT_PROJECT = (os.environ.get("VERTEX_PROJECT") or os.environ.get("GOOGLE_CLOUD_PROJECT")
                    or "project-7a7ef156-6ea9-43dd-a46")
 DEFAULT_LOCATION = "us-central1"
@@ -953,77 +958,216 @@ def embed_query(query_text, project=DEFAULT_PROJECT, location=DEFAULT_LOCATION,
     return _l2_normalize(preds[0]["embeddings"]["values"])
 
 
-def semantic_search(vector_db, q_vec, root_name, top_k=120):
-    """Fast cosine similarity over normalized float32 blobs in SQLite; returns [(score, row_dict)]."""
-    db_path = pathlib.Path(vector_db)
-    if not db_path.is_file():
-        raise FileNotFoundError(f"vector DB not found: {db_path}")
-    q_arr = _l2_normalize(q_vec)
-    dim = len(q_arr)
-    expected_bytes = dim * 4
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+def _env_int(name, default):
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
     try:
-        cur = conn.cursor()
-        sql = ("SELECT id, path, root, start_line, end_line, heading, source_class, doc_date,"
-               " preview, embedding FROM chunks")
-        if root_name != "all":
-            cur.execute(sql + " WHERE root = ?", (root_name,))
-        else:
-            cur.execute(sql)
+        return int(raw.strip())
+    except ValueError:
+        return default
 
+
+def _env_float(name, default):
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    try:
+        return float(raw.strip())
+    except ValueError:
+        return default
+
+
+def _supports_mv_float16():
+    try:
+        memoryview(b"\x00\x00").cast("e")
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+_HAS_MV_FLOAT16 = _supports_mv_float16()
+
+
+class VectorBackend:
+    """Base protocol for corpus vector search backends (Stage 1-3).
+
+    Stage 1-2 default: SqliteNumpyBackend (exact cosine scan over float16/float32 SQLite blobs).
+    Stage 3 drop-in point: register a Cloud SQL pgvector or usearch HNSW backend under
+    VECTOR_BACKENDS without changing find.py CLI, RRF fusion, or START.md invariants.
+    """
+
+    name = "base"
+
+    def search(self, q_vec, root_name, top_k=120):
+        """Return [(score, row_dict), ...] sorted by (-score, path, start_line)."""
+        raise NotImplementedError
+
+
+class SqliteNumpyBackend(VectorBackend):
+    """Stage 1-2 SQLite + NumPy (with stdlib fallback) exact cosine vector backend.
+
+    Automatically detects per-row float16 (dim * 2 bytes) and float32 (dim * 4 bytes) blobs,
+    upcasting float16 to float32 during dot products for >0.9999 cosine accuracy, and emits a
+    single stderr scale_warning when chunk count or scan latency crosses Stage 3 thresholds.
+    """
+
+    name = "sqlite"
+
+    def __init__(self, vector_db=DEFAULT_VECTOR_DB, warn_chunks=None, warn_ms=None):
+        self.vector_db = pathlib.Path(vector_db)
+        self._warn_chunks = warn_chunks
+        self._warn_ms = warn_ms
+        self.last_stats = None
+
+    def search(self, q_vec, root_name, top_k=120):
+        db_path = self.vector_db
+        if not db_path.is_file():
+            raise FileNotFoundError(f"vector DB not found: {db_path}")
+        q_arr = _l2_normalize(q_vec)
+        dim = len(q_arr)
+        f16_bytes = dim * 2
+        f32_bytes = dim * 4
+        t0 = time.perf_counter()
+        chunks_scanned = 0
+        seen_dtypes = set()
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         try:
-            import numpy as np  # optional fast path
-        except ImportError:
-            np = None
+            cur = conn.cursor()
+            sql = ("SELECT id, path, root, start_line, end_line, heading, source_class, doc_date,"
+                   " preview, embedding FROM chunks")
+            if root_name != "all":
+                cur.execute(sql + " WHERE root = ?", (root_name,))
+            else:
+                cur.execute(sql)
 
-        heap = []
-        if np is not None:
-            q_np = np.asarray(q_arr, dtype=np.float32)
-            while True:
-                rows = cur.fetchmany(4096)
-                if not rows:
-                    break
-                valid = [r for r in rows if r[9] and len(r[9]) == expected_bytes]
-                if not valid:
-                    continue
-                buf = b"".join(r[9] for r in valid)
-                mat = np.frombuffer(buf, dtype=np.float32).reshape(len(valid), dim)
-                scores = mat @ q_np
-                for r, sc in zip(valid, scores.tolist()):
-                    item = (sc, -r[3], r[1], r)
-                    if len(heap) < top_k:
-                        heapq.heappush(heap, item)
-                    elif item > heap[0]:
-                        heapq.heapreplace(heap, item)
-        else:
-            q_tuple = tuple(q_arr)
-            sumprod = getattr(math, "sumprod", None)
-            while True:
-                rows = cur.fetchmany(4096)
-                if not rows:
-                    break
-                for r in rows:
-                    blob = r[9]
-                    if not blob or len(blob) != expected_bytes:
-                        continue
-                    mv = memoryview(blob).cast("f")
-                    sc = sumprod(q_tuple, mv) if sumprod is not None else sum(a * b for a, b in zip(q_tuple, mv))
-                    item = (sc, -r[3], r[1], r)
-                    if len(heap) < top_k:
-                        heapq.heappush(heap, item)
-                    elif item > heap[0]:
-                        heapq.heapreplace(heap, item)
-    finally:
-        conn.close()
+            try:
+                import numpy as np  # optional fast path
+            except ImportError:
+                np = None
 
-    ranked = sorted(heap, key=lambda x: (-x[0], x[3][1].encode("utf-8"), x[3][3]))
-    out = []
-    for sc, _, _, r in ranked:
-        out.append((float(sc), {
-            "id": r[0], "path": r[1], "root": r[2], "start_line": r[3], "end_line": r[4],
-            "heading": r[5], "source_class": r[6], "doc_date": r[7], "preview": r[8],
-        }))
-    return out
+            heap = []
+            if np is not None:
+                q_np = np.asarray(q_arr, dtype=np.float32)
+                while True:
+                    rows = cur.fetchmany(4096)
+                    if not rows:
+                        break
+                    valid_f16 = []
+                    valid_f32 = []
+                    for r in rows:
+                        blob = r[9]
+                        if not blob:
+                            continue
+                        blen = len(blob)
+                        if blen == f16_bytes:
+                            valid_f16.append(r)
+                        elif blen == f32_bytes:
+                            valid_f32.append(r)
+                    for dtype_name, np_dtype, valid in (
+                        ("float16", np.float16, valid_f16),
+                        ("float32", np.float32, valid_f32),
+                    ):
+                        if not valid:
+                            continue
+                        seen_dtypes.add(dtype_name)
+                        chunks_scanned += len(valid)
+                        buf = b"".join(r[9] for r in valid)
+                        mat = np.frombuffer(buf, dtype=np_dtype).reshape(len(valid), dim)
+                        if np_dtype is np.float16:
+                            mat = mat.astype(np.float32)
+                        scores = mat @ q_np
+                        for r, sc in zip(valid, scores.tolist()):
+                            item = (sc, -r[3], r[1], r)
+                            if len(heap) < top_k:
+                                heapq.heappush(heap, item)
+                            elif item > heap[0]:
+                                heapq.heapreplace(heap, item)
+            else:
+                q_tuple = tuple(q_arr)
+                sumprod = getattr(math, "sumprod", None)
+                unpack_f16 = None if _HAS_MV_FLOAT16 else struct.Struct(f"{dim}e").unpack
+                while True:
+                    rows = cur.fetchmany(4096)
+                    if not rows:
+                        break
+                    for r in rows:
+                        blob = r[9]
+                        if not blob:
+                            continue
+                        blen = len(blob)
+                        if blen == f16_bytes:
+                            seen_dtypes.add("float16")
+                            chunks_scanned += 1
+                            vec = memoryview(blob).cast("e") if _HAS_MV_FLOAT16 else unpack_f16(blob)
+                        elif blen == f32_bytes:
+                            seen_dtypes.add("float32")
+                            chunks_scanned += 1
+                            vec = memoryview(blob).cast("f")
+                        else:
+                            continue
+                        sc = (sumprod(q_tuple, vec) if sumprod is not None
+                              else sum(a * b for a, b in zip(q_tuple, vec)))
+                        item = (sc, -r[3], r[1], r)
+                        if len(heap) < top_k:
+                            heapq.heappush(heap, item)
+                        elif item > heap[0]:
+                            heapq.heapreplace(heap, item)
+        finally:
+            conn.close()
+
+        scan_ms = (time.perf_counter() - t0) * 1000.0
+        warn_chunks = (self._warn_chunks if self._warn_chunks is not None
+                       else _env_int("CORPUS_VECTOR_WARN_CHUNKS", DEFAULT_VECTOR_WARN_CHUNKS))
+        warn_ms = (self._warn_ms if self._warn_ms is not None
+                   else _env_float("CORPUS_VECTOR_WARN_MS", DEFAULT_VECTOR_WARN_MS))
+        scale_warning = None
+        if chunks_scanned >= warn_chunks or scan_ms >= warn_ms:
+            scale_warning = (
+                f"find: scale_warning: sqlite vector scan read {chunks_scanned:,} chunks in"
+                f" {scan_ms:.1f} ms (thresholds: {warn_chunks:,} chunks / {warn_ms:.0f} ms);"
+                f" consider promoting to Stage 3 Cloud SQL pgvector or usearch HNSW backend"
+            )
+            sys.stderr.write(scale_warning + "\n")
+        self.last_stats = {
+            "backend": self.name,
+            "chunks": chunks_scanned,
+            "scan_ms": round(scan_ms, 3),
+            "dtypes": tuple(sorted(seen_dtypes)),
+            "scale_warning": scale_warning,
+        }
+
+        ranked = sorted(heap, key=lambda x: (-x[0], x[3][1].encode("utf-8"), x[3][3]))
+        out = []
+        for sc, _, _, r in ranked:
+            out.append((float(sc), {
+                "id": r[0], "path": r[1], "root": r[2], "start_line": r[3], "end_line": r[4],
+                "heading": r[5], "source_class": r[6], "doc_date": r[7], "preview": r[8],
+            }))
+        return out
+
+
+VECTOR_BACKENDS = {
+    "sqlite": SqliteNumpyBackend,
+}
+
+
+def get_vector_backend(backend=DEFAULT_VECTOR_BACKEND, vector_db=DEFAULT_VECTOR_DB, **kwargs):
+    """Resolve a VectorBackend instance by name (default 'sqlite') or pass-through instance."""
+    if isinstance(backend, VectorBackend):
+        return backend
+    cls = VECTOR_BACKENDS.get(backend)
+    if cls is None:
+        raise ValueError(
+            f"unknown vector backend {backend!r}; available: {', '.join(sorted(VECTOR_BACKENDS))}"
+        )
+    return cls(vector_db=vector_db, **kwargs)
+
+
+def semantic_search(vector_db, q_vec, root_name, top_k=120, backend=DEFAULT_VECTOR_BACKEND):
+    """Fast cosine similarity over normalized float16/float32 blobs; returns [(score, row_dict)]."""
+    vec_backend = get_vector_backend(backend=backend, vector_db=vector_db)
+    return vec_backend.search(q_vec, root_name, top_k=top_k)
 
 
 def _plain_class_and_date(root_name, rel, fm):
@@ -1386,7 +1530,7 @@ def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
 
 
 def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECTOR_DB,
-                project=DEFAULT_PROJECT, embed_fn=None):
+                project=DEFAULT_PROJECT, embed_fn=None, backend=DEFAULT_VECTOR_BACKEND):
     """Hybrid lexical + Contextual semantic search fused via RRF(k=60).
 
     Preserves 100% of palantir/START.md conflict, announced, published, alias, source-class,
@@ -1407,7 +1551,8 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     plain_regs = [pattern([t]) for t in word_terms]
     query_text = " ".join(" ".join(t) for t in terms)
     q_vec = embed_fn(query_text) if embed_fn is not None else embed_query(query_text, project=project)
-    sem_rows = semantic_search(vector_db, q_vec, root_name, top_k=max(cap * 6, 120))
+    vec_backend = get_vector_backend(backend=backend, vector_db=vector_db)
+    sem_rows = vec_backend.search(q_vec, root_name, top_k=max(cap * 6, 120))
 
     # Reciprocal Rank Fusion (k = 60)
     fused = []
@@ -1606,7 +1751,7 @@ def main(argv, root=ROOT, embed_fn=None):
         try:
             code, text = find_hybrid(root, terms, cap, root_name=name, vector_db=vector_db,
                                      project=project, embed_fn=embed_fn)
-        except (FileNotFoundError, RuntimeError, sqlite3.Error) as e:
+        except (FileNotFoundError, RuntimeError, ValueError, sqlite3.Error) as e:
             sys.stderr.write(f"find: {e}\n")
             return 2
     else:
