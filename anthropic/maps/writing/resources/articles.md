@@ -2,9 +2,9 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 # Writing map: resource article (anthropic/writing/resources/articles/)
 
-301 copies of Anthropic's resource articles, 301 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
+302 copies of Anthropic's resource articles, 302 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
 
-- 2026-12: 4 copies: anthropic/maps/writing/resources/articles/2026-12.md
+- 2026-12: 5 copies: anthropic/maps/writing/resources/articles/2026-12.md
 - 2026-11: 25 copies: anthropic/maps/writing/resources/articles/2026-11.md
 - 2026-10: 24 copies: anthropic/maps/writing/resources/articles/2026-10.md
 - 2026-09: 24 copies: anthropic/maps/writing/resources/articles/2026-09.md

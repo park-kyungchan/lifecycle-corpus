@@ -6,6 +6,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 2 of 2, listed in anthropic/maps/sources/resource-article.md; previous anthropic/maps/sources/resource-article-01.md.
 
+- 2026-05-27 · How CodeRabbit used Claude to build an agent orchestration system · anthropic/writing/resources/articles/how-coderabbit-used-claude-to-build-an-agent-orchestration-system.md · https://claude.com/resources/articles/how-coderabbit-used-claude-to-build-an-agent-orchestration-system
 - 2026-05-27 · Using LLMs to secure source code · anthropic/writing/resources/articles/using-llms-to-secure-source-code.md · https://claude.com/resources/articles/using-llms-to-secure-source-code
 - 2026-05-27 · Zero Trust for AI agents · anthropic/writing/resources/articles/zero-trust-for-ai-agents.md · https://claude.com/resources/articles/zero-trust-for-ai-agents
 - 2026-05-26 · Code w/ Claude London 2026: Rethinking how we build · anthropic/writing/resources/articles/code-w-claude-london-2026-rethinking-how-we-build.md · https://claude.com/resources/articles/code-w-claude-london-2026-rethinking-how-we-build

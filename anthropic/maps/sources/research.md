@@ -4,6 +4,7 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
 
+- 2026-12-07 · Can coding agents accelerate social science? · anthropic/writing/research/social-science-rct.md · https://www.anthropic.com/research/social-science-rct
 - 2026-12-04 · Measuring model capabilities for pacing the frontier · anthropic/writing/research/measuring-capabilities-pacing-frontier.md · https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
 - 2026-12-03 · Looking back on the 2026 midterms · anthropic/writing/research/2026-midterms.md · https://www.anthropic.com/research/2026-midterms
 - 2026-12-03 · Containing AI agents with honeytokens · anthropic/writing/research/honeytokens.md · https://www.anthropic.com/research/honeytokens

@@ -2,9 +2,9 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 # Writing map: news (anthropic/writing/news/)
 
-280 copies of Anthropic's newss, 280 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
+281 copies of Anthropic's newss, 281 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
 
-- 2026-12: 1 copy: anthropic/maps/writing/news/2026-12.md
+- 2026-12: 2 copies: anthropic/maps/writing/news/2026-12.md
 - 2026-11: 4 copies: anthropic/maps/writing/news/2026-11.md
 - 2026-10: 18 copies: anthropic/maps/writing/news/2026-10.md
 - 2026-09: 6 copies: anthropic/maps/writing/news/2026-09.md
