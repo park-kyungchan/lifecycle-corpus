@@ -2,10 +2,13 @@ Rendered by `python3 -I -B tools/youtube_build.py` from yt-dlp metadata and the 
 
 # Cloud X Berry: caption transcripts, newest first
 
-159 videos in scope: 157 with English captions, 2 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
+162 videos in scope: 160 with English captions, 2 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
 
 | Date | Title | Length | File |
 | --- | --- | --- | --- |
+| 2026-12-07 | The Apollo 11 Code Is Now Open Source (and it's full of surprises) | 10:05 | [2026-12-07-Su46Pzd-8_8.md](2026-12-07-Su46Pzd-8_8.md) |
+| 2026-12-06 | The "God" Architecture Behind Handling Big Tech's Millions of Requests | 13:20 | [2026-12-06-Uoo7Yef3_Fo.md](2026-12-06-Uoo7Yef3_Fo.md) |
+| 2026-12-05 | WTF is Post-Quantum Cryptography? | 1:50 | [2026-12-05-UEBYxRENz8o.md](2026-12-05-UEBYxRENz8o.md) |
 | 2026-12-05 | Kotlin Crash Course in 20 Minutes | 20:09 | [2026-12-05-Mc4LewTqodQ.md](2026-12-05-Mc4LewTqodQ.md) |
 | 2026-12-04 | Proxies Explained in 8 Minutes (+ Live Test) | 8:28 | [2026-12-04-xnUhqXxHCXc.md](2026-12-04-xnUhqXxHCXc.md) |
 | 2026-12-03 | I Bet Nobody Has Ever Explained the Data Engineering Topics Like This Before | 17:46 | [2026-12-03-bMBHiNDoBx0.md](2026-12-03-bMBHiNDoBx0.md) |
