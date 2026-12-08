@@ -1,12 +1,14 @@
 """Offline unit tests for Contextual Hybrid Semantic Search (tools/build_embeddings.py + tools/find.py --hybrid).
 
-Uses a scratch copy of ci/fixtures/palantir/valid, a synthetic SQLite vector DB with normalized
-768-dim float32 blobs, and an injected mock query embedder -- zero network calls.
+Uses a scratch copy of ci/fixtures/palantir/valid, synthetic SQLite vector DBs with normalized
+768-dim float16/float32 blobs, and an injected mock query embedder -- zero network calls.
 """
 import importlib.util
 import io
 import math
+import os
 import pathlib
+import random
 import shutil
 import sqlite3
 import struct
@@ -14,6 +16,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "ci" / "fixtures" / "palantir" / "valid"
@@ -73,35 +76,38 @@ class HybridSearchTest(unittest.TestCase):
         self.db_path = self.root / "scratch-vectors.sqlite"
         self._build_synthetic_db()
 
-    def _build_synthetic_db(self):
-        conn = self.build_mod.init_db(self.db_path, model="gemini-embedding-001", dim=DIM)
+    def _build_synthetic_db(self, db_path=None, dtype="float16", include_dtype_meta=True):
+        target = self.db_path if db_path is None else db_path
+        conn = self.build_mod.init_db(target, model="gemini-embedding-001", dim=DIM, dtype=dtype)
+        if not include_dtype_meta:
+            conn.execute("DELETE FROM meta WHERE key = 'dtype'")
         rows = [
             # Row 1: Palantir overview doc containing conflict + alias ("crate key")
             (
                 DOC, "palantir", 1, 9, "Ledger overview › Fields", "documentation",
                 "copied 2026-01-15", "a" * 64,
                 "Every crate carries a crate key, chosen once and never reused.",
-                self.build_mod.pack_vector(_unit_basis(0), dim=DIM),
+                self.build_mod.pack_vector(_unit_basis(0), dim=DIM, dtype=dtype),
             ),
             # Row 2: Palantir announcement with published date & conflict passage
             (
                 ANN, "palantir", 6, 10, "Announcements › Crate keys renamed to yard keys", "announcement",
                 "copied 2026-01-25", "b" * 64,
                 "Crate keys are renamed to yard keys.",
-                self.build_mod.pack_vector(_mix({0: 0.7, 1: 0.7}), dim=DIM),
+                self.build_mod.pack_vector(_mix({0: 0.7, 1: 0.7}), dim=DIM, dtype=dtype),
             ),
             # Row 3: Synthetic docs synthesis + youtube transcript for conceptual Korean query
             (
                 "docs/rust/00-PLAYBOOK.md", "docs", 5, 7, "Rust Playbook", "synthesis",
                 "2026-02-01", "c" * 64,
                 "Zero-cost waiting agents suspend cleanly between tool turns.",
-                self.build_mod.pack_vector(_unit_basis(2), dim=DIM),
+                self.build_mod.pack_vector(_unit_basis(2), dim=DIM, dtype=dtype),
             ),
             (
                 "youtube/demo/2026-02-05-abc123.md", "youtube", 6, 8, "Agent Demo", "transcript",
                 "DemoChan, 2026-02-05", "d" * 64,
                 "[00:00] Agents can pause and resume without burning compute.",
-                self.build_mod.pack_vector(_mix({2: 0.8, 3: 0.6}), dim=DIM),
+                self.build_mod.pack_vector(_mix({2: 0.8, 3: 0.6}), dim=DIM, dtype=dtype),
             ),
         ]
         conn.executemany(
@@ -150,13 +156,20 @@ class HybridSearchTest(unittest.TestCase):
         self.assertTrue(api_chunks)
         self.assertFalse(any("secret_json_only_token" in c["embed_text"] for c in api_chunks))
 
-        # 4. Packed vectors are L2-normalized 768-dim float32 blobs
-        blob = self.build_mod.pack_vector([3.0, 4.0] + [0.0] * (DIM - 2), dim=DIM)
-        self.assertEqual(len(blob), DIM * 4)
-        vals = struct.unpack(f"{DIM}f", blob)
-        self.assertAlmostEqual(vals[0], 0.6, places=5)
-        self.assertAlmostEqual(vals[1], 0.8, places=5)
-        self.assertAlmostEqual(sum(x * x for x in vals), 1.0, places=5)
+        # 4. Packed vectors default to L2-normalized 768-dim float16 blobs (with float32 opt-in)
+        blob16 = self.build_mod.pack_vector([3.0, 4.0] + [0.0] * (DIM - 2), dim=DIM)
+        self.assertEqual(len(blob16), DIM * 2)
+        vals16 = struct.unpack(f"{DIM}e", blob16)
+        self.assertAlmostEqual(vals16[0], 0.6, places=3)
+        self.assertAlmostEqual(vals16[1], 0.8, places=3)
+        self.assertAlmostEqual(sum(x * x for x in vals16), 1.0, places=3)
+
+        blob32 = self.build_mod.pack_vector([3.0, 4.0] + [0.0] * (DIM - 2), dim=DIM, dtype="float32")
+        self.assertEqual(len(blob32), DIM * 4)
+        vals32 = struct.unpack(f"{DIM}f", blob32)
+        self.assertAlmostEqual(vals32[0], 0.6, places=5)
+        self.assertAlmostEqual(vals32[1], 0.8, places=5)
+        self.assertAlmostEqual(sum(x * x for x in vals32), 1.0, places=5)
 
     def test_pure_semantic_korean_query_preserves_conflicts_aliases_and_checklist(self):
         # Korean query has 0 lexical hits in English fixture, but hits DOC + ANN semantically
@@ -260,6 +273,242 @@ class HybridSearchTest(unittest.TestCase):
         self.assertIn("conflict language-data.crate-key-name:", out)
         self.assertIn("lex=#", out)
         self.assertIn("sem=#", out)
+
+
+    def test_vector_backend_abstraction_and_custom_stage3_dropin(self):
+        # Default "sqlite" backend resolves to SqliteNumpyBackend (a VectorBackend subclass)
+        backend = self.find_mod.get_vector_backend("sqlite", vector_db=self.db_path)
+        self.assertIsInstance(backend, self.find_mod.VectorBackend)
+        self.assertIsInstance(backend, self.find_mod.SqliteNumpyBackend)
+        self.assertEqual(backend.name, "sqlite")
+
+        res = backend.search(_unit_basis(0), "palantir", top_k=5)
+        self.assertEqual(len(res), 2)
+        self.assertEqual(res[0][1]["path"], DOC)
+        self.assertEqual(backend.last_stats["backend"], "sqlite")
+        self.assertEqual(backend.last_stats["chunks"], 2)
+        self.assertEqual(backend.last_stats["dtypes"], ("float16",))
+        self.assertIsNone(backend.last_stats["scale_warning"])
+
+        with self.assertRaises(ValueError):
+            self.find_mod.get_vector_backend("nonexistent_backend", vector_db=self.db_path)
+
+        # Custom Stage 3 drop-in (e.g. pgvector / usearch) plugs into find_hybrid without touching CLI/RRF/START.md
+        class MockStage3Backend(self.find_mod.VectorBackend):
+            name = "mock-pgvector"
+
+            def __init__(self):
+                self.calls = []
+
+            def search(self, q_vec, root_name, top_k=120):
+                self.calls.append((len(q_vec), root_name, top_k))
+                return [(
+                    0.995,
+                    {
+                        "id": 99, "path": DOC, "root": "palantir", "start_line": 1, "end_line": 9,
+                        "heading": "Ledger overview › Fields", "source_class": "documentation",
+                        "doc_date": "copied 2026-01-15",
+                        "preview": "Every crate carries a crate key, chosen once and never reused.",
+                    },
+                )]
+
+        custom = MockStage3Backend()
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["개념질의"]],
+            cap=3,
+            root_name="palantir",
+            embed_fn=lambda _q: _unit_basis(0),
+            backend=custom,
+        )
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(custom.calls), 1)
+        self.assertIn(DOC + ":1-9", out)
+        self.assertIn("conflict language-data.crate-key-name:", out)
+        self.assertIn("answer checklist: the answer form of palantir/START.md", out)
+
+    def test_float16_repack_halves_blob_size_and_preserves_ranking_and_cosine_parity(self):
+        # Build a 64-chunk float32 DB with deterministic random unit vectors (distinct cosine scores)
+        f32_db = self.root / "repack-test.sqlite"
+        rng = random.Random(20261208)
+
+        def rand_unit():
+            v = [rng.gauss(0.0, 1.0) for _ in range(DIM)]
+            n = math.sqrt(sum(x * x for x in v))
+            return [x / n for x in v]
+
+        query_vec = rand_unit()
+        conn = self.build_mod.init_db(f32_db, model="gemini-embedding-001", dim=DIM, dtype="float32")
+        rows = []
+        for idx in range(64):
+            # Mix query_vec with orthogonal noise at descending weights so top-10 ranking is well-separated
+            noise = rand_unit()
+            w = max(0.05, 0.95 - idx * 0.012)
+            raw = [w * q + (1.0 - w) * n for q, n in zip(query_vec, noise)]
+            blob = self.build_mod.pack_vector(raw, dim=DIM, dtype="float32")
+            self.assertEqual(len(blob), DIM * 4)
+            rows.append((
+                DOC if idx % 2 == 0 else ANN,
+                "palantir",
+                idx + 1,
+                idx + 2,
+                f"Heading {idx}",
+                "documentation",
+                "copied 2026-01-15",
+                f"{idx:064x}",
+                f"Preview {idx}",
+                blob,
+            ))
+        conn.executemany(
+            """
+            INSERT INTO chunks(
+                path, root, start_line, end_line, heading,
+                source_class, doc_date, sha256, preview, embedding
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            rows,
+        )
+        conn.commit()
+        conn.close()
+
+        before_backend = self.find_mod.SqliteNumpyBackend(f32_db)
+        before_res = before_backend.search(query_vec, "all", top_k=15)
+        self.assertEqual(before_backend.last_stats["dtypes"], ("float32",))
+        before_size = f32_db.stat().st_size
+
+        # Run --repack-float16 via CLI main() with TokenProvider hard-blocked to prove $0 API calls
+        buf_out, buf_err = io.StringIO(), io.StringIO()
+        with mock.patch.object(
+            self.build_mod.TokenProvider, "_fetch", side_effect=AssertionError("must not call API")
+        ):
+            with redirect_stdout(buf_out), redirect_stderr(buf_err):
+                rc = self.build_mod.main(["--repack-float16", "--db", str(f32_db)])
+        self.assertEqual(rc, 0, buf_err.getvalue())
+        self.assertIn("64 converted, 0 already float16", buf_out.getvalue())
+        self.assertIn("$0.00 API calls", buf_out.getvalue())
+
+        # Verify blob sizes halved (3072 -> 1536), meta dtype updated, and DB file shrank significantly
+        after_size = f32_db.stat().st_size
+        self.assertLess(after_size, before_size * 0.65)
+        check_conn = sqlite3.connect(str(f32_db))
+        try:
+            meta = dict(check_conn.execute("SELECT key, value FROM meta").fetchall())
+            self.assertEqual(meta.get("dtype"), "float16")
+            lengths = {row[0] for row in check_conn.execute("SELECT LENGTH(embedding) FROM chunks").fetchall()}
+            self.assertEqual(lengths, {DIM * 2})
+        finally:
+            check_conn.close()
+
+        # Verify top-k ranking and >0.999 cosine parity vs float32
+        after_backend = self.find_mod.SqliteNumpyBackend(f32_db)
+        after_res = after_backend.search(query_vec, "all", top_k=15)
+        self.assertEqual(after_backend.last_stats["dtypes"], ("float16",))
+        self.assertEqual([r["id"] for _, r in after_res], [r["id"] for _, r in before_res])
+        for (s_before, _), (s_after, _) in zip(before_res, after_res):
+            self.assertLess(abs(s_before - s_after), 0.001)
+
+        # Idempotent second run converts 0 rows
+        buf_out2 = io.StringIO()
+        with redirect_stdout(buf_out2):
+            rc2 = self.build_mod.main(["--repack-float16", "--db", str(f32_db)])
+        self.assertEqual(rc2, 0)
+        self.assertIn("0 converted, 64 already float16", buf_out2.getvalue())
+
+    def test_legacy_float32_and_mixed_dtype_db_backward_compatibility(self):
+        # Legacy DB: float32 blobs and NO "dtype" key in meta table
+        legacy_db = self.root / "legacy-f32.sqlite"
+        self._build_synthetic_db(db_path=legacy_db, dtype="float32", include_dtype_meta=False)
+
+        backend = self.find_mod.SqliteNumpyBackend(legacy_db)
+        res = backend.search(_unit_basis(0), "palantir", top_k=5)
+        self.assertEqual(len(res), 2)
+        self.assertEqual(res[0][1]["path"], DOC)
+        self.assertAlmostEqual(res[0][0], 1.0, places=5)
+        self.assertEqual(backend.last_stats["dtypes"], ("float32",))
+
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["한글", "질의"]],
+            cap=5,
+            root_name="palantir",
+            vector_db=legacy_db,
+            embed_fn=lambda _q: _unit_basis(0),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn(DOC + ":1-9", out)
+        self.assertIn("conflict language-data.crate-key-name:", out)
+
+        # Append a new float16 chunk into the same legacy DB and verify mixed-dtype scan works
+        conn = sqlite3.connect(str(legacy_db))
+        conn.execute(
+            """
+            INSERT INTO chunks(
+                path, root, start_line, end_line, heading,
+                source_class, doc_date, sha256, preview, embedding
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                RULES, "palantir", 1, 5, "Ledger rules", "documentation",
+                "copied 2026-01-15", "e" * 64, "Rules preview",
+                self.build_mod.pack_vector(_unit_basis(4), dim=DIM, dtype="float16"),
+            ),
+        )
+        conn.commit()
+        conn.close()
+
+        mixed_res = backend.search(_unit_basis(4), "palantir", top_k=5)
+        self.assertEqual(mixed_res[0][1]["path"], RULES)
+        self.assertAlmostEqual(mixed_res[0][0], 1.0, places=3)
+        self.assertEqual(backend.last_stats["dtypes"], ("float16", "float32"))
+
+    def test_scale_warning_telemetry_triggers_on_env_thresholds(self):
+        # Default thresholds (150k chunks / 800 ms) produce zero stderr output
+        err_default = io.StringIO()
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("CORPUS_VECTOR_WARN_CHUNKS", None)
+            os.environ.pop("CORPUS_VECTOR_WARN_MS", None)
+            with redirect_stderr(err_default):
+                code, out = self.find_mod.find_hybrid(
+                    self.root,
+                    [["한글", "질의"]],
+                    cap=5,
+                    root_name="palantir",
+                    vector_db=self.db_path,
+                    embed_fn=lambda _q: _unit_basis(0),
+                )
+        self.assertEqual(code, 0, out)
+        self.assertEqual(err_default.getvalue(), "")
+
+        # Lowering CORPUS_VECTOR_WARN_CHUNKS=2 emits a single stderr scale_warning without altering stdout
+        err_warn = io.StringIO()
+        with mock.patch.dict(os.environ, {"CORPUS_VECTOR_WARN_CHUNKS": "2"}):
+            with redirect_stderr(err_warn):
+                code2, out2 = self.find_mod.find_hybrid(
+                    self.root,
+                    [["한글", "질의"]],
+                    cap=5,
+                    root_name="palantir",
+                    vector_db=self.db_path,
+                    embed_fn=lambda _q: _unit_basis(0),
+                )
+        self.assertEqual(code2, 0, out2)
+        self.assertEqual(out2, out)
+        warn_lines = [ln for ln in err_warn.getvalue().splitlines() if ln.strip()]
+        self.assertEqual(len(warn_lines), 1)
+        self.assertIn("scale_warning", warn_lines[0])
+        self.assertIn("pgvector", warn_lines[0])
+        self.assertNotIn("scale_warning", out2)
+
+        # Lowering CORPUS_VECTOR_WARN_MS=0 triggers latency threshold telemetry on SqliteNumpyBackend
+        err_ms = io.StringIO()
+        backend = self.find_mod.SqliteNumpyBackend(self.db_path)
+        with mock.patch.dict(os.environ, {"CORPUS_VECTOR_WARN_MS": "0"}):
+            with redirect_stderr(err_ms):
+                backend.search(_unit_basis(0), "all", top_k=4)
+        self.assertEqual(backend.last_stats["chunks"], 4)
+        self.assertGreaterEqual(backend.last_stats["scan_ms"], 0.0)
+        self.assertIsNotNone(backend.last_stats["scale_warning"])
+        self.assertIn("scale_warning", err_ms.getvalue())
 
 
 if __name__ == "__main__":
