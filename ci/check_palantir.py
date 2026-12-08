@@ -1686,7 +1686,9 @@ class Render:
                          " documented search; never a plain recursive grep, which also reads raw/ (the API"
                          " JSON bodies are under raw/api-json/) and the indexes.")
         out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N]",
-                "python3 -I -B tools/find.py \"Search Around\" limit", "```", ""]
+                "python3 -I -B tools/find.py \"Search Around\" limit",
+                "python3 -I -B tools/find.py --hybrid <query>   # semantic + lexical RRF (omit --hybrid for offline lexical)",
+                "```", ""]
         out += wrap_line("Words are ANDed within 3 lines; a quoted argument is a phrase; old and new names"
                          " of a rename find each other. Each hit gives path:a-b (its section), the line count"
                          " of its file, class, copy or talk date and heading path, then its notes (conflict,"

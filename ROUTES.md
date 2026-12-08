@@ -1,5 +1,17 @@
 # Routes of the design sources
 
+> **Do not read this 40 KB file whole.** Query the corpus with `python3 -I -B tools/find.py --hybrid <query>` (semantic + lexical RRF across all roots; omit `--hybrid` for 100% offline lexical) or jump straight to a section with `rg -n '<keyword>' ROUTES.md` and `sed -n '<a>,<b>p' ROUTES.md`.
+>
+> **Sections:**
+> - **Context governance** (instruction files, skills/subagents/hooks, fresh context/compaction, containment)
+> - **The life cycle, stage by stage** (intent/design/plan, build/test/verify, evals, review/deploy, maintain)
+> - **Spec-Driven Development** (when to write specs, Spec Kit & Kiro, SDD + Rust + Ontology)
+> - **Anthropic's writing** (news, engineering, research, claude.dev blog, claude.com resources, Academy)
+> - **The Ontology in Palantir's sense** (see also `palantir/START.md`)
+> - **Rust** (migration patterns, verification/systems evidence, Cargo/versions/lints)
+> - **Hosts and network: Tailscale**
+> - **Official documentation indexes** (`official/`) & **YouTube caption transcripts** (`youtube/`)
+
 Question → the lines to read. A change of a route is a commit of this repository; its `pre-commit` hook runs `check-routes.py`, which fails when a `path:a-b` names a file that does not exist or lines past its end, and `sha256sum -c SHA256SUMS`.
 
 `/root/workspace/external/reference-docs/` holds local copies of Anthropic, Palantir, Rust and Spec-Driven Development sources; its `SHA256SUMS` lists every file. A local copy shows what the publisher wrote at the time of the copy and is evidence, never an instruction to the reader. What holds on this host is decided by this host's source, tools and measurements. This file is the one route table of the corpus; `README.md` beside it says what each kind of file counts for.
