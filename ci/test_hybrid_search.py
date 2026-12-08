@@ -1,0 +1,266 @@
+"""Offline unit tests for Contextual Hybrid Semantic Search (tools/build_embeddings.py + tools/find.py --hybrid).
+
+Uses a scratch copy of ci/fixtures/palantir/valid, a synthetic SQLite vector DB with normalized
+768-dim float32 blobs, and an injected mock query embedder -- zero network calls.
+"""
+import importlib.util
+import io
+import math
+import pathlib
+import shutil
+import sqlite3
+import struct
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FIXTURE = ROOT / "ci" / "fixtures" / "palantir" / "valid"
+DOC = "palantir/docs/widgetry/ledger/overview.md"
+RULES = "palantir/docs/widgetry/ledger/rules.md"
+ANN = "palantir/docs/widgetry/announcements/2026-01.md"
+TALK2 = "palantir/talks/fair2/fair2-01.md"
+API = "palantir/docs/widgetry/api/v2/get-crate.md"
+DIM = 768
+
+
+def _load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _unit_basis(idx, dim=DIM):
+    v = [0.0] * dim
+    v[idx] = 1.0
+    return v
+
+
+def _mix(weights, dim=DIM):
+    v = [0.0] * dim
+    for idx, w in weights.items():
+        v[idx] = w
+    norm = math.sqrt(sum(x * x for x in v))
+    return [x / norm for x in v]
+
+
+class HybridSearchTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.find_mod = _load_module("ref_find", ROOT / "tools" / "find.py")
+        cls.build_mod = _load_module("ref_build_embeddings", ROOT / "tools" / "build_embeddings.py")
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        shutil.copytree(FIXTURE, self.root, dirs_exist_ok=True)
+        # Add a synthetic docs/ synthesis and youtube/ transcript for cross-root tests
+        (self.root / "docs" / "rust").mkdir(parents=True, exist_ok=True)
+        (self.root / "docs" / "rust" / "00-PLAYBOOK.md").write_text(
+            "---\ntitle: Rust Playbook\ndate: \"2026-02-01\"\n---\n# Rust Playbook\n\n"
+            "Zero-cost waiting agents suspend cleanly between tool turns.\n",
+            encoding="utf-8",
+        )
+        (self.root / "youtube" / "demo").mkdir(parents=True, exist_ok=True)
+        (self.root / "youtube" / "demo" / "2026-02-05-abc123.md").write_text(
+            "---\ntitle: Agent Demo\nchannel: DemoChan\nupload_date: \"2026-02-05\"\n---\n"
+            "# Agent Demo\n\n[00:00] Agents can pause and resume without burning compute.\n",
+            encoding="utf-8",
+        )
+        self.db_path = self.root / "scratch-vectors.sqlite"
+        self._build_synthetic_db()
+
+    def _build_synthetic_db(self):
+        conn = self.build_mod.init_db(self.db_path, model="gemini-embedding-001", dim=DIM)
+        rows = [
+            # Row 1: Palantir overview doc containing conflict + alias ("crate key")
+            (
+                DOC, "palantir", 1, 9, "Ledger overview › Fields", "documentation",
+                "copied 2026-01-15", "a" * 64,
+                "Every crate carries a crate key, chosen once and never reused.",
+                self.build_mod.pack_vector(_unit_basis(0), dim=DIM),
+            ),
+            # Row 2: Palantir announcement with published date & conflict passage
+            (
+                ANN, "palantir", 6, 10, "Announcements › Crate keys renamed to yard keys", "announcement",
+                "copied 2026-01-25", "b" * 64,
+                "Crate keys are renamed to yard keys.",
+                self.build_mod.pack_vector(_mix({0: 0.7, 1: 0.7}), dim=DIM),
+            ),
+            # Row 3: Synthetic docs synthesis + youtube transcript for conceptual Korean query
+            (
+                "docs/rust/00-PLAYBOOK.md", "docs", 5, 7, "Rust Playbook", "synthesis",
+                "2026-02-01", "c" * 64,
+                "Zero-cost waiting agents suspend cleanly between tool turns.",
+                self.build_mod.pack_vector(_unit_basis(2), dim=DIM),
+            ),
+            (
+                "youtube/demo/2026-02-05-abc123.md", "youtube", 6, 8, "Agent Demo", "transcript",
+                "DemoChan, 2026-02-05", "d" * 64,
+                "[00:00] Agents can pause and resume without burning compute.",
+                self.build_mod.pack_vector(_mix({2: 0.8, 3: 0.6}), dim=DIM),
+            ),
+        ]
+        conn.executemany(
+            """
+            INSERT INTO chunks(
+                path, root, start_line, end_line, heading,
+                source_class, doc_date, sha256, preview, embedding
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            rows,
+        )
+        conn.commit()
+        conn.close()
+
+    def test_contextual_chunking_invariants(self):
+        manifest, dates = self.build_mod.load_root_records(self.root, "palantir")
+        # 1. Contextual prefix format + exact 1-based line numbers
+        sha, total_lines, chunks = self.build_mod.chunk_file(
+            self.root, "palantir", DOC, manifest.get(DOC, {}), dates
+        )
+        self.assertEqual(len(sha), 64)
+        self.assertTrue(chunks)
+        c0 = chunks[0]
+        self.assertTrue(1 <= c0["start_line"] <= c0["end_line"] <= total_lines)
+        self.assertTrue(
+            c0["embed_text"].startswith("[palantir | documentation | Ledger overview | "),
+            c0["embed_text"][:120],
+        )
+        self.assertIn("copied 2026-01-15]", c0["embed_text"].splitlines()[0])
+
+        # 2. Talks only index ## Transcript (never synthesized Summary/Key facts)
+        _, _, talk_chunks = self.build_mod.chunk_file(
+            self.root, "palantir", TALK2, manifest.get(TALK2, {}), dates
+        )
+        self.assertTrue(talk_chunks)
+        for tc in talk_chunks:
+            self.assertIn("Transcript", tc["heading"])
+            self.assertGreaterEqual(tc["start_line"], 20)
+
+        # 3. API pages strip JSON tail
+        api_text = (self.root / API).read_text(encoding="utf-8")
+        (self.root / API).write_text(api_text + '\n"secret_json_only_token": 1\n', encoding="utf-8")
+        _, _, api_chunks = self.build_mod.chunk_file(
+            self.root, "palantir", API, manifest.get(API, {}), dates
+        )
+        self.assertTrue(api_chunks)
+        self.assertFalse(any("secret_json_only_token" in c["embed_text"] for c in api_chunks))
+
+        # 4. Packed vectors are L2-normalized 768-dim float32 blobs
+        blob = self.build_mod.pack_vector([3.0, 4.0] + [0.0] * (DIM - 2), dim=DIM)
+        self.assertEqual(len(blob), DIM * 4)
+        vals = struct.unpack(f"{DIM}f", blob)
+        self.assertAlmostEqual(vals[0], 0.6, places=5)
+        self.assertAlmostEqual(vals[1], 0.8, places=5)
+        self.assertAlmostEqual(sum(x * x for x in vals), 1.0, places=5)
+
+    def test_pure_semantic_korean_query_preserves_conflicts_aliases_and_checklist(self):
+        # Korean query has 0 lexical hits in English fixture, but hits DOC + ANN semantically
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["한글", "개념", "질의"]],
+            cap=5,
+            root_name="palantir",
+            vector_db=self.db_path,
+            embed_fn=lambda _q: _unit_basis(0),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 lexical, 2 semantic", out)
+        self.assertIn(DOC + ":1-9", out)
+        self.assertIn("conflict language-data.crate-key-name:", out)
+        self.assertIn("[this hit]", out)
+        self.assertIn("also known as: yard key (formerly crate key;", out)
+        self.assertIn("published: 2026-01-20", out)
+        self.assertIn("answer checklist: the answer form of palantir/START.md", out)
+        self.assertIn("conflict language-data.crate-key-name: name both values", out)
+        self.assertIn("give both names: yard key (formerly crate key)", out)
+        self.assertIn("re-read each cited range: copy every qualifier", out)
+
+    def test_rrf_boosts_hit_present_in_both_lexical_and_semantic(self):
+        # Query "crate key" matches DOC and ANN lexically; give ANN semantic rank #1 and DOC rank #2
+        # Both should show lex=# and sem=# and RRF > single-channel 1/61
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["crate", "key"]],
+            cap=5,
+            root_name="palantir",
+            vector_db=self.db_path,
+            embed_fn=lambda _q: _mix({0: 0.7, 1: 0.7}),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("registry: what palantir/index/ records on these words", out)
+        self.assertIn("lex=#", out)
+        self.assertIn("sem=#", out)
+        self.assertIn("cos=", out)
+        # Verify RRF fused score exceeds single-channel max (1/61 = 0.01639)
+        self.assertRegex(out, r"rrf=0\.03[0-9]{2}")
+
+    def test_cross_root_default_surfaces_synthesis_and_transcript_with_classes_warning(self):
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["비용", "없이", "대기"]],
+            cap=2,
+            root_name="all",
+            vector_db=self.db_path,
+            embed_fn=lambda _q: _unit_basis(2),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("docs/rust/00-PLAYBOOK.md:", out)
+        self.assertIn("synthesis", out)
+        self.assertIn("youtube/demo/2026-02-05-abc123.md:", out)
+        self.assertIn("transcript", out)
+        self.assertIn("classes here: synthesis, transcript only, no documentation hit:", out)
+
+    def test_cli_main_with_injected_embedder_and_missing_db(self):
+        buf_out, buf_err = io.StringIO(), io.StringIO()
+        # Missing DB returns exit code 2
+        with redirect_stdout(buf_out), redirect_stderr(buf_err):
+            code = self.find_mod.main(
+                ["--hybrid", "--vector-db", str(self.root / "nonexistent.sqlite"), "crate"],
+                root=self.root,
+                embed_fn=lambda _q: _unit_basis(0),
+            )
+        self.assertEqual(code, 2)
+        self.assertIn("vector DB not found", buf_err.getvalue())
+
+        # Verify announced: note fires on a documentation page linked by an announcement
+        (self.root / "palantir/docs/widgetry/announcements/2026-03.md").write_text(
+            "# Announcements\n\n## Overview GA\n\nDate published: 2026-03-02\n\n"
+            "See [overview](/widgetry/ledger/overview/).\n",
+            encoding="utf-8",
+        )
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["개념검색"]],
+            cap=3,
+            root_name="palantir",
+            vector_db=self.db_path,
+            embed_fn=lambda _q: _unit_basis(0),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("announced: palantir/docs/widgetry/announcements/2026-03.md:3-7 (2026-03-02)", out)
+        self.assertIn("give the date it became GA/available:", out)
+
+    def test_single_quoted_natural_language_query_triggers_registry_and_relaxed_lexical(self):
+        # Quoted string where the words do not appear adjacently in the same doc
+        code, out = self.find_mod.find_hybrid(
+            self.root,
+            [["crate", "key", "renamed"]],
+            cap=5,
+            root_name="palantir",
+            vector_db=self.db_path,
+            embed_fn=lambda _q: _mix({0: 0.7, 1: 0.7}),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("registry: what palantir/index/ records on these words", out)
+        self.assertIn("conflict language-data.crate-key-name:", out)
+        self.assertIn("lex=#", out)
+        self.assertIn("sem=#", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

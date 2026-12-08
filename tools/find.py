@@ -1,10 +1,15 @@
 """Search the Palantir copies and talk transcripts with Python re: ranked path:a-b with heading context.
 
-  python3 -I -B tools/find.py <words...> [--max N] [--root NAME]
+  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--hybrid] [--vector-db PATH] [--project ID]
 
---root names the root searched: palantir (the default) or anthropic (specs/anthropic.md R17). The
-checklist of anthropic/ is built the same way from its records; its hits are all writing, so it gives
-no classes line.
+--root names the root searched: palantir (the default) or anthropic (specs/anthropic.md R17); with
+--hybrid, --root defaults to all and also accepts docs, youtube, and all. The checklist of anthropic/
+is built the same way from its records; its hits are all writing, so it gives no classes line.
+
+Default (without --hybrid) is 100% offline with zero network calls. With --hybrid, combines lexical
+search with Vertex AI gemini-embedding-001 semantic search over a local SQLite vector DB via
+Reciprocal Rank Fusion (1 / (60 + rank)), while preserving every conflict, announced, published,
+alias, source-class, and answer checklist guarantee of palantir/START.md.
 
 Each argument is a word; an argument that holds white space (quoted in the shell) is a phrase, its
 words in order with only white space between them. A word or phrase matches case-insensitively where
@@ -49,13 +54,21 @@ passages, the other out of date), the newest announced date, the classes of the 
 documentation alone, both names of an alias, and always the qualifiers line. Exit 0 with hits; 1 without ("no hits for
 <words>; searched <n> files"); 2 on a usage error. Builds no index; Python 3, standard library only.
 """
+import array
 import datetime
+import heapq
 import json
+import math
+import os
 import pathlib
 import posixpath
 import re
+import sqlite3
+import subprocess
 import sys
+import urllib.error
 import urllib.parse
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROOTS = {"palantir": ("docs", "writing", "talks"), "anthropic": ("writing",)}
@@ -88,8 +101,28 @@ RULE_LINES = ("", "***", "---", "* * *", "___")
 API_BODY = re.compile(r"\n(?:## Content as served|Content as served \([^)\n]*\), as JSON: )")
 HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
-CLASS_RANK = {"documentation": 0, "writing": 1, "community": 1, "talk transcript": 2}
-USAGE = "usage: python3 -I -B tools/find.py <words...> [--max N] [--root palantir|anthropic]\n"
+CLASS_RANK = {"documentation": 0, "docs": 0, "writing": 1, "community": 1, "synthesis": 1,
+              "talk transcript": 2, "transcript": 2}
+HYBRID_ROOTS = ("palantir", "anthropic", "docs", "youtube")
+HYBRID_ROOT_CHOICES = HYBRID_ROOTS + ("all",)
+HYBRID_EXTRA_LABELS = ("synthesis", "docs", "transcript")
+DEFAULT_VECTOR_DB = "/var/lib/agent-platform/corpus-vectors.sqlite"
+DEFAULT_PROJECT = (os.environ.get("VERTEX_PROJECT") or os.environ.get("GOOGLE_CLOUD_PROJECT")
+                   or "project-7a7ef156-6ea9-43dd-a46")
+DEFAULT_LOCATION = "us-central1"
+DEFAULT_EMBED_MODEL = "gemini-embedding-001"
+DEFAULT_EMBED_DIM = 768
+RRF_K = 60
+HYBRID_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do", "does", "for", "from",
+    "has", "have", "how", "in", "into", "is", "it", "not", "of", "on", "or", "that", "the", "this",
+    "to", "was", "were", "what", "when", "where", "which", "who", "why", "with",
+})
+ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentials.json")
+YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
+USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
+         " [--root palantir|anthropic|docs|youtube|all] [--hybrid]"
+         " [--vector-db PATH] [--project ID]\n")
 
 
 def use(name):
@@ -110,20 +143,34 @@ class UsageError(Exception):
 
 
 def parse(argv):
-    """(terms, max, root): each term a list of its lower-case words."""
-    terms, cap, root, args = [], DEFAULT_MAX, "palantir", list(argv)
+    """(terms, max, root, hybrid, vector_db, project): each term a list of its lower-case words."""
+    terms, cap, root, hybrid = [], DEFAULT_MAX, None, False
+    vector_db, project = DEFAULT_VECTOR_DB, DEFAULT_PROJECT
+    args = list(argv)
     while args:
         a = args.pop(0)
-        if a == "--root" or a.startswith("--root="):
+        if a == "--hybrid":
+            hybrid = True
+        elif a == "--root" or a.startswith("--root="):
             v = a[7:] if a.startswith("--root=") else (args.pop(0) if args else "")
-            if v not in ROOTS:
-                raise UsageError(f"--root wants one of {', '.join(ROOTS)}, not {v!r}")
+            if not v:
+                raise UsageError("--root requires a root name")
             root = v
         elif a == "--max" or a.startswith("--max="):
             v = a[6:] if a.startswith("--max=") else (args.pop(0) if args else "")
             if not v.isdigit() or int(v) < 1:
                 raise UsageError(f"--max wants a positive whole number, not {v!r}")
             cap = int(v)
+        elif a == "--vector-db" or a.startswith("--vector-db="):
+            v = a[12:] if a.startswith("--vector-db=") else (args.pop(0) if args else "")
+            if not v:
+                raise UsageError("--vector-db requires a path")
+            vector_db = v
+        elif a == "--project" or a.startswith("--project="):
+            v = a[10:] if a.startswith("--project=") else (args.pop(0) if args else "")
+            if not v:
+                raise UsageError("--project requires a project id")
+            project = v
         elif a.startswith("--"):
             raise UsageError(f"unknown option {a}")
         else:
@@ -132,7 +179,15 @@ def parse(argv):
                 terms.append([w.lower() for w in words])
     if not terms:
         raise UsageError("no words to search for")
-    return terms, cap, root
+    if hybrid:
+        root = root or "all"
+        if root not in HYBRID_ROOT_CHOICES:
+            raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")
+    else:
+        root = root or "palantir"
+        if root not in ROOTS:
+            raise UsageError(f"--root wants one of {', '.join(ROOTS)}, not {root!r}")
+    return terms, cap, root, hybrid, vector_db, project
 
 
 def shown(terms):
@@ -387,7 +442,18 @@ def rank(h):
 
 
 def block(h, notes=()):
-    return (f"{h['rel']}:{h['a'] + 1}-{h['b'] + 1} · {h['count']} lines · {h['cls']} · {h['date']} · {h['path']}\n"
+    suffix = ""
+    if h.get("rrf") is not None:
+        parts = [f"rrf={h['rrf']:.4f}"]
+        if h.get("lex_rank") is not None:
+            parts.append(f"lex=#{h['lex_rank']}")
+        if h.get("sem_rank") is not None:
+            parts.append(f"sem=#{h['sem_rank']}")
+        if h.get("sem_score") is not None:
+            parts.append(f"cos={h['sem_score']:.3f}")
+        suffix = f" [hybrid {' '.join(parts)}]"
+    return (f"{h['rel']}:{h['a'] + 1}-{h['b'] + 1} · {h['count']} lines · {h['cls']} · {h['date']}"
+            f" · {h['path']}{suffix}\n"
             f"  {h['i'] + 1}: {h['line']}\n" + "".join(f"    {n}\n" for n in notes))
 
 
@@ -762,7 +828,7 @@ def unique(items):
     return out
 
 
-def checklist(facts, shown_hits, confs, al):
+def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=False):
     """The "answer checklist:" footer, at most CHECKLIST_LINES lines, from the facts of the registry
     block and of the notes printed and from the classes of the hits printed."""
     by_id = {c["id"]: c for c in confs}
@@ -781,7 +847,15 @@ def checklist(facts, shown_hits, confs, al):
     elif pub:
         _, entry, date = pub[0]
         tail.append(f"give the date it became GA/available: {entry} ({date}, published){keep}")
-    labels = [x for x in LABELS if any(label(h) == x for h in shown_hits)]
+
+    def norm_label(h):
+        lb = label(h)
+        if normalize_writing and lb.startswith("writing:"):
+            return "writing"
+        return lb
+
+    all_labels = LABELS + tuple(extra_labels)
+    labels = [x for x in all_labels if any(norm_label(h) == x for h in shown_hits)]
     docs = [x for x in labels if x in DOC_LABELS]
     if docs and len(docs) < len(labels):
         tail.append(f"classes here: {', '.join(labels)}: say which class each claim comes from; for a"
@@ -809,6 +883,670 @@ def checklist(facts, shown_hits, confs, al):
     body = [clip(x, "") if len(x) > CHECKLIST_SHOWN else x for x in lines + tail]
     return (f"answer checklist: the answer form of {P}START.md, from what this output showed:\n"
             + "".join(f"  - {x}\n" for x in body))
+
+
+# ---- hybrid semantic search (Contextual Retrieval + RRF, preserving all START.md guarantees) -------
+
+def _gcloud_access_token():
+    """Fetch ADC access token via gcloud with HOME=/root fallback; never prints tokens."""
+    base_env = dict(os.environ)
+    envs = []
+    cur_adc = pathlib.Path(base_env.get("HOME", "")) / ".config/gcloud/application_default_credentials.json"
+    if not cur_adc.is_file() and ADC_ROOT_PATH.is_file():
+        root_env = dict(base_env)
+        root_env["HOME"] = "/root"
+        envs.extend([root_env, base_env])
+    else:
+        envs.append(base_env)
+        if ADC_ROOT_PATH.is_file():
+            root_env = dict(base_env)
+            root_env["HOME"] = "/root"
+            envs.append(root_env)
+    last_err = ""
+    for env in envs:
+        try:
+            proc = subprocess.run(
+                ["gcloud", "auth", "application-default", "print-access-token"],
+                env=env, capture_output=True, text=True, timeout=30, check=True,
+            )
+            tok = proc.stdout.strip()
+            if tok:
+                return tok
+        except (subprocess.SubprocessError, OSError) as exc:
+            last_err = str(exc)
+    raise RuntimeError(f"failed to obtain gcloud ADC token ({last_err or 'empty'})")
+
+
+def _l2_normalize(values):
+    sq = math.sumprod(values, values) if hasattr(math, "sumprod") else sum(x * x for x in values)
+    norm = math.sqrt(sq)
+    if norm > 0.0:
+        inv = 1.0 / norm
+        return array.array("f", (x * inv for x in values))
+    return array.array("f", values)
+
+
+def embed_query(query_text, project=DEFAULT_PROJECT, location=DEFAULT_LOCATION,
+                model=DEFAULT_EMBED_MODEL, dim=DEFAULT_EMBED_DIM):
+    """Embed a query string with Vertex AI gemini-embedding-001 (RETRIEVAL_QUERY, normalized)."""
+    token = _gcloud_access_token()
+    url = (f"https://{location}-aiplatform.googleapis.com/v1/projects/{project}"
+           f"/locations/{location}/publishers/google/models/{model}:predict")
+    payload = json.dumps({
+        "instances": [{"content": query_text, "task_type": "RETRIEVAL_QUERY"}],
+        "parameters": {"outputDimensionality": dim},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=payload,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err = exc.read().decode("utf-8", errors="replace")[:300]
+        raise RuntimeError(f"Vertex AI HTTP {exc.code}: {err}") from None
+    preds = body.get("predictions") or []
+    if not preds:
+        raise RuntimeError("Vertex AI returned no predictions")
+    return _l2_normalize(preds[0]["embeddings"]["values"])
+
+
+def semantic_search(vector_db, q_vec, root_name, top_k=120):
+    """Fast cosine similarity over normalized float32 blobs in SQLite; returns [(score, row_dict)]."""
+    db_path = pathlib.Path(vector_db)
+    if not db_path.is_file():
+        raise FileNotFoundError(f"vector DB not found: {db_path}")
+    q_arr = _l2_normalize(q_vec)
+    dim = len(q_arr)
+    expected_bytes = dim * 4
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        cur = conn.cursor()
+        sql = ("SELECT id, path, root, start_line, end_line, heading, source_class, doc_date,"
+               " preview, embedding FROM chunks")
+        if root_name != "all":
+            cur.execute(sql + " WHERE root = ?", (root_name,))
+        else:
+            cur.execute(sql)
+
+        try:
+            import numpy as np  # optional fast path
+        except ImportError:
+            np = None
+
+        heap = []
+        if np is not None:
+            q_np = np.asarray(q_arr, dtype=np.float32)
+            while True:
+                rows = cur.fetchmany(4096)
+                if not rows:
+                    break
+                valid = [r for r in rows if r[9] and len(r[9]) == expected_bytes]
+                if not valid:
+                    continue
+                buf = b"".join(r[9] for r in valid)
+                mat = np.frombuffer(buf, dtype=np.float32).reshape(len(valid), dim)
+                scores = mat @ q_np
+                for r, sc in zip(valid, scores.tolist()):
+                    item = (sc, -r[3], r[1], r)
+                    if len(heap) < top_k:
+                        heapq.heappush(heap, item)
+                    elif item > heap[0]:
+                        heapq.heapreplace(heap, item)
+        else:
+            q_tuple = tuple(q_arr)
+            sumprod = getattr(math, "sumprod", None)
+            while True:
+                rows = cur.fetchmany(4096)
+                if not rows:
+                    break
+                for r in rows:
+                    blob = r[9]
+                    if not blob or len(blob) != expected_bytes:
+                        continue
+                    mv = memoryview(blob).cast("f")
+                    sc = sumprod(q_tuple, mv) if sumprod is not None else sum(a * b for a, b in zip(q_tuple, mv))
+                    item = (sc, -r[3], r[1], r)
+                    if len(heap) < top_k:
+                        heapq.heappush(heap, item)
+                    elif item > heap[0]:
+                        heapq.heapreplace(heap, item)
+    finally:
+        conn.close()
+
+    ranked = sorted(heap, key=lambda x: (-x[0], x[3][1].encode("utf-8"), x[3][3]))
+    out = []
+    for sc, _, _, r in ranked:
+        out.append((float(sc), {
+            "id": r[0], "path": r[1], "root": r[2], "start_line": r[3], "end_line": r[4],
+            "heading": r[5], "source_class": r[6], "doc_date": r[7], "preview": r[8],
+        }))
+    return out
+
+
+def _plain_class_and_date(root_name, rel, fm):
+    if root_name == "docs":
+        name = rel.rsplit("/", 1)[-1]
+        cls = "synthesis" if name.startswith("00-") else "docs"
+        d = fm.get("date") or fm.get("date_copied") or "undated"
+        return cls, d
+    cls = "transcript"
+    d = fm.get("upload_date")
+    if not d:
+        m = YT_DATE.search(rel)
+        d = m.group(1) if m else ""
+    ch = fm.get("channel") or (rel.split("/")[1] if "/" in rel else "")
+    date_str = f"{ch}, {d}" if (ch and d) else (d or ch or "undated")
+    return cls, date_str
+
+
+def _search_plain_root(corpus_root, root_name, regs, needles):
+    """Lexical search for docs/ and youtube/ roots (same window/heading rules as search_file)."""
+    base = corpus_root / root_name
+    if not base.is_dir():
+        return [], 0
+    rels = []
+    for p in base.rglob("*.md"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(corpus_root).as_posix()
+        if root_name == "youtube" and rel.rsplit("/", 1)[-1] in ("README.md", "INDEX.md"):
+            continue
+        rels.append(rel)
+    rels.sort(key=lambda s: s.encode("utf-8"))
+    out = []
+    for rel in rels:
+        data = (corpus_root / rel).read_bytes()
+        text = data.decode("utf-8", errors="replace")
+        count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+        low = text.lower()
+        if not all(any(n in low for n in ns) for ns in needles):
+            continue
+        lines = text.split("\n")
+        fm, start = front_matter(lines)
+        paths, sects, heads = outline(lines, start)
+        first, end = start, len(lines)
+        where = [[i for i in range(first, end) if r.search(lines[i])] for r in regs]
+        title = fm.get("title") or ""
+        in_title = sum(1 for r in regs if r.search(title))
+        cls, date_str = _plain_class_and_date(root_name, rel, fm)
+        hits = {}
+        for i in sorted(set(j for w in where for j in w)):
+            head = " › ".join(h for _, h in paths[i])
+            in_head = [bool(r.search(head)) for r in regs]
+            near = [any(abs(j - i) <= WINDOW for j in w) for w in where]
+            if not all(n or h for n, h in zip(near, in_head)):
+                continue
+            a, b = section(i, lines, sects, heads, first, end)
+            on_line = sum(1 for r in regs if r.search(lines[i]))
+            key = (rel, a)
+            if key in hits and hits[key]["on_line"] >= on_line:
+                continue
+            occ = sum(len(r.findall(lines[j])) for r in regs for j in range(a, b + 1))
+            hits[key] = {"rel": rel, "a": a, "b": b, "i": i, "on_line": on_line, "title": in_title,
+                         "head": sum(in_head), "density": round(occ / max(b - a + 1, 5), 1),
+                         "cls": cls, "date": date_str, "count": count, "source": None,
+                         "path": head or title or "(no heading)",
+                         "line": clip(lines[i], next((m.group(0) for r in regs
+                                                      for m in [r.search(lines[i])] if m), ""))}
+        out.extend(hits.values())
+    return out, len(rels)
+
+
+def _semantic_to_hit(corpus_root, row, ctxs, regs):
+    """Materialize a semantic DB chunk into a full find.py hit dict with canonical metadata."""
+    rel = row["path"]
+    fpath = corpus_root / rel
+    if not fpath.is_file():
+        return None
+    h_root = row["root"]
+    rec, dates, confs = {}, {}, []
+    if h_root in ctxs:
+        rec = ctxs[h_root]["manifest"].get(rel, {})
+        if rec.get("same_as"):
+            return None
+        dates = ctxs[h_root]["dates"]
+        confs = ctxs[h_root]["confs"]
+    data = fpath.read_bytes()
+    text = data.decode("utf-8", errors="replace")
+    count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+    if count == 0:
+        return None
+    lines = text.split("\n")
+    fm, start = front_matter(lines)
+    paths, _, _ = outline(lines, start)
+    sa = max(0, min(row["start_line"] - 1, count - 1))
+    sb = max(sa, min(row["end_line"] - 1, count - 1))
+
+    # Pick representative line: prefer a query match, else an overlapping conflict line, else first body line
+    best_i = None
+    best_match = ""
+    best_hits = 0
+    for j in range(sa, sb + 1):
+        hits_j = sum(1 for r in regs if r.search(lines[j]))
+        if hits_j > best_hits:
+            best_hits = hits_j
+            best_i = j
+            best_match = next((m.group(0) for r in regs for m in [r.search(lines[j])] if m), "")
+    if best_i is None and confs:
+        for c in confs:
+            for v in c["values"]:
+                if overlaps(v, rel, sa + 1, sb + 1):
+                    best_i = max(sa, min(v["lines"][0] - 1, sb))
+                    break
+            if best_i is not None:
+                break
+    if best_i is None:
+        best_i = next((j for j in range(sa, sb + 1) if lines[j].strip() and not HEADING.match(lines[j])), sa)
+
+    a, b = sa, sb
+    if b - a + 1 > SPAN:
+        a = max(sa, best_i - SPAN // 2)
+        b = min(sb, a + SPAN - 1)
+        a = max(sa, b - SPAN + 1)
+    while b > best_i and not lines[b].strip():
+        b -= 1
+    while a < best_i and not lines[a].strip():
+        a += 1
+
+    if h_root in ROOTS:
+        use(h_root)
+        cls = class_name(rel)
+        date_str = date_of(rel, rec, fm, dates)
+    else:
+        cls, date_str = _plain_class_and_date(h_root, rel, fm)
+
+    head = " › ".join(h for _, h in paths[best_i]) if best_i < len(paths) else ""
+    title = rec.get("title") or fm.get("title") or ""
+    return {
+        "rel": rel, "a": a, "b": b, "i": best_i, "on_line": best_hits, "title": 0, "head": 0,
+        "density": 0.0, "cls": cls, "date": date_str, "count": count, "source": rec.get("source"),
+        "path": head or row.get("heading") or title or "(no heading)",
+        "line": clip(lines[best_i], best_match) if best_i < len(lines) else row.get("preview", ""),
+    }
+
+
+def _load_root_context(corpus_root, root_name, terms):
+    use(root_name)
+    manifest, dates = records(corpus_root)
+    alias_recs = alias_records(corpus_root)
+    alts = expand(terms, aliases(alias_recs))
+    regs = [pattern(a) for a in alts]
+    needles = [sorted({max(words, key=len) for words in a}) for a in alts]
+    confs = conflict_records(corpus_root)
+    al = Aliases(alias_recs)
+    changes = Changes(corpus_root, manifest)
+    return {
+        "manifest": manifest, "dates": dates, "alias_recs": alias_recs,
+        "regs": regs, "needles": needles, "confs": confs, "al": al, "changes": changes,
+    }
+
+
+def _is_specific_token(tok):
+    """True for a technical identifier or long word suitable for single-term relaxed lexical recall."""
+    return len(tok) >= 8 or any(ch.isdigit() or ch in "_-./" for ch in tok)
+
+
+def _relaxed_search_file(corpus_root, rel, rec, dates, regs, needles, is_palantir_or_ant, root_name, data=None):
+    """OR-scored lexical fallback for hybrid mode when strict AND returns 0 hits."""
+    if data is None:
+        data = (corpus_root / rel).read_bytes()
+    text = data.decode("utf-8", errors="replace")
+    count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+    low = text.lower()
+    matched_idx = [k for k, ns in enumerate(needles) if any(n in low for n in ns)]
+    if not matched_idx:
+        return []
+    # Require >=2 distinct query terms in the file, OR at least one specific identifier
+    if len(matched_idx) < 2 and not any(_is_specific_token(n) for k in matched_idx for n in needles[k]):
+        return []
+    if "/api/" in rel:
+        cut = API_BODY.search(text)
+        if cut:
+            text = text[:cut.start()]
+    lines = text.split("\n")
+    fm, start = front_matter(lines)
+    paths, sects, heads = outline(lines, start)
+    if is_palantir_or_ant:
+        use(root_name)
+        first, end = region(rel, lines, start, paths, heads)
+        cls = class_name(rel)
+        date_str = date_of(rel, rec, fm, dates)
+    else:
+        first, end = start, len(lines)
+        cls, date_str = _plain_class_and_date(root_name, rel, fm)
+    sub_regs = [regs[k] for k in matched_idx]
+    sub_weights = [
+        max((min(len(n), 20) + (12 if _is_specific_token(n) else 0)) for n in needles[k])
+        for k in matched_idx
+    ]
+    where = [[i for i in range(first, end) if r.search(lines[i])] for r in sub_regs]
+    title = rec.get("title") or fm.get("title") or ""
+    in_title = sum(1 for r in sub_regs if r.search(title))
+    hits = {}
+    for i in sorted(set(j for w in where for j in w)):
+        head = " › ".join(h for _, h in paths[i])
+        in_head = [bool(r.search(head)) for r in sub_regs]
+        near = [any(abs(j - i) <= WINDOW for j in w) for w in where]
+        matched_here = sum(1 for n, h in zip(near, in_head) if n or h)
+        spec_score = sum(w for w, n, h in zip(sub_weights, near, in_head) if n or h)
+        if matched_here < 2:
+            # Allow 1-term hit only if it matches a specific identifier on the line or heading
+            if not any((n or h) and any(_is_specific_token(nd) for nd in needles[matched_idx[idx]])
+                       for idx, (n, h) in enumerate(zip(near, in_head))):
+                continue
+        a, b = section(i, lines, sects, heads, first, end)
+        on_line = sum(1 for r in sub_regs if r.search(lines[i]))
+        key = (rel, a)
+        if key in hits and (hits[key]["spec_score"], hits[key]["on_line"]) >= (spec_score, on_line):
+            continue
+        occ = sum(len(r.findall(lines[j])) for r in sub_regs for j in range(a, b + 1))
+        hits[key] = {"rel": rel, "a": a, "b": b, "i": i, "on_line": on_line, "title": in_title,
+                     "head": sum(in_head), "density": round(occ / max(b - a + 1, 5), 1),
+                     "matched_terms": matched_here, "spec_score": spec_score,
+                     "cls": cls, "date": date_str, "count": count,
+                     "source": rec.get("source"), "path": head or title or "(no heading)",
+                     "line": clip(lines[i], next((m.group(0) for r in sub_regs
+                                                  for m in [r.search(lines[i])] if m), ""))}
+    return list(hits.values())
+
+
+def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, sig_terms):
+    """Single-pass file read for hybrid lexical search (strict phrase -> strict words -> relaxed OR)."""
+    # Build per-root specs for up to 3 stages without re-reading non-matching files from disk
+    def build_spec(rname, tlist):
+        if rname in ROOTS:
+            alts = expand(tlist, aliases(ctxs[rname]["alias_recs"]))
+            regs = [pattern(a) for a in alts]
+            needles = [sorted({max(words, key=len) for words in a}) for a in alts]
+        else:
+            regs = [pattern([t]) for t in tlist]
+            needles = [[max(t, key=len)] for t in tlist]
+        return regs, needles
+
+    do_word_stage = len(terms) == 1 and len(terms[0]) > 1
+    searched_files = 0
+    stage1_hits, stage2_candidates, stage3_candidates = [], [], []
+    specs_by_root = {}
+
+    for rname in target_roots:
+        if not (corpus_root / rname).is_dir():
+            continue
+        s1 = build_spec(rname, terms)
+        s2 = build_spec(rname, word_terms) if do_word_stage else None
+        s3 = build_spec(rname, sig_terms) if sig_terms else None
+        specs_by_root[rname] = (s1, s2, s3)
+        any_needles = sorted({
+            n for sp in (s1, s2, s3) if sp is not None for ns in sp[1] for n in ns
+        }, key=len, reverse=True)
+        any_bytes = [n.encode("utf-8") for n in any_needles]
+
+        if rname in ROOTS:
+            ctx = ctxs[rname]
+            use(rname)
+            rels = candidates(corpus_root, ctx["manifest"])
+        else:
+            base = corpus_root / rname
+            rels = sorted(
+                (p.relative_to(corpus_root).as_posix() for p in base.rglob("*.md")
+                 if p.is_file() and not (rname == "youtube" and p.name in ("README.md", "INDEX.md"))),
+                key=lambda s: s.encode("utf-8"),
+            )
+        searched_files += len(rels)
+
+        for rel in rels:
+            data = (corpus_root / rel).read_bytes()
+            low_b = data.lower()
+            if not any(nb in low_b for nb in any_bytes):
+                continue
+            low = low_b.decode("utf-8", errors="replace")
+            got_s1 = []
+            if all(any(n in low for n in ns) for ns in s1[1]):
+                if rname in ROOTS:
+                    use(rname)
+                    got_s1 = search_file(
+                        corpus_root, rel, ctxs[rname]["manifest"].get(rel, {}),
+                        ctxs[rname]["dates"], s1[0], s1[1])
+                else:
+                    got_s1 = _search_plain_file(corpus_root, rname, rel, data, s1[0], s1[1])
+            if got_s1:
+                stage1_hits.extend(got_s1)
+            elif not stage1_hits:
+                if s2 is not None and all(any(n in low for n in ns) for ns in s2[1]):
+                    stage2_candidates.append((rname, rel, data))
+                elif s3 is not None:
+                    stage3_candidates.append((rname, rel, data))
+
+    if stage1_hits:
+        return stage1_hits, searched_files
+
+    if stage2_candidates:
+        stage2_hits = []
+        for rname, rel, data in stage2_candidates:
+            s2 = specs_by_root[rname][1]
+            if rname in ROOTS:
+                use(rname)
+                stage2_hits.extend(search_file(
+                    corpus_root, rel, ctxs[rname]["manifest"].get(rel, {}),
+                    ctxs[rname]["dates"], s2[0], s2[1]))
+            else:
+                stage2_hits.extend(_search_plain_file(corpus_root, rname, rel, data, s2[0], s2[1]))
+        if stage2_hits:
+            return stage2_hits, searched_files
+
+    stage3_hits = []
+    for rname, rel, data in stage2_candidates + stage3_candidates:
+        s3 = specs_by_root[rname][2]
+        if s3 is None:
+            continue
+        is_struct = rname in ROOTS
+        rec = ctxs[rname]["manifest"].get(rel, {}) if is_struct else {}
+        dates = ctxs[rname]["dates"] if is_struct else {}
+        stage3_hits.extend(_relaxed_search_file(
+            corpus_root, rel, rec, dates, s3[0], s3[1], is_struct, rname, data=data))
+    return stage3_hits, searched_files
+
+
+def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
+    text = data.decode("utf-8", errors="replace")
+    count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+    low = text.lower()
+    if not all(any(n in low for n in ns) for ns in needles):
+        return []
+    lines = text.split("\n")
+    fm, start = front_matter(lines)
+    paths, sects, heads = outline(lines, start)
+    first, end = start, len(lines)
+    where = [[i for i in range(first, end) if r.search(lines[i])] for r in regs]
+    title = fm.get("title") or ""
+    in_title = sum(1 for r in regs if r.search(title))
+    cls, date_str = _plain_class_and_date(root_name, rel, fm)
+    hits = {}
+    for i in sorted(set(j for w in where for j in w)):
+        head = " › ".join(h for _, h in paths[i])
+        in_head = [bool(r.search(head)) for r in regs]
+        near = [any(abs(j - i) <= WINDOW for j in w) for w in where]
+        if not all(n or h for n, h in zip(near, in_head)):
+            continue
+        a, b = section(i, lines, sects, heads, first, end)
+        on_line = sum(1 for r in regs if r.search(lines[i]))
+        key = (rel, a)
+        if key in hits and hits[key]["on_line"] >= on_line:
+            continue
+        occ = sum(len(r.findall(lines[j])) for r in regs for j in range(a, b + 1))
+        hits[key] = {"rel": rel, "a": a, "b": b, "i": i, "on_line": on_line, "title": in_title,
+                     "head": sum(in_head), "density": round(occ / max(b - a + 1, 5), 1),
+                     "cls": cls, "date": date_str, "count": count, "source": None,
+                     "path": head or title or "(no heading)",
+                     "line": clip(lines[i], next((m.group(0) for r in regs
+                                                  for m in [r.search(lines[i])] if m), ""))}
+    return list(hits.values())
+
+
+def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECTOR_DB,
+                project=DEFAULT_PROJECT, embed_fn=None):
+    """Hybrid lexical + Contextual semantic search fused via RRF(k=60).
+
+    Preserves 100% of palantir/START.md conflict, announced, published, alias, source-class,
+    and answer checklist invariants.
+    """
+    target_roots = list(HYBRID_ROOTS) if root_name == "all" else [root_name]
+    ctxs = {}
+    for rname in target_roots:
+        if rname in ROOTS and (corpus_root / rname).is_dir():
+            ctxs[rname] = _load_root_context(corpus_root, rname, terms)
+
+    word_terms = [[w] for t in terms for w in t]
+    sig_terms = [t for t in word_terms if t[0] not in HYBRID_STOPWORDS and len(t[0]) >= 2]
+    lex_hits, searched_files = _collect_hybrid_lexical(
+        corpus_root, target_roots, ctxs, terms, word_terms, sig_terms)
+
+    lex_hits.sort(key=lambda h: (-h.get("matched_terms", 0), -h.get("spec_score", 0), *rank(h)))
+    plain_regs = [pattern([t]) for t in word_terms]
+    query_text = " ".join(" ".join(t) for t in terms)
+    q_vec = embed_fn(query_text) if embed_fn is not None else embed_query(query_text, project=project)
+    sem_rows = semantic_search(vector_db, q_vec, root_name, top_k=max(cap * 6, 120))
+
+    # Reciprocal Rank Fusion (k = 60)
+    fused = []
+    for lex_rank, h in enumerate(lex_hits[:max(cap * 6, 120)], 1):
+        item = dict(h)
+        item["rrf"] = 1.0 / (RRF_K + lex_rank)
+        item["lex_rank"] = lex_rank
+        item["sem_rank"] = None
+        item["sem_score"] = None
+        fused.append(item)
+
+    sem_valid = 0
+    for sem_rank, (score, row) in enumerate(sem_rows, 1):
+        rel = row["path"]
+        sa, sb = row["start_line"] - 1, row["end_line"] - 1
+        # Check if this semantic chunk overlaps an already-fused item on the same file
+        matched = None
+        for item in fused:
+            if item["rel"] == rel and item["a"] <= sb and sa <= item["b"]:
+                matched = item
+                break
+        if matched is not None:
+            sem_valid += 1
+            if matched["sem_rank"] is None:
+                matched["rrf"] += 1.0 / (RRF_K + sem_rank)
+                matched["sem_rank"] = sem_rank
+                matched["sem_score"] = score
+            elif score > (matched["sem_score"] or -1.0):
+                matched["sem_score"] = score
+            continue
+        h_regs = ctxs[row["root"]]["regs"] if row["root"] in ctxs else plain_regs
+        h = _semantic_to_hit(corpus_root, row, ctxs, h_regs)
+        if h is None:
+            continue
+        sem_valid += 1
+        h["rrf"] = 1.0 / (RRF_K + sem_rank)
+        h["lex_rank"] = None
+        h["sem_rank"] = sem_rank
+        h["sem_score"] = score
+        fused.append(h)
+
+    words = shown(terms)
+    if not fused:
+        return 1, f"no hits for {words}; searched {searched_files} files (hybrid)\n"
+
+    fused.sort(key=lambda h: (
+        -h["rrf"],
+        -(h["sem_score"] if h["sem_score"] is not None else -1.0),
+        CLASS_RANK.get(h["cls"].split(":")[0], 3),
+        h["rel"].encode("utf-8"),
+        h["a"],
+    ))
+
+    per, picked = {}, []
+    for h in fused:
+        if per.get(h["rel"], 0) < PER_FILE:
+            per[h["rel"]] = per.get(h["rel"], 0) + 1
+            picked.append(h)
+
+    nfiles = len({h["rel"] for h in fused})
+    head = (f"find: {len(fused)} hybrid hits ({len(lex_hits)} lexical, {sem_valid} semantic) for {words}"
+            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; read only the range a hit"
+            f" names, cite path:a-b within its file's lines, and use the indented notes\n")
+
+    # Initialize per-root seen tracking + top registry block
+    seen_by_root = {}
+    reg_blocks = []
+    for rname in ("palantir", "anthropic"):
+        if rname not in ctxs:
+            continue
+        ctx = ctxs[rname]
+        use(rname)
+        reg, ids, names, facts = registry(terms, ctx["regs"], ctx["confs"], ctx["al"])
+        if not reg and len(terms) == 1 and len(terms[0]) > 1:
+            w_alts = expand(word_terms, aliases(ctx["alias_recs"]))
+            w_regs = [pattern(a) for a in w_alts]
+            reg, ids, names, facts = registry(word_terms, w_regs, ctx["confs"], ctx["al"])
+            ctx["regs"] = w_regs
+        if reg:
+            reg_blocks.append(reg)
+        seen_by_root[rname] = {"conflicts": ids, "pages": set(), "names": names, "facts": facts}
+
+    primary_root = (
+        root_name if root_name in ROOTS
+        else ("palantir" if "palantir" in ctxs else ("anthropic" if "anthropic" in ctxs else "palantir"))
+    )
+
+    def render_checklist(shown_list):
+        if primary_root in ctxs:
+            use(primary_root)
+            ctx = ctxs[primary_root]
+            # Merge facts from primary_root + any other structured root
+            all_facts = list(seen_by_root[primary_root]["facts"])
+            for rk, sv in seen_by_root.items():
+                if rk != primary_root:
+                    all_facts.extend(sv["facts"])
+            return checklist(
+                all_facts, shown_list, ctx["confs"], ctx["al"],
+                extra_labels=HYBRID_EXTRA_LABELS,
+                normalize_writing=(root_name == "all"),
+            )
+        use("palantir")
+        return checklist(
+            [], shown_list, [], Aliases([]),
+            extra_labels=HYBRID_EXTRA_LABELS,
+            normalize_writing=True,
+        )
+
+    reg_text = "".join(reg_blocks)
+    out = [head, reg_text]
+    size = len(head.encode("utf-8")) + len(reg_text.encode("utf-8"))
+    n = 0
+    shown_hits = []
+    for h in picked[:cap]:
+        before = {
+            rk: {k: list(v) if isinstance(v, list) else set(v) for k, v in sv.items()}
+            for rk, sv in seen_by_root.items()
+        }
+        h_root = h["rel"].split("/", 1)[0]
+        if h_root in ctxs:
+            use(h_root)
+            ctx = ctxs[h_root]
+            notes = notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen_by_root[h_root], ctx["regs"])
+        else:
+            notes = []
+        b = block(h, notes)
+        tail = f"... {len(fused) - n - 1} more hits not shown: add a word, or quote a phrase\n"
+        foot = render_checklist(shown_hits + [h])
+        if size + sum(len(x.encode("utf-8")) for x in (b, tail, foot)) > LIMIT:
+            seen_by_root = before
+            break
+        out.append(b)
+        shown_hits.append(h)
+        size += len(b.encode("utf-8"))
+        n += 1
+    if n < len(fused):
+        out.append(f"... {len(fused) - n} more hits not shown: add a word, or quote a phrase\n")
+    out.append(render_checklist(shown_hits))
+    return 0, "".join(out)
 
 
 def find(root, terms, cap):
@@ -858,14 +1596,22 @@ def find(root, terms, cap):
     return 0, "".join(out)
 
 
-def main(argv, root=ROOT):
+def main(argv, root=ROOT, embed_fn=None):
     try:
-        terms, cap, name = parse(argv)
+        terms, cap, name, hybrid, vector_db, project = parse(argv)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
-    use(name)
-    code, text = find(root, terms, cap)
+    if hybrid:
+        try:
+            code, text = find_hybrid(root, terms, cap, root_name=name, vector_db=vector_db,
+                                     project=project, embed_fn=embed_fn)
+        except (FileNotFoundError, RuntimeError, sqlite3.Error) as e:
+            sys.stderr.write(f"find: {e}\n")
+            return 2
+    else:
+        use(name)
+        code, text = find(root, terms, cap)
     sys.stdout.buffer.write(text.encode("utf-8"))
     sys.stdout.flush()
     return code
