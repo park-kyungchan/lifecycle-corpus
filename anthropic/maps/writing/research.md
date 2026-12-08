@@ -2,9 +2,9 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 # Writing map: research post (anthropic/writing/research/)
 
-193 copies of Anthropic's research posts, 193 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
+194 copies of Anthropic's research posts, 194 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
 
-- 2026-12: 5 copies: anthropic/maps/writing/research/2026-12.md
+- 2026-12: 6 copies: anthropic/maps/writing/research/2026-12.md
 - 2026-11: 10 copies: anthropic/maps/writing/research/2026-11.md
 - 2026-10: 17 copies: anthropic/maps/writing/research/2026-10.md
 - 2026-09: 10 copies: anthropic/maps/writing/research/2026-09.md

@@ -6,6 +6,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 2 of 2, listed in anthropic/maps/sources/news.md; previous anthropic/maps/sources/news-01.md.
 
+- 2025-06-11 · Claude in Amazon Bedrock: Approved for use in FedRAMP High and DoD IL4/5 workloads · anthropic/writing/news/claude-in-amazon-bedrock-fedramp-high.md · https://www.anthropic.com/news/claude-in-amazon-bedrock-fedramp-high
 - 2025-06-07 · National security expert Richard Fontaine appointed to Anthropic’s long-term benefit trust  · anthropic/writing/news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust.md · https://www.anthropic.com/news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust
 - 2025-06-06 · Claude Gov models for U.S. national security customers · anthropic/writing/news/claude-gov-models-for-u-s-national-security-customers.md · https://www.anthropic.com/news/claude-gov-models-for-u-s-national-security-customers
 - 2025-05-28 · Reed Hastings appointed to Anthropic’s board of directors · anthropic/writing/news/reed-hastings.md · https://www.anthropic.com/news/reed-hastings

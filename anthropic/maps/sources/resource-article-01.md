@@ -6,6 +6,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 1 of 2, listed in anthropic/maps/sources/resource-article.md; next anthropic/maps/sources/resource-article-02.md.
 
+- 2026-12-07 · How Anthropic's engineers turn ideas into AI agents · anthropic/writing/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents.md · https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
 - 2026-12-03 · Understanding the business value of Claude Code · anthropic/writing/resources/articles/understanding-the-business-value-of-claude-code.md · https://claude.com/resources/articles/understanding-the-business-value-of-claude-code
 - 2026-12-02 · Claude Managed Agents for Amazon Bedrock is now available in public preview · anthropic/writing/resources/articles/claude-managed-agents-for-amazon-bedrock.md · https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock
 - 2026-12-02 · New ways to build with Claude on AWS · anthropic/writing/resources/articles/new-ways-to-build-with-claude-on-aws.md · https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws
@@ -164,4 +165,3 @@ Part 1 of 2, listed in anthropic/maps/sources/resource-article.md; next anthropi
 - 2026-06-03 · How Anthropic enables self-service data analytics with Claude · anthropic/writing/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude.md · https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude
 - 2026-06-03 · Running an AI-native engineering org · anthropic/writing/resources/articles/running-an-ai-native-engineering-org.md · https://claude.com/resources/articles/running-an-ai-native-engineering-org
 - 2026-05-28 · Introducing dynamic workflows in Claude Code · anthropic/writing/resources/articles/introducing-dynamic-workflows-in-claude-code.md · https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code
-- 2026-05-27 · How CodeRabbit used Claude to build an agent orchestration system · anthropic/writing/resources/articles/how-coderabbit-used-claude-to-build-an-agent-orchestration-system.md · https://claude.com/resources/articles/how-coderabbit-used-claude-to-build-an-agent-orchestration-system

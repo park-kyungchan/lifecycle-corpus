@@ -6,6 +6,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sources/news-02.md.
 
+- 2026-12-05 · Joint statement from Anthropic and OpenAI on recent advances in cryptography · anthropic/writing/news/joint-statement-cryptography.md · https://www.anthropic.com/news/joint-statement-cryptography
 - 2026-12-02 · Joint statement on transition to post-quantum cryptography · anthropic/writing/news/joint-statement-post-quantum-cryptography.md · https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
 - 2026-11-20 · Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement  · anthropic/writing/news/ipo-close.md · https://www.anthropic.com/news/ipo-close
 - 2026-11-18 · Anthropic prices initial public offering  · anthropic/writing/news/anthropic-prices-initial-public-offering.md · https://www.anthropic.com/news/anthropic-prices-initial-public-offering
@@ -198,4 +199,3 @@ Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sourc
 - 2025-07-09 · Lawrence Livermore National Laboratory expands Claude for Enterprise use to empower scientists and researchers · anthropic/writing/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and.md · https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and
 - 2025-07-07 · The need for transparency in Frontier AI · anthropic/writing/news/the-need-for-transparency-in-frontier-ai.md · https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai
 - 2025-06-27 · Introducing the Anthropic Economic Futures Program · anthropic/writing/news/introducing-the-anthropic-economic-futures-program.md · https://www.anthropic.com/news/introducing-the-anthropic-economic-futures-program
-- 2025-06-11 · Claude in Amazon Bedrock: Approved for use in FedRAMP High and DoD IL4/5 workloads · anthropic/writing/news/claude-in-amazon-bedrock-fedramp-high.md · https://www.anthropic.com/news/claude-in-amazon-bedrock-fedramp-high
