@@ -6,7 +6,7 @@ Each file here is the English caption text of one video as YouTube serves it, co
 
 | Folder | Channel | In scope | With English captions | Without |
 | --- | --- | --- | --- | --- |
-| `cloudxberry/` ([INDEX.md](cloudxberry/INDEX.md)) | Cloud X Berry | 159 | 157 | 2 |
+| `cloudxberry/` ([INDEX.md](cloudxberry/INDEX.md)) | Cloud X Berry | 162 | 160 | 2 |
 | `aidotengineer/` ([INDEX.md](aidotengineer/INDEX.md)) | AI Engineer | 711 | 711 | 0 |
 
 A transcript is `<channel>/<YYYY-MM-DD>-<video id>.md`: a front matter (title, channel, video_id, url, upload_date, duration, captions `youtube-automatic` or `uploader`, track, fetched, text) and the caption lines, the rolling repeats of automatic captions removed, HTML entities unescaped, in paragraphs opened by a `[MM:SS]` or `[H:MM:SS]` stamp about every 30 seconds. Search them with `rg -n -i '<words>' youtube/`; each `INDEX.md` lists a channel's videos newest first.

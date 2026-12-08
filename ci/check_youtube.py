@@ -20,13 +20,14 @@ README = "youtube/README.md"
 CHANNELS = {"cloudxberry": "Cloud X Berry", "aidotengineer": "AI Engineer"}
 CUTOFF = "2026-06-05"
 FIELDS = ("title", "channel", "video_id", "url", "upload_date", "duration", "captions", "track", "fetched", "text")
-CAPTIONS = ("youtube-automatic", "uploader")
+CAPTIONS = ("youtube-automatic", "uploader", "gemini-vertex")
 TEXT = "original captions, converted from WebVTT; not edited"
+TEXTS = (TEXT, "multimodal audio and visual slides transcribed via Vertex AI Gemini")
 ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 NAME = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2})-([A-Za-z0-9_-]{11})\.md\Z")
 DURATION = re.compile(r"(?:[0-9]+:[0-5][0-9]|[1-9][0-9]*:[0-5][0-9]:[0-5][0-9]|unknown)\Z")
 TRACK = re.compile(r"en(?:-[A-Za-z0-9]+)*\Z")
-FETCHED = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?: \(yt-dlp [^()]+\))?\Z")
+FETCHED = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?: \((?:yt-dlp|ap-yt-transcribe) [^()]+\))?\Z")
 KEPT_HEADING = "## Kept regardless of the date"
 KEPT_LINE = re.compile(r"- \x60([A-Za-z0-9_-]{11})\x60")
 LIVESTREAM = re.compile(r"livestream", re.I)
@@ -86,7 +87,7 @@ def fields_valid(fm, channel):
             and fm["url"] == "https://www.youtube.com/watch?v=" + vid and is_date(fm["upload_date"])
             and DURATION.match(fm["duration"]) is not None and fm["captions"] in CAPTIONS
             and TRACK.match(fm["track"]) is not None and FETCHED.match(fm["fetched"]) is not None
-            and fm["text"] == TEXT)
+            and fm["text"] in TEXTS)
 
 
 def one_line(title):
