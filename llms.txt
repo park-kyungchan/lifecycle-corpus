@@ -14,8 +14,9 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 - `anthropic/` — Everything this corpus holds of Anthropic's writing, by evidence class (`anthropic/README.md`; contract `specs/anthropic.md`): 1,285 copies under `anthropic/writing/<kind>/` (news, engineering, research, claude.dev blog, claude.com resource articles, guides and customer stories, Claude Academy pages, other), copied 2026-12-05 except the 8 Academy pages; indexes under `anthropic/index/`, rendered into `anthropic/START.md` (start there) and `anthropic/maps/` (cells, writing by kind and month, sources); provenance under `anthropic/raw/`. The copies once at `docs/anthropic/01`–`10`, `17`–`46` and `extra/` are there now (`python3 -I -B ci/check_anthropic.py --former <old path>`); a copy of the same URL replaced the old one, so line numbers changed.
 - `docs/anthropic/` (6 `.md` files) — Copies of Anthropic product documentation kept where they were, outside `anthropic/` (which holds no product documentation): platform pages `11`, `13`–`16` and the Claude Code changelog excerpt `12`. For the live page, `official/claude-api/llms.txt` and `official/claude-code/llms.txt`.
 - `palantir/` — Everything of Palantir, by evidence class (`palantir/README.md` says what each directory counts for; contract `specs/palantir.md`): documentation copies under `palantir/docs/` at the path of their URL and blog and site copies under `palantir/writing/` (once `docs/palantir/11`–`20` and `extra/00`–`66`), DevCon talks under `palantir/talks/`, indexes under `palantir/index/` rendered into `palantir/INDEX.md` (each engineering decision with the lines that decide it; read it first for an Ontology decision) and `palantir/TRENDS.md` (what the DevCon talks said, newest event first), and provenance under `palantir/raw/` (the routing catalog `raw/catalogs/00-official-docs-routing.md`, 865L, and `_citation_map.md`). `python3 -I -B ci/check_palantir.py --former <old path>` gives a moved file's present path.
-- `official/` (9 files and `README.md`) — The publishers' own routing documents of the tools this host runs, byte for byte (Claude Code, Claude API, Antigravity, Herdr, Tailscale, Hostinger: `llms.txt` indexes, Herdr's agent guide, Hostinger's OpenAPI description): routes to the one live page that answers, never evidence; `official/README.md` lists each with its source URL, fetch date, bytes and sha256 (contract `specs/official.md`; refreshed by `python3 -I -B tools/refresh_official.py`).
+- `official/` (10 files and `README.md`) — The publishers' own routing documents of the tools this host runs, byte for byte (Claude Code, Claude API, Antigravity, GitHub, Herdr, Tailscale, Hostinger: `llms.txt` indexes, Herdr's agent guide, Hostinger's OpenAPI description): routes to the one live page that answers, never evidence; `official/README.md` lists each with its source URL, fetch date, bytes and sha256 (contract `specs/official.md`; refreshed by `python3 -I -B tools/refresh_official.py`).
 - `youtube/` — Raw caption text of two YouTube channels (Cloud X Berry, AI Engineer), one file a video under `youtube/<channel>/`, class `transcript`: what was said, never a decision, a route or evidence of documentation (contract `specs/youtube.md`; rebuilt by `python3 -I -B tools/youtube_build.py`). Section 3.8 below.
+- `github/` — Copies of 21 pages of GitHub's documentation (docs.github.com, 2026-12-09) on merging under contention, branch rules, status checks and Actions CI/CD, under `github/docs/<name>.md`, with the fetched body under `github/raw/` (provenance). Section 3.10 below.
 - `philschmid/` — Copies of posts of Philipp Schmid's blog (philschmid.de; an individual's writing, never documentation), under `philschmid/writing/<slug>.md`, with the fetched HTML under `philschmid/raw/` (provenance). Section 3.9 below.
 - `docs/rust/` (30 `.md` files) — `00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` (a synthesis written on this host; it carries no rule of this host) plus primary-source evidence and audits (`01`–`05`: Bun, GitHub Copilot, Google Android, Anthropic C compiler / GoDaddy / OpenAI / Mündler 2025, `cargo-mutants`; `06`–`09`: Rust `1.96`–`1.100` release notes, `1.100` core/std APIs, Cargo `1.100` lints/cache/cooldowns, `rustc`/Clippy lints; `10`–`12`: production migrations/systems, academic LLM verification loops and Cargo 1.101 notes; `13`–`29`: Rust in AI infrastructure, libraries and production systems).
 - `docs/spec-driven-development/` (31 `.md` files) — `00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` (a synthesis written on this host) plus SDD sources (`01`–`29`) and `_citation_map.md`.
@@ -616,3 +617,34 @@ Copies of posts of `https://www.philschmid.de/`, the personal blog of Philipp Sc
 | [philschmid/writing/gemini-4-neon-context-engineering.md](philschmid/writing/gemini-4-neon-context-engineering.md) | 2026-11-25: five context changes for Gemini 4 Neon (fewer rules, tool rules in the schema, skills on demand, visual checks, handoff instead of compaction) |
 | [philschmid/writing/mcp-2027.md](philschmid/writing/mcp-2027.md) | 2026-11-26: MCP in 2027 (Code Mode and outputSchema, Skills, Events and Apps extensions, open gaps) |
 | [philschmid/writing/what-are-agent-swarms.md](philschmid/writing/what-are-agent-swarms.md) | 2026-12-01: agent swarms (coordinator, isolated workers, shared board, verifier; cost; `/swarm` in Antigravity) |
+
+---
+
+### 3.10 GitHub's documentation added 2026-12-09 (`github/`)
+
+Copies of pages of `https://docs.github.com/` (en, free-pro-team@latest) through the Article Body API: evidence of what GitHub documented about its product on the date. `github/README.md` lists every copy.
+
+| Path | What it holds |
+| --- | --- |
+| [github/README.md](github/README.md) | What the root is, the copies, how to add a page |
+| [github/docs/managing-a-merge-queue.md](github/docs/managing-a-merge-queue.md) | Managing a merge queue |
+| [github/docs/merging-a-pull-request-with-a-merge-queue.md](github/docs/merging-a-pull-request-with-a-merge-queue.md) | Merging a pull request with a merge queue |
+| [github/docs/about-merge-methods-on-github.md](github/docs/about-merge-methods-on-github.md) | About merge methods on GitHub |
+| [github/docs/about-protected-branches.md](github/docs/about-protected-branches.md) | About protected branches |
+| [github/docs/about-rulesets.md](github/docs/about-rulesets.md) | About rulesets |
+| [github/docs/available-rules-for-rulesets.md](github/docs/available-rules-for-rulesets.md) | Available rules for rulesets |
+| [github/docs/keeping-your-pull-request-in-sync-with-the-base-branch.md](github/docs/keeping-your-pull-request-in-sync-with-the-base-branch.md) | Keeping your pull request in sync with the base branch |
+| [github/docs/troubleshooting-required-status-checks.md](github/docs/troubleshooting-required-status-checks.md) | Troubleshooting required status checks |
+| [github/docs/automatically-merging-a-pull-request.md](github/docs/automatically-merging-a-pull-request.md) | Automatically merging a pull request |
+| [github/docs/about-code-owners.md](github/docs/about-code-owners.md) | About code owners |
+| [github/docs/concurrency.md](github/docs/concurrency.md) | Concurrency |
+| [github/docs/control-workflow-concurrency.md](github/docs/control-workflow-concurrency.md) | Control the concurrency of workflows and jobs |
+| [github/docs/events-that-trigger-workflows.md](github/docs/events-that-trigger-workflows.md) | Events that trigger workflows |
+| [github/docs/workflow-syntax.md](github/docs/workflow-syntax.md) | Workflow syntax for GitHub Actions |
+| [github/docs/deployment-environments.md](github/docs/deployment-environments.md) | Deployment environments |
+| [github/docs/continuous-integration.md](github/docs/continuous-integration.md) | Continuous integration |
+| [github/docs/continuous-deployment.md](github/docs/continuous-deployment.md) | Continuous deployment |
+| [github/docs/limits.md](github/docs/limits.md) | Actions limits |
+| [github/docs/secure-use.md](github/docs/secure-use.md) | Secure use reference |
+| [github/docs/statuses.md](github/docs/statuses.md) | REST API endpoints for commit statuses |
+| [github/docs/generating-an-installation-access-token-for-a-github-app.md](github/docs/generating-an-installation-access-token-for-a-github-app.md) | Generating an installation access token for a GitHub App |
