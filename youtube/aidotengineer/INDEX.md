@@ -2,11 +2,19 @@ Rendered by `python3 -I -B tools/youtube_build.py` from yt-dlp metadata and the 
 
 # AI Engineer: caption transcripts, newest first
 
-711 videos in scope: 711 with English captions, 0 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
+719 videos in scope: 719 with English captions, 0 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
 
 | Date | Title | Length | File |
 | --- | --- | --- | --- |
+| 2026-12-09 | AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind | 28:43 | [2026-12-09-GURwzKssTnk.md](2026-12-09-GURwzKssTnk.md) |
+| 2026-12-08 | Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel | 1:00:14 | [2026-12-08-8ySD9XA19_Y.md](2026-12-08-8ySD9XA19_Y.md) |
+| 2026-12-08 | The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks | 17:04 | [2026-12-08-1KedACPCONk.md](2026-12-08-1KedACPCONk.md) |
+| 2026-12-07 | One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry | 24:05 | [2026-12-07-BLXKd0IUqM8.md](2026-12-07-BLXKd0IUqM8.md) |
+| 2026-12-07 | I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind | 15:59 | [2026-12-07-AnUH-wLTizU.md](2026-12-07-AnUH-wLTizU.md) |
+| 2026-12-06 | Inference Engineering for Coding Agents — Philip Kiely, Baseten | 24:31 | [2026-12-06-u-Gy1PQ4dYw.md](2026-12-06-u-Gy1PQ4dYw.md) |
+| 2026-12-06 | Machine Trust — CJ Avilla, Anthropic | 26:12 | [2026-12-06-_uyN-ie7L9g.md](2026-12-06-_uyN-ie7L9g.md) |
 | 2026-12-05 | The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran | 27:21 | [2026-12-05-jluFLznjXSo.md](2026-12-05-jluFLznjXSo.md) |
+| 2026-12-05 | Agent Shapes: From Long-Horizon to Open-Ended — Yacine Mahdid, @deeplearningexplained | 1:00:23 | [2026-12-05-QMtY2ZVLyUY.md](2026-12-05-QMtY2ZVLyUY.md) |
 | 2026-12-05 | Judgement Is the Last Job — Ishaan Dey, Google DeepMind | 13:57 | [2026-12-05-JNcLmpm7Gds.md](2026-12-05-JNcLmpm7Gds.md) |
 | 2026-12-04 | Should This Merge? — Itamar Friedman, Qodo | 11:42 | [2026-12-04-u97zh6Rx8to.md](2026-12-04-u97zh6Rx8to.md) |
 | 2026-12-04 | Stop Prompting, Start Delegating — Ross Cefalu & Dex Horthy, Factory | 1:01:25 | [2026-12-04-OU0iA4Xo3Xw.md](2026-12-04-OU0iA4Xo3Xw.md) |

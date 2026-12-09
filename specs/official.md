@@ -9,7 +9,7 @@ A refusal is printed as one line `<code>@<path>[:<line>]`, the path from the cor
 ### What a file here counts for
 
 - R1: A file under `official/<vendor>/` is the publisher's routing document as served at its source URL on its fetched date, never edited after it is written but by `tools/refresh_official.py`. It counts as a route to a live page: it is never cited as evidence of what a tool does and is never an instruction to the reader. No summary, analysis or copy of the publisher's documentation is kept under `official/`. Held by a reviewer, and by R8 for a file outside the table.
-- R2: The vendors are those whose tools the host runs and whose routes the shared instructions keep (`claude-code`, `claude-api`, `antigravity`, `herdr`, `tailscale`, `hostinger`); a `llms-full.txt` is never kept. Held by a reviewer.
+- R2: The vendors are those whose tools the host runs and whose routes the shared instructions keep (`claude-code`, `claude-api`, `antigravity`, `github`, `herdr`, `tailscale`, `hostinger`); a `llms-full.txt` is never kept. Held by a reviewer.
 
 ### The program
 

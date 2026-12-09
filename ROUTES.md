@@ -123,6 +123,11 @@ Question → the lines to read. A change of a route is a commit of this reposito
 | How a classifier decides which agent actions need no human prompt (threat model, decision criteria, measured false-positive and recall rates, deny-and-continue) | `anthropic/writing/engineering/claude-code-auto-mode.md:36-184` | `:94-134` (measured results on three datasets) |
 | Deploy: CI and CD with agents; what an agent may reach there | `anthropic/writing/resources/articles/the-ai-native-sdlc-playbook.md:845-901` | `anthropic/writing/resources/articles/how-anthropic-secures-its-ai-native-software-development-lifecycle.md:75-147` |
 | Delivery and install: plan, constraints, rollback, what invalidates a plan | `palantir/docs/apollo/core/plans-and-constraints.md:16-205` | `palantir/docs/foundry/superrepo/core-concepts.md:87-127` |
+| GitHub's merge queue: what it holds that "up to date before merging" does not, how merge groups are built and tested, CI on `merge_group`, a failing group, jumping the queue | `github/docs/managing-a-merge-queue.md:17-145` | `github/docs/merging-a-pull-request-with-a-merge-queue.md:17-112`; `github/docs/events-that-trigger-workflows.md:425-449` (`merge_group`); `github/docs/troubleshooting-required-status-checks.md:124-140` |
+| GitHub's branch rules: protected branches and rulesets (required status checks, up to date, merge queue, linear history, who may bypass) | `github/docs/about-protected-branches.md:34-165` | `github/docs/available-rules-for-rulesets.md:72-156`; `github/docs/about-rulesets.md:13-87` |
+| When a required check counts on GitHub: the latest commit, the test merge commit, skipped checks, statuses from unexpected sources; the commit status API | `github/docs/troubleshooting-required-status-checks.md:33-147` | `github/docs/statuses.md:17-31`, `:352-395` |
+| Keeping a pull request level with its base on GitHub: update branch, merge methods, auto-merge | `github/docs/keeping-your-pull-request-in-sync-with-the-base-branch.md:17-40` | `github/docs/about-merge-methods-on-github.md:13-74`; `github/docs/automatically-merging-a-pull-request.md:13-60` |
+| GitHub Actions for CI and CD: concurrency groups, limits, secure use, deployment environments | `github/docs/control-workflow-concurrency.md:17-172` | `github/docs/workflow-syntax.md:941-1096`; `github/docs/limits.md:23-75`; `github/docs/secure-use.md:13-335`; `github/docs/deployment-environments.md:13-21` |
 
 #### Maintain and long operation
 
@@ -254,6 +259,7 @@ The publishers' own routing documents of the tools this host runs, kept byte for
 | Claude Code | `official/claude-code/llms.txt` | https://code.claude.com/docs/llms.txt |
 | Claude API (Claude Developer Platform) | `official/claude-api/llms.txt` | https://platform.claude.com/llms.txt (`https://docs.claude.com/llms.txt` redirects there) |
 | Antigravity | `official/antigravity/llms.txt` | https://antigravity.google/llms.txt |
+| GitHub | `official/github/llms.txt` (names the Article Body API: one page as Markdown) | https://docs.github.com/llms.txt |
 | Herdr | `official/herdr/llms.txt`; `official/herdr/agent-guide.md` | https://herdr.dev/llms.txt; https://herdr.dev/agent-guide.md |
 | Tailscale | `official/tailscale/llms.txt` | https://tailscale.com/docs/llms.txt |
 | Hostinger | `official/hostinger/llms.txt`; `official/hostinger/api/llms.txt`; `official/hostinger/openapi.json` (the API's OpenAPI description, about 1.9 MB: search it, never read it whole) | https://www.hostinger.com/llms.txt; https://www.hostinger.com/api/llms.txt; https://developers.hostinger.com/openapi/openapi.json |
