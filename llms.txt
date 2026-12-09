@@ -16,6 +16,7 @@ The first file for a design of the whole life cycle: [docs/00-LIFE-CYCLE-DESIGN-
 - `palantir/` — Everything of Palantir, by evidence class (`palantir/README.md` says what each directory counts for; contract `specs/palantir.md`): documentation copies under `palantir/docs/` at the path of their URL and blog and site copies under `palantir/writing/` (once `docs/palantir/11`–`20` and `extra/00`–`66`), DevCon talks under `palantir/talks/`, indexes under `palantir/index/` rendered into `palantir/INDEX.md` (each engineering decision with the lines that decide it; read it first for an Ontology decision) and `palantir/TRENDS.md` (what the DevCon talks said, newest event first), and provenance under `palantir/raw/` (the routing catalog `raw/catalogs/00-official-docs-routing.md`, 865L, and `_citation_map.md`). `python3 -I -B ci/check_palantir.py --former <old path>` gives a moved file's present path.
 - `official/` (9 files and `README.md`) — The publishers' own routing documents of the tools this host runs, byte for byte (Claude Code, Claude API, Antigravity, Herdr, Tailscale, Hostinger: `llms.txt` indexes, Herdr's agent guide, Hostinger's OpenAPI description): routes to the one live page that answers, never evidence; `official/README.md` lists each with its source URL, fetch date, bytes and sha256 (contract `specs/official.md`; refreshed by `python3 -I -B tools/refresh_official.py`).
 - `youtube/` — Raw caption text of two YouTube channels (Cloud X Berry, AI Engineer), one file a video under `youtube/<channel>/`, class `transcript`: what was said, never a decision, a route or evidence of documentation (contract `specs/youtube.md`; rebuilt by `python3 -I -B tools/youtube_build.py`). Section 3.8 below.
+- `philschmid/` — Copies of posts of Philipp Schmid's blog (philschmid.de; an individual's writing, never documentation), under `philschmid/writing/<slug>.md`, with the fetched HTML under `philschmid/raw/` (provenance). Section 3.9 below.
 - `docs/rust/` (30 `.md` files) — `00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md` (a synthesis written on this host; it carries no rule of this host) plus primary-source evidence and audits (`01`–`05`: Bun, GitHub Copilot, Google Android, Anthropic C compiler / GoDaddy / OpenAI / Mündler 2025, `cargo-mutants`; `06`–`09`: Rust `1.96`–`1.100` release notes, `1.100` core/std APIs, Cargo `1.100` lints/cache/cooldowns, `rustc`/Clippy lints; `10`–`12`: production migrations/systems, academic LLM verification loops and Cargo 1.101 notes; `13`–`29`: Rust in AI infrastructure, libraries and production systems).
 - `docs/spec-driven-development/` (31 `.md` files) — `00-SPEC-DRIVEN-DEVELOPMENT-PLAYBOOK.md` (a synthesis written on this host) plus SDD sources (`01`–`29`) and `_citation_map.md`.
 - `docs/tailscale/` (3 `.md` files) — Tailscale SSH, tsidp, and grants against ACLs.
@@ -602,3 +603,16 @@ Raw English caption text of the videos of two channels, converted from WebVTT an
 | [youtube/README.md](youtube/README.md) | What the root is, the counts, the scope rule (on or after 2026-06-05, plus 16 Data Engineering videos of Cloud X Berry; no livestreams), the refresh and the kept list |
 | [youtube/cloudxberry/INDEX.md](youtube/cloudxberry/INDEX.md) | Cloud X Berry: every video in scope, newest first, with its transcript `youtube/cloudxberry/<YYYY-MM-DD>-<id>.md` or `no English captions` |
 | [youtube/aidotengineer/INDEX.md](youtube/aidotengineer/INDEX.md) | AI Engineer: every video in scope, newest first, with its transcript `youtube/aidotengineer/<YYYY-MM-DD>-<id>.md` or `no English captions` |
+
+---
+
+### 3.9 Philipp Schmid's blog added 2026-12-09 (`philschmid/`)
+
+Copies of posts of `https://www.philschmid.de/`, the personal blog of Philipp Schmid (Google DeepMind): an individual's writing and Google product notes, evidence of what he wrote on the date, never documentation. `philschmid/README.md` lists every copy.
+
+| Path | What it holds |
+| --- | --- |
+| [philschmid/README.md](philschmid/README.md) | What the root is, the copies newest first, how to add a post |
+| [philschmid/writing/gemini-4-neon-context-engineering.md](philschmid/writing/gemini-4-neon-context-engineering.md) | 2026-11-25: five context changes for Gemini 4 Neon (fewer rules, tool rules in the schema, skills on demand, visual checks, handoff instead of compaction) |
+| [philschmid/writing/mcp-2027.md](philschmid/writing/mcp-2027.md) | 2026-11-26: MCP in 2027 (Code Mode and outputSchema, Skills, Events and Apps extensions, open gaps) |
+| [philschmid/writing/what-are-agent-swarms.md](philschmid/writing/what-are-agent-swarms.md) | 2026-12-01: agent swarms (coordinator, isolated workers, shared board, verifier; cost; `/swarm` in Antigravity) |
