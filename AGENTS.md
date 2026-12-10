@@ -20,7 +20,15 @@ Run `./check` until it prints `check: ok` as its last line. It runs, in order, a
 6. `python3 -I -B ci/check_youtube.py`: the root `youtube/` against `specs/youtube.md` (every file is the README, a channel's rendered `INDEX.md` or a transcript with its front matter, named by date and video id, inside the scope rule); it prints `youtube: no root` while `youtube/README.md` does not exist.
 7. every `ci/test_*.py` with `python3 -I -B -m unittest`.
 
-GitHub runs the same command as the required status `rust` (`.github/workflows/check.yml`). The Git `pre-commit` hook runs steps 1 and 2.
+GitHub runs the same command as the required status `rust` (`.github/workflows/check.yml`) on every pull request and on pushes to `main` and `train/**`; on a push to `main`, it ends with success without re-running `./check` only when the pushed commit's exact tree already passed `rust` on `main` or `train/*` (see `## Merge`). The Git `pre-commit` hook runs steps 1 and 2.
+
+## Merge
+
+Every change to `main` — including any refresh of the corpus — reaches `main` through a pull request, never by a direct push and never by passing `--admin`.
+
+1. **Review**: before requesting a merge, open and close an accepting packet review (`ap review start` and `ap review close`, passing the author's model family) performed by a reviewer of a different model family than the author's.
+2. **Request**: request the merge through the merge train with `ap merge request` (never `gh pr merge` directly, and no merge passes `--admin`).
+3. **Required check (`rust`)**: `.github/workflows/check.yml` keeps the job name `rust` and its creator GitHub Actions. Pull requests always run `./check` in full. Pushes to `train/**` run `./check` in full so the train verifies the candidate commit before landing it on `main`. On a push to `main`, the first step queries GitHub's check runs with the job's read-only token (`contents: read`, `checks: read`; no `secrets.*`) and skips `./check` only when the pushed commit already has a passed `rust` check run from GitHub Actions whose check suite `head_branch` is `main` or `train/*`, or is a two-parent commit whose tree equals its second parent's tree and that second parent has such a passed `rust` check run (ignoring `pull_request` runs, which tested `refs/pull/N/merge`). If no matching passed check exists or if the API read fails, `./check` runs in full. Because the exact tree on `main` has already passed `./check` under `rust`, skipping the duplicate run on `main` is not a weakening of `rust` (`REVIEW.md`).
 
 ## Contracts a change can break
 
