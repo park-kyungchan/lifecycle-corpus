@@ -204,7 +204,7 @@ class BuildTest(Base):
         self.assertEqual(self.run_check()[0], 0)
 
     def test_the_tool_and_the_check_import_only_the_standard_library(self):
-        for rel in ("tools/youtube_build.py", "ci/check_youtube.py"):
+        for rel in ("tools/youtube_build.py", "ci/check_youtube.py", "ci/check_transcripts.py"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             imported = {l.split()[1].split(".")[0] for l in text.splitlines() if l.startswith(("import ", "from "))}
             self.assertLessEqual(imported, set(sys.stdlib_module_names), rel)
@@ -246,6 +246,36 @@ class CheckTest(Base):
             self.put(rel, good.replace(old, new))
             self.assertRefused(f"front_matter_invalid@{rel}")
             self.put(rel, good)
+
+    def test_front_matter_recipe_members(self):
+        rel = "youtube/cloudxberry/2026-09-01-newCxb00001.md"
+        good = self.read(rel)
+        multi = good.replace('captions: "youtube-automatic"', 'captions: "gemini-vertex"').replace(
+            'text: "original captions, converted from WebVTT; not edited"',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"')
+        recipe = ('prompt_version: "v1"\nfps: "1"\nresolution: "low"\nchunk_seconds: "300"\n'
+                  'covered_seconds: "95"\n')
+        end = "text: \"multimodal audio and visual slides transcribed via Vertex AI Gemini\"\n"
+        admitted = multi.replace(end, end + recipe)
+        self.put(rel, admitted)
+        code, out = self.run_check()
+        self.assertEqual(code, 0, out)
+        # the check admits no other set of members, order or kind of transcript
+        refused = {
+            "four of five": admitted.replace('covered_seconds: "95"\n', ""),
+            "out of order": admitted.replace('fps: "1"\nresolution: "low"\n', 'resolution: "low"\nfps: "1"\n'),
+            "not a string": admitted.replace('fps: "1"', "fps: 1"),
+            "blank": admitted.replace('resolution: "low"', 'resolution: " "'),
+            "a caption transcript": good.replace(
+                'text: "original captions, converted from WebVTT; not edited"\n',
+                'text: "original captions, converted from WebVTT; not edited"\n' + recipe),
+            "an unknown member": admitted.replace(recipe, recipe + 'extra: "x"\n'),
+        }
+        for why, text in refused.items():
+            self.put(rel, text)
+            code, out = self.run_check()
+            self.assertEqual(code, 1, why)
+            self.assertIn(f"front_matter_invalid@{rel}", out, why)
 
     def test_name_differs(self):
         src = self.root / "youtube/cloudxberry/2026-09-01-newCxb00001.md"
