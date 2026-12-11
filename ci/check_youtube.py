@@ -21,6 +21,8 @@ CHANNELS = {"cloudxberry": "Cloud X Berry", "aidotengineer": "AI Engineer"}
 CUTOFF = "2026-06-05"
 FIELDS = ("title", "channel", "video_id", "url", "upload_date", "duration", "captions", "track", "fetched", "text")
 CAPTIONS = ("youtube-automatic", "uploader", "gemini-vertex")
+MULTIMODAL = "gemini-vertex"
+RECIPE = ("prompt_version", "fps", "resolution", "chunk_seconds", "covered_seconds")
 TEXT = "original captions, converted from WebVTT; not edited"
 TEXTS = (TEXT, "multimodal audio and visual slides transcribed via Vertex AI Gemini")
 ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
@@ -63,12 +65,18 @@ def kept_ids(readme_text):
 
 
 def front_matter(text):
-    """The front matter of a transcript as a dict of FIELDS in order, else None."""
+    """The front matter of a transcript as a dict of FIELDS in order, then all of RECIPE or none, else None."""
     lines = text.split("\n")
-    if len(lines) < len(FIELDS) + 2 or lines[0] != "---" or lines[len(FIELDS) + 1] != "---":
+    n = len(FIELDS)
+    if len(lines) < n + 2 or lines[0] != "---":
         return None
+    keys = FIELDS
+    if lines[n + 1] != "---":
+        keys = FIELDS + RECIPE
+        if len(lines) < len(keys) + 2 or lines[len(keys) + 1] != "---":
+            return None
     out = {}
-    for key, line in zip(FIELDS, lines[1:len(FIELDS) + 1]):
+    for key, line in zip(keys, lines[1:len(keys) + 1]):
         if not line.startswith(key + ": "):
             return None
         try:
@@ -87,7 +95,15 @@ def fields_valid(fm, channel):
             and fm["url"] == "https://www.youtube.com/watch?v=" + vid and is_date(fm["upload_date"])
             and DURATION.match(fm["duration"]) is not None and fm["captions"] in CAPTIONS
             and TRACK.match(fm["track"]) is not None and FETCHED.match(fm["fetched"]) is not None
-            and fm["text"] in TEXTS)
+            and fm["text"] in TEXTS and recipe_valid(fm))
+
+
+def recipe_valid(fm):
+    """The members of RECIPE are all there or none, and only on a multimodal transcript, each not blank."""
+    held = [k for k in RECIPE if k in fm]
+    if not held:
+        return True
+    return fm["captions"] == MULTIMODAL and len(held) == len(RECIPE) and all(fm[k].strip() != "" for k in RECIPE)
 
 
 def one_line(title):

@@ -1,5 +1,7 @@
 """./check on a scratch copy: each fault makes it exit non-zero without `check: ok`."""
 import hashlib
+import importlib.util
+import json
 import pathlib
 import shutil
 import subprocess
@@ -34,7 +36,8 @@ class CheckTest(unittest.TestCase):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\n", encoding="utf-8")
         (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n", encoding="utf-8")
         (self.root / "ci").mkdir()
-        for name in ("check_palantir.py", "check_anthropic.py", "check_official.py", "check_youtube.py"):
+        for name in ("check_palantir.py", "check_anthropic.py", "check_official.py", "check_youtube.py",
+                     "check_transcripts.py"):
             shutil.copy2(ROOT / "ci" / name, self.root / "ci" / name)
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
@@ -162,6 +165,33 @@ class CheckTest(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("file_unexpected@youtube/notes.txt", out)
         self.assertLess(out.index("official: no root"), out.index("youtube: 2 files, 1 errors"))
+        self.assertNotIn("test ran", out)
+
+    def test_order_youtube_transcripts_tests(self):
+        spec = importlib.util.spec_from_file_location("cy", ROOT / "ci" / "check_youtube.py")
+        cy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cy)
+        fm = {"title": "x", "channel": "Cloud X Berry", "video_id": "aaaaaaaaaaa",
+              "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa", "upload_date": "2026-12-05", "duration": "1:40",
+              "captions": "gemini-vertex", "track": "en", "fetched": "2026-12-08", "text": cy.TEXTS[1],
+              "prompt_version": "v1", "fps": "1", "resolution": "low", "chunk_seconds": "60", "covered_seconds": "100"}
+        name = "2026-12-05-aaaaaaaaaaa.md"
+        folder = self.root / "youtube" / "cloudxberry"
+        folder.mkdir(parents=True)
+        (self.root / "youtube" / "README.md").write_text("# youtube/\n", encoding="utf-8")
+        head = "".join(f"{k}: {json.dumps(v)}\n" for k, v in fm.items())
+        (folder / name).write_text(f"---\n{head}---\n# x\n\n[00:30] a\n\n[00:10] b\n", encoding="utf-8")
+        (folder / "INDEX.md").write_text(cy.render_index("cloudxberry", [
+            {"date": "2026-12-05", "id": "aaaaaaaaaaa", "title": "x", "length": "1:40", "file": name}]), encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("youtube: 3 files, 0 errors", out)
+        self.assertLess(out.index("youtube: 3 files, 0 errors"), out.index(f"youtube/cloudxberry/{name} timestamps"))
+        self.assertIn("transcripts: 1 files, 0 captions, 0 legacy, 1 multimodal, 1 failing", out)
         self.assertNotIn("test ran", out)
 
     def test_failing_test(self):
