@@ -1,0 +1,362 @@
+"""Score the retrieval call of tools/find.py on a gold set of questions (specs/corpus.md R20).
+
+  python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|hybrid] [--max N]
+                                        [--vector-db PATH] [--out F]
+
+The gold set (default ci/gold/retrieval.jsonl) holds one object a line:
+{id, question, deciding: [{path, lines: [a, b]}], class, from}. `class` is documentation, blog or
+transcript; a row whose range lies under youtube/ is a transcript, its deciding entries are
+supporting and are scored apart.
+
+A question becomes the arguments of tools/find.py as its words (runs of [a-z0-9]+ after
+lower-casing) minus STOP, each word one argument. The harness loads tools/find.py with importlib
+and calls its main() in-process, standard output captured:
+
+  lexical  every root the offline call searches (find.ROOTS), `--root <name>`, no network; the
+           results are interleaved by rank (first of each root, then second of each, ...)
+  hybrid   one call with --hybrid (all roots) and the query embedded by Vertex AI; refused with
+           exit 3 `no_credential` without an application-default credentials file and gcloud on
+           PATH, never run offline in its place
+
+The list a call returns is cut at --max (default 10). A hit is a returned range in the same file
+as a deciding entry whose lines share at least one line with the deciding lines. It prints one JSON
+object with sorted keys:
+
+  {mode, vector_db, n, searched, hit_at: {"3","5","10"}, by_class: {<class>: {n, hit_at}},
+   median_seconds, misses: [id], unsearched: [id]}
+
+`n` is the number of gold rows, `searched` the rows scored; hit_at is a fraction (3 decimals) of the
+searched rows of the classes documentation and blog, `by_class.<class>.n` the searched rows of that
+class and its hit_at over them; transcript rows are in by_class.transcript only. A row none of
+whose deciding paths the call can return (lexical: not in the files find.py searches, or below the
+JSON body of an API page; hybrid: not under a root of find.HYBRID_ROOTS) is in `unsearched`, never
+in `misses`. Exit 0; 2 on a bad gold row, a range a call returns that does not resolve in the
+working copy, or a call of find.py that ends in an error (never counted a miss); 3 on no_credential.
+Python 3, standard library only.
+"""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+import pathlib
+import re
+import shutil
+import statistics
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FIND = pathlib.Path(__file__).resolve().parent / "find.py"
+GOLD = "ci/gold/retrieval.jsonl"
+CLASSES = ("documentation", "blog", "transcript")
+SCORED = ("documentation", "blog")
+KS = (3, 5, 10)
+DEFAULT_MAX = 10
+RUN = 4
+ADC = pathlib.Path(".config/gcloud/application_default_credentials.json")
+ADC_ROOT = pathlib.Path("/root") / ADC
+WORD = re.compile(r"[a-z0-9]+")
+HIT_LINE = re.compile(r"(\S.*?):([0-9]+)-([0-9]+) · ([0-9]+) lines · ")
+KEYS = {"id", "question", "deciding", "class", "from"}
+USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|hybrid] [--max N]"
+         " [--vector-db PATH] [--out F]\n")
+STOP = frozenset((
+    "a an the and or but nor so yet of to in on at by for from with without into onto over under about after before between during through while"
+    " as is are was were be been being am do does did done doing have has had having it its this that"
+    " these those there their they them he she his her we our us you your i me my what which who whom"
+    " whose when where why how if then than can could should would will shall may might must not no"
+    " also just very more most some any each every".split()))
+
+
+class Failure(Exception):
+    """A run that ends with `code` and the message on standard error."""
+
+    def __init__(self, message, code=2):
+        super().__init__(message)
+        self.code = code
+
+
+def words(text):
+    return WORD.findall(text.lower())
+
+
+def arguments(question):
+    return [w for w in words(question) if w not in STOP]
+
+
+def shared_run(question, text):
+    """The first run of RUN consecutive words of the question found in order in the text, else None."""
+    q, t = words(question), words(text)
+    if len(q) < RUN:
+        return None
+    grams = {tuple(t[i:i + RUN]) for i in range(len(t) - RUN + 1)}
+    for i in range(len(q) - RUN + 1):
+        if tuple(q[i:i + RUN]) in grams:
+            return " ".join(q[i:i + RUN])
+    return None
+
+
+def line_count(data):
+    """The number of lines of a file as tools/find.py counts them."""
+    return data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+
+
+def resolve(root, path, a, b):
+    """The file's bytes when path:a-b names an existing file and lines inside it; else a reason."""
+    p = pathlib.PurePosixPath(path)
+    if not path or p.is_absolute() or ".." in p.parts:
+        return None, "the path leaves the tree"
+    f = root / path
+    if not f.is_file():
+        return None, "no such file"
+    data = f.read_bytes()
+    n = line_count(data)
+    if not 1 <= a <= b <= n:
+        return None, f"lines outside the file ({n} lines)"
+    return data, None
+
+
+def load_find():
+    spec = importlib.util.spec_from_file_location("corpus_find", FIND)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def lines_text(data, a, b):
+    return "\n".join(data.decode("utf-8", errors="replace").split("\n")[a - 1:b])
+
+
+def read_gold(root, gold):
+    """The validated rows of the gold file; Failure on the first bad one."""
+    try:
+        text = pathlib.Path(gold).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise Failure(f"gold file {gold}: {e.__class__.__name__}")
+    rows, seen = [], set()
+    for number, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            row = json.loads(raw)
+        except ValueError:
+            raise Failure(f"bad gold row at line {number}: not JSON")
+        ident = row.get("id") if isinstance(row, dict) else None
+        name = ident if isinstance(ident, str) and ident else f"line {number}"
+
+        def bad(reason):
+            return Failure(f"bad gold row {name}: {reason}")
+
+        if not isinstance(row, dict) or set(row) != KEYS:
+            raise bad(f"keys must be exactly {', '.join(sorted(KEYS))}")
+        if name in seen:
+            raise bad("id used twice")
+        seen.add(name)
+        if not isinstance(row["question"], str) or not isinstance(row["from"], str) or not row["from"].strip():
+            raise bad("question and from must be strings, from not empty")
+        if row["class"] not in CLASSES:
+            raise bad(f"class must be one of {', '.join(CLASSES)}")
+        if not arguments(row["question"]):
+            raise bad("the question has no word left after the stop list")
+        dec = row["deciding"]
+        if not isinstance(dec, list) or not dec:
+            raise bad("deciding must be a non-empty list")
+        for d in dec:
+            ok = (isinstance(d, dict) and set(d) == {"path", "lines"} and isinstance(d["path"], str)
+                  and isinstance(d["lines"], list) and len(d["lines"]) == 2
+                  and all(type(x) is int for x in d["lines"]))
+            if not ok:
+                raise bad("each deciding entry is {path, lines: [a, b]}")
+            a, b = d["lines"]
+            data, why = resolve(root, d["path"], a, b)
+            if why:
+                raise bad(f"{d['path']}:{a}-{b}: {why}")
+            run = shared_run(row["question"], lines_text(data, a, b))
+            if run:
+                raise bad(f"the question shares the four words \"{run}\" with {d['path']}:{a}-{b}")
+            if d["path"].startswith("youtube/") and row["class"] != "transcript":
+                raise bad("a row under youtube/ is class transcript")
+        rows.append(row)
+    return rows
+
+
+def offline_files(find, root):
+    """{path: lines a call can return from it (a count; None for every line)} over the roots of find."""
+    out = {}
+    for name in find.ROOTS:
+        find.use(name)
+        manifest, _ = find.records(root)
+        for rel in find.candidates(root, manifest):
+            limit = None
+            if "/api/" in rel:
+                text = (root / rel).read_bytes().decode("utf-8", errors="replace")
+                cut = find.API_BODY.search(text)
+                if cut:
+                    limit = text[:cut.start()].count("\n") + 1
+            out[rel] = limit
+    return out
+
+
+def searchable(find, mode, root, rows):
+    """The ids of the rows with a deciding entry the call can return."""
+    if mode == "hybrid":
+        roots = set(find.HYBRID_ROOTS)
+        return {r["id"] for r in rows if any(d["path"].split("/", 1)[0] in roots for d in r["deciding"])}
+    files = offline_files(find, root)
+    return {r["id"] for r in rows if any(
+        d["path"] in files and (files[d["path"]] is None or d["lines"][0] <= files[d["path"]])
+        for d in r["deciding"])}
+
+
+def call(find, argv, root, embed_fn, row):
+    """(exit code, standard output) of find.main; Failure naming the question when it ends in an error."""
+    buf = io.BytesIO()
+    out, err = io.TextIOWrapper(buf, encoding="utf-8"), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = find.main(argv, root=root, embed_fn=embed_fn)
+        out.flush()
+    except Exception as e:
+        raise Failure(f"find.py failed on {row['id']} ({row['question']!r}): {e.__class__.__name__}: "
+                      f"{str(e)[:200]}")
+    if code not in (0, 1):
+        why = next((s.strip() for s in err.getvalue().splitlines() if s.strip()), "no message")
+        raise Failure(f"find.py exit {code} on {row['id']} ({row['question']!r}): {why[:200]}")
+    return code, buf.getvalue().decode("utf-8", errors="replace")
+
+
+def ranges(text, root, row):
+    """[(path, a, b)] in the order a find.py output names them; Failure on one that does not resolve."""
+    out = []
+    for line in text.split("\n"):
+        m = HIT_LINE.match(line)
+        if not m:
+            continue
+        path, a, b = m.group(1), int(m.group(2)), int(m.group(3))
+        _, why = resolve(root, path, a, b)
+        if why:
+            raise Failure(f"the range {path}:{a}-{b} returned for {row['id']} ({row['question']!r}) does not"
+                          f" resolve: {why}")
+        out.append((path, a, b))
+    return out
+
+
+def interleave(lists):
+    out = []
+    for i in range(max((len(x) for x in lists), default=0)):
+        out.extend(x[i] for x in lists if i < len(x))
+    return out
+
+
+def first_hit(returned, row):
+    """The 1-based rank of the first returned range that overlaps a deciding entry, else None."""
+    for rank, (path, a, b) in enumerate(returned, 1):
+        for d in row["deciding"]:
+            if d["path"] == path and max(a, d["lines"][0]) <= min(b, d["lines"][1]):
+                return rank
+    return None
+
+
+def fractions(ranks):
+    n = len(ranks)
+    return {str(k): (round(sum(1 for r in ranks if r is not None and r <= k) / n, 3) if n else None)
+            for k in KS}
+
+
+def search(find, mode, row, cap, vector_db, root, embed_fn):
+    """The ranges one question gets back, cut at cap."""
+    args = arguments(row["question"])
+    if mode == "hybrid":
+        argv = args + ["--hybrid", "--max", str(cap)] + (["--vector-db", vector_db] if vector_db else [])
+        return ranges(call(find, argv, root, embed_fn, row)[1], root, row)[:cap]
+    lists = [ranges(call(find, args + ["--root", name, "--max", str(cap)], root, embed_fn, row)[1], root, row)
+             for name in find.ROOTS]
+    return interleave(lists)[:cap]
+
+
+def credential_present():
+    home = os.environ.get("HOME")
+    files = ([pathlib.Path(home) / ADC] if home else []) + [ADC_ROOT]
+    return any(f.is_file() for f in files) and shutil.which("gcloud") is not None
+
+
+def evaluate(find, rows, mode, cap, vector_db, root, embed_fn):
+    ok = searchable(find, mode, root, rows)
+    unsearched = [r["id"] for r in rows if r["id"] not in ok]
+    ranks, seconds = {}, []
+    for row in rows:
+        if row["id"] not in ok:
+            continue
+        t0 = time.perf_counter()
+        returned = search(find, mode, row, cap, vector_db, root, embed_fn)
+        seconds.append(time.perf_counter() - t0)
+        ranks[row["id"]] = first_hit(returned, row)
+    by_class = {}
+    for c in CLASSES:
+        rs = [ranks[r["id"]] for r in rows if r["class"] == c and r["id"] in ranks]
+        by_class[c] = {"n": len(rs), "hit_at": fractions(rs)}
+    scored = [r for r in rows if r["class"] in SCORED and r["id"] in ranks]
+    return {
+        "mode": mode,
+        "vector_db": (vector_db or find.DEFAULT_VECTOR_DB) if mode == "hybrid" else None,
+        "n": len(rows),
+        "searched": len(ranks),
+        "hit_at": fractions([ranks[r["id"]] for r in scored]),
+        "by_class": by_class,
+        "median_seconds": round(statistics.median(seconds), 3) if seconds else None,
+        "misses": [r["id"] for r in scored if ranks[r["id"]] is None or ranks[r["id"]] > 10],
+        "unsearched": unsearched,
+    }
+
+
+def parse(argv):
+    opts = {"gold": None, "mode": "lexical", "max": DEFAULT_MAX, "vector_db": None, "out": None}
+    args = list(argv)
+    while args:
+        a = args.pop(0)
+        name, eq, value = a.partition("=")
+        if name not in ("--gold", "--mode", "--max", "--vector-db", "--out"):
+            raise Failure(f"unknown argument {a}\n{USAGE}")
+        if not eq:
+            if not args:
+                raise Failure(f"{name} requires a value\n{USAGE}")
+            value = args.pop(0)
+        key = name[2:].replace("-", "_")
+        if key == "mode" and value not in ("lexical", "hybrid"):
+            raise Failure(f"--mode wants lexical or hybrid, not {value!r}\n{USAGE}")
+        if key == "max":
+            if not value.isdigit() or int(value) < 1:
+                raise Failure(f"--max wants a positive whole number, not {value!r}\n{USAGE}")
+            value = int(value)
+        opts[key] = value
+    if opts["vector_db"] and opts["mode"] != "hybrid":
+        raise Failure(f"--vector-db is read only by --mode hybrid\n{USAGE}")
+    return opts
+
+
+def run(argv, root, embed_fn):
+    opts = parse(argv)
+    if opts["mode"] == "hybrid" and embed_fn is None and not credential_present():
+        raise Failure("no_credential: --mode hybrid needs an application-default credentials file and gcloud"
+                      " on PATH; it never falls back to the offline call", 3)
+    rows = read_gold(root, opts["gold"] or root / GOLD)
+    result = evaluate(load_find(), rows, opts["mode"], opts["max"], opts["vector_db"], root, embed_fn)
+    text = json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
+    if opts["out"]:
+        pathlib.Path(opts["out"]).write_text(text, encoding="utf-8")
+    sys.stdout.write(text)
+    return 0
+
+
+def main(argv, root=ROOT, embed_fn=None):
+    """Exit code; `root` is the working copy, `embed_fn` the query embedder of find.main (tests)."""
+    try:
+        return run(argv, pathlib.Path(root), embed_fn)
+    except Failure as e:
+        sys.stderr.write(f"eval_retrieval: {e}\n")
+        return e.code
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
