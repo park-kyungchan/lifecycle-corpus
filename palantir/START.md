@@ -137,7 +137,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 4092; publisher writings: 475; community threads: 1382; talk transcripts: 135, of 19 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-06.
+Docs copies: 4092; publisher writings: 475; community threads: 1382; talk transcripts: 136, of 20 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-12.
 
 ## Silent decisions
 

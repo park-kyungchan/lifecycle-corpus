@@ -2,11 +2,14 @@ Rendered by `python3 -I -B tools/youtube_build.py` from yt-dlp metadata and the 
 
 # AI Engineer: caption transcripts, newest first
 
-719 videos in scope: 719 with English captions, 0 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
+722 videos in scope: 722 with English captions, 0 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
 
 | Date | Title | Length | File |
 | --- | --- | --- | --- |
+| 2026-12-10 | Building a Safe Software Factory — Andrew Finch, Sonar | 14:39 | [2026-12-10-c3Zw3I_aowU.md](2026-12-10-c3Zw3I_aowU.md) |
+| 2026-12-10 | What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa | 11:52 | [2026-12-10-4P4T9fvAsmA.md](2026-12-10-4P4T9fvAsmA.md) |
 | 2026-12-09 | AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind | 28:43 | [2026-12-09-GURwzKssTnk.md](2026-12-09-GURwzKssTnk.md) |
+| 2026-12-09 | AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind | 40:01 | [2026-12-09-8y9S9nh60zQ.md](2026-12-09-8y9S9nh60zQ.md) |
 | 2026-12-08 | Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel | 1:00:14 | [2026-12-08-8ySD9XA19_Y.md](2026-12-08-8ySD9XA19_Y.md) |
 | 2026-12-08 | The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks | 17:04 | [2026-12-08-1KedACPCONk.md](2026-12-08-1KedACPCONk.md) |
 | 2026-12-07 | One Rule, One Throwaway Skill: Agent Migrations with ast-grep — Justin Poehnelt, Helen’s Foundry | 24:05 | [2026-12-07-BLXKd0IUqM8.md](2026-12-07-BLXKd0IUqM8.md) |
