@@ -263,6 +263,12 @@ No route of role said yet.
 
 No route of role said yet.
 
+### aipcon12 (1 session)
+
+- palantir/talks/aipcon12/aipcon12-01-VtAVHHk44SY.md · Why We Built Palantir Apollo: Resilient Software at Scale | In the Spotlight at AIPCon 12 · interview · 6:48
+
+No route of role said yet.
+
 ### aipcon11 (16 sessions)
 
 - palantir/talks/aipcon11/aipcon11-01--DD52e-SsFU.md · Sippin' Sovereignty | Acrisure at AIPCon 11 · interview · 06:28

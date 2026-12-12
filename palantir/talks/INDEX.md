@@ -2,7 +2,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from the front matter 
 
 # Palantir talks: session files by event
 
-135 session files of 19 events, from the newest event. Cite only a file's transcript: the sections its `synthesized` names were written by a model and are never cited.
+136 session files of 20 events, from the newest event. Cite only a file's transcript: the sections its `synthesized` names were written by a model and are never cited.
 
 ## sovereignty-bootcamp (4 sessions)
 
@@ -203,6 +203,12 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from the front matter 
 | palantir/talks/aipcon5/aipcon5-02-8yN-oigA-nc.md | Finding the Why with Palantir \| Associated Materials at AIPCon 5 | customer-talk | 8:55 | https://www.youtube.com/watch?v=8yN-oigA-nc | youtube-captions | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
 | palantir/talks/aipcon5/aipcon5-03-XzKnUt6NAbw.md | Accelerating Decision Making \| National Geospatial-Intelligence Agency at AIPCon 5 | keynote | 09:27 | https://www.youtube.com/watch?v=XzKnUt6NAbw | asr | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
 | palantir/talks/aipcon5/aipcon5-05-q4bHiM-eePs.md | A Forward-deployed Approach to Clinical Workflows \| Tampa General at AIPCon 5 | customer-talk | 12:55 | https://www.youtube.com/watch?v=q4bHiM-eePs | youtube-captions | claude-sonnet-5-5 | TL;DR, Outline, Key facts, Corrections log |
+
+## aipcon12 (1 session)
+
+| File | Title | Session type | Duration | Video | Transcript source | Writer model | Synthesized |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| palantir/talks/aipcon12/aipcon12-01-VtAVHHk44SY.md | Why We Built Palantir Apollo: Resilient Software at Scale \| In the Spotlight at AIPCon 12 | interview | 6:48 | https://www.youtube.com/watch?v=VtAVHHk44SY | asr | codex | TL;DR, Outline, Key facts, Corrections log |
 
 ## aipcon11 (16 sessions)
 
