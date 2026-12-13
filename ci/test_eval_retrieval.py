@@ -161,9 +161,9 @@ class Lexical(Base):
         real = self.ev.load_find()
         real_main = real.main
 
-        def spy(argv, root=None, embed_fn=None):
+        def spy(argv, root=None, embed_fn=None, releases=None):
             calls.append(list(argv))
-            return real_main(argv, root=root, embed_fn=embed_fn)
+            return real_main(argv, root=root, embed_fn=embed_fn, releases=releases)
         real.main = spy
         with mock.patch.object(self.ev, "load_find", lambda: real):
             self.write_gold([ROWS[0]])
@@ -187,6 +187,63 @@ class Lexical(Base):
         self.write_gold([row("r-late", "crate key chosen once never reused", RULES, (3, 3))])
         self.assertEqual(self.lexical("--max", "1")["hit_at"], {"3": 0.0, "5": 0.0, "10": 0.0})
         self.assertEqual(self.lexical("--max", "1")["misses"], ["r-late"])
+
+    def test_authority_order_and_release_selection(self):
+        releases = self.root / "other-releases"
+        ident = "1234567890abcdef"
+        directory = releases / ident
+        directory.mkdir(parents=True)
+        manifest = {"schema": 1, "release_id": ident, "corpus_commit": "a" * 40,
+                    "sums_sha256": "b" * 64, "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+                    "recipe": {"model": "x", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64},
+                    "counts": {"files": 0, "chunks": 0, "by_root": {}, "by_class": {}},
+                    "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+                    "built_at": "2026-01-01T00:00:00Z", "withdrawn": []}
+        (directory / "manifest.json").write_text(json.dumps(manifest))
+        (releases / "current.json").write_text(json.dumps({"release_id": ident, "previous": None,
+            "switched_at": "2026-01-01T00:00:00Z", "not_after": None}))
+        db = self.make_db()
+        shutil.copyfile(db, directory / "index.sqlite")
+        self.write_gold([ROWS[0]])
+        code, out, err = self.run_eval("--mode", "hybrid", "--releases", str(releases),
+                                       embed_fn=lambda _q: [1.0] + [0.0] * (DIM - 1))
+        self.assertEqual(code, 0, err)
+        result = json.loads(out)
+        self.assertEqual(result["release"], ident)
+        self.assertEqual(result["vector_db"], str(directory / "index.sqlite"))
+        (releases / "current.json").write_text("invalid")
+        code, out, err = self.run_eval("--mode", "hybrid", "--releases", str(releases), "--vector-db", str(db),
+                                       embed_fn=lambda _q: [1.0] + [0.0] * (DIM - 1))
+        self.assertEqual(code, 0, err)
+        self.assertIsNone(json.loads(out)["release"])
+        find = self.ev.load_find()
+        rows = self.ev.read_gold(self.root, self.gold)
+        with mock.patch.object(self.ev, "search", return_value=[(TALK, 8, 8), (DOC, 9, 9)]):
+            result = self.ev.evaluate(find, rows, "lexical", 10, None, self.root, None, releases)
+        self.assertEqual(result["authority"], {"rows": 1, "transcript_first": 1})
+        with mock.patch.object(self.ev, "search", return_value=[(DOC, 9, 9), (TALK, 8, 8)]):
+            result = self.ev.evaluate(find, rows, "lexical", 10, None, self.root, None, releases)
+        self.assertEqual(result["authority"]["transcript_first"], 0)
+
+    def test_strata_authority_and_sealed_counts(self):
+        a, b = dict(ROWS[0], stratum="first_proof"), dict(ROWS[5], stratum="slide")
+        self.write_gold([a, b, ROWS[2]])
+        result = self.lexical("--sealed")
+        self.assertEqual(result["by_stratum"]["first_proof"]["n"], 1)
+        self.assertEqual(result["by_stratum"]["slide"]["n"], 0)
+        self.assertEqual(result["authority"], {"rows": 2, "transcript_first": 1})
+        self.assertEqual((result["misses"], result["unsearched"]), (1, 1))
+        self.assertEqual(result["gold_sha256"], hashlib.sha256(self.gold.read_bytes()).hexdigest())
+        self.assertIsNone(result["release"])
+
+    def test_identifier_exception_and_invalid_stratum(self):
+        item = row("exact", "who says each row carries a crate key", DOC, (3, 4))
+        item["stratum"] = "identifier"
+        self.write_gold([item])
+        self.assertEqual(self.run_eval()[0], 0)
+        item["stratum"] = "unknown"
+        self.write_gold([item])
+        self.assertEqual(self.run_eval()[0], 2)
 
     def test_a_vector_db_without_hybrid_is_refused(self):
         code, out, err = self.run_eval("--vector-db", "x.sqlite")
@@ -267,7 +324,7 @@ class BadGold(Base):
 class Errors(Base):
     def stub_find(self, text, code=0):
         real = self.ev.load_find()
-        real.main = lambda argv, root=None, embed_fn=None: (print(text, end=""), code)[1]
+        real.main = lambda argv, root=None, embed_fn=None, releases=None: (print(text, end=""), code)[1]
         return mock.patch.object(self.ev, "load_find", lambda: real)
 
     def test_a_returned_range_that_does_not_resolve_is_an_error_naming_it(self):
@@ -288,6 +345,24 @@ class Errors(Base):
         self.assertEqual((code, out), (2, ""))
         self.assertIn("r-doc", err)
         self.assertIn("stamp written at the gate by whom", err)
+
+    def test_sealed_failures_disclose_only_line_numbers(self):
+        secret = row("private-id", "stamp written at the gate by whom", DOC, (9, 9))
+        self.write_gold([secret])
+        for response, code in (("", 2), ("palantir/docs/none.md:1-3 · 5 lines · x · y\n", 0)):
+            with self.stub_find(response, code):
+                status, out, err = self.run_eval("--sealed")
+            self.assertEqual((status, out), (2, ""))
+            self.assertIn("line 1", err)
+            self.assertNotIn(secret["id"], err)
+            for word in secret["question"].split():
+                self.assertNotIn(word, err.lower().split())
+        secret["deciding"][0]["path"] = "private-path"
+        self.write_gold([secret])
+        status, _, err = self.run_eval("--sealed")
+        self.assertEqual(status, 2)
+        self.assertIn("line 1", err)
+        self.assertNotIn("private-path", err)
 
     def test_a_missing_vector_database_names_the_question(self):
         self.write_gold([ROWS[0]])
@@ -350,9 +425,9 @@ class Hybrid(Base):
         real = self.ev.load_find()
         real_main = real.main
 
-        def spy(argv, root=None, embed_fn=None):
+        def spy(argv, root=None, embed_fn=None, releases=None):
             calls.append(list(argv))
-            return real_main(argv, root=root, embed_fn=embed_fn)
+            return real_main(argv, root=root, embed_fn=embed_fn, releases=releases)
         real.main = spy
         self.write_gold([ROWS[0], ROWS[5]])
         with mock.patch.object(self.ev, "load_find", lambda: real), \
@@ -400,7 +475,21 @@ class RealGold(unittest.TestCase):
             for d in r["deciding"]:
                 data, why = self.ev.resolve(ROOT, d["path"], *d["lines"])
                 self.assertIsNone(why, (r["id"], d))
-                self.assertIsNone(self.ev.shared_run(r["question"], self.ev.lines_text(data, *d["lines"])), r["id"])
+                if r.get("stratum") != "identifier":
+                    self.assertIsNone(self.ev.shared_run(r["question"], self.ev.lines_text(data, *d["lines"])), r["id"])
+
+    def test_stratum_minima(self):
+        self.assertGreaterEqual(len(self.rows), 60)
+        for name, count in (("first_proof", 10), ("identifier", 8), ("stale", 8), ("conflict", 8)):
+            self.assertGreaterEqual(sum(r.get("stratum") == name for r in self.rows), count)
+
+    def test_first_proof_ranges_contain_text(self):
+        for r in self.rows:
+            if r.get("stratum") == "first_proof":
+                for d in r["deciding"]:
+                    data, why = self.ev.resolve(ROOT, d["path"], *d["lines"])
+                    self.assertIsNone(why, r["id"])
+                    self.assertTrue(self.ev.lines_text(data, *d["lines"]).strip(), r["id"])
 
     def test_the_probe_questions_are_in_the_set(self):
         questions = {r["question"] for r in self.rows}
