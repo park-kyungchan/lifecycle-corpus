@@ -46,4 +46,4 @@ A refusal is printed as one line `<code>@<path>[:<line>]`, the path from the cor
 - R18: `check-routes.py` reads a route of `ROUTES.md` whose path begins with `anthropic/` (not inside a longer path) as it reads one under `docs/` or `palantir/`, its `:a-b` follow-ons included. Held by step 1 of `./check` through `ci/test_check.py` (`test_route_into_anthropic`).
 - R19: The files of `docs/anthropic/` that are no publisher's writing stay there with a reason (`designs/anthropic.md` section 5): copies of product documentation (the platform pages `11`, `13` to `16` and the changelog excerpt `12`). Held by a reviewer.
 
-- R19: `anthropic/index/items.jsonl` follows `specs/palantir.md` R58, with area `anthropic`; `ci/test_items.py` holds the shared contract and cross-root uniqueness.
+- R20: `anthropic/index/items.jsonl` follows `specs/palantir.md` R58, with area `anthropic`; `ci/test_items.py` holds the shared contract and cross-root uniqueness.

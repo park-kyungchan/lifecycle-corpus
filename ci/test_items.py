@@ -98,6 +98,28 @@ class Items(unittest.TestCase):
             engine.check_write_paths(s, ['palantir/index/items.jsonl'])
             self.assertIn('items_not_regular', {e.split('@')[0] for e in s.errors})
 
+    def test_lone_surrogate_title_is_refused_not_a_crash(self):
+        for area, target, prog in (
+                ('palantir', 'palantir/docs/widgetry/ledger/overview.md', 'check_palantir.py'),
+                ('anthropic', 'anthropic/writing/news/widget-launch.md', 'check_anthropic.py')):
+            for args in ((), ('--render',)):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = pathlib.Path(tmp)
+                    shutil.copytree(ROOT / 'ci/fixtures' / area / 'valid', root, dirs_exist_ok=True)
+                    (root / 'ci').mkdir()
+                    for f in ('check_palantir.py', 'check_anthropic.py'):
+                        shutil.copy2(ROOT / 'ci' / f, root / 'ci' / f)
+                    m = root / area / 'index/manifest.jsonl'
+                    rows = [json.loads(line) for line in m.read_text().splitlines()]
+                    for r in rows:
+                        if r['path'] == target:
+                            r['title'] = 'Bad BAD_SURR title'
+                    m.write_text(''.join(json.dumps(r).replace('BAD_SURR', '\\ud800') + '\n' for r in rows))
+                    p = subprocess.run([sys.executable, '-I', '-B', 'ci/' + prog, *args], cwd=root,
+                                       capture_output=True, text=True)
+                    self.assertNotIn('Traceback', p.stderr)
+                    self.assertIn('item_text_invalid', p.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

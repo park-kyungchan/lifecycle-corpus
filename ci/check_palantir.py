@@ -1959,9 +1959,11 @@ def main(argv, root=ROOT):
         if s.errors:
             render_items(s, validate=True)
             return report(s)
+        render_items(s, validate=True)
+        if s.errors:
+            return report(s)
         texts = render(s)
         check_rendered(s, texts, compare=False)
-        render_items(s, validate=True)
         stale = [rel for rel in s.files if rel.startswith(MAPS) and rel not in texts]
         check_write_paths(s, list(texts) + stale + ["SHA256SUMS"])
         if s.errors:
@@ -1978,8 +1980,10 @@ def main(argv, root=ROOT):
         s = check(root)
         check_rendered(s, texts)
         return report(s)
-    check_rendered(s)
+    before = len(s.errors)
     render_items(s, validate=True)
+    if len(s.errors) == before:
+        check_rendered(s)
     return report(s)
 
 
