@@ -96,6 +96,8 @@ def publish(out, manifest, source, link=False):
                     dst.execute('PRAGMA journal_mode=DELETE')
             except sqlite3.Error as e:
                 refuse('index_unreadable', str(e))
+        if callable(manifest):
+            manifest = manifest(dest)
         manifest['index'] = {'file': 'index.sqlite', 'bytes': dest.stat().st_size, 'sha256': digest(dest)}
         manifest['release_id'] = release_id(manifest)
         data = encoded(manifest)
@@ -126,27 +128,29 @@ def build(a):
     spec = importlib.util.spec_from_file_location('corpus_builder', builder_path)
     builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(builder)
-    try:
-        with contextlib.closing(database(Path(a.index))) as db:
-            meta = dict(db.execute('SELECT key,value FROM meta'))
-            files = dict(db.execute('SELECT path,sha256 FROM files'))
-            by_root = dict(db.execute('SELECT root,COUNT(*) FROM files GROUP BY root'))
-            by_class = dict(db.execute('SELECT source_class,COUNT(*) FROM chunks GROUP BY source_class'))
-            recipe = {'model': meta['model'], 'dim': int(meta['dim']), 'dtype': meta['dtype'], 'index_schema': int(meta['schema_version']), 'builder_sha256': digest(builder_path)}
-    except (OSError, sqlite3.Error, KeyError, ValueError) as e:
-        refuse('index_unreadable', str(e))
-    timestamp = a.built_at or meta.get('updated_at')
-    if not valid_time(timestamp):
-        refuse('built_at_unknown', 'index build time missing or invalid')
-    checksums = sums(root)
-    tracked = set(git(root, 'ls-files', '-z').decode().split('\0'))
-    candidates = {rel for _, rel, _, _ in builder.discover_files(root, builder.VALID_ROOTS)} & tracked
-    manifest = {'schema': 1, 'corpus_commit': head, 'sums_sha256': digest(root / 'SHA256SUMS'),
-                'recipe': recipe, 'counts': {'files': len(files), 'chunks': sum(by_class.values()), 'by_root': by_root, 'by_class': by_class},
-                'coverage': {'stale': sorted(p for p, sha in files.items() if checksums.get(p) != sha), 'unindexed': sorted(candidates - files.keys())},
-                'eval': json.loads(Path(a.eval).read_text()) if a.eval else None, 'parent': a.parent,
-                'built_at': timestamp, 'withdrawn': rulings(a.rulings)}
-    publish(Path(a.out), manifest, Path(a.index))
+    def describe(snapshot):
+        try:
+            with contextlib.closing(database(snapshot, immutable=True)) as db:
+                meta = dict(db.execute('SELECT key,value FROM meta'))
+                files = dict(db.execute('SELECT path,sha256 FROM files'))
+                by_root = dict(db.execute('SELECT root,COUNT(*) FROM files GROUP BY root'))
+                by_class = dict(db.execute('SELECT source_class,COUNT(*) FROM chunks GROUP BY source_class'))
+                recipe = {'model': meta['model'], 'dim': int(meta['dim']), 'dtype': meta['dtype'], 'index_schema': int(meta['schema_version']), 'builder_sha256': digest(builder_path)}
+        except (OSError, sqlite3.Error, KeyError, ValueError) as e:
+            refuse('index_unreadable', str(e))
+        timestamp = a.built_at or meta.get('updated_at')
+        if not valid_time(timestamp):
+            refuse('built_at_unknown', 'index build time missing or invalid')
+        checksums = sums(root)
+        tracked = set(git(root, 'ls-files', '-z').decode().split('\0'))
+        candidates = {rel for _, rel, _, _ in builder.discover_files(root, builder.VALID_ROOTS)} & tracked
+        manifest = {'schema': 1, 'corpus_commit': head, 'sums_sha256': digest(root / 'SHA256SUMS'),
+                    'recipe': recipe, 'counts': {'files': len(files), 'chunks': sum(by_class.values()), 'by_root': by_root, 'by_class': by_class},
+                    'coverage': {'stale': sorted(p for p, sha in files.items() if checksums.get(p) != sha), 'unindexed': sorted(candidates - files.keys())},
+                    'eval': json.loads(Path(a.eval).read_text()) if a.eval else None, 'parent': a.parent,
+                    'built_at': timestamp, 'withdrawn': rulings(a.rulings)}
+        return manifest
+    publish(Path(a.out), describe, Path(a.index))
 
 def form(m):
     try:

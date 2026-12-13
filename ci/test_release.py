@@ -1,4 +1,8 @@
 import hashlib
+import importlib.util
+import argparse
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -6,6 +10,7 @@ import sqlite3
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'tools/release.py'
 
@@ -49,6 +54,28 @@ class ReleaseTest(unittest.TestCase):
         with (directory/'index.sqlite').open('r+b') as f:
             f.seek(100); b = f.read(1); f.seek(100); f.write(bytes([b[0] ^ 1]))
         self.assertIn('verify: index_sha256 FAILED', self.verify(ident, 1).stdout)
+    def test_manifest_describes_backup_when_source_changes_during_build(self):
+        spec = importlib.util.spec_from_file_location('release_under_test', SCRIPT)
+        release = importlib.util.module_from_spec(spec); spec.loader.exec_module(release)
+        original_git = release.git
+        def git_with_writer(root, *args):
+            if args[0] == 'ls-files':
+                self.conn.execute('INSERT INTO chunks VALUES (?,?)', ('docs/a.md', 'new'))
+                self.conn.execute("UPDATE meta SET value='2026-01-02T00:00:00Z' WHERE key='updated_at'")
+                self.conn.commit()
+            return original_git(root, *args)
+        args = argparse.Namespace(corpus=self.root, index=self.db, out=self.out, built_at=None,
+                                  eval=None, parent=None, rulings=None)
+        output = io.StringIO()
+        with mock.patch.object(release, 'git', side_effect=git_with_writer), contextlib.redirect_stdout(output):
+            release.build(args)
+        directory = self.out / output.getvalue().strip()
+        manifest = json.loads((directory / 'manifest.json').read_text())
+        with sqlite3.connect(directory / 'index.sqlite') as db:
+            count = db.execute('SELECT COUNT(*) FROM chunks').fetchone()[0]
+            timestamp = db.execute("SELECT value FROM meta WHERE key='updated_at'").fetchone()[0]
+        self.assertEqual(count, manifest['counts']['chunks'])
+        self.assertEqual(timestamp, manifest['built_at'])
     def test_paths_and_digest_verification(self):
         ident = self.build(); directory = self.out / ident; path = directory/'manifest.json'
         m = json.loads(path.read_text()); m['withdrawn'] = [{'item': None, 'path': '../bad', 'ruling': 'withdraw', 'reason': 'x'}]
