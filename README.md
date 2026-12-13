@@ -28,3 +28,5 @@ The root `palantir/` holds everything of Palantir by evidence class: `palantir/d
 Pages of the publisher's documentation are fetched, turned into copies and compared with the publisher by `python3 -I -B tools/pages.py` (`fetch`, `extract`, `compare`; the requirements are R13 to R15 of `specs/corpus.md`); a test never reaches the network.
 
 A corpus citation may carry a 12-digit SHA-256 pin. Use `python3 -I -B tools/cite.py pin`, `resolve`, or `check` to pin and verify citations offline.
+
+`python3 -I -B tools/release.py` seals an index into an immutable release, verifies it, and manages the current pointer with `switch`, `rollback`, `reissue`, and `status`. A build opens its source SQLite index read-only; SQLite may create or use `-wal` and `-shm` files beside that source. Sealed indexes use DELETE journal mode and are read without side files. See `specs/corpus.md` for the contract.
