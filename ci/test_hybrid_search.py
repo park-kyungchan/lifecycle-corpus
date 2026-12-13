@@ -3,6 +3,7 @@
 Uses a scratch copy of ci/fixtures/palantir/valid, synthetic SQLite vector DBs with normalized
 768-dim float16/float32 blobs, and an injected mock query embedder -- zero network calls.
 """
+import hashlib
 import importlib.util
 import io
 import math

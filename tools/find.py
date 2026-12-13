@@ -1809,6 +1809,7 @@ def load_release(directory):
     try:
         pointer = json.loads((directory / "current.json").read_text())
     except FileNotFoundError:
+        state["unreadable"] = (directory / "current.json").is_symlink()
         return state, None
     except (OSError, ValueError, UnicodeError):
         state["unreadable"] = True
