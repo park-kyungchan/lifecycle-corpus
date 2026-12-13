@@ -483,6 +483,14 @@ class RealGold(unittest.TestCase):
         for name, count in (("first_proof", 10), ("identifier", 8), ("stale", 8), ("conflict", 8)):
             self.assertGreaterEqual(sum(r.get("stratum") == name for r in self.rows), count)
 
+    def test_first_proof_ranges_contain_text(self):
+        for r in self.rows:
+            if r.get("stratum") == "first_proof":
+                for d in r["deciding"]:
+                    data, why = self.ev.resolve(ROOT, d["path"], *d["lines"])
+                    self.assertIsNone(why, r["id"])
+                    self.assertTrue(self.ev.lines_text(data, *d["lines"]).strip(), r["id"])
+
     def test_the_probe_questions_are_in_the_set(self):
         questions = {r["question"] for r in self.rows}
         for q in PROBE:
