@@ -261,7 +261,7 @@ ANTHROPIC = E.Root(
     required=("README.md", "index/concepts.json", "index/sources.jsonl", "index/decisions.jsonl",
               "index/routes.jsonl"),
     index_files=("manifest.jsonl", "concepts.json", "sources.jsonl", "decisions.jsonl", "routes.jsonl",
-                 "aliases.jsonl", "conflicts.jsonl", "changes.jsonl", "cards.jsonl"),
+                 "aliases.jsonl", "conflicts.jsonl", "changes.jsonl", "cards.jsonl", "items.jsonl"),
     deciding=("writing",),
     rendered=("START.md",),
     bounded=("START.md",),

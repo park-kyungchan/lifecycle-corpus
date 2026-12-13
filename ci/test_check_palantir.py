@@ -187,6 +187,8 @@ class Base(unittest.TestCase):
                 line = json.dumps(rec, ensure_ascii=False)
             out.append(line + "\n")
         self.write(cp.MANIFEST, "".join(out))
+        s = cp.check(self.root, rendering=True)
+        self.write(cp.ITEMS, cp.render_items(s))
 
     # -- the program
 
@@ -228,7 +230,7 @@ class Passing(Base):
         got, _ = self.codes()
         self.assertEqual(got, set())
         _, out, _ = self.run_program()
-        self.assertEqual(out.strip().splitlines()[-1], "palantir: 55 files, 7 routes, 0 errors")
+        self.assertEqual(out.strip().splitlines()[-1], "palantir: 56 files, 7 routes, 0 errors")
 
     def test_sealed_fixture_is_unchanged(self):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
@@ -357,7 +359,7 @@ class Passing(Base):
         self.assertLess(wp_sec.index("Older"), wp_sec.index("Undated"))
 
     def test_render_writes_the_indexes_and_their_sums(self):
-        written = list(cp.RENDERED) + self.maps()
+        written = list(cp.RENDERED) + [cp.ITEMS] + self.maps()
         want = {rel: self.path(rel).read_bytes() for rel in written}
         for rel in written:
             self.path(rel).unlink()
@@ -890,13 +892,14 @@ class Refusals(Base):
         self.set_record(BLOG, source=self.record(DOC)["source"])
         self.put(cp.SOURCES_INDEX, [dict(r, path=None) if r["path"] == BLOG else r
                                     for r in self.rows(cp.SOURCES_INDEX)])
-        self.refused("source_duplicate")
+        self.seal()
+        self.assertEqual(self.codes()[0], {"source_duplicate", "item_duplicate"})
 
-    def test_source_shared_outside_documentation_and_writing_passes(self):
+    def test_source_shared_by_talks_is_refused(self):
         self.set_record(TALK1, source="https://video.example.org/1")
         self.set_record(TALK2, source="https://video.example.org/1")
         self.seal()
-        self.assertEqual(self.codes()[0], set())
+        self.assertEqual(self.codes()[0], {"source_duplicate", "item_duplicate"})
 
     def test_former_duplicate(self):
         for rows in ([RULES], [DOC]):

@@ -232,6 +232,8 @@ class Rendering(Base):
         texts = E.render(E.check(self.root))
         self.assertIn(START, texts)
         for rel, text in texts.items():
+            if rel == E.ITEMS:
+                continue
             self.assertTrue(text.startswith("Rendered by \x60python3 -I -B ci/check_anthropic.py --render\x60 from "), rel)
 
     def test_start_says_the_answer_order_the_rules_the_search_and_the_tables(self):
@@ -386,7 +388,7 @@ class Refusals(Base):
     def test_source_duplicate(self):
         self.add_copy("anthropic/writing/news/again.md", "# Again\n\nAnother invented body.\n")
         self.set_record("anthropic/writing/news/again.md", source="https://news.example.org/news/widget-launch")
-        self.refused("source_duplicate")
+        self.refused("source_duplicate", "item_duplicate")
 
     def test_former_duplicate(self):
         self.set_record(ACME, former=["docs/anthropic/09-intro.md"])

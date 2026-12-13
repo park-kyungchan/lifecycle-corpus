@@ -14,6 +14,8 @@ import datetime
 import hashlib
 import json
 import pathlib
+import os
+import tempfile
 import re
 import sys
 import urllib.parse
@@ -60,7 +62,7 @@ PALANTIR = Root(
     required=("README.md", "index/concepts.json", "index/pages.jsonl", "index/sources.jsonl",
               "index/decisions.jsonl", "index/routes.jsonl"),
     index_files=("manifest.jsonl", "concepts.json", "pages.jsonl", "sources.jsonl", "decisions.jsonl",
-                 "routes.jsonl", "aliases.jsonl", "conflicts.jsonl", "changes.jsonl", "cards.jsonl"),
+                 "routes.jsonl", "aliases.jsonl", "conflicts.jsonl", "changes.jsonl", "cards.jsonl", "items.jsonl"),
     deciding=("documentation",),
     rendered=("INDEX.md", "TRENDS.md", "SOURCES.md", "talks/INDEX.md", "START.md"),
     bounded=("INDEX.md", "TRENDS.md", "SOURCES.md", "START.md"),
@@ -74,7 +76,7 @@ def use(root):
     g = globals()
     g.update(
         ROOT_CONFIG=root, ROOT_NAME=root.name, P=p,
-        MANIFEST=p + "index/manifest.jsonl", PAGES=p + "index/pages.jsonl",
+        ITEMS=p + "index/items.jsonl", MANIFEST=p + "index/manifest.jsonl", PAGES=p + "index/pages.jsonl",
         SOURCES_INDEX=p + "index/sources.jsonl", CONCEPTS=p + "index/concepts.json",
         DECISIONS=p + "index/decisions.jsonl", ROUTES=p + "index/routes.jsonl",
         ALIASES=p + "index/aliases.jsonl", CONFLICTS=p + "index/conflicts.jsonl",
@@ -587,7 +589,7 @@ def check_places(s):
 
 
 def check_manifest(s, rendering):
-    present = {rel for rel in s.files if not rel.startswith(MAPS)} - {MANIFEST}
+    present = {rel for rel in s.files if not rel.startswith(MAPS)} - {MANIFEST, ITEMS}
     if rendering:
         present |= set(RENDERED)
     prev = None
@@ -596,7 +598,7 @@ def check_manifest(s, rendering):
             s.refuse("record_invalid", MANIFEST, n)
             continue
         path = obj["path"]
-        if path.startswith(MAPS):
+        if path.startswith(MAPS) or path == ITEMS:
             s.refuse("record_invalid", MANIFEST, n)
             continue
         if prev is not None and path <= prev:
@@ -627,7 +629,7 @@ def check_manifest(s, rendering):
         for f in obj["former"]:
             held[f] = held.get(f, 0) + 1
     for path, (n, obj) in sorted(s.records.items(), key=lambda kv: kv[1][0]):
-        if class_of(path) in ("documentation", "writing") and obj["source"] is not None:
+        if obj["class"] in ("documentation", "writing", "talk") and obj["source"] is not None:
             if obj["source"] in sources:
                 s.refuse("source_duplicate", MANIFEST, n)
             sources.setdefault(obj["source"], path)
@@ -1764,8 +1766,64 @@ class Render:
         return self.out
 
 
+def item_key(obj):
+    return obj["source"] or "path:" + (obj["former"] or [obj["path"]])[0]
+
+
+def render_items(s, validate=False):
+    rows, seen = [], set()
+    copies = {path: obj for path, (_, obj) in s.records.items()
+              if obj["class"] in ("documentation", "writing", "talk")}
+    for path, obj in copies.items():
+        n = s.records[path][0]
+        key = item_key(obj)
+        try:
+            key_bytes = key.encode("utf-8")
+            for value in (obj["path"], obj["source"], obj["title"], *obj["former"]):
+                if value is not None:
+                    value.encode("utf-8")
+        except UnicodeEncodeError:
+            if validate:
+                s.refuse("item_text_invalid", MANIFEST, n)
+            continue
+        if validate and key in seen:
+            s.refuse("item_duplicate", MANIFEST, n)
+        seen.add(key)
+        if validate and len(key_bytes) > 512:
+            s.refuse("item_too_long", MANIFEST, n)
+        date = obj["copied"]
+        time = 0
+        if date and date_ok(date):
+            day = datetime.date.fromisoformat(date)
+            time = (day - datetime.date(1970, 1, 1)).days * 86400
+            if validate and time < 0:
+                s.refuse("item_text_invalid", MANIFEST, n)
+        target, visited = obj.get("same_as"), {path}
+        duplicate = None
+        while target in copies and target not in visited:
+            visited.add(target)
+            primary = copies[target]
+            if not primary.get("same_as"):
+                duplicate = item_key(primary)
+                break
+            target = primary["same_as"]
+        row = dict(item=key, area=ROOT_NAME, **{k: obj[k] for k in
+                   ("class", "path", "source", "title", "sha256")}, aliases=[],
+                   publisher_state=None, duplicate_of=duplicate, time=time)
+        line = json.dumps(row, ensure_ascii=True, separators=(",", ":"))
+        if validate and len(line.encode("utf-8")) > 65536:
+            s.refuse("item_row_too_long", MANIFEST, n)
+        rows.append((key_bytes, line))
+    text = "".join(line + "\n" for _, line in sorted(rows))
+    if validate and len(text.encode("utf-8")) > 16 * 1024 * 1024:
+        s.refuse("items_file_too_large", ITEMS)
+    return text
+
+
 def render(s):
-    return (ROOT_CONFIG.renderer or Render)(s).run()
+    texts = (ROOT_CONFIG.renderer or Render)(s).run()
+    texts[ITEMS] = render_items(s)
+    return texts
 
 
 def names_in(text):
@@ -1787,15 +1845,15 @@ def exceeds(rel, text):
     return None
 
 
-def check_rendered(s, texts=None):
+def check_rendered(s, texts=None, compare=True):
     """render_differs, size_exceeded and orphan against the rendering of the tree."""
     texts = render(s) if texts is None else texts
     for rel, text in texts.items():
         f = s.root / rel
-        if not f.is_file() or f.read_bytes() != text.encode("utf-8"):
+        if compare and (not f.is_file() or f.read_bytes() != text.encode("utf-8")):
             s.refuse("render_differs", rel)
     for rel in s.files:
-        if rel.startswith(MAPS) and rel not in texts:
+        if compare and rel.startswith(MAPS) and rel not in texts:
             s.refuse("render_differs", rel)
     for rel in sorted(texts):
         over = exceeds(rel, texts[rel])
@@ -1816,6 +1874,29 @@ def check_rendered(s, texts=None):
             continue  # never cited (R47): its primary is the one a map names
         if cls in ("documentation", "writing", "talk") and rel not in reached:
             s.refuse("orphan", rel)
+
+
+def atomic_write(path, data):
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix=".render-")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(name, (path.stat().st_mode & 0o777) if path.exists() else 0o644)
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+def check_write_paths(s, paths):
+    for rel in paths:
+        path = s.root / rel
+        for part in (path, *path.parents):
+            if part == s.root.parent:
+                break
+            if part.is_symlink() or (part == path and part.exists() and not part.is_file()):
+                s.refuse("items_not_regular", rel)
+                break
 
 
 def write_sums(root, texts, removed=()):
@@ -1839,7 +1920,7 @@ def write_sums(root, texts, removed=()):
             continue
         i = next((i for i, line in enumerate(lines) if path_of(line) > rel), len(lines))
         lines.insert(i, new)
-    f.write_text("".join(lines), encoding="utf-8")
+    atomic_write(f, "".join(lines).encode("utf-8"))
 
 
 # ---- the command -----------------------------------------------------------------------------
@@ -1876,12 +1957,18 @@ def main(argv, root=ROOT):
         return 0
     if argv == ["--render"]:
         if s.errors:
+            render_items(s, validate=True)
             return report(s)
         texts = render(s)
+        check_rendered(s, texts, compare=False)
+        render_items(s, validate=True)
+        stale = [rel for rel in s.files if rel.startswith(MAPS) and rel not in texts]
+        check_write_paths(s, list(texts) + stale + ["SHA256SUMS"])
+        if s.errors:
+            return report(s)
         for rel, text in texts.items():
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
-            (root / rel).write_bytes(text.encode("utf-8"))
-        stale = [rel for rel in s.files if rel.startswith(MAPS) and rel not in texts]
+            atomic_write(root / rel, text.encode("utf-8"))
         for rel in stale:
             (root / rel).unlink()
         for d in sorted((p for p in (root / MAPS).rglob("*") if p.is_dir()), reverse=True):
@@ -1892,6 +1979,7 @@ def main(argv, root=ROOT):
         check_rendered(s, texts)
         return report(s)
     check_rendered(s)
+    render_items(s, validate=True)
     return report(s)
 
 
