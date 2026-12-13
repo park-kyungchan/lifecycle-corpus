@@ -23,7 +23,7 @@ class FindAnthropic(unittest.TestCase):
         shutil.copy2(ROOT / "tools" / "find.py", self.root / "tools" / "find.py")
 
     def run_find(self, *args):
-        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", *args], cwd=self.root, capture_output=True)
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--releases", str(self.root / "releases"), *args], cwd=self.root, capture_output=True)
         return r.returncode, r.stdout.decode("utf-8"), r.stderr.decode("utf-8")
 
     def hits(self, *args):

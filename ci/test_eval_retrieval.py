@@ -8,6 +8,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import hashlib
 import math
 import os
 import pathlib
@@ -74,6 +75,9 @@ class Base(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = pathlib.Path(tmp.name)
+        env = mock.patch.dict(os.environ, {"CORPUS_RELEASES": str(self.root / "releases")})
+        env.start()
+        self.addCleanup(env.stop)
         for tree in ("palantir", "anthropic"):
             shutil.copytree(FIXTURES / tree / "valid", self.root, dirs_exist_ok=True)
         self.write(DUP, "# Ledger overview\n\nThe same words as the overview.\nNothing else.\n")
@@ -121,9 +125,9 @@ class Base(unittest.TestCase):
         conn.executemany(
             "INSERT INTO chunks(path, root, start_line, end_line, heading, source_class, doc_date, sha256,"
             " preview, embedding) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            [(DOC, "palantir", 1, 9, "Ledger overview", "documentation", "copied 2026-01-15", "a" * 64,
+            [(DOC, "palantir", 1, 9, "Ledger overview", "documentation", "copied 2026-01-15", hashlib.sha256((self.root / DOC).read_bytes()).hexdigest(),
               "The stamp is written by the yard clerk.", vec({0: 1.0})),
-             (TALK, "youtube", 6, 8, "Agent Demo", "transcript", "DemoChan, 2026-02-05", "d" * 64,
+             (TALK, "youtube", 6, 8, "Agent Demo", "transcript", "DemoChan, 2026-02-05", hashlib.sha256((self.root / TALK).read_bytes()).hexdigest(),
               "[00:00] Agents can pause and resume.", vec({2: 0.8, 3: 0.6}))])
         conn.commit()
         conn.close()

@@ -3,6 +3,7 @@
 Uses a scratch copy of ci/fixtures/palantir/valid, synthetic SQLite vector DBs with normalized
 768-dim float16/float32 blobs, and an injected mock query embedder -- zero network calls.
 """
+import hashlib
 import importlib.util
 import io
 import math
@@ -59,6 +60,9 @@ class HybridSearchTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = pathlib.Path(tmp.name)
+        env = mock.patch.dict(os.environ, {"CORPUS_RELEASES": str(self.root / "releases")})
+        env.start()
+        self.addCleanup(env.stop)
         shutil.copytree(FIXTURE, self.root, dirs_exist_ok=True)
         # Add a synthetic docs/ synthesis and youtube/ transcript for cross-root tests
         (self.root / "docs" / "rust").mkdir(parents=True, exist_ok=True)
@@ -110,6 +114,7 @@ class HybridSearchTest(unittest.TestCase):
                 self.build_mod.pack_vector(_mix({2: 0.8, 3: 0.6}), dim=DIM, dtype=dtype),
             ),
         ]
+        rows = [r[:7] + (hashlib.sha256((self.root / r[0]).read_bytes()).hexdigest(),) + r[8:] for r in rows]
         conn.executemany(
             """
             INSERT INTO chunks(
@@ -294,6 +299,7 @@ class HybridSearchTest(unittest.TestCase):
             self.find_mod.get_vector_backend("nonexistent_backend", vector_db=self.db_path)
 
         # Custom Stage 3 drop-in (e.g. pgvector / usearch) plugs into find_hybrid without touching CLI/RRF/START.md
+        doc_sha = hashlib.sha256((self.root / DOC).read_bytes()).hexdigest()
         class MockStage3Backend(self.find_mod.VectorBackend):
             name = "mock-pgvector"
 
@@ -308,6 +314,7 @@ class HybridSearchTest(unittest.TestCase):
                         "id": 99, "path": DOC, "root": "palantir", "start_line": 1, "end_line": 9,
                         "heading": "Ledger overview › Fields", "source_class": "documentation",
                         "doc_date": "copied 2026-01-15",
+                        "sha256": doc_sha,
                         "preview": "Every crate carries a crate key, chosen once and never reused.",
                     },
                 )]
@@ -449,7 +456,7 @@ class HybridSearchTest(unittest.TestCase):
             """,
             (
                 RULES, "palantir", 1, 5, "Ledger rules", "documentation",
-                "copied 2026-01-15", "e" * 64, "Rules preview",
+                "copied 2026-01-15", hashlib.sha256((self.root / RULES).read_bytes()).hexdigest(), "Rules preview",
                 self.build_mod.pack_vector(_unit_basis(4), dim=DIM, dtype="float16"),
             ),
         )
