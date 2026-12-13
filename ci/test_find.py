@@ -53,7 +53,7 @@ class Base(unittest.TestCase):
         self.write(MANIFEST, "".join(json.dumps(r) + "\n" for r in rows))
 
     def run_find(self, *args):
-        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", *args], cwd=self.root,
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--releases", str(self.root / "releases"), *args], cwd=self.root,
                            capture_output=True)
         return r.returncode, r.stdout.decode("utf-8"), r.stderr.decode("utf-8")
 

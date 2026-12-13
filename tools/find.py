@@ -57,6 +57,7 @@ documentation alone, both names of an alias, and always the qualifiers line. Exi
 import array
 import datetime
 import heapq
+import hashlib
 import json
 import math
 import os
@@ -127,7 +128,7 @@ ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentia
 YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
          " [--root palantir|anthropic|docs|youtube|all] [--hybrid]"
-         " [--vector-db PATH] [--project ID]\n")
+         " [--vector-db PATH] [--project ID] [--releases DIR] [--expired-ok]\n")
 
 
 def use(name):
@@ -151,10 +152,17 @@ def parse(argv):
     """(terms, max, root, hybrid, vector_db, project): each term a list of its lower-case words."""
     terms, cap, root, hybrid = [], DEFAULT_MAX, None, False
     vector_db, project = DEFAULT_VECTOR_DB, DEFAULT_PROJECT
+    releases, expired_ok, explicit_db = None, False, False
     args = list(argv)
     while args:
         a = args.pop(0)
-        if a == "--hybrid":
+        if a == "--expired-ok":
+            expired_ok = True
+        elif a == "--releases" or a.startswith("--releases="):
+            releases = a[11:] if a.startswith("--releases=") else (args.pop(0) if args else "")
+            if not releases:
+                raise UsageError("--releases requires a directory")
+        elif a == "--hybrid":
             hybrid = True
         elif a == "--root" or a.startswith("--root="):
             v = a[7:] if a.startswith("--root=") else (args.pop(0) if args else "")
@@ -171,6 +179,7 @@ def parse(argv):
             if not v:
                 raise UsageError("--vector-db requires a path")
             vector_db = v
+            explicit_db = True
         elif a == "--project" or a.startswith("--project="):
             v = a[10:] if a.startswith("--project=") else (args.pop(0) if args else "")
             if not v:
@@ -192,7 +201,7 @@ def parse(argv):
         root = root or "palantir"
         if root not in ROOTS:
             raise UsageError(f"--root wants one of {', '.join(ROOTS)}, not {root!r}")
-    return terms, cap, root, hybrid, vector_db, project
+    return terms, cap, root, hybrid, vector_db, project, releases, expired_ok, explicit_db
 
 
 def shown(terms):
@@ -1014,7 +1023,8 @@ class SqliteNumpyBackend(VectorBackend):
 
     name = "sqlite"
 
-    def __init__(self, vector_db=DEFAULT_VECTOR_DB, warn_chunks=None, warn_ms=None):
+    def __init__(self, vector_db=DEFAULT_VECTOR_DB, warn_chunks=None, warn_ms=None, immutable=False):
+        self.immutable = immutable
         self.vector_db = pathlib.Path(vector_db)
         self._warn_chunks = warn_chunks
         self._warn_ms = warn_ms
@@ -1031,11 +1041,11 @@ class SqliteNumpyBackend(VectorBackend):
         t0 = time.perf_counter()
         chunks_scanned = 0
         seen_dtypes = set()
-        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro" + ("&immutable=1" if self.immutable else ""), uri=True)
         try:
             cur = conn.cursor()
             sql = ("SELECT id, path, root, start_line, end_line, heading, source_class, doc_date,"
-                   " preview, embedding FROM chunks")
+                   " preview, embedding, sha256 FROM chunks")
             if root_name != "all":
                 cur.execute(sql + " WHERE root = ?", (root_name,))
             else:
@@ -1142,7 +1152,7 @@ class SqliteNumpyBackend(VectorBackend):
         for sc, _, _, r in ranked:
             out.append((float(sc), {
                 "id": r[0], "path": r[1], "root": r[2], "start_line": r[3], "end_line": r[4],
-                "heading": r[5], "source_class": r[6], "doc_date": r[7], "preview": r[8],
+                "heading": r[5], "source_class": r[6], "doc_date": r[7], "preview": r[8], "sha256": r[10],
             }))
         return out
 
@@ -1239,7 +1249,7 @@ def _search_plain_root(corpus_root, root_name, regs, needles):
     return out, len(rels)
 
 
-def _semantic_to_hit(corpus_root, row, ctxs, regs):
+def _semantic_to_hit(corpus_root, row, ctxs, regs, data=None):
     """Materialize a semantic DB chunk into a full find.py hit dict with canonical metadata."""
     rel = row["path"]
     fpath = corpus_root / rel
@@ -1253,7 +1263,8 @@ def _semantic_to_hit(corpus_root, row, ctxs, regs):
             return None
         dates = ctxs[h_root]["dates"]
         confs = ctxs[h_root]["confs"]
-    data = fpath.read_bytes()
+    if data is None:
+        data = fpath.read_bytes()
     text = data.decode("utf-8", errors="replace")
     count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
     if count == 0:
@@ -1530,12 +1541,13 @@ def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
 
 
 def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECTOR_DB,
-                project=DEFAULT_PROJECT, embed_fn=None, backend=DEFAULT_VECTOR_BACKEND):
+                project=DEFAULT_PROJECT, embed_fn=None, backend=DEFAULT_VECTOR_BACKEND, state=None):
     """Hybrid lexical + Contextual semantic search fused via RRF(k=60).
 
     Preserves 100% of palantir/START.md conflict, announced, published, alias, source-class,
     and answer checklist invariants.
     """
+    state = state if state is not None else release_state()
     target_roots = list(HYBRID_ROOTS) if root_name == "all" else [root_name]
     ctxs = {}
     for rname in target_roots:
@@ -1547,6 +1559,8 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     lex_hits, searched_files = _collect_hybrid_lexical(
         corpus_root, target_roots, ctxs, terms, word_terms, sig_terms)
 
+    state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in lex_hits)
+    lex_hits = [h for h in lex_hits if h["rel"] not in state["withdrawn"]]
     lex_hits.sort(key=lambda h: (-h.get("matched_terms", 0), -h.get("spec_score", 0), *rank(h)))
     plain_regs = [pattern([t]) for t in word_terms]
     query_text = " ".join(" ".join(t) for t in terms)
@@ -1565,8 +1579,21 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         fused.append(item)
 
     sem_valid = 0
+    cache = {}
     for sem_rank, (score, row) in enumerate(sem_rows, 1):
         rel = row["path"]
+        if rel not in cache:
+            try:
+                cache[rel] = (corpus_root / rel).read_bytes()
+            except OSError:
+                cache[rel] = None
+        data = cache[rel]
+        if data is None or hashlib.sha256(data).hexdigest() != row.get("sha256"):
+            state["stale"] += 1
+            continue
+        if rel in state["withdrawn"]:
+            state["withdrawn_count"] += 1
+            continue
         sa, sb = row["start_line"] - 1, row["end_line"] - 1
         # Check if this semantic chunk overlaps an already-fused item on the same file
         matched = None
@@ -1584,7 +1611,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
                 matched["sem_score"] = score
             continue
         h_regs = ctxs[row["root"]]["regs"] if row["root"] in ctxs else plain_regs
-        h = _semantic_to_hit(corpus_root, row, ctxs, h_regs)
+        h = _semantic_to_hit(corpus_root, row, ctxs, h_regs, data)
         if h is None:
             continue
         sem_valid += 1
@@ -1596,7 +1623,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     words = shown(terms)
     if not fused:
-        return 1, f"no hits for {words}; searched {searched_files} files (hybrid)\n"
+        return 1, f"no hits for {words}; searched {searched_files} files (hybrid)\n" + release_line(state)
 
     fused.sort(key=lambda h: (
         -h["rrf"],
@@ -1617,6 +1644,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
             f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; read only the range a hit"
             f" names, cite path:a-b within its file's lines, and use the indented notes\n")
 
+    head += release_line(state)
     # Initialize per-root seen tracking + top registry block
     seen_by_root = {}
     reg_blocks = []
@@ -1694,8 +1722,9 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     return 0, "".join(out)
 
 
-def find(root, terms, cap):
+def find(root, terms, cap, state=None):
     """(exit code, output text)."""
+    state = state if state is not None else release_state()
     manifest, dates = records(root)
     alias_recs = alias_records(root)
     alts = expand(terms, aliases(alias_recs))
@@ -1705,9 +1734,11 @@ def find(root, terms, cap):
     hits = []
     for rel in files:
         hits.extend(search_file(root, rel, manifest.get(rel, {}), dates, regs, needles))
+    state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
+    hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
     words = shown(terms)
     if not hits:
-        return 1, f"no hits for {words}; searched {len(files)} files\n"
+        return 1, f"no hits for {words}; searched {len(files)} files\n" + release_line(state)
     hits.sort(key=rank)
     per, picked = {}, []
     for h in hits:
@@ -1718,6 +1749,7 @@ def find(root, terms, cap):
     head = (f"find: {len(hits)} hits for {words} in {nfiles} of {len(files)} files searched;"
             f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b within"
             f" its file's lines, and use the indented notes\n")
+    head += release_line(state)
     confs, al = conflict_records(root), Aliases(alias_recs)
     changes = Changes(root, manifest)
     reg, ids, names, facts = registry(terms, regs, confs, al)
@@ -1741,23 +1773,111 @@ def find(root, terms, cap):
     return 0, "".join(out)
 
 
-def main(argv, root=ROOT, embed_fn=None):
+_RELEASE_ID = re.compile(r"[0-9a-f]{16}\Z")
+
+def _valid_release_time(value):
     try:
-        terms, cap, name, hybrid, vector_db, project = parse(argv)
+        return isinstance(value, str) and bool(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value)) and bool(datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ"))
+    except ValueError:
+        return False
+
+def form(m):
+    try:
+        return (isinstance(m, dict) and set(m) == {'schema','release_id','corpus_commit','sums_sha256','index','recipe','counts','coverage','eval','parent','built_at','withdrawn'} and m['schema'] == 1
+                and isinstance(m['release_id'], str) and bool(_RELEASE_ID.fullmatch(m['release_id']))
+                and isinstance(m['corpus_commit'], str) and bool(re.fullmatch('[0-9a-f]{40}', m['corpus_commit']))
+                and isinstance(m['sums_sha256'], str) and bool(re.fullmatch('[0-9a-f]{64}', m['sums_sha256']))
+                and set(m['index']) == {'file','bytes','sha256'} and m['index']['file'] == 'index.sqlite'
+                and isinstance(m['index']['bytes'], int) and m['index']['bytes'] >= 0 and bool(re.fullmatch('[0-9a-f]{64}', m['index']['sha256']))
+                and set(m['recipe']) == {'model','dim','dtype','index_schema','builder_sha256'}
+                and set(m['counts']) == {'files','chunks','by_root','by_class'}
+                and set(m['coverage']) == {'stale','unindexed'}
+                and all(isinstance(m['coverage'][k], list) and all(isinstance(x, str) for x in m['coverage'][k]) and m['coverage'][k] == sorted(set(m['coverage'][k])) for k in ('stale','unindexed'))
+                and (m['eval'] is None or isinstance(m['eval'], dict))
+                and (m['parent'] is None or isinstance(m['parent'], str) and bool(_RELEASE_ID.fullmatch(m['parent'])))
+                and _valid_release_time(m['built_at']) and isinstance(m['withdrawn'], list)
+                and all(isinstance(x, dict) and set(x) == {'item','path','ruling','reason'} and isinstance(x['path'], str) for x in m['withdrawn'])
+                and m['withdrawn'] == sorted(m['withdrawn'], key=lambda x: x['path']))
+    except (TypeError, KeyError, ValueError):
+        return False
+
+def release_state():
+    return {"id": None, "built": "-", "withdrawn": set(), "withdrawn_count": 0, "stale": 0, "unreadable": False, "index": None}
+
+def load_release(directory):
+    state = release_state()
+    try:
+        pointer = json.loads((directory / "current.json").read_text())
+    except FileNotFoundError:
+        return state, None
+    except (OSError, ValueError, UnicodeError):
+        state["unreadable"] = True
+        return state, None
+    try:
+        ident = pointer["release_id"]
+        expiry = pointer["not_after"]
+        if (set(pointer) != {"release_id", "previous", "switched_at", "not_after"}
+            or not isinstance(ident, str) or not _RELEASE_ID.fullmatch(ident)
+            or (pointer["previous"] is not None and (not isinstance(pointer["previous"], str) or not _RELEASE_ID.fullmatch(pointer["previous"])))
+            or not _valid_release_time(pointer["switched_at"])
+            or (expiry is not None and not _valid_release_time(expiry))):
+            raise ValueError("invalid pointer")
+        manifest = json.loads((directory / ident / "manifest.json").read_text())
+        if not form(manifest) or manifest["release_id"] != ident:
+            raise ValueError("invalid manifest")
+        state.update(id=ident, built=manifest["built_at"], withdrawn={x["path"] for x in manifest["withdrawn"]})
+        return state, expiry
+    except (OSError, ValueError, UnicodeError, TypeError, KeyError):
+        state["unreadable"] = True
+        return state, None
+
+def release_line(state):
+    if not (state["id"] or state["unreadable"] or state["stale"] or state["withdrawn_count"]):
+        return ""
+    ident = state["id"] or ("none (current.json unreadable)" if state["unreadable"] else "none")
+    line = f"release: {ident} · built {state['built']} · {state['stale']} stale rows dropped · {state['withdrawn_count']} withdrawn hits dropped"
+    if state["index"] is not None:
+        line += f" · index {state['index']}"
+    return line + "\n"
+
+def main(argv, root=ROOT, embed_fn=None, releases=None):
+    try:
+        terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db = parse(argv)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
+    directory = pathlib.Path(cli_releases or releases or os.environ.get("CORPUS_RELEASES") or "/var/lib/agent-platform/corpus-releases")
+    state, expiry = load_release(directory)
+    warning = ""
+    if expiry and datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.strptime(expiry, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc):
+        warning = f"find: release {state['id']} expired {expiry}; sync the release or pass --expired-ok\n"
+        if not expired_ok:
+            sys.stderr.write(warning)
+            return 4
+    if state["id"] and hybrid:
+        if explicit_db:
+            state["index"] = str(vector_db)
+        else:
+            vector_db = directory / state["id"] / "index.sqlite"
+    immutable_index = bool(hybrid and pathlib.Path(vector_db).resolve().is_relative_to(directory.resolve()))
+    global LIMIT
+    original_limit = LIMIT
+    LIMIT -= len(warning.encode("utf-8"))
     if hybrid:
         try:
             code, text = find_hybrid(root, terms, cap, root_name=name, vector_db=vector_db,
-                                     project=project, embed_fn=embed_fn)
+                                     project=project, embed_fn=embed_fn, state=state,
+                                     backend=(SqliteNumpyBackend(vector_db, immutable=True)
+                                              if immutable_index else DEFAULT_VECTOR_BACKEND))
         except (FileNotFoundError, RuntimeError, ValueError, sqlite3.Error) as e:
+            LIMIT = original_limit
             sys.stderr.write(f"find: {e}\n")
             return 2
     else:
         use(name)
-        code, text = find(root, terms, cap)
-    sys.stdout.buffer.write(text.encode("utf-8"))
+        code, text = find(root, terms, cap, state=state)
+    LIMIT = original_limit
+    sys.stdout.buffer.write((warning + text).encode("utf-8"))
     sys.stdout.flush()
     return code
 

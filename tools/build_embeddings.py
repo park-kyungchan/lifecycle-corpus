@@ -836,6 +836,7 @@ def parse_args(argv):
         description="Build incremental Contextual Retrieval SQLite vector DB for reference-docs."
     )
     p.add_argument("--db", type=pathlib.Path, default=DEFAULT_DB, help="SQLite vector DB path")
+    p.add_argument("--from", dest="from_db", type=pathlib.Path, help="Copy an existing compatible index first")
     p.add_argument(
         "--roots",
         default=",".join(VALID_ROOTS),
@@ -879,6 +880,38 @@ def parse_args(argv):
 def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
     t0 = time.monotonic()
+    target = args.db.resolve()
+    if target.name == "index.sqlite" and (target.parent / "manifest.json").exists():
+        sys.stderr.write("build_embeddings: served_release_is_read_only\n")
+        return 2
+    copied = False
+    if args.from_db is not None:
+        if target.exists():
+            sys.stderr.write("build_embeddings: from_db_exists\n")
+            return 2
+        try:
+            source = sqlite3.connect(args.from_db.resolve().as_uri() + "?mode=ro", uri=True)
+            try:
+                meta = dict(source.execute("SELECT key, value FROM meta"))
+                if (meta.get("model"), meta.get("dim"), meta.get("dtype", "float32")) != (args.model, str(args.dim), args.dtype):
+                    sys.stderr.write("build_embeddings: from_recipe_differs\n")
+                    return 2
+                if not args.dry_run:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    dest = sqlite3.connect(str(target))
+                    try:
+                        source.backup(dest)
+                        dest.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('updated_at', ?)",
+                                     (datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),))
+                        dest.commit()
+                    finally:
+                        dest.close()
+                    copied = True
+            finally:
+                source.close()
+        except (OSError, sqlite3.Error) as exc:
+            sys.stderr.write(f"build_embeddings: {exc}\n")
+            return 2
 
     if args.repack_float16:
         try:
@@ -955,6 +988,10 @@ def main(argv=None):
             continue
         pending_files.append((root_name, rel, rec, dates))
 
+    if copied or deleted_count:
+        conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('updated_at', ?)",
+                     (datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),))
+        conn.commit()
     if not pending_files:
         total_chunks_db = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         total_files_db = conn.execute("SELECT COUNT(*) FROM files").fetchone()[0]
