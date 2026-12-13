@@ -18,8 +18,9 @@ def digest(data):
 
 
 def parse(value):
-    m = FORM.fullmatch(value)
-    if not m:
+    m = FORM.match(value)
+    if not m or (m.end() != len(value) and
+                 (m.group('pin') is None or not re.fullmatch(r'[0-9a-f]+', value[m.end():]))):
         raise ValueError('invalid citation')
     path, a, b, pin = m.group('path', 'a', 'b', 'pin')
     parts = path.split('/')
@@ -87,7 +88,7 @@ class Corpus:
 
     def history(self, path):
         if path not in self.history_cache:
-            raw = self.git('log', '--format=%H', 'HEAD', '--', path) if self.git_repo else None
+            raw = self.git('log', '--full-history', '--format=%H', 'HEAD', '--', path) if self.git_repo else None
             self.history_cache[path] = raw.decode('ascii').splitlines() if raw else []
         return self.history_cache[path]
 
@@ -109,6 +110,8 @@ class Corpus:
             return ('unpinned', None) if b <= len(lines(now)) else ('unresolved', 'lines outside the file')
         old = self.read(path)
         if old is None or digest(old) != pin:
+            old = now if now is not None and digest(now) == pin else None
+        if old is None:
             area, rest = present.split('/', 1)
             old = self.read(f'{area}/raw/superseded/{rest[:-3]}@{pin}.md')
             if old is not None and digest(old) != pin:

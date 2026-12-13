@@ -88,6 +88,43 @@ class CiteTest(unittest.TestCase):
         result = self.run_cite('check', str(self.root / 'input.txt'))
         self.assertTrue(result.stdout.endswith('citations: 1 files, 3 citations, 1 exact, 0 moved, 0 changed, 1 unresolved, 1 unpinned\n'))
 
+    def test_former_exact_without_git(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'area/index').mkdir(parents=True)
+            data = b'keep\nsame text\n'
+            (root / 'area/new.md').write_bytes(data)
+            (root / 'area/index/manifest.jsonl').write_text(json.dumps(
+                {'path': 'area/new.md', 'former': ['area/old.md']}) + '\n')
+            pin = hashlib.sha256(data).hexdigest()[:12]
+            citation = f'area/old.md:2-2@{pin}'
+            r = subprocess.run([sys.executable, '-I', '-B', str(TOOL), '--corpus', tmp,
+                                'resolve', citation], capture_output=True, text=True)
+            self.assertEqual((r.returncode, r.stdout),
+                             (0, f'{citation} exact area/new.md:2-2@{pin}\n'))
+
+    def test_long_pin_arguments(self):
+        citation = f'area/doc.md:2@{self.old}abcd'
+        resolved = self.run_cite('resolve', citation)
+        self.assertEqual((resolved.returncode, resolved.stdout), (0, citation + ' exact\n'))
+        pinned = self.run_cite('pin', citation)
+        self.assertEqual((pinned.returncode, pinned.stdout), (0, f'area/doc.md:2-2@{self.old}\n'))
+
+    def test_side_branch_revision_in_history(self):
+        self.git('checkout', '-qb', 'side')
+        self.put('area/doc.md', 'before\n target  words\nafter\nside\n')
+        side_pin = hashlib.sha256((self.root / 'area/doc.md').read_bytes()).hexdigest()[:12]
+        self.commit('2026-01-02T12:00:00Z')
+        self.put('area/doc.md', 'before\n target  words\nafter\n')
+        self.commit('2026-01-03T12:00:00Z')
+        self.git('checkout', '-q', '-')
+        self.put('area/other.md', 'main\n')
+        self.commit('2026-01-04T12:00:00Z')
+        self.git('merge', '--no-ff', '-qm', 'merge', 'side')
+        result = self.run_cite('resolve', f'area/doc.md:3@{side_pin}')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(' moved area/doc.md:3-3@', result.stdout)
+
     def test_no_git_and_gone(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
