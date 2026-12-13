@@ -1,7 +1,7 @@
 """Score the retrieval call of tools/find.py on a gold set of questions (specs/corpus.md R20).
 
   python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|hybrid] [--max N]
-                                        [--vector-db PATH] [--out F]
+                                        [--vector-db PATH] [--releases DIR] [--sealed] [--out F]
 
 The gold set (default ci/gold/retrieval.jsonl) holds one object a line:
 {id, question, deciding: [{path, lines: [a, b]}], class, from}. `class` is documentation, blog or
@@ -34,6 +34,7 @@ in `misses`. Exit 0; 2 on a bad gold row, a range a call returns that does not r
 working copy, or a call of find.py that ends in an error (never counted a miss); 3 on no_credential.
 Python 3, standard library only.
 """
+import hashlib
 import contextlib
 import importlib.util
 import io
@@ -58,9 +59,10 @@ ADC = pathlib.Path(".config/gcloud/application_default_credentials.json")
 ADC_ROOT = pathlib.Path("/root") / ADC
 WORD = re.compile(r"[a-z0-9]+")
 HIT_LINE = re.compile(r"(\S.*?):([0-9]+)-([0-9]+) · ([0-9]+) lines · ")
+STRATA = ("general", "first_proof", "identifier", "stale", "conflict", "slide")
 KEYS = {"id", "question", "deciding", "class", "from"}
 USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|hybrid] [--max N]"
-         " [--vector-db PATH] [--out F]\n")
+         " [--vector-db PATH] [--releases DIR] [--sealed] [--out F]\n")
 STOP = frozenset((
     "a an the and or but nor so yet of to in on at by for from with without into onto over under about after before between during through while"
     " as is are was were be been being am do does did done doing have has had having it its this that"
@@ -128,7 +130,11 @@ def lines_text(data, a, b):
     return "\n".join(data.decode("utf-8", errors="replace").split("\n")[a - 1:b])
 
 
-def read_gold(root, gold):
+class GoldRow(dict):
+    pass
+
+
+def read_gold(root, gold, sealed=False):
     """The validated rows of the gold file; Failure on the first bad one."""
     try:
         text = pathlib.Path(gold).read_text(encoding="utf-8")
@@ -143,16 +149,20 @@ def read_gold(root, gold):
         except ValueError:
             raise Failure(f"bad gold row at line {number}: not JSON")
         ident = row.get("id") if isinstance(row, dict) else None
-        name = ident if isinstance(ident, str) and ident else f"line {number}"
+        name = f"line {number}" if sealed else (ident if isinstance(ident, str) and ident else f"line {number}")
 
         def bad(reason):
-            return Failure(f"bad gold row {name}: {reason}")
+            return Failure(f"bad gold row {name}" if sealed else f"bad gold row {name}: {reason}")
 
-        if not isinstance(row, dict) or set(row) != KEYS:
+        if not isinstance(row, dict) or not (KEYS <= set(row) <= KEYS | {"stratum"}):
             raise bad(f"keys must be exactly {', '.join(sorted(KEYS))}")
-        if name in seen:
+        if not isinstance(ident, str) or not ident:
+            raise bad("id must be a non-empty string")
+        if ident in seen:
             raise bad("id used twice")
-        seen.add(name)
+        seen.add(ident)
+        if row.get("stratum", "general") not in STRATA:
+            raise bad("invalid stratum")
         if not isinstance(row["question"], str) or not isinstance(row["from"], str) or not row["from"].strip():
             raise bad("question and from must be strings, from not empty")
         if row["class"] not in CLASSES:
@@ -173,10 +183,12 @@ def read_gold(root, gold):
             if why:
                 raise bad(f"{d['path']}:{a}-{b}: {why}")
             run = shared_run(row["question"], lines_text(data, a, b))
-            if run:
+            if run and row.get("stratum") != "identifier":
                 raise bad(f"the question shares the four words \"{run}\" with {d['path']}:{a}-{b}")
             if d["path"].startswith("youtube/") and row["class"] != "transcript":
                 raise bad("a row under youtube/ is class transcript")
+        row = GoldRow(row)
+        row.line = number
         rows.append(row)
     return rows
 
@@ -209,24 +221,28 @@ def searchable(find, mode, root, rows):
         for d in r["deciding"])}
 
 
-def call(find, argv, root, embed_fn, row):
+def call(find, argv, root, embed_fn, row, releases, sealed):
     """(exit code, standard output) of find.main; Failure naming the question when it ends in an error."""
     buf = io.BytesIO()
     out, err = io.TextIOWrapper(buf, encoding="utf-8"), io.StringIO()
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = find.main(argv, root=root, embed_fn=embed_fn)
+            code = find.main(argv, root=root, embed_fn=embed_fn, releases=releases)
         out.flush()
     except Exception as e:
+        if sealed:
+            raise Failure(f"find.py failed on line {row.line}")
         raise Failure(f"find.py failed on {row['id']} ({row['question']!r}): {e.__class__.__name__}: "
                       f"{str(e)[:200]}")
     if code not in (0, 1):
+        if sealed:
+            raise Failure(f"find.py exit {code} on line {row.line}")
         why = next((s.strip() for s in err.getvalue().splitlines() if s.strip()), "no message")
         raise Failure(f"find.py exit {code} on {row['id']} ({row['question']!r}): {why[:200]}")
     return code, buf.getvalue().decode("utf-8", errors="replace")
 
 
-def ranges(text, root, row):
+def ranges(text, root, row, sealed):
     """[(path, a, b)] in the order a find.py output names them; Failure on one that does not resolve."""
     out = []
     for line in text.split("\n"):
@@ -236,6 +252,8 @@ def ranges(text, root, row):
         path, a, b = m.group(1), int(m.group(2)), int(m.group(3))
         _, why = resolve(root, path, a, b)
         if why:
+            if sealed:
+                raise Failure(f"returned range does not resolve for line {row.line}")
             raise Failure(f"the range {path}:{a}-{b} returned for {row['id']} ({row['question']!r}) does not"
                           f" resolve: {why}")
         out.append((path, a, b))
@@ -264,13 +282,13 @@ def fractions(ranks):
             for k in KS}
 
 
-def search(find, mode, row, cap, vector_db, root, embed_fn):
+def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed):
     """The ranges one question gets back, cut at cap."""
     args = arguments(row["question"])
     if mode == "hybrid":
         argv = args + ["--hybrid", "--max", str(cap)] + (["--vector-db", vector_db] if vector_db else [])
-        return ranges(call(find, argv, root, embed_fn, row)[1], root, row)[:cap]
-    lists = [ranges(call(find, args + ["--root", name, "--max", str(cap)], root, embed_fn, row)[1], root, row)
+        return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
+    lists = [ranges(call(find, args + ["--root", name, "--max", str(cap)], root, embed_fn, row, releases, sealed)[1], root, row, sealed)
              for name in find.ROOTS]
     return interleave(lists)[:cap]
 
@@ -281,7 +299,9 @@ def credential_present():
     return any(f.is_file() for f in files) and shutil.which("gcloud") is not None
 
 
-def evaluate(find, rows, mode, cap, vector_db, root, embed_fn):
+def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=False):
+    state, _ = find.load_release(releases)
+    authority = {"rows": 0, "transcript_first": 0}
     ok = searchable(find, mode, root, rows)
     unsearched = [r["id"] for r in rows if r["id"] not in ok]
     ranks, seconds = {}, []
@@ -289,17 +309,29 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn):
         if row["id"] not in ok:
             continue
         t0 = time.perf_counter()
-        returned = search(find, mode, row, cap, vector_db, root, embed_fn)
+        returned = search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed)
         seconds.append(time.perf_counter() - t0)
         ranks[row["id"]] = first_hit(returned, row)
+        if row["class"] in SCORED:
+            authority["rows"] += 1
+            if returned and returned[0][0].startswith(("youtube/", "palantir/talks/")):
+                authority["transcript_first"] += 1
     by_class = {}
     for c in CLASSES:
         rs = [ranks[r["id"]] for r in rows if r["class"] == c and r["id"] in ranks]
         by_class[c] = {"n": len(rs), "hit_at": fractions(rs)}
     scored = [r for r in rows if r["class"] in SCORED and r["id"] in ranks]
+    by_stratum = {}
+    for stratum in STRATA:
+        members = [r for r in rows if r.get("stratum", "general") == stratum]
+        if members:
+            rs = [ranks[r["id"]] for r in members if r["id"] in ranks and
+                  (r["class"] in SCORED or (stratum == "slide" and r["class"] == "transcript"))]
+            by_stratum[stratum] = {"n": len(rs), "hit_at": fractions(rs)}
     return {
+        "by_stratum": by_stratum, "authority": authority, "release": state["id"],
         "mode": mode,
-        "vector_db": (vector_db or find.DEFAULT_VECTOR_DB) if mode == "hybrid" else None,
+        "vector_db": (vector_db or (str(releases / state["id"] / "index.sqlite") if state["id"] else find.DEFAULT_VECTOR_DB)) if mode == "hybrid" else None,
         "n": len(rows),
         "searched": len(ranks),
         "hit_at": fractions([ranks[r["id"]] for r in scored]),
@@ -311,12 +343,15 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn):
 
 
 def parse(argv):
-    opts = {"gold": None, "mode": "lexical", "max": DEFAULT_MAX, "vector_db": None, "out": None}
+    opts = {"gold": None, "mode": "lexical", "max": DEFAULT_MAX, "vector_db": None, "out": None, "releases": None, "sealed": False}
     args = list(argv)
     while args:
         a = args.pop(0)
+        if a == "--sealed":
+            opts["sealed"] = True
+            continue
         name, eq, value = a.partition("=")
-        if name not in ("--gold", "--mode", "--max", "--vector-db", "--out"):
+        if name not in ("--gold", "--mode", "--max", "--vector-db", "--out", "--releases"):
             raise Failure(f"unknown argument {a}\n{USAGE}")
         if not eq:
             if not args:
@@ -340,8 +375,14 @@ def run(argv, root, embed_fn):
     if opts["mode"] == "hybrid" and embed_fn is None and not credential_present():
         raise Failure("no_credential: --mode hybrid needs an application-default credentials file and gcloud"
                       " on PATH; it never falls back to the offline call", 3)
-    rows = read_gold(root, opts["gold"] or root / GOLD)
-    result = evaluate(load_find(), rows, opts["mode"], opts["max"], opts["vector_db"], root, embed_fn)
+    gold = pathlib.Path(opts["gold"] or root / GOLD)
+    rows = read_gold(root, gold, opts["sealed"])
+    releases = pathlib.Path(opts["releases"] or os.environ.get("CORPUS_RELEASES") or "/var/lib/agent-platform/corpus-releases")
+    result = evaluate(load_find(), rows, opts["mode"], opts["max"], opts["vector_db"], root, embed_fn, releases, opts["sealed"])
+    result["gold_sha256"] = hashlib.sha256(gold.read_bytes()).hexdigest()
+    if opts["sealed"]:
+        result["misses"] = len(result["misses"])
+        result["unsearched"] = len(result["unsearched"])
     text = json.dumps(result, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
     if opts["out"]:
         pathlib.Path(opts["out"]).write_text(text, encoding="utf-8")
