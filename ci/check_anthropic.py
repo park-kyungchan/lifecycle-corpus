@@ -10,6 +10,10 @@ The engine is the one of ci/check_palantir.py (designs/anthropic.md): this progr
 instance of that module, binds it to the root ANTHROPIC below and runs it, so every code and rule the
 two roots share is one code. While anthropic/index/manifest.jsonl does not exist, nothing is checked:
 the program prints `anthropic: no root` and exits 0.
+
+The identity members of a copy's record (item, aliases, publisher_state, duplicate_of; specs/anthropic.md
+R21) are held by that engine: record_invalid, item_duplicate, publisher_state_unknown and
+duplicate_of_invalid; a copy whose publisher_state is removed leaves START.md and the maps.
 """
 import importlib.util
 import pathlib

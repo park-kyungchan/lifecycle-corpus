@@ -20,7 +20,8 @@ that file exists: a word or phrase equal to an alias's old or new name also find
 Searched: palantir/docs/** (an API endpoint page under docs/<product>/api/ only above its last line
 "Content as served (<kind>), as JSON: <raw path>", R57, or above an inline "## Content as served"
 JSON body), palantir/writing/** and the "## Transcript" section of each palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every README.md and INDEX.md of talks/,
-and each copy whose manifest record holds same_as (cite the copy it names).
+each copy whose manifest record holds same_as (cite the copy it names), and each copy whose record
+holds publisher_state "removed" (its publisher removed it; it stays in the manifest, R61).
 
 One block a hit, ranked: words found in the title first, then in the heading path, then the density
 of the words in the section, then documentation before writing before talks, then path and line.
@@ -287,6 +288,11 @@ def records(root):
     return rec, dates
 
 
+def left_out(rec):
+    """A copy the search leaves out: same_as (cite the copy it names) or removed by its publisher (R61)."""
+    return bool(rec.get("same_as")) or rec.get("publisher_state") == "removed"
+
+
 def candidates(root, manifest):
     """The searched files, as paths from the corpus root, in byte order."""
     out = []
@@ -299,7 +305,7 @@ def candidates(root, manifest):
             parts = rel[len(P):].split("/")
             if top == "talks" and (len(parts) == 2 or parts[-1] in ("README.md", "INDEX.md")):
                 continue
-            if manifest.get(rel, {}).get("same_as"):
+            if left_out(manifest.get(rel, {})):
                 continue
             if p.is_file():
                 out.append(rel)
@@ -596,7 +602,7 @@ class Changes:
         rels = sorted({p.relative_to(self.root).as_posix() for p in found if p.is_file()},
                       key=lambda s: s.encode("utf-8"))
         for rel in rels:
-            if self.manifest.get(rel, {}).get("same_as"):
+            if left_out(self.manifest.get(rel, {})):
                 continue
             text = (self.root / rel).read_bytes().decode("utf-8", errors="replace")
             lines = text.split("\n")
@@ -1259,7 +1265,7 @@ def _semantic_to_hit(corpus_root, row, ctxs, regs, data=None):
     rec, dates, confs = {}, {}, []
     if h_root in ctxs:
         rec = ctxs[h_root]["manifest"].get(rel, {})
-        if rec.get("same_as"):
+        if left_out(rec):
             return None
         dates = ctxs[h_root]["dates"]
         confs = ctxs[h_root]["confs"]
