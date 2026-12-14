@@ -1,4 +1,5 @@
 """The rendered copy items and their refusal boundaries."""
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -119,6 +120,58 @@ class Items(unittest.TestCase):
                                        capture_output=True, text=True)
                     self.assertNotIn('Traceback', p.stderr)
                     self.assertIn('item_text_invalid', p.stdout)
+
+    def test_raw_chain_renders_no_duplicate_of(self):
+        # R58: duplicate_of is the item at the end of the same_as chain; a record of class raw
+        # renders no item, so a chain ending there gives null, directly or through a copy.
+        r = record('r', 'https://r', **{'class': 'raw'})
+        b = record('b', 'https://b', same_as='r')
+        c = record('c', 'https://c', same_as='b')
+        a = record('a', 'https://a')
+        d = record('d', 'https://d', same_as='a')
+        rows = {row['item']: row for row in self.rows(r, b, c, a, d)}
+        self.assertNotIn('https://r', rows)
+        self.assertIsNone(rows['https://b']['duplicate_of'])
+        self.assertIsNone(rows['https://c']['duplicate_of'])
+        self.assertEqual(rows['https://d']['duplicate_of'], 'https://a')
+        self.assertFalse(self.state.errors)
+
+    def test_items_file_too_large_is_refused_and_not_written(self):
+        # R58: an items.jsonl over 16 MiB is refused items_file_too_large before writing,
+        # though no one of its lines is over the 64 KiB line bound.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            shutil.copytree(ROOT / 'ci/fixtures/palantir/valid', root, dirs_exist_ok=True)
+            (root / 'ci').mkdir()
+            for f in ('check_palantir.py', 'check_anthropic.py'):
+                shutil.copy2(ROOT / 'ci' / f, root / 'ci' / f)
+            m = root / 'palantir/index/manifest.jsonl'
+            rows = [json.loads(line) for line in m.read_text().splitlines()]
+            title = 't' * 60000
+            for i in range(300):
+                rel = f'palantir/docs/widgetry/ledger/bulk-{i:03d}.md'
+                body = f'# Bulk {i}\n\nBulk page {i} of the invented ledger.\n'.encode()
+                (root / rel).write_bytes(body)
+                rows.append(dict(path=rel, sha256=hashlib.sha256(body).hexdigest(),
+                                 **{'class': 'documentation'},
+                                 source=f'https://docs.example.org/widgetry/ledger/bulk-{i:03d}/',
+                                 copied='2026-01-15', title=title, former=[]))
+            rows.sort(key=lambda row: row['path'].encode('utf-8'))
+            m.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+            items = root / 'palantir/index/items.jsonl'
+            before = items.read_bytes()
+            p = subprocess.run([sys.executable, '-I', '-B', 'ci/check_palantir.py', '--render'],
+                               cwd=root, capture_output=True, text=True)
+            self.assertNotIn('Traceback', p.stderr)
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn('items_file_too_large@palantir/index/items.jsonl', p.stdout.splitlines())
+            self.assertNotIn('item_row_too_long', p.stdout)
+            self.assertEqual(items.read_bytes(), before)
+            s = engine.check(root, rendering=True)
+            text = engine.render_items(s, validate=True)
+            self.assertGreater(len(text.encode('utf-8')), 16 * 1024 * 1024)
+            self.assertTrue(all(len(line.encode('utf-8')) <= 65536 for line in text.splitlines()))
+            self.assertIn('items_file_too_large', {e.split('@')[0] for e in s.errors})
 
 
 if __name__ == '__main__':
