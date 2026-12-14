@@ -10,7 +10,9 @@ fetch     the page as served (no workaround needed).
 convert   tools/refresh/anthropic_html.py, the collection's converter: the kind (a research post whose
           team is Engineering is an engineering post), the slug, the front matter, the Markdown.
 diff      the body after the front matter; a copy is fetched again to compare when the sitemap's
-          lastmod is later than its copy date, or the sitemap gives no lastmod (claude.com).
+          lastmod is later than its copy date, or the sitemap gives no lastmod (claude.com). A page
+          whose fetch ends at a copied URL is an alias of that copy (common.convert); one that ends at
+          another known URL is excluded.
 apply     a new page: anthropic/writing/<directory of its kind>/<slug>.md, its manifest record and its
           sources.jsonl record; a changed page: through tools/refresh.py --root anthropic.
 """

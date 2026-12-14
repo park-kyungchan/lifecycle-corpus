@@ -13,7 +13,9 @@ the program prints `anthropic: no root` and exits 0.
 
 The identity members of a copy's record (item, aliases, publisher_state, duplicate_of; specs/anthropic.md
 R21) are held by that engine: record_invalid, item_duplicate, publisher_state_unknown and
-duplicate_of_invalid; a copy whose publisher_state is removed leaves START.md and the maps.
+duplicate_of_invalid; a copy whose publisher_state is removed leaves START.md and the maps. A change row
+of anthropic/index/changes.jsonl may hold kind (publisher or rendition), refused change_kind_unknown
+otherwise, by the same engine (specs/anthropic.md R6, specs/palantir.md R62).
 """
 import importlib.util
 import pathlib

@@ -11,7 +11,9 @@ fetch     a post's page is behind Cloudflare's bot check: it is read from the Wa
           archived without the archive's toolbar; curl --compressed). A post that has no snapshot yet and
           is in the feed is read from the feed (route rss).
 convert   tools/pages.py blog (--via the snapshot URL, or --rss).
-diff      the body after the front matter. Posts are not fetched again to compare unless --recheck.
+diff      the body after the front matter. Posts are not fetched again to compare unless --recheck. A
+          post not copied whose Medium post id (the trailing 12 hexadecimal digits of its URL) is that of
+          a copied post is the same post retitled: state alias, not fetched (alias_of).
 apply     a new post: palantir/writing/blog/<slug as a file name>.md, its manifest record and its
           sources.jsonl record (kind blog); a changed post through tools/refresh.py.
 """
@@ -108,6 +110,31 @@ def known(ctx):
 
 def in_scope(url):
     return bool(POST.fullmatch(url))
+
+
+MEDIUM_ID = re.compile(r"https://blog\.palantir\.com/[^/?#]+-([0-9a-f]{12})/?")
+
+
+def medium_id(url):
+    """The Medium post id of a post URL (its trailing 12 hexadecimal digits), else None."""
+    m = MEDIUM_ID.fullmatch(url.split("?")[0]) if isinstance(url, str) else None
+    return m.group(1) if m else None
+
+
+def alias_of(ctx, url, copied):
+    """The path of the copy of a post whose Medium post id is url's (a retitled post: Medium keeps the id
+    and changes the slug), from copied ({url: path} of the copies of the root); None when none is."""
+    pid = medium_id(url)
+    if pid is None:
+        return None
+    cached = getattr(ctx, "_medium_ids", None)
+    if cached is None or cached[0] is not copied:
+        ids = {}
+        for u, path in sorted(copied.items()):
+            if medium_id(u):
+                ids.setdefault(medium_id(u), path)
+        cached = ctx._medium_ids = (copied, ids)
+    return cached[1].get(pid)
 
 
 def wants_recheck(ctx, item, rec):
