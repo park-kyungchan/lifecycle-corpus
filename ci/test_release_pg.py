@@ -66,6 +66,50 @@ def dot(a, b):
     return sum(x * y for x, y in zip(a, b))
 
 
+def arg_db():
+    argv = sys.argv[1:]
+    return argv[argv.index('-d') + 1] if '-d' in argv else ''
+
+
+# 0. The live tests' administration (_PgScratch): the probe of roles and databases,
+#    CREATE DATABASE, DROP DATABASE and DROP ROLE. A role is cluster-wide: it cannot
+#    be dropped while a database that still exists holds its grants.
+if sql.startswith("SELECT 'role', rolname FROM pg_roles"):
+    save()
+    for name in state.get('roles', []):
+        sys.stdout.write(f"role\t{name}\n")
+    for name in state.get('databases', []):
+        sys.stdout.write(f"database\t{name}\n")
+    sys.exit(0)
+
+admin = re.findall(r'^(?:CREATE DATABASE|DROP DATABASE IF EXISTS|DROP ROLE IF EXISTS) [^;\n]*;$', sql, re.M)
+if admin:
+    roles = state.setdefault('roles', [])
+    databases = state.setdefault('databases', [])
+    grants = state.setdefault('grants', [])
+    log = state.setdefault('admin', [])
+    for stmt in admin:
+        m = re.fullmatch(r'(CREATE DATABASE|DROP DATABASE IF EXISTS) "([^"]+)";', stmt)
+        if m and m.group(1) == 'CREATE DATABASE':
+            if m.group(2) in databases:
+                save()
+                sys.stderr.write(f'ERROR:  database "{m.group(2)}" already exists\n')
+                sys.exit(3)
+            databases.append(m.group(2))
+        elif m:
+            state['databases'] = databases = [d for d in databases if d != m.group(2)]
+            state['grants'] = grants = [d for d in grants if d != m.group(2)]
+        else:
+            role = stmt[len('DROP ROLE IF EXISTS '):-1]
+            if role in roles and any(d in databases for d in grants):
+                save()
+                sys.stderr.write(f'ERROR:  role "{role}" cannot be dropped because some objects depend on it\n')
+                sys.exit(3)
+            state['roles'] = roles = [r for r in roles if r != role]
+        log.append(stmt)
+    save()
+    sys.exit(0)
+
 # 1. Probe query (import / identity --pg / reconcile / switch / rollback)
 if "to_regclass('corpus_chunks')" in sql and "to_regclass('corpus_releases')" in sql:
     m = re.search(r"WHERE release_id = %L',\s*'((?:[^']|'')*)'", sql)
@@ -124,6 +168,10 @@ if "COPY corpus_files" in sql and "COPY corpus_chunks" in sql:
     commit = unquote(m_rel.group(2))
     manifest = json.loads(unquote(m_rel.group(3)))
     state['releases'][rid] = {'corpus_commit': commit, 'manifest': manifest}
+    if 'CREATE ROLE corpus_reader' in sql and 'corpus_reader' not in state.setdefault('roles', []):
+        state['roles'].append('corpus_reader')
+    if 'TO corpus_reader' in sql and arg_db() not in state.setdefault('grants', []):
+        state['grants'].append(arg_db())
     lines = sql.splitlines()
     mode = None
     for line in lines:
@@ -360,6 +408,63 @@ def fixture(directory, *, dtype='float16', dim=8, withdrawn_paths=('docs/c.md',)
             release_mod.build(ns)
         rid = buf.getvalue().strip()
         return out_dir / rid
+
+
+READER_ROLE = 'corpus_reader'
+
+
+class _PgScratch:
+    """The scratch databases of a live test and the role its imports create.
+
+    _scratch_setup reads which roles named corpus_reader and which databases exist,
+    creates two databases under names no database holds, and registers their drops;
+    when the role did not exist it first registers the role's drop. Cleanups run last
+    in, first out, pass, failure or error, so the databases, which hold the role's
+    grants and policies, are dropped before the role, which is cluster-wide and would
+    outlive them. A role or database that existed before the test is never dropped.
+    A subclass sets psql_prefix (and psql_env) before calling _scratch_setup.
+    """
+
+    psql_prefix = None
+    psql_env = None
+
+    def _psql_admin(self, sql, db='postgres'):
+        p = subprocess.run(
+            [*self.psql_prefix, '-U', 'postgres', '-d', db, '-v', 'ON_ERROR_STOP=1', '-AtqX', '-F', '\t'],
+            input=sql, capture_output=True, text=True, env=self.psql_env,
+        )
+        if p.returncode != 0:
+            self.fail(f'psql -d {db} exited {p.returncode}: {p.stderr.strip()}')
+        return p.stdout
+
+    def _scratch_setup(self):
+        roles, databases = set(), set()
+        probe = self._psql_admin(
+            f"SELECT 'role', rolname FROM pg_roles WHERE rolname = '{READER_ROLE}';\n"
+            "SELECT 'database', datname FROM pg_database;\n"
+        )
+        for line in probe.splitlines():
+            kind, _, name = line.partition('\t')
+            (roles if kind == 'role' else databases).add(name)
+        if READER_ROLE not in roles:
+            self.addCleanup(self._drop_role, READER_ROLE)
+        base, n = f'corpus_test_{os.getpid()}', 0
+        while base in databases or f'{base}_restore' in databases:
+            n += 1
+            base = f'corpus_test_{os.getpid()}_{n}'
+        self.db1, self.db2 = base, f'{base}_restore'
+        for db in (self.db1, self.db2):
+            self._psql_admin(f'CREATE DATABASE "{db}";\n')
+            self.addCleanup(self._drop_db, db)
+
+    def _drop_db(self, db):
+        self._psql_admin(
+            f"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '{db}';\n"
+            f'DROP DATABASE IF EXISTS "{db}";\n'
+        )
+
+    def _drop_role(self, role):
+        self._psql_admin(f'DROP ROLE IF EXISTS {role};\n')
 
 
 class OfflinePgImportTest(unittest.TestCase):
@@ -702,41 +807,111 @@ class OfflinePgImportTest(unittest.TestCase):
         self.assertNotIn('shell=True', source)
         self.assertLessEqual(len(source.splitlines()), 600)
 
+    def fresh_state(self, **extra):
+        state = {
+            'emb_type': '', 'rls_enabled': False, 'releases': {}, 'files': [], 'chunks': [],
+            'withdrawn': [], 'current': None, 'calls': [],
+            'roles': [], 'databases': ['postgres'], 'grants': [], 'admin': [],
+        }
+        state.update(extra)
+        self.write_state(state)
+
+    def run_scratch_case(self, outcome, release):
+        """Run a test with the live tests' setUp and cleanups against the fake psql:
+        its body imports release into its first database, then passes, fails or errs."""
+        outer = self
+        seen = {}
+        env = {k: v for k, v in os.environ.items() if k not in ('CORPUS_PG_TEST', 'CORPUS_PSQL', 'FAKE_PG_STATE')}
+        env['FAKE_PG_STATE'] = str(self.state_path)
+
+        class Case(_PgScratch, unittest.TestCase):
+            def setUp(self):
+                self.psql_prefix = [str(outer.fake_psql)]
+                self.psql_env = env
+                self._scratch_setup()
+
+            def test_body(self):
+                seen['dbs'] = (self.db1, self.db2)
+                p = outer.run_tool('--db', self.db1, 'import', release)
+                seen['import'] = (p.returncode, p.stderr)
+                seen['during'] = outer.read_state()
+                if outcome == 'failure':
+                    self.fail('simulated failure')
+                if outcome == 'error':
+                    raise RuntimeError('simulated error')
+
+        result = unittest.TestResult()
+        Case('test_body').run(result)
+        self.assertEqual(result.testsRun, 1)
+        self.assertEqual(len(result.failures), 1 if outcome == 'failure' else 0, result.failures)
+        self.assertEqual(len(result.errors), 1 if outcome == 'error' else 0, result.errors)
+        self.assertEqual(seen['import'][0], 0, seen['import'][1])
+        return seen
+
+    def test_role_cleanup_drops_the_databases_then_the_role_the_test_created(self):
+        release = fixture(self.tmp_path / 'r1')
+        for outcome in ('pass', 'failure', 'error'):
+            with self.subTest(outcome=outcome):
+                self.fresh_state()
+                seen = self.run_scratch_case(outcome, release)
+                db1, db2 = seen['dbs']
+                self.assertEqual(db1, f'corpus_test_{os.getpid()}')
+                self.assertEqual(db2, f'corpus_test_{os.getpid()}_restore')
+                self.assertIn(READER_ROLE, seen['during']['roles'])
+                self.assertIn(db1, seen['during']['grants'])
+                end = self.read_state()
+                self.assertEqual(end['admin'], [
+                    f'CREATE DATABASE "{db1}";',
+                    f'CREATE DATABASE "{db2}";',
+                    f'DROP DATABASE IF EXISTS "{db2}";',
+                    f'DROP DATABASE IF EXISTS "{db1}";',
+                    f'DROP ROLE IF EXISTS {READER_ROLE};',
+                ])
+                self.assertEqual(end['roles'], [])
+                self.assertEqual(end['databases'], ['postgres'])
+                self.assertEqual(end['grants'], [])
+
+    def test_role_cleanup_keeps_a_role_and_databases_that_existed_before(self):
+        release = fixture(self.tmp_path / 'r1')
+        base = f'corpus_test_{os.getpid()}'
+        before = ['postgres', 'corpus', base, f'{base}_restore']
+        for outcome in ('pass', 'failure', 'error'):
+            with self.subTest(outcome=outcome):
+                self.fresh_state(roles=[READER_ROLE], databases=list(before), grants=['corpus'])
+                seen = self.run_scratch_case(outcome, release)
+                db1, db2 = seen['dbs']
+                self.assertEqual((db1, db2), (f'{base}_1', f'{base}_1_restore'))
+                end = self.read_state()
+                self.assertEqual(end['admin'], [
+                    f'CREATE DATABASE "{db1}";',
+                    f'CREATE DATABASE "{db2}";',
+                    f'DROP DATABASE IF EXISTS "{db2}";',
+                    f'DROP DATABASE IF EXISTS "{db1}";',
+                ])
+                self.assertFalse([s for s in end['admin'] if s.startswith('DROP ROLE')])
+                self.assertEqual(end['roles'], [READER_ROLE])
+                self.assertEqual(end['databases'], before)
+                self.assertEqual(end['grants'], ['corpus'])
+
+    def test_role_cleanup_fake_refuses_the_role_while_a_database_holds_its_grants(self):
+        self.fresh_state(roles=[READER_ROLE], databases=['postgres', 'scratch'], grants=['scratch'])
+        env = {k: v for k, v in os.environ.items() if k not in ('CORPUS_PG_TEST', 'CORPUS_PSQL')}
+        env['FAKE_PG_STATE'] = str(self.state_path)
+        drop_role = subprocess.run([str(self.fake_psql), '-d', 'postgres'], input=f'DROP ROLE IF EXISTS {READER_ROLE};\n',
+                                   capture_output=True, text=True, env=env)
+        self.assertNotEqual(drop_role.returncode, 0)
+        self.assertIn('cannot be dropped', drop_role.stderr)
+        self.assertEqual(self.read_state()['roles'], [READER_ROLE])
+
 
 @unittest.skipUnless(os.environ.get('CORPUS_PG_TEST'), 'CORPUS_PG_TEST is not set')
-class LivePgTest(unittest.TestCase):
+class LivePgTest(_PgScratch, unittest.TestCase):
     def setUp(self):
         self.container = os.environ['CORPUS_PG_TEST']
-        self.db1 = f'corpus_test_{os.getpid()}'
-        self.db2 = f'corpus_test_{os.getpid()}_restore'
+        self.psql_prefix = ['docker', 'exec', '-i', self.container, 'psql']
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self._drop_db(self.db1)
-        self._drop_db(self.db2)
-        self._psql_admin(f'CREATE DATABASE "{self.db1}";')
-        self._psql_admin(f'CREATE DATABASE "{self.db2}";')
-        self.addCleanup(self._drop_db, self.db2)
-        self.addCleanup(self._drop_db, self.db1)
-
-    def _psql_admin(self, sql, db='postgres'):
-        p = subprocess.run(
-            ['docker', 'exec', '-i', self.container, 'psql', '-U', 'postgres', '-d', db,
-             '-v', 'ON_ERROR_STOP=1', '-AtqX', '-F', '\t'],
-            input=sql, capture_output=True, text=True,
-        )
-        self.assertEqual(p.returncode, 0, p.stderr)
-        return p.stdout
-
-    def _drop_db(self, db_name):
-        subprocess.run(
-            ['docker', 'exec', '-i', self.container, 'psql', '-U', 'postgres', '-d', 'postgres',
-             '-v', 'ON_ERROR_STOP=1', '-AtqX'],
-            input=(
-                f"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '{db_name}';\n"
-                f'DROP DATABASE IF EXISTS "{db_name}";\n'
-            ),
-            capture_output=True, text=True,
-        )
+        self._scratch_setup()
 
     def _run_tool(self, *args, db=None):
         env = {k: v for k, v in os.environ.items() if k != 'CORPUS_PSQL'}
