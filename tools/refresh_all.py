@@ -16,8 +16,10 @@ earlier steps left in the cache. Without --step:
   (neither)   discover, diff, fetch, convert, diff again: the delta with changed and unchanged copies;
               the repository untouched.
   --apply     the same, then apply: new copies added and changed ones replaced through
-              tools/refresh.py, then the renders (ci/check_palantir.py --render, ci/check_anthropic.py
-              --render) and ./check.
+              tools/refresh.py (with the kind of each change), what the run observed of the copies
+              written on their records (a URL that is another URL of a copy as one of its aliases, a
+              copy's publisher_state; specs/refresh.md R20 to R23), then the renders
+              (ci/check_palantir.py --render, ci/check_anthropic.py --render) and ./check.
 
 The cache directory (outside the repository) holds everything fetched and made, under
 <cache>/<source>/ and <cache>/http/; a file already there is not fetched again, so a run can be resumed
