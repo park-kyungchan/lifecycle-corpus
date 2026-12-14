@@ -372,6 +372,11 @@ MANIFEST_FIELDS = {"path": is_text, "sha256": is_str_or_null, "class": is_str,
                    "source": is_str_or_null, "copied": is_str_or_null,
                    "title": is_str_or_null, "former": is_former}
 MANIFEST_OPTIONAL = {"markdown_sha256": is_str, "same_as": is_text, "former_sha": is_shas}
+COPY_CLASSES = ("documentation", "writing", "talk")
+# R59: the members a record of a copy may hold beside those above; check_manifest holds their form
+IDENTITY = ("item", "aliases", "publisher_state", "duplicate_of")
+PUBLISHER_STATES = ("listed", "removed", "unlisted")
+REMOVED_SHOWN = "removed by its publisher"
 PAGE_FIELDS = {"url": is_text, "section": is_str, "title": is_str, "path": is_str_or_null}
 SOURCE_FIELDS = {"url": is_text, "kind": is_str, "title": is_str,
                  "date_published": is_str_or_null, "path": is_str_or_null}
@@ -400,7 +405,7 @@ def manifest_shaped(obj):
     if not isinstance(obj, dict):
         return False
     base = {k: obj[k] for k in MANIFEST_FIELDS if k in obj}
-    rest = {k: v for k, v in obj.items() if k not in MANIFEST_FIELDS}
+    rest = {k: v for k, v in obj.items() if k not in MANIFEST_FIELDS and k not in IDENTITY}
     if not shaped(base, MANIFEST_FIELDS):
         return False
     if not rest:
@@ -412,6 +417,26 @@ def manifest_shaped(obj):
     if ("same_as" in rest or "former_sha" in rest) and obj["class"] not in ("documentation", "writing"):
         return False
     return all(MANIFEST_OPTIONAL[k](v) for k, v in rest.items())
+
+
+def identity_shaped(obj):
+    """R59: the form of the members of IDENTITY a record holds (publisher_state a string here; its value
+    is R60's): item and each alias a non-empty string, aliases a list without a repeat or the copy's own
+    item, duplicate_of a non-empty string."""
+    if "item" in obj and not is_text(obj["item"]):
+        return False
+    if "aliases" in obj:
+        v = obj["aliases"]
+        if not is_former(v) or len(set(v)) != len(v) or item_key(obj) in v:
+            return False
+    if "publisher_state" in obj and not is_str(obj["publisher_state"]):
+        return False
+    return "duplicate_of" not in obj or is_text(obj["duplicate_of"])
+
+
+def removed(obj):
+    """R61: a record of a copy whose publisher removed it."""
+    return obj.get("class") in COPY_CLASSES and obj.get("publisher_state") == "removed"
 
 
 def decision_shaped(obj):
@@ -604,10 +629,25 @@ def check_manifest(s, rendering):
         if prev is not None and path <= prev:
             s.refuse("unsorted", MANIFEST, n)
         prev = path
-        s.records.setdefault(path, (n, obj))
         cls = class_of(path)
-        if obj["class"] not in CLASSES or (cls is not None and obj["class"] != cls):
+        differs = obj["class"] not in CLASSES or (cls is not None and obj["class"] != cls)
+        if differs:
             s.refuse("class_differs", MANIFEST, n)
+        if any(k in obj for k in IDENTITY):
+            # R59, R60: a record refused class_differs is refused for nothing else; a member refused is
+            # not held, so that nothing after reads it
+            held = {k: v for k, v in obj.items() if k not in IDENTITY}
+            if differs:
+                pass
+            elif obj["class"] not in COPY_CLASSES or not identity_shaped(obj):
+                s.refuse("record_invalid", MANIFEST, n)
+            else:
+                held.update((k, obj[k]) for k in IDENTITY if k in obj)
+                if "publisher_state" in held and held["publisher_state"] not in PUBLISHER_STATES:
+                    s.refuse("publisher_state_unknown", MANIFEST, n)
+                    del held["publisher_state"]
+            obj = held
+        s.records.setdefault(path, (n, obj))
         if obj["copied"] is not None and not date_ok(obj["copied"]):
             s.refuse("date_invalid", MANIFEST, n)
         if path in RENDERED:
@@ -624,6 +664,14 @@ def check_manifest(s, rendering):
                 s.refuse("checksum_differs", path)
     for rel in sorted(present - set(s.records)):
         s.refuse("manifest_record_missing", rel)
+    for path, (n, obj) in sorted(s.records.items(), key=lambda kv: kv[1][0]):
+        if "duplicate_of" not in obj:
+            continue
+        target = s.records.get(obj["duplicate_of"])
+        if ("same_as" in obj or target is None or obj["duplicate_of"] == path
+                or target[1]["class"] not in COPY_CLASSES or class_of(obj["duplicate_of"]) != target[1]["class"]
+                or "same_as" in target[1] or "duplicate_of" in target[1]):
+            s.refuse("duplicate_of_invalid", MANIFEST, n)
     sources, held = {}, {}
     for path, (n, obj) in s.records.items():
         for f in obj["former"]:
@@ -1767,29 +1815,31 @@ class Render:
 
 
 def item_key(obj):
-    return obj["source"] or "path:" + (obj["former"] or [obj["path"]])[0]
+    """R58, R59: the item a record states, else its source, else path: and its first path."""
+    return obj.get("item") or obj["source"] or "path:" + (obj["former"] or [obj["path"]])[0]
 
 
 def render_items(s, validate=False):
     rows, seen = [], set()
     copies = {path: obj for path, (_, obj) in s.records.items()
-              if obj["class"] in ("documentation", "writing", "talk")}
+              if obj["class"] in COPY_CLASSES}
     for path, obj in copies.items():
         n = s.records[path][0]
         key = item_key(obj)
+        aliases = list(obj.get("aliases") or [])
         try:
             key_bytes = key.encode("utf-8")
-            for value in (obj["path"], obj["source"], obj["title"], *obj["former"]):
+            for value in (obj["path"], obj["source"], obj["title"], *obj["former"], *aliases):
                 if value is not None:
                     value.encode("utf-8")
         except UnicodeEncodeError:
             if validate:
                 s.refuse("item_text_invalid", MANIFEST, n)
             continue
-        if validate and key in seen:
+        if validate and any(k in seen for k in [key] + aliases):
             s.refuse("item_duplicate", MANIFEST, n)
-        seen.add(key)
-        if validate and len(key_bytes) > 512:
+        seen.update([key] + aliases)
+        if validate and any(len(k.encode("utf-8")) > 512 for k in [key] + aliases):
             s.refuse("item_too_long", MANIFEST, n)
         date = obj["copied"]
         time = 0
@@ -1800,6 +1850,11 @@ def render_items(s, validate=False):
                 s.refuse("item_text_invalid", MANIFEST, n)
         target, visited = obj.get("same_as"), {path}
         duplicate = None
+        if "duplicate_of" in obj:
+            # R59: the item of the primary copy the publisher's page names
+            target = None
+            if obj["duplicate_of"] in copies and obj["duplicate_of"] != path:
+                duplicate = item_key(copies[obj["duplicate_of"]])
         while target in copies and target not in visited:
             visited.add(target)
             primary = copies[target]
@@ -1808,8 +1863,8 @@ def render_items(s, validate=False):
                 break
             target = primary["same_as"]
         row = dict(item=key, area=ROOT_NAME, **{k: obj[k] for k in
-                   ("class", "path", "source", "title", "sha256")}, aliases=[],
-                   publisher_state=None, duplicate_of=duplicate, time=time)
+                   ("class", "path", "source", "title", "sha256")}, aliases=aliases,
+                   publisher_state=obj.get("publisher_state"), duplicate_of=duplicate, time=time)
         line = json.dumps(row, ensure_ascii=True, separators=(",", ":"))
         if validate and len(line.encode("utf-8")) > 65536:
             s.refuse("item_row_too_long", MANIFEST, n)
@@ -1820,8 +1875,30 @@ def render_items(s, validate=False):
     return text
 
 
+def navigable(s):
+    """R61: the state the navigation is rendered from: s without the copies their publisher removed, nor
+    the routes, aliases, changes and conflict values on them; a page or publication whose copy is one
+    of them, and a route said that one of them confirms, names no path. s itself when there is none."""
+    gone = {path for path, (_, obj) in s.records.items() if removed(obj)}
+    if not gone:
+        return s
+    v = State(s.root)
+    v.__dict__.update(s.__dict__)
+    v.files = [rel for rel in s.files if rel not in gone]
+    v.records = {path: rec for path, rec in s.records.items() if path not in gone}
+    v.fm = {rel: fm for rel, fm in s.fm.items() if rel not in gone}
+    v.routes = [(n, dict(r, confirms="a copy " + REMOVED_SHOWN) if r.get("confirms") in gone else r)
+                for n, r in s.routes if r["path"] not in gone]
+    v.aliases = [a for a in s.aliases if a["path"] not in gone]
+    v.changes = [c for c in s.changes if c["path"] not in gone]
+    v.conflicts = [dict(c, values=[x for x in c["values"] if x["path"] not in gone]) for c in s.conflicts]
+    v.pages = [dict(p, path=REMOVED_SHOWN) if p["path"] in gone else p for p in s.pages]
+    v.sources = [dict(r, path=REMOVED_SHOWN) if r["path"] in gone else r for r in s.sources]
+    return v
+
+
 def render(s):
-    texts = (ROOT_CONFIG.renderer or Render)(s).run()
+    texts = (ROOT_CONFIG.renderer or Render)(navigable(s)).run()
     texts[ITEMS] = render_items(s)
     return texts
 
@@ -1872,6 +1949,8 @@ def check_rendered(s, texts=None, compare=True):
             continue  # refused talk_front_matter_missing: no event to list it under
         if (s.records.get(rel) or ({}, {}))[1].get("same_as"):
             continue  # never cited (R47): its primary is the one a map names
+        if removed((s.records.get(rel) or ({}, {}))[1]):
+            continue  # left out of the navigation (R61)
         if cls in ("documentation", "writing", "talk") and rel not in reached:
             s.refuse("orphan", rel)
 

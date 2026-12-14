@@ -20,7 +20,9 @@ that file exists: a word or phrase equal to an alias's old or new name also find
 Searched: palantir/docs/** (an API endpoint page under docs/<product>/api/ only above its last line
 "Content as served (<kind>), as JSON: <raw path>", R57, or above an inline "## Content as served"
 JSON body), palantir/writing/** and the "## Transcript" section of each palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every README.md and INDEX.md of talks/,
-and each copy whose manifest record holds same_as (cite the copy it names).
+each copy whose manifest record holds same_as (cite the copy it names), and each copy whose record
+holds publisher_state "removed" (its publisher removed it; it stays in the manifest, R61), with the
+conflict values and alias records on it.
 
 One block a hit, ranked: words found in the title first, then in the heading path, then the density
 of the words in the section, then documentation before writing before talks, then path and line.
@@ -228,21 +230,35 @@ def lines_ok(v):
     return (isinstance(v, list) and len(v) == 2 and all(type(x) is int for x in v) and 1 <= v[0] <= v[1])
 
 
-def alias_records(root):
-    """The records of aliases.jsonl with two names, a path and lines."""
+def removed_paths(manifest):
+    """The copies whose publisher removed them (R61): the search names none of their passages."""
+    return {rel for rel, rec in (manifest or {}).items() if rec.get("publisher_state") == "removed"}
+
+
+def alias_records(root, manifest=None):
+    """The records of aliases.jsonl with two names, a path and lines; with the manifest, those on a copy
+    its publisher removed left out (R61)."""
+    gone = removed_paths(manifest)
     return [r for r in read_jsonl(root / ALIASES)
             if all(isinstance(r.get(k), str) and r[k].split() for k in ("old", "new", "path"))
-            and lines_ok(r.get("lines"))]
+            and lines_ok(r.get("lines")) and r["path"] not in gone]
 
 
-def conflict_records(root):
-    """The records of conflicts.jsonl with an id, a fact, a current value and values with passages."""
+def conflict_records(root, manifest=None):
+    """The records of conflicts.jsonl with an id, a fact, a current value and values with passages; with
+    the manifest, the values on a copy its publisher removed left out, and a record left with no value
+    (R61)."""
+    gone = removed_paths(manifest)
     out = []
     for r in read_jsonl(root / CONFLICTS):
         vals = r.get("values")
         if (all(isinstance(r.get(k), str) for k in ("id", "fact", "current")) and isinstance(vals, list)
                 and vals and all(isinstance(v, dict) and isinstance(v.get("path"), str)
                                  and lines_ok(v.get("lines")) for v in vals)):
+            if gone and any(v["path"] in gone for v in vals):
+                r = dict(r, values=[v for v in vals if v["path"] not in gone])
+                if not r["values"]:
+                    continue
             out.append(r)
     return sorted(out, key=lambda r: r["id"].encode("utf-8"))
 
@@ -287,6 +303,11 @@ def records(root):
     return rec, dates
 
 
+def left_out(rec):
+    """A copy the search leaves out: same_as (cite the copy it names) or removed by its publisher (R61)."""
+    return bool(rec.get("same_as")) or rec.get("publisher_state") == "removed"
+
+
 def candidates(root, manifest):
     """The searched files, as paths from the corpus root, in byte order."""
     out = []
@@ -299,7 +320,7 @@ def candidates(root, manifest):
             parts = rel[len(P):].split("/")
             if top == "talks" and (len(parts) == 2 or parts[-1] in ("README.md", "INDEX.md")):
                 continue
-            if manifest.get(rel, {}).get("same_as"):
+            if left_out(manifest.get(rel, {})):
                 continue
             if p.is_file():
                 out.append(rel)
@@ -596,7 +617,7 @@ class Changes:
         rels = sorted({p.relative_to(self.root).as_posix() for p in found if p.is_file()},
                       key=lambda s: s.encode("utf-8"))
         for rel in rels:
-            if self.manifest.get(rel, {}).get("same_as"):
+            if left_out(self.manifest.get(rel, {})):
                 continue
             text = (self.root / rel).read_bytes().decode("utf-8", errors="replace")
             lines = text.split("\n")
@@ -1259,7 +1280,7 @@ def _semantic_to_hit(corpus_root, row, ctxs, regs, data=None):
     rec, dates, confs = {}, {}, []
     if h_root in ctxs:
         rec = ctxs[h_root]["manifest"].get(rel, {})
-        if rec.get("same_as"):
+        if left_out(rec):
             return None
         dates = ctxs[h_root]["dates"]
         confs = ctxs[h_root]["confs"]
@@ -1326,11 +1347,11 @@ def _semantic_to_hit(corpus_root, row, ctxs, regs, data=None):
 def _load_root_context(corpus_root, root_name, terms):
     use(root_name)
     manifest, dates = records(corpus_root)
-    alias_recs = alias_records(corpus_root)
+    alias_recs = alias_records(corpus_root, manifest)
     alts = expand(terms, aliases(alias_recs))
     regs = [pattern(a) for a in alts]
     needles = [sorted({max(words, key=len) for words in a}) for a in alts]
-    confs = conflict_records(corpus_root)
+    confs = conflict_records(corpus_root, manifest)
     al = Aliases(alias_recs)
     changes = Changes(corpus_root, manifest)
     return {
@@ -1726,7 +1747,7 @@ def find(root, terms, cap, state=None):
     """(exit code, output text)."""
     state = state if state is not None else release_state()
     manifest, dates = records(root)
-    alias_recs = alias_records(root)
+    alias_recs = alias_records(root, manifest)
     alts = expand(terms, aliases(alias_recs))
     regs = [pattern(a) for a in alts]
     needles = [sorted({max(words, key=len) for words in a}) for a in alts]
@@ -1750,7 +1771,7 @@ def find(root, terms, cap, state=None):
             f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b within"
             f" its file's lines, and use the indented notes\n")
     head += release_line(state)
-    confs, al = conflict_records(root), Aliases(alias_recs)
+    confs, al = conflict_records(root, manifest), Aliases(alias_recs)
     changes = Changes(root, manifest)
     reg, ids, names, facts = registry(terms, regs, confs, al)
     seen = {"conflicts": ids, "pages": set(), "names": names, "facts": facts}
