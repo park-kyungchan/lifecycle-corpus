@@ -216,10 +216,35 @@ class Palantir(TP.Base, Finding):
                 for rel, text in self.rendered_texts(cp.P, top).items():
                     self.assertNotIn(path, text, rel)
                 code, out = self.find(*words)
-                self.assertFalse([line for line in out.splitlines() if line.startswith(path + ":")], out)
+                self.assertNotIn(path, out)  # no hit, and no conflict or alias note names its passage
                 self.assertTrue(self.path(path).is_file())
                 self.assertIn(path, [r["path"] for r in self.manifest()])
                 self.assertEqual(self.items(cp.ITEMS)[path]["publisher_state"], "removed")
+
+
+    def test_no_note_of_find_names_a_removed_copy(self):
+        """R61: a conflict value and an alias record on a removed copy leave the notes and the registry
+        block of tools/find.py; a conflict left with no value leaves them whole."""
+        for words in (["yard key"], ["crate key"], ["ledger"], ["key"]):
+            with self.subTest(words):
+                self.fresh()
+                code, out = self.find(*words)
+                self.assertIn(DOC + ":4-4", out)  # the conflict names the overview's passage
+                self.set_record(DOC, publisher_state="removed")
+                self.seal()
+                self.assertEqual(self.codes()[0], set())
+                code, out = self.find(*words)
+                self.assertNotIn(DOC, out)
+        with self.subTest("every passage of a conflict and an alias removed"):
+            self.fresh()
+            self.set_record(DOC, publisher_state="removed")
+            self.set_record(ANNOUNCE, publisher_state="removed")
+            self.seal()
+            self.assertEqual(self.codes()[0], set())
+            code, out = self.find("yard key")
+            self.assertNotIn(DOC, out)
+            self.assertNotIn(ANNOUNCE, out)
+            self.assertNotIn("conflict language-data.crate-key-name", out)
 
 
 class Anthropic(TA.Base, Finding):
