@@ -3,6 +3,7 @@
 Runs on the scratch corpus, releases directory and store of ci/test_ont_release.py: its fake `ont` in every
 `./check`, and the real `ont` when CORPUS_ONT_SCHEMA names the schema file.
 """
+from collections import Counter
 import importlib.util
 import json
 import os
@@ -54,6 +55,13 @@ class RulingsGateCases:
     def current(self, x):
         return (x.releases_path / 'current.json').read_bytes()
 
+    def assert_applied_since(self, x, applied, actions):
+        # The actions applied since `applied` (a list of x.applied()), as a multiset: the fake ont lists its log
+        # oldest first, the real ont newest first, so the rows added are compared independently of the log's order.
+        now = x.applied()
+        self.assertEqual(len(now), len(applied) + len(actions), now)
+        self.assertEqual(Counter(now) - Counter(applied), Counter(actions))
+
     def assert_refused(self, x, ident, items):
         before, applied, served = self.current(x), x.applied(), x.served()
         p = x.run('publish', ident)
@@ -91,7 +99,7 @@ class RulingsGateCases:
         published = x.run('publish', new)
         self.assertEqual(published.returncode, 0, published.stderr)
         self.assertEqual((x.pointer(), x.served()), (new, new))
-        self.assertEqual(x.applied(), applied + ['propose_release', 'publish_release'])
+        self.assert_applied_since(x, applied, ['propose_release', 'publish_release'])
         self.assertEqual(x.status()['rulings_unserved'], [])
 
     def test_rulings_gate_passes_a_release_carrying_every_open_ruling(self):
@@ -108,7 +116,7 @@ class RulingsGateCases:
         published = x.run('publish', full)
         self.assertEqual(published.returncode, 0, published.stderr)
         self.assertEqual((x.pointer(), x.served()), (full, full))
-        self.assertEqual(x.applied(), applied + ['propose_release', 'publish_release'])
+        self.assert_applied_since(x, applied, ['propose_release', 'publish_release'])
         # Once the ruling is closed, the store holds no open ruling and the plain build publishes as before.
         self.assertEqual(x.run('restore', a, '--reason', 'undo').returncode, 0)
         published = x.run('publish', plain)
