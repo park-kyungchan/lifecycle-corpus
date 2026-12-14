@@ -308,7 +308,13 @@ def ont_call(args, payload, store=None):
     if p.returncode != 0:
         detail = (p.stderr or p.stdout).strip() or f'exit {p.returncode}'
         refuse('store_error', detail)
-    if not isinstance(resp, dict) or resp.get('status') != 'ok':
+    if not isinstance(resp, dict):
+        refuse('store_error', 'unexpected store response')
+    if args and args[0] == 'fn':
+        if 'answer' not in resp or 'function' not in resp:
+            refuse('store_error', 'unexpected store response')
+        return resp
+    if resp.get('status') != 'ok':
         refuse('store_error', 'unexpected store response')
     return resp
 

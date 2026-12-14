@@ -333,7 +333,13 @@ def main():
                 'ruling': rkey,
                 'reason': r.get('reason', ''),
             })
-        return out_ok({'result': {'answer': rows}})
+        print(json.dumps({
+            'answer': rows,
+            'domain': 'corpus',
+            'elapsed_ms': 0,
+            'function': 'withdrawn_items',
+        }, sort_keys=True, ensure_ascii=False))
+        return 0
 
     if pos == ['log']:
         outcome = body.get('outcome')
@@ -704,11 +710,12 @@ class Scratch:
             )
             local_schema = self.base / 'corpus.schema.json'
             local_schema.write_text(json.dumps(rewritten, indent=2), encoding='utf-8')
-            roles_candidate = Path(self.schema).resolve().parents[1] / 'deploy/roles.json'
-            if roles_candidate.is_file():
-                dst = self.store_path / 'roles.json'
-                shutil.copyfile(roles_candidate, dst)
-                os.chmod(dst, 0o600)
+            roles_candidate = Path(self.schema).resolve().parent / 'corpus/roles.json'
+            if not roles_candidate.is_file():
+                raise FileNotFoundError(f'missing corpus roles file: {roles_candidate}')
+            dst = self.store_path / 'roles.json'
+            shutil.copyfile(roles_candidate, dst)
+            os.chmod(dst, 0o600)
             clean_env = {k: v for k, v in os.environ.items() if k not in ('ONT_ROLE', 'ONT_AGENT')}
             subprocess.run(
                 [self.real_ont, '--sql-store', self.store, 'schema', 'install', str(local_schema)],
