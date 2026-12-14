@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import secrets
 import shutil
 import sqlite3
 import subprocess
@@ -15,7 +16,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT = os.environ.get('CORPUS_RELEASES', '/var/lib/agent-platform/corpus-releases')
+DEFAULT_RELEASES = '/var/lib/agent-platform/corpus-releases'
+DEFAULT_STORE = '/var/lib/ontology-platform/ont/corpus'
+DEFAULT = os.environ.get('CORPUS_RELEASES', DEFAULT_RELEASES)
+CLIENT = 'corpus-release'
 TIME = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\Z')
 HEX = re.compile(r'[0-9a-f]{16}\Z')
 
@@ -25,8 +29,20 @@ class Refusal(Exception):
 def refuse(code, detail):
     raise Refusal(f'{code}: {detail}')
 
+def canonical_json(obj):
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+
 def encoded(obj):
-    return (json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
+    return (canonical_json(obj) + '\n').encode('utf-8')
+
+def default_releases():
+    return os.environ.get('CORPUS_RELEASES') or DEFAULT_RELEASES
+
+def store_dir():
+    return os.environ.get('CORPUS_STORE') or DEFAULT_STORE
+
+def ont_bin():
+    return os.environ.get('ONT') or 'ont'
 
 def digest(path):
     h = hashlib.sha256()
@@ -75,7 +91,7 @@ def rulings(path):
 def release_id(manifest):
     return hashlib.sha256(encoded({k: v for k, v in manifest.items() if k != 'release_id'})).hexdigest()[:16]
 
-def publish(out, manifest, source, link=False):
+def publish(out, manifest, source, link=False, quiet=False):
     out.mkdir(parents=True, exist_ok=True)
     # Only this tool's abandoned temporary directories are removed.
     for p in out.glob('.release-*'):
@@ -105,14 +121,17 @@ def publish(out, manifest, source, link=False):
         if target.exists():
             if (target / 'manifest.json').read_bytes() != data:
                 refuse('release_exists', str(target))
-            print(manifest['release_id'])
-            return
+            if not quiet:
+                print(manifest['release_id'])
+            return manifest['release_id']
         (tmp / 'manifest.json').write_bytes(data)
         if not link or dest.stat().st_ino != source.stat().st_ino or dest.stat().st_dev != source.stat().st_dev:
             os.chmod(dest, 0o444)
         os.chmod(tmp / 'manifest.json', 0o444)
         tmp.rename(target)
-        print(manifest['release_id'])
+        if not quiet:
+            print(manifest['release_id'])
+        return manifest['release_id']
     finally:
         if tmp.exists():
             shutil.rmtree(tmp)
@@ -219,13 +238,7 @@ def pointer(out):
     except FileNotFoundError:
         return None
 
-def switch(out, ident, root, expiry):
-    if not HEX.fullmatch(ident):
-        refuse('release_id', 'invalid release id')
-    if expiry is not None and not valid_time(expiry):
-        refuse('not_after_form', str(expiry))
-    if not verify(out / ident, root):
-        refuse('verify_failed', ident)
+def write_pointer(out, ident, expiry):
     old = pointer(out)
     if old and old['release_id'] == ident and old['not_after'] == expiry:
         return
@@ -240,15 +253,391 @@ def switch(out, ident, root, expiry):
         if os.path.exists(name):
             os.unlink(name)
 
+def switch(out, ident, root, expiry):
+    if not HEX.fullmatch(ident):
+        refuse('release_id', 'invalid release id')
+    if expiry is not None and not valid_time(expiry):
+        refuse('not_after_form', str(expiry))
+    if not verify(out / ident, root):
+        refuse('verify_failed', ident)
+    write_pointer(out, ident, expiry)
+
+def ont_env():
+    env = dict(os.environ)
+    env.pop('ONT_ROLE', None)
+    env.pop('ONT_AGENT', None)
+    return env
+
+def refusal_from_ont(resp):
+    code = resp.get('code') or 'store_refused'
+    if code == 'submission_criteria':
+        for key in ('failed', 'failed_criteria', 'criteria', 'violations'):
+            items = resp.get(key)
+            if isinstance(items, list) and items:
+                for item in items:
+                    if isinstance(item, dict):
+                        if item.get('passed') is True or item.get('ok') is True:
+                            continue
+                        c = item.get('code') or item.get('name')
+                        if isinstance(c, str) and c:
+                            detail = (item.get('detail') or item.get('message') or item.get('rule')
+                                      or item.get('reason') or resp.get('rule') or resp.get('hint') or c)
+                            return c, str(detail)
+                    elif isinstance(item, str) and item:
+                        return item, str(resp.get('rule') or resp.get('hint') or item)
+    detail = (resp.get('rule') or resp.get('detail') or resp.get('message')
+              or resp.get('field') or resp.get('hint') or code)
+    return str(code), str(detail)
+
+def ont_call(args, payload, store=None):
+    cmd = [ont_bin(), '--sql-store', str(store or store_dir()), *args]
+    try:
+        p = subprocess.run(cmd, input=json.dumps(payload, sort_keys=True, ensure_ascii=False),
+                           capture_output=True, text=True, env=ont_env())
+    except OSError as e:
+        refuse('store_unavailable', str(e))
+    resp = None
+    if p.stdout and p.stdout.strip():
+        try:
+            resp = json.loads(p.stdout)
+        except ValueError:
+            resp = None
+    if isinstance(resp, dict) and resp.get('status') == 'refused':
+        code, detail = refusal_from_ont(resp)
+        refuse(code, detail)
+    if p.returncode != 0:
+        detail = (p.stderr or p.stdout).strip() or f'exit {p.returncode}'
+        refuse('store_error', detail)
+    if not isinstance(resp, dict):
+        refuse('store_error', 'unexpected store response')
+    if args and args[0] == 'fn':
+        if 'answer' not in resp or 'function' not in resp:
+            refuse('store_error', 'unexpected store response')
+        return resp
+    if resp.get('status') != 'ok':
+        refuse('store_error', 'unexpected store response')
+    return resp
+
+def obj_id(object_type, native_key, ns):
+    return {'object_type': object_type, 'namespace': ns, 'native_key': native_key}
+
+def field_value(obj, name):
+    head = obj.get('head')
+    if isinstance(head, dict):
+        fields = head.get('fields')
+        if isinstance(fields, dict) and name in fields:
+            val = fields[name]
+            if isinstance(val, dict) and 'value' in val:
+                return val['value']
+            return val
+    props = obj.get('properties')
+    if isinstance(props, dict) and name in props:
+        return props[name]
+    return None
+
+def search_all(object_type, limit=None, store=None):
+    objs = []
+    cont = None
+    while True:
+        req = {'object_type': object_type, 'limit': limit or 1000}
+        if cont is not None:
+            req['continuation'] = cont
+        resp = ont_call(['search'], req, store=store)
+        res = resp.get('result') if isinstance(resp.get('result'), dict) else resp
+        batch = res.get('objects')
+        if isinstance(batch, list):
+            objs.extend(batch)
+        cont = res.get('continuation')
+        if limit is not None or not cont:
+            break
+    return objs
+
+def store_namespace(store=None):
+    objs = search_all('publication', limit=1, store=store)
+    if not objs:
+        refuse('store_not_indexed', 'no publication in store')
+    ns = objs[0].get('id', {}).get('namespace')
+    if not isinstance(ns, dict):
+        refuse('store_error', 'publication id missing namespace')
+    return ns
+
+def store_releases(store=None):
+    by_key = {}
+    for obj in search_all('search_release', store=store):
+        oid = obj.get('id')
+        key = oid.get('native_key') if isinstance(oid, dict) else None
+        if not isinstance(key, str):
+            continue
+        status = field_value(obj, 'status')
+        rep = field_value(obj, 'replaces')
+        rep_key = rep.get('native_key') if isinstance(rep, dict) else rep if isinstance(rep, str) else None
+        by_key[key] = {'status': status, 'replaces': rep_key}
+    published = {k for k, v in by_key.items() if v['status'] == 'published'}
+    replaced = {by_key[k]['replaces'] for k in published if by_key[k]['replaces']}
+    served_set = published - replaced
+    if len(served_set) > 1:
+        refuse('multiple_served', ', '.join(sorted(served_set)))
+    served = next(iter(served_set)) if served_set else None
+    return by_key, served
+
+def fn_rows(resp):
+    r = resp.get('result')
+    if isinstance(r, list):
+        return r
+    if isinstance(r, dict):
+        for key in ('answer', 'value', 'rows', 'items', 'result'):
+            v = r.get(key)
+            if isinstance(v, list):
+                return v
+            if isinstance(v, dict):
+                for sub in ('rows', 'items', 'value'):
+                    if isinstance(v.get(sub), list):
+                        return v[sub]
+    for key in ('answer', 'value', 'rows'):
+        if isinstance(resp.get(key), list):
+            return resp[key]
+    return []
+
+def fn_withdrawn_items(store=None):
+    resp = ont_call(['fn', 'withdrawn_items'], {}, store=store)
+    rows = fn_rows(resp)
+    out = []
+    for row in rows:
+        if isinstance(row, dict) and isinstance(row.get('item'), str) and isinstance(row.get('ruling'), str):
+            out.append(row)
+    return out
+
+def action_role(action_type):
+    return 'corpus_intake' if action_type in ('propose_release', 'record_citation') else 'corpus_steward'
+
+def request_id_for(action_type, parameters):
+    if action_type == 'withdraw_publication':
+        return f'withdraw_publication-{secrets.token_hex(8)}'
+    h = hashlib.sha256(canonical_json(parameters).encode('utf-8')).hexdigest()[:16]
+    return f'{action_type}-{h}'
+
+def action_validate(action_type, parameters, req_id, store=None):
+    body = {
+        'action_type': action_type,
+        'parameters': parameters,
+        'request_id': req_id,
+        'role': action_role(action_type),
+    }
+    resp = ont_call(['action', 'validate', '--client', CLIENT], body, store=store)
+    res = resp.get('result') if isinstance(resp.get('result'), dict) else resp
+    if res.get('valid') is False or res.get('ok') is False or res.get('failed'):
+        code, detail = refusal_from_ont({'code': 'submission_criteria', **res})
+        refuse(code, detail)
+    return resp
+
+def action_apply(action_type, parameters, req_id, store=None):
+    body = {
+        'action_type': action_type,
+        'parameters': parameters,
+        'request_id': req_id,
+        'role': action_role(action_type),
+    }
+    return ont_call(['action', 'apply', '--client', CLIENT], body, store=store)
+
+def corpus_items_at(root, commit):
+    names = git(root, 'ls-tree', '-r', '--name-only', commit).decode('utf-8', errors='replace').splitlines()
+    item_files = sorted(p for p in names if len(PurePosixPath(p).parts) == 3 and PurePosixPath(p).parts[1:] == ('index', 'items.jsonl'))
+    rows = []
+    by_item = {}
+    for rel in item_files:
+        raw = git(root, 'cat-file', 'blob', f'{commit}:{rel}').decode('utf-8')
+        for line in raw.splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if isinstance(row, dict) and isinstance(row.get('item'), str) and isinstance(row.get('path'), str):
+                rows.append(row)
+                by_item[row['item']] = row['path']
+    return rows, by_item
+
+def store_rulings_list(open_rulings, root, commit):
+    _, by_item = corpus_items_at(root, commit)
+    result = []
+    for row in open_rulings:
+        item = row['item']
+        if item not in by_item:
+            refuse('ruled_item_unknown', item)
+        path = by_item[item]
+        if not relative(path):
+            refuse('path_not_relative', str(path))
+        result.append({
+            'item': item,
+            'path': path,
+            'ruling': row['ruling'],
+            'reason': row.get('reason') if isinstance(row.get('reason'), str) else '',
+        })
+    return sorted(result, key=lambda r: (r['path'], r['item'], r['ruling']))
+
+def read_manifest(out, ident):
+    if not HEX.fullmatch(ident):
+        refuse('release_id', 'invalid release id')
+    path = out / ident / 'manifest.json'
+    try:
+        raw = path.read_bytes()
+        m = json.loads(raw)
+    except (OSError, ValueError):
+        refuse('verify_failed', ident)
+    if not form(m) or raw != encoded(m) or release_id(m) != ident:
+        refuse('verify_failed', ident)
+    return m, hashlib.sha256(raw).hexdigest()
+
+def propose_params(ident, m, manifest_digest, ns):
+    params = {
+        'search_release': obj_id('search_release', ident, ns),
+        'manifest_digest': manifest_digest,
+        'corpus_commit': m['corpus_commit'],
+        'recipe': canonical_json(m['recipe']),
+    }
+    if m.get('parent') is not None:
+        params['parent'] = obj_id('search_release', m['parent'], ns)
+    ev = m.get('eval')
+    if isinstance(ev, dict) and isinstance(ev.get('misses'), int) and not isinstance(ev.get('misses'), bool):
+        by_class = ev.get('by_class')
+        if isinstance(by_class, dict):
+            for cls_name, param_name in (
+                ('documentation', 'sealed_documentation'),
+                ('blog', 'sealed_writing'),
+                ('transcript', 'sealed_transcript'),
+            ):
+                cls_obj = by_class.get(cls_name)
+                if isinstance(cls_obj, dict):
+                    hit_at = cls_obj.get('hit_at')
+                    if isinstance(hit_at, dict):
+                        v = hit_at.get('10')
+                        if isinstance(v, (int, float)) and not isinstance(v, bool):
+                            params[param_name] = int(round(1000 * v))
+        auth = ev.get('authority')
+        if isinstance(auth, dict):
+            tf = auth.get('transcript_first')
+            if isinstance(tf, int) and not isinstance(tf, bool):
+                params['authority_defects'] = tf
+        gold = ev.get('gold_sha256')
+        if isinstance(gold, str) and gold:
+            params['eval_digest'] = gold
+    return params
+
+def publish_walk(out, ident, root):
+    m, manifest_digest = read_manifest(out, ident)
+    old = pointer(out)
+    if old and old.get('not_after') is not None:
+        refuse('replica_pointer', 'pointer has not_after')
+    ns = store_namespace()
+    releases, served = store_releases()
+    if old and old['release_id'] not in (served, ident):
+        refuse('pointer_differs', f"pointer is {old['release_id']}, store serves {served}")
+    if served == ident:
+        if not old:
+            if not verify(out / ident, root):
+                refuse('verify_failed', ident)
+            write_pointer(out, ident, None)
+        return
+    if ident not in releases:
+        params = propose_params(ident, m, manifest_digest, ns)
+        action_apply('propose_release', params, request_id_for('propose_release', params))
+    if not verify(out / ident, root):
+        refuse('verify_failed', ident)
+    pub_params = {'search_release': obj_id('search_release', ident, ns)}
+    if served is not None:
+        pub_params['replaces'] = obj_id('search_release', served, ns)
+    pub_req_id = request_id_for('publish_release', pub_params)
+    action_validate('publish_release', pub_params, pub_req_id)
+    write_pointer(out, ident, None)
+    action_apply('publish_release', pub_params, pub_req_id)
+
+def rollback_walk(out, ident, reason, root):
+    if not HEX.fullmatch(ident):
+        refuse('release_id', 'invalid release id')
+    old = pointer(out)
+    if old and old.get('not_after') is not None:
+        refuse('replica_pointer', 'pointer has not_after')
+    ns = store_namespace()
+    releases, served = store_releases()
+    info = releases.get(ident)
+    if info and info['status'] == 'rolled_back':
+        target = info['replaces']
+        if target and served == target:
+            if old and old['release_id'] not in (ident, target):
+                refuse('pointer_differs', f"pointer is {old['release_id']}, expected {target}")
+            if not old or old['release_id'] != target:
+                if not verify(out / target, root):
+                    refuse('verify_failed', target)
+                write_pointer(out, target, None)
+            return
+        refuse('not_served', f'{ident} is not the served release')
+    if served != ident:
+        refuse('not_served', f'{ident} is not the served release')
+    target = info['replaces'] if info else None
+    if not target:
+        refuse('no_previous', f'{ident} replaces no release')
+    if old and old['release_id'] not in (ident, target):
+        refuse('pointer_differs', f"pointer is {old['release_id']}, expected {ident}")
+    if not verify(out / target, root):
+        refuse('verify_failed', target)
+    params = {'search_release': obj_id('search_release', ident, ns), 'reason': reason}
+    req_id = request_id_for('rollback_release', params)
+    action_validate('rollback_release', params, req_id)
+    write_pointer(out, target, None)
+    action_apply('rollback_release', params, req_id)
+
+def reissue_from_manifest(out, ident, withdrawn, quiet=False):
+    m, _ = read_manifest(out, ident)
+    if digest(out / ident / 'index.sqlite') != m['index']['sha256']:
+        refuse('verify_failed', ident)
+    m['parent'] = ident
+    m['withdrawn'] = withdrawn
+    return publish(out, m, out / ident / 'index.sqlite', link=True, quiet=quiet)
+
+def ruling_walk(out, kind, item, reason, root):
+    old = pointer(out)
+    if not old:
+        refuse('no_current', 'no current release')
+    if old.get('not_after') is not None:
+        refuse('replica_pointer', 'pointer has not_after')
+    ident = old['release_id']
+    m, _ = read_manifest(out, ident)
+    ns = store_namespace()
+    open_rulings = fn_withdrawn_items()
+    if kind == 'withdraw':
+        if not any(r['item'] == item for r in open_rulings):
+            params = {'publication': obj_id('publication', item, ns), 'reason': reason}
+            action_apply('withdraw_publication', params, request_id_for('withdraw_publication', params))
+            open_rulings = fn_withdrawn_items()
+    else:
+        matching = [r for r in open_rulings if r['item'] == item]
+        if matching:
+            for r in matching:
+                params = {'publication_ruling': obj_id('publication_ruling', r['ruling'], ns), 'reason': reason}
+                action_apply('restore_publication', params, request_id_for('restore_publication', params))
+            open_rulings = fn_withdrawn_items()
+    desired = store_rulings_list(open_rulings, root, m['corpus_commit'])
+    if m['withdrawn'] == desired:
+        target = ident
+    else:
+        _, served = store_releases()
+        if served is not None and ident != served:
+            refuse('pointer_differs', f'pointer is {ident}, store serves {served}')
+        target = reissue_from_manifest(out, ident, desired, quiet=True)
+    publish_walk(out, target, root)
+
 def main():
+    default_out = default_releases()
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest='command', required=True)
-    b = sub.add_parser('build'); b.add_argument('--index', required=True); b.add_argument('--out', default=DEFAULT); b.add_argument('--corpus', default=str(ROOT)); b.add_argument('--eval'); b.add_argument('--parent'); b.add_argument('--rulings'); b.add_argument('--built-at')
+    b = sub.add_parser('build'); b.add_argument('--index', required=True); b.add_argument('--out', default=default_out); b.add_argument('--corpus', default=str(ROOT)); b.add_argument('--eval'); b.add_argument('--parent'); b.add_argument('--rulings'); b.add_argument('--built-at')
     v = sub.add_parser('verify'); v.add_argument('release'); v.add_argument('--corpus', default=str(ROOT))
-    s = sub.add_parser('switch'); s.add_argument('releases', nargs='?', default=DEFAULT); s.add_argument('id'); s.add_argument('--corpus', default=str(ROOT)); s.add_argument('--not-after')
-    r = sub.add_parser('rollback'); r.add_argument('releases', nargs='?', default=DEFAULT); r.add_argument('--corpus', default=str(ROOT))
-    q = sub.add_parser('reissue'); q.add_argument('releases', nargs='?', default=DEFAULT); q.add_argument('--rulings', required=True)
-    t = sub.add_parser('status'); t.add_argument('releases', nargs='?', default=DEFAULT); t.add_argument('--json', action='store_true'); t.add_argument('--now')
+    s = sub.add_parser('switch'); s.add_argument('releases', nargs='?', default=default_out); s.add_argument('id'); s.add_argument('--corpus', default=str(ROOT)); s.add_argument('--not-after')
+    r = sub.add_parser('rollback'); r.add_argument('releases', nargs='?', default=default_out); r.add_argument('--release'); r.add_argument('--reason'); r.add_argument('--corpus', default=str(ROOT))
+    q = sub.add_parser('reissue'); q.add_argument('releases', nargs='?', default=default_out); q.add_argument('--rulings'); q.add_argument('--corpus', default=str(ROOT))
+    t = sub.add_parser('status'); t.add_argument('releases', nargs='?', default=default_out); t.add_argument('--json', action='store_true'); t.add_argument('--now'); t.add_argument('--corpus', default=str(ROOT))
+    pub = sub.add_parser('publish'); pub.add_argument('releases', nargs='?', default=default_out); pub.add_argument('id'); pub.add_argument('--corpus', default=str(ROOT))
+    rec = sub.add_parser('reconcile'); rec.add_argument('releases', nargs='?', default=default_out); rec.add_argument('--corpus', default=str(ROOT))
+    w = sub.add_parser('withdraw'); w.add_argument('releases', nargs='?', default=default_out); w.add_argument('item'); w.add_argument('--reason', required=True); w.add_argument('--corpus', default=str(ROOT))
+    rst = sub.add_parser('restore'); rst.add_argument('releases', nargs='?', default=default_out); rst.add_argument('item'); rst.add_argument('--reason', required=True); rst.add_argument('--corpus', default=str(ROOT))
     a = p.parse_args()
     try:
         if a.command == 'build':
@@ -258,19 +647,38 @@ def main():
             return 0 if verify(Path(a.release), Path(a.corpus)) else 1
         elif a.command == 'switch':
             switch(Path(a.releases), a.id, Path(a.corpus), a.not_after)
-        elif a.command == 'rollback':
+        elif a.command == 'publish':
+            publish_walk(Path(a.releases), a.id, Path(a.corpus).resolve())
+        elif a.command == 'reconcile':
             out = Path(a.releases); old = pointer(out)
-            if not old or not old.get('previous'): refuse('no_previous', 'no previous release')
-            switch(out, old['previous'], Path(a.corpus), old['not_after'])
+            if not old: refuse('no_current', 'no current release')
+            if old.get('not_after') is not None: refuse('replica_pointer', 'pointer has not_after')
+            publish_walk(out, old['release_id'], Path(a.corpus).resolve())
+        elif a.command == 'withdraw':
+            ruling_walk(Path(a.releases), 'withdraw', a.item, a.reason, Path(a.corpus).resolve())
+        elif a.command == 'restore':
+            ruling_walk(Path(a.releases), 'restore', a.item, a.reason, Path(a.corpus).resolve())
+        elif a.command == 'rollback':
+            if a.release is not None:
+                if not a.reason: refuse('reason_required', '--reason is required with --release')
+                rollback_walk(Path(a.releases), a.release, a.reason, Path(a.corpus).resolve())
+            else:
+                if a.reason is not None: refuse('release_required', '--reason requires --release')
+                out = Path(a.releases); old = pointer(out)
+                if not old or not old.get('previous'): refuse('no_previous', 'no previous release')
+                switch(out, old['previous'], Path(a.corpus), old['not_after'])
         elif a.command == 'reissue':
             out = Path(a.releases); old = pointer(out)
             if not old: refuse('no_current', 'no current release')
             ident = old['release_id']
             if not HEX.fullmatch(ident): refuse('release_id', 'invalid current id')
-            m = json.loads((out / ident / 'manifest.json').read_text())
-            if not form(m) or release_id(m) != ident or digest(out / ident / 'index.sqlite') != m['index']['sha256']: refuse('verify_failed', ident)
-            m['parent'] = ident; m['withdrawn'] = rulings(a.rulings)
-            publish(out, m, out / ident / 'index.sqlite', link=True)
+            if a.rulings is not None:
+                reissue_from_manifest(out, ident, rulings(a.rulings))
+            else:
+                if old.get('not_after') is not None: refuse('replica_pointer', 'pointer has not_after')
+                m, _ = read_manifest(out, ident)
+                desired = store_rulings_list(fn_withdrawn_items(), Path(a.corpus).resolve(), m['corpus_commit'])
+                reissue_from_manifest(out, ident, desired)
         else:
             out = Path(a.releases); old = pointer(out); m = json.loads((out / old['release_id'] / 'manifest.json').read_text()) if old else None
             now = a.now or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -281,6 +689,28 @@ def main():
                 if delta.total_seconds() <= 0: expiry_status = 'expired'
                 elif delta.total_seconds() <= 3 * 86400: expiry_status = f'expires in {(delta.total_seconds() + 86399) // 86400:.0f} days'
             result = {'release_id': old['release_id'] if old else None, 'parent': m['parent'] if m else None, 'built_at': m['built_at'] if m else None, 'not_after': expiry, 'expiry': expiry_status, 'withdrawn': len(m['withdrawn']) if m else 0, 'releases': sorted(x.name for x in out.iterdir() if x.is_dir() and HEX.fullmatch(x.name)) if out.exists() else []}
+            if old and expiry is None and Path(store_dir()).is_dir():
+                _, served = store_releases()
+                open_rulings = fn_withdrawn_items()
+                item_rows, by_item = corpus_items_at(Path(a.corpus).resolve(), m['corpus_commit'])
+                open_pairs = {(r['item'], r['ruling']) for r in open_rulings}
+                served_pairs = {(w['item'], w['ruling']) for w in m['withdrawn']}
+                ruled_items = {r['item'] for r in open_rulings}
+                result['store_served'] = served
+                result['rulings_unserved'] = sorted(
+                    [{'item': r['item'], 'ruling': r['ruling']} for r in open_rulings if (r['item'], r['ruling']) not in served_pairs],
+                    key=lambda x: (x['item'], x['ruling']),
+                )
+                result['rulings_closed'] = sorted(
+                    [{'item': w['item'], 'ruling': w['ruling']} for w in m['withdrawn'] if (w['item'], w['ruling']) not in open_pairs],
+                    key=lambda x: (x['item'], str(x['ruling'])),
+                )
+                result['rulings_unknown'] = sorted({r['item'] for r in open_rulings if r['item'] not in by_item})
+                result['duplicates'] = sorted(
+                    [{'item': row['item'], 'path': row['path'], 'duplicate_of': row['duplicate_of']}
+                     for row in item_rows if row.get('duplicate_of') in ruled_items],
+                    key=lambda x: (x['item'], x['path']),
+                )
             print(json.dumps(result, sort_keys=True) if a.json else '\n'.join(f'{k}: {v}' for k, v in result.items()))
     except Refusal as e:
         print(f'release: {e}', file=sys.stderr); return 2
