@@ -533,6 +533,17 @@ def store_rulings_list(open_rulings, root, commit):
         })
     return sorted(result, key=lambda r: (r['path'], r['item'], r['ruling']))
 
+def unserved_rulings(m, root):
+    # The items of the store's open withdrawal rulings that are present at the
+    # release's corpus commit and that the release's manifest does not withdraw.
+    # The corpus is read only when an open ruling is not carried (R37).
+    carried = {w['item'] for w in m['withdrawn']}
+    missing = {r['item'] for r in fn_withdrawn_items() if r['item'] not in carried}
+    if not missing:
+        return []
+    _, by_item = corpus_items_at(root, m['corpus_commit'])
+    return sorted(missing & by_item.keys())
+
 def read_manifest(out, ident):
     if not HEX.fullmatch(ident):
         refuse('release_id', 'invalid release id')
@@ -590,6 +601,9 @@ def publish_walk(out, ident, root):
     releases, served = store_releases()
     if old and old['release_id'] not in (served, ident):
         refuse('pointer_differs', f"pointer is {old['release_id']}, store serves {served}")
+    unserved = unserved_rulings(m, root)
+    if unserved:
+        refuse('rulings_unserved', ', '.join(unserved))
     if served == ident:
         if not old:
             if not verify(out / ident, root):
