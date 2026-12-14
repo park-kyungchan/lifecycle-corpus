@@ -32,8 +32,10 @@ TIMEOUT = 60
 SHOW = 10  # URLs shown per state in a delta report
 
 # the states of a URL after the diff, in the order a report prints them
-STATES = ("new", "changed", "unchanged", "recheck", "uncopied", "removed", "unlisted", "excluded", "failed")
+STATES = ("new", "alias", "changed", "unchanged", "recheck", "uncopied", "removed", "unlisted", "excluded",
+          "failed")
 FETCHED = ("new", "uncopied", "recheck")  # the states whose page the fetch step fetches, in this order
+COPY_CLASSES = ("documentation", "writing", "talk")  # the classes of a copy (specs/palantir.md R58, R59)
 
 
 def load(name, path=None):
@@ -115,6 +117,27 @@ def sitemap_urls(data):
         if loc:
             out.append((loc.group(1).replace("&amp;", "&"), mod.group(1)[:10] if mod else None))
     return out
+
+
+def item_key(rec):
+    """The item of a copy's manifest record (specs/palantir.md R58, R59): its item, else its source, else
+    path: and its first former path (or its path)."""
+    return rec.get("item") or rec.get("source") or "path:" + ((rec.get("former") or []) + [rec.get("path")])[0]
+
+
+def copy_urls(repo, root):
+    """({url: path} of the item, source and aliases of each copy of the root, {alias: path} of its
+    aliases alone), from <root>/index/manifest.jsonl; both empty without one."""
+    every, aliases = {}, {}
+    for r in read_jsonl(pathlib.Path(repo) / root / "index" / "manifest.jsonl") if root else []:
+        if r.get("class") not in COPY_CLASSES or not isinstance(r.get("path"), str):
+            continue
+        for u in r.get("aliases") or []:
+            aliases.setdefault(u, r["path"])
+        for u in [item_key(r), r.get("source")] + list(r.get("aliases") or []):
+            if isinstance(u, str) and u:
+                every.setdefault(u, r["path"])
+    return every, aliases
 
 
 class Http:
@@ -272,6 +295,9 @@ def diff(ctx):
     excluded = ctx.source.excluded(ctx) if hasattr(ctx.source, "excluded") else set()
     converted = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
     fetched = {f["url"]: f for f in read_jsonl(ctx.dir / "fetched.jsonl")}
+    every, recorded = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
+    aliased = alias_targets(ctx, listed, known, converted, every, recorded)
+    listed_paths = {recorded[u] for u in listed if u in recorded} | set(aliased.values())
     plan = []
     for url in sorted(set(listed) | set(known)):
         item, rec = listed.get(url), known.get(url)
@@ -283,6 +309,13 @@ def diff(ctx):
         elif conv is not None and conv.get("state") == "excluded" and not (rec and rec.get("path")):
             entry["state"] = "excluded"
             entry["reason"] = conv.get("reason")
+        elif url in aliased:
+            entry["state"] = "alias"
+            entry["alias_of"] = aliased[url]
+            if conv is not None and conv.get("reason"):
+                entry["reason"] = conv["reason"]
+        elif url in recorded and not (rec and rec.get("path")):
+            continue  # listed, already an alias of a copy: that copy is listed
         elif conv is not None and conv.get("state") != "ok":
             entry["state"] = "failed"
             entry["reason"] = conv.get("reason")
@@ -295,6 +328,8 @@ def diff(ctx):
             entry["state"] = "uncopied"
         elif conv is not None:
             entry["state"] = ctx.source.compare(ctx, rec, conv)
+        elif item is None and rec["path"] in listed_paths:
+            continue  # not listed, but the copy is, at an alias of it (a retitled post, a redirect)
         elif item is None:
             entry["state"] = "removed" if complete and ctx.source.in_scope(url) else "unlisted"
         elif ctx.recheck and ctx.source.wants_recheck(ctx, item, rec):
@@ -310,6 +345,26 @@ def diff(ctx):
         groups.setdefault(e["state"], []).append(e["url"])
     report(ctx, "diff", groups)
     return plan
+
+
+def alias_targets(ctx, listed, known, converted, every, recorded):
+    """{url: path} of the URLs listed and not copied that are another URL of a copy of the root, not yet
+    one of its aliases: a page whose fetch ended at a copied URL (its conversion's state alias), or what
+    the source's alias_of finds (palantir-blog: a post with the Medium id of a copied post)."""
+    hook = getattr(ctx.source, "alias_of", None)
+    out = {}
+    for url in sorted(listed):
+        rec = known.get(url)
+        if (rec and rec.get("path")) or url in recorded:
+            continue
+        conv = converted.get(url)
+        if conv is not None and conv.get("state") == "alias" and conv.get("alias_of"):
+            out[url] = conv["alias_of"]
+        elif hook is not None:
+            path = hook(ctx, url, every)
+            if path:
+                out[url] = path
+    return out
 
 
 def fetch(ctx):
@@ -345,9 +400,15 @@ def convert(ctx):
         return []
     plan = {e["url"]: e for e in read_jsonl(ctx.dir / "plan.jsonl")}
     known = ctx.source.known(ctx)
+    every, _ = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     rows = {}
     for f in fetched:
-        res = ctx.source.convert_one(ctx, f, known.get(f["url"]), plan.get(f["url"]))
+        rec, final = known.get(f["url"]), f.get("final")
+        if final and final != f["url"] and final in every and not (rec and rec.get("path")):
+            # the page ends at a copied URL (a redirect): an alias of that copy, no copy of its own
+            res = {"state": "alias", "alias_of": every[final], "reason": f"redirects to {final}, a copied page"}
+        else:
+            res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
         res["url"] = f["url"]
         if res.get("state") == "ok":
             for rel, data in res.pop("files").items():
@@ -406,7 +467,10 @@ def update_sums(repo, written):
 def apply(ctx):
     """Step 5: the new and changed copies of the plan into the repository, by the source's apply_plan
     (a new copy with its records; a changed copy through tools/refresh.py, which keeps the copy it
-    replaces). Removed URLs are reported, never deleted. With --dry-run it writes nothing."""
+    replaces), then what the run observed of the copies on their manifest records (registry): each URL
+    of state alias appended to its copy's aliases, and a copy's publisher_state. Removed URLs are
+    reported, never deleted. With --dry-run it writes nothing. The members are reported on a line of
+    their own, `<source> apply records: alias <n>, state <n>`, with their URLs."""
     plan = read_jsonl(ctx.dir / "plan.jsonl")
     todo = [e for e in plan if e["state"] in ("new", "uncopied", "changed") and e.get("copy")]
     groups = {}
@@ -415,14 +479,86 @@ def apply(ctx):
     for e in plan:
         if e["state"] == "removed":
             groups.setdefault("removed (kept, a reviewer decides)", []).append(e["url"])
-    if ctx.dry_run or not todo:
+    reg = registry(ctx, plan)
+    members = {}
+    for url, _ in reg["alias"]:
+        members.setdefault("alias", []).append(url)
+    for url, _, state in reg["state"]:
+        members.setdefault("state", []).append(f"{url} {state}")
+    if ctx.dry_run or not (todo or members):
         report(ctx, "apply", groups)
+        if members:
+            report(ctx, "apply records", members)
         return []
-    written = ctx.source.apply_plan(ctx, todo)
+    written = ctx.source.apply_plan(ctx, todo) if todo else []
+    if members:
+        written += write_registry(ctx, ctx.source.ROOT, reg)
     seal_index(ctx.repo, ctx.source.ROOT, written)
     update_sums(ctx.repo, sorted(set(written)))
     report(ctx, "apply", groups, f" ({len(set(written))} files written)")
+    if members:
+        report(ctx, "apply records", members)
     return sorted(set(written))
+
+
+def registry(ctx, plan):
+    """What the plan observed of the copies of the root, to be written on their manifest records
+    (specs/refresh.md R20, R22): {"alias": [(url, path)], "state": [(url, path, publisher_state)]}.
+    alias: each URL of state alias, for the copy it ends at. state: removed or unlisted for a copied URL
+    of that state whose record does not hold it already; listed for a copy whose record holds another
+    publisher_state while its URL, or an alias of it, is listed. A copy without the member that is
+    listed is left as it is; nothing else is written (no duplicate_of)."""
+    root = getattr(ctx.source, "ROOT", None)
+    rows = {r["path"]: r for r in read_jsonl(ctx.repo / f"{root}/index/manifest.jsonl")
+            if r.get("class") in COPY_CLASSES} if root else {}
+    out = {"alias": [], "state": []}
+    if not rows:
+        return out
+    out["alias"] = [(e["url"], e["alias_of"]) for e in plan if e["state"] == "alias" and e.get("alias_of") in rows]
+    _, recorded = copy_urls(ctx.repo, root)
+    listed = {i["url"] for i in read_jsonl(ctx.dir / "discovered.jsonl")}
+    listed_paths = {recorded[u] for u in listed if u in recorded} | {p for _, p in out["alias"]}
+    seen = set()
+    for e in plan:
+        path = e.get("path")
+        if e["state"] in ("removed", "unlisted") and path in rows and path not in seen:
+            seen.add(path)
+            if rows[path].get("publisher_state") != e["state"]:
+                out["state"].append((e["url"], path, e["state"]))
+    for url, rec in sorted(ctx.source.known(ctx).items()):
+        path = rec.get("path")
+        if path in rows and path not in seen and (url in listed or path in listed_paths) \
+                and rows[path].get("publisher_state") not in (None, "listed"):
+            seen.add(path)
+            out["state"].append((url, path, "listed"))
+    return out
+
+
+def write_registry(ctx, root, reg):
+    """Write reg (registry) on the manifest records of the root: a URL appended to its copy's aliases
+    once (never one that is already the item or an alias of a copy of the root, R60), a copy's
+    publisher_state set; and the fetch log of the alias URLs fetched. The written paths."""
+    manifest_rel = f"{root}/index/manifest.jsonl"
+    rows = read_jsonl(ctx.repo / manifest_rel)
+    by_path = {r["path"]: r for r in rows if r.get("class") in COPY_CLASSES}
+    taken = set()
+    for r in by_path.values():
+        taken |= {item_key(r)} | set(r.get("aliases") or [])
+    for url, path in reg["alias"]:
+        if url in taken or path not in by_path:
+            ctx.say(f"  alias not added (already an item or alias of the root): {url}")
+            continue
+        by_path[path]["aliases"] = list(by_path[path].get("aliases") or []) + [url]
+        taken.add(url)
+    for _, path, state in reg["state"]:
+        if path in by_path:
+            by_path[path]["publisher_state"] = state
+    write_jsonl(ctx.repo / manifest_rel, rows)
+    written = [manifest_rel]
+    fetched = {f["url"] for f in read_jsonl(ctx.dir / "fetched.jsonl")}
+    if any(url in fetched for url, _ in reg["alias"]):
+        written += fetch_log(ctx, root, [url for url, _ in reg["alias"]])
+    return written
 
 
 STEPS = {"discover": discover, "diff": diff, "fetch": fetch, "convert": convert, "apply": apply}
@@ -500,12 +636,19 @@ def fetch_log(ctx, root, urls):
 
 def replace_copies(ctx, root, changes):
     """Replace changed copies through tools/refresh.py (the replaced copy kept under raw/superseded/,
-    changes.jsonl appended); changes: (rel, new bytes). The written paths."""
+    changes.jsonl appended, with the kind of the change when the sha256 of the source each copy was
+    converted from is known: specs/refresh.md R23); changes: (rel, new bytes). The written paths."""
     refresh = load("refresh_tool", REPO / "tools" / "refresh.py")
+    fetched = {f["url"]: f for f in read_jsonl(ctx.dir / "fetched.jsonl")}
+    source_sha = {}
+    for c in read_jsonl(ctx.dir / "converted.jsonl"):
+        f = fetched.get(c["url"]) or {}
+        if c.get("state") == "ok" and c.get("rel") and isinstance(f.get("sha256"), str):
+            source_sha[c["rel"]] = f["sha256"]
     written = []
     for rel, data in changes:
         old_sha = sha256((ctx.repo / rel).read_bytes())
-        line = refresh.refresh(ctx.repo, rel, data, ctx.date, root=root)
+        line = refresh.refresh(ctx.repo, rel, data, ctx.date, root=root, source_sha256=source_sha.get(rel))
         ctx.say(f"  {line}")
         cp = refresh.checker(ctx.repo, root)
         written += [rel, cp.superseded_path(rel, old_sha), cp.CHANGES, cp.MANIFEST]

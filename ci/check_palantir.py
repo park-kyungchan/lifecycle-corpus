@@ -394,6 +394,8 @@ CONFLICT_FIELDS = {"id": is_text, "fact": is_text, "values": is_values, "current
                    "why": is_text, "basis": is_basis}
 ALIAS_FIELDS = {"old": is_text, "new": is_text, "path": is_text, "lines": is_lines, "basis": is_basis}
 CHANGE_FIELDS = {"path": is_text, "old_sha": is_hex, "new_sha": is_hex, "date": is_str}
+# R62: the kind a change row may hold beside CHANGE_FIELDS
+CHANGE_KINDS = ("publisher", "rendition")
 
 
 def shaped(obj, fields):
@@ -925,14 +927,18 @@ def check_aliases(s):
 
 
 def check_changes(s):
-    """R56: each former_sha of a copy has its change, and each change its replaced copy."""
+    """R56: each former_sha of a copy has its change, and each change its replaced copy; R62: a change's
+    kind, where present, is publisher or rendition."""
     seen = set()
     if (s.root / CHANGES).is_file():
         prev = None
         for n, obj in jsonl(s.root, CHANGES):
-            if not shaped(obj, CHANGE_FIELDS):
+            held = {k: v for k, v in obj.items() if k != "kind"} if isinstance(obj, dict) else obj
+            if not shaped(held, CHANGE_FIELDS):
                 s.refuse("record_invalid", CHANGES, n)
                 continue
+            if "kind" in obj and not (isinstance(obj["kind"], str) and obj["kind"] in CHANGE_KINDS):
+                s.refuse("change_kind_unknown", CHANGES, n)
             key = (obj["date"], obj["path"], obj["old_sha"])
             if prev is not None and key <= prev:
                 s.refuse("unsorted", CHANGES, n)

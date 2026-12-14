@@ -318,6 +318,24 @@ class Rendering(Base):
         self.assertIn("| The price of a crate | three tokens | anthropic/maps/cells/api.md |", self.read(START))
         self.assertIn("## Conflict \x60api.crate-price\x60: The price of a crate", self.read(MAPS + "cells/api.md"))
 
+    def test_change_kind_is_read_as_in_palantir(self):
+        """R6 (specs/palantir.md R56, R62): a change row of anthropic/ may hold kind, publisher or rendition;
+        another kind is refused change_kind_unknown."""
+        spec = importlib.util.spec_from_file_location("refresh_tool_for_check_anthropic", ROOT / "tools" / "refresh.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        tool.refresh(self.root, NEWS, self.path(NEWS).read_bytes() + b"A last line.\n", "2026-03-02", root="anthropic")
+        changes = "anthropic/index/changes.jsonl"
+        rows = self.rows(changes)
+        self.assertEqual(set(rows[0]), {"path", "old_sha", "new_sha", "date"})
+        self.refused()
+        for kind in ("publisher", "rendition"):
+            with self.subTest(kind):
+                self.put(changes, [dict(c, kind=kind) for c in rows])
+                self.refused()
+        self.put(changes, [dict(c, kind="edited") for c in rows])
+        self.assertEqual(self.refused("change_kind_unknown"), [f"change_kind_unknown@{changes}:1"])
+
 
 class Refusals(Base):
     # -- the tree

@@ -321,6 +321,24 @@ def quote_digest(data, a, b):
     return hashlib.sha256(b''.join(part + b'\n' for part in raw_parts[a - 1:b])).hexdigest()
 
 
+def citation_key(members):
+    return hashlib.sha256(canonical_json(members).encode('utf-8')).hexdigest()[:32]
+
+
+def stored_pinned(obj):
+    """The pinned value of a stored citation object, None when the store does not show it."""
+    for holder in (obj.get('head'), obj):
+        fields = holder.get('fields') if isinstance(holder, dict) else None
+        if isinstance(fields, dict) and 'pinned' in fields:
+            value = fields['pinned']
+            value = value.get('value') if isinstance(value, dict) else value
+            return value if isinstance(value, str) else None
+    props = obj.get('properties')
+    if isinstance(props, dict) and isinstance(props.get('pinned'), str):
+        return props['pinned']
+    return None
+
+
 def record_citations(corpus, entries):
     applied = already_applied = skipped = 0
     to_record = []
@@ -340,7 +358,7 @@ def record_citations(corpus, entries):
     ns = pub_objs[0].get('id', {}).get('namespace')
     if not isinstance(ns, dict):
         raise RecordRefusal('store_error: publication id missing namespace')
-    existing = set()
+    existing = {}
     cont = None
     while True:
         req = {'object_type': 'citation', 'limit': 1000}
@@ -353,7 +371,7 @@ def record_citations(corpus, entries):
         for obj in cit_res.get('objects') or []:
             oid = obj.get('id')
             if isinstance(oid, dict) and isinstance(oid.get('native_key'), str):
-                existing.add(oid['native_key'])
+                existing[oid['native_key']] = stored_pinned(obj)
         cont = cit_res.get('continuation')
         if not cont:
             break
@@ -361,21 +379,25 @@ def record_citations(corpus, entries):
         info = entry['info']
         qsha = quote_digest(info['old'], info['a'], info['b'])
         pub_item = corpus.item_for(info['path'], info['present'])
-        key_payload = canonical_json({
+        pinned = f"{info['path']}:{info['a']}-{info['b']}@{info['pin']}"
+        members = {
             'citing_file': entry['citing_file'],
             'citing_commit': entry['citing_commit'],
             'quote_sha256': qsha,
             'publication': pub_item,
             'verdict': entry['verdict'],
             'line': entry['line'],
-        }).encode('utf-8')
-        key = hashlib.sha256(key_payload).hexdigest()[:32]
-        if key in existing:
+        }
+        # The key before the pinned range was a member: a citation stored under it
+        # with this pinned range is the same citation and is not recorded again.
+        legacy = citation_key(members)
+        key = citation_key(dict(members, pinned=pinned))
+        if key in existing or (legacy in existing and existing[legacy] == pinned):
             already_applied += 1
             continue
         params = {
             'citation': {'object_type': 'citation', 'namespace': ns, 'native_key': key},
-            'pinned': f"{info['path']}:{info['a']}-{info['b']}@{info['pin']}",
+            'pinned': pinned,
             'quote_sha256': qsha,
             'citing_file': entry['citing_file'],
             'citing_commit': entry['citing_commit'],
@@ -394,7 +416,7 @@ def record_citations(corpus, entries):
             already_applied += 1
         else:
             applied += 1
-        existing.add(key)
+        existing[key] = pinned
     return {'applied': applied, 'already_applied': already_applied, 'skipped': skipped}
 
 

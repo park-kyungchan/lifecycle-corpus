@@ -1398,6 +1398,23 @@ class Refusals(Base):
             lines = self.refused("change_invalid")
             self.assertEqual(lines, [f"change_invalid@{cp.CHANGES}:1"])
 
+    def test_change_kind_unknown(self):
+        """R62: a change row's kind, where present, is publisher or rendition; a row without it is valid."""
+        self.path("new.md").write_text(self.read(DOC) + "A last line.\n", encoding="utf-8")
+        self.assertEqual(self.tool("refresh.py", DOC, "new.md", "--date", "2026-03-02")[0], 0)
+        rows = self.rows(cp.CHANGES)
+        self.assertNotIn("kind", rows[0])
+        for kind in ("publisher", "rendition"):
+            with self.subTest(kind):
+                self.put(cp.CHANGES, [dict(c, kind=kind) for c in rows])
+                self.seal()
+                self.assertEqual(self.codes()[0], set())
+        for kind in ("edited", None, ["publisher"]):
+            with self.subTest(kind):
+                self.put(cp.CHANGES, [dict(c, kind=kind) for c in rows])
+                lines = self.refused("change_kind_unknown")
+                self.assertEqual(lines, [f"change_kind_unknown@{cp.CHANGES}:1"])
+
     def test_superseded_missing(self):
         self.path("new.md").write_text(self.read(DOC) + "A last line.\n", encoding="utf-8")
         self.assertEqual(self.tool("refresh.py", DOC, "new.md", "--date", "2026-03-02")[0], 0)
