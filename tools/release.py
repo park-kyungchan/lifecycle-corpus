@@ -2,6 +2,7 @@
 import argparse
 import contextlib
 import datetime as dt
+import fcntl
 import hashlib
 import importlib.util
 import json
@@ -22,6 +23,8 @@ DEFAULT = os.environ.get('CORPUS_RELEASES', DEFAULT_RELEASES)
 CLIENT = 'corpus-release'
 TIME = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\Z')
 HEX = re.compile(r'[0-9a-f]{16}\Z')
+BUILD_LOCK = '.build.lock'
+POINTER_LOCK = '.current.lock'
 
 class Refusal(Exception):
     pass
@@ -73,6 +76,29 @@ def sums(root):
         result[path.removeprefix('./')] = sha
     return result
 
+def working_digest(path):
+    try:
+        return digest(path)
+    except OSError:
+        return None
+
+@contextlib.contextmanager
+def locked(out, name):
+    # An exclusive lock on a file of the releases directory; a second holder waits.
+    fd = os.open(out / name, os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
 def database(path, immutable=False):
     uri = path.resolve().as_uri() + ('?mode=ro&immutable=1' if immutable else '?mode=ro')
     return sqlite3.connect(uri, uri=True)
@@ -91,12 +117,21 @@ def rulings(path):
 def release_id(manifest):
     return hashlib.sha256(encoded({k: v for k, v in manifest.items() if k != 'release_id'})).hexdigest()[:16]
 
-def publish(out, manifest, source, link=False, quiet=False):
-    out.mkdir(parents=True, exist_ok=True)
-    # Only this tool's abandoned temporary directories are removed.
-    for p in out.glob('.release-*'):
-        if p.is_dir() and not p.is_symlink():
-            shutil.rmtree(p)
+def publish(out, manifest, source, link=False, quiet=False, root=None):
+    try:
+        out.mkdir(parents=True)
+        os.chmod(out, 0o755)
+    except FileExistsError:
+        pass
+    # Every build holds the build lock while its temporary directory exists, so
+    # a .release-* seen under the lock is abandoned by a killed build.
+    with locked(out, BUILD_LOCK):
+        for p in out.glob('.release-*'):
+            if p.is_dir() and not p.is_symlink():
+                shutil.rmtree(p)
+        return seal(out, manifest, source, link, quiet, root)
+
+def seal(out, manifest, source, link, quiet, root):
     tmp = Path(tempfile.mkdtemp(prefix='.release-', dir=out))
     try:
         dest = tmp / 'index.sqlite'
@@ -118,17 +153,28 @@ def publish(out, manifest, source, link=False, quiet=False):
         manifest['release_id'] = release_id(manifest)
         data = encoded(manifest)
         target = out / manifest['release_id']
-        if target.exists():
+        if target.exists() or target.is_symlink():
+            lines = []
+            if not verify(target, root or ROOT, emit=lines.append):
+                failed = [line.split()[1] for line in lines if ' FAILED' in line]
+                refuse('release_damaged', f"{manifest['release_id']} fails verify ({', '.join(failed)})")
             if (target / 'manifest.json').read_bytes() != data:
                 refuse('release_exists', str(target))
             if not quiet:
                 print(manifest['release_id'])
             return manifest['release_id']
-        (tmp / 'manifest.json').write_bytes(data)
+        with open(tmp / 'manifest.json', 'wb') as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
         if not link or dest.stat().st_ino != source.stat().st_ino or dest.stat().st_dev != source.stat().st_dev:
+            sync(dest)
             os.chmod(dest, 0o444)
         os.chmod(tmp / 'manifest.json', 0o444)
+        os.chmod(tmp, 0o755)
+        sync(tmp)
         tmp.rename(target)
+        sync(out)
         if not quiet:
             print(manifest['release_id'])
         return manifest['release_id']
@@ -169,7 +215,7 @@ def build(a):
                     'eval': json.loads(Path(a.eval).read_text()) if a.eval else None, 'parent': a.parent,
                     'built_at': timestamp, 'withdrawn': rulings(a.rulings)}
         return manifest
-    publish(Path(a.out), describe, Path(a.index))
+    publish(Path(a.out), describe, Path(a.index), root=root)
 
 def form(m):
     try:
@@ -191,11 +237,11 @@ def form(m):
     except (TypeError, KeyError, ValueError):
         return False
 
-def verify(directory, root):
+def verify(directory, root, emit=print):
     ok = True
     def check(name, result, detail='invalid'):
         nonlocal ok
-        print(f'verify: {name} ok' if result else f'verify: {name} FAILED {detail}')
+        emit(f'verify: {name} ok' if result else f'verify: {name} FAILED {detail}')
         ok &= bool(result)
     try:
         raw = (directory / 'manifest.json').read_bytes()
@@ -217,9 +263,9 @@ def verify(directory, root):
     except Refusal:
         head = None
     if head is None:
-        print('verify: corpus_commit unknown')
+        emit('verify: corpus_commit unknown')
     elif not valid or head != m['corpus_commit']:
-        print(f'verify: corpus_commit differs {head}')
+        emit(f'verify: corpus_commit differs {head}')
     else:
         try:
             check('sums_sha256', digest(root / 'SHA256SUMS') == m['sums_sha256'])
@@ -227,7 +273,11 @@ def verify(directory, root):
             with contextlib.closing(database(directory / 'index.sqlite', immutable=True)) as db:
                 files = dict(db.execute('SELECT path,sha256 FROM files'))
             stale = set(m['coverage']['stale'])
-            check('file_digests', stale <= files.keys() and all((entries.get(p) != sha) == (p in stale) for p, sha in files.items()))
+            # The index's digests against the checksum list (stale exactly where they differ),
+            # and each indexed file's working bytes against its line of the checksum list,
+            # which the manifest pins by sums_sha256.
+            listed = stale <= files.keys() and all((entries.get(p) != sha) == (p in stale) for p, sha in files.items())
+            check('file_digests', listed and all(relative(p) and working_digest(root / p) == entries[p] for p in files if p in entries))
         except (OSError, ValueError, sqlite3.Error):
             check('file_digests', False)
     return bool(ok)
@@ -239,19 +289,29 @@ def pointer(out):
         return None
 
 def write_pointer(out, ident, expiry):
-    old = pointer(out)
-    if old and old['release_id'] == ident and old['not_after'] == expiry:
-        return
-    previous = old['previous'] if old and old['release_id'] == ident else old['release_id'] if old else None
-    data = {'release_id': ident, 'previous': previous, 'switched_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'not_after': expiry}
-    fd, name = tempfile.mkstemp(prefix='.current-', dir=out)
-    try:
-        with os.fdopen(fd, 'wb') as f:
-            f.write(encoded(data))
-        os.replace(name, out / 'current.json')
-    finally:
-        if os.path.exists(name):
-            os.unlink(name)
+    # Every pointer writer holds the pointer lock while its temporary file exists,
+    # so a .current-* seen under the lock is left by a killed writer.
+    with locked(out, POINTER_LOCK):
+        for p in out.glob('.current-*'):
+            if p.is_symlink() or p.is_file():
+                p.unlink()
+        old = pointer(out)
+        if old and old['release_id'] == ident and old['not_after'] == expiry:
+            return
+        previous = old['previous'] if old and old['release_id'] == ident else old['release_id'] if old else None
+        data = {'release_id': ident, 'previous': previous, 'switched_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'not_after': expiry}
+        fd, name = tempfile.mkstemp(prefix='.current-', dir=out)
+        try:
+            with os.fdopen(fd, 'wb') as f:
+                f.write(encoded(data))
+                f.flush()
+                os.fchmod(f.fileno(), 0o644)
+                os.fsync(f.fileno())
+            os.replace(name, out / 'current.json')
+            sync(out)
+        finally:
+            if os.path.exists(name):
+                os.unlink(name)
 
 def switch(out, ident, root, expiry):
     if not HEX.fullmatch(ident):
@@ -584,13 +644,13 @@ def rollback_walk(out, ident, reason, root):
     write_pointer(out, target, None)
     action_apply('rollback_release', params, req_id)
 
-def reissue_from_manifest(out, ident, withdrawn, quiet=False):
+def reissue_from_manifest(out, ident, withdrawn, quiet=False, root=None):
     m, _ = read_manifest(out, ident)
     if digest(out / ident / 'index.sqlite') != m['index']['sha256']:
         refuse('verify_failed', ident)
     m['parent'] = ident
     m['withdrawn'] = withdrawn
-    return publish(out, m, out / ident / 'index.sqlite', link=True, quiet=quiet)
+    return publish(out, m, out / ident / 'index.sqlite', link=True, quiet=quiet, root=root)
 
 def ruling_walk(out, kind, item, reason, root):
     old = pointer(out)
@@ -621,7 +681,7 @@ def ruling_walk(out, kind, item, reason, root):
         _, served = store_releases()
         if served is not None and ident != served:
             refuse('pointer_differs', f'pointer is {ident}, store serves {served}')
-        target = reissue_from_manifest(out, ident, desired, quiet=True)
+        target = reissue_from_manifest(out, ident, desired, quiet=True, root=root)
     publish_walk(out, target, root)
 
 def main():
@@ -673,12 +733,12 @@ def main():
             ident = old['release_id']
             if not HEX.fullmatch(ident): refuse('release_id', 'invalid current id')
             if a.rulings is not None:
-                reissue_from_manifest(out, ident, rulings(a.rulings))
+                reissue_from_manifest(out, ident, rulings(a.rulings), root=Path(a.corpus).resolve())
             else:
                 if old.get('not_after') is not None: refuse('replica_pointer', 'pointer has not_after')
                 m, _ = read_manifest(out, ident)
                 desired = store_rulings_list(fn_withdrawn_items(), Path(a.corpus).resolve(), m['corpus_commit'])
-                reissue_from_manifest(out, ident, desired)
+                reissue_from_manifest(out, ident, desired, root=Path(a.corpus).resolve())
         else:
             out = Path(a.releases); old = pointer(out); m = json.loads((out / old['release_id'] / 'manifest.json').read_text()) if old else None
             now = a.now or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
