@@ -101,5 +101,52 @@ class ReleaseTest(unittest.TestCase):
         self.git('checkout','--','docs/a.md'); ident = self.build()
         (self.root/'docs/a.md').write_text('new'); self.git('add','.'); self.git('commit','-qm','new')
         self.assertIn('corpus_commit differs', self.verify(ident).stdout)
+    def load(self, name):
+        spec = importlib.util.spec_from_file_location(f'{name}_under_test', SCRIPT.parent / f'{name}.py')
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        return module
+    def add_fts(self, meta=True):
+        self.conn.execute("CREATE VIRTUAL TABLE chunk_fts USING fts5(path UNINDEXED, body, tokenize='unicode61 remove_diacritics 2')")
+        self.conn.execute('INSERT INTO chunk_fts VALUES (?,?)', ('docs/a.md', 'a'))
+        if meta:
+            self.conn.executemany('INSERT INTO meta VALUES (?,?)', [('fts_model','gemini-x'),('fts_prompt_version','p1-7a091b0d'),('fts_rows','1'),('fts_context_rows','1')])
+        self.conn.commit()
+    def test_recipe_context_named_when_the_snapshot_holds_chunk_fts(self):
+        self.add_fts()
+        ident = self.build(); directory = self.out / ident
+        manifest = json.loads((directory / 'manifest.json').read_text())
+        self.assertEqual({'model': 'gemini-x', 'prompt_version': 'p1-7a091b0d', 'rows': 1, 'context_rows': 1}, manifest['recipe']['context'])
+        self.assertEqual({'model','dim','dtype','index_schema','builder_sha256','context'}, set(manifest['recipe']))
+        self.assertIn('verify: manifest_form ok', self.verify(ident).stdout)
+        self.assertTrue(self.load('find').form(manifest))
+        rows = Path(self.tmp.name)/'rulings'; rows.write_text(json.dumps({'item':None,'path':'docs/a.md','ruling':'withdraw','reason':'test'})+'\n')
+        self.run_cli('switch',self.out,ident,'--corpus',self.root)
+        two = self.run_cli('reissue',self.out,'--rulings',rows).stdout.strip()
+        self.assertEqual(manifest['recipe'], json.loads((self.out / two / 'manifest.json').read_text())['recipe'])
+        self.verify(two)
+    def test_recipe_context_absent_keeps_the_five_keys_and_bytes(self):
+        ident = self.build(); raw = (self.out / ident / 'manifest.json').read_bytes()
+        manifest = json.loads(raw)
+        recipe = {'model': 'model', 'dim': 3, 'dtype': 'float16', 'index_schema': 1, 'builder_sha256': hashlib.sha256((self.root / 'tools/build_embeddings.py').read_bytes()).hexdigest()}
+        self.assertEqual(recipe, manifest['recipe'])
+        self.assertEqual(json.dumps(manifest, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode() + b'\n', raw)
+        self.assertTrue(self.load('find').form(manifest))
+    def test_recipe_context_refused_without_its_meta_rows(self):
+        self.add_fts(meta=False)
+        p = self.run_cli('build','--index',self.db,'--out',self.out,'--corpus',self.root,code=2)
+        self.assertIn('index_unreadable', p.stderr); self.assertEqual('', p.stdout)
+        self.assertFalse(self.out.exists() and any(self.out.glob('[0-9a-f]*')))
+    def test_recipe_context_form_of_release_and_find(self):
+        release, find = self.load('release'), self.load('find')
+        ident = self.build(); base = json.loads((self.out / ident / 'manifest.json').read_text())
+        good = {'model': 'm', 'prompt_version': 'p1-7a091b0d', 'rows': 3, 'context_rows': 2}
+        bad = [None, [], {}, dict(good, extra=1), {k: v for k, v in good.items() if k != 'rows'}, dict(good, rows='3'),
+               dict(good, context_rows=4), dict(good, rows=-1), dict(good, model=''), dict(good, prompt_version=7), dict(good, rows=True)]
+        for context, want in [(good, True), (dict(good, rows=0, context_rows=0), True)] + [(b, False) for b in bad]:
+            m = json.loads(json.dumps(base)); m['recipe']['context'] = context
+            self.assertEqual(want, release.form(m), context); self.assertEqual(want, find.form(m), context)
+        m = json.loads(json.dumps(base)); m['recipe'] = list(m['recipe'])
+        self.assertFalse(release.form(m)); self.assertFalse(find.form(m))
+        self.assertTrue(release.form(base)); self.assertTrue(find.form(base))
 
 if __name__ == '__main__': unittest.main()

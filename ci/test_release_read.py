@@ -40,7 +40,7 @@ class ReleaseRead(unittest.TestCase):
         self.make_manifest()
         self.pointer()
 
-    def make_manifest(self, withdrawn=()):
+    def make_manifest(self, withdrawn=(), context=None):
         m = {'schema': 1, 'release_id': self.ident, 'corpus_commit': 'a'*40,
              'sums_sha256': 'b'*64, 'index': {'file':'index.sqlite','bytes':0,'sha256':'c'*64},
              'recipe': {'model':'x','dim':1,'dtype':'float32','index_schema':1,'builder_sha256':'d'*64},
@@ -48,6 +48,8 @@ class ReleaseRead(unittest.TestCase):
              'coverage': {'stale':[], 'unindexed':[]}, 'eval':None, 'parent':None,
              'built_at':'2026-01-01T00:00:00Z',
              'withdrawn':[{'item':'x','path':p,'ruling':'withdraw','reason':'x'} for p in sorted(withdrawn)]}
+        if context is not None:
+            m['recipe']['context'] = context
         (self.directory / 'manifest.json').write_text(json.dumps(m))
 
     def pointer(self, expiry=None):
@@ -75,6 +77,22 @@ class ReleaseRead(unittest.TestCase):
         _, out, _ = self.run_find(['crate'])
         self.assertFalse(any(line.startswith(self.doc + ':') for line in out.splitlines()))
         self.assertRegex(out, r'[1-9][0-9]* withdrawn hits dropped')
+
+    def test_release_recipe_context_served_and_withdrawal(self):
+        context = {'model': 'gemini-x', 'prompt_version': 'p1-7a091b0d', 'rows': 9, 'context_rows': 4}
+        self.make_manifest(context=context)
+        code, out, _ = self.run_find(['crate'])
+        self.assertEqual(code, 0)
+        self.assertIn('release: ' + self.ident, out)
+        self.assertNotIn('unreadable', out)
+        self.assertTrue(any(line.startswith(self.doc + ':') for line in out.splitlines()))
+        self.make_manifest([self.doc], context=context)
+        code, out, _ = self.run_find(['crate'])
+        self.assertIn('release: ' + self.ident, out)
+        self.assertFalse(any(line.startswith(self.doc + ':') for line in out.splitlines()))
+        self.assertRegex(out, r'[1-9][0-9]* withdrawn hits dropped')
+        self.make_manifest(context=dict(context, context_rows=10))
+        self.assertIn('none (current.json unreadable)', self.run_find(['crate'])[1])
 
     def test_expiry_and_unreadable(self):
         self.pointer('2000-01-01T00:00:00Z')

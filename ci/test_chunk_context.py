@@ -129,7 +129,7 @@ class ChunkContext(unittest.TestCase):
             self.assertEqual(set(obj), {"request"})
             req = obj["request"]
             self.assertEqual(set(req), {"contents", "generationConfig"})
-            self.assertEqual(req["generationConfig"], {"temperature": 0, "maxOutputTokens": 512,
+            self.assertEqual(req["generationConfig"], {"temperature": 0, "maxOutputTokens": 2048,
                                                        "responseMimeType": "application/json"})
             self.assertEqual(len(req["contents"]), 1)
             self.assertEqual(req["contents"][0]["role"], "user")
@@ -148,6 +148,27 @@ class ChunkContext(unittest.TestCase):
             self.assertIn(want, text)
         again, _ = self.requests(out=self.work / "again.jsonl")
         self.assertEqual(again, lines)
+
+    def test_chunk_context_max_output_tokens_flag_outside_the_prompt_version(self):
+        self.assertEqual(self.cc.PROMPT_VERSION, "p1-7a091b0d")
+        default, _ = self.requests()
+        lines, stdout = self.requests("--max-output-tokens", 4096, out=self.work / "big.jsonl")
+        self.assertIn("requests: 6 chunks,", stdout)
+        self.assertEqual(len(lines), len(default))
+        for old, new in zip(default, lines):
+            old, new = json.loads(old)["request"], json.loads(new)["request"]
+            self.assertEqual(new["generationConfig"]["maxOutputTokens"], 4096)
+            self.assertEqual(new["contents"], old["contents"])
+            self.assertEqual(new["contents"][0]["parts"][0]["text"].split("\n")[1], "prompt p1-7a091b0d")
+            self.assertEqual(dict(new["generationConfig"], maxOutputTokens=2048), old["generationConfig"])
+        low, _ = self.requests("--max-output-tokens", 1, out=self.work / "low.jsonl")
+        self.assertEqual(json.loads(low[0])["request"]["generationConfig"]["maxOutputTokens"], 1)
+        for bad in ("0", "8193", "x", "-1", "2.5"):
+            code, out, err = self.run_cc("requests", "--index", self.index, "--out", self.work / "bad.jsonl",
+                                         "--corpus-root", self.corpus, "--max-output-tokens", bad)
+            self.assertEqual((code, out), (2, ""), bad)
+            self.assertIn("chunk_context: usage: --max-output-tokens", err)
+        self.assertFalse((self.work / "bad.jsonl").exists())
 
     def test_chunk_context_request_lines_survive_splitlines(self):
         rel = "docs/separators.md"

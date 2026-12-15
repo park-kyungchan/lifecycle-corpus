@@ -2059,6 +2059,19 @@ def _valid_release_time(value):
     except ValueError:
         return False
 
+_RECIPE = {'model','dim','dtype','index_schema','builder_sha256'}
+_CONTEXT = {'model','prompt_version','rows','context_rows'}
+
+def _recipe_form(r):
+    # The recipe of tools/release.py: five keys, or six with the context of tools/build_fts.py.
+    if set(r) == _RECIPE:
+        return True
+    c = r.get('context')
+    count = lambda v: type(v) is int and v >= 0
+    return (set(r) == _RECIPE | {'context'} and isinstance(c, dict) and set(c) == _CONTEXT
+            and isinstance(c['model'], str) and bool(c['model']) and isinstance(c['prompt_version'], str) and bool(c['prompt_version'])
+            and count(c['rows']) and count(c['context_rows']) and c['context_rows'] <= c['rows'])
+
 def form(m):
     try:
         return (isinstance(m, dict) and set(m) == {'schema','release_id','corpus_commit','sums_sha256','index','recipe','counts','coverage','eval','parent','built_at','withdrawn'} and m['schema'] == 1
@@ -2067,7 +2080,7 @@ def form(m):
                 and isinstance(m['sums_sha256'], str) and bool(re.fullmatch('[0-9a-f]{64}', m['sums_sha256']))
                 and set(m['index']) == {'file','bytes','sha256'} and m['index']['file'] == 'index.sqlite'
                 and isinstance(m['index']['bytes'], int) and m['index']['bytes'] >= 0 and bool(re.fullmatch('[0-9a-f]{64}', m['index']['sha256']))
-                and set(m['recipe']) == {'model','dim','dtype','index_schema','builder_sha256'}
+                and isinstance(m['recipe'], dict) and _recipe_form(m['recipe'])
                 and set(m['counts']) == {'files','chunks','by_root','by_class'}
                 and set(m['coverage']) == {'stale','unindexed'}
                 and all(isinstance(m['coverage'][k], list) and all(isinstance(x, str) for x in m['coverage'][k]) and m['coverage'][k] == sorted(set(m['coverage'][k])) for k in ('stale','unindexed'))
