@@ -158,18 +158,45 @@ def validate_action(state, action_type, params, role, client):
                 return out_refused('submission_criteria', 'replaces must be served release', failed=[{'code': 'replaces_not_served', 'detail': str(rep_key)}])
             prev = state['search_releases'][cur]
             for metric in ('sealed_documentation', 'sealed_writing', 'sealed_transcript'):
-                if metric in rel and metric in prev and rel[metric] < prev[metric]:
+                if prev.get(metric) is not None and (rel.get(metric) is None or rel[metric] < prev[metric]):
                     return out_refused(
                         'submission_criteria',
-                        f'{metric} regressed',
-                        failed=[{'code': 'eval_regression', 'detail': f'{metric} {rel[metric]} < {prev[metric]}'}],
+                        f'{metric} failed release_gate',
+                        failed=[{'code': 'release_gate_failed', 'detail': f'{metric} {rel.get(metric)} < {prev[metric]}'}],
                     )
-            if 'authority_defects' in rel and 'authority_defects' in prev and rel['authority_defects'] > prev['authority_defects']:
+            if prev.get('authority_defects') is not None and (rel.get('authority_defects') is None or rel['authority_defects'] > prev['authority_defects']):
                 return out_refused(
                     'submission_criteria',
-                    'authority_defects regressed',
-                    failed=[{'code': 'authority_regression', 'detail': 'authority_defects increased'}],
+                    'authority_defects failed release_gate',
+                    failed=[{'code': 'release_gate_failed', 'detail': f"authority_defects {rel.get('authority_defects')} > {prev['authority_defects']}"}],
                 )
+        return None
+
+    if action_type == 'record_release_eval':
+        required = {
+            'search_release', 'sealed_documentation', 'sealed_writing',
+            'sealed_transcript', 'authority_defects', 'eval_digest',
+        }
+        if set(params) != required:
+            return out_refused('invalid_parameter', 'record_release_eval requires all eval fields')
+        key = check_ref(params.get('search_release'), 'search_release', ns)
+        if not key:
+            return out_refused('invalid_parameter', 'invalid search_release id')
+        for f in ('sealed_documentation', 'sealed_writing', 'sealed_transcript'):
+            v = params.get(f)
+            if not isinstance(v, int) or isinstance(v, bool) or not (0 <= v <= 1000):
+                return out_refused('invalid_parameter', f'invalid {f}')
+        ad = params.get('authority_defects')
+        if not isinstance(ad, int) or isinstance(ad, bool) or ad < 0:
+            return out_refused('invalid_parameter', 'invalid authority_defects')
+        if not isinstance(params.get('eval_digest'), str) or not params['eval_digest']:
+            return out_refused('invalid_parameter', 'invalid eval_digest')
+        cur = served_release(state)
+        if cur != key:
+            return out_refused('submission_criteria', 'release is not the served release', failed=[{'code': 'not_the_served_release', 'detail': key}])
+        rel = state['search_releases'][key]
+        if any(rel.get(f) is not None for f in ('sealed_documentation', 'sealed_writing', 'sealed_transcript', 'authority_defects', 'eval_digest')):
+            return out_refused('submission_criteria', 'eval already recorded', failed=[{'code': 'eval_already_recorded', 'detail': key}])
         return None
 
     if action_type == 'rollback_release':
@@ -247,6 +274,11 @@ def apply_mutation(state, action_type, params):
         rec = state['search_releases'][key]
         rec['status'] = 'published'
         rec['replaces'] = params.get('replaces')
+    elif action_type == 'record_release_eval':
+        key = params['search_release']['native_key']
+        rec = state['search_releases'][key]
+        for field in ('sealed_documentation', 'sealed_writing', 'sealed_transcript', 'authority_defects', 'eval_digest'):
+            rec[field] = params[field]
     elif action_type == 'rollback_release':
         key = params['search_release']['native_key']
         rec = state['search_releases'][key]

@@ -489,8 +489,8 @@ def action_role(action_type):
     return 'corpus_intake' if action_type in ('propose_release', 'record_citation') else 'corpus_steward'
 
 def request_id_for(action_type, parameters):
-    if action_type == 'withdraw_publication':
-        return f'withdraw_publication-{secrets.token_hex(8)}'
+    if action_type in ('withdraw_publication', 'record_release_eval'):
+        return f'{action_type}-{secrets.token_hex(8)}'
     h = hashlib.sha256(canonical_json(parameters).encode('utf-8')).hexdigest()[:16]
     return f'{action_type}-{h}'
 
@@ -575,17 +575,77 @@ def read_manifest(out, ident):
         refuse('verify_failed', ident)
     return m, hashlib.sha256(raw).hexdigest()
 
-def propose_params(ident, m, manifest_digest, ns):
-    params = {
-        'search_release': obj_id('search_release', ident, ns),
-        'manifest_digest': manifest_digest,
-        'corpus_commit': m['corpus_commit'],
-        'recipe': canonical_json(m['recipe']),
-    }
-    if m.get('parent') is not None:
-        params['parent'] = obj_id('search_release', m['parent'], ns)
-    ev = m.get('eval')
-    if isinstance(ev, dict) and isinstance(ev.get('misses'), int) and not isinstance(ev.get('misses'), bool):
+SCORE_FIELDS = ('sealed_documentation', 'sealed_writing', 'sealed_transcript', 'authority_defects', 'eval_digest')
+
+def is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+def validate_sealed_eval(ev, ident):
+    if not isinstance(ev, dict):
+        refuse('eval_failed', 'eval must be a JSON object')
+    if not is_int(ev.get('misses')):
+        refuse('eval_failed', 'eval misses must be an integer')
+    if not isinstance(ev.get('by_class'), dict):
+        refuse('eval_failed', 'eval missing by_class')
+    auth = ev.get('authority')
+    if not isinstance(auth, dict) or not is_int(auth.get('transcript_first')):
+        refuse('eval_failed', 'eval missing authority.transcript_first')
+    gold_sha = ev.get('gold_sha256')
+    if not isinstance(gold_sha, str) or not gold_sha:
+        refuse('eval_failed', 'eval missing gold_sha256')
+    rel = ev.get('release')
+    if rel is not None and rel != ident:
+        refuse('eval_mismatch', f'eval release {rel} != {ident}')
+    return ev
+
+def read_eval_file(path, ident):
+    try:
+        ev = json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, UnicodeDecodeError, ValueError) as e:
+        refuse('eval_failed', f'{path}: {e}')
+    return validate_sealed_eval(ev, ident)
+
+def run_gold_eval(out, ident, gold_path):
+    eval_tool = Path(__file__).resolve().parent / 'eval_retrieval.py'
+    if not eval_tool.is_file():
+        refuse('eval_failed', f'missing {eval_tool}')
+    with tempfile.TemporaryDirectory(prefix='corpus-eval-') as tmp:
+        tmp_path = Path(tmp)
+        os.symlink((out / ident).resolve(), tmp_path / ident)
+        cur = {
+            'release_id': ident,
+            'previous': None,
+            'switched_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'not_after': None,
+        }
+        (tmp_path / 'current.json').write_bytes(encoded(cur))
+        cmd = [
+            sys.executable, '-I', '-B', str(eval_tool),
+            '--sealed', '--gold', str(Path(gold_path).resolve()),
+            '--mode', 'lexical', '--max', '10',
+            '--releases', str(tmp_path),
+        ]
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True)
+        except OSError as e:
+            refuse('eval_failed', str(e))
+    if p.returncode != 0:
+        detail = (p.stderr or p.stdout).strip() or f'exit {p.returncode}'
+        refuse('eval_failed', detail)
+    try:
+        ev = json.loads(p.stdout)
+    except ValueError as e:
+        refuse('eval_failed', f'invalid eval JSON: {e}')
+    return validate_sealed_eval(ev, ident)
+
+def obtain_eval(out, ident, eval_path, gold_path):
+    if eval_path is not None:
+        return read_eval_file(eval_path, ident)
+    return run_gold_eval(out, ident, gold_path)
+
+def eval_scores(ev):
+    scores = {}
+    if isinstance(ev, dict) and is_int(ev.get('misses')):
         by_class = ev.get('by_class')
         if isinstance(by_class, dict):
             for cls_name, param_name in (
@@ -599,18 +659,32 @@ def propose_params(ident, m, manifest_digest, ns):
                     if isinstance(hit_at, dict):
                         v = hit_at.get('10')
                         if isinstance(v, (int, float)) and not isinstance(v, bool):
-                            params[param_name] = int(round(1000 * v))
+                            scores[param_name] = int(round(1000 * v))
         auth = ev.get('authority')
         if isinstance(auth, dict):
             tf = auth.get('transcript_first')
-            if isinstance(tf, int) and not isinstance(tf, bool):
-                params['authority_defects'] = tf
+            if is_int(tf):
+                scores['authority_defects'] = tf
         gold = ev.get('gold_sha256')
         if isinstance(gold, str) and gold:
-            params['eval_digest'] = gold
+            scores['eval_digest'] = gold
+    return scores
+
+def propose_params(ident, m, manifest_digest, ns, ev=None):
+    params = {
+        'search_release': obj_id('search_release', ident, ns),
+        'manifest_digest': manifest_digest,
+        'corpus_commit': m['corpus_commit'],
+        'recipe': canonical_json(m['recipe']),
+    }
+    if m.get('parent') is not None:
+        params['parent'] = obj_id('search_release', m['parent'], ns)
+    params.update(eval_scores(m.get('eval') if ev is None else ev))
     return params
 
-def publish_walk(out, ident, root):
+def publish_walk(out, ident, root, eval_path=None, gold_path=None):
+    if eval_path is not None and gold_path is not None:
+        refuse('usage', '--eval and --gold are mutually exclusive')
     m, manifest_digest = read_manifest(out, ident)
     old = pointer(out)
     if old and old.get('not_after') is not None:
@@ -629,7 +703,8 @@ def publish_walk(out, ident, root):
             write_pointer(out, ident, None)
         return
     if ident not in releases:
-        params = propose_params(ident, m, manifest_digest, ns)
+        ev = obtain_eval(out, ident, eval_path, gold_path) if (eval_path is not None or gold_path is not None) else None
+        params = propose_params(ident, m, manifest_digest, ns, ev=ev)
         action_apply('propose_release', params, request_id_for('propose_release', params))
     if not verify(out / ident, root):
         refuse('verify_failed', ident)
@@ -640,6 +715,19 @@ def publish_walk(out, ident, root):
     action_validate('publish_release', pub_params, pub_req_id)
     write_pointer(out, ident, None)
     action_apply('publish_release', pub_params, pub_req_id)
+
+def record_eval_walk(out, ident, eval_path=None, gold_path=None):
+    if (eval_path is None) == (gold_path is None):
+        refuse('usage', 'exactly one of --eval or --gold is required')
+    read_manifest(out, ident)
+    ev = obtain_eval(out, ident, eval_path, gold_path)
+    scores = eval_scores(ev)
+    missing = [f for f in SCORE_FIELDS if f not in scores]
+    if missing:
+        refuse('eval_incomplete', ', '.join(missing))
+    ns = store_namespace()
+    params = {'search_release': obj_id('search_release', ident, ns), **scores}
+    action_apply('record_release_eval', params, request_id_for('record_release_eval', params))
 
 def rollback_walk(out, ident, reason, root):
     if not HEX.fullmatch(ident):
@@ -726,7 +814,8 @@ def main():
     r = sub.add_parser('rollback'); r.add_argument('releases', nargs='?', default=default_out); r.add_argument('--release'); r.add_argument('--reason'); r.add_argument('--corpus', default=str(ROOT))
     q = sub.add_parser('reissue'); q.add_argument('releases', nargs='?', default=default_out); q.add_argument('--rulings'); q.add_argument('--corpus', default=str(ROOT))
     t = sub.add_parser('status'); t.add_argument('releases', nargs='?', default=default_out); t.add_argument('--json', action='store_true'); t.add_argument('--now'); t.add_argument('--corpus', default=str(ROOT))
-    pub = sub.add_parser('publish'); pub.add_argument('releases', nargs='?', default=default_out); pub.add_argument('id'); pub.add_argument('--corpus', default=str(ROOT))
+    pub = sub.add_parser('publish'); pub.add_argument('releases', nargs='?', default=default_out); pub.add_argument('id'); pub.add_argument('--eval'); pub.add_argument('--gold'); pub.add_argument('--corpus', default=str(ROOT))
+    reval = sub.add_parser('record-eval'); reval.add_argument('releases', nargs='?', default=default_out); reval.add_argument('id'); reval.add_argument('--eval'); reval.add_argument('--gold'); reval.add_argument('--corpus', default=str(ROOT))
     rec = sub.add_parser('reconcile'); rec.add_argument('releases', nargs='?', default=default_out); rec.add_argument('--corpus', default=str(ROOT))
     w = sub.add_parser('withdraw'); w.add_argument('releases', nargs='?', default=default_out); w.add_argument('item'); w.add_argument('--reason', required=True); w.add_argument('--corpus', default=str(ROOT))
     rst = sub.add_parser('restore'); rst.add_argument('releases', nargs='?', default=default_out); rst.add_argument('item'); rst.add_argument('--reason', required=True); rst.add_argument('--corpus', default=str(ROOT))
@@ -740,7 +829,9 @@ def main():
         elif a.command == 'switch':
             switch(Path(a.releases), a.id, Path(a.corpus), a.not_after)
         elif a.command == 'publish':
-            publish_walk(Path(a.releases), a.id, Path(a.corpus).resolve())
+            publish_walk(Path(a.releases), a.id, Path(a.corpus).resolve(), eval_path=a.eval, gold_path=a.gold)
+        elif a.command == 'record-eval':
+            record_eval_walk(Path(a.releases), a.id, eval_path=a.eval, gold_path=a.gold)
         elif a.command == 'reconcile':
             out = Path(a.releases); old = pointer(out)
             if not old: refuse('no_current', 'no current release')
