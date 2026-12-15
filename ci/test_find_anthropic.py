@@ -68,9 +68,17 @@ class FindAnthropic(unittest.TestCase):
         self.assertEqual(len(tail), 2)
         self.assertTrue(tail[1].startswith("  - re-read each cited range: copy every qualifier"))
 
-    def test_the_default_root_is_palantir(self):
-        code, out, _ = self.run_find("crate")
-        self.assertEqual((code, out), (1, "no hits for crate; searched 0 files\n"))
+    def test_the_default_call_reads_every_root_and_root_narrows_it(self):
+        hits, out = self.hits("crate")
+        self.assertTrue(out.startswith("find: 6 hits for crate in 4 of 5 files searched;"), out)
+        self.assertEqual(hits, self.hits("--root", "anthropic", "crate")[0])
+        self.assertIn("answer checklist: the answer form of anthropic/START.md", out)
+        for root, n in (("palantir", 0), ("docs", 1), ("youtube", 0)):
+            code, out, _ = self.run_find("--root", root, "crate")
+            self.assertEqual((code, out), (1, f"no hits for crate; searched {n} files\n"), root)
+        code, out, _ = self.run_find("outside")
+        self.assertEqual(code, 0, out)
+        self.assertIn("\ndocs/other/a.md:1-1 · 1 lines · docs · undated · (no heading)\n", out)
 
     def test_an_unknown_root_is_a_usage_error(self):
         for args in (["--root", "nowhere", "crate"], ["--root"], ["crate", "--root="]):

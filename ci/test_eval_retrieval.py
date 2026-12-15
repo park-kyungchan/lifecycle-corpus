@@ -139,13 +139,14 @@ class Lexical(Base):
         r = self.lexical()
         self.assertEqual(r["mode"], "lexical")
         self.assertIsNone(r["vector_db"])
-        self.assertEqual((r["n"], r["searched"]), (6, 3))
+        self.assertEqual((r["n"], r["searched"]), (6, 4))
         self.assertEqual(r["hit_at"], {"3": 0.667, "5": 0.667, "10": 0.667})
         self.assertEqual(r["misses"], ["r-miss"])
-        self.assertEqual(r["unsearched"], ["r-api", "r-dup", "r-talk"])
+        # youtube/ is searched by the offline call; a same_as copy and an API body are not
+        self.assertEqual(r["unsearched"], ["r-api", "r-dup"])
         self.assertEqual(r["by_class"]["documentation"], {"n": 2, "hit_at": {"3": 0.5, "5": 0.5, "10": 0.5}})
         self.assertEqual(r["by_class"]["blog"], {"n": 1, "hit_at": {"3": 1.0, "5": 1.0, "10": 1.0}})
-        self.assertEqual(r["by_class"]["transcript"], {"n": 0, "hit_at": {"3": None, "5": None, "10": None}})
+        self.assertEqual(r["by_class"]["transcript"], {"n": 1, "hit_at": {"3": 1.0, "5": 1.0, "10": 1.0}})
         self.assertIsInstance(r["median_seconds"], float)
 
     def test_the_output_is_one_object_with_sorted_keys_and_out_writes_the_same_text(self):
@@ -156,7 +157,7 @@ class Lexical(Base):
         self.assertEqual(list(json.loads(out)), sorted(json.loads(out)))
         self.assertEqual(out, json.dumps(json.loads(out), sort_keys=True, ensure_ascii=False, indent=2) + "\n")
 
-    def test_every_offline_root_is_called_with_the_question_words_minus_the_stop_list(self):
+    def test_lexical_default_call_is_one_call_without_root_of_the_question_words_minus_the_stop_list(self):
         calls = []
         real = self.ev.load_find()
         real_main = real.main
@@ -169,8 +170,8 @@ class Lexical(Base):
             self.write_gold([ROWS[0]])
             code, _, err = self.run_eval()
         self.assertEqual(code, 0, err)
-        self.assertEqual(calls, [["stamp", "written", "gate", "--root", "palantir", "--max", "10"],
-                                 ["stamp", "written", "gate", "--root", "anthropic", "--max", "10"]])
+        # one call a question, no --root: one ranking over every root of the offline call
+        self.assertEqual(calls, [["stamp", "written", "gate", "--max", "10"]])
 
     def test_the_stop_list_and_the_words(self):
         self.assertEqual(self.ev.arguments("When does the Automation mute ITSELF after 3 failing-effects?"),
@@ -178,12 +179,12 @@ class Lexical(Base):
         self.assertEqual(self.ev.words("Ünï-code, v2.0"), ["n", "code", "v2", "0"])
 
     def test_the_median_is_of_the_seconds_of_the_searched_rows(self):
-        ticks = iter([0, 1, 10, 13, 20, 22])
+        ticks = iter([0, 1, 10, 13, 20, 22, 30, 34])
         with mock.patch.object(self.ev, "time", types.SimpleNamespace(perf_counter=lambda: next(ticks))):
             r = self.lexical()
-        self.assertEqual(r["median_seconds"], 2.0)
+        self.assertEqual(r["median_seconds"], 2.5)
 
-    def test_max_cuts_the_interleaved_list(self):
+    def test_max_cuts_the_returned_list(self):
         self.write_gold([row("r-late", "crate key chosen once never reused", RULES, (3, 3))])
         self.assertEqual(self.lexical("--max", "1")["hit_at"], {"3": 0.0, "5": 0.0, "10": 0.0})
         self.assertEqual(self.lexical("--max", "1")["misses"], ["r-late"])
@@ -230,9 +231,9 @@ class Lexical(Base):
         self.write_gold([a, b, ROWS[2]])
         result = self.lexical("--sealed")
         self.assertEqual(result["by_stratum"]["first_proof"]["n"], 1)
-        self.assertEqual(result["by_stratum"]["slide"]["n"], 0)
-        self.assertEqual(result["authority"], {"rows": 2, "transcript_first": 1})
-        self.assertEqual((result["misses"], result["unsearched"]), (1, 1))
+        self.assertEqual(result["by_stratum"]["slide"]["n"], 1)
+        self.assertEqual(result["authority"], {"rows": 2, "transcript_first": 2})
+        self.assertEqual((result["misses"], result["unsearched"]), (1, 0))
         self.assertEqual(result["gold_sha256"], hashlib.sha256(self.gold.read_bytes()).hexdigest())
         self.assertIsNone(result["release"])
 
@@ -274,9 +275,6 @@ class Scoring(unittest.TestCase):
         self.assertEqual(self.ev.fractions([1, 4, 9, None]), {"3": 0.25, "5": 0.5, "10": 0.75})
         self.assertEqual(self.ev.fractions([1, 2, 12]), {"3": 0.667, "5": 0.667, "10": 0.667})
         self.assertEqual(self.ev.fractions([]), {"3": None, "5": None, "10": None})
-
-    def test_interleave_by_rank(self):
-        self.assertEqual(self.ev.interleave([[1, 2, 3], [4], []]), [1, 4, 2, 3])
 
     def test_the_shared_run_of_four_words(self):
         text = "The stamp is written by the yard clerk"
@@ -501,11 +499,10 @@ class RealGold(unittest.TestCase):
             under = all(d["path"].startswith("youtube/") for d in r["deciding"])
             self.assertEqual(r["class"] == "transcript", under, r["id"])
 
-    def test_the_offline_call_can_return_every_row_but_the_transcripts(self):
+    def test_the_offline_call_can_return_every_row_transcripts_included(self):
         find = self.ev.load_find()
         ids = self.ev.searchable(find, "lexical", ROOT, self.rows)
-        self.assertEqual({r["id"] for r in self.rows if r["id"] not in ids},
-                         {r["id"] for r in self.rows if r["class"] == "transcript"})
+        self.assertEqual({r["id"] for r in self.rows if r["id"] not in ids}, set())
 
 
 if __name__ == "__main__":

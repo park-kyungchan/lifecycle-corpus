@@ -1,39 +1,48 @@
-"""Search the Palantir copies and talk transcripts with Python re: ranked path:a-b with heading context.
+"""Search the corpus offline with Python: ranked path:a-b with heading context, from every root.
 
   python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--hybrid] [--vector-db PATH] [--project ID]
 
---root names the root searched: palantir (the default) or anthropic (specs/anthropic.md R17); with
---hybrid, --root defaults to all and also accepts docs, youtube, and all. The checklist of anthropic/
-is built the same way from its records; its hits are all writing, so it gives no classes line.
+--root names the root searched: palantir, anthropic, docs, youtube or all (the default, with or without
+--hybrid). The checklist of anthropic/ is built the same way from its records.
 
-Default (without --hybrid) is 100% offline with zero network calls. With --hybrid, combines lexical
-search with Vertex AI gemini-embedding-001 semantic search over a local SQLite vector DB via
+Default (without --hybrid) is 100% offline: no socket, no process, no index. With --hybrid, combines
+lexical search with Vertex AI gemini-embedding-001 semantic search over a local SQLite vector DB via
 Reciprocal Rank Fusion (1 / (60 + rank)), while preserving every conflict, announced, published,
 alias, source-class, and answer checklist guarantee of palantir/START.md.
 
-Each argument is a word; an argument that holds white space (quoted in the shell) is a phrase, its
-words in order with only white space between them. A word or phrase matches case-insensitively where
-it begins a word ("limit" finds "limits"). Every word must occur within WINDOW lines of a matching
-line, or in the heading path above it. Words are expanded through palantir/index/aliases.jsonl when
-that file exists: a word or phrase equal to an alias's old or new name also finds the other name.
+The default call (find()): each argument is a term, lower-cased; a single word of STOPWORDS is dropped;
+an argument that holds white space (quoted in the shell) is a phrase, its words in order with only
+white space between them, and counts as one term. A term matches case-insensitively where it begins
+a word ("limit" finds "limits"). Terms are expanded through the aliases.jsonl of palantir/ (and
+anthropic/) when that file exists: a term equal to an alias's old or new name also finds the other
+name. The unit of ranking is a section: from a heading (or the first searched line) to the next
+heading, a section with only its heading joined to the next, one over 40 lines cut into pieces of at
+most 40 lines. A section that holds at least one term is a hit (OR). Hits are ranked by BM25 (k1 1.2,
+b 0.75; a unit's length its words; document frequency and average length over every section read by
+the call), plus the term's weight times TITLE_BOOST for a term in the file's title and HEAD_BOOST for
+one in the section's heading path; equal scores by class (documentation and docs, then writing and
+synthesis, then talks and transcripts), then path, then line.
 
-Searched: palantir/docs/** (an API endpoint page under docs/<product>/api/ only above its last line
-"Content as served (<kind>), as JSON: <raw path>", R57, or above an inline "## Content as served"
-JSON body), palantir/writing/** and the "## Transcript" section of each palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every README.md and INDEX.md of talks/,
-each copy whose manifest record holds same_as (cite the copy it names), and each copy whose record
-holds publisher_state "removed" (its publisher removed it; it stays in the manifest, R61), with the
-conflict values and alias records on it.
+Searched without --root: palantir, anthropic, docs and youtube. palantir: palantir/docs/** (an API
+endpoint page under docs/<product>/api/ only above its last line "Content as served (<kind>), as JSON:
+<raw path>", R57, or above an inline "## Content as served" JSON body), palantir/writing/** and the
+"## Transcript" section of each palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every
+README.md and INDEX.md of talks/, each copy whose manifest record holds same_as (cite the copy it
+names), and each copy whose record holds publisher_state "removed" (its publisher removed it; it stays
+in the manifest, R61), with the conflict values and alias records on it. anthropic: anthropic/writing/**
+under the same rules. docs: every docs/**/*.md. youtube: every youtube/**/*.md but README.md and
+INDEX.md. No front matter is searched.
 
-One block a hit, ranked: words found in the title first, then in the heading path, then the density
-of the words in the section, then documentation before writing before talks, then path and line.
-At most PER_FILE hits a file and --max hits (default 20) are shown, and at most 20,480 bytes:
+One block a hit, ranked as above. At most PER_FILE hits a file and --max hits (default 20) are shown, and at most 20,480 bytes:
 
   <path>:<a>-<b> · <n> lines · <class> · <copy date or talk date> · <heading path>
     <line>: <the matching line>
       <note>                 (at most NOTES a hit)
 
-<a>-<b> is the enclosing section (the nearest heading above to the line before the next heading),
-at most 40 lines around the match; <n> the number of lines of the file. The notes put the facts of
+<a>-<b> is the unit ranked (its blank first and last lines left out), at most 40 lines; the line shown
+is its first with the most terms, a line that is no heading before a heading; <n> the number of lines
+of the file. With --hybrid, the lexical part keeps the window rule of search_file() (every word within
+WINDOW lines or in the heading path) and its section of at most 40 lines around the match. The notes put the facts of
 the registries next to the hit (specs/palantir.md R54):
 
   conflict <id>: ...       a record of palantir/index/conflicts.jsonl with a value on the hit's lines
@@ -48,15 +57,18 @@ the registries next to the hit (specs/palantir.md R54):
                            an alias record whose old or new name (of two words or more) is in the
                            hit's heading path or matching line
 
-Before the hits, a "registry:" block names once the conflicts whose text holds every word and the
-aliases one of whose names holds them (or is in the words). After them, an "answer checklist:" of at
+Before the hits, a "registry:" block (one a root with records) names once the conflicts whose text
+holds every term and the aliases one of whose names holds them (or is in the words). After them, an "answer checklist:" of at
 most CHECKLIST_LINES lines, built only from what the output showed, says what the answer must hold (the
 answer form of palantir/START.md): a line a conflict named (both values, the current one, both
 passages, the other out of date), the newest announced date, the classes of the hits when they are not
-documentation alone, both names of an alias, and always the qualifiers line. Exit 0 with hits; 1 without ("no hits for
-<words>; searched <n> files"); 2 on a usage error. Builds no index; Python 3, standard library only.
+documentation alone, both names of an alias, and always the qualifiers line. Its head names the
+START.md of the root searched (palantir's when the call reads it). Exit 0 with hits; 1 without ("no
+hits for <words>; searched <n> files": no section of the files read holds a term); 2 on a usage error.
+Builds no index; Python 3, standard library only.
 """
 import array
+import bisect
 import datetime
 import heapq
 import hashlib
@@ -126,6 +138,19 @@ HYBRID_STOPWORDS = frozenset({
     "has", "have", "how", "in", "into", "is", "it", "not", "of", "on", "or", "that", "the", "this",
     "to", "was", "were", "what", "when", "where", "which", "who", "why", "with",
 })
+OFFLINE_ROOTS = HYBRID_ROOTS
+STOPWORDS = frozenset((
+    "a an the and or but nor so yet of to in on at by for from with without into onto over under about after"
+    " before between during through while as is are was were be been being am do does did done doing have"
+    " has had having it its this that these those there their they them he she his her we our us you your i"
+    " me my what which who whom whose when where why how if then than can could should would will shall may"
+    " might must not no also just very more most some any each every").split())
+BM25_K1 = 1.2
+BM25_B = 0.75
+TITLE_BOOST = 1.0
+HEAD_BOOST = 0.5
+WORD_CHARS = frozenset("0123456789abcdefghijklmnopqrstuvwxyz")
+MARK = re.compile(r"^(?: {0,3}(?:\x60{3}|~{3})|#)", re.M)
 ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentials.json")
 YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
@@ -195,14 +220,9 @@ def parse(argv):
                 terms.append([w.lower() for w in words])
     if not terms:
         raise UsageError("no words to search for")
-    if hybrid:
-        root = root or "all"
-        if root not in HYBRID_ROOT_CHOICES:
-            raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")
-    else:
-        root = root or "palantir"
-        if root not in ROOTS:
-            raise UsageError(f"--root wants one of {', '.join(ROOTS)}, not {root!r}")
+    root = root or "all"
+    if root not in HYBRID_ROOT_CHOICES:
+        raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")
     return terms, cap, root, hybrid, vector_db, project, releases, expired_ok, explicit_db
 
 
@@ -1743,44 +1763,278 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     return 0, "".join(out)
 
 
-def find(root, terms, cap, state=None):
-    """(exit code, output text)."""
+# ---- the offline call: BM25 over the sections of every root (no index, no socket, no process) -------
+
+def root_files(corpus_root, name, manifest=None):
+    """The files the offline call reads under one root, as paths from the corpus root, in byte order:
+    for palantir and anthropic the files of candidates(); for docs every *.md; for youtube every *.md
+    but a README.md or INDEX.md. Leaves the module bound to the root when it is palantir or anthropic."""
+    if name in ROOTS:
+        use(name)
+        return candidates(corpus_root, records(corpus_root)[0] if manifest is None else manifest)
+    base = corpus_root / name
+    if not base.is_dir():
+        return []
+    out = [p.relative_to(corpus_root).as_posix() for p in base.rglob("*.md")
+           if p.is_file() and not (name == "youtube" and p.name in ("README.md", "INDEX.md"))]
+    return sorted(out, key=lambda s: s.encode("utf-8"))
+
+
+def offline_terms(terms):
+    """The terms the offline call ranks by: a word of STOPWORDS dropped, a phrase kept whole."""
+    return [t for t in terms if len(t) > 1 or t[0] not in STOPWORDS]
+
+
+def heading_lines(text, start):
+    """[(line index, level, text)] of the headings at or after line `start`, outside fenced code, read
+    as outline() reads them; only the lines that can open a fence or a heading are looked at."""
+    heads, fence, line_no, pos = [], None, 0, 0
+    for m in MARK.finditer(text):
+        p = m.start()
+        line_no += text.count("\n", pos, p)
+        pos = p
+        if line_no < start:
+            continue
+        e = text.find("\n", p)
+        line = text[p:] if e < 0 else text[p:e]
+        f = FENCE.match(line)
+        if fence is None and f:
+            fence = f.group(1)[0]
+        elif fence is not None and f and f.group(1)[0] == fence:
+            fence = None
+        elif fence is None:
+            h = HEADING.match(line)
+            if h:
+                heads.append((line_no, len(h.group(1)), h.group(2)))
+    return heads
+
+
+def sections_of(rel, lines, start, heads):
+    """(first, end, units): the searched lines [first, end) of a file (a talk's "## Transcript" section,
+    else the lines after the front matter) and its units of ranking, each [a, e) of a section (from a
+    heading, or the first searched line, to the next heading; a section with no line but its heading
+    and blank lines joined to the next one), a section over SPAN lines cut into the fewest pieces of
+    near-equal length of at most SPAN lines."""
+    first, end = start, len(lines)
+    if rel.startswith("palantir/talks/"):
+        first = end = 0
+        for k, (i, level, title) in enumerate(heads):
+            if level == 2 and title == "Transcript":
+                first = i + 1
+                end = next((j for j, lv, _ in heads[k + 1:] if lv <= 2), len(lines))
+                break
+    if first >= end:
+        return first, end, []
+    at = {i for i, _, _ in heads}
+    starts = [first] + [i for i in sorted(at) if first < i < end]
+    units, merged, pending = [], [], None
+    for s, e in zip(starts, starts[1:] + [end]):
+        if e < end and not any(lines[j].strip() for j in range(s + 1 if s in at else s, e)):
+            pending = s if pending is None else pending
+            continue
+        merged.append((s if pending is None else pending, e))
+        pending = None
+    for s, e in merged:
+        n = e - s
+        size = -(-n // -(-n // SPAN))
+        units.extend((a, min(e, a + size)) for a in range(s, e, size))
+    return first, end, units
+
+
+def offset_of(lines, i):
+    """The offset in the text of the first character of line i."""
+    return sum(len(x) + 1 for x in lines[:i])
+
+
+def scan_file(corpus_root, rel, name, rec, dates, regs, lows, needles):
+    """(units, words, found) of one file: its number of units of ranking, the number of words of its
+    searched lines, and for each unit holding a term a hit with the count of each term (tf), the
+    unit's number of words (dl) and the line it is shown by (the first with the most terms, a line
+    that is no heading before a heading). lows are
+    the patterns of regs without the look-behind and IGNORECASE, matched on the lower-cased lines,
+    a match that does not begin a word passed over as the look-behind would."""
+    data = (corpus_root / rel).read_bytes()
+    text = data.decode("utf-8", errors="replace")
+    if "/api/" in rel and name in ROOTS:
+        cut = API_BODY.search(text)
+        if cut:
+            text = text[:cut.start()]
+    lines = text.split("\n")
+    fm, start = front_matter(lines)
+    heads = heading_lines(text, start)
+    first, end, units = sections_of(rel, lines, start, heads)
+    if not units:
+        return 0, 0, []
+    body = "\n".join(lines[first:end])
+    words = len(body.split())
+    low = body.lower()
+    present = [k for k, ns in enumerate(needles) if any(n in low for n in ns)]
+    if not present:
+        return len(units), words, []
+    tf, on = {}, {}     # unit index -> {term: count}; line -> the terms on it
+    unit_starts = [a for a, _ in units]
+    for k in present:
+        line_no, pos, at, search = first, 0, 0, lows[k].search
+        while True:
+            m = search(low, at)
+            if m is None:
+                break
+            p = m.start()
+            if p and low[p - 1] in WORD_CHARS:
+                at = p + 1
+                continue
+            at = m.end()
+            line_no += low.count("\n", pos, p)
+            pos = p
+            got = on.get(line_no)
+            if got is None:
+                on[line_no] = {k}
+            else:
+                got.add(k)
+            got = tf.setdefault(bisect.bisect_right(unit_starts, line_no) - 1, {})
+            got[k] = got.get(k, 0) + 1
+    if not tf:
+        return len(units), words, []
+    count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+    title = rec.get("title") or fm.get("title") or ""
+    in_title = frozenset(k for k in present if regs[k].search(title))
+    if name in ROOTS:
+        cls, date = class_name(rel), date_of(rel, rec, fm, dates)
+    else:
+        cls, date = _plain_class_and_date(name, rel, fm)
+    head_at, stacks, stack = [], [], ()
+    for j, level, h in heads:
+        stack = tuple(x for x in stack if x[0] < level) + ((level, h),)
+        head_at.append(j)
+        stacks.append(" › ".join(x for _, x in stack))
+    marked, at = sorted(on), set(head_at)
+    found = []
+    for u, counts in sorted(tf.items()):
+        a, e = units[u]
+        b = e - 1
+        i = max(marked[bisect.bisect_left(marked, a):bisect.bisect_left(marked, e)],
+                key=lambda j: (len(on[j]), j not in at, -j))
+        dl = len(" ".join(lines[a:e]).split())
+        while a < i and not lines[a].strip():
+            a += 1
+        while b > i and not lines[b].strip():
+            b -= 1
+        k = bisect.bisect_right(head_at, i) - 1
+        path = stacks[k] if k >= 0 else ""
+        found.append({"rel": rel, "a": a, "b": b, "i": i, "tf": counts, "dl": dl, "in_title": in_title,
+                      "in_head": [k for k in range(len(regs)) if regs[k].search(path)] if path else [],
+                      "on_line": len(on[i]), "cls": cls, "date": date, "count": count,
+                      "source": rec.get("source"), "path": path or title or "(no heading)",
+                      "line": clip(lines[i], next((m.group(0) for k in sorted(on[i])
+                                                   for m in [regs[k].search(lines[i])] if m), ""))})
+    return len(units), words, found
+
+
+def bm25(hits, n_units, n_words, n_terms):
+    """Score each hit: BM25 (BM25_K1, BM25_B) of the terms in its unit, document frequency and average
+    length over the n_units units read, plus, for each term in the file's title or the unit's heading
+    path, its weight (idf) times TITLE_BOOST or HEAD_BOOST."""
+    df = [0] * n_terms
+    for h in hits:
+        for k in h["tf"]:
+            df[k] += 1
+    n = max(n_units, 1)
+    avgdl = max(n_words / n, 1.0)
+    idf = [math.log(1 + (n - d + 0.5) / (d + 0.5)) for d in df]
+    for h in hits:
+        norm = BM25_K1 * (1 - BM25_B + BM25_B * h["dl"] / avgdl)
+        s = sum(idf[k] * f * (BM25_K1 + 1) / (f + norm) for k, f in h["tf"].items())
+        s += sum(idf[k] * TITLE_BOOST for k in h["in_title"])
+        s += sum(idf[k] * HEAD_BOOST for k in h["in_head"])
+        h["score"] = round(s, 9)
+
+
+def offline_rank(h):
+    return (-h["score"], CLASS_RANK.get(h["cls"].split(":")[0], 3), h["rel"].encode("utf-8"), h["i"])
+
+
+def find(root, terms, cap, state=None, root_name="all"):
+    """(exit code, output text) of the offline call: the sections of every root named (all: palantir,
+    anthropic, docs and youtube) that hold at least one term, ranked by bm25()."""
     state = state if state is not None else release_state()
-    manifest, dates = records(root)
-    alias_recs = alias_records(root, manifest)
-    alts = expand(terms, aliases(alias_recs))
+    names = list(OFFLINE_ROOTS) if root_name == "all" else [root_name]
+    ctxs = {}
+    for name in names:
+        if name in ROOTS and (root / name).is_dir():
+            use(name)
+            manifest, dates = records(root)
+            alias_recs = alias_records(root, manifest)
+            ctxs[name] = {"manifest": manifest, "dates": dates, "alias_recs": alias_recs,
+                          "confs": conflict_records(root, manifest), "al": Aliases(alias_recs),
+                          "changes": Changes(root, manifest)}
+    kept = offline_terms(terms)
+    alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
+    alts = [a for k, a in enumerate(alts) if a not in alts[:k]]
     regs = [pattern(a) for a in alts]
+    lows = [re.compile("|".join(r"\s+".join(re.escape(w) for w in words) for words in a)) for a in alts]
     needles = [sorted({max(words, key=len) for words in a}) for a in alts]
-    files = candidates(root, manifest)
-    hits = []
-    for rel in files:
-        hits.extend(search_file(root, rel, manifest.get(rel, {}), dates, regs, needles))
+    hits, n_files, n_units, n_words = [], 0, 0, 0
+    for name in names:
+        ctx = ctxs.get(name, {"manifest": {}, "dates": {}})
+        rels = root_files(root, name, ctx["manifest"]) if name not in ROOTS or name in ctxs else []
+        n_files += len(rels)
+        for rel in rels:
+            if name in ROOTS:
+                use(name)
+            u, w, found = scan_file(root, rel, name, ctx["manifest"].get(rel, {}), ctx["dates"], regs, lows,
+                                     needles)
+            n_units += u
+            n_words += w
+            hits.extend(found)
+    bm25(hits, n_units, n_words, len(regs))
     state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
     hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
     words = shown(terms)
     if not hits:
-        return 1, f"no hits for {words}; searched {len(files)} files\n" + release_line(state)
-    hits.sort(key=rank)
+        return 1, f"no hits for {words}; searched {n_files} files\n" + release_line(state)
+    hits.sort(key=offline_rank)
     per, picked = {}, []
     for h in hits:
         if per.get(h["rel"], 0) < PER_FILE:
             per[h["rel"]] = per.get(h["rel"], 0) + 1
             picked.append(h)
     nfiles = len({h["rel"] for h in hits})
-    head = (f"find: {len(hits)} hits for {words} in {nfiles} of {len(files)} files searched;"
+    head = (f"find: {len(hits)} hits for {words} in {nfiles} of {n_files} files searched;"
             f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b within"
             f" its file's lines, and use the indented notes\n")
     head += release_line(state)
-    confs, al = conflict_records(root, manifest), Aliases(alias_recs)
-    changes = Changes(root, manifest)
-    reg, ids, names, facts = registry(terms, regs, confs, al)
-    seen = {"conflicts": ids, "pages": set(), "names": names, "facts": facts}
+    seen = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
+    reg = ""
+    for name, ctx in ctxs.items():
+        use(name)
+        text, ids, shown_names, facts = registry(kept, regs, ctx["confs"], ctx["al"])
+        reg += text
+        seen["conflicts"] |= ids
+        seen["names"] |= shown_names
+        seen["facts"] += facts
+    if root_name in ROOTS:
+        primary, extra, normal = root_name, (), False
+    else:
+        primary, extra, normal = next(iter(ctxs), "palantir"), HYBRID_EXTRA_LABELS, True
+    confs = [c for ctx in ctxs.values() for c in ctx["confs"]]
+    al = Aliases([r for ctx in ctxs.values() for r in ctx["alias_recs"]])
+
+    def footer(shown_hits):
+        use(primary)
+        return checklist(seen["facts"], shown_hits, confs, al, extra_labels=extra, normalize_writing=normal)
+
     out, size, n, shown_hits = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0, []
     for h in picked[:cap]:
         before = {k: list(v) if isinstance(v, list) else set(v) for k, v in seen.items()}
-        b = block(h, notes_of(h, confs, changes, al, seen, regs))
+        ctx = ctxs.get(h["rel"].split("/", 1)[0])
+        if ctx is not None:
+            use(h["rel"].split("/", 1)[0])
+            notes = notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
+        else:
+            notes = []
+        b = block(h, notes)
         tail = f"... {len(hits) - n - 1} more hits not shown: add a word, or quote a phrase\n"
-        foot = checklist(seen["facts"], shown_hits + [h], confs, al)
+        foot = footer(shown_hits + [h])
         if size + sum(len(x.encode("utf-8")) for x in (b, tail, foot)) > LIMIT:
             seen = before
             break
@@ -1790,7 +2044,7 @@ def find(root, terms, cap, state=None):
         n += 1
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
-    out.append(checklist(seen["facts"], shown_hits, confs, al))
+    out.append(footer(shown_hits))
     return 0, "".join(out)
 
 
@@ -1896,8 +2150,7 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
             sys.stderr.write(f"find: {e}\n")
             return 2
     else:
-        use(name)
-        code, text = find(root, terms, cap, state=state)
+        code, text = find(root, terms, cap, state=state, root_name=name)
     LIMIT = original_limit
     sys.stdout.buffer.write((warning + text).encode("utf-8"))
     sys.stdout.flush()

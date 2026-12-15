@@ -42,9 +42,11 @@ Search first, from the corpus root (the directory that holds anthropic/), with t
 ```
 python3 -I -B tools/find.py --root anthropic <words...> [--max N]
 python3 -I -B tools/find.py --root anthropic "prompt caching" price
+python3 -I -B tools/find.py <words...>   # every root: palantir/, anthropic/, docs/, youtube/
 ```
 
-Words are ANDed within 3 lines; a quoted argument is a phrase. Each hit gives path:a-b (its section), the line count of its file, `writing: <kind>`, the published and copy dates and the heading path. Exit 1 means no hits; try other words before calling a fact absent.
+Offline, no index, no network: sections are ranked by BM25. A section that holds any of the words is a hit; rarer and repeated words rank higher, words in the title or heading higher still; common words (the, of, how) are dropped; a quoted argument is a phrase.
+Each hit gives path:a-b (its section), the line count of its file, `writing: <kind>`, the published and copy dates and the heading path. Exit 1 means no section of the roots searched holds any of the words; try other words before calling a fact absent.
 
 ## Cells
 
