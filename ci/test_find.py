@@ -4,6 +4,7 @@ Each test copies the invented fixture tree and the program into a scratch tree, 
 needs and runs the program there, as an agent would from the corpus root.
 """
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -11,6 +12,7 @@ import math
 import pathlib
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -71,8 +73,10 @@ class Base(unittest.TestCase):
         lines = out.splitlines()
         self.assertTrue(lines[0].startswith("find: "), out)
         k, self.registry = 1, []
-        if len(lines) > 1 and lines[1].startswith("registry: "):
-            k = 2
+        while k < len(lines) and lines[k].startswith(("release: ", "search: ")):
+            k += 1  # the release line (R30) and the line naming the path taken (R41)
+        if len(lines) > k and lines[k].startswith("registry: "):
+            k += 1
             while k < len(lines) and lines[k].startswith("  "):
                 self.registry.append(lines[k][2:])
                 k += 1
@@ -149,7 +153,7 @@ class Find(Base):
         self.assertEqual(self.hits("zander", "yard")[0][:3], ("palantir/docs/widgetry/ledger/fish.md", 1, 3))
         # a word of the stop list is dropped; a phrase keeps its words
         self.assertEqual(self.hits("the", "zander"), self.hits("zander"))
-        self.assertEqual(self.no_hits("the", "of"), f"no hits for the of; searched {SEARCHED + 2} files\n")
+        self.assertEqual(self.no_hits("the", "of"), f"no hits for the of; searched {SEARCHED + 2} files\nsearch: scan\n")
 
     def test_a_quoted_argument_is_a_phrase(self):
         self.assertEqual([(h[0], h[6]) for h in self.hits("a row is written")], [(RULES, 3)])
@@ -195,7 +199,7 @@ class Find(Base):
         self.write(TALK2, (self.root / TALK2).read_text(encoding="utf-8").replace(
             "- A rule is checked", f"- A {word} rule is checked"))
         out = self.no_hits(word)
-        self.assertEqual(out, f"no hits for {word}; searched {SEARCHED} files\n")
+        self.assertEqual(out, f"no hits for {word}; searched {SEARCHED} files\nsearch: scan\n")
         self.assertEqual([h[0] for h in self.hits("one crate by its key")], [API])
 
     def test_aliases_find_the_old_and_the_new_name(self):
@@ -348,7 +352,7 @@ class Find(Base):
 
     def test_no_hits_and_usage(self):
         self.assertEqual(self.no_hits("nothing-like-this", "zyzzyva"),
-                         f"no hits for nothing-like-this zyzzyva; searched {SEARCHED} files\n")
+                         f"no hits for nothing-like-this zyzzyva; searched {SEARCHED} files\nsearch: scan\n")
         for args in ([], ["--max", "0"], ["--max"], ["crate", "--max", "x"], ["--bogus", "crate"]):
             with self.subTest(args):
                 code, out, err = self.run_find(*args)
@@ -555,6 +559,316 @@ class OfflineAllRoots(Base):
         self.assertEqual(calls, [["pecks", "gate", "--max", "10"]])
         r = json.loads(out.getvalue())
         self.assertEqual((r["searched"], r["unsearched"], r["by_class"]["transcript"]["hit_at"]["3"]), (1, [], 1.0))
+
+
+def load_tool(name, alias=None):
+    spec = importlib.util.spec_from_file_location(alias or f"fts_{name}", ROOT / "tools" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class FtsDefault(Base):
+    """The default call over a served release whose recipe holds context and whose index holds the
+    table chunk_fts of tools/build_fts.py (specs/corpus.md R41); --scan and every other release scan."""
+
+    IDENT = "fedcba9876543210"
+    CONTEXT = {"model": "m", "prompt_version": "p1-7a091b0d", "rows": 9, "context_rows": 1}
+    YT = "youtube/demo/2026-02-05-abc123.md"
+
+    def setUp(self):
+        super().setUp()
+        shutil.copytree(ROOT / "ci" / "fixtures" / "anthropic" / "valid", self.root, dirs_exist_ok=True)
+        self.write("docs/other/kiwi.md", "# Kiwi notes\n\nThe kiwi pecks at the gate.\n")
+        self.write(self.YT, "---\ntitle: Kiwi Demo\nchannel: DemoChan\nupload_date: \"2026-02-05\"\n---\n"
+                            "# Kiwi Demo\n\n[00:00] A kiwi talk about the gate.\n")
+        self.fts = load_tool("build_fts")
+        self.work = pathlib.Path(tempfile.mkdtemp(dir=self.root.parent))
+        self.addCleanup(shutil.rmtree, self.work, True)
+        self.releases = self.root / "releases"
+
+    def sha(self, rel):
+        return hashlib.sha256((self.root / rel).read_bytes()).hexdigest()
+
+    def table(self, rows, name="crafted.sqlite"):
+        """An index holding only chunk_fts, one row a (path, a, b, heading, body, context, questions),
+        each row's sha256 its working file's."""
+        path = self.work / name
+        db = sqlite3.connect(path)
+        db.execute(self.fts.CREATE)
+        db.executemany("INSERT INTO chunk_fts VALUES (?,?,?,?,?,?,?,?,?,?)",
+                       [(rel, a, b, self.sha(rel), "x", "x", head, body, ctx, qs)
+                        for rel, a, b, head, body, ctx, qs in rows])
+        db.commit()
+        db.close()
+        return path
+
+    def built(self, contexts=()):
+        """A build copy made as the Lead makes it: chunks of tools/build_embeddings.py over the scratch
+        corpus, chunk_context rows of model m for the chunks of the paths given, then tools/build_fts.py."""
+        cc = self.fts.context_tool()
+        builder = cc.builder()
+        path = self.work / "built.sqlite"
+        db = builder.init_db(path, dim=1, dtype="float32")
+        chunks = {}
+        for root_name, rel, rec, dates in builder.discover_files(self.root, ("palantir", "anthropic", "docs",
+                                                                            "youtube")):
+            sha, n, found = builder.chunk_file(self.root, root_name, rel, rec, dates)
+            for c in found:
+                db.execute("INSERT INTO chunks(path, root, start_line, end_line, heading, source_class, doc_date,"
+                           " sha256, preview, embedding) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                           (c["path"], c["root"], c["start_line"], c["end_line"], c["heading"], c["source_class"],
+                            c["doc_date"], c["sha256"], c["preview"], b"\0\0\0\0"))
+                chunks.setdefault(rel, []).append(c)
+            db.execute("INSERT INTO files VALUES (?,?,?,?,?,?)", (rel, root_name, sha, n, len(found), "now"))
+        db.execute(cc.TABLE)
+        for rel, (context, questions) in dict(contexts).items():
+            c = chunks[rel][0]
+            db.execute("INSERT INTO chunk_context VALUES (?,?,?,?,?,?,?,?,?,?)",
+                       (rel, c["start_line"], c["end_line"], c["sha256"], "m", cc.PROMPT_VERSION, context,
+                        json.dumps(questions), 1, 1))
+        db.commit()
+        db.close()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(self.fts.main(["--index", str(path), "--model", "m", "--corpus-root", str(self.root)]),
+                             0, err.getvalue())
+        return path, chunks
+
+    def serve(self, index=None, context=True, withdrawn=()):
+        d = self.releases / self.IDENT
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        m = {"schema": 1, "release_id": self.IDENT, "corpus_commit": "a" * 40, "sums_sha256": "b" * 64,
+             "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+             "recipe": {"model": "x", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64},
+             "counts": {"files": 0, "chunks": 0, "by_root": {}, "by_class": {}},
+             "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+             "built_at": "2026-01-01T00:00:00Z",
+             "withdrawn": [{"item": "x", "path": p, "ruling": "withdraw", "reason": "x"} for p in sorted(withdrawn)]}
+        if context:
+            m["recipe"]["context"] = self.CONTEXT
+        (d / "manifest.json").write_text(json.dumps(m))
+        if index is not None:
+            shutil.copy2(index, d / "index.sqlite")
+        (self.releases / "current.json").write_text(json.dumps(
+            {"release_id": self.IDENT, "previous": None, "switched_at": "2026-01-01T00:00:00Z", "not_after": None}))
+
+    def head(self, out):
+        lines = out.splitlines()
+        return lines[1:3]
+
+    def test_fts_default_ranks_chunk_fts_of_a_release_with_context(self):
+        index, chunks = self.built({DOC: ("How a crate is tracked from yard to gate.", ["who writes the zebrafinch",
+                                                                                           "what is a quokka"])})
+        self.serve(index)
+        # a word only in the context or the questions of a chunk: no file holds it, the table does
+        code, out, _ = self.run_find("--scan", "zebrafinch")
+        self.assertEqual((code, out.splitlines()[-1]), (1, "search: scan"), out)
+        code, out, err = self.run_find("zebrafinch")
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(self.head(out), [f"release: {self.IDENT} · built 2026-01-01T00:00:00Z · 0 stale rows dropped"
+                                          " · 0 withdrawn hits dropped", "search: fts"])
+        (hit,) = self.blocks("zebrafinch")
+        c = chunks[DOC][0]
+        # the chunk's stored range and heading; no line holds a term: the range's first non-empty line
+        self.assertEqual((hit["path"], hit["a"], hit["b"], hit["cls"], hit["date"], hit["head"]),
+                         (DOC, c["start_line"], c["end_line"], "documentation", "copied 2026-01-15", c["heading"]))
+        lines = (self.root / DOC).read_text(encoding="utf-8").split("\n")
+        first = next(j for j in range(c["start_line"] - 1, c["end_line"]) if lines[j].strip())
+        self.assertEqual((hit["n"], hit["text"]), (first + 1, lines[first].strip()))
+        self.assertEqual(hit["count"], len(lines) - 1)
+        self.assertEqual([h["path"] for h in self.blocks("quokka")], [DOC])
+        # the line shown is the range's first line that holds a term
+        (hit,) = [h for h in self.blocks("zebrafinch", "buyer") if h["path"] == DOC]
+        self.assertEqual(hit["text"], "The stamp is written by the yard clerk at the gate, never by the buyer.")
+        # every root is read; --root keeps the rows under it
+        got = {h["path"].split("/", 1)[0] for h in self.blocks("crate", "kiwi", "--max", "50")}
+        self.assertEqual(got, {"palantir", "anthropic", "docs", "youtube"})
+        self.assertEqual({h["path"] for h in self.blocks("--root", "youtube", "kiwi")}, {self.YT})
+        self.assertEqual({h["path"] for h in self.blocks("--root", "docs", "kiwi")}, {"docs/other/kiwi.md"})
+
+    def test_fts_default_scores_by_bm25_with_the_column_weights_then_class_path_and_line(self):
+        find = load_tool("find", "fts_find_weights")
+        self.assertEqual(find.FTS_TEXT_WEIGHTS, (0, 0, 0, 0, 0, 0, 2.0, 1.0, 0.0, 0.0))
+        self.assertEqual(find.FTS_WEIGHTS, (0, 0, 0, 0, 0, 0, 2.0, 1.0, 1.0, 1.0))
+        self.assertEqual((find.FTS_TEXT_BLEND, find.FTS_CTX_BLEND, find.FTS_TITLE_BOOST, find.FTS_TRANSCRIPT_FACTOR),
+                         (0.5, 1.0, 2.0, 0.90))
+        same = "The emu walks the yard.\nNothing else."
+        for rel in ("docs/zz.md", "docs/00-emu.md", "youtube/demo/2026-01-01-emu.md", "palantir/talks/fair1/fair1-01.md"):
+            if not (self.root / rel).exists():
+                self.write(rel, "# Emu\n\n" + same + "\n")
+        rows = [("docs/zz.md", 1, 4, "Emu", same, "", ""),
+                ("docs/00-emu.md", 1, 4, "Emu", same, "", ""),
+                ("youtube/demo/2026-01-01-emu.md", 1, 4, "Emu", same, "", ""),
+                ("palantir/talks/fair1/fair1-01.md", 1, 4, "Emu", same, "", ""),
+                ("docs/other/kiwi.md", 3, 3, "Ostrich notes", "an emu and an ostrich", "", ""),
+                ("docs/other/a.md", 1, 1, "Kiwi", "plain words", "emu", "where is the ostrich"),
+                ("anthropic/writing/academy/intro.md", 1, 2, "Nothing", "nothing", "", "")]
+        index = self.table(rows)
+        self.serve(index)
+        db = sqlite3.connect(index)
+        weighted = [r[0] for r in db.execute(
+            "SELECT path FROM chunk_fts WHERE chunk_fts MATCH ? ORDER BY"
+            " (0.5 * (-bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,0.0,0.0))"
+            "  + 1.0 * (-bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,1.0,1.0))) DESC, path",
+            ('"emu" OR "ostrich"',))]
+        db.close()
+        got = [(h["path"], h["a"], h["b"]) for h in self.blocks("emu", "ostrich")]
+        self.assertEqual({p for p, _, _ in got}, set(weighted))
+        # equal scores: documentation and docs, then synthesis, then talks; transcript gets 0.90 factor
+        tie = [p for p, _, _ in got if p in {r[0] for r in rows[:4]}]
+        self.assertEqual(tie, ["docs/zz.md", "docs/00-emu.md", "palantir/talks/fair1/fair1-01.md",
+                               "youtube/demo/2026-01-01-emu.md"])
+        # the stored range is the hit's range, not cut to 40 lines; at most 3 hits a file
+        self.write("docs/other/long.md", "# Long\n\n" + "".join(f"line {k} of the yak\n" for k in range(100)))
+        self.serve(self.table([("docs/other/long.md", 1, 102, "Long", "yak", "", "")], "long.sqlite"))
+        self.assertEqual([(h["a"], h["b"], h["n"]) for h in self.blocks("yak")], [(1, 102, 3)])
+        self.serve(self.table([("docs/other/long.md", k, k, "Long", "yak", "", "") for k in range(3, 9)], "six.sqlite"))
+        self.assertEqual([(h["a"], h["b"]) for h in self.blocks("yak", "--max", "10")], [(3, 3), (4, 4), (5, 5)])
+        self.assertEqual(self.no_hits("--root", "palantir", "yak").splitlines()[-1], "search: fts")
+
+    def test_fts_default_blended_score_title_boost_and_transcript_factor(self):
+        # 1. Blended text+context BM25: body match outranks context-only match of equal full-column BM25
+        self.write("docs/other/ctx-only.md", "# Plain\n\nNothing relevant here.\n")
+        self.write("docs/other/body-hit.md", "# Plain\n\nThe narwhal swims north.\n")
+        self.write("docs/other/filler1.md", "# Filler\n\nOrdinary text without the rare word.\n")
+        self.write("docs/other/filler2.md", "# Filler\n\nMore ordinary text without the rare word.\n")
+        blend_rows = [
+            ("docs/other/ctx-only.md", 1, 3, "Plain", "Nothing relevant here", "The narwhal swims north", ""),
+            ("docs/other/body-hit.md", 1, 3, "Plain", "The narwhal swims north", "Nothing relevant here", ""),
+            ("docs/other/filler1.md", 1, 3, "Filler", "Ordinary text without the rare word", "", ""),
+            ("docs/other/filler2.md", 1, 3, "Filler", "More ordinary text without the rare word", "", ""),
+        ]
+        self.serve(self.table(blend_rows, "blend.sqlite"))
+        got = [h["path"] for h in self.blocks("narwhal")]
+        self.assertEqual(got, ["docs/other/body-hit.md", "docs/other/ctx-only.md"])
+
+        # 2. Manifest title boost (+2.0 per distinct matching expanded term from ctxs manifest):
+        #    DOC has manifest title "Ledger overview", RULES has "Ledger rules".
+        #    Give RULES higher raw BM25 (repeated term) and DOC one mention, then query "overview" + "narwhal":
+        #    DOC gets +2.0 from manifest title "overview" and overtakes RULES.
+        title_rows = [
+            (RULES, 1, 3, "Plain", "narwhal narwhal narwhal", "", ""),
+            (DOC, 1, 3, "Plain", "narwhal", "", ""),
+            ("docs/other/filler1.md", 1, 3, "Filler", "Ordinary text", "", ""),
+            ("docs/other/filler2.md", 1, 3, "Filler", "More ordinary text", "", ""),
+        ]
+        self.serve(self.table(title_rows, "title.sqlite"))
+        # Without title-matching term, RULES (3x narwhal) beats DOC (1x narwhal)
+        self.assertEqual([h["path"] for h in self.blocks("narwhal")], [RULES, DOC])
+        # With "overview" (in DOC's manifest title, absent from both chunks), DOC gets +2.0 and beats RULES
+        self.assertEqual([h["path"] for h in self.blocks("narwhal", "overview")], [DOC, RULES])
+
+        # 3. Transcript 0.90 factor: youtube/ row with slightly better raw BM25 (shorter body) ranks below docs/
+        self.write("docs/other/doc-longer.md", "# Topic\n\nThe platypus lives in a quiet river today.\n")
+        self.write("youtube/demo/2026-02-06-short.md",
+                   "---\ntitle: Short\nchannel: DemoChan\nupload_date: \"2026-02-06\"\n---\n"
+                   "# Short\n\nThe platypus lives in a quiet river.\n")
+        tx_rows = [
+            ("docs/other/doc-longer.md", 1, 3, "Topic", "The platypus lives in a quiet river today", "", ""),
+            ("youtube/demo/2026-02-06-short.md", 1, 8, "Short", "The platypus lives in a quiet river", "", ""),
+            ("docs/other/filler1.md", 1, 3, "Filler", "Ordinary text without the rare word", "", ""),
+            ("docs/other/filler2.md", 1, 3, "Filler", "More ordinary text without the rare word", "", ""),
+            ("docs/other/kiwi.md", 1, 3, "Kiwi", "The kiwi pecks at the gate", "", ""),
+        ]
+        tx_idx = self.table(tx_rows, "tx.sqlite")
+        # Confirm raw blended BM25 actually favors the shorter youtube row before the 0.90 factor
+        db = sqlite3.connect(tx_idx)
+        raw = {p: 0.5 * (-t) + 1.0 * (-c) for p, t, c in db.execute(
+            "SELECT path, bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,0.0,0.0),"
+            " bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,1.0,1.0) FROM chunk_fts WHERE chunk_fts MATCH '\"platypus\"'")}
+        db.close()
+        self.assertGreater(raw["youtube/demo/2026-02-06-short.md"], raw["docs/other/doc-longer.md"])
+        self.assertLess(raw["youtube/demo/2026-02-06-short.md"] * 0.90, raw["docs/other/doc-longer.md"])
+        self.serve(tx_idx)
+        self.assertEqual([h["path"] for h in self.blocks("platypus")],
+                         ["docs/other/doc-longer.md", "youtube/demo/2026-02-06-short.md"])
+
+    def test_fts_default_terms_are_quoted_fts5_strings_with_aliases(self):
+        find = load_tool("find", "fts_find_query")
+        self.assertEqual(find.fts_query([[["crate", "key"], ["yard", "key"]], [['a"b']], [["—"]], [["crate", "key"]]]),
+                         '"crate key" OR "yard key" OR "a""b"')
+        index, _ = self.built()
+        self.serve(index)
+        for words in (["NEAR(kiwi", "gate)"], ["kiwi", "AND", "OR", "NOT"], ["heading:", "kiwi"], ["body:kiwi", "kiwi"], ["kiwi*"], ["^kiwi"],
+                      ["kiwi", "-", "+", "{body}"], ['"kiwi'], ["kiwi):("]):
+            with self.subTest(words):
+                code, out, err = self.run_find(*words)
+                self.assertEqual((code, err), (0, ""), out)
+                self.assertIn("search: fts", out)
+                self.assertIn("docs/other/kiwi.md:", out)
+        # a quoted argument is a phrase; stop words are dropped; a word of no letter matches nothing
+        self.assertEqual({h["path"] for h in self.blocks("pecks at the")}, {"docs/other/kiwi.md"})
+        self.assertEqual(self.hits("the", "pecks", "of"), self.hits("pecks"))
+        self.assertEqual(self.no_hits("—", "…").splitlines()[-1], "search: fts")
+        # an alias of palantir/index/aliases.jsonl expands a term as in the scan
+        scan = {h[0] for h in self.hits("--scan", "--root", "palantir", "crate key")}
+        self.assertIn(ANN, scan)
+        self.assertIn(ANN, {h[0] for h in self.hits("--root", "palantir", "crate key")})
+
+    def test_fts_default_drops_stale_and_withdrawn_rows_and_counts_them(self):
+        index, chunks = self.built()
+        self.serve(index, withdrawn=["docs/other/kiwi.md"])
+        code, out, _ = self.run_find("kiwi")
+        self.assertEqual(code, 0)
+        n = len(chunks["docs/other/kiwi.md"])
+        self.assertEqual(self.head(out), [f"release: {self.IDENT} · built 2026-01-01T00:00:00Z · 0 stale rows dropped"
+                                          f" · {n} withdrawn hits dropped", "search: fts"])
+        self.assertNotIn("docs/other/kiwi.md:", out)
+        self.serve(index)
+        self.write(self.YT, (self.root / self.YT).read_text(encoding="utf-8") + "A later line.\n")
+        code, out, _ = self.run_find("kiwi")
+        self.assertEqual(self.head(out), [f"release: {self.IDENT} · built 2026-01-01T00:00:00Z · {len(chunks[self.YT])}"
+                                          " stale rows dropped · 0 withdrawn hits dropped", "search: fts"])
+        self.assertNotIn(self.YT + ":", out)
+        (self.root / "docs/other/kiwi.md").unlink()
+        code, out, _ = self.run_find("--root", "docs", "kiwi")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out, f"no hits for kiwi; searched 2 files\nrelease: {self.IDENT} · built 2026-01-01T00:00:00Z"
+                              f" · {n} stale rows dropped · 0 withdrawn hits dropped\nsearch: fts\n")
+
+    def test_fts_default_scan_flag_and_a_release_without_the_table_or_context_scan(self):
+        index, _ = self.built()
+        self.serve(context=False)
+        scan = self.run_find("crate", "kiwi")
+        self.assertEqual(scan[0], 0)
+        self.assertEqual(self.head(scan[1])[1], "search: scan")
+        self.serve(index, context=False)
+        self.assertEqual(self.run_find("crate", "kiwi"), scan)
+        self.serve(index)
+        self.assertEqual(self.run_find("--scan", "crate", "kiwi"), scan)
+        self.assertEqual(self.head(self.run_find("crate", "kiwi")[1])[1], "search: fts")
+        self.serve()  # context, no index.sqlite
+        self.assertEqual(self.run_find("crate", "kiwi"), scan)
+        no_table = self.work / "chunks-only.sqlite"
+        sqlite3.connect(no_table).execute("CREATE TABLE chunks(path TEXT)").connection.close()
+        self.serve(no_table)
+        self.assertEqual(self.run_find("crate", "kiwi"), scan)
+        code, out, err = self.run_find("--scan", "--hybrid", "kiwi")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("usage: python3 -I -B tools/find.py", err)
+        self.assertIn("[--scan]", err)
+
+    def test_fts_default_opens_no_socket_starts_no_process_and_writes_nothing(self):
+        index, _ = self.built()
+        self.serve(index)
+        find = load_tool("find", "fts_find_offline")
+        before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        boom = mock.Mock(side_effect=AssertionError("network or process"))
+        out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+        with mock.patch("socket.socket", boom), mock.patch("socket.create_connection", boom), \
+                mock.patch("subprocess.Popen", boom), mock.patch("subprocess.run", boom), \
+                contextlib.redirect_stdout(out):
+            code = find.main(["kiwi", "gate"], root=self.root, releases=self.releases)
+        out.flush()
+        text = out.buffer.getvalue().decode("utf-8")
+        self.assertEqual(code, 0, text)
+        self.assertIn("search: fts", text)
+        self.assertIn(self.YT + ":", text)
+        boom.assert_not_called()
+        self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}, before)
+        self.assertEqual(self.run_find("kiwi", "gate")[1], text)
 
 
 if __name__ == "__main__":

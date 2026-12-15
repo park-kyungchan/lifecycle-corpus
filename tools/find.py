@@ -1,11 +1,11 @@
 """Search the corpus offline with Python: ranked path:a-b with heading context, from every root.
 
-  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--hybrid] [--vector-db PATH] [--project ID]
+  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--scan] [--hybrid] [--vector-db PATH] [--project ID]
 
 --root names the root searched: palantir, anthropic, docs, youtube or all (the default, with or without
 --hybrid). The checklist of anthropic/ is built the same way from its records.
 
-Default (without --hybrid) is 100% offline: no socket, no process, no index. With --hybrid, combines
+Default (without --hybrid) is 100% offline: no socket, no process, no index built. With --hybrid, combines
 lexical search with Vertex AI gemini-embedding-001 semantic search over a local SQLite vector DB via
 Reciprocal Rank Fusion (1 / (60 + rank)), while preserving every conflict, announced, published,
 alias, source-class, and answer checklist guarantee of palantir/START.md.
@@ -66,6 +66,18 @@ documentation alone, both names of an alias, and always the qualifiers line. Its
 START.md of the root searched (palantir's when the call reads it). Exit 0 with hits; 1 without ("no
 hits for <words>; searched <n> files": no section of the files read holds a term); 2 on a usage error.
 Builds no index; Python 3, standard library only.
+
+The table of the served release (specs/corpus.md R41): when the served release's recipe holds `context`
+and its index.sqlite holds the FTS5 table chunk_fts of tools/build_fts.py, the default call (without
+--scan) ranks the rows of that table instead, read with mode=ro&immutable=1 and no corpus file read for
+ranking: the same terms (aliases expanded), each alternative one quoted FTS5 string, ORed; FTS5 bm25
+with the weights heading 2.0, body 1.0, context 1.0, questions 1.0 (FTS_WEIGHTS); equal scores by class,
+then path and line; rows under the roots named, a copy the search leaves out not read; a row whose
+sha256 is not the working file's dropped as stale, a withdrawn path dropped, both counted on the release
+line. A hit's range is the chunk's stored range (not cut to 40 lines), its heading path the chunk's
+heading, its line the range's first holding a term (else its first non-empty line). The output is the
+form above; after the release line a line `search: fts` (or `search: scan` for the file scan) names the
+path taken. With --scan, a release without context or an index without chunk_fts, the file scan above.
 """
 import array
 import bisect
@@ -154,7 +166,7 @@ MARK = re.compile(r"^(?: {0,3}(?:\x60{3}|~{3})|#)", re.M)
 ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentials.json")
 YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
-         " [--root palantir|anthropic|docs|youtube|all] [--hybrid]"
+         " [--root palantir|anthropic|docs|youtube|all] [--scan] [--hybrid]"
          " [--vector-db PATH] [--project ID] [--releases DIR] [--expired-ok]\n")
 
 
@@ -176,10 +188,11 @@ class UsageError(Exception):
 
 
 def parse(argv):
-    """(terms, max, root, hybrid, vector_db, project): each term a list of its lower-case words."""
+    """(terms, max, root, hybrid, vector_db, project, releases, expired_ok, explicit_db, scan): each term
+    a list of its lower-case words."""
     terms, cap, root, hybrid = [], DEFAULT_MAX, None, False
     vector_db, project = DEFAULT_VECTOR_DB, DEFAULT_PROJECT
-    releases, expired_ok, explicit_db = None, False, False
+    releases, expired_ok, explicit_db, scan = None, False, False, False
     args = list(argv)
     while args:
         a = args.pop(0)
@@ -191,6 +204,8 @@ def parse(argv):
                 raise UsageError("--releases requires a directory")
         elif a == "--hybrid":
             hybrid = True
+        elif a == "--scan":
+            scan = True
         elif a == "--root" or a.startswith("--root="):
             v = a[7:] if a.startswith("--root=") else (args.pop(0) if args else "")
             if not v:
@@ -220,10 +235,12 @@ def parse(argv):
                 terms.append([w.lower() for w in words])
     if not terms:
         raise UsageError("no words to search for")
+    if scan and hybrid:
+        raise UsageError("--scan is the offline call's file scan; it is not read with --hybrid")
     root = root or "all"
     if root not in HYBRID_ROOT_CHOICES:
         raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")
-    return terms, cap, root, hybrid, vector_db, project, releases, expired_ok, explicit_db
+    return terms, cap, root, hybrid, vector_db, project, releases, expired_ok, explicit_db, scan
 
 
 def shown(terms):
@@ -1956,9 +1973,162 @@ def offline_rank(h):
     return (-h["score"], CLASS_RANK.get(h["cls"].split(":")[0], 3), h["rel"].encode("utf-8"), h["i"])
 
 
-def find(root, terms, cap, state=None, root_name="all"):
+FTS_TABLE = "chunk_fts"
+FTS_TEXT_WEIGHTS = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 0.0, 0.0)   # path..doc_date UNINDEXED; heading, body only
+FTS_WEIGHTS = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 1.0, 1.0)        # path..doc_date UNINDEXED; heading, body, context, questions
+FTS_TEXT_BLEND = 0.5
+FTS_CTX_BLEND = 1.0
+FTS_TITLE_BOOST = 2.0
+FTS_TRANSCRIPT_FACTOR = 0.90
+
+
+def fts_query(alts):
+    """The FTS5 query of the terms: each alternative of each term one quoted FTS5 string (a phrase of its
+    words; no FTS5 syntax of the caller reaches MATCH), ORed; "" when no term holds a letter or digit."""
+    out = []
+    for a in alts:
+        for words in a:
+            s = " ".join(words)
+            q = '"' + s.replace('"', '""') + '"'
+            if any(ch.isalnum() for ch in s) and q not in out:
+                out.append(q)
+    return " OR ".join(out)
+
+
+def fts_open(path):
+    """The index at path opened read-only and immutable when it holds the table chunk_fts, else None."""
+    p = pathlib.Path(path)
+    if not p.is_file():
+        return None
+    try:
+        conn = sqlite3.connect(p.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+    except sqlite3.Error:
+        return None
+    try:
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (FTS_TABLE,)).fetchone():
+            return conn
+    except sqlite3.Error:
+        pass
+    conn.close()
+    return None
+
+
+def fts_rank_class(rel, bound):
+    """The class R38 orders equal scores by, from the path alone (no file read); bound[0] the root use() holds."""
+    name = rel.split("/", 1)[0]
+    if name in ROOTS:
+        if bound[0] != name:
+            use(name)
+            bound[0] = name
+        return class_name(rel)
+    if name == "docs":
+        return "synthesis" if rel.rsplit("/", 1)[-1].startswith("00-") else "docs"
+    return "transcript"
+
+
+def fts_search(root, fts_db, alts, names, ctxs, state, regs=()):
+    """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by blended text+context
+    FTS5 bm25 plus manifest title term boost and 0.90 transcript factor (R41), equal scores by class, then
+    path and line; a row under no root of names or of a copy the search leaves out (left_out) is not read, a
+    row whose sha256 is not the working file's is dropped and counted stale, one of a withdrawn path dropped
+    and counted. None when the index holds no chunk_fts or cannot be read (the caller scans)."""
+    conn = fts_open(fts_db)
+    if conn is None:
+        return None
+    query = fts_query(alts)
+    text_w = ", ".join(str(w) for w in FTS_TEXT_WEIGHTS)
+    ctx_w = ", ".join(str(w) for w in FTS_WEIGHTS)
+    try:
+        paths = [p for (p,) in conn.execute(f"SELECT DISTINCT path FROM {FTS_TABLE}")]
+        rows = conn.execute(
+            f"SELECT path, start_line, end_line, sha256, heading,"
+            f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w})"
+            f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+            (query,)).fetchall() if query else []
+    except sqlite3.Error:
+        return None
+    finally:
+        conn.close()
+    keep = {}
+
+    def kept(rel):
+        if rel not in keep:
+            name = rel.split("/", 1)[0] if isinstance(rel, str) else ""
+            keep[rel] = name in names and not (name in ctxs and left_out(ctxs[name]["manifest"].get(rel, {})))
+        return keep[rel]
+    n_files = sum(1 for p in set(paths) if kept(p))
+    bound, classes, title_hits, ranked = [None], {}, {}, []
+    for rel, a, b, sha, heading, text_bm25, ctx_bm25 in rows:
+        if not kept(rel) or not isinstance(a, int) or not isinstance(b, int):
+            continue
+        if rel not in classes:
+            classes[rel] = fts_rank_class(rel, bound)
+        cls = classes[rel]
+        if rel not in title_hits:
+            ctx = ctxs.get(rel.split("/", 1)[0])
+            title = ctx["manifest"].get(rel, {}).get("title") if ctx else None
+            title_hits[rel] = sum(1 for r in regs if r.search(title)) if isinstance(title, str) and title else 0
+        score = (FTS_TEXT_BLEND * (-text_bm25) + FTS_CTX_BLEND * (-ctx_bm25)
+                 + FTS_TITLE_BOOST * title_hits[rel])
+        if cls == "transcript":
+            score *= FTS_TRANSCRIPT_FACTOR
+        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a),
+                       {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
+                        "heading": heading or "", "cls": cls}))
+    ranked.sort(key=lambda x: x[0])
+    digests, hits = {}, []
+    for _, h in ranked:
+        rel = h["rel"]
+        if rel not in digests:
+            try:
+                digests[rel] = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+            except OSError:
+                digests[rel] = None
+        if digests[rel] is None or digests[rel] != h["sha256"]:
+            state["stale"] += 1
+            continue
+        if rel in state["withdrawn"]:
+            state["withdrawn_count"] += 1
+            continue
+        hits.append(h)
+    return hits, n_files
+
+
+def fts_fill(root, h, ctxs, regs):
+    """Give a row of chunk_fts the members of a hit of the scan: its range is the chunk's stored range,
+    its head the chunk's heading, its line the range's first holding a term (else its first non-empty)."""
+    rel = h["rel"]
+    name = rel.split("/", 1)[0]
+    data = (root / rel).read_bytes()
+    text = data.decode("utf-8", errors="replace")
+    lines = text.split("\n")
+    fm, _ = front_matter(lines)
+    last = max(len(lines) - 1, 0)
+    a = min(h["a"], last)
+    b = max(a, min(h["b"], last))
+    i = next((j for j in range(a, b + 1) if any(r.search(lines[j]) for r in regs)), None)
+    if i is None:
+        i = next((j for j in range(a, b + 1) if lines[j].strip()), a)
+    m = next((m.group(0) for r in regs for m in [r.search(lines[i])] if m), "")
+    ctx = ctxs.get(name)
+    rec = ctx["manifest"].get(rel, {}) if ctx else {}
+    if name in ROOTS:
+        use(name)
+        date = date_of(rel, rec, fm, ctx["dates"] if ctx else {})
+    else:
+        _, date = _plain_class_and_date(name, rel, fm)
+    title = rec.get("title") or fm.get("title") or ""
+    h.update(a=a, b=b, i=i, count=data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0),
+             date=date, source=rec.get("source"), path=h["heading"] or title or "(no heading)",
+             on_line=sum(1 for r in regs if r.search(lines[i])), line=clip(lines[i], m))
+    return h
+
+
+def find(root, terms, cap, state=None, root_name="all", fts_db=None):
     """(exit code, output text) of the offline call: the sections of every root named (all: palantir,
-    anthropic, docs and youtube) that hold at least one term, ranked by bm25()."""
+    anthropic, docs and youtube) that hold at least one term, ranked by bm25(); or, when fts_db names an
+    index holding chunk_fts (the served release whose recipe holds context, specs/corpus.md R41), the rows
+    of that table ranked by FTS5 bm25 (fts_search()). A line `search: fts` or `search: scan` names the path."""
     state = state if state is not None else release_state()
     names = list(OFFLINE_ROOTS) if root_name == "all" else [root_name]
     ctxs = {}
@@ -1974,6 +2144,21 @@ def find(root, terms, cap, state=None, root_name="all"):
     alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
     alts = [a for k, a in enumerate(alts) if a not in alts[:k]]
     regs = [pattern(a) for a in alts]
+    got = fts_search(root, fts_db, alts, names, ctxs, state, regs=regs) if fts_db is not None else None
+    if got is not None:
+        hits, n_files = got
+        search, fill = "fts", (lambda h: fts_fill(root, h, ctxs, regs))
+    else:
+        search, fill = "scan", None
+        hits, n_files = scan_hits(root, names, ctxs, regs, alts)
+        state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
+        hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
+        hits.sort(key=offline_rank)
+    return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill)
+
+
+def scan_hits(root, names, ctxs, regs, alts):
+    """(hits scored by bm25(), files read) of the file scan of R38 over the roots of names."""
     lows = [re.compile("|".join(r"\s+".join(re.escape(w) for w in words) for words in a)) for a in alts]
     needles = [sorted({max(words, key=len) for words in a}) for a in alts]
     hits, n_files, n_units, n_words = [], 0, 0, 0
@@ -1990,12 +2175,16 @@ def find(root, terms, cap, state=None, root_name="all"):
             n_words += w
             hits.extend(found)
     bm25(hits, n_units, n_words, len(regs))
-    state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
-    hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
+    return hits, n_files
+
+
+def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill=None):
+    """(exit code, output text) of the offline call over its ranked hits, in the form of R38; fill gives
+    a hit its shown members before it is shown (the rows of chunk_fts)."""
     words = shown(terms)
+    line = f"search: {search}\n"
     if not hits:
-        return 1, f"no hits for {words}; searched {n_files} files\n" + release_line(state)
-    hits.sort(key=offline_rank)
+        return 1, f"no hits for {words}; searched {n_files} files\n" + release_line(state) + line
     per, picked = {}, []
     for h in hits:
         if per.get(h["rel"], 0) < PER_FILE:
@@ -2005,7 +2194,7 @@ def find(root, terms, cap, state=None, root_name="all"):
     head = (f"find: {len(hits)} hits for {words} in {nfiles} of {n_files} files searched;"
             f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b within"
             f" its file's lines, and use the indented notes\n")
-    head += release_line(state)
+    head += release_line(state) + line
     seen = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
     reg = ""
     for name, ctx in ctxs.items():
@@ -2028,6 +2217,8 @@ def find(root, terms, cap, state=None, root_name="all"):
 
     out, size, n, shown_hits = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0, []
     for h in picked[:cap]:
+        if fill is not None:
+            fill(h)
         before = {k: list(v) if isinstance(v, list) else set(v) for k, v in seen.items()}
         ctx = ctxs.get(h["rel"].split("/", 1)[0])
         if ctx is not None:
@@ -2093,7 +2284,8 @@ def form(m):
         return False
 
 def release_state():
-    return {"id": None, "built": "-", "withdrawn": set(), "withdrawn_count": 0, "stale": 0, "unreadable": False, "index": None}
+    return {"id": None, "built": "-", "withdrawn": set(), "withdrawn_count": 0, "stale": 0, "unreadable": False, "index": None,
+            "context": False}
 
 def load_release(directory):
     state = release_state()
@@ -2117,7 +2309,8 @@ def load_release(directory):
         manifest = json.loads((directory / ident / "manifest.json").read_text())
         if not form(manifest) or manifest["release_id"] != ident:
             raise ValueError("invalid manifest")
-        state.update(id=ident, built=manifest["built_at"], withdrawn={x["path"] for x in manifest["withdrawn"]})
+        state.update(id=ident, built=manifest["built_at"], withdrawn={x["path"] for x in manifest["withdrawn"]},
+                     context="context" in manifest["recipe"])
         return state, expiry
     except (OSError, ValueError, UnicodeError, TypeError, KeyError):
         state["unreadable"] = True
@@ -2134,7 +2327,7 @@ def release_line(state):
 
 def main(argv, root=ROOT, embed_fn=None, releases=None):
     try:
-        terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db = parse(argv)
+        terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db, scan = parse(argv)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
@@ -2166,7 +2359,10 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
             sys.stderr.write(f"find: {e}\n")
             return 2
     else:
-        code, text = find(root, terms, cap, state=state, root_name=name)
+        # the served release's index, when its recipe holds context, is read for chunk_fts (R41); else, or
+        # with --scan, the file scan of R38
+        fts_db = directory / state["id"] / "index.sqlite" if state["id"] and state["context"] and not scan else None
+        code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db)
     LIMIT = original_limit
     sys.stdout.buffer.write((warning + text).encode("utf-8"))
     sys.stdout.flush()

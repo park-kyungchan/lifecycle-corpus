@@ -13,6 +13,8 @@ import math
 import os
 import pathlib
 import shutil
+import sqlite3
+import sys
 import tempfile
 import types
 import unittest
@@ -385,6 +387,57 @@ class Errors(Base):
         self.assertEqual(self.run_eval("--mode", "semantic")[0], 2)
         self.assertEqual(self.run_eval("--max", "0")[0], 2)
         self.assertEqual(self.run_eval("--nonsense")[0], 2)
+
+    def test_scan_mode_calls_find_with_scan_as_lexical_calls_it_and_both_score_one_release(self):
+        calls, outputs = [], []
+        real = self.ev.load_find()
+        real_main = real.main
+
+        def spy(argv, root=None, embed_fn=None, releases=None):
+            calls.append(list(argv))
+            buf = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+            with contextlib.redirect_stdout(buf):
+                code = real_main(argv, root=root, embed_fn=embed_fn, releases=releases)
+            buf.flush()
+            outputs.append(buf.buffer.getvalue().decode("utf-8"))
+            sys.stdout.buffer.write(buf.buffer.getvalue())  # the harness reads what find printed
+            sys.stdout.flush()
+            return code
+        real.main = spy
+        # a served release whose recipe holds context and whose index holds chunk_fts (specs/corpus.md R41)
+        releases, ident = self.root / "releases", "0123456789abcdef"
+        (releases / ident).mkdir(parents=True)
+        fts = load("ref_build_fts", ROOT / "tools" / "build_fts.py")
+        db = sqlite3.connect(releases / ident / "index.sqlite")
+        db.execute(fts.CREATE)
+        db.execute("INSERT INTO chunk_fts VALUES (?,?,?,?,?,?,?,?,?,?)",
+                   (DOC, 7, 9, hashlib.sha256((self.root / DOC).read_bytes()).hexdigest(), "documentation", "x",
+                    "Ledger overview › Fields", "The stamp is written by the yard clerk at the gate.", "", ""))
+        db.commit()
+        db.close()
+        manifest = {"schema": 1, "release_id": ident, "corpus_commit": "a" * 40, "sums_sha256": "b" * 64,
+                    "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+                    "recipe": {"model": "x", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64,
+                               "context": {"model": "m", "prompt_version": "p", "rows": 1, "context_rows": 0}},
+                    "counts": {"files": 0, "chunks": 0, "by_root": {}, "by_class": {}},
+                    "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+                    "built_at": "2026-01-01T00:00:00Z", "withdrawn": []}
+        (releases / ident / "manifest.json").write_text(json.dumps(manifest))
+        (releases / "current.json").write_text(json.dumps({"release_id": ident, "previous": None,
+                                                           "switched_at": "2026-01-01T00:00:00Z", "not_after": None}))
+        self.write_gold([ROWS[0]])
+        got = {}
+        with mock.patch.object(self.ev, "load_find", lambda: real):
+            for mode in ("lexical", "scan"):
+                code, out, err = self.run_eval("--mode", mode, "--releases", str(releases))
+                self.assertEqual(code, 0, err)
+                got[mode] = json.loads(out)
+        self.assertEqual(calls, [["stamp", "written", "gate", "--max", "10"],
+                                 ["stamp", "written", "gate", "--scan", "--max", "10"]])
+        self.assertEqual([o.splitlines()[2] for o in outputs], ["search: fts", "search: scan"])
+        for mode, r in got.items():
+            self.assertEqual((r["mode"], r["vector_db"], r["release"], r["searched"]), (mode, None, ident, 1))
+            self.assertEqual(r["hit_at"]["3"], 1.0)
 
 
 class Hybrid(Base):
