@@ -12,8 +12,8 @@ A question becomes the arguments of tools/find.py as its words (runs of [a-z0-9]
 lower-casing) minus STOP, each word one argument. The harness loads tools/find.py with importlib
 and calls its main() in-process, standard output captured:
 
-  lexical  every root the offline call searches (find.ROOTS), `--root <name>`, no network; the
-           results are interleaved by rank (first of each root, then second of each, ...)
+  lexical  one call of the offline default, no --root: one BM25 ranking over every root it searches
+           (find.OFFLINE_ROOTS: palantir, anthropic, docs, youtube), no network, no process
   hybrid   one call with --hybrid (all roots) and the query embedded by Vertex AI; refused with
            exit 3 `no_credential` without an application-default credentials file and gcloud on
            PATH, never run offline in its place
@@ -28,8 +28,8 @@ object with sorted keys:
 `n` is the number of gold rows, `searched` the rows scored; hit_at is a fraction (3 decimals) of the
 searched rows of the classes documentation and blog, `by_class.<class>.n` the searched rows of that
 class and its hit_at over them; transcript rows are in by_class.transcript only. A row none of
-whose deciding paths the call can return (lexical: not in the files find.py searches, or below the
-JSON body of an API page; hybrid: not under a root of find.HYBRID_ROOTS) is in `unsearched`, never
+whose deciding paths the call can return (lexical: not in the files the offline call reads under its
+roots, or below the JSON body of an API page; hybrid: not under a root of find.HYBRID_ROOTS) is in `unsearched`, never
 in `misses`. Exit 0; 2 on a bad gold row, a range a call returns that does not resolve in the
 working copy, or a call of find.py that ends in an error (never counted a miss); 3 on no_credential.
 Python 3, standard library only.
@@ -194,14 +194,13 @@ def read_gold(root, gold, sealed=False):
 
 
 def offline_files(find, root):
-    """{path: lines a call can return from it (a count; None for every line)} over the roots of find."""
+    """{path: lines a call can return from it (a count; None for every line)} over the roots the
+    offline call of find searches (find.OFFLINE_ROOTS)."""
     out = {}
-    for name in find.ROOTS:
-        find.use(name)
-        manifest, _ = find.records(root)
-        for rel in find.candidates(root, manifest):
+    for name in find.OFFLINE_ROOTS:
+        for rel in find.root_files(root, name):
             limit = None
-            if "/api/" in rel:
+            if "/api/" in rel and name in find.ROOTS:
                 text = (root / rel).read_bytes().decode("utf-8", errors="replace")
                 cut = find.API_BODY.search(text)
                 if cut:
@@ -260,13 +259,6 @@ def ranges(text, root, row, sealed):
     return out
 
 
-def interleave(lists):
-    out = []
-    for i in range(max((len(x) for x in lists), default=0)):
-        out.extend(x[i] for x in lists if i < len(x))
-    return out
-
-
 def first_hit(returned, row):
     """The 1-based rank of the first returned range that overlaps a deciding entry, else None."""
     for rank, (path, a, b) in enumerate(returned, 1):
@@ -288,9 +280,8 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed):
     if mode == "hybrid":
         argv = args + ["--hybrid", "--max", str(cap)] + (["--vector-db", vector_db] if vector_db else [])
         return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
-    lists = [ranges(call(find, args + ["--root", name, "--max", str(cap)], root, embed_fn, row, releases, sealed)[1], root, row, sealed)
-             for name in find.ROOTS]
-    return interleave(lists)[:cap]
+    argv = args + ["--max", str(cap)]
+    return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
 
 
 def credential_present():

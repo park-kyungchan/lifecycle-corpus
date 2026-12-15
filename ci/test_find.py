@@ -3,7 +3,11 @@
 Each test copies the invented fixture tree and the program into a scratch tree, adds the files it
 needs and runs the program there, as an agent would from the corpus root.
 """
+import contextlib
+import importlib.util
+import io
 import json
+import math
 import pathlib
 import re
 import shutil
@@ -11,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "ci" / "fixtures" / "palantir" / "valid"
@@ -20,12 +25,12 @@ API = "palantir/docs/widgetry/api/v2/get-crate.md"
 BLOG = "palantir/writing/blog/crate-keys.md"
 TALK2 = "palantir/talks/fair2/fair2-01.md"
 MANIFEST = "palantir/index/manifest.jsonl"
-SEARCHED = 8
+SEARCHED = 9  # 8 under palantir/ and docs/other/a.md: the default call reads every root
 ANN = "palantir/docs/widgetry/announcements/2026-01.md"
 NOTES = "palantir/docs/widgetry/release-notes/2026.md"
 QUALIFIERS = ("re-read each cited range: copy every qualifier (scope, exception, limit type, 'only', 'except',"
               " 'not') into the answer")
-HIT = re.compile(r"(palantir/\S+):([0-9]+)-([0-9]+) · ([0-9]+) lines · (documentation|writing|community|talk transcript)"
+HIT = re.compile(r"((?:palantir|docs|youtube|anthropic)/\S+):([0-9]+)-([0-9]+) · ([0-9]+) lines · (documentation|writing|community|talk transcript|docs|synthesis|transcript|writing: [a-z/-]+)"
                  r" · ([^·]+) · (.+)\Z")
 LINE = re.compile(r"  ([0-9]+): (.*)\Z")
 
@@ -117,8 +122,7 @@ class Find(Base):
         self.assertEqual(got[0], (TALK2, 20, 22, "talk transcript", "fair2, date not recorded",
                                   "Stamps and rules at the second fair › Transcript", 21,
                                   "and that the clerk at the gate writes the stamp."))
-        self.assertEqual(len(got), 2, got)
-        self.assertEqual([h["count"] for h in self.blocks("stamp", "clerk")], [len(
+        self.assertEqual([h["count"] for h in self.blocks("stamp", "clerk")][:2], [len(
             (self.root / TALK2).read_text(encoding="utf-8").splitlines()), 9])
         self.write("palantir/writing/community/stamps.md",
                    "---\ntitle: Stamps\ndate_copied: \"2026-03-04\"\n---\n# Stamps\n\nThe clerk keeps the stamp.\n")
@@ -131,12 +135,21 @@ class Find(Base):
         self.assertIn(BLOG, [h[0] for h in self.hits("outlive")])
         self.no_hits("utlive")
 
-    def test_words_are_anded_within_a_window_of_lines(self):
+    def test_a_section_with_any_word_is_a_hit_ranked_by_bm25(self):
         self.write("palantir/docs/widgetry/ledger/window.md",
-                   "# Window\n\nalpha here\n\n\n\nbeta far\n\n\n\n\n\n\n\n\n\ngamma near\n\n\ndelta near\n")
+                   "# Window\n\nalpha here\n\n## Far\n\nbeta far\n\n## Both\n\ngamma near\n\ndelta near\n")
         self.add_record("palantir/docs/widgetry/ledger/window.md", "documentation")
-        self.no_hits("alpha", "beta")
-        self.assertEqual([h[6] for h in self.hits("gamma", "delta")], [17])
+        # OR: a section holding one word is a hit; at equal scores, path then line
+        self.assertEqual([(h[1], h[6]) for h in self.hits("alpha", "beta")], [(1, 3), (5, 7)])
+        # two "near" in a section beat one "beta" (both words in one section each)
+        self.assertEqual([(h[1], h[6]) for h in self.hits("beta", "near")], [(9, 11), (5, 7)])
+        self.assertEqual([(h[1], h[2], h[6]) for h in self.hits("gamma", "delta")], [(9, 13, 11)])
+        # the rarer word weighs more: one "zander" beats one "yard" (in many sections)
+        self.write("palantir/docs/widgetry/ledger/fish.md", "# Fish\n\nA zander here.\n\n## Other\n\nA yard here.\n")
+        self.assertEqual(self.hits("zander", "yard")[0][:3], ("palantir/docs/widgetry/ledger/fish.md", 1, 3))
+        # a word of the stop list is dropped; a phrase keeps its words
+        self.assertEqual(self.hits("the", "zander"), self.hits("zander"))
+        self.assertEqual(self.no_hits("the", "of"), f"no hits for the of; searched {SEARCHED + 2} files\n")
 
     def test_a_quoted_argument_is_a_phrase(self):
         self.assertEqual([(h[0], h[6]) for h in self.hits("a row is written")], [(RULES, 3)])
@@ -161,13 +174,15 @@ class Find(Base):
         line = "The wombat crossed the yard."
         self.write("palantir/talks/fair3/fair3-01.md",
                    f"---\nevent: fair3\ntitle: T\nsynthesized: [Summary]\n---\n# T\n\n## Summary\n\n- wombat\n\n"
-                   f"## Transcript\n\n{line}\n\n## Key facts\n\n- wombat\n")
+                   f"## Transcript\n\n### Yard\n\n{line}\n\n## Key facts\n\n- wombat\n")
         self.write("palantir/writing/blog/wombat.md", f"# Yard\n\n{line}\n")
         self.write("palantir/docs/widgetry/ledger/wombat.md", f"# Yard\n\n{line}\n")
-        got = [(h[0], h[3], h[6]) for h in self.hits("wombat")]
-        self.assertEqual(got, [("palantir/docs/widgetry/ledger/wombat.md", "documentation", 3),
+        self.write("docs/other/wombat.md", f"# Yard\n\n{line}\n")
+        got = [(h["path"], h["cls"], h["n"]) for h in self.blocks("wombat")]
+        self.assertEqual(got, [("docs/other/wombat.md", "docs", 3),
+                               ("palantir/docs/widgetry/ledger/wombat.md", "documentation", 3),
                                ("palantir/writing/blog/wombat.md", "writing", 3),
-                               ("palantir/talks/fair3/fair3-01.md", "talk transcript", 14)])
+                               ("palantir/talks/fair3/fair3-01.md", "talk transcript", 16)])
 
     def test_left_out_raw_index_maps_same_as_api_json_and_synthesized_sections(self):
         word = "zebrafinch"
@@ -205,14 +220,17 @@ class Find(Base):
                 " (since 2026-01-20). Why: The dated announcement renames the crate key; the overview, copied"
                 f" 2026-01-15, predates it. Passages: {DOC}:4-4 (undated) \"crate key\"{{mark}};"
                 f" {ANN}:6-10 (2026-01-20) \"yard key, renamed from crate key\"")
-        (notes,) = self.notes(DOC, "chosen once")
+        (notes,) = self.notes(DOC, "reused")
         self.assertEqual(notes, [full.format(mark=" [this hit]"),
                                  f"also known as: yard key (formerly crate key; {ANN}:6-10)"])
-        # a hit elsewhere on the page names the conflict too, without the mark
-        self.assertEqual(self.notes(DOC, "stamp", "clerk"), [[full.format(mark="")]])
+        # a hit elsewhere on the page names the conflict too, without the mark; then in short
+        self.assertEqual(self.notes(DOC, "stamp", "clerk"), [
+            [full.format(mark="")],
+            ["conflict language-data.crate-key-name (in full above): this passage says \"crate key\"; current: yard key"
+             " (since 2026-01-20)"]])
 
     def test_a_conflict_elsewhere_in_a_changes_copy_is_left_out_and_its_entry_date_is_given(self):
-        (notes,) = self.notes(ANN, "stamp service", "every yard")
+        notes = self.notes(ANN, "stamp service", "every yard")[0]
         self.assertEqual(notes, [f"published: 2026-01-05 (entry {ANN}:14-24: Stamp service now generally"
                                  " available [GA])"])
         (notes,) = self.notes(ANN, "keeps its crate key")
@@ -273,7 +291,7 @@ class Find(Base):
             {"old": "crate key", "new": "yard key", "path": ANN, "lines": [6, 10], "basis": []},
             {"old": "carries a crate", "new": "carries a box", "path": ANN, "lines": [6, 10], "basis": []},
             {"old": "a crate key", "new": "a yard key", "path": ANN, "lines": [6, 10], "basis": []}]))
-        (notes,) = self.notes(DOC, "chosen once")
+        (notes,) = self.notes(DOC, "reused")
         self.assertEqual(notes[1], f"also known as: a yard key (formerly a crate key; {ANN}:6-10)"
                                    f" · carries a box (formerly carries a crate; {ANN}:6-10)")
 
@@ -322,15 +340,15 @@ class Find(Base):
         self.assertRegex(tail[0], r"\A\.\.\. [0-9]+ more hits not shown")
         self.assertEqual(tail[1:], ["answer checklist: the answer form of palantir/START.md, from what this output"
                                     " showed:", "  - " + QUALIFIERS])
-        self.assertEqual(out.splitlines()[0][:40], "find: 2000 hits for heron in 5 of 13 fil")
+        self.assertEqual(out.splitlines()[0][:40], "find: 2000 hits for heron in 5 of 14 fil")
         self.assertEqual(self.run_find("heron", "--max", "1000")[1], out)
         got = self.hits("heron", "--max", "4")
         self.assertEqual(len(got), 4)
         self.assertEqual([h[0][-5:] for h in got], ["h0.md", "h0.md", "h0.md", "h1.md"])
 
     def test_no_hits_and_usage(self):
-        self.assertEqual(self.no_hits("nothing-like-this", "ever"),
-                         f"no hits for nothing-like-this ever; searched {SEARCHED} files\n")
+        self.assertEqual(self.no_hits("nothing-like-this", "zyzzyva"),
+                         f"no hits for nothing-like-this zyzzyva; searched {SEARCHED} files\n")
         for args in ([], ["--max", "0"], ["--max"], ["crate", "--max", "x"], ["--bogus", "crate"]):
             with self.subTest(args):
                 code, out, err = self.run_find(*args)
@@ -397,28 +415,146 @@ class Checklist(Base):
         (line,) = [x for x in self.checklist if x.startswith("give the date")]
         self.assertEqual(line, f"give the date it became GA/available: {ANN}:14-24 (2026-01-05, published); if an"
                                " older announcement or page says beta/preview/unsupported, name it as out of date")
-        self.blocks("stamp", "clerk")
+        self.blocks("clerk")
         self.assertFalse([x for x in self.checklist if x.startswith("give the date")], self.checklist)
 
     def test_classes_line_when_hits_span_docs_and_other_classes_or_hold_no_docs(self):
-        self.blocks("stamp", "clerk")
+        self.blocks("clerk")
         self.assertIn("classes here: documentation, talk transcript: say which class each claim comes from; for a"
                       " talk/writing/community-only claim also state what the docs say on it", self.checklist)
         self.blocks("outlive")
         self.assertIn("classes here: writing, talk transcript only, no documentation hit: say which class each claim comes from;"
                       " search again with other or fewer words for what the docs say on it, and state it (or that"
                       " the docs are silent)", self.checklist)
-        self.blocks("never", "reused")
+        self.blocks("reused")
         self.assertFalse([x for x in self.checklist if x.startswith("classes here")], self.checklist)
 
     def test_an_alias_shown_gives_both_names(self):
         self.write("palantir/docs/widgetry/ledger/p1.md", "# Pallets\n\nThe walrus reads the Crate  Key.\n")
         self.blocks("walrus")
         self.assertEqual(self.checklist, ["give both names: yard key (formerly crate key)", QUALIFIERS])
-        self.blocks("stamp", "clerk")
+        self.blocks("clerk")
         self.assertFalse([x for x in self.checklist if x.startswith("give both names")], self.checklist)
         self.blocks("crate key")
         self.assertIn("give both names: yard key (formerly crate key)", self.checklist)
+
+
+class OfflineAllRoots(Base):
+    """The default call (no --hybrid): every root, BM25 over sections, OR; the harness scores it."""
+
+    YT = "youtube/demo/2026-02-05-abc123.md"
+
+    def setUp(self):
+        super().setUp()
+        shutil.copytree(ROOT / "ci" / "fixtures" / "anthropic" / "valid", self.root, dirs_exist_ok=True)
+        self.write("docs/other/kiwi.md", "# Kiwi notes\n\nThe kiwi pecks at the gate.\n")
+        self.write(self.YT, "---\ntitle: Kiwi Demo\nchannel: DemoChan\nupload_date: \"2026-02-05\"\n---\n"
+                            "# Kiwi Demo\n\n[00:00] A kiwi talk about the gate.\n")
+        self.write("youtube/README.md", "# Kiwi readme\n\nkiwi\n")
+
+    def load(self, name):
+        spec = importlib.util.spec_from_file_location(f"offline_{name}", ROOT / "tools" / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def files_searched(self, *args):
+        code, out, err = self.run_find(*args)
+        self.assertIn(code, (0, 1), err)
+        m = re.search(r"(?:of|searched) ([0-9]+) files", out.splitlines()[0])
+        return int(m.group(1))
+
+    def test_offline_all_roots_is_the_default_and_root_narrows_it(self):
+        # palantir 8 files, anthropic 4, docs 2 (other/a.md, other/kiwi.md), youtube 1 (no README.md)
+        counts = {r: self.files_searched("--root", r, "kiwi") for r in ("palantir", "anthropic", "docs", "youtube")}
+        self.assertEqual(counts, {"palantir": SEARCHED - 1, "anthropic": 4, "docs": 2, "youtube": 1})
+        self.assertEqual(self.files_searched("kiwi"), sum(counts.values()))
+        self.assertEqual(self.files_searched("--root", "all", "kiwi"), sum(counts.values()))
+        self.assertEqual({h["path"] for h in self.blocks("kiwi")}, {"docs/other/kiwi.md", self.YT})
+        got = {h["path"].split("/", 1)[0] for h in self.blocks("crate", "kiwi", "--max", "50")}
+        self.assertEqual(got, {"palantir", "anthropic", "docs", "youtube"})
+        self.assertEqual({h["path"] for h in self.blocks("--root", "youtube", "kiwi")}, {self.YT})
+        (yt,) = self.blocks("--root", "youtube", "kiwi")
+        self.assertEqual((yt["a"], yt["b"], yt["cls"], yt["date"], yt["head"]),
+                         (6, 8, "transcript", "DemoChan, 2026-02-05", "Kiwi Demo"))
+        for args in (["--root", "nowhere", "kiwi"], ["--root"], ["kiwi", "--root="]):
+            code, out, err = self.run_find(*args)
+            self.assertEqual((code, out), (2, ""), args)
+            self.assertIn("usage: python3 -I -B tools/find.py", err)
+
+    def test_offline_all_roots_ranks_sections_by_bm25_with_or(self):
+        find = self.load("find")
+        # the formula: k1 1.2, b 0.75, idf log(1 + (N - df + 0.5) / (df + 0.5)), boosts times idf
+        hits = [{"tf": {0: 2}, "dl": 10, "in_title": [], "in_head": [0]},
+                {"tf": {0: 1, 1: 1}, "dl": 30, "in_title": [1], "in_head": []}]
+        find.bm25(hits, 4, 80, 2)
+        idf0, idf1 = math.log(1 + (4 - 2 + 0.5) / 2.5), math.log(1 + (4 - 1 + 0.5) / 1.5)
+        part = lambda f, dl: f * 2.2 / (f + 1.2 * (0.25 + 0.75 * dl / 20))
+        self.assertAlmostEqual(hits[0]["score"], idf0 * part(2, 10) + idf0 * find.HEAD_BOOST, places=6)
+        self.assertAlmostEqual(hits[1]["score"], idf0 * part(1, 30) + idf1 * part(1, 30) + idf1 * find.TITLE_BOOST,
+                               places=6)
+        # a unit is the section of the hit line; a section with any word is a hit (OR)
+        self.write("palantir/docs/widgetry/ledger/ibex.md",
+                   "# Ibex\n\nOne ibex here.\n\n## Goats\n\nA goat and an ibex, an ibex.\n\n## Only goats\n\nA goat.\n")
+        got = [(h["path"].rsplit("/", 1)[1], h["a"], h["b"], h["n"]) for h in self.blocks("ibex", "goat")]
+        # both words first; then "Only goats", whose heading path "Ibex › Only goats" holds both words
+        self.assertEqual(got, [("ibex.md", 5, 7, 7), ("ibex.md", 9, 11, 11), ("ibex.md", 1, 3, 3)])
+        # the stop list drops a word; a phrase keeps its words, stop words included, as one term
+        self.assertEqual(self.hits("the", "ibex", "of"), self.hits("ibex"))
+        self.assertEqual([(h[0].rsplit("/", 1)[1], h[1]) for h in self.hits("an ibex")], [("ibex.md", 5)])
+        # a section longer than 40 lines is cut into pieces of at most 40 lines
+        self.write("docs/other/long.md", "# Long\n\n" + "".join(f"line {k} of the yak\n" for k in range(100)))
+        got = [(h["a"], h["b"]) for h in self.blocks("--root", "docs", "yak", "--max", "10")]
+        self.assertEqual(sorted(got), [(1, 35), (36, 70), (71, 102)])
+        # aliases still expand a term
+        self.assertIn("palantir/docs/widgetry/announcements/2026-01.md",
+                      {h[0] for h in self.hits("--root", "palantir", "crate key")})
+
+    def test_offline_all_roots_phrase_boundary_counts_for_no_unit(self):
+        # a quoted phrase whose match crosses the end of a unit of ranking counts for neither unit (R38)
+        body = [f"filler {k} of the yak" for k in range(100)]
+        body[32], body[33] = "alpha", "beta"
+        self.write("docs/other/span.md", "# Span\n\n" + "".join(x + "\n" for x in body))
+        span = lambda *w: [(h["a"], h["b"]) for h in self.blocks("--root", "docs", *w)]
+        self.assertEqual(span("alpha"), [(1, 35)])
+        self.assertEqual(span("beta"), [(36, 70)])
+        code, out, err = self.run_find("--root", "docs", "alpha beta")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("docs/other/span.md", out)
+
+    def test_offline_all_roots_opens_no_socket_and_starts_no_process(self):
+        find = self.load("find")
+        boom = mock.Mock(side_effect=AssertionError("network or process"))
+        out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+        with mock.patch("socket.socket", boom), mock.patch("socket.create_connection", boom), \
+                mock.patch("subprocess.Popen", boom), mock.patch("subprocess.run", boom), \
+                contextlib.redirect_stdout(out):
+            code = find.main(["kiwi", "gate"], root=self.root, releases=self.root / "releases")
+        out.flush()
+        self.assertEqual(code, 0)
+        self.assertIn(self.YT + ":", out.buffer.getvalue().decode("utf-8"))
+        boom.assert_not_called()
+
+    def test_offline_all_roots_is_the_call_the_harness_scores(self):
+        ev = self.load("eval_retrieval")
+        find = ev.load_find()
+        calls, real = [], find.main
+
+        def spy(argv, **kw):
+            calls.append(list(argv))
+            return real(argv, **kw)
+        find.main = spy
+        gold = self.root / "gold.jsonl"
+        gold.write_text(json.dumps({"id": "yt", "question": "what pecks at the gate", "class": "transcript",
+                                    "deciding": [{"path": self.YT, "lines": [8, 8]}], "from": "a test"}) + "\n")
+        err = io.StringIO()
+        with mock.patch.object(ev, "load_find", lambda: find), contextlib.redirect_stdout(io.StringIO()) as out, \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(ev.main(["--gold", str(gold), "--releases", str(self.root / "releases")],
+                                     root=self.root), 0, err.getvalue())
+        self.assertEqual(calls, [["pecks", "gate", "--max", "10"]])
+        r = json.loads(out.getvalue())
+        self.assertEqual((r["searched"], r["unsearched"], r["by_class"]["transcript"]["hit_at"]["3"]), (1, [], 1.0))
 
 
 if __name__ == "__main__":
