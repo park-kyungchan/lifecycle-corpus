@@ -510,6 +510,18 @@ class OfflineAllRoots(Base):
         self.assertIn("palantir/docs/widgetry/announcements/2026-01.md",
                       {h[0] for h in self.hits("--root", "palantir", "crate key")})
 
+    def test_offline_all_roots_phrase_boundary_counts_for_no_unit(self):
+        # a quoted phrase whose match crosses the end of a unit of ranking counts for neither unit (R38)
+        body = [f"filler {k} of the yak" for k in range(100)]
+        body[32], body[33] = "alpha", "beta"
+        self.write("docs/other/span.md", "# Span\n\n" + "".join(x + "\n" for x in body))
+        span = lambda *w: [(h["a"], h["b"]) for h in self.blocks("--root", "docs", *w)]
+        self.assertEqual(span("alpha"), [(1, 35)])
+        self.assertEqual(span("beta"), [(36, 70)])
+        code, out, err = self.run_find("--root", "docs", "alpha beta")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("docs/other/span.md", out)
+
     def test_offline_all_roots_opens_no_socket_and_starts_no_process(self):
         find = self.load("find")
         boom = mock.Mock(side_effect=AssertionError("network or process"))

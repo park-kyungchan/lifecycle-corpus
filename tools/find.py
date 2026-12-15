@@ -1886,12 +1886,15 @@ def scan_file(corpus_root, rel, name, rec, dates, regs, lows, needles):
             at = m.end()
             line_no += low.count("\n", pos, p)
             pos = p
+            u = bisect.bisect_right(unit_starts, line_no) - 1
+            if u < 0 or line_no + low.count("\n", p, m.end()) >= units[u][1]:
+                continue    # a match crossing the end of its unit counts for no unit (R38)
             got = on.get(line_no)
             if got is None:
                 on[line_no] = {k}
             else:
                 got.add(k)
-            got = tf.setdefault(bisect.bisect_right(unit_starts, line_no) - 1, {})
+            got = tf.setdefault(u, {})
             got[k] = got.get(k, 0) + 1
     if not tf:
         return len(units), words, []
