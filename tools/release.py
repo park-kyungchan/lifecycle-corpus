@@ -23,6 +23,8 @@ DEFAULT = os.environ.get('CORPUS_RELEASES', DEFAULT_RELEASES)
 CLIENT = 'corpus-release'
 TIME = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\Z')
 HEX = re.compile(r'[0-9a-f]{16}\Z')
+RECIPE = {'model','dim','dtype','index_schema','builder_sha256'}
+CONTEXT = {'model','prompt_version','rows','context_rows'}
 BUILD_LOCK = '.build.lock'
 POINTER_LOCK = '.current.lock'
 
@@ -201,6 +203,11 @@ def build(a):
                 by_root = dict(db.execute('SELECT root,COUNT(*) FROM files GROUP BY root'))
                 by_class = dict(db.execute('SELECT source_class,COUNT(*) FROM chunks GROUP BY source_class'))
                 recipe = {'model': meta['model'], 'dim': int(meta['dim']), 'dtype': meta['dtype'], 'index_schema': int(meta['schema_version']), 'builder_sha256': digest(builder_path)}
+                # The full-text table of tools/build_fts.py (R40), named by its meta rows; a
+                # snapshot without it keeps the recipe's five keys.
+                if db.execute("SELECT 1 FROM sqlite_master WHERE name='chunk_fts'").fetchone():
+                    recipe['context'] = {'model': meta['fts_model'], 'prompt_version': meta['fts_prompt_version'],
+                                         'rows': int(meta['fts_rows']), 'context_rows': int(meta['fts_context_rows'])}
         except (OSError, sqlite3.Error, KeyError, ValueError) as e:
             refuse('index_unreadable', str(e))
         timestamp = a.built_at or meta.get('updated_at')
@@ -217,6 +224,17 @@ def build(a):
         return manifest
     publish(Path(a.out), describe, Path(a.index), root=root)
 
+def count(value):
+    return type(value) is int and value >= 0
+
+def recipe_form(r):
+    if set(r) == RECIPE:
+        return True
+    c = r.get('context')
+    return (set(r) == RECIPE | {'context'} and isinstance(c, dict) and set(c) == CONTEXT
+            and isinstance(c['model'], str) and bool(c['model']) and isinstance(c['prompt_version'], str) and bool(c['prompt_version'])
+            and count(c['rows']) and count(c['context_rows']) and c['context_rows'] <= c['rows'])
+
 def form(m):
     try:
         return (isinstance(m, dict) and set(m) == {'schema','release_id','corpus_commit','sums_sha256','index','recipe','counts','coverage','eval','parent','built_at','withdrawn'} and m['schema'] == 1
@@ -225,7 +243,7 @@ def form(m):
                 and isinstance(m['sums_sha256'], str) and bool(re.fullmatch('[0-9a-f]{64}', m['sums_sha256']))
                 and set(m['index']) == {'file','bytes','sha256'} and m['index']['file'] == 'index.sqlite'
                 and isinstance(m['index']['bytes'], int) and m['index']['bytes'] >= 0 and bool(re.fullmatch('[0-9a-f]{64}', m['index']['sha256']))
-                and set(m['recipe']) == {'model','dim','dtype','index_schema','builder_sha256'}
+                and isinstance(m['recipe'], dict) and recipe_form(m['recipe'])
                 and set(m['counts']) == {'files','chunks','by_root','by_class'}
                 and set(m['coverage']) == {'stale','unindexed'}
                 and all(isinstance(m['coverage'][k], list) and all(isinstance(x, str) for x in m['coverage'][k]) and m['coverage'][k] == sorted(set(m['coverage'][k])) for k in ('stale','unindexed'))
