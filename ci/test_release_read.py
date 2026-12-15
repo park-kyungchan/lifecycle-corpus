@@ -85,6 +85,7 @@ class ReleaseRead(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('release: ' + self.ident, out)
         self.assertNotIn('unreadable', out)
+        self.assertIn('\nsearch: scan\n', out)  # context, but no index holding chunk_fts: the scan (R41)
         self.assertTrue(any(line.startswith(self.doc + ':') for line in out.splitlines()))
         self.make_manifest([self.doc], context=context)
         code, out, _ = self.run_find(['crate'])

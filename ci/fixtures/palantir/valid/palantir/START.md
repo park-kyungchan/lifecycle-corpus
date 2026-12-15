@@ -59,8 +59,8 @@ python3 -I -B tools/find.py --root palantir <words...>   # one root: palantir, a
 python3 -I -B tools/find.py --hybrid <query>   # semantic + lexical RRF (omit --hybrid for offline lexical)
 ```
 
-Without --root it searches every root offline (palantir/, anthropic/, docs/, youtube/; no index, no network) and ranks sections by BM25: a section that holds any of the words is a hit, rarer and repeated words rank higher, words in the title or heading higher still; common words (the, of, how) are dropped; a quoted argument is a phrase; old and new names of a rename find each other.
-Each hit gives path:a-b (its section), the line count of its file, class, copy or talk date and heading path, then its notes (conflict, announced, published, also known as).
+Without --root it searches every root offline (palantir/, anthropic/, docs/, youtube/; builds no index, no network) and ranks sections by BM25: a section that holds any of the words is a hit, rarer and repeated words rank higher, words in the title or heading higher still; common words (the, of, how) are dropped; a quoted argument is a phrase; old and new names of a rename find each other.
+Each hit gives path:a-b (its section), the line count of its file, class, copy or talk date and heading path, then its notes (conflict, announced, published, also known as). When the served release carries context, it ranks that release's chunks instead (lines, heading, context, questions; read-only; path:a-b the chunk): `search: fts`, else `search: scan`; --scan forces the scan.
 A registry block first names the conflicts and aliases the words match, and an `answer checklist:` ends the output: meet each of its lines in the answer form above. Read the range of a hit, then cite it. Exit 1 means no section of the roots searched holds any of the words; try an earlier name or other words before calling a fact absent.
 
 ## Cells

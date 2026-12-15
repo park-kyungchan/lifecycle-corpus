@@ -1,6 +1,6 @@
 """Score the retrieval call of tools/find.py on a gold set of questions (specs/corpus.md R20).
 
-  python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|hybrid] [--max N]
+  python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid] [--max N]
                                         [--vector-db PATH] [--releases DIR] [--sealed] [--out F]
 
 The gold set (default ci/gold/retrieval.jsonl) holds one object a line:
@@ -13,7 +13,11 @@ lower-casing) minus STOP, each word one argument. The harness loads tools/find.p
 and calls its main() in-process, standard output captured:
 
   lexical  one call of the offline default, no --root: one BM25 ranking over every root it searches
-           (find.OFFLINE_ROOTS: palantir, anthropic, docs, youtube), no network, no process
+           (find.OFFLINE_ROOTS: palantir, anthropic, docs, youtube), no network, no process; the rows of
+           the served release's chunk_fts when its recipe holds context (specs/corpus.md R41), else the
+           file scan
+  scan     the same call with --scan: the file scan of R38 whatever the release, so both rankings of one
+           release are scored side by side
   hybrid   one call with --hybrid (all roots) and the query embedded by Vertex AI; refused with
            exit 3 `no_credential` without an application-default credentials file and gcloud on
            PATH, never run offline in its place
@@ -28,8 +32,8 @@ object with sorted keys:
 `n` is the number of gold rows, `searched` the rows scored; hit_at is a fraction (3 decimals) of the
 searched rows of the classes documentation and blog, `by_class.<class>.n` the searched rows of that
 class and its hit_at over them; transcript rows are in by_class.transcript only. A row none of
-whose deciding paths the call can return (lexical: not in the files the offline call reads under its
-roots, or below the JSON body of an API page; hybrid: not under a root of find.HYBRID_ROOTS) is in `unsearched`, never
+whose deciding paths the call can return (lexical and scan: not in the files the offline call reads
+under its roots, or below the JSON body of an API page; hybrid: not under a root of find.HYBRID_ROOTS) is in `unsearched`, never
 in `misses`. Exit 0; 2 on a bad gold row, a range a call returns that does not resolve in the
 working copy, or a call of find.py that ends in an error (never counted a miss); 3 on no_credential.
 Python 3, standard library only.
@@ -61,7 +65,7 @@ WORD = re.compile(r"[a-z0-9]+")
 HIT_LINE = re.compile(r"(\S.*?):([0-9]+)-([0-9]+) · ([0-9]+) lines · ")
 STRATA = ("general", "first_proof", "identifier", "stale", "conflict", "slide")
 KEYS = {"id", "question", "deciding", "class", "from"}
-USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|hybrid] [--max N]"
+USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid] [--max N]"
          " [--vector-db PATH] [--releases DIR] [--sealed] [--out F]\n")
 STOP = frozenset((
     "a an the and or but nor so yet of to in on at by for from with without into onto over under about after before between during through while"
@@ -280,7 +284,7 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed):
     if mode == "hybrid":
         argv = args + ["--hybrid", "--max", str(cap)] + (["--vector-db", vector_db] if vector_db else [])
         return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
-    argv = args + ["--max", str(cap)]
+    argv = args + (["--scan"] if mode == "scan" else []) + ["--max", str(cap)]
     return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
 
 
@@ -349,8 +353,8 @@ def parse(argv):
                 raise Failure(f"{name} requires a value\n{USAGE}")
             value = args.pop(0)
         key = name[2:].replace("-", "_")
-        if key == "mode" and value not in ("lexical", "hybrid"):
-            raise Failure(f"--mode wants lexical or hybrid, not {value!r}\n{USAGE}")
+        if key == "mode" and value not in ("lexical", "scan", "hybrid"):
+            raise Failure(f"--mode wants lexical, scan or hybrid, not {value!r}\n{USAGE}")
         if key == "max":
             if not value.isdigit() or int(value) < 1:
                 raise Failure(f"--max wants a positive whole number, not {value!r}\n{USAGE}")

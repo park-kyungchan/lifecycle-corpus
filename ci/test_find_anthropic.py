@@ -59,7 +59,7 @@ class FindAnthropic(unittest.TestCase):
         self.assertTrue(all(h[0].startswith("anthropic/writing/") for h in hits))
         code, out, _ = self.run_find("--root", "anthropic", "Provenance", "notes")
         self.assertEqual(code, 1)
-        self.assertEqual(out, "no hits for provenance notes; searched 4 files\n")
+        self.assertEqual(out, "no hits for provenance notes; searched 4 files\nsearch: scan\n")
 
     def test_the_checklist_holds_only_the_qualifiers_without_records(self):
         _, out = self.hits("--root", "anthropic", "batch", "price")
@@ -75,7 +75,7 @@ class FindAnthropic(unittest.TestCase):
         self.assertIn("answer checklist: the answer form of anthropic/START.md", out)
         for root, n in (("palantir", 0), ("docs", 1), ("youtube", 0)):
             code, out, _ = self.run_find("--root", root, "crate")
-            self.assertEqual((code, out), (1, f"no hits for crate; searched {n} files\n"), root)
+            self.assertEqual((code, out), (1, f"no hits for crate; searched {n} files\nsearch: scan\n"), root)
         code, out, _ = self.run_find("outside")
         self.assertEqual(code, 0, out)
         self.assertIn("\ndocs/other/a.md:1-1 · 1 lines · docs · undated · (no heading)\n", out)

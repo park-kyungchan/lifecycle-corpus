@@ -45,7 +45,9 @@ python3 -I -B tools/find.py --root anthropic "prompt caching" price
 python3 -I -B tools/find.py <words...>   # every root: palantir/, anthropic/, docs/, youtube/
 ```
 
-Offline, no index, no network: sections are ranked by BM25. A section that holds any of the words is a hit; rarer and repeated words rank higher, words in the title or heading higher still; common words (the, of, how) are dropped; a quoted argument is a phrase.
+Offline, no index built, no network: sections are ranked by BM25. A section that holds any of the words is a hit; rarer and repeated words rank higher, words in the title or heading higher still; common words (the, of, how) are dropped; a quoted argument is a phrase.
+When the served release carries context (its recipe holds context and its index the table chunk_fts), the default call ranks that table's chunks instead, offline and read-only: each chunk's lines, heading, batch-written context and questions by FTS5 BM25, a hit's path:a-b the chunk's lines; the line `search: fts` (else `search: scan`) after the release line names the path taken, and --scan forces
+  the scan.
 Each hit gives path:a-b (its section), the line count of its file, `writing: <kind>`, the published and copy dates and the heading path. Exit 1 means no section of the roots searched holds any of the words; try other words before calling a fact absent.
 
 ## Cells
