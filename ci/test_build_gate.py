@@ -301,6 +301,56 @@ class BuildGateCases:
         self.assertEqual(self.manifest_bytes(x, better), better_man)
         self.assertIsNone(x.manifest(better)['eval'])
 
+    def test_build_gate_ruling_reissue_after_record_eval_and_publish_eval(self):
+        x = self.make_scratch()
+        item = x.items[0]
+        base = _build_plain(x, built_at='2026-01-02T00:00:00Z')
+        self.assertEqual(x.run('publish', base).returncode, 0)
+        base_ev = self.write_json(x, 'ev_base.json', _make_eval_payload(0.8, 0.75, 0.7, defects=0, release=base))
+        self.assertEqual(x.run('record-eval', base, '--eval', base_ev).returncode, 0)
+
+        # Withdraw after record-eval reissues and publishes by carrying parent's store scores.
+        w = x.run('withdraw', item, '--reason', 'w')
+        self.assertEqual(w.returncode, 0, w.stderr)
+        withdrawn_id = x.pointer()
+        self.assertNotEqual(withdrawn_id, base)
+        self.assertEqual(x.served(), withdrawn_id)
+        self.assertEqual([r['item'] for r in x.manifest(withdrawn_id)['withdrawn']], [item])
+        self.assertIsNone(x.manifest(withdrawn_id)['eval'])
+        self.assertEqual(x.status()['rulings_unserved'], [])
+
+        # Restore after withdraw also reissues and publishes.
+        rst = x.run('restore', item, '--reason', 'undo')
+        self.assertEqual(rst.returncode, 0, rst.stderr)
+        restored_id = x.pointer()
+        self.assertNotEqual(restored_id, withdrawn_id)
+        self.assertEqual(x.served(), restored_id)
+        self.assertEqual(x.manifest(restored_id)['withdrawn'], [])
+        self.assertEqual(x.status()['rulings_unserved'], [])
+
+        # Publish a new candidate via --eval, record an open withdrawal, then reissue + publish without flags (R37).
+        cand = _build_plain(x, built_at='2026-01-03T00:00:00Z', parent=restored_id)
+        cand_ev = self.write_json(x, 'ev_cand.json', _make_eval_payload(0.85, 0.8, 0.75, defects=0, release=cand))
+        self.assertEqual(x.run('publish', cand, '--eval', cand_ev).returncode, 0)
+        self.assertNotEqual(x.run('withdraw', item, '--reason', 'w2', crash='withdraw_publication:after').returncode, 0)
+        reissued = x.run('reissue')
+        self.assertEqual(reissued.returncode, 0, reissued.stderr)
+        reissued_id = reissued.stdout.strip()
+        pub_reissued = x.run('publish', reissued_id)
+        self.assertEqual(pub_reissued.returncode, 0, pub_reissued.stderr)
+        self.assertEqual((x.pointer(), x.served()), (reissued_id, reissued_id))
+        self.assertEqual(x.status()['rulings_unserved'], [])
+
+        # A non-reissue candidate (different built_at) without --eval/--gold is still blocked by release_gate.
+        self.assertEqual(x.run('restore', item, '--reason', 'undo2').returncode, 0)
+        cur_id = x.pointer()
+        unscored = _build_plain(x, built_at='2026-01-04T00:00:00Z', parent=cur_id)
+        before_cur = self.current_bytes(x)
+        blocked = x.run('publish', unscored)
+        self.assertEqual(blocked.returncode, 2)
+        self.assertIn('release: release_gate_failed:', blocked.stderr)
+        self.assertEqual((self.current_bytes(x), x.served()), (before_cur, cur_id))
+
 
 class FakeOntBuildGateTest(BuildGateCases, unittest.TestCase):
     schema = None

@@ -25,6 +25,8 @@ TIME = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\Z')
 HEX = re.compile(r'[0-9a-f]{16}\Z')
 RECIPE = {'model','dim','dtype','index_schema','builder_sha256'}
 CONTEXT = {'model','prompt_version','rows','context_rows'}
+SCORE_FIELDS = ('sealed_documentation', 'sealed_writing', 'sealed_transcript', 'authority_defects', 'eval_digest')
+REISSUE_DIFF_KEYS = {'release_id', 'parent', 'withdrawn'}
 BUILD_LOCK = '.build.lock'
 POINTER_LOCK = '.current.lock'
 
@@ -449,7 +451,12 @@ def store_releases(store=None):
         status = field_value(obj, 'status')
         rep = field_value(obj, 'replaces')
         rep_key = rep.get('native_key') if isinstance(rep, dict) else rep if isinstance(rep, str) else None
-        by_key[key] = {'status': status, 'replaces': rep_key}
+        scores = {}
+        for field in SCORE_FIELDS:
+            val = field_value(obj, field)
+            if val is not None:
+                scores[field] = val
+        by_key[key] = {'status': status, 'replaces': rep_key, 'scores': scores}
     published = {k for k, v in by_key.items() if v['status'] == 'published'}
     replaced = {by_key[k]['replaces'] for k in published if by_key[k]['replaces']}
     served_set = published - replaced
@@ -575,8 +582,6 @@ def read_manifest(out, ident):
         refuse('verify_failed', ident)
     return m, hashlib.sha256(raw).hexdigest()
 
-SCORE_FIELDS = ('sealed_documentation', 'sealed_writing', 'sealed_transcript', 'authority_defects', 'eval_digest')
-
 def is_int(value):
     return isinstance(value, int) and not isinstance(value, bool)
 
@@ -670,7 +675,24 @@ def eval_scores(ev):
             scores['eval_digest'] = gold
     return scores
 
-def propose_params(ident, m, manifest_digest, ns, ev=None):
+def reissue_parent_scores(out, m, releases):
+    parent = m.get('parent')
+    if not isinstance(parent, str) or parent not in releases:
+        return {}
+    parent_scores = releases[parent].get('scores') or {}
+    if not parent_scores:
+        return {}
+    try:
+        parent_m, _ = read_manifest(out, parent)
+    except Refusal:
+        return {}
+    if m.get('withdrawn') == parent_m.get('withdrawn'):
+        return {}
+    if all(m.get(k) == parent_m.get(k) for k in m if k not in REISSUE_DIFF_KEYS):
+        return dict(parent_scores)
+    return {}
+
+def propose_params(ident, m, manifest_digest, ns, ev=None, scores=None):
     params = {
         'search_release': obj_id('search_release', ident, ns),
         'manifest_digest': manifest_digest,
@@ -679,7 +701,10 @@ def propose_params(ident, m, manifest_digest, ns, ev=None):
     }
     if m.get('parent') is not None:
         params['parent'] = obj_id('search_release', m['parent'], ns)
-    params.update(eval_scores(m.get('eval') if ev is None else ev))
+    if scores is not None:
+        params.update(scores)
+    else:
+        params.update(eval_scores(m.get('eval') if ev is None else ev))
     return params
 
 def publish_walk(out, ident, root, eval_path=None, gold_path=None):
@@ -703,8 +728,14 @@ def publish_walk(out, ident, root, eval_path=None, gold_path=None):
             write_pointer(out, ident, None)
         return
     if ident not in releases:
-        ev = obtain_eval(out, ident, eval_path, gold_path) if (eval_path is not None or gold_path is not None) else None
-        params = propose_params(ident, m, manifest_digest, ns, ev=ev)
+        if eval_path is not None or gold_path is not None:
+            ev = obtain_eval(out, ident, eval_path, gold_path)
+            params = propose_params(ident, m, manifest_digest, ns, ev=ev)
+        elif m.get('eval') is not None:
+            params = propose_params(ident, m, manifest_digest, ns)
+        else:
+            inherited = reissue_parent_scores(out, m, releases)
+            params = propose_params(ident, m, manifest_digest, ns, scores=inherited or None)
         action_apply('propose_release', params, request_id_for('propose_release', params))
     if not verify(out / ident, root):
         refuse('verify_failed', ident)
