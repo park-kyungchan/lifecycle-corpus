@@ -1,7 +1,8 @@
 """Score the retrieval call of tools/find.py on a gold set of questions (specs/corpus.md R20).
 
-  python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid] [--max N]
-                                        [--vector-db PATH] [--releases DIR] [--sealed] [--out F]
+  python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid|hybrid-pg] [--max N]
+                                        [--vector-db PATH] [--pg-container NAME] [--pg-db NAME]
+                                        [--releases DIR] [--sealed] [--out F]
 
 The gold set (default ci/gold/retrieval.jsonl) holds one object a line:
 {id, question, deciding: [{path, lines: [a, b]}], class, from}. `class` is documentation, blog or
@@ -18,9 +19,12 @@ and calls its main() in-process, standard output captured:
            file scan
   scan     the same call with --scan: the file scan of R38 whatever the release, so both rankings of one
            release are scored side by side
-  hybrid   one call with --hybrid (all roots) and the query embedded by Vertex AI; refused with
-           exit 3 `no_credential` without an application-default credentials file and gcloud on
-           PATH, never run offline in its place
+  hybrid     one call with --hybrid (all roots) and the query embedded by Vertex AI; refused with
+             exit 3 `no_credential` without an application-default credentials file and gcloud on
+             PATH, never run offline in its place
+  hybrid-pg  one call with --hybrid --vector-backend pg (and optional --pg-container, --pg-db),
+             requiring credentials as hybrid does (exit 3 `no_credential`), reporting
+             "vector_db": "pg:<pg_db>"
 
 The list a call returns is cut at --max (default 10). A hit is a returned range in the same file
 as a deciding entry whose lines share at least one line with the deciding lines. It prints one JSON
@@ -65,8 +69,9 @@ WORD = re.compile(r"[a-z0-9]+")
 HIT_LINE = re.compile(r"(\S.*?):([0-9]+)-([0-9]+) · ([0-9]+) lines · ")
 STRATA = ("general", "first_proof", "identifier", "stale", "conflict", "slide")
 KEYS = {"id", "question", "deciding", "class", "from"}
-USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid] [--max N]"
-         " [--vector-db PATH] [--releases DIR] [--sealed] [--out F]\n")
+USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid|hybrid-pg]"
+         " [--max N] [--vector-db PATH] [--pg-container NAME] [--pg-db NAME]"
+         " [--releases DIR] [--sealed] [--out F]\n")
 STOP = frozenset((
     "a an the and or but nor so yet of to in on at by for from with without into onto over under about after before between during through while"
     " as is are was were be been being am do does did done doing have has had having it its this that"
@@ -215,7 +220,7 @@ def offline_files(find, root):
 
 def searchable(find, mode, root, rows):
     """The ids of the rows with a deciding entry the call can return."""
-    if mode == "hybrid":
+    if mode in ("hybrid", "hybrid-pg"):
         roots = set(find.HYBRID_ROOTS)
         return {r["id"] for r in rows if any(d["path"].split("/", 1)[0] in roots for d in r["deciding"])}
     files = offline_files(find, root)
@@ -278,11 +283,19 @@ def fractions(ranks):
             for k in KS}
 
 
-def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed):
+def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
+           pg_container=None, pg_db=None):
     """The ranges one question gets back, cut at cap."""
     args = arguments(row["question"])
     if mode == "hybrid":
         argv = args + ["--hybrid", "--max", str(cap)] + (["--vector-db", vector_db] if vector_db else [])
+        return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
+    if mode == "hybrid-pg":
+        argv = args + ["--hybrid", "--vector-backend", "pg", "--max", str(cap)]
+        if pg_container:
+            argv += ["--pg-container", pg_container]
+        if pg_db:
+            argv += ["--pg-db", pg_db]
         return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
     argv = args + (["--scan"] if mode == "scan" else []) + ["--max", str(cap)]
     return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
@@ -294,7 +307,8 @@ def credential_present():
     return any(f.is_file() for f in files) and shutil.which("gcloud") is not None
 
 
-def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=False):
+def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=False,
+             pg_container=None, pg_db=None):
     state, _ = find.load_release(releases)
     authority = {"rows": 0, "transcript_first": 0}
     ok = searchable(find, mode, root, rows)
@@ -304,7 +318,10 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
         if row["id"] not in ok:
             continue
         t0 = time.perf_counter()
-        returned = search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed)
+        returned = (search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
+                           pg_container=pg_container, pg_db=pg_db)
+                    if mode == "hybrid-pg"
+                    else search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed))
         seconds.append(time.perf_counter() - t0)
         ranks[row["id"]] = first_hit(returned, row)
         if row["class"] in SCORED:
@@ -323,10 +340,16 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
             rs = [ranks[r["id"]] for r in members if r["id"] in ranks and
                   (r["class"] in SCORED or (stratum == "slide" and r["class"] == "transcript"))]
             by_stratum[stratum] = {"n": len(rs), "hit_at": fractions(rs)}
+    if mode == "hybrid-pg":
+        reported_db = f"pg:{pg_db or find.DEFAULT_PG_DB}"
+    elif mode == "hybrid":
+        reported_db = vector_db or (str(releases / state["id"] / "index.sqlite") if state["id"] else find.DEFAULT_VECTOR_DB)
+    else:
+        reported_db = None
     return {
         "by_stratum": by_stratum, "authority": authority, "release": state["id"],
         "mode": mode,
-        "vector_db": (vector_db or (str(releases / state["id"] / "index.sqlite") if state["id"] else find.DEFAULT_VECTOR_DB)) if mode == "hybrid" else None,
+        "vector_db": reported_db,
         "n": len(rows),
         "searched": len(ranks),
         "hit_at": fractions([ranks[r["id"]] for r in scored]),
@@ -338,7 +361,8 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
 
 
 def parse(argv):
-    opts = {"gold": None, "mode": "lexical", "max": DEFAULT_MAX, "vector_db": None, "out": None, "releases": None, "sealed": False}
+    opts = {"gold": None, "mode": "lexical", "max": DEFAULT_MAX, "vector_db": None,
+            "pg_container": None, "pg_db": None, "out": None, "releases": None, "sealed": False}
     args = list(argv)
     while args:
         a = args.pop(0)
@@ -346,15 +370,15 @@ def parse(argv):
             opts["sealed"] = True
             continue
         name, eq, value = a.partition("=")
-        if name not in ("--gold", "--mode", "--max", "--vector-db", "--out", "--releases"):
+        if name not in ("--gold", "--mode", "--max", "--vector-db", "--pg-container", "--pg-db", "--out", "--releases"):
             raise Failure(f"unknown argument {a}\n{USAGE}")
         if not eq:
             if not args:
                 raise Failure(f"{name} requires a value\n{USAGE}")
             value = args.pop(0)
         key = name[2:].replace("-", "_")
-        if key == "mode" and value not in ("lexical", "scan", "hybrid"):
-            raise Failure(f"--mode wants lexical, scan or hybrid, not {value!r}\n{USAGE}")
+        if key == "mode" and value not in ("lexical", "scan", "hybrid", "hybrid-pg"):
+            raise Failure(f"--mode wants lexical, scan, hybrid or hybrid-pg, not {value!r}\n{USAGE}")
         if key == "max":
             if not value.isdigit() or int(value) < 1:
                 raise Failure(f"--max wants a positive whole number, not {value!r}\n{USAGE}")
@@ -362,18 +386,21 @@ def parse(argv):
         opts[key] = value
     if opts["vector_db"] and opts["mode"] != "hybrid":
         raise Failure(f"--vector-db is read only by --mode hybrid\n{USAGE}")
+    if (opts["pg_container"] or opts["pg_db"]) and opts["mode"] != "hybrid-pg":
+        raise Failure(f"--pg-container and --pg-db are read only by --mode hybrid-pg\n{USAGE}")
     return opts
 
 
 def run(argv, root, embed_fn):
     opts = parse(argv)
-    if opts["mode"] == "hybrid" and embed_fn is None and not credential_present():
-        raise Failure("no_credential: --mode hybrid needs an application-default credentials file and gcloud"
+    if opts["mode"] in ("hybrid", "hybrid-pg") and embed_fn is None and not credential_present():
+        raise Failure(f"no_credential: --mode {opts['mode']} needs an application-default credentials file and gcloud"
                       " on PATH; it never falls back to the offline call", 3)
     gold = pathlib.Path(opts["gold"] or root / GOLD)
     rows = read_gold(root, gold, opts["sealed"])
     releases = pathlib.Path(opts["releases"] or os.environ.get("CORPUS_RELEASES") or "/var/lib/agent-platform/corpus-releases")
-    result = evaluate(load_find(), rows, opts["mode"], opts["max"], opts["vector_db"], root, embed_fn, releases, opts["sealed"])
+    result = evaluate(load_find(), rows, opts["mode"], opts["max"], opts["vector_db"], root, embed_fn,
+                      releases, opts["sealed"], pg_container=opts["pg_container"], pg_db=opts["pg_db"])
     result["gold_sha256"] = hashlib.sha256(gold.read_bytes()).hexdigest()
     if opts["sealed"]:
         result["misses"] = len(result["misses"])

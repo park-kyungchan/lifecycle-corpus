@@ -509,6 +509,45 @@ class Hybrid(Base):
         self.assertEqual(r["hit_at"], {"3": 1.0, "5": 1.0, "10": 1.0})
         self.assertEqual(r["misses"], [])
 
+    def test_hybrid_pg_requires_credentials_and_forwards_pg_flags(self):
+        home = self.root / "home-pg"
+        home.mkdir()
+        with mock.patch.dict(os.environ, {"HOME": str(home)}), \
+                mock.patch.object(self.ev, "ADC_ROOT", self.root / "none.json"), \
+                mock.patch.object(self.ev, "load_find", side_effect=AssertionError("find was loaded")):
+            code, out, err = self.run_eval("--mode", "hybrid-pg")
+        self.assertEqual((code, out), (3, ""))
+        self.assertIn("no_credential", err)
+
+        # --pg-container and --pg-db are refused outside --mode hybrid-pg
+        code, out, err = self.run_eval("--mode", "lexical", "--pg-db", "corpus")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("--pg-db", err)
+
+        calls = []
+        real = self.ev.load_find()
+
+        def spy(argv, root=None, embed_fn=None, releases=None):
+            calls.append(list(argv))
+            print(f"{DOC}:7-9 · 9 lines · documentation · copied 2026-01-15 · Ledger overview\n")
+            return 0
+
+        real.main = spy
+        self.write_gold([ROWS[0]])
+        with mock.patch.object(self.ev, "load_find", lambda: real):
+            code, out, err = self.run_eval(
+                "--mode", "hybrid-pg", "--pg-container", "pg-box", "--pg-db", "corpus_x", "--max", "6",
+                embed_fn=lambda _q: [1.0] + [0.0] * (DIM - 1),
+            )
+        self.assertEqual(code, 0, err)
+        self.assertEqual(calls, [[
+            "stamp", "written", "gate", "--hybrid", "--vector-backend", "pg",
+            "--max", "6", "--pg-container", "pg-box", "--pg-db", "corpus_x",
+        ]])
+        r = json.loads(out)
+        self.assertEqual((r["mode"], r["vector_db"]), ("hybrid-pg", "pg:corpus_x"))
+        self.assertEqual(r["hit_at"]["3"], 1.0)
+
 
 class RealGold(unittest.TestCase):
     @classmethod
