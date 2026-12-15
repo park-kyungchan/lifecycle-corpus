@@ -407,7 +407,10 @@ def parse_prediction(line, dim):
     for v in values:
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             return key, None, tokens, "non_finite"
-        fv = float(v)
+        try:
+            fv = float(v)
+        except OverflowError:
+            return key, None, tokens, "non_finite"
         if not math.isfinite(fv):
             return key, None, tokens, "non_finite"
         av = abs(fv)

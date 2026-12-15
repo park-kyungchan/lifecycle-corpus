@@ -447,6 +447,11 @@ class ContextEmbed(unittest.TestCase):
                 "key": k_alpha,
                 "response": {"embedding": {"values": [0.0, 0.0, 0.0, 0.0]}, "tokenCount": 37},
             }),
+            # Huge integer overflowing float conversion
+            json.dumps({
+                "key": k_alpha,
+                "response": {"embedding": {"values": [10**400, 1.0, 0.0, 0.0]}, "tokenCount": 41},
+            }),
             # One valid line to ensure mixed batch writes only valid rows
             json.dumps({
                 "key": k_beta,
@@ -461,8 +466,8 @@ class ContextEmbed(unittest.TestCase):
             "--embed-model", "gemini-embedding-001", "--context-model", "ctx-m",
         )
         self.assertEqual(code, 0, stderr)
-        expected_tokens = 11 + 13 + 17 + 19 + 23 + 29 + 31 + 37 + 40
-        self.assertEqual(stdout, f"ingested: 1, rejected: 10, tokens in {expected_tokens}\n")
+        expected_tokens = 11 + 13 + 17 + 19 + 23 + 29 + 31 + 37 + 41 + 40
+        self.assertEqual(stdout, f"ingested: 1, rejected: 11, tokens in {expected_tokens}\n")
 
         db = sqlite3.connect(self.index)
         after_alpha = db.execute("SELECT embedding FROM chunks WHERE path='docs/alpha.md'").fetchone()[0]
