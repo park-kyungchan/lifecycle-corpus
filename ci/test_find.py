@@ -690,7 +690,10 @@ class FtsDefault(Base):
 
     def test_fts_default_scores_by_bm25_with_the_column_weights_then_class_path_and_line(self):
         find = load_tool("find", "fts_find_weights")
+        self.assertEqual(find.FTS_TEXT_WEIGHTS, (0, 0, 0, 0, 0, 0, 2.0, 1.0, 0.0, 0.0))
         self.assertEqual(find.FTS_WEIGHTS, (0, 0, 0, 0, 0, 0, 2.0, 1.0, 1.0, 1.0))
+        self.assertEqual((find.FTS_TEXT_BLEND, find.FTS_CTX_BLEND, find.FTS_TITLE_BOOST, find.FTS_TRANSCRIPT_FACTOR),
+                         (0.5, 1.0, 2.0, 0.90))
         same = "The emu walks the yard.\nNothing else."
         for rel in ("docs/zz.md", "docs/00-emu.md", "youtube/demo/2026-01-01-emu.md", "palantir/talks/fair1/fair1-01.md"):
             if not (self.root / rel).exists():
@@ -706,12 +709,14 @@ class FtsDefault(Base):
         self.serve(index)
         db = sqlite3.connect(index)
         weighted = [r[0] for r in db.execute(
-            "SELECT path FROM chunk_fts WHERE chunk_fts MATCH ? ORDER BY bm25(chunk_fts, 0, 0, 0, 0, 0, 0, 2.0, 1.0,"
-            " 1.0, 1.0), path", ('"emu" OR "ostrich"',))]
+            "SELECT path FROM chunk_fts WHERE chunk_fts MATCH ? ORDER BY"
+            " (0.5 * (-bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,0.0,0.0))"
+            "  + 1.0 * (-bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,1.0,1.0))) DESC, path",
+            ('"emu" OR "ostrich"',))]
         db.close()
         got = [(h["path"], h["a"], h["b"]) for h in self.blocks("emu", "ostrich")]
         self.assertEqual({p for p, _, _ in got}, set(weighted))
-        # equal scores: documentation and docs, then synthesis, then talks and transcripts; then path
+        # equal scores: documentation and docs, then synthesis, then talks; transcript gets 0.90 factor
         tie = [p for p, _, _ in got if p in {r[0] for r in rows[:4]}]
         self.assertEqual(tie, ["docs/zz.md", "docs/00-emu.md", "palantir/talks/fair1/fair1-01.md",
                                "youtube/demo/2026-01-01-emu.md"])
@@ -722,6 +727,63 @@ class FtsDefault(Base):
         self.serve(self.table([("docs/other/long.md", k, k, "Long", "yak", "", "") for k in range(3, 9)], "six.sqlite"))
         self.assertEqual([(h["a"], h["b"]) for h in self.blocks("yak", "--max", "10")], [(3, 3), (4, 4), (5, 5)])
         self.assertEqual(self.no_hits("--root", "palantir", "yak").splitlines()[-1], "search: fts")
+
+    def test_fts_default_blended_score_title_boost_and_transcript_factor(self):
+        # 1. Blended text+context BM25: body match outranks context-only match of equal full-column BM25
+        self.write("docs/other/ctx-only.md", "# Plain\n\nNothing relevant here.\n")
+        self.write("docs/other/body-hit.md", "# Plain\n\nThe narwhal swims north.\n")
+        self.write("docs/other/filler1.md", "# Filler\n\nOrdinary text without the rare word.\n")
+        self.write("docs/other/filler2.md", "# Filler\n\nMore ordinary text without the rare word.\n")
+        blend_rows = [
+            ("docs/other/ctx-only.md", 1, 3, "Plain", "Nothing relevant here", "The narwhal swims north", ""),
+            ("docs/other/body-hit.md", 1, 3, "Plain", "The narwhal swims north", "Nothing relevant here", ""),
+            ("docs/other/filler1.md", 1, 3, "Filler", "Ordinary text without the rare word", "", ""),
+            ("docs/other/filler2.md", 1, 3, "Filler", "More ordinary text without the rare word", "", ""),
+        ]
+        self.serve(self.table(blend_rows, "blend.sqlite"))
+        got = [h["path"] for h in self.blocks("narwhal")]
+        self.assertEqual(got, ["docs/other/body-hit.md", "docs/other/ctx-only.md"])
+
+        # 2. Manifest title boost (+2.0 per distinct matching expanded term from ctxs manifest):
+        #    DOC has manifest title "Ledger overview", RULES has "Ledger rules".
+        #    Give RULES higher raw BM25 (repeated term) and DOC one mention, then query "overview" + "narwhal":
+        #    DOC gets +2.0 from manifest title "overview" and overtakes RULES.
+        title_rows = [
+            (RULES, 1, 3, "Plain", "narwhal narwhal narwhal", "", ""),
+            (DOC, 1, 3, "Plain", "narwhal", "", ""),
+            ("docs/other/filler1.md", 1, 3, "Filler", "Ordinary text", "", ""),
+            ("docs/other/filler2.md", 1, 3, "Filler", "More ordinary text", "", ""),
+        ]
+        self.serve(self.table(title_rows, "title.sqlite"))
+        # Without title-matching term, RULES (3x narwhal) beats DOC (1x narwhal)
+        self.assertEqual([h["path"] for h in self.blocks("narwhal")], [RULES, DOC])
+        # With "overview" (in DOC's manifest title, absent from both chunks), DOC gets +2.0 and beats RULES
+        self.assertEqual([h["path"] for h in self.blocks("narwhal", "overview")], [DOC, RULES])
+
+        # 3. Transcript 0.90 factor: youtube/ row with slightly better raw BM25 (shorter body) ranks below docs/
+        self.write("docs/other/doc-longer.md", "# Topic\n\nThe platypus lives in a quiet river today.\n")
+        self.write("youtube/demo/2026-02-06-short.md",
+                   "---\ntitle: Short\nchannel: DemoChan\nupload_date: \"2026-02-06\"\n---\n"
+                   "# Short\n\nThe platypus lives in a quiet river.\n")
+        tx_rows = [
+            ("docs/other/doc-longer.md", 1, 3, "Topic", "The platypus lives in a quiet river today", "", ""),
+            ("youtube/demo/2026-02-06-short.md", 1, 8, "Short", "The platypus lives in a quiet river", "", ""),
+            ("docs/other/filler1.md", 1, 3, "Filler", "Ordinary text without the rare word", "", ""),
+            ("docs/other/filler2.md", 1, 3, "Filler", "More ordinary text without the rare word", "", ""),
+            ("docs/other/kiwi.md", 1, 3, "Kiwi", "The kiwi pecks at the gate", "", ""),
+        ]
+        tx_idx = self.table(tx_rows, "tx.sqlite")
+        # Confirm raw blended BM25 actually favors the shorter youtube row before the 0.90 factor
+        db = sqlite3.connect(tx_idx)
+        raw = {p: 0.5 * (-t) + 1.0 * (-c) for p, t, c in db.execute(
+            "SELECT path, bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,0.0,0.0),"
+            " bm25(chunk_fts, 0,0,0,0,0,0, 2.0,1.0,1.0,1.0) FROM chunk_fts WHERE chunk_fts MATCH '\"platypus\"'")}
+        db.close()
+        self.assertGreater(raw["youtube/demo/2026-02-06-short.md"], raw["docs/other/doc-longer.md"])
+        self.assertLess(raw["youtube/demo/2026-02-06-short.md"] * 0.90, raw["docs/other/doc-longer.md"])
+        self.serve(tx_idx)
+        self.assertEqual([h["path"] for h in self.blocks("platypus")],
+                         ["docs/other/doc-longer.md", "youtube/demo/2026-02-06-short.md"])
 
     def test_fts_default_terms_are_quoted_fts5_strings_with_aliases(self):
         find = load_tool("find", "fts_find_query")

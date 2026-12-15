@@ -1974,7 +1974,12 @@ def offline_rank(h):
 
 
 FTS_TABLE = "chunk_fts"
-FTS_WEIGHTS = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 1.0, 1.0)   # path..doc_date UNINDEXED; heading, body, context, questions
+FTS_TEXT_WEIGHTS = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 0.0, 0.0)   # path..doc_date UNINDEXED; heading, body only
+FTS_WEIGHTS = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 1.0, 1.0)        # path..doc_date UNINDEXED; heading, body, context, questions
+FTS_TEXT_BLEND = 0.5
+FTS_CTX_BLEND = 1.0
+FTS_TITLE_BOOST = 2.0
+FTS_TRANSCRIPT_FACTOR = 0.90
 
 
 def fts_query(alts):
@@ -2021,21 +2026,24 @@ def fts_rank_class(rel, bound):
     return "transcript"
 
 
-def fts_search(root, fts_db, alts, names, ctxs, state):
-    """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by FTS5 bm25
-    (FTS_WEIGHTS), equal scores by class, then path and line; a row under no root of names or of a copy
-    the search leaves out (left_out) is not read, a row whose sha256 is not the working file's is dropped
-    and counted stale, one of a withdrawn path dropped and counted. None when the index holds no
-    chunk_fts or cannot be read (the caller scans)."""
+def fts_search(root, fts_db, alts, names, ctxs, state, regs=()):
+    """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by blended text+context
+    FTS5 bm25 plus manifest title term boost and 0.90 transcript factor (R41), equal scores by class, then
+    path and line; a row under no root of names or of a copy the search leaves out (left_out) is not read, a
+    row whose sha256 is not the working file's is dropped and counted stale, one of a withdrawn path dropped
+    and counted. None when the index holds no chunk_fts or cannot be read (the caller scans)."""
     conn = fts_open(fts_db)
     if conn is None:
         return None
     query = fts_query(alts)
+    text_w = ", ".join(str(w) for w in FTS_TEXT_WEIGHTS)
+    ctx_w = ", ".join(str(w) for w in FTS_WEIGHTS)
     try:
         paths = [p for (p,) in conn.execute(f"SELECT DISTINCT path FROM {FTS_TABLE}")]
         rows = conn.execute(
-            f"SELECT path, start_line, end_line, sha256, heading, bm25({FTS_TABLE}, "
-            + ", ".join(str(w) for w in FTS_WEIGHTS) + f") FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+            f"SELECT path, start_line, end_line, sha256, heading,"
+            f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w})"
+            f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
             (query,)).fetchall() if query else []
     except sqlite3.Error:
         return None
@@ -2049,14 +2057,22 @@ def fts_search(root, fts_db, alts, names, ctxs, state):
             keep[rel] = name in names and not (name in ctxs and left_out(ctxs[name]["manifest"].get(rel, {})))
         return keep[rel]
     n_files = sum(1 for p in set(paths) if kept(p))
-    bound, classes, ranked = [None], {}, []
-    for rel, a, b, sha, heading, score in rows:
+    bound, classes, title_hits, ranked = [None], {}, {}, []
+    for rel, a, b, sha, heading, text_bm25, ctx_bm25 in rows:
         if not kept(rel) or not isinstance(a, int) or not isinstance(b, int):
             continue
         if rel not in classes:
             classes[rel] = fts_rank_class(rel, bound)
         cls = classes[rel]
-        ranked.append(((round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a),
+        if rel not in title_hits:
+            ctx = ctxs.get(rel.split("/", 1)[0])
+            title = ctx["manifest"].get(rel, {}).get("title") if ctx else None
+            title_hits[rel] = sum(1 for r in regs if r.search(title)) if isinstance(title, str) and title else 0
+        score = (FTS_TEXT_BLEND * (-text_bm25) + FTS_CTX_BLEND * (-ctx_bm25)
+                 + FTS_TITLE_BOOST * title_hits[rel])
+        if cls == "transcript":
+            score *= FTS_TRANSCRIPT_FACTOR
+        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a),
                        {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
                         "heading": heading or "", "cls": cls}))
     ranked.sort(key=lambda x: x[0])
@@ -2128,7 +2144,7 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None):
     alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
     alts = [a for k, a in enumerate(alts) if a not in alts[:k]]
     regs = [pattern(a) for a in alts]
-    got = fts_search(root, fts_db, alts, names, ctxs, state) if fts_db is not None else None
+    got = fts_search(root, fts_db, alts, names, ctxs, state, regs=regs) if fts_db is not None else None
     if got is not None:
         hits, n_files = got
         search, fill = "fts", (lambda h: fts_fill(root, h, ctxs, regs))
