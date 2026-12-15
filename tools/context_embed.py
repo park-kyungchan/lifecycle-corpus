@@ -255,11 +255,25 @@ def request_line(c, wc, ctx_row, dim):
     return line + "\n"
 
 
-def write_out(out, lines):
+def _same_path(a, b):
+    pa, pb = pathlib.Path(a), pathlib.Path(b)
+    if pa.resolve() == pb.resolve():
+        return True
+    try:
+        return pa.exists() and pb.exists() and os.path.samefile(pa, pb)
+    except OSError:
+        return False
+
+
+def write_out(out, lines, index=None):
     cc = context_tool()
     out = pathlib.Path(out)
     if cc.sealed_dir(out):
         raise cc.Refusal("sealed_dir", f"{out.parent} holds manifest.json")
+    if cc.is_source_index(out):
+        raise cc.Refusal("source_index", f"{out} is the source index; refusing to overwrite DEFAULT_DB")
+    if index is not None and _same_path(out, index):
+        raise cc.Refusal("out_is_index", f"{out} is the same file as --index")
     if not out.parent.is_dir():
         raise cc.Refusal("usage", f"{out.parent} is not a directory")
     data = "".join(lines).encode("utf-8")
@@ -322,7 +336,7 @@ def cmd_requests(opts, out, err):
 
     with_context = sum(1 for _, ctx_row in eligible if ctx_row is not None)
     lines = [request_line(c, wc, ctx_row, dim) for c, ctx_row in eligible]
-    size = write_out(opts["--out"], lines)
+    size = write_out(opts["--out"], lines, index=index_path)
     out.write(
         f"requests: {len(eligible)} chunks, {size} bytes, {with_context} with context,"
         f" {skipped_stale} stale skipped\n"

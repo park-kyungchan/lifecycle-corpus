@@ -568,6 +568,38 @@ class ContextEmbed(unittest.TestCase):
             self.assertEqual((code, out), (2, ""), argv)
             self.assertIn("context_embed: usage:", err, argv)
 
+    def test_context_embed_requests_refuses_out_source_index_and_same_as_index(self):
+        self.add_context("docs/alpha.md", "Alpha ctx.", ["Q alpha?"])
+
+        # --out resolving to DEFAULT_DB (direct and symlink)
+        default_db = self.work / "default.sqlite"
+        self.make_index(default_db)
+        before_default = default_db.read_bytes()
+        default_link = self.work / "default-link.sqlite"
+        default_link.symlink_to(default_db)
+        with mock.patch.object(self.builder, "DEFAULT_DB", default_db):
+            for target in (default_db, default_link):
+                code, out, err = self.run_ce(
+                    "requests", "--index", self.index, "--out", target, "--context-model", "ctx-m",
+                    "--corpus-root", self.corpus,
+                )
+                self.assertEqual((code, out), (2, ""))
+                self.assertIn("context_embed: source_index:", err)
+                self.assertEqual(default_db.read_bytes(), before_default)
+
+        # --out resolving to --index (direct and symlink)
+        before_index = self.index.read_bytes()
+        idx_link = self.work / "idx-link.sqlite"
+        idx_link.symlink_to(self.index)
+        for target in (self.index, idx_link):
+            code, out, err = self.run_ce(
+                "requests", "--index", self.index, "--out", target, "--context-model", "ctx-m",
+                "--corpus-root", self.corpus,
+            )
+            self.assertEqual((code, out), (2, ""))
+            self.assertIn("context_embed: out_is_index:", err)
+            self.assertEqual(self.index.read_bytes(), before_index)
+
     def test_context_embed_offline_and_stdlib_only(self):
         self.add_context("docs/alpha.md", "Alpha ctx.", ["Q alpha?"])
         out_file = self.work / "req.jsonl"
