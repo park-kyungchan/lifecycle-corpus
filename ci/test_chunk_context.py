@@ -149,6 +149,25 @@ class ChunkContext(unittest.TestCase):
         again, _ = self.requests(out=self.work / "again.jsonl")
         self.assertEqual(again, lines)
 
+    def test_chunk_context_request_lines_survive_splitlines(self):
+        rel = "docs/separators.md"
+        passage = "Line\u2028separator, paragraph\u2029separator and next\x85line in one passage."
+        (self.corpus / rel).write_text("# Separators\n\n## Body\n\n" + passage + "\n", encoding="utf-8")
+        FILES_EXTRA = dict(FILES)
+        FILES_EXTRA[rel] = ""
+        self.index.unlink()
+        with mock.patch.dict(FILES, FILES_EXTRA):
+            self.make_index(self.index)
+        lines, stdout = self.requests()
+        self.assertIn("requests: 7 chunks,", stdout)
+        data = (self.work / "requests.jsonl").read_text(encoding="utf-8")
+        self.assertEqual(data.splitlines(), data.split("\n")[:-1])
+        for ch in ("\u2028", "\u2029", "\x85"):
+            self.assertNotIn(ch, data)
+        text = next(json.loads(x)["request"]["contents"][0]["parts"][0]["text"] for x in data.splitlines()
+                    if rel + ":" in x)
+        self.assertIn(passage, text)
+
     def test_chunk_context_limit_seed_and_gold_first(self):
         gold = self.work / "gold.jsonl"
         a, b, _ = self.chunk("docs/epsilon.md")

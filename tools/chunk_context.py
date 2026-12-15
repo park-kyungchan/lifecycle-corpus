@@ -12,7 +12,8 @@ requests  writes one JSON line per selected chunk, a Vertex AI generateContent b
           {"request": {"contents": [{"role": "user", "parts": [{"text": <prompt>}]}],
            "generationConfig": {"temperature": 0, "maxOutputTokens": 512,
                                 "responseMimeType": "application/json"}}}
-          with no fileData or inlineData. The prompt's first line is the chunk key
+          with no fileData or inlineData, and U+0085, U+2028 and U+2029 escaped so that
+          str.splitlines() keeps each request one line. The prompt's first line is the chunk key
           `<path>:<a>-<b>@<first 12 hex digits of the file's SHA-256>`, its second
           `prompt <PROMPT_VERSION>`; then the title, heading path, class and date, the chunk's
           lines read from the working copy, and the instruction to answer with JSON
@@ -74,6 +75,7 @@ SKIP_PARTS = frozenset({"raw", "index", "maps", "text", "sources"})
 MULTIMODAL = "gemini-vertex"
 MAX_PASSAGE_CHARS = 12000
 MAX_QUESTIONS = 5
+LINE_BREAKS = ("\x85", "\u2028", "\u2029")
 KS = (1, 3, 5)
 KEY = re.compile(r"(\S+):([0-9]+)-([0-9]+)@([0-9a-f]{12})\Z")
 VERSION_LINE = re.compile(r"prompt ([A-Za-z0-9._-]+)\Z")
@@ -365,7 +367,12 @@ def prompt(c, wc):
 def request_line(c, wc):
     body = {"request": {"contents": [{"role": "user", "parts": [{"text": prompt(c, wc)}]}],
                         "generationConfig": dict(GENERATION)}}
-    return json.dumps(body, ensure_ascii=False, separators=(",", ":")) + "\n"
+    line = json.dumps(body, ensure_ascii=False, separators=(",", ":"))
+    # json.dumps escapes every control character below U+0020; these three it leaves raw, and
+    # str.splitlines (the reader of ap-batch-vertex) breaks a line at each of them.
+    for ch in LINE_BREAKS:
+        line = line.replace(ch, "\\u%04x" % ord(ch))
+    return line + "\n"
 
 
 def select(chunks, wc, gold_rows, limit, seed, skip):
