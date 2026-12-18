@@ -179,11 +179,13 @@ class BuildGateCases:
         self.assertEqual(inc.returncode, 2)
         self.assertIn('release: eval_incomplete:', inc.stderr)
 
-        # Non-served release refused not_the_served_release.
+        # Non-served (unproposed) release refused: real ont returns rule_reference_unavailable,
+        # fake ont returns not_the_served_release.
         other_ev = self.write_json(x, 'ev_other.json', _make_eval_payload(0.8, 0.75, 0.7, defects=0, release=other))
         non_served = x.run('record-eval', other, '--eval', other_ev)
         self.assertEqual(non_served.returncode, 2)
-        self.assertIn('release: not_the_served_release:', non_served.stderr)
+        expected_code = 'rule_reference_unavailable' if self.schema else 'not_the_served_release'
+        self.assertIn(f'release: {expected_code}:', non_served.stderr)
 
         # First record-eval succeeds without touching current.json or manifest.json.
         first = x.run('record-eval', base, '--eval', ev_path)

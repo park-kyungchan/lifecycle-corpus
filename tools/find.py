@@ -1737,11 +1737,12 @@ def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
 
 def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECTOR_DB,
                 project=DEFAULT_PROJECT, embed_fn=None, backend=DEFAULT_VECTOR_BACKEND, state=None,
-                pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB):
+                pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB, fts_db=None):
     """Hybrid lexical + Contextual semantic search fused via RRF(k=60).
 
-    Preserves 100% of palantir/START.md conflict, announced, published, alias, source-class,
-    and answer checklist invariants.
+    Uses chunk_fts via fts_search when fts_db names an index holding chunk_fts (R45),
+    falling back to _collect_hybrid_lexical otherwise. Preserves 100% of palantir/START.md
+    conflict, announced, published, alias, source-class, and answer checklist invariants.
     """
     state = state if state is not None else release_state()
     target_roots = list(HYBRID_ROOTS) if root_name == "all" else [root_name]
@@ -1750,14 +1751,28 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         if rname in ROOTS and (corpus_root / rname).is_dir():
             ctxs[rname] = _load_root_context(corpus_root, rname, terms)
 
+    top_k = max(cap * 6, 120)
     word_terms = [[w] for t in terms for w in t]
-    sig_terms = [t for t in word_terms if t[0] not in HYBRID_STOPWORDS and len(t[0]) >= 2]
-    lex_hits, searched_files = _collect_hybrid_lexical(
-        corpus_root, target_roots, ctxs, terms, word_terms, sig_terms)
-
-    state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in lex_hits)
-    lex_hits = [h for h in lex_hits if h["rel"] not in state["withdrawn"]]
-    lex_hits.sort(key=lambda h: (-h.get("matched_terms", 0), -h.get("spec_score", 0), *rank(h)))
+    lex_source = "scan"
+    fts_regs = None
+    got = None
+    if fts_db is not None:
+        kept = offline_terms(terms)
+        fts_alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
+        fts_alts = [a for k, a in enumerate(fts_alts) if a not in fts_alts[:k]]
+        fts_regs = [pattern(a) for a in fts_alts]
+        got = fts_search(corpus_root, fts_db, fts_alts, target_roots, ctxs, state, regs=fts_regs)
+    if got is not None:
+        lex_source = "fts"
+        lex_hits, searched_files = got
+        lex_hits = lex_hits[:top_k]
+    else:
+        sig_terms = [t for t in word_terms if t[0] not in HYBRID_STOPWORDS and len(t[0]) >= 2]
+        lex_hits, searched_files = _collect_hybrid_lexical(
+            corpus_root, target_roots, ctxs, terms, word_terms, sig_terms)
+        state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in lex_hits)
+        lex_hits = [h for h in lex_hits if h["rel"] not in state["withdrawn"]]
+        lex_hits.sort(key=lambda h: (-h.get("matched_terms", 0), -h.get("spec_score", 0), *rank(h)))
     plain_regs = [pattern([t]) for t in word_terms]
     query_text = " ".join(" ".join(t) for t in terms)
     q_vec = embed_fn(query_text) if embed_fn is not None else embed_query(query_text, project=project)
@@ -1772,11 +1787,11 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         )
     else:
         vec_backend = get_vector_backend(backend=backend, vector_db=vector_db)
-    sem_rows = vec_backend.search(q_vec, root_name, top_k=max(cap * 6, 120))
+    sem_rows = vec_backend.search(q_vec, root_name, top_k=top_k)
 
     # Reciprocal Rank Fusion (k = 60)
     fused = []
-    for lex_rank, h in enumerate(lex_hits[:max(cap * 6, 120)], 1):
+    for lex_rank, h in enumerate(lex_hits[:top_k], 1):
         item = dict(h)
         item["rrf"] = 1.0 / (RRF_K + lex_rank)
         item["lex_rank"] = lex_rank
@@ -1829,7 +1844,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     words = shown(terms)
     if not fused:
-        return 1, f"no hits for {words}; searched {searched_files} files (hybrid)\n" + release_line(state)
+        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source})\n" + release_line(state)
 
     fused.sort(key=lambda h: (
         -h["rrf"],
@@ -1847,7 +1862,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     nfiles = len({h["rel"] for h in fused})
     head = (f"find: {len(fused)} hybrid hits ({len(lex_hits)} lexical, {sem_valid} semantic) for {words}"
-            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; read only the range a hit"
+            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; lexical {lex_source}; read only the range a hit"
             f" names, cite path:a-b within its file's lines, and use the indented notes\n")
 
     head += release_line(state)
@@ -1901,6 +1916,8 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     n = 0
     shown_hits = []
     for h in picked[:cap]:
+        if lex_source == "fts" and h.get("lex_rank") is not None:
+            fts_fill(corpus_root, h, ctxs, fts_regs)
         before = {
             rk: {k: list(v) if isinstance(v, list) else set(v) for k, v in sv.items()}
             for rk, sv in seen_by_root.items()
@@ -2502,10 +2519,11 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
         try:
             chosen_backend = (SqliteNumpyBackend(vector_db, immutable=True)
                               if immutable_index else vector_backend)
+            fts_db = directory / state["id"] / "index.sqlite" if state["id"] and state["context"] else None
             code, text = find_hybrid(root, terms, cap, root_name=name, vector_db=vector_db,
                                      project=project, embed_fn=embed_fn, state=state,
                                      backend=chosen_backend,
-                                     pg_container=pg_container, pg_db=pg_db)
+                                     pg_container=pg_container, pg_db=pg_db, fts_db=fts_db)
         except (FileNotFoundError, RuntimeError, ValueError, sqlite3.Error, OSError) as e:
             LIMIT = original_limit
             sys.stderr.write(f"find: {e}\n")

@@ -6,13 +6,16 @@ Uses a scratch copy of ci/fixtures/palantir/valid, synthetic SQLite vector DBs w
 import hashlib
 import importlib.util
 import io
+import json
 import math
 import os
 import pathlib
 import random
 import shutil
+import socket
 import sqlite3
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -516,6 +519,302 @@ class HybridSearchTest(unittest.TestCase):
         self.assertGreaterEqual(backend.last_stats["scan_ms"], 0.0)
         self.assertIsNotNone(backend.last_stats["scale_warning"])
         self.assertIn("scale_warning", err_ms.getvalue())
+
+
+class HybridFtsLegTest(unittest.TestCase):
+    IDENT = "0123456789abcdef"
+    CONTEXT = {"model": "m", "prompt_version": "p1-7a091b0d", "rows": 4, "context_rows": 4}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.find_mod = _load_module("ref_find_fts_leg", ROOT / "tools" / "find.py")
+        cls.build_mod = _load_module("ref_build_fts_leg", ROOT / "tools" / "build_embeddings.py")
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name) / "corpus"
+        self.releases = pathlib.Path(tmp.name) / "releases"
+        shutil.copytree(FIXTURE, self.root, dirs_exist_ok=True)
+        (self.root / "docs" / "rust").mkdir(parents=True, exist_ok=True)
+        (self.root / "docs" / "rust" / "00-PLAYBOOK.md").write_text(
+            "---\ntitle: Rust Playbook\ndate: \"2026-02-01\"\n---\n# Rust Playbook\n\n"
+            "Zero-cost waiting agents suspend cleanly between tool turns.\n",
+            encoding="utf-8",
+        )
+        (self.root / "youtube" / "demo").mkdir(parents=True, exist_ok=True)
+        (self.root / "youtube" / "demo" / "2026-02-05-abc123.md").write_text(
+            "---\ntitle: Agent Demo\nchannel: DemoChan\nupload_date: \"2026-02-05\"\n---\n"
+            "# Agent Demo\n\n[00:00] Agents can pause and resume without burning compute.\n",
+            encoding="utf-8",
+        )
+        self.db_path = self._build_index(pathlib.Path(tmp.name) / "index.sqlite")
+
+    def _sha(self, rel):
+        return hashlib.sha256((self.root / rel).read_bytes()).hexdigest()
+
+    def _build_index(self, target, with_fts=True, extra_fts_rows=()):
+        conn = self.build_mod.init_db(target, model="gemini-embedding-001", dim=DIM, dtype="float16")
+        doc_sha = self._sha(DOC)
+        ann_sha = self._sha(ANN)
+        playbook_rel = "docs/rust/00-PLAYBOOK.md"
+        yt_rel = "youtube/demo/2026-02-05-abc123.md"
+        pb_sha = self._sha(playbook_rel)
+        yt_sha = self._sha(yt_rel)
+        chunks = [
+            (DOC, "palantir", 1, 9, "Ledger overview › Fields", "documentation",
+             "copied 2026-01-15", doc_sha,
+             "Every crate carries a crate key, chosen once and never reused.",
+             self.build_mod.pack_vector(_unit_basis(0), dim=DIM, dtype="float16")),
+            (ANN, "palantir", 6, 10, "Announcements › Crate keys renamed to yard keys", "announcement",
+             "copied 2026-01-25", ann_sha,
+             "Crate keys are renamed to yard keys.",
+             self.build_mod.pack_vector(_mix({0: 0.7, 1: 0.7}), dim=DIM, dtype="float16")),
+            (playbook_rel, "docs", 5, 7, "Rust Playbook", "synthesis",
+             "2026-02-01", pb_sha,
+             "Zero-cost waiting agents suspend cleanly between tool turns.",
+             self.build_mod.pack_vector(_unit_basis(2), dim=DIM, dtype="float16")),
+            (yt_rel, "youtube", 6, 8, "Agent Demo", "transcript",
+             "DemoChan, 2026-02-05", yt_sha,
+             "[00:00] Agents can pause and resume without burning compute.",
+             self.build_mod.pack_vector(_mix({2: 0.8, 3: 0.6}), dim=DIM, dtype="float16")),
+        ]
+        conn.executemany(
+            "INSERT INTO chunks(path, root, start_line, end_line, heading, source_class, doc_date,"
+            " sha256, preview, embedding) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            chunks,
+        )
+        if with_fts:
+            conn.execute(
+                "CREATE VIRTUAL TABLE chunk_fts USING fts5("
+                "path UNINDEXED, start_line UNINDEXED, end_line UNINDEXED, "
+                "sha256 UNINDEXED, source_class UNINDEXED, doc_date UNINDEXED, "
+                "heading, body, context, questions, "
+                "tokenize='unicode61 remove_diacritics 2')"
+            )
+            fts_rows = [
+                (DOC, 1, 9, doc_sha, "documentation", "copied 2026-01-15",
+                 "Ledger overview › Fields",
+                 "Every crate carries a crate key, chosen once and never reused. The stamp is written by the yard clerk.",
+                 "Explains crate key identity and ledger rules.",
+                 "who writes the zebrafinch"),
+                (ANN, 6, 10, ann_sha, "announcement", "copied 2026-01-25",
+                 "Announcements › Crate keys renamed to yard keys",
+                 "Crate keys are renamed to yard keys.",
+                 "Announcement renaming crate key to yard key.",
+                 "when were crate keys renamed"),
+                (playbook_rel, 5, 7, pb_sha, "synthesis", "2026-02-01",
+                 "Rust Playbook",
+                 "Zero-cost waiting agents suspend cleanly between tool turns.",
+                 "Synthesis note about suspending agents.",
+                 "how do agents wait without cost"),
+                (yt_rel, 6, 8, yt_sha, "transcript", "DemoChan, 2026-02-05",
+                 "Agent Demo",
+                 "Agents can pause and resume without burning compute.",
+                 "Video demo of pausing agents.",
+                 "can agents pause and resume"),
+            ] + list(extra_fts_rows)
+            conn.executemany("INSERT INTO chunk_fts VALUES (?,?,?,?,?,?,?,?,?,?)", fts_rows)
+        conn.commit()
+        conn.close()
+        return target
+
+    def _serve(self, index_path, context=True, withdrawn=()):
+        d = self.releases / self.IDENT
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        m = {
+            "schema": 1, "release_id": self.IDENT, "corpus_commit": "a" * 40,
+            "sums_sha256": "b" * 64,
+            "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+            "recipe": {"model": "gemini-embedding-001", "dim": DIM, "dtype": "float16",
+                       "index_schema": 1, "builder_sha256": "d" * 64},
+            "counts": {"files": 4, "chunks": 4, "by_root": {}, "by_class": {}},
+            "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+            "built_at": "2026-01-01T00:00:00Z",
+            "withdrawn": [{"item": "x", "path": p, "ruling": "withdraw", "reason": "x"}
+                          for p in sorted(withdrawn)],
+        }
+        if context:
+            m["recipe"]["context"] = self.CONTEXT
+        (d / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+        shutil.copy2(index_path, d / "index.sqlite")
+        (self.releases / "current.json").write_text(json.dumps({
+            "release_id": self.IDENT, "previous": None,
+            "switched_at": "2026-01-01T00:00:00Z", "not_after": None,
+        }), encoding="utf-8")
+
+    def _run_main(self, argv, embed_fn=None):
+        raw_out = io.BytesIO()
+        out = io.TextIOWrapper(raw_out, encoding="utf-8")
+        err = io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = self.find_mod.main(
+                argv, root=self.root,
+                embed_fn=embed_fn or (lambda _q: _mix({0: 0.7, 1: 0.7})),
+                releases=self.releases,
+            )
+        out.flush()
+        return code, raw_out.getvalue().decode("utf-8"), err.getvalue()
+
+    def test_fts_leg_uses_chunk_fts_and_fuses_with_sqlite_vector(self):
+        self._serve(self.db_path, context=True)
+        with mock.patch.object(
+            self.find_mod, "_collect_hybrid_lexical",
+            side_effect=AssertionError("must not call file scan"),
+        ):
+            code, out, err = self._run_main(["--hybrid", "--root", "palantir", "crate", "key"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("lexical fts", out)
+        self.assertNotIn("lexical scan", out)
+        self.assertIn("lex=#", out)
+        self.assertIn("sem=#", out)
+        self.assertIn("cos=", out)
+        self.assertRegex(out, r"rrf=0\.03[0-9]{2}")
+        self.assertIn("conflict language-data.crate-key-name:", out)
+        self.assertIn("also known as: yard key", out)
+        self.assertIn("published: 2026-01-20", out)
+        self.assertIn("answer checklist: the answer form of palantir/START.md", out)
+        self.assertNotIn("docs/rust/00-PLAYBOOK.md", out)
+        self.assertNotIn("youtube/demo/2026-02-05-abc123.md", out)
+
+        # Term appearing only in chunk_fts context/questions still hits via FTS leg
+        with mock.patch.object(
+            self.find_mod, "_collect_hybrid_lexical",
+            side_effect=AssertionError("must not call file scan"),
+        ):
+            code2, out2, err2 = self._run_main(["--hybrid", "--root", "palantir", "zebrafinch"])
+        self.assertEqual(code2, 0, err2)
+        self.assertIn("lexical fts", out2)
+        self.assertIn(DOC + ":1-9", out2)
+
+    def test_fts_leg_works_with_pg_vector_backend_and_explicit_vector_db(self):
+        self._serve(self.db_path, context=True)
+        doc_sha = self._sha(DOC)
+
+        class FakePgBackend(self.find_mod.VectorBackend):
+            name = "pg"
+
+            def search(self, q_vec, root_name, top_k=120):
+                return [(0.95, {
+                    "id": 1, "path": DOC, "root": "palantir", "start_line": 1, "end_line": 9,
+                    "heading": "Ledger overview › Fields", "source_class": "documentation",
+                    "doc_date": "copied 2026-01-15", "sha256": doc_sha,
+                    "preview": "Every crate carries a crate key.",
+                })]
+
+        with mock.patch.object(
+            self.find_mod, "_collect_hybrid_lexical",
+            side_effect=AssertionError("must not call file scan"),
+        ), mock.patch.object(
+            self.find_mod, "get_vector_backend", return_value=FakePgBackend()
+        ):
+            code, out, err = self._run_main(["--hybrid", "--vector-backend", "pg", "--root", "palantir", "crate", "key"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("lexical fts", out)
+        self.assertIn("lex=#", out)
+        self.assertIn("sem=#", out)
+        self.assertRegex(out, r"rrf=0\.03[0-9]{2}")
+
+        # Explicit sqlite --vector-db without chunk_fts still takes lexical leg from served release
+        vec_only = self.root.parent / "vec-only.sqlite"
+        self._build_index(vec_only, with_fts=False)
+        with mock.patch.object(
+            self.find_mod, "_collect_hybrid_lexical",
+            side_effect=AssertionError("must not call file scan"),
+        ):
+            code2, out2, err2 = self._run_main(
+                ["--hybrid", "--vector-db", str(vec_only), "--root", "palantir", "zebrafinch"]
+            )
+        self.assertEqual(code2, 0, err2)
+        self.assertIn("lexical fts", out2)
+        self.assertIn(DOC + ":1-9", out2)
+
+    def test_fts_leg_drops_stale_and_withdrawn_and_cuts_at_top_k(self):
+        extra = [
+            (RULES, 1, 5, "0" * 64, "documentation", "copied 2026-01-15",
+             "Ledger rules", "crate key stale body", "stale context", "stale question"),
+        ]
+        # Add 125 matching rows for DOC so FTS leg must cut at max(cap * 6, 120) = 120 for cap=5
+        doc_sha = self._sha(DOC)
+        for i in range(125):
+            extra.append((
+                DOC, 1, 9, doc_sha, "documentation", "copied 2026-01-15",
+                f"Section {i}", "manyhits token body", "ctx", "q",
+            ))
+        idx_path = self.root.parent / "index-stale-cap.sqlite"
+        self._build_index(idx_path, with_fts=True, extra_fts_rows=extra)
+        self._serve(idx_path, context=True, withdrawn=(ANN,))
+
+        code, out, err = self._run_main(["--hybrid", "--root", "palantir", "--max", "5", "crate", "key"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("lexical fts", out)
+        self.assertIn("1 stale rows dropped", out)
+        # ANN withdrawn in both FTS leg and vector leg
+        self.assertIn("withdrawn hits dropped", out)
+        self.assertNotIn(ANN + ":6-10 ·", out)
+        self.assertNotIn(RULES, out)
+
+        code2, out2, err2 = self._run_main(
+            ["--hybrid", "--root", "palantir", "--max", "5", "manyhits"],
+            embed_fn=lambda _q: _unit_basis(9),
+        )
+        self.assertEqual(code2, 0, err2)
+        self.assertIn("(120 lexical,", out2)
+        self.assertIn("lexical fts", out2)
+
+        # Empty FTS result (no match in chunk_fts, no matching vector rows) does not fall back to scan
+        empty_vec = self.root.parent / "empty-vec.sqlite"
+        conn = self.build_mod.init_db(empty_vec, model="gemini-embedding-001", dim=DIM, dtype="float16")
+        conn.commit()
+        conn.close()
+        with mock.patch.object(
+            self.find_mod, "_collect_hybrid_lexical",
+            side_effect=AssertionError("must not fall back to scan on empty FTS hits"),
+        ):
+            code3, out3, err3 = self._run_main(
+                ["--hybrid", "--vector-db", str(empty_vec), "--root", "palantir", "nonexistenttokenxyz"]
+            )
+        self.assertEqual(code3, 1, err3)
+        self.assertIn("lexical fts", out3)
+
+    def test_fts_leg_fallbacks_to_scan_without_release_context_or_table(self):
+        # 1. No release at all -> lexical scan
+        code, out, err = self._run_main(
+            ["--hybrid", "--vector-db", str(self.db_path), "--root", "palantir", "crate", "key"]
+        )
+        self.assertEqual(code, 0, err)
+        self.assertIn("lexical scan", out)
+
+        # 2. Release without context in recipe -> lexical scan
+        self._serve(self.db_path, context=False)
+        code2, out2, err2 = self._run_main(["--hybrid", "--root", "palantir", "crate", "key"])
+        self.assertEqual(code2, 0, err2)
+        self.assertIn("lexical scan", out2)
+
+        # 3. Release with context in recipe but without chunk_fts table -> lexical scan
+        no_fts = self.root.parent / "no-fts.sqlite"
+        self._build_index(no_fts, with_fts=False)
+        self._serve(no_fts, context=True)
+        code3, out3, err3 = self._run_main(["--hybrid", "--root", "palantir", "crate", "key"])
+        self.assertEqual(code3, 0, err3)
+        self.assertIn("lexical scan", out3)
+
+        # 4. --scan with --hybrid is still refused with exit 2
+        code4, out4, err4 = self._run_main(["--hybrid", "--scan", "--root", "palantir", "crate"])
+        self.assertEqual(code4, 2)
+        self.assertEqual(out4, "")
+
+    def test_fts_leg_opens_no_socket_and_starts_no_process(self):
+        self._serve(self.db_path, context=True)
+        with mock.patch.object(socket, "socket", side_effect=AssertionError("socket opened")), \
+             mock.patch.object(socket, "create_connection", side_effect=AssertionError("connection opened")), \
+             mock.patch.object(subprocess, "Popen", side_effect=AssertionError("process started")), \
+             mock.patch.object(subprocess, "run", side_effect=AssertionError("process started")):
+            code, out, err = self._run_main(["--hybrid", "--root", "palantir", "crate", "key"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("lexical fts", out)
 
 
 if __name__ == "__main__":
