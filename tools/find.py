@@ -1268,7 +1268,7 @@ class PgVectorBackend(VectorBackend):
         if psql:
             return shlex.split(psql) + list(_PG_PSQL_OPTS)
         return [
-            "docker", "exec", "-i", self.pg_container,
+            "docker", "exec", "-u", "postgres", "-i", self.pg_container,
             "psql", "-U", "postgres", "-d", self.pg_db,
             *_PG_PSQL_OPTS,
         ]
