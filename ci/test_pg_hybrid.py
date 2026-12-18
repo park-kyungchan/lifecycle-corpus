@@ -559,9 +559,9 @@ class PgHybridLiveTest(unittest.TestCase):
                 doc_sha = hashlib.sha256((corpus / DOC).read_bytes()).hexdigest()
                 ann_sha = hashlib.sha256((corpus / ANN).read_bytes()).hexdigest()
                 conn.executemany(
-                    "INSERT INTO files(path, root, sha256, chunk_count, updated_at) VALUES (?,?,?,?,?)",
-                    [(DOC, "palantir", doc_sha, 1, "2026-04-01T00:00:00Z"),
-                     (ANN, "palantir", ann_sha, 1, "2026-04-01T00:00:00Z")],
+                    "INSERT INTO files(path, root, sha256, line_count, chunk_count, indexed_at) VALUES (?,?,?,?,?,?)",
+                    [(DOC, "palantir", doc_sha, 9, 1, "2026-04-01T00:00:00Z"),
+                     (ANN, "palantir", ann_sha, 24, 1, "2026-04-01T00:00:00Z")],
                 )
                 conn.executemany(
                     "INSERT INTO chunks(path, root, start_line, end_line, heading, source_class, doc_date,"
