@@ -405,7 +405,7 @@ class PgHybridTest(unittest.TestCase):
         self.assertEqual([r[1]["path"] for r in res_rls], [ANN])
 
     def test_pg_hybrid_docker_exec_transport_and_psql_failure_no_fallback(self):
-        # Without CORPUS_PSQL, builds docker exec -i <container> psql -U postgres -d <db> ...
+        # Without CORPUS_PSQL, builds docker exec -u postgres -i <container> psql -U postgres -d <db> ...
         with mock.patch.dict(os.environ, {"CORPUS_PSQL": ""}):
             backend = self.find.PgVectorBackend(pg_container="my-pg", pg_db="my_corpus")
             fake_proc = subprocess.CompletedProcess(
@@ -417,8 +417,8 @@ class PgHybridTest(unittest.TestCase):
                 res = backend.search(_unit_basis(0), "all", top_k=5)
             cmd = m_run.call_args[0][0]
             self.assertEqual(
-                cmd[:9],
-                ["docker", "exec", "-i", "my-pg", "psql", "-U", "postgres", "-d", "my_corpus"],
+                cmd[:11],
+                ["docker", "exec", "-u", "postgres", "-i", "my-pg", "psql", "-U", "postgres", "-d", "my_corpus"],
             )
             self.assertIn("ON_ERROR_STOP=1", cmd)
             self.assertIn("-AtqX", cmd)
