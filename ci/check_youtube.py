@@ -19,6 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 README = "youtube/README.md"
 CHANNELS_YAML = "youtube/channels.yaml"
 CHANNELS = {"cloudxberry": "Cloud X Berry", "aidotengineer": "AI Engineer", "palantirdev": "Palantir Developers"}
+CHANNEL_CUTOFFS = {"cloudxberry": "2026-06-05", "aidotengineer": "2026-06-05", "palantirdev": "2024-01-01"}
+CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}\Z")
 CUTOFF = "2026-06-05"
 FIELDS = ("title", "channel", "video_id", "url", "upload_date", "duration", "captions", "track", "fetched", "text")
 CAPTIONS = ("youtube-automatic", "uploader", "gemini-vertex")
@@ -47,9 +49,57 @@ def is_date(s):
         return False
 
 
-def in_scope(date, video_id, title, kept):
-    """The scope rule: uploaded on or after CUTOFF, or kept by id; never a livestream."""
-    return (date >= CUTOFF or video_id in kept) and not LIVESTREAM.search(title or "")
+def in_scope(date, video_id, title, kept, channel=None):
+    """The scope rule: uploaded on or after the channel cutoff (or CUTOFF), or kept by id; never a livestream."""
+    cutoff = CHANNEL_CUTOFFS.get(channel, CUTOFF) if channel else CUTOFF
+    return (date >= cutoff or video_id in kept) and not LIVESTREAM.search(title or "")
+
+
+def check_channels_yaml(root):
+    """Stdlib cross-check of youtube/channels.yaml against CHANNELS, UC* IDs, and authority tiers."""
+    p = root / CHANNELS_YAML
+    if not p.is_file():
+        return []
+    faults = []
+    entries = []
+    cur = None
+    for raw in p.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("- folder:"):
+            if cur is not None:
+                entries.append(cur)
+            cur = {"folder": line.split(":", 1)[1].strip()}
+        elif line.startswith("exclusions:") or line.startswith("dedup_key:"):
+            if cur is not None:
+                entries.append(cur)
+                cur = None
+        elif cur is not None and ":" in line:
+            k, v = line.split(":", 1)
+            cur[k.strip()] = v.strip().strip('"').strip("'")
+    if cur is not None:
+        entries.append(cur)
+    seen = {}
+    for e in entries:
+        folder = e.get("folder", "")
+        if folder not in CHANNELS:
+            faults.append(f"channels_yaml_invalid@{CHANNELS_YAML}")
+            continue
+        seen[folder] = e
+        if e.get("channel_name") != CHANNELS[folder]:
+            faults.append(f"channels_yaml_invalid@{CHANNELS_YAML}")
+        if not CHANNEL_ID_RE.match(e.get("channel_id", "")):
+            faults.append(f"channels_yaml_invalid@{CHANNELS_YAML}")
+        if e.get("source_class") != "transcript":
+            faults.append(f"channels_yaml_invalid@{CHANNELS_YAML}")
+        tier = e.get("authority_tier")
+        expected_tier = "3" if folder == "palantirdev" else "4"
+        if tier != expected_tier:
+            faults.append(f"channels_yaml_invalid@{CHANNELS_YAML}")
+    if set(seen) != set(CHANNELS):
+        faults.append(f"channels_yaml_invalid@{CHANNELS_YAML}")
+    return faults
 
 
 def kept_ids(readme_text):
@@ -166,6 +216,7 @@ def parse_index(text):
 def check(root):
     """The refusals of the tree at root, as lines `<code>@<path>[:<line>]`, and the count of its files."""
     out = []
+    out.extend(check_channels_yaml(root))
     kept = set(kept_ids((root / README).read_text(encoding="utf-8")))
     files = sorted(p.relative_to(root).as_posix() for p in (root / "youtube").rglob("*") if p.is_file())
     transcripts = {}
@@ -190,7 +241,7 @@ def check(root):
         if (m.group(1), m.group(2)) != (fm["upload_date"], fm["video_id"]):
             out.append(f"name_differs@{rel}")
             continue
-        if not in_scope(fm["upload_date"], fm["video_id"], fm["title"], kept):
+        if not in_scope(fm["upload_date"], fm["video_id"], fm["title"], kept, channel=channel):
             out.append(f"out_of_scope@{rel}")
         transcripts.setdefault(channel, {})[fm["video_id"]] = {
             "date": fm["upload_date"], "id": fm["video_id"], "title": fm["title"], "length": fm["duration"], "file": name}
@@ -206,7 +257,7 @@ def check(root):
         out.extend(f"row_invalid@{rel}:{n}" for n in bad)
         merged = dict(own)
         for r in rows:
-            if not in_scope(r["date"], r["id"], r["title"], kept):
+            if not in_scope(r["date"], r["id"], r["title"], kept, channel=channel):
                 out.append(f"out_of_scope@{rel}:{r['line']}")
             if r["file"] is None and r["id"] not in merged:
                 merged[r["id"]] = r

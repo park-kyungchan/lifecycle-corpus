@@ -141,21 +141,28 @@ class OntologySyncLiveTest(unittest.TestCase):
                 "CREATE TABLE corpus.object_publication (_key text PRIMARY KEY, path text, sha256 text, publisher_state text, duplicate_of jsonb);\n"
                 "CREATE TABLE corpus.object_publication_ruling (_key text PRIMARY KEY, publication jsonb, reason text, status text);\n"
                 "INSERT INTO corpus.object_publication VALUES "
+                "('k_canon','palantir/docs/canon.md','s0',NULL,NULL),"
                 "('k1','palantir/docs/w.md','s1',NULL,NULL),"
                 "('k2','palantir/docs/rem.md','s2','removed',NULL),"
+                "('k_badnull','palantir/docs/keep.md','s4',NULL,'null'::jsonb),"
                 "('k3','palantir/docs/dup.md','s3',NULL,'{\"native_key\":\"k_canon\"}'::jsonb);\n"
                 "INSERT INTO corpus.object_publication_ruling VALUES "
-                "('r1','{\"native_key\":\"k1\"}'::jsonb,'test_withdraw','open');\n",
+                "('r1','{\"native_key\":\"k1\"}'::jsonb,'test_withdraw','open');\n"
+                "INSERT INTO public.corpus_live_rulings (path, ruling_state, canonical_path, source) VALUES "
+                "('palantir/docs/old.md', 'superseded', 'palantir/docs/canon.md', 'manual_ruling');\n",
                 target=db_name,
             )
             rulings = osync.fetch_live_rulings(cmd)
             self.assertEqual([r["path"] for r in rulings], ["palantir/docs/dup.md", "palantir/docs/rem.md", "palantir/docs/w.md"])
+            dup_r = next(r for r in rulings if r["path"] == "palantir/docs/dup.md")
+            self.assertEqual(dup_r["canonical_path"], "palantir/docs/canon.md")
             osync._run_psql(cmd, osync.build_sync_rulings_sql(rulings))
-            synced = admin("SELECT path, ruling_state FROM public.corpus_live_rulings ORDER BY path;\n", target=db_name).splitlines()
+            synced = admin("SELECT path, ruling_state, COALESCE(canonical_path,'') FROM public.corpus_live_rulings ORDER BY path;\n", target=db_name).splitlines()
             self.assertEqual(synced, [
-                "palantir/docs/dup.md|same_as_redirect",
-                "palantir/docs/rem.md|removed",
-                "palantir/docs/w.md|withdrawn",
+                "palantir/docs/dup.md|same_as_redirect|palantir/docs/canon.md",
+                "palantir/docs/old.md|superseded|palantir/docs/canon.md",
+                "palantir/docs/rem.md|removed|",
+                "palantir/docs/w.md|withdrawn|",
             ])
         finally:
             admin(f'DROP DATABASE IF EXISTS "{db_name}";\n')

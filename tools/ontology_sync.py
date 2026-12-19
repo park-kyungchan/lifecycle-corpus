@@ -49,8 +49,16 @@ def _transport_cmd(container, db):
     raise RuntimeError('no_transport: set CORPUS_PSQL or pass --container')
 
 
+SYNC_SOURCE = 'ontology_sync'
+MAX_TTL_HOURS = 24
+MAX_CLOCK_SKEW_HOURS = 0.25
+
+
 def _run_psql(cmd, sql):
-    proc = subprocess.run(cmd, input=sql, capture_output=True, text=True, encoding='utf-8', timeout=60)
+    try:
+        proc = subprocess.run(cmd, input=sql, capture_output=True, text=True, encoding='utf-8', timeout=60)
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise RuntimeError(f'psql_failed: {exc.__class__.__name__}') from None
     if proc.returncode != 0:
         err = ' '.join(proc.stderr.strip().splitlines()) or f'exit {proc.returncode}'
         raise RuntimeError(f'psql_failed: {err}')
@@ -89,12 +97,16 @@ def reconcile_diff(manifest_items, ontology_rows):
     o_paths = set(ontology_rows)
     missing = sorted(m_paths - o_paths)
     extra = sorted(o_paths - m_paths)
-    drifted = sorted(
-        p for p in m_paths & o_paths
-        if manifest_items[p].get('sha256') and ontology_rows[p][0]
-        and manifest_items[p]['sha256'] != ontology_rows[p][0]
-    )
-    matched = len(m_paths & o_paths) - len(drifted)
+    drifted = []
+    unknown_sha = []
+    for p in sorted(m_paths & o_paths):
+        m_sha = manifest_items[p].get('sha256') or ''
+        o_sha = ontology_rows[p][0] or ''
+        if not m_sha or not o_sha:
+            unknown_sha.append(p)
+        elif m_sha != o_sha:
+            drifted.append(p)
+    matched = len(m_paths & o_paths) - len(drifted) - len(unknown_sha)
     parity = round(100.0 * matched / len(m_paths), 2) if m_paths else 100.0
     return {
         'manifest_published': len(m_paths),
@@ -104,8 +116,9 @@ def reconcile_diff(manifest_items, ontology_rows):
         'extra_publications': len(extra),
         'drifted_sha256': len(drifted),
         'drifted_paths': drifted,
+        'unknown_sha256': len(unknown_sha),
         'parity_pct': parity,
-        'ok': len(missing) == 0 and len(drifted) == 0,
+        'ok': len(missing) == 0 and len(drifted) == 0 and len(unknown_sha) == 0,
     }
 
 
@@ -113,7 +126,7 @@ def fetch_ontology_publications(cmd):
     raw = _run_psql(
         cmd,
         "SELECT path, COALESCE(sha256, ''), COALESCE(publisher_state, ''), "
-        "CASE WHEN duplicate_of IS NULL THEN '0' ELSE '1' END "
+        "CASE WHEN jsonb_typeof(duplicate_of) = 'object' AND duplicate_of ? 'native_key' THEN '1' ELSE '0' END "
         "FROM corpus.object_publication WHERE path IS NOT NULL;\n",
     )
     out = {}
@@ -127,46 +140,93 @@ def fetch_ontology_publications(cmd):
 
 
 def fetch_live_rulings(cmd):
-    """Read active rulings from Ontology publication_ruling + removed/duplicate publication states."""
+    """Read active rulings atomically via json_agg in one REPEATABLE READ snapshot.
+
+    Maps open/active publication_ruling -> 'withdrawn' (fail-closed if any fails to resolve to a path),
+    publisher_state='removed' -> 'removed', and valid duplicate_of object -> 'same_as_redirect' with
+    resolved canonical_path (fail-closed if canonical publication is missing).
+    """
     sql = (
-        "SELECT p.path, 'withdrawn', '', COALESCE(r.reason, 'ontology_ruling') "
-        "FROM corpus.object_publication_ruling r "
-        "JOIN corpus.object_publication p ON p._key = (r.publication->>'native_key') "
-        "WHERE COALESCE(r.status, 'open') IN ('open', 'active') AND p.path IS NOT NULL;\n"
-        "SELECT path, 'removed', '', 'publisher_removed' "
-        "FROM corpus.object_publication WHERE publisher_state = 'removed' AND path IS NOT NULL;\n"
-        "SELECT path, 'same_as_redirect', COALESCE(duplicate_of->>'native_key', ''), 'same_as' "
-        "FROM corpus.object_publication WHERE duplicate_of IS NOT NULL AND path IS NOT NULL;\n"
+        "BEGIN READ ONLY ISOLATION LEVEL REPEATABLE READ;\n"
+        "SELECT json_build_object("
+        "  'unresolved_rulings', ("
+        "    SELECT count(*) FROM corpus.object_publication_ruling r"
+        "     LEFT JOIN corpus.object_publication p ON p._key = (r.publication->>'native_key')"
+        "     WHERE COALESCE(r.status, 'open') IN ('open', 'active') AND (p.path IS NULL)"
+        "  ),"
+        "  'unresolved_dups', ("
+        "    SELECT count(*) FROM corpus.object_publication p"
+        "     LEFT JOIN corpus.object_publication c ON c._key = (p.duplicate_of->>'native_key')"
+        "     WHERE jsonb_typeof(p.duplicate_of) = 'object' AND p.duplicate_of ? 'native_key'"
+        "       AND p.path IS NOT NULL AND c.path IS NULL"
+        "  ),"
+        "  'rows', COALESCE(("
+        "    SELECT json_agg(row_to_json(u)) FROM ("
+        "      SELECT p.path AS path, 'withdrawn'::text AS ruling_state, NULL::text AS canonical_path"
+        "        FROM corpus.object_publication_ruling r"
+        "        JOIN corpus.object_publication p ON p._key = (r.publication->>'native_key')"
+        "       WHERE COALESCE(r.status, 'open') IN ('open', 'active') AND p.path IS NOT NULL"
+        "      UNION ALL"
+        "      SELECT path, 'removed'::text, NULL::text"
+        "        FROM corpus.object_publication"
+        "       WHERE publisher_state = 'removed' AND path IS NOT NULL"
+        "      UNION ALL"
+        "      SELECT p.path, 'same_as_redirect'::text, c.path"
+        "        FROM corpus.object_publication p"
+        "        JOIN corpus.object_publication c ON c._key = (p.duplicate_of->>'native_key')"
+        "       WHERE jsonb_typeof(p.duplicate_of) = 'object' AND p.duplicate_of ? 'native_key'"
+        "         AND p.path IS NOT NULL AND c.path IS NOT NULL"
+        "    ) u"
+        "  ), '[]'::json)"
+        ")::text;\n"
+        "COMMIT;\n"
     )
-    raw = _run_psql(cmd, sql)
+    raw = _run_psql(cmd, sql).strip()
+    if not raw:
+        raise RuntimeError('empty_rulings_response')
+    data = json.loads(raw.splitlines()[-1])
+    if int(data.get('unresolved_rulings', 0)) > 0:
+        raise RuntimeError(f"unresolved_rulings: {data['unresolved_rulings']} active rulings failed to resolve")
+    if int(data.get('unresolved_dups', 0)) > 0:
+        raise RuntimeError(f"unresolved_duplicates: {data['unresolved_dups']} duplicate_of refs failed to resolve")
+
     # Precedence: withdrawn > removed > same_as_redirect > superseded
     prec = {'withdrawn': 4, 'removed': 3, 'same_as_redirect': 2, 'superseded': 1}
     merged = {}
-    for line in raw.splitlines():
-        if not line:
-            continue
-        cols = line.split('\t')
-        if len(cols) < 4:
-            continue
-        path, state, canon, src = cols[0], cols[1], cols[2] or None, cols[3] or 'ontology'
-        if state not in VALID_RULING_STATES:
+    for row in data.get('rows') or []:
+        path = row.get('path')
+        state = row.get('ruling_state')
+        canon = row.get('canonical_path') or None
+        if not path or state not in VALID_RULING_STATES:
             continue
         if path not in merged or prec[state] > prec[merged[path]['ruling_state']]:
-            merged[path] = {'path': path, 'ruling_state': state, 'canonical_path': canon, 'source': src}
+            merged[path] = {'path': path, 'ruling_state': state, 'canonical_path': canon, 'source': SYNC_SOURCE}
     return [merged[k] for k in sorted(merged)]
 
 
-def build_sync_rulings_sql(rulings):
-    """Emit single-transaction atomic replacement SQL for public.corpus_live_rulings."""
-    lines = ['BEGIN;', 'DELETE FROM public.corpus_live_rulings;']
+def build_sync_rulings_sql(rulings, allow_empty=False):
+    """Emit serialized atomic replacement SQL scoped strictly to source='ontology_sync' (preserves superseded)."""
+    lines = [
+        'BEGIN;',
+        "SELECT pg_advisory_xact_lock(hashtext('corpus_ruling_sync'));",
+    ]
+    if not rulings and not allow_empty:
+        lines.append(
+            "DO $$ BEGIN "
+            "IF EXISTS (SELECT 1 FROM public.corpus_live_rulings WHERE source = 'ontology_sync') THEN "
+            "RAISE EXCEPTION 'refusing empty ruling sync without --allow-empty'; "
+            "END IF; END $$;"
+        )
+    lines.append("DELETE FROM public.corpus_live_rulings WHERE source = 'ontology_sync';")
     if rulings:
         vals = []
         for r in rulings:
             canon = 'NULL' if not r.get('canonical_path') else _sql_str(r['canonical_path'])
-            vals.append(f"({_sql_str(r['path'])}, {_sql_str(r['ruling_state'])}, {canon}, now(), {_sql_str(r.get('source') or 'ontology')})")
+            vals.append(f"({_sql_str(r['path'])}, {_sql_str(r['ruling_state'])}, {canon}, now(), {_sql_str(SYNC_SOURCE)})")
         lines.append(
             'INSERT INTO public.corpus_live_rulings (path, ruling_state, canonical_path, effective_at, source) VALUES '
-            + ', '.join(vals) + ';'
+            + ', '.join(vals) + ' ON CONFLICT (path) DO UPDATE SET '
+            'ruling_state = EXCLUDED.ruling_state, canonical_path = EXCLUDED.canonical_path, source = EXCLUDED.source;'
         )
     lines.append('COMMIT;')
     return '\n'.join(lines) + '\n'
@@ -206,13 +266,20 @@ def write_snapshot(out_path, rulings, ttl_hours=24, now_ts=None):
 
 
 def verify_snapshot(snap_path, expired_ok=False, now_ts=None):
+    """Verify snapshot integrity (unkeyed SHA-256, not authenticity) and enforce capped 24h TTL."""
     now_ts = now_ts or _utc_now()
     snap = json.loads(Path(snap_path).read_text(encoding='utf-8'))
+    if not isinstance(snap, dict) or 'ruling_snapshot_at' not in snap or 'rulings' not in snap:
+        return False, {'ok': False, 'reason': 'snapshot_malformed'}
     if snap.get('sha256') != compute_snapshot_sha256(snap):
         return False, {'ok': False, 'reason': 'snapshot_sha256_mismatch'}
     taken = dt.datetime.strptime(snap['ruling_snapshot_at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc)
-    ttl_h = int(snap.get('ruling_ttl_hours', 24))
+    ttl_h = min(int(snap.get('ruling_ttl_hours', MAX_TTL_HOURS)), MAX_TTL_HOURS)
+    if ttl_h < 1:
+        return False, {'ok': False, 'reason': 'snapshot_invalid_ttl'}
     age_h = (now_ts - taken).total_seconds() / 3600.0
+    if age_h < -MAX_CLOCK_SKEW_HOURS:
+        return False, {'ok': False, 'reason': 'snapshot_future_timestamp', 'age_hours': round(age_h, 2)}
     expired = age_h > ttl_h
     if expired and not expired_ok:
         return False, {'ok': False, 'reason': 'snapshot_expired', 'age_hours': round(age_h, 2), 'ttl_hours': ttl_h}
@@ -232,6 +299,7 @@ def main(argv=None):
     sp_sync.add_argument('--container', default='ap-pg')
     sp_sync.add_argument('--db', default='corpus')
     sp_sync.add_argument('--dry-run', action='store_true')
+    sp_sync.add_argument('--allow-empty', action='store_true')
 
     sp_exp = sub.add_parser('export-snapshot')
     sp_exp.add_argument('--out', required=True)
@@ -253,7 +321,7 @@ def main(argv=None):
         if args.cmd == 'sync-rulings':
             cmd = _transport_cmd(args.container, args.db)
             rulings = fetch_live_rulings(cmd)
-            sql = build_sync_rulings_sql(rulings)
+            sql = build_sync_rulings_sql(rulings, allow_empty=args.allow_empty)
             if args.dry_run:
                 sys.stdout.write(sql)
             else:
@@ -269,7 +337,7 @@ def main(argv=None):
             ok, rep = verify_snapshot(args.path, expired_ok=args.expired_ok)
             print(json.dumps(rep, sort_keys=True))
             return 0 if ok else 2
-    except (RuntimeError, ValueError, OSError) as exc:
+    except (RuntimeError, ValueError, OSError, KeyError, AttributeError, json.JSONDecodeError) as exc:
         sys.stderr.write(f'ontology_sync: {exc}\n')
         return 2
     return 2

@@ -384,11 +384,13 @@ def context_cache_key(c, wc, model="gemini-3-flash-preview", prompt_version=PROM
     parent document invalidates the derived context cache entry immediately.
     """
     fmeta = wc.file(c["path"])
-    full_doc_sha = fmeta.get("sha256") or ""
+    full_doc_sha = fmeta.get("sha256") or c.get("sha256") or ""
     if not full_doc_sha:
         doc_path = getattr(wc, "root", None)
         if doc_path is not None and (pathlib.Path(doc_path) / c["path"]).is_file():
             full_doc_sha = hashlib.sha256((pathlib.Path(doc_path) / c["path"]).read_bytes()).hexdigest()
+    if not full_doc_sha:
+        raise ValueError(f"context_cache_key requires full_doc_sha256 for {c['path']}")
     payload = {
         "full_doc_sha256": full_doc_sha,
         "path": c["path"],
