@@ -29,7 +29,13 @@ _RID_RE = re.compile(r'^[0-9a-f]{16}$')
 
 
 def _clean_copy(text):
-    return (text or '').replace('\\', '\\\\').replace('\t', ' ').replace('\r', ' ').replace('\n', ' ')
+    """Lossless PostgreSQL COPY text format escaping (preserves verbatim newlines, tabs, CR, backslashes)."""
+    if not text:
+        return ''
+    return (text.replace('\\', '\\\\')
+                .replace('\t', '\\t')
+                .replace('\r', '\\r')
+                .replace('\n', '\\n'))
 
 
 def v2_partition_name(rp, rid):
@@ -59,7 +65,8 @@ def check_disk_preflight(rp, mounts, active_bytes, candidate_est_bytes,
     for mount in mounts:
         usage = shutil.disk_usage(mount)
         free, total = int(usage.free), int(usage.total)
-        report[str(mount)] = {'free': free, 'total': total, 'required': required, 'floor': max(required, int(0.15 * total))}
+        floor = max(required, int(0.15 * total))
+        report[str(mount)] = {'free': free, 'total': total, 'required': required, 'floor': floor}
         if free < required:
             rp.refuse('insufficient_disk', f'mount={mount} free={free} required={required} (3x max(active,candidate)+wal+cache+scratch)')
     return report
@@ -170,7 +177,7 @@ def write_import_v2_sql(rp, out, manifest, index_path, corpus_root=None, enforce
             for path, root, sha in batch:
                 tier = authority_tier_for(path, '')
                 pub = 'Palantir' if path.startswith('palantir/') else ('Anthropic' if path.startswith('anthropic/') else '')
-                out.write(f'{rid}\t{path}\t{root}\t{sha}\t{tier}\t{pub}\t\n')
+                out.write(f'{rid}\t{_clean_copy(path)}\t{_clean_copy(root)}\t{sha}\t{tier}\t{pub}\t\n')
         out.write("\\.\n")
         out.write(
             f"COPY {part} (release_id, chunk_id, path, root, start_line, end_line, sha256, chunk_sha256, "
@@ -192,14 +199,25 @@ def write_import_v2_sql(rp, out, manifest, index_path, corpus_root=None, enforce
                 if corpus_root is not None:
                     fp = Path(corpus_root) / path
                     if path not in file_lines_cache:
-                        file_lines_cache[path] = fp.read_text(encoding='utf-8', errors='replace').splitlines() if fp.is_file() else None
+                        if not fp.is_file():
+                            rp.refuse('source_missing', f'missing source file for {path}')
+                        raw_bytes = fp.read_bytes()
+                        if hashlib.sha256(raw_bytes).hexdigest() != sha:
+                            rp.refuse('source_hash_mismatch', f'file sha256 drifted from manifest for {path}')
+                        try:
+                            file_lines_cache[path] = raw_bytes.decode('utf-8').split('\n')
+                        except UnicodeDecodeError as e:
+                            rp.refuse('source_invalid_utf8', f'{path}: {e}')
                     flines = file_lines_cache[path]
-                    if flines is not None and 1 <= int(sl) <= int(el) <= len(flines):
-                        body_v = '\n'.join(flines[int(sl) - 1:int(el)])
+                    if not (1 <= int(sl) <= int(el) <= len(flines)):
+                        rp.refuse('source_range_invalid', f'{path}:{sl}-{el} outside {len(flines)} lines')
+                    body_v = '\n'.join(flines[int(sl) - 1:int(el)])
+                if not bd_f and body_v:
+                    bd_f = body_v
                 chunk_sha = hashlib.sha256(body_v.encode('utf-8')).hexdigest() if body_v else ''
                 out.write(
-                    f"{rid}\t{int(cid)}\t{path}\t{root}\t{int(sl)}\t{int(el)}\t{sha}\t{chunk_sha}\t"
-                    f"{cls}\t{tier}\t{_clean_copy(hd_f)}\t{_clean_copy(body_v)}\t{_clean_copy(bd_f)}\t"
+                    f"{rid}\t{int(cid)}\t{_clean_copy(path)}\t{_clean_copy(root)}\t{int(sl)}\t{int(el)}\t{sha}\t{chunk_sha}\t"
+                    f"{_clean_copy(cls)}\t{tier}\t{_clean_copy(hd_f)}\t{_clean_copy(body_v)}\t{_clean_copy(bd_f)}\t"
                     f"{_clean_copy(cx_f)}\t{_clean_copy(qs_f)}\t1.0\t{rp.format_vec(vals)}\n"
                 )
         out.write("\\.\n")
@@ -220,7 +238,7 @@ def write_import_v2_sql(rp, out, manifest, index_path, corpus_root=None, enforce
         f"ALTER TABLE {part} ENABLE ROW LEVEL SECURITY;\n"
         f"ALTER TABLE {part} FORCE ROW LEVEL SECURITY;\n"
         f"CREATE POLICY {part}_reader_policy ON {part} FOR SELECT TO corpus_reader USING (corpus_is_path_eligible(release_id, path));\n"
-        f"CREATE POLICY {part}_writer_all ON {part} FOR ALL TO corpus_writer, postgres USING (true) WITH CHECK (true);\n"
+        f"CREATE POLICY {part}_writer_all ON {part} FOR ALL TO corpus_writer USING (true) WITH CHECK (true);\n"
         f"ALTER TABLE corpus_chunks_v2 ATTACH PARTITION {part} FOR VALUES IN ({rp.sql_str(rid)});\n"
         "COMMIT;\n"
     )
@@ -239,6 +257,8 @@ def cmd_import_v2(rp, args, rel_dir, manifest, index_path):
     if args.dry_run:
         write_import_v2_sql(rp, sys.stdout, manifest, index_path, corpus_root=args.corpus_root)
         return 0
+    if not args.corpus_root:
+        rp.refuse('corpus_root_required', 'pass --corpus-root <dir> so body_verbatim and chunk_sha256 are verified')
     cmd = rp.transport_cmd(args)
     pg_check_capabilities(rp, cmd)
     probe = pg_probe_release_v2(rp, cmd, manifest['release_id'])
@@ -247,7 +267,21 @@ def cmd_import_v2(rp, args, rel_dir, manifest, index_path):
         return 0
     if not args.skip_disk_check:
         sq_bytes = index_path.stat().st_size
-        check_disk_preflight(rp, [rel_dir.parent], sq_bytes, sq_bytes, scratch_bytes=sq_bytes)
+        # M5: Query actual active PG footprint + estimate candidate PG size from chunk count.
+        act_raw = rp.run_psql(
+            cmd,
+            "SELECT COALESCE(pg_total_relation_size(to_regclass('corpus_chunks')), 0) + "
+            "COALESCE(sum(pg_total_relation_size(i.inhrelid)), 0) "
+            "FROM pg_inherits i WHERE i.inhparent = to_regclass('corpus_chunks_v2');\n",
+        ).strip()
+        active_pg = int(act_raw) if act_raw.isdigit() else 0
+        active_bytes = active_pg + sq_bytes
+        cand_est_bytes = int(manifest['counts']['chunks']) * (DISTANCE_SPEC['dim'] * 2 + 512) * 3 + sq_bytes
+        mounts = [rel_dir.parent]
+        data_dir = rp.run_psql(cmd, "SHOW data_directory;\n").strip()
+        if data_dir and Path(data_dir).is_dir():
+            mounts.append(Path(data_dir))
+        check_disk_preflight(rp, mounts, active_bytes, cand_est_bytes, scratch_bytes=sq_bytes)
     rp.run_psql(cmd, lambda fh: write_import_v2_sql(rp, fh, manifest, index_path, corpus_root=args.corpus_root))
     meta_path = rel_dir / 'v2_meta.json'
     if not meta_path.exists():
@@ -338,13 +372,24 @@ def cmd_reconcile_v2(rp, args, manifest, index_path, cmd, rid, probe):
     exp_out = rp.run_psql(cmd, f"EXPLAIN (FORMAT JSON) SELECT chunk_id FROM corpus_chunks_v2 WHERE release_id = {rid_sql} ORDER BY embedding {op} {probe_vec} LIMIT 5;\n")
     pruned_ok = part in exp_out
 
+    # M4: Verify verbatim chunk_sha256 populated & matches body_verbatim digest on sample.
+    csha_rows = rp.parse_rows(rp.run_psql(
+        cmd,
+        f"SELECT count(*) FILTER (WHERE length(chunk_sha256) <> 64), "
+        f"count(*) FILTER (WHERE length(chunk_sha256) = 64 AND encode(sha256(convert_to(body_verbatim, 'UTF8')), 'hex') <> chunk_sha256) "
+        f"FROM (SELECT chunk_sha256, body_verbatim FROM corpus_chunks_v2 WHERE release_id = {rid_sql} LIMIT 200) s;\n",
+    ))
+    missing_csha = int(csha_rows[0][0]) if csha_rows else -1
+    bad_csha = int(csha_rows[0][1]) if csha_rows else -1
+    verbatim_ok = (missing_csha == 0 and bad_csha == 0)
+
     m_counts = {'files': manifest['counts']['files'], 'chunks': manifest['counts']['chunks'], 'withdrawn': len(withdrawn_paths)}
     identity_ok = sq_id == pg_id
     counts_ok = (pg_counts['files'] == sq_files == m_counts['files']
                  and pg_counts['chunks'] == sq_chunks == m_counts['chunks'])
     reader_ok = (reader_files == 0 and reader_chunks == 0 and child_denied)
     mean_recall = round(sum(recall_vals) / len(recall_vals), 4) if recall_vals else 1.0
-    overall_ok = identity_ok and counts_ok and reader_ok and pruned_ok and mean_recall >= 0.98
+    overall_ok = identity_ok and counts_ok and reader_ok and pruned_ok and verbatim_ok and mean_recall >= 0.98
     if overall_ok:
         rp.run_psql(cmd, f"UPDATE corpus_releases SET v2_lifecycle_state = 'validated' WHERE release_id = {rid_sql} AND v2_lifecycle_state IN ('staging', 'validated');\n")
     report = {
@@ -352,6 +397,7 @@ def cmd_reconcile_v2(rp, args, manifest, index_path, cmd, rid, probe):
         'identity': {'ok': identity_ok, 'sqlite': sq_id, 'pg': pg_id},
         'counts': {'ok': counts_ok, 'manifest': m_counts, 'sqlite': {'files': sq_files, 'chunks': sq_chunks}, 'pg': pg_counts},
         'reader': {'ok': reader_ok, 'ineligible_files_visible': reader_files, 'ineligible_chunks_visible': reader_chunks, 'child_direct_select_denied': child_denied},
+        'verbatim': {'ok': verbatim_ok, 'missing_chunk_sha': missing_csha, 'mismatched_chunk_sha': bad_csha},
         'hnsw_recall_at_10': mean_recall, 'partition_pruned_ok': pruned_ok, 'partition': part,
     }
     print(json.dumps(report, sort_keys=True))
@@ -378,29 +424,37 @@ def pg_read_current_v2(rp, cmd):
 def _commit_lifecycle_sql(rp, from_rid, from_sv, to_rid, to_sv, tid):
     state_col_to = 'v2_lifecycle_state' if to_sv == 2 else 'lifecycle_state'
     stmts = [
-        f"UPDATE corpus_releases SET {state_col_to} = 'retired' WHERE {state_col_to} = 'previous' AND release_id <> {rp.sql_str(to_rid)};",
+        f"UPDATE corpus_releases SET lifecycle_state = 'retired' WHERE lifecycle_state = 'previous' AND NOT (release_id = {rp.sql_str(to_rid)} AND {int(to_sv)} = 1);",
+        f"UPDATE corpus_releases SET v2_lifecycle_state = 'retired' WHERE v2_lifecycle_state = 'previous' AND NOT (release_id = {rp.sql_str(to_rid)} AND {int(to_sv)} = 2);",
     ]
     if from_rid and from_sv and (from_rid, from_sv) != (to_rid, to_sv):
         state_col_from = 'v2_lifecycle_state' if from_sv == 2 else 'lifecycle_state'
         stmts.append(f"UPDATE corpus_releases SET {state_col_from} = 'previous' WHERE release_id = {rp.sql_str(from_rid)};")
-    stmts.append(f"UPDATE corpus_releases SET {state_col_to} = 'active', schema_version = {int(to_sv)} WHERE release_id = {rp.sql_str(to_rid)};")
+    stmts.append(f"UPDATE corpus_releases SET {state_col_to} = 'active' WHERE release_id = {rp.sql_str(to_rid)};")
     stmts.append(f"UPDATE corpus_transitions SET phase = 'committed', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};")
     return "BEGIN;\n" + "\n".join(stmts) + "\nCOMMIT;\n"
 
 
-def transition(rp, cmd, op, to_rid, to_sv, releases_dir=None):
-    """Locked 5-step cross-store transition keyed on (release_id, schema_version) (MF-02, SF-04)."""
+def transition(rp, cmd, op, to_rid, to_sv, releases_dir=None, require_validated=False):
+    """Locked 5-step cross-store transition with transactional xact advisory lock + CAS (MF-02, M2)."""
     rel = rp.load_tool('release')
     probe = pg_probe_release_v2(rp, cmd, to_rid)
     if (to_sv == 2 and not probe['v2_present']) or (to_sv == 1 and not probe['v1_present']):
         rp.refuse('release_missing', f'{to_rid} (schema_version={to_sv})')
+    pointer_required = releases_dir is not None
 
     def _body():
         cur = pg_read_current_v2(rp, cmd)
         from_rid = cur['release_id'] if cur else None
         from_sv = cur['active_schema_version'] if cur else None
+        from_prev = cur['previous'] if cur else None
+        from_prev_sv = cur['previous_schema_version'] if cur else None
         if (from_rid, from_sv) == (to_rid, to_sv):
             return 0
+        if require_validated and op == 'switch' and to_sv == 2:
+            st = rp.run_psql(cmd, f"SELECT COALESCE(v2_lifecycle_state, '') FROM corpus_releases WHERE release_id = {rp.sql_str(to_rid)};\n").strip()
+            if st not in ('validated', 'previous', 'active'):
+                rp.refuse('not_validated', f'{to_rid} v2_lifecycle_state={st!r}; run reconcile --schema-version 2 first')
         inflight = rp.run_psql(cmd, "SELECT count(*) FROM corpus_transitions WHERE phase NOT IN ('committed', 'aborted');\n").strip()
         if int(inflight) > 0:
             rp.refuse('drift_detected', 'in-flight transition exists; run recover first')
@@ -408,72 +462,103 @@ def transition(rp, cmd, op, to_rid, to_sv, releases_dir=None):
         switched_at = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         from_rid_sql = 'NULL' if from_rid is None else rp.sql_str(from_rid)
         from_sv_sql = 'NULL' if from_sv is None else str(int(from_sv))
-        rp.run_psql(
-            cmd,
+        from_prev_sql = 'NULL' if from_prev is None else rp.sql_str(from_prev)
+        from_prev_sv_sql = 'NULL' if from_prev_sv is None else str(int(from_prev_sv))
+        # M2: Single atomic transaction with pg_advisory_xact_lock + CAS check on corpus_current!
+        cas_sql = (
+            "BEGIN;\n"
+            "SELECT pg_advisory_xact_lock(hashtext('corpus_release_transition'));\n"
+            "DO $$\n"
+            "DECLARE v_cur_rid text; v_cur_sv smallint; v_has boolean;\n"
+            "BEGIN\n"
+            "  SELECT release_id, active_schema_version INTO v_cur_rid, v_cur_sv FROM corpus_current LIMIT 1;\n"
+            "  v_has := FOUND;\n"
+            f"  IF ({from_rid_sql}::text IS NULL AND v_has) OR "
+            f"     ({from_rid_sql}::text IS NOT NULL AND (NOT v_has OR v_cur_rid IS DISTINCT FROM {from_rid_sql}::text OR v_cur_sv IS DISTINCT FROM {from_sv_sql}::smallint)) THEN\n"
+            "    RAISE EXCEPTION 'cas_mismatch: corpus_current changed concurrently';\n"
+            "  END IF;\n"
+            "END $$;\n"
             f"INSERT INTO corpus_transitions (transition_id, op, from_release_id, from_schema_version, "
-            f"to_release_id, to_schema_version, switched_at, phase) VALUES "
-            f"({rp.sql_str(tid)}, {rp.sql_str(op)}, {from_rid_sql}, {from_sv_sql}, {rp.sql_str(to_rid)}, {int(to_sv)}, {rp.sql_str(switched_at)}, 'prepared');\n",
-        )
-        rp.run_psql(
-            cmd,
-            "BEGIN;\nDELETE FROM corpus_current;\n"
+            f"from_previous, from_previous_schema_version, to_release_id, to_schema_version, pointer_required, switched_at, phase) VALUES "
+            f"({rp.sql_str(tid)}, {rp.sql_str(op)}, {from_rid_sql}, {from_sv_sql}, {from_prev_sql}, {from_prev_sv_sql}, "
+            f"{rp.sql_str(to_rid)}, {int(to_sv)}, {'true' if pointer_required else 'false'}, {rp.sql_str(switched_at)}, 'pg_switched');\n"
+            "DELETE FROM corpus_current;\n"
             f"INSERT INTO corpus_current (release_id, previous, active_schema_version, previous_schema_version, switched_at) "
             f"VALUES ({rp.sql_str(to_rid)}, {from_rid_sql}, {int(to_sv)}, {from_sv_sql}, {rp.sql_str(switched_at)});\n"
-            f"UPDATE corpus_transitions SET phase = 'pg_switched', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\nCOMMIT;\n",
+            "COMMIT;\n"
         )
-        if releases_dir is not None:
+        rp.run_psql(cmd, cas_sql)
+        if pointer_required:
             rel._write_pointer_unlocked(Path(releases_dir), to_rid, None, force=(from_rid == to_rid))
-        rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'pointer_written', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
-        rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'ontology_recorded', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
+            rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'pointer_written', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
         rp.run_psql(cmd, _commit_lifecycle_sql(rp, from_rid, from_sv, to_rid, to_sv, tid))
         return 0
 
-    lock_ctx = rel.locked(Path(releases_dir), rel.POINTER_LOCK) if releases_dir is not None else contextlib.nullcontext()
+    lock_ctx = rel.locked(Path(releases_dir), rel.POINTER_LOCK) if pointer_required else contextlib.nullcontext()
     with lock_ctx:
-        rp.run_psql(cmd, "SELECT pg_advisory_lock(hashtext('corpus_release_transition'));\n")
-        try:
-            return _body()
-        finally:
-            with contextlib.suppress(rp.Refusal):
-                rp.run_psql(cmd, "SELECT pg_advisory_unlock(hashtext('corpus_release_transition'));\n")
+        return _body()
 
 
 def cmd_recover(rp, args):
-    """Idempotent roll-forward crash recovery keyed on (release_id, schema_version) (MF-02)."""
+    """Idempotent roll-forward / abort crash recovery keyed on (release_id, schema_version) (M1, M3, S7)."""
     cmd = rp.transport_cmd(args)
     rel = rp.load_tool('release')
-    rows = rp.parse_rows(rp.run_psql(
-        cmd,
-        "SELECT transition_id, op, COALESCE(from_release_id,''), COALESCE(from_schema_version::text,''), "
-        "to_release_id, to_schema_version, phase FROM corpus_transitions "
-        "WHERE phase NOT IN ('committed', 'aborted') LIMIT 1;\n",
-    ))
-    if not rows:
-        print(json.dumps({'ok': True, 'recovered': False, 'reason': 'no_inflight_transition'}))
-        return 0
-    tid, op, from_rid, from_sv_s, to_rid, to_sv_s, phase = rows[0][:7]
-    from_rid = from_rid or None
-    from_sv = int(from_sv_s) if from_sv_s else None
-    to_sv = int(to_sv_s)
     releases_dir = Path(args.releases_dir) if args.releases_dir else None
-    ptr = rel.pointer(releases_dir) if releases_dir else None
     lock_ctx = rel.locked(releases_dir, rel.POINTER_LOCK) if releases_dir else contextlib.nullcontext()
     with lock_ctx:
+        rows = rp.parse_rows(rp.run_psql(
+            cmd,
+            "SELECT transition_id, op, COALESCE(from_release_id,''), COALESCE(from_schema_version::text,''), "
+            "COALESCE(from_previous,''), COALESCE(from_previous_schema_version::text,''), "
+            "to_release_id, to_schema_version, phase, pointer_required FROM corpus_transitions "
+            "WHERE phase NOT IN ('committed', 'aborted') LIMIT 1;\n",
+        ))
+        if not rows:
+            print(json.dumps({'ok': True, 'recovered': False, 'reason': 'no_inflight_transition'}))
+            return 0
+        tid, op, from_rid, from_sv_s, from_prev, from_prev_sv_s, to_rid, to_sv_s, phase, ptr_req_s = rows[0][:10]
+        from_rid = from_rid or None
+        from_sv = int(from_sv_s) if from_sv_s else None
+        from_prev = from_prev or None
+        from_prev_sv = int(from_prev_sv_s) if from_prev_sv_s else None
+        to_sv = int(to_sv_s)
+        ptr_req = ptr_req_s in ('t', 'true', '1')
+        ptr = rel.pointer(releases_dir) if releases_dir else None
+        cur = pg_read_current_v2(rp, cmd)
+        cur_pair = (cur['release_id'], cur['active_schema_version']) if cur else (None, None)
+
         if phase == 'prepared':
             rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'aborted', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
             print(json.dumps({'ok': True, 'recovered': True, 'action': 'aborted_prepared', 'transition_id': tid}))
             return 0
+
         if args.abort_inflight:
+            if from_rid is None:
+                rp.refuse('cannot_abort', 'initial switch has no prior release to restore')
             if ptr is not None and ptr.get('release_id') == to_rid and from_rid != to_rid:
                 rp.refuse('cannot_abort', 'local pointer already switched to target; roll forward instead')
-            rp.pg_write_current(cmd, from_rid, None, active_sv=from_sv or 1, previous_sv=None)
-            rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'aborted', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
-            print(json.dumps({'ok': True, 'recovered': True, 'action': 'aborted_pg_switched', 'transition_id': tid}))
+            fp_sql = 'NULL' if from_prev is None else rp.sql_str(from_prev)
+            fpsv_sql = 'NULL' if from_prev_sv is None else str(int(from_prev_sv))
+            rp.run_psql(
+                cmd,
+                "BEGIN;\n"
+                "SELECT pg_advisory_xact_lock(hashtext('corpus_release_transition'));\n"
+                "DELETE FROM corpus_current;\n"
+                f"INSERT INTO corpus_current (release_id, previous, active_schema_version, previous_schema_version, switched_at) "
+                f"VALUES ({rp.sql_str(from_rid)}, {fp_sql}, {int(from_sv or 1)}, {fpsv_sql}, now());\n"
+                f"UPDATE corpus_transitions SET phase = 'aborted', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n"
+                "COMMIT;\n",
+            )
+            print(json.dumps({'ok': True, 'recovered': True, 'action': 'aborted_pg_switched', 'transition_id': tid, 'restored': [from_rid, from_sv or 1]}))
             return 0
+
+        # M3: Mandatory consistency check before rolling forward!
+        if cur_pair != (to_rid, to_sv):
+            rp.refuse('drift_detected', f'corpus_current={cur_pair} does not match transition target={(to_rid, to_sv)}')
+        if ptr_req and releases_dir is None:
+            rp.refuse('releases_dir_required', 'transition requires --releases-dir to synchronize local current.json')
         if phase == 'pg_switched' and releases_dir is not None:
             rel._write_pointer_unlocked(releases_dir, to_rid, None, force=(from_rid == to_rid))
-        if phase in ('pg_switched', 'pointer_written'):
-            rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'ontology_recorded', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
         rp.run_psql(cmd, _commit_lifecycle_sql(rp, from_rid, from_sv, to_rid, to_sv, tid))
         print(json.dumps({'ok': True, 'recovered': True, 'action': 'rolled_forward', 'transition_id': tid, 'to': [to_rid, to_sv]}))
         return 0

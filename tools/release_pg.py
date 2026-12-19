@@ -455,9 +455,17 @@ def cmd_switch(args):
     cmd = transport_cmd(args)
     req_sv = getattr(args, 'schema_version', 'auto')
     if req_sv == '2' or getattr(args, 'releases_dir', None):
-        return _v2().transition(_self(), cmd, 'switch', args.release_id,
-                                int(req_sv) if req_sv in ('1', '2') else 2,
-                                releases_dir=getattr(args, 'releases_dir', None))
+        v2 = _v2()
+        resolved_sv = v2.resolve_schema_version(_self(), cmd, args.release_id, req_sv)
+        return v2.transition(_self(), cmd, 'switch', args.release_id, resolved_sv,
+                             releases_dir=getattr(args, 'releases_dir', None),
+                             require_validated=(resolved_sv == 2))
+    # S6: Refuse bare v1 switch if corpus_current is already on schema_version=2 or has an in-flight transition.
+    has_sv = run_psql(cmd, "SELECT count(*) FROM information_schema.columns WHERE table_name='corpus_current' AND column_name='active_schema_version';\n").strip() == '1'
+    if has_sv:
+        cur_sv = run_psql(cmd, "SELECT COALESCE((SELECT active_schema_version::text FROM corpus_current LIMIT 1), '1');\n").strip()
+        if cur_sv == '2':
+            refuse('schema_v2_active', 'pass --releases-dir and --schema-version when switching from v2')
     if not pg_probe_release(cmd, args.release_id)[1]:
         refuse('release_missing', args.release_id)
     cur = pg_read_current(cmd)
@@ -476,6 +484,11 @@ def cmd_rollback(args):
             refuse('no_previous', 'no previous release')
         return v2.transition(_self(), cmd, 'rollback', cur['previous'],
                              cur['previous_schema_version'] or 1, releases_dir=args.releases_dir)
+    has_sv = run_psql(cmd, "SELECT count(*) FROM information_schema.columns WHERE table_name='corpus_current' AND column_name='active_schema_version';\n").strip() == '1'
+    if has_sv:
+        cur_sv = run_psql(cmd, "SELECT COALESCE((SELECT active_schema_version::text FROM corpus_current LIMIT 1), '1');\n").strip()
+        if cur_sv == '2':
+            refuse('schema_v2_active', 'pass --releases-dir when rolling back from v2')
     cur = pg_read_current(cmd)
     if cur is None or not cur[1]:
         refuse('no_previous', 'no previous release')

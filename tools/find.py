@@ -284,6 +284,10 @@ def parse(argv):
         raise UsageError("--scan is the offline call's file scan; it is not read with --hybrid")
     if vector_backend != DEFAULT_VECTOR_BACKEND and not hybrid:
         raise UsageError(f"--vector-backend {vector_backend} requires --hybrid")
+    if (pg_schema != "auto" or release_id_opt is not None) and (not hybrid or vector_backend != "pg"):
+        raise UsageError("--pg-schema and --release-id require --hybrid --vector-backend pg")
+    if release_id_opt is not None and not _RELEASE_ID.fullmatch(release_id_opt):
+        raise UsageError(f"--release-id wants 16 lowercase hex chars, not {release_id_opt!r}")
     root = root or "all"
     if root not in HYBRID_ROOT_CHOICES:
         raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")

@@ -185,15 +185,19 @@ class PgV2ShadowLiveTest(unittest.TestCase):
                 self.assertTrue(probe_after["v1_present"])
                 self.assertTrue(probe_after["v2_present"])
 
-                # 4. Verify identity preserves full-file sha256 while chunk_sha256 holds chunk hash!
+                # 4. Verify identity preserves full-file sha256 while chunk_sha256 matches verbatim newline body!
                 sq_id = rel_pg.sqlite_identity(db_path)
                 pg_v2_id = rel_pg.hash_identity(rel_pg.parse_rows(rel_pg.run_psql(
                     cmd,
                     f"SELECT path, start_line, end_line, sha256 FROM corpus_chunks_v2 WHERE release_id='{rid}' ORDER BY path COLLATE \"C\", start_line, end_line;\n",
                 )))
                 self.assertEqual(sq_id, pg_v2_id)
-                csha_nonempty = rel_pg.run_psql(cmd, f"SELECT count(*) FROM corpus_chunks_v2 WHERE release_id='{rid}' AND length(chunk_sha256)=64;\n").strip()
-                self.assertEqual(int(csha_nonempty), len(files))
+                csha_bad = rel_pg.run_psql(
+                    cmd,
+                    f"SELECT count(*) FROM corpus_chunks_v2 WHERE release_id='{rid}' "
+                    "AND (length(chunk_sha256)<>64 OR encode(sha256(convert_to(body_verbatim,'UTF8')),'hex')<>chunk_sha256);\n",
+                ).strip()
+                self.assertEqual(int(csha_bad), 0)
 
                 # 5. Inject live rulings: removed, same_as_redirect (hard-exclude), superseded (0.55x soft-demote)!
                 rel_pg.run_psql(
@@ -221,25 +225,31 @@ class PgV2ShadowLiveTest(unittest.TestCase):
                     rel_pg.run_psql(cmd, f"BEGIN;\nSET LOCAL ROLE corpus_reader;\nSELECT count(*) FROM {part};\nCOMMIT;\n")
                 self.assertIn("permission denied", str(ctx.exception).lower())
 
-                # 9. Verify corpus_search_hybrid_v2 returns live.md BEFORE superseded old.md (~0.55x score ratio!).
+                # 9. Verify corpus_search_hybrid_v2 across all 3 lexical tiers (strict_and, relaxed_msm, relaxed_or_fallback)!
                 qvec = "[" + ",".join(repr(x) for x in _unit_vec_768(0)) + "]"
-                res_lines = rel_pg.run_psql(
-                    cmd,
-                    f"BEGIN READ ONLY;\nSET LOCAL ROLE corpus_reader;\n"
-                    f"SELECT path, score, lex_tier, COALESCE(ruling_state,''), COALESCE(canonical_path,'') "
-                    f"FROM corpus_search_hybrid_v2('{rid}', 'palantir', 'hybrid', '{qvec}'::halfvec(768), 'alpha beta', 10, 3);\n"
-                    "COMMIT;\n",
-                ).splitlines()
-                self.assertEqual(len(res_lines), 2, res_lines)
-                live_row = res_lines[0].split("\t")
-                old_row = res_lines[1].split("\t")
-                self.assertEqual(live_row[0], "palantir/docs/live.md")
-                self.assertEqual(old_row[0], "palantir/docs/old.md")
-                self.assertEqual(old_row[3], "superseded")
-                self.assertEqual(old_row[4], "palantir/docs/live.md")
-                ratio = float(old_row[1]) / float(live_row[1])
-                self.assertGreater(ratio, 0.45)
-                self.assertLess(ratio, 0.65)
+                for qtext, expect_tier in (
+                    ("alpha beta ontology", "strict_and"),
+                    ("alpha beta ontology missingword1", "relaxed_msm"),
+                    ("alpha missingword1 missingword2 missingword3", "relaxed_or_fallback"),
+                ):
+                    res_lines = rel_pg.run_psql(
+                        cmd,
+                        f"BEGIN READ ONLY;\nSET LOCAL ROLE corpus_reader;\n"
+                        f"SELECT path, score, lex_tier, COALESCE(ruling_state,''), COALESCE(canonical_path,'') "
+                        f"FROM corpus_search_hybrid_v2('{rid}', 'palantir', 'lexical', NULL, '{qtext}', 10, 3);\n"
+                        "COMMIT;\n",
+                    ).splitlines()
+                    self.assertEqual(len(res_lines), 2, (qtext, res_lines))
+                    live_row = res_lines[0].split("\t")
+                    old_row = res_lines[1].split("\t")
+                    self.assertEqual(live_row[0], "palantir/docs/live.md")
+                    self.assertEqual(live_row[2], expect_tier)
+                    self.assertEqual(old_row[0], "palantir/docs/old.md")
+                    self.assertEqual(old_row[3], "superseded")
+                    self.assertEqual(old_row[4], "palantir/docs/live.md")
+                    ratio = float(old_row[1]) / float(live_row[1])
+                    self.assertGreater(ratio, 0.45)
+                    self.assertLess(ratio, 0.65)
 
                 # 10. Verify bounded SECURITY DEFINER query cache upsert & role separation!
                 qhash = "a" * 64
@@ -254,7 +264,7 @@ class PgV2ShadowLiveTest(unittest.TestCase):
                         f"BEGIN;\nSET LOCAL ROLE corpus_reader;\nDELETE FROM corpus_query_embed_cache;\nCOMMIT;\n",
                     )
 
-                # 11. Verify EXPLAIN (FORMAT JSON) partition pruning!
+                # 11. Verify EXPLAIN (FORMAT JSON) partition pruning on M6 operator-only ORDER BY!
                 exp_json = rel_pg.run_psql(
                     cmd,
                     f"EXPLAIN (FORMAT JSON) SELECT chunk_id FROM corpus_chunks_v2 WHERE release_id='{rid}' ORDER BY embedding <#> '{qvec}'::halfvec(768) LIMIT 5;\n",
@@ -277,15 +287,38 @@ class PgV2ShadowLiveTest(unittest.TestCase):
                 cur_back = v2.pg_read_current_v2(rel_pg, cmd)
                 self.assertEqual((cur_back["release_id"], cur_back["active_schema_version"]), (rid, 1))
 
-                # 13. Verify crash recovery roll-forward when stuck in pg_switched with from_rid == to_rid!
+                # 13a. M3: recover MUST refuse drift when corpus_current != transition target!
                 rel_pg.run_psql(
                     cmd,
                     f"INSERT INTO corpus_transitions (transition_id, op, from_release_id, from_schema_version, "
-                    f"to_release_id, to_schema_version, switched_at, phase) VALUES "
-                    f"('00000000-0000-0000-0000-000000000001', 'switch', '{rid}', 1, '{rid}', 2, now(), 'pg_switched');\n",
+                    f"from_previous, from_previous_schema_version, to_release_id, to_schema_version, pointer_required, switched_at, phase) VALUES "
+                    f"('00000000-0000-0000-0000-000000000001', 'switch', '{rid}', 1, '{rid}', 2, '{rid}', 2, true, now(), 'pg_switched');\n",
+                )
+                rc_drift = rel_pg.main(["--container", container, "--db", db_name, "recover", "--releases-dir", str(rel_out)])
+                self.assertEqual(rc_drift, 2)
+
+                # 13b. M1: --abort-inflight cleanly restores (from_rid, from_prev, from_sv, from_prev_sv) without TypeError!
+                rc_abort = rel_pg.main(["--container", container, "--db", db_name, "recover", "--releases-dir", str(rel_out), "--abort-inflight"])
+                self.assertEqual(rc_abort, 0)
+                cur_ab = v2.pg_read_current_v2(rel_pg, cmd)
+                self.assertEqual((cur_ab["release_id"], cur_ab["active_schema_version"], cur_ab["previous"], cur_ab["previous_schema_version"]), (rid, 1, rid, 2))
+
+                # 13c. M3: real post-pg_switched crash (corpus_current already at (rid, 2)) rolls forward & matches lifecycle!
+                rel_pg.run_psql(
+                    cmd,
+                    "BEGIN;\nDELETE FROM corpus_current;\n"
+                    f"INSERT INTO corpus_current (release_id, previous, active_schema_version, previous_schema_version, switched_at) VALUES ('{rid}', '{rid}', 2, 1, now());\n"
+                    f"INSERT INTO corpus_transitions (transition_id, op, from_release_id, from_schema_version, "
+                    f"from_previous, from_previous_schema_version, to_release_id, to_schema_version, pointer_required, switched_at, phase) VALUES "
+                    f"('00000000-0000-0000-0000-000000000002', 'switch', '{rid}', 1, NULL, NULL, '{rid}', 2, true, now(), 'pg_switched');\n"
+                    "COMMIT;\n",
                 )
                 rc_rec = rel_pg.main(["--container", container, "--db", db_name, "recover", "--releases-dir", str(rel_out)])
                 self.assertEqual(rc_rec, 0)
+                cur_rf = v2.pg_read_current_v2(rel_pg, cmd)
+                self.assertEqual((cur_rf["release_id"], cur_rf["active_schema_version"]), (rid, 2))
+                ls_rf = rel_pg.run_psql(cmd, f"SELECT lifecycle_state, v2_lifecycle_state FROM corpus_releases WHERE release_id='{rid}';\n").strip().split("\t")
+                self.assertEqual(ls_rf, ["previous", "active"])
                 rem = int(rel_pg.run_psql(cmd, "SELECT count(*) FROM corpus_transitions WHERE phase NOT IN ('committed', 'aborted');\n").strip())
                 self.assertEqual(rem, 0)
         finally:

@@ -133,8 +133,11 @@ CREATE TABLE IF NOT EXISTS corpus_transitions (
   op text NOT NULL CHECK (op IN ('switch', 'rollback')),
   from_release_id text NULL,
   from_schema_version smallint NULL CHECK (from_schema_version IS NULL OR from_schema_version IN (1, 2)),
+  from_previous text NULL,
+  from_previous_schema_version smallint NULL CHECK (from_previous_schema_version IS NULL OR from_previous_schema_version IN (1, 2)),
   to_release_id text NOT NULL,
   to_schema_version smallint NOT NULL CHECK (to_schema_version IN (1, 2)),
+  pointer_required boolean NOT NULL DEFAULT false,
   switched_at timestamptz NOT NULL,
   not_after timestamptz NULL,
   phase text NOT NULL CHECK (phase IN (
@@ -144,6 +147,10 @@ CREATE TABLE IF NOT EXISTS corpus_transitions (
   updated_at timestamptz NOT NULL DEFAULT now(),
   error_detail text NULL
 );
+ALTER TABLE corpus_transitions
+  ADD COLUMN IF NOT EXISTS from_previous text NULL,
+  ADD COLUMN IF NOT EXISTS from_previous_schema_version smallint NULL,
+  ADD COLUMN IF NOT EXISTS pointer_required boolean NOT NULL DEFAULT false;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_corpus_transitions_inflight
   ON corpus_transitions ((1)) WHERE phase NOT IN ('committed', 'aborted');
 
@@ -162,14 +169,13 @@ RETURNS boolean
 LANGUAGE sql
 STABLE
 PARALLEL SAFE
-SET search_path = pg_catalog, public
 AS $$
   SELECT NOT EXISTS (
-    SELECT 1 FROM corpus_withdrawn w
+    SELECT 1 FROM public.corpus_withdrawn w
      WHERE w.release_id = p_release_id AND w.path = p_path
   )
   AND NOT EXISTS (
-    SELECT 1 FROM corpus_live_rulings r
+    SELECT 1 FROM public.corpus_live_rulings r
      WHERE r.path = p_path
        AND r.ruling_state IN ('withdrawn', 'removed', 'same_as_redirect')
   );
@@ -180,10 +186,9 @@ RETURNS boolean
 LANGUAGE sql
 STABLE
 PARALLEL SAFE
-SET search_path = pg_catalog, public
 AS $$
   SELECT EXISTS (
-    SELECT 1 FROM corpus_live_rulings r
+    SELECT 1 FROM public.corpus_live_rulings r
      WHERE r.path = p_path
        AND r.ruling_state = 'superseded'
   );
@@ -259,6 +264,7 @@ GRANT SELECT ON corpus_releases TO corpus_ruling_sync;
 GRANT SELECT, INSERT, UPDATE, DELETE ON corpus_releases, corpus_current, corpus_withdrawn,
                                          corpus_files, corpus_chunks, corpus_files_v2,
                                          corpus_chunks_v2, corpus_transitions TO corpus_writer;
+GRANT SELECT ON corpus_live_rulings TO corpus_writer;
 
 -- Bounded SECURITY DEFINER cache upsert owned by corpus_cache_writer (NOLOGIN).
 CREATE OR REPLACE FUNCTION corpus_put_query_embed_cache(
@@ -271,7 +277,7 @@ CREATE OR REPLACE FUNCTION corpus_put_query_embed_cache(
 RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = pg_catalog, public, pg_temp
 AS $$
 DECLARE
   v_excess integer;
@@ -289,20 +295,20 @@ BEGIN
     RAISE EXCEPTION 'ttl_sec out of bounds [60, 2592000]' USING ERRCODE = '22023';
   END IF;
 
-  INSERT INTO corpus_query_embed_cache (query_hash, model, dim, embedding, hit_count, last_hit_at, expires_at)
+  INSERT INTO public.corpus_query_embed_cache (query_hash, model, dim, embedding, hit_count, last_hit_at, expires_at)
   VALUES (p_query_hash, p_model, p_dim::smallint, p_embedding, 1, now(), now() + make_interval(secs => p_ttl_sec))
   ON CONFLICT (query_hash, model, dim) DO UPDATE
     SET embedding = EXCLUDED.embedding,
-        hit_count = corpus_query_embed_cache.hit_count + 1,
+        hit_count = public.corpus_query_embed_cache.hit_count + 1,
         last_hit_at = now(),
         expires_at = now() + make_interval(secs => p_ttl_sec);
 
-  SELECT GREATEST(count(*) - 50000, 0)::int INTO v_excess FROM corpus_query_embed_cache;
+  SELECT GREATEST(count(*) - 50000, 0)::int INTO v_excess FROM public.corpus_query_embed_cache;
   IF v_excess > 0 THEN
-    DELETE FROM corpus_query_embed_cache
+    DELETE FROM public.corpus_query_embed_cache
      WHERE (query_hash, model, dim) IN (
        SELECT query_hash, model, dim
-         FROM corpus_query_embed_cache
+         FROM public.corpus_query_embed_cache
         ORDER BY last_hit_at ASC
         LIMIT v_excess
      );
@@ -322,7 +328,7 @@ CREATE POLICY corpus_files_reader_not_withdrawn ON corpus_files
   USING (corpus_is_path_eligible(release_id, path));
 DROP POLICY IF EXISTS corpus_files_writer_all ON corpus_files;
 CREATE POLICY corpus_files_writer_all ON corpus_files
-  FOR ALL TO corpus_writer, postgres
+  FOR ALL TO corpus_writer
   USING (true) WITH CHECK (true);
 
 ALTER TABLE corpus_chunks ENABLE ROW LEVEL SECURITY;
@@ -333,7 +339,7 @@ CREATE POLICY corpus_chunks_reader_not_withdrawn ON corpus_chunks
   USING (corpus_is_path_eligible(release_id, path));
 DROP POLICY IF EXISTS corpus_chunks_writer_all ON corpus_chunks;
 CREATE POLICY corpus_chunks_writer_all ON corpus_chunks
-  FOR ALL TO corpus_writer, postgres
+  FOR ALL TO corpus_writer
   USING (true) WITH CHECK (true);
 
 ALTER TABLE corpus_files_v2 ENABLE ROW LEVEL SECURITY;
@@ -344,7 +350,7 @@ CREATE POLICY corpus_files_v2_reader_not_withdrawn ON corpus_files_v2
   USING (corpus_is_path_eligible(release_id, path));
 DROP POLICY IF EXISTS corpus_files_v2_writer_all ON corpus_files_v2;
 CREATE POLICY corpus_files_v2_writer_all ON corpus_files_v2
-  FOR ALL TO corpus_writer, postgres
+  FOR ALL TO corpus_writer
   USING (true) WITH CHECK (true);
 
 ALTER TABLE corpus_chunks_v2 ENABLE ROW LEVEL SECURITY;
@@ -355,7 +361,7 @@ CREATE POLICY corpus_chunks_v2_reader_not_withdrawn ON corpus_chunks_v2
   USING (corpus_is_path_eligible(release_id, path));
 DROP POLICY IF EXISTS corpus_chunks_v2_writer_all ON corpus_chunks_v2;
 CREATE POLICY corpus_chunks_v2_writer_all ON corpus_chunks_v2
-  FOR ALL TO corpus_writer, postgres
+  FOR ALL TO corpus_writer
   USING (true) WITH CHECK (true);
 
 -- MF-03, MF-05: SECURITY INVOKER single-roundtrip hybrid & lexical v2 search.
@@ -419,10 +425,11 @@ BEGIN
   PERFORM set_config('hnsw.ef_search', '100', true);
   PERFORM set_config('hnsw.max_scan_tuples', '20000', true);
 
-  -- Build deduplicated lexemes for 3-tier lexical relaxation.
+  -- Build deduplicated lexemes preserving Unicode words and dropping empty stopword-only terms before MSM.
   SELECT COALESCE(array_agg(DISTINCT w), ARRAY[]::text[]) INTO v_terms
-    FROM unnest(string_to_array(lower(regexp_replace(coalesce(p_query_text, ''), '[^a-zA-Z0-9_]+', ' ', 'g')), ' ')) AS w
-   WHERE length(w) >= 2;
+    FROM unnest(regexp_split_to_array(lower(coalesce(p_query_text, '')), '[^[:alnum:]_]+')) AS w
+   WHERE length(w) >= 2
+     AND numnode(plainto_tsquery('english', w)) > 0;
   v_n_terms := COALESCE(array_length(v_terms, 1), 0);
   v_msm_min := CASE WHEN v_n_terms >= 2 THEN GREATEST(2, ceil(0.6 * v_n_terms)::int) ELSE 1 END;
 
@@ -433,35 +440,42 @@ BEGIN
     IF v_tsq_or IS NOT NULL AND numnode(v_tsq_or) = 0 THEN
       v_tsq_or := NULL;
     END IF;
-    -- Fall back to simple tokenization when all terms are English stopwords.
-    IF v_tsq_or IS NULL THEN
+  ELSIF length(trim(coalesce(p_query_text, ''))) > 0 THEN
+    -- Stopword-only fallback using simple tokenization.
+    SELECT COALESCE(array_agg(DISTINCT w), ARRAY[]::text[]) INTO v_terms
+      FROM unnest(regexp_split_to_array(lower(coalesce(p_query_text, '')), '[^[:alnum:]_]+')) AS w
+     WHERE length(w) >= 2;
+    IF COALESCE(array_length(v_terms, 1), 0) > 0 THEN
       SELECT to_tsquery('simple', string_agg(quote_literal(t), ' | ')) INTO v_tsq_or
         FROM unnest(v_terms) AS t;
+      v_n_terms := array_length(v_terms, 1);
     END IF;
   END IF;
 
   IF v_tsq_strict IS NOT NULL AND numnode(v_tsq_strict) > 0 THEN
-    SELECT count(*) INTO v_t1_count
-      FROM corpus_chunks_v2 c
-     WHERE c.release_id = p_release_id
-       AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
-       AND corpus_is_path_eligible(c.release_id, c.path)
-       AND c.tsv @@ v_tsq_strict;
+    SELECT CASE WHEN EXISTS (
+      SELECT 1 FROM corpus_chunks_v2 c
+       WHERE c.release_id = p_release_id
+         AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
+         AND corpus_is_path_eligible(c.release_id, c.path)
+         AND c.tsv @@ v_tsq_strict
+    ) THEN 1 ELSE 0 END INTO v_t1_count;
   END IF;
 
   IF v_t1_count > 0 THEN
     v_chosen_tier := 'strict_and';
   ELSIF v_n_terms >= 2 AND v_tsq_or IS NOT NULL THEN
-    SELECT count(*) INTO v_t2_count
-      FROM corpus_chunks_v2 c
-     WHERE c.release_id = p_release_id
-       AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
-       AND corpus_is_path_eligible(c.release_id, c.path)
-       AND c.tsv @@ v_tsq_or
-       AND (
-         SELECT count(*) FROM unnest(v_terms) AS t
-          WHERE c.tsv @@ plainto_tsquery('english', t)
-       ) >= v_msm_min;
+    SELECT CASE WHEN EXISTS (
+      SELECT 1 FROM corpus_chunks_v2 c
+       WHERE c.release_id = p_release_id
+         AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
+         AND corpus_is_path_eligible(c.release_id, c.path)
+         AND c.tsv @@ v_tsq_or
+         AND (
+           SELECT count(*) FROM unnest(v_terms) AS t
+            WHERE c.tsv @@ plainto_tsquery('english', t)
+         ) >= v_msm_min
+    ) THEN 1 ELSE 0 END INTO v_t2_count;
     IF v_t2_count > 0 THEN
       v_chosen_tier := 'relaxed_msm';
     ELSE
@@ -473,6 +487,7 @@ BEGIN
 
   RETURN QUERY
   WITH vec_candidates AS (
+    -- M6: Single distance operator ORDER BY ONLY (no tie-breaker columns) so PG17 uses HNSW index scan!
     SELECT c.chunk_id,
            -(c.embedding <#> p_query_vec)::double precision AS sim
       FROM corpus_chunks_v2 c
@@ -480,7 +495,7 @@ BEGIN
        AND c.release_id = p_release_id
        AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
        AND corpus_is_path_eligible(c.release_id, c.path)
-     ORDER BY c.embedding <#> p_query_vec ASC, c.path COLLATE "C", c.start_line
+     ORDER BY c.embedding <#> p_query_vec
      LIMIT v_ann_k
   ),
   vec_ranked AS (
@@ -491,29 +506,35 @@ BEGIN
       JOIN corpus_chunks_v2 c ON c.release_id = p_release_id AND c.chunk_id = vc.chunk_id
   ),
   lex_ranked AS (
-    SELECT c.chunk_id,
-           row_number() OVER (
-             ORDER BY ts_rank_cd(ARRAY[0.2, 0.4, 0.6, 1.0], c.tsv,
-                        CASE WHEN v_chosen_tier = 'strict_and' THEN v_tsq_strict ELSE v_tsq_or END) DESC,
-                      c.path COLLATE "C", c.start_line
-           ) AS l_rank,
-           CASE v_chosen_tier
-             WHEN 'strict_and' THEN 1.00
-             WHEN 'relaxed_msm' THEN 0.85
-             ELSE 0.70
-           END::double precision AS tier_pen
-      FROM corpus_chunks_v2 c
-     WHERE c.release_id = p_release_id
-       AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
-       AND corpus_is_path_eligible(c.release_id, c.path)
-       AND (
-         (v_chosen_tier = 'strict_and' AND c.tsv @@ v_tsq_strict)
-         OR (v_chosen_tier = 'relaxed_msm' AND c.tsv @@ v_tsq_or AND (
-               SELECT count(*) FROM unnest(v_terms) AS t
-                WHERE c.tsv @@ plainto_tsquery('english', t)
-            ) >= v_msm_min)
-         OR (v_chosen_tier = 'relaxed_or_fallback' AND v_tsq_or IS NOT NULL AND c.tsv @@ v_tsq_or)
-       )
+    SELECT sub.chunk_id,
+           sub.l_rank,
+           sub.tier_pen
+      FROM (
+        SELECT c.chunk_id,
+               row_number() OVER (
+                 ORDER BY ts_rank_cd(ARRAY[0.2, 0.4, 0.6, 1.0], c.tsv,
+                            CASE WHEN v_chosen_tier = 'strict_and' THEN v_tsq_strict ELSE v_tsq_or END) DESC,
+                          c.path COLLATE "C", c.start_line
+               ) AS l_rank,
+               CASE v_chosen_tier
+                 WHEN 'strict_and' THEN 1.00
+                 WHEN 'relaxed_msm' THEN 0.85
+                 ELSE 0.70
+               END::double precision AS tier_pen
+          FROM corpus_chunks_v2 c
+         WHERE c.release_id = p_release_id
+           AND (p_root IS NULL OR p_root = 'all' OR c.root = p_root)
+           AND corpus_is_path_eligible(c.release_id, c.path)
+           AND (
+             (v_chosen_tier = 'strict_and' AND c.tsv @@ v_tsq_strict)
+             OR (v_chosen_tier = 'relaxed_msm' AND c.tsv @@ v_tsq_or AND (
+                   SELECT count(*) FROM unnest(v_terms) AS t
+                    WHERE c.tsv @@ plainto_tsquery('english', t)
+                ) >= v_msm_min)
+             OR (v_chosen_tier = 'relaxed_or_fallback' AND v_tsq_or IS NOT NULL AND c.tsv @@ v_tsq_or)
+           )
+      ) sub
+     ORDER BY sub.l_rank
      LIMIT v_lex_k
   ),
   fused AS (
