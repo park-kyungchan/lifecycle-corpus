@@ -542,7 +542,7 @@ class PgHybridLiveTest(unittest.TestCase):
 
         def admin_psql(sql):
             proc = subprocess.run(
-                ["docker", "exec", "-i", container, "psql", "-U", "postgres", "-d", "postgres",
+                ["docker", "exec", "-u", "postgres", "-i", container, "psql", "-U", "postgres", "-d", "postgres",
                  "-v", "ON_ERROR_STOP=1", "-AtqX"],
                 input=sql, capture_output=True, text=True, check=True,
             )
@@ -589,7 +589,7 @@ class PgHybridLiveTest(unittest.TestCase):
                     "built_at": "2026-04-01T00:00:00Z",
                     "withdrawn": [{"item": "i1", "path": ANN, "ruling": "r1", "reason": "test"}],
                 }
-                cmd = ["docker", "exec", "-i", container, "psql", "-U", "postgres", "-d", db_name,
+                cmd = ["docker", "exec", "-u", "postgres", "-i", container, "psql", "-U", "postgres", "-d", db_name,
                        "-v", "ON_ERROR_STOP=1", "-AtqX", "-F", "\t"]
                 rel_pg.run_psql(cmd, lambda fh: rel_pg.write_import_sql(fh, manifest, db_path))
                 rel_pg.pg_write_current(cmd, rid, None)

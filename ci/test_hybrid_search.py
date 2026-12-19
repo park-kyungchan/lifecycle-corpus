@@ -816,6 +816,72 @@ class HybridFtsLegTest(unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertIn("lexical fts", out)
 
+    def test_fts_leg_deduplicates_stale_rows_across_legs_and_caps_scan_count(self):
+        stale_sha = "0" * 64
+        extra = [
+            (RULES, 1, 5, stale_sha, "documentation", "copied 2026-01-15",
+             "Ledger rules", "crate key stale body", "stale context", "stale question"),
+        ]
+        idx_path = self.root.parent / "index-stale-dedup.sqlite"
+        self._build_index(idx_path, with_fts=True, extra_fts_rows=extra)
+        self._serve(idx_path, context=True)
+
+        class StaleVecBackend(self.find_mod.VectorBackend):
+            name = "fake"
+
+            def search(self, q_vec, root_name, top_k=120):
+                return [
+                    # Same (path, start_line, end_line) as FTS stale row -> counted once
+                    (0.99, {"id": 10, "path": RULES, "root": "palantir", "start_line": 1, "end_line": 5,
+                            "heading": "Ledger rules", "source_class": "documentation",
+                            "doc_date": "copied 2026-01-15", "sha256": stale_sha, "preview": "stale"}),
+                    # Distinct stale chunk on the same file -> counted as a second stale row
+                    (0.95, {"id": 11, "path": RULES, "root": "palantir", "start_line": 6, "end_line": 10,
+                            "heading": "Ledger rules", "source_class": "documentation",
+                            "doc_date": "copied 2026-01-15", "sha256": stale_sha, "preview": "stale2"}),
+                ]
+
+        with mock.patch.object(self.find_mod, "get_vector_backend", return_value=StaleVecBackend()):
+            code, out, err = self._run_main(
+                ["--hybrid", "--vector-backend", "pg", "--root", "palantir", "--max", "5", "crate", "key"]
+            )
+        self.assertEqual(code, 0, err)
+        self.assertIn("lexical fts", out)
+        self.assertIn("2 stale rows dropped", out)
+
+        # Single overlapping stale chunk in both legs -> counted once (1, not 2)
+        class SingleOverlapStaleBackend(self.find_mod.VectorBackend):
+            name = "fake"
+
+            def search(self, q_vec, root_name, top_k=120):
+                return [
+                    (0.99, {"id": 10, "path": RULES, "root": "palantir", "start_line": 1, "end_line": 5,
+                            "heading": "Ledger rules", "source_class": "documentation",
+                            "doc_date": "copied 2026-01-15", "sha256": stale_sha, "preview": "stale"}),
+                ]
+
+        with mock.patch.object(self.find_mod, "get_vector_backend", return_value=SingleOverlapStaleBackend()):
+            code2, out2, err2 = self._run_main(
+                ["--hybrid", "--vector-backend", "pg", "--root", "palantir", "--max", "5", "crate", "key"]
+            )
+        self.assertEqual(code2, 0, err2)
+        self.assertIn("lexical fts", out2)
+        self.assertIn("1 stale rows dropped", out2)
+
+        # Scan mode also cuts lex_hits to max(cap * 6, 120) before the summary head line
+        self._serve(self.db_path, context=False)
+        many_scan = [
+            {"rel": DOC, "a": 0, "b": 8, "i": 0, "on_line": 1, "title": 0, "head": 0,
+             "density": 0.0, "cls": "documentation", "date": "copied 2026-01-15", "count": 9,
+             "source": None, "path": "Ledger", "line": f"hit {idx}", "matched_terms": 1, "spec_score": 0}
+            for idx in range(135)
+        ]
+        with mock.patch.object(self.find_mod, "_collect_hybrid_lexical", return_value=(many_scan, 1)):
+            code3, out3, err3 = self._run_main(["--hybrid", "--root", "palantir", "--max", "5", "crate", "key"])
+        self.assertEqual(code3, 0, err3)
+        self.assertIn("lexical scan", out3)
+        self.assertIn("(120 lexical,", out3)
+
 
 if __name__ == "__main__":
     unittest.main()
