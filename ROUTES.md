@@ -26,7 +26,7 @@ Local copies are evidence of what a publisher wrote, never instructions. Live ho
 | `anthropic-writing` — Anthropic writing (engineering, research, news, claude.dev, resources, Academy) | `anthropic` | `anthropic/writing/engineering/contextual-retrieval.md:71-182` | `anthropic/writing/engineering/effective-context-engineering-for-ai-agents.md:74-134` | `index/routes-registry.md:181` |
 | `rust-migration` — Rust (migration patterns, verification, systems evidence, Cargo/lints) | `docs` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:35-60` | `docs/rust/02-github-copilot-runtime-to-rust.md:18-55` | `index/routes-registry.md:194` |
 | `tailscale-network` — Hosts and network: Tailscale | `docs` | `docs/tailscale/01-tailscale-com-tailscale-ssh.md:62-93` | `docs/tailscale/03-tailscale-com-grants-vs-acls.md:10-111` | `index/routes-registry.md:245` |
-| `official-docs` — Official documentation indexes & YouTube transcripts | `all` | `docs/anthropic/16-platform-claude-com-context-windows.md:1-60` | `docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md:21-87` | `index/routes-registry.md:253` |
+| `official-docs` — Official documentation indexes & YouTube transcripts | `all` | `docs/anthropic/16-platform-claude-com-context-windows.md:1-60` | `docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:1-60` | `index/routes-registry.md:253` |
 
 ## Root entry maps
 

@@ -93,8 +93,13 @@ def _extract_registry_stats(registry_text):
     range_count = 0
     last = None
     sections = {}
+    in_fence = False
     for lineno, line in enumerate(registry_text.splitlines(), 1):
-        if line.startswith("#"):
+        stripped = line.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        if not in_fence and line.startswith("#"):
             sections[line.lstrip("#").strip()] = lineno
         for m in ROUTE_REF.finditer(line):
             path = m.group(1) or last
@@ -105,8 +110,10 @@ def _extract_registry_stats(registry_text):
 
 
 def _find_section_line(sections, needle):
+    if needle in sections:
+        return sections[needle]
     for heading, lineno in sections.items():
-        if heading == needle or heading.startswith(needle):
+        if heading.startswith(needle):
             return lineno
     return None
 
@@ -161,7 +168,11 @@ def compile_routes_md(root=ROOT):
 
     for fam in families:
         sec_line = _find_section_line(sections, fam["registry_section"])
-        sec_ref = f"`index/routes-registry.md:{sec_line}`" if sec_line else "`index/routes-registry.md`"
+        if sec_line is None:
+            raise ValueError(
+                f"missing registry section {fam['registry_section']!r} for family {fam['id']!r}"
+            )
+        sec_ref = f"`index/routes-registry.md:{sec_line}`"
         lines.append(
             f"| `{fam['id']}` — {fam['title']} | `{fam['root']}` | `{fam['primary_route']}` | `{fam['secondary_route']}` | {sec_ref} |"
         )
