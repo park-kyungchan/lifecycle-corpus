@@ -12,6 +12,11 @@ import struct
 import subprocess
 import sys
 import tempfile
+import types
+
+
+def _self():
+    return sys.modules.get(__name__) or types.SimpleNamespace(**globals())
 
 TOOLS_DIR = Path(__file__).resolve().parent
 PSQL_OPTS = ('-v', 'ON_ERROR_STOP=1', '-AtqX', '-F', '\t')
@@ -123,8 +128,12 @@ def transport_cmd(args):
     if psql:
         return [psql, '-U', 'postgres', '-d', db, *PSQL_OPTS]
     if getattr(args, 'container', None):
-        return ['docker', 'exec', '-i', args.container, 'psql', '-U', 'postgres', '-d', db, *PSQL_OPTS]
+        return ['docker', 'exec', '-u', 'postgres', '-i', args.container, 'psql', '-U', 'postgres', '-d', db, *PSQL_OPTS]
     refuse('no_transport', 'set CORPUS_PSQL or pass --container')
+
+
+def _v2():
+    return load_tool('release_pg_v2')
 
 
 def run_psql(cmd, sql_writer):
@@ -255,8 +264,10 @@ def write_import_sql(out, manifest, index_path):
 
 
 def cmd_import(args):
-    _, manifest, index_path = load_release(args.release)
+    rel_dir, manifest, index_path = load_release(args.release)
     validate_release_for_copy(manifest, index_path)
+    if getattr(args, 'schema_version', 'auto') == '2':
+        return _v2().cmd_import_v2(_self(), args, rel_dir, manifest, index_path)
     if args.dry_run:
         write_import_sql(sys.stdout, manifest, index_path)
         return 0
@@ -278,9 +289,16 @@ def cmd_identity(args):
         print(sqlite_identity(index_path))
         return 0
     cmd = transport_cmd(args)
-    if not pg_probe_release(cmd, args.target)[1]:
-        refuse('release_missing', args.target)
-    sql = (f"SELECT path, start_line, end_line, sha256 FROM corpus_chunks"
+    req_sv = getattr(args, 'schema_version', 'auto')
+    if req_sv == '2':
+        if not _v2().pg_probe_release_v2(_self(), cmd, args.target)['v2_present']:
+            refuse('release_missing', f'{args.target} (schema_version=2)')
+        tbl = 'corpus_chunks_v2'
+    else:
+        if not pg_probe_release(cmd, args.target)[1]:
+            refuse('release_missing', args.target)
+        tbl = 'corpus_chunks'
+    sql = (f"SELECT path, start_line, end_line, sha256 FROM {tbl}"
            f" WHERE release_id = {sql_str(args.target)} ORDER BY path COLLATE \"C\", start_line, end_line;\n")
     print(hash_identity(parse_rows(run_psql(cmd, sql))))
     return 0
@@ -315,6 +333,9 @@ def cmd_reconcile(args):
     _, manifest, index_path = load_release(args.release)
     cmd = transport_cmd(args)
     rid = manifest['release_id']
+    if getattr(args, 'schema_version', 'auto') == '2':
+        probe = _v2().pg_probe_release_v2(_self(), cmd, rid)
+        return _v2().cmd_reconcile_v2(_self(), args, manifest, index_path, cmd, rid, probe)
     if not pg_probe_release(cmd, rid)[1]:
         refuse('release_missing', rid)
     sq_files, sq_chunks, sq_id, selected = select_queries(index_path, manifest, args.queries)
@@ -432,6 +453,11 @@ def pg_write_current(cmd, release_id, previous):
 
 def cmd_switch(args):
     cmd = transport_cmd(args)
+    req_sv = getattr(args, 'schema_version', 'auto')
+    if req_sv == '2' or getattr(args, 'releases_dir', None):
+        return _v2().transition(_self(), cmd, 'switch', args.release_id,
+                                int(req_sv) if req_sv in ('1', '2') else 2,
+                                releases_dir=getattr(args, 'releases_dir', None))
     if not pg_probe_release(cmd, args.release_id)[1]:
         refuse('release_missing', args.release_id)
     cur = pg_read_current(cmd)
@@ -443,6 +469,13 @@ def cmd_switch(args):
 
 def cmd_rollback(args):
     cmd = transport_cmd(args)
+    if getattr(args, 'releases_dir', None):
+        v2 = _v2()
+        cur = v2.pg_read_current_v2(_self(), cmd)
+        if cur is None or not cur['previous']:
+            refuse('no_previous', 'no previous release')
+        return v2.transition(_self(), cmd, 'rollback', cur['previous'],
+                             cur['previous_schema_version'] or 1, releases_dir=args.releases_dir)
     cur = pg_read_current(cmd)
     if cur is None or not cur[1]:
         refuse('no_previous', 'no previous release')
@@ -461,21 +494,36 @@ def main(argv=None):
         sp.add_argument('--container', default=argparse.SUPPRESS)
         sp.add_argument('--db', default=argparse.SUPPRESS)
         return sp
+    add_common(sub.add_parser('migrate-v2'))
     sp_imp = add_common(sub.add_parser('import'))
     sp_imp.add_argument('release')
     sp_imp.add_argument('--dry-run', action='store_true')
+    sp_imp.add_argument('--schema-version', choices=('auto', '1', '2'), default='auto')
+    sp_imp.add_argument('--corpus-root', default=None)
+    sp_imp.add_argument('--skip-disk-check', action='store_true')
     sp_id = add_common(sub.add_parser('identity'))
     sp_id.add_argument('--pg', action='store_true')
+    sp_id.add_argument('--schema-version', choices=('auto', '1', '2'), default='auto')
     sp_id.add_argument('target')
     sp_rec = add_common(sub.add_parser('reconcile'))
     sp_rec.add_argument('release')
     sp_rec.add_argument('--queries', type=int, default=3)
-    add_common(sub.add_parser('switch')).add_argument('release_id')
-    add_common(sub.add_parser('rollback'))
+    sp_rec.add_argument('--schema-version', choices=('auto', '1', '2'), default='auto')
+    sp_sw = add_common(sub.add_parser('switch'))
+    sp_sw.add_argument('release_id')
+    sp_sw.add_argument('--schema-version', choices=('auto', '1', '2'), default='auto')
+    sp_sw.add_argument('--releases-dir', default=None)
+    add_common(sub.add_parser('rollback')).add_argument('--releases-dir', default=None)
+    sp_rv = add_common(sub.add_parser('recover'))
+    sp_rv.add_argument('--releases-dir', default=None)
+    sp_rv.add_argument('--abort-inflight', action='store_true')
     args = p.parse_args(argv)
+    me = _self()
     try:
-        return {'import': cmd_import, 'identity': cmd_identity, 'reconcile': cmd_reconcile,
-                'switch': cmd_switch, 'rollback': cmd_rollback}[args.command](args)
+        return {'migrate-v2': lambda a: _v2().cmd_migrate_v2(me, a),
+                'import': cmd_import, 'identity': cmd_identity, 'reconcile': cmd_reconcile,
+                'switch': cmd_switch, 'rollback': cmd_rollback,
+                'recover': lambda a: _v2().cmd_recover(me, a)}[args.command](args)
     except Refusal as e:
         print(f'release_pg: {e}', file=sys.stderr)
         return 2
