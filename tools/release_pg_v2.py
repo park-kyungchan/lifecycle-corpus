@@ -214,7 +214,7 @@ def write_import_v2_sql(rp, out, manifest, index_path, corpus_root=None, enforce
                     body_v = '\n'.join(flines[int(sl) - 1:int(el)])
                 if not bd_f and body_v:
                     bd_f = body_v
-                chunk_sha = hashlib.sha256(body_v.encode('utf-8')).hexdigest() if body_v else ''
+                chunk_sha = hashlib.sha256(body_v.encode('utf-8')).hexdigest() if corpus_root is not None else ''
                 out.write(
                     f"{rid}\t{int(cid)}\t{_clean_copy(path)}\t{_clean_copy(root)}\t{int(sl)}\t{int(el)}\t{sha}\t{chunk_sha}\t"
                     f"{_clean_copy(cls)}\t{tier}\t{_clean_copy(hd_f)}\t{_clean_copy(body_v)}\t{_clean_copy(bd_f)}\t"
@@ -253,6 +253,22 @@ def cmd_migrate_v2(rp, args):
     return 0
 
 
+def _container_disk_usage(rp, container, path):
+    """Measure (free, total) bytes inside a container mount via df -B1 (fail-closed)."""
+    import subprocess as _sp
+    try:
+        proc = _sp.run(
+            ['docker', 'exec', container, 'df', '-B1', path],
+            capture_output=True, text=True, timeout=15, check=True,
+        )
+        lines = [l.split() for l in proc.stdout.splitlines() if l.strip()]
+        if len(lines) >= 2 and len(lines[-1]) >= 4:
+            return int(lines[-1][3]), int(lines[-1][1])
+    except (_sp.SubprocessError, OSError, ValueError) as e:
+        rp.refuse('disk_unverified', f'cannot measure container {container}:{path}: {e}')
+    rp.refuse('disk_unverified', f'unexpected df output for {container}:{path}')
+
+
 def cmd_import_v2(rp, args, rel_dir, manifest, index_path):
     if args.dry_run:
         write_import_v2_sql(rp, sys.stdout, manifest, index_path, corpus_root=args.corpus_root)
@@ -267,21 +283,29 @@ def cmd_import_v2(rp, args, rel_dir, manifest, index_path):
         return 0
     if not args.skip_disk_check:
         sq_bytes = index_path.stat().st_size
-        # M5: Query actual active PG footprint + estimate candidate PG size from chunk count.
+        # M5 / MF-B: Fail-closed real active PG footprint + estimated candidate + PG volume mount check.
         act_raw = rp.run_psql(
             cmd,
             "SELECT COALESCE(pg_total_relation_size(to_regclass('corpus_chunks')), 0) + "
-            "COALESCE(sum(pg_total_relation_size(i.inhrelid)), 0) "
-            "FROM pg_inherits i WHERE i.inhparent = to_regclass('corpus_chunks_v2');\n",
+            "COALESCE((SELECT sum(pg_total_relation_size(i.inhrelid)) FROM pg_inherits i WHERE i.inhparent = to_regclass('corpus_chunks_v2')), 0);\n",
         ).strip()
-        active_pg = int(act_raw) if act_raw.isdigit() else 0
-        active_bytes = active_pg + sq_bytes
+        if not act_raw.isdigit():
+            rp.refuse('disk_unverified', f'unexpected active PG size output: {act_raw!r}')
+        active_bytes = int(act_raw) + sq_bytes
         cand_est_bytes = int(manifest['counts']['chunks']) * (DISTANCE_SPEC['dim'] * 2 + 512) * 3 + sq_bytes
-        mounts = [rel_dir.parent]
+        check_disk_preflight(rp, [rel_dir.parent], active_bytes, cand_est_bytes, scratch_bytes=sq_bytes)
         data_dir = rp.run_psql(cmd, "SHOW data_directory;\n").strip()
-        if data_dir and Path(data_dir).is_dir():
-            mounts.append(Path(data_dir))
-        check_disk_preflight(rp, mounts, active_bytes, cand_est_bytes, scratch_bytes=sq_bytes)
+        if not data_dir:
+            rp.refuse('disk_unverified', 'PG SHOW data_directory returned empty')
+        required = 3 * max(active_bytes, cand_est_bytes) + 512 * 1024 * 1024 + 350 * 1024 * 1024 + sq_bytes
+        if getattr(args, 'container', None):
+            free_pg, _ = _container_disk_usage(rp, args.container, data_dir)
+            if free_pg < required:
+                rp.refuse('insufficient_disk', f'pg_mount={data_dir} free={free_pg} required={required}')
+        elif Path(data_dir).is_dir():
+            check_disk_preflight(rp, [Path(data_dir)], active_bytes, cand_est_bytes, scratch_bytes=sq_bytes)
+        else:
+            rp.refuse('disk_unverified', f'PG data_directory {data_dir!r} unreachable on host without --container')
     rp.run_psql(cmd, lambda fh: write_import_v2_sql(rp, fh, manifest, index_path, corpus_root=args.corpus_root))
     meta_path = rel_dir / 'v2_meta.json'
     if not meta_path.exists():
@@ -372,12 +396,12 @@ def cmd_reconcile_v2(rp, args, manifest, index_path, cmd, rid, probe):
     exp_out = rp.run_psql(cmd, f"EXPLAIN (FORMAT JSON) SELECT chunk_id FROM corpus_chunks_v2 WHERE release_id = {rid_sql} ORDER BY embedding {op} {probe_vec} LIMIT 5;\n")
     pruned_ok = part in exp_out
 
-    # M4: Verify verbatim chunk_sha256 populated & matches body_verbatim digest on sample.
+    # M4: Verify verbatim chunk_sha256 populated across ENTIRE partition & byte-matches on deterministic sample.
     csha_rows = rp.parse_rows(rp.run_psql(
         cmd,
-        f"SELECT count(*) FILTER (WHERE length(chunk_sha256) <> 64), "
-        f"count(*) FILTER (WHERE length(chunk_sha256) = 64 AND encode(sha256(convert_to(body_verbatim, 'UTF8')), 'hex') <> chunk_sha256) "
-        f"FROM (SELECT chunk_sha256, body_verbatim FROM corpus_chunks_v2 WHERE release_id = {rid_sql} LIMIT 200) s;\n",
+        f"SELECT (SELECT count(*) FROM corpus_chunks_v2 WHERE release_id = {rid_sql} AND length(chunk_sha256) <> 64), "
+        f"(SELECT count(*) FROM (SELECT chunk_sha256, body_verbatim FROM corpus_chunks_v2 WHERE release_id = {rid_sql} ORDER BY chunk_id LIMIT 200) s "
+        f"WHERE length(chunk_sha256) = 64 AND encode(sha256(convert_to(body_verbatim, 'UTF8')), 'hex') <> chunk_sha256);\n",
     ))
     missing_csha = int(csha_rows[0][0]) if csha_rows else -1
     bad_csha = int(csha_rows[0][1]) if csha_rows else -1
@@ -531,6 +555,10 @@ def cmd_recover(rp, args):
             rp.run_psql(cmd, f"UPDATE corpus_transitions SET phase = 'aborted', updated_at = now() WHERE transition_id = {rp.sql_str(tid)};\n")
             print(json.dumps({'ok': True, 'recovered': True, 'action': 'aborted_prepared', 'transition_id': tid}))
             return 0
+
+        # MF-A: Require --releases-dir BEFORE abort OR roll-forward when pointer_required=true!
+        if ptr_req and releases_dir is None:
+            rp.refuse('releases_dir_required', 'transition requires --releases-dir to synchronize or verify local current.json')
 
         if args.abort_inflight:
             if from_rid is None:

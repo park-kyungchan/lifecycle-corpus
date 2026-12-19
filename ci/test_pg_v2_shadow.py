@@ -297,6 +297,10 @@ class PgV2ShadowLiveTest(unittest.TestCase):
                 rc_drift = rel_pg.main(["--container", container, "--db", db_name, "recover", "--releases-dir", str(rel_out)])
                 self.assertEqual(rc_drift, 2)
 
+                # 13b-pre. MF-A: --abort-inflight WITHOUT --releases-dir must refuse when pointer_required=true!
+                rc_abort_nodir = rel_pg.main(["--container", container, "--db", db_name, "recover", "--abort-inflight"])
+                self.assertEqual(rc_abort_nodir, 2)
+
                 # 13b. M1: --abort-inflight cleanly restores (from_rid, from_prev, from_sv, from_prev_sv) without TypeError!
                 rc_abort = rel_pg.main(["--container", container, "--db", db_name, "recover", "--releases-dir", str(rel_out), "--abort-inflight"])
                 self.assertEqual(rc_abort, 0)
