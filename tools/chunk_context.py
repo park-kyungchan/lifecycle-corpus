@@ -377,6 +377,37 @@ def prompt(c, wc):
     ))
 
 
+def context_cache_key(c, wc, model="gemini-3-flash-preview", prompt_version=PROMPT_VERSION):
+    """Collision-free SHA-256 cache key covering full doc hash, metadata, and exact normalized prompt (MF-06).
+
+    Ensures identical chunk text at different line ranges never collides and any edit anywhere in the
+    parent document invalidates the derived context cache entry immediately.
+    """
+    fmeta = wc.file(c["path"])
+    full_doc_sha = fmeta.get("sha256") or c.get("sha256") or ""
+    if not full_doc_sha:
+        doc_path = getattr(wc, "root", None)
+        if doc_path is not None and (pathlib.Path(doc_path) / c["path"]).is_file():
+            full_doc_sha = hashlib.sha256((pathlib.Path(doc_path) / c["path"]).read_bytes()).hexdigest()
+    if not full_doc_sha:
+        raise ValueError(f"context_cache_key requires full_doc_sha256 for {c['path']}")
+    payload = {
+        "full_doc_sha256": full_doc_sha,
+        "path": c["path"],
+        "start_line": int(c["start_line"]),
+        "end_line": int(c["end_line"]),
+        "title": fmeta.get("title") or "",
+        "heading": c.get("heading") or "",
+        "source_class": c.get("source_class") or "",
+        "published_at": c.get("doc_date") or "",
+        "prompt_text": prompt(c, wc),
+        "context_model": model,
+        "prompt_version": prompt_version,
+    }
+    canon = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canon).hexdigest()
+
+
 def request_line(c, wc, max_output_tokens=MAX_OUTPUT_TOKENS):
     generation = dict(GENERATION, maxOutputTokens=max_output_tokens)
     body = {"request": {"contents": [{"role": "user", "parts": [{"text": prompt(c, wc)}]}],

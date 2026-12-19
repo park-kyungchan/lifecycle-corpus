@@ -43,6 +43,7 @@ library only; opens no socket and starts no process; never writes in a directory
 manifest.json or DEFAULT_DB.
 """
 import datetime
+import hashlib
 import importlib.util
 import json
 import math
@@ -234,6 +235,25 @@ def embed_text(c, wc, ctx_row):
         if questions:
             return f"{prefix}\n{questions}\n\n{chunk_body}"
     return f"{prefix}\n{chunk_body}"
+
+
+def embed_cache_key(c, wc, ctx_row, embed_model="gemini-embedding-001", dim=768,
+                    norm_recipe="l2_f16", context_model="gemini-3-flash-preview",
+                    prompt_version=None):
+    """Full-input embedding cache key incorporating context_cache_key and generated questions (MF-06)."""
+    cc = context_tool()
+    pv = prompt_version or cc.PROMPT_VERSION
+    ctx_key = cc.context_cache_key(c, wc, model=context_model, prompt_version=pv)
+    full_input = embed_text(c, wc, ctx_row)
+    payload = {
+        "context_cache_key": ctx_key,
+        "full_embedding_input": full_input,
+        "embed_model": embed_model,
+        "embed_dim": int(dim),
+        "norm_recipe": norm_recipe,
+    }
+    canon = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canon).hexdigest()
 
 
 def request_line(c, wc, ctx_row, dim):
