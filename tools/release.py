@@ -308,30 +308,34 @@ def pointer(out):
     except FileNotFoundError:
         return None
 
+def _write_pointer_unlocked(out, ident, expiry, force=False):
+    """Write the exact 4-field current.json while the caller already holds POINTER_LOCK."""
+    for p in out.glob('.current-*'):
+        if p.is_symlink() or p.is_file():
+            p.unlink()
+    old = pointer(out)
+    if not force and old and old['release_id'] == ident and old['not_after'] == expiry:
+        return
+    previous = old['previous'] if old and old['release_id'] == ident else old['release_id'] if old else None
+    data = {'release_id': ident, 'previous': previous, 'switched_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'not_after': expiry}
+    fd, name = tempfile.mkstemp(prefix='.current-', dir=out)
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            f.write(encoded(data))
+            f.flush()
+            os.fchmod(f.fileno(), 0o644)
+            os.fsync(f.fileno())
+        os.replace(name, out / 'current.json')
+        sync(out)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
 def write_pointer(out, ident, expiry):
     # Every pointer writer holds the pointer lock while its temporary file exists,
     # so a .current-* seen under the lock is left by a killed writer.
     with locked(out, POINTER_LOCK):
-        for p in out.glob('.current-*'):
-            if p.is_symlink() or p.is_file():
-                p.unlink()
-        old = pointer(out)
-        if old and old['release_id'] == ident and old['not_after'] == expiry:
-            return
-        previous = old['previous'] if old and old['release_id'] == ident else old['release_id'] if old else None
-        data = {'release_id': ident, 'previous': previous, 'switched_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'not_after': expiry}
-        fd, name = tempfile.mkstemp(prefix='.current-', dir=out)
-        try:
-            with os.fdopen(fd, 'wb') as f:
-                f.write(encoded(data))
-                f.flush()
-                os.fchmod(f.fileno(), 0o644)
-                os.fsync(f.fileno())
-            os.replace(name, out / 'current.json')
-            sync(out)
-        finally:
-            if os.path.exists(name):
-                os.unlink(name)
+        _write_pointer_unlocked(out, ident, expiry)
 
 def switch(out, ident, root, expiry):
     if not HEX.fullmatch(ident):

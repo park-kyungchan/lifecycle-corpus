@@ -125,6 +125,12 @@ if "to_regclass('corpus_current')" in sql:
     sys.stdout.write(('1' if state['releases'] or state['current'] is not None else '') + '\n')
     sys.exit(0)
 
+# 2b. Check optional v2 schema column (legacy v1 fake DB has none)
+if "information_schema.columns" in sql and "active_schema_version" in sql:
+    save()
+    sys.stdout.write("0\n")
+    sys.exit(0)
+
 # 3. Read corpus_current
 if "FROM corpus_current;" in sql and "DELETE FROM corpus_current" not in sql:
     save()
