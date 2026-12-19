@@ -177,7 +177,8 @@ YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
          " [--root palantir|anthropic|docs|youtube|all] [--scan] [--hybrid]"
          " [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME]"
-         " [--pg-db NAME] [--project ID] [--releases DIR] [--expired-ok] [--no-cache]\n")
+         " [--pg-db NAME] [--pg-schema auto|1|2] [--release-id ID]"
+         " [--project ID] [--releases DIR] [--expired-ok] [--no-cache]\n")
 
 
 def use(name):
@@ -205,6 +206,7 @@ def parse(argv):
     releases, expired_ok, explicit_db, scan = None, False, False, False
     vector_backend, pg_container, pg_db = DEFAULT_VECTOR_BACKEND, DEFAULT_PG_CONTAINER, DEFAULT_PG_DB
     no_cache = False
+    pg_schema, release_id_opt = "auto", None
     args = list(argv)
     while args:
         a = args.pop(0)
@@ -251,6 +253,16 @@ def parse(argv):
             if not v:
                 raise UsageError("--pg-db requires a database name")
             pg_db = v
+        elif a == "--pg-schema" or a.startswith("--pg-schema="):
+            v = a[12:] if a.startswith("--pg-schema=") else (args.pop(0) if args else "")
+            if v not in ("auto", "1", "2"):
+                raise UsageError(f"--pg-schema wants auto, 1 or 2, not {v!r}")
+            pg_schema = v
+        elif a == "--release-id" or a.startswith("--release-id="):
+            v = a[13:] if a.startswith("--release-id=") else (args.pop(0) if args else "")
+            if not v:
+                raise UsageError("--release-id requires a release id")
+            release_id_opt = v
         elif a == "--project" or a.startswith("--project="):
             v = a[10:] if a.startswith("--project=") else (args.pop(0) if args else "")
             if not v:
@@ -276,7 +288,7 @@ def parse(argv):
     if root not in HYBRID_ROOT_CHOICES:
         raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")
     return (terms, cap, root, hybrid, vector_db, project, releases, expired_ok, explicit_db, scan,
-            vector_backend, pg_container, pg_db, no_cache)
+            vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt)
 
 
 def shown(terms):
@@ -1339,17 +1351,112 @@ def _pg_sql_str(value):
 
 
 class PgVectorBackend(VectorBackend):
-    """Stage 3 PostgreSQL + pgvector HNSW backend querying corpus_chunks under corpus_reader RLS."""
+    """Stage 3 PostgreSQL + pgvector HNSW backend querying v1 corpus_chunks or v2 corpus_search_hybrid_v2."""
 
     name = "pg"
 
     def __init__(self, pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB,
-                 release_id=None, ef_search=DEFAULT_PG_EF_SEARCH, vector_db=None):
+                 release_id=None, ef_search=DEFAULT_PG_EF_SEARCH, vector_db=None,
+                 pg_schema="auto", no_cache=False):
         self.pg_container = pg_container or DEFAULT_PG_CONTAINER
         self.pg_db = pg_db or DEFAULT_PG_DB
         self.release_id = release_id
         self.ef_search = ef_search
+        self.pg_schema = pg_schema or "auto"
+        self.no_cache = bool(no_cache)
         self.last_stats = None
+
+    def _run_psql(self, sql):
+        cmd = self._transport_cmd()
+        try:
+            proc = subprocess.run(cmd, input=sql, capture_output=True, text=True, encoding="utf-8")
+        except OSError as e:
+            raise RuntimeError(f"pg vector backend failed to start psql: {e}") from None
+        if proc.returncode != 0:
+            detail = " ".join(proc.stderr.strip().splitlines()) or f"exit status {proc.returncode}"
+            raise RuntimeError(f"pg vector backend psql failed: {detail}")
+        return proc.stdout
+
+    def lookup_query_cache(self, query_hash, model=DEFAULT_EMBED_MODEL, dim=DEFAULT_EMBED_DIM):
+        if self.no_cache:
+            return None
+        sql = (
+            "BEGIN READ ONLY;\n"
+            "SET LOCAL ROLE corpus_reader;\n"
+            f"SELECT embedding::text FROM corpus_query_embed_cache "
+            f"WHERE query_hash = {_pg_sql_str(query_hash)} AND model = {_pg_sql_str(model)} "
+            f"AND dim = {int(dim)} AND expires_at > now() LIMIT 1;\n"
+            "COMMIT;\n"
+        )
+        try:
+            out = self._run_psql(sql).strip()
+        except RuntimeError:
+            return None
+        if not out or not out.startswith("["):
+            return None
+        try:
+            return _l2_normalize([float(x) for x in out.strip("[]").split(",") if x.strip()])
+        except ValueError:
+            return None
+
+    def store_query_cache(self, query_hash, q_vec, model=DEFAULT_EMBED_MODEL, dim=DEFAULT_EMBED_DIM, ttl_sec=604800):
+        if self.no_cache or len(q_vec) != dim:
+            return
+        vec_lit = "[" + ",".join(repr(float(x)) for x in _l2_normalize(q_vec)) + "]"
+        sql = (
+            "BEGIN;\n"
+            "SET LOCAL ROLE corpus_reader;\n"
+            f"SELECT corpus_put_query_embed_cache({_pg_sql_str(query_hash)}, {_pg_sql_str(model)}, "
+            f"{int(dim)}, {_pg_sql_str(vec_lit)}::halfvec({int(dim)}), {int(ttl_sec)});\n"
+            "COMMIT;\n"
+        )
+        try:
+            self._run_psql(sql)
+        except RuntimeError:
+            pass
+
+    def search_v2(self, q_vec, root_name, query_text="", top_k=20, per_doc_cap=PER_FILE, mode="hybrid"):
+        if mode == "hybrid":
+            q_arr = _l2_normalize(q_vec)
+            dim = len(q_arr)
+            if dim <= 0 or not all(math.isfinite(x) for x in q_arr):
+                raise ValueError("pg v2 backend requires a finite query vector")
+            vec_sql = f"{_pg_sql_str('[' + ','.join(repr(float(x)) for x in q_arr) + ']')}::halfvec({dim})"
+        else:
+            vec_sql = "NULL"
+        rid_expr = (_pg_sql_str(self.release_id) if self.release_id
+                    else "(SELECT release_id FROM corpus_current LIMIT 1)")
+        root_val = root_name or "all"
+        sql = (
+            "BEGIN READ ONLY;\n"
+            "SET LOCAL ROLE corpus_reader;\n"
+            f"SELECT path, root, start_line, end_line, sha256, chunk_sha256, source_class, "
+            f"authority_tier, heading, score, COALESCE(sem_score, 0), lex_tier, "
+            f"COALESCE(ruling_state, ''), COALESCE(canonical_path, '') "
+            f"FROM corpus_search_hybrid_v2({rid_expr}, {_pg_sql_str(root_val)}, {_pg_sql_str(mode)}, "
+            f"{vec_sql}, {_pg_sql_str(query_text or '')}, {int(top_k)}, {int(per_doc_cap)});\n"
+            "COMMIT;\n"
+        )
+        t0 = time.perf_counter()
+        raw = self._run_psql(sql)
+        out = []
+        for line in raw.splitlines():
+            if not line:
+                continue
+            cols = line.split("\t")
+            if len(cols) < 14:
+                raise RuntimeError(f"pg v2 backend returned malformed row: {line!r}")
+            (path, hroot, sl, el, sha, csha, scls, atier, heading, sc, ssc, ltier, rstate, cpath) = cols[:14]
+            out.append((float(ssc), {
+                "id": None, "path": path, "root": hroot, "start_line": int(sl), "end_line": int(el),
+                "heading": heading, "source_class": scls, "authority_tier": int(atier),
+                "doc_date": "", "preview": "", "sha256": sha, "chunk_sha256": csha,
+                "hybrid_score": float(sc), "lex_tier": ltier,
+                "ruling_state": rstate or None, "canonical_path": cpath or None,
+            }))
+        ms = (time.perf_counter() - t0) * 1000.0
+        self.last_stats = {"backend": "pg-v2", "chunks": len(out), "scan_ms": round(ms, 3), "release_id": self.release_id}
+        return out
 
     def _transport_cmd(self):
         psql = os.environ.get("CORPUS_PSQL", "").strip()
@@ -1913,7 +2020,8 @@ def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
 
 def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECTOR_DB,
                 project=DEFAULT_PROJECT, embed_fn=None, backend=DEFAULT_VECTOR_BACKEND, state=None,
-                pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB, fts_db=None, no_cache=False):
+                pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB, fts_db=None, no_cache=False,
+                pg_schema="auto", release_id=None):
     """Hybrid lexical + Contextual semantic search fused via RRF(k=60).
 
     Uses chunk_fts via fts_search when fts_db names an index holding chunk_fts (R45),
@@ -1954,7 +2062,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     lex_hits = lex_hits[:top_k]
     plain_regs = [pattern([t]) for t in word_terms]
     query_text = " ".join(" ".join(t) for t in terms)
-    q_vec = embed_fn(query_text) if embed_fn is not None else embed_query(query_text, project=project)
+    use_v2 = (backend == "pg" and pg_schema == "2") or (isinstance(backend, PgVectorBackend) and backend.pg_schema == "2")
     if isinstance(backend, VectorBackend):
         vec_backend = backend
     elif backend == "pg":
@@ -1962,11 +2070,24 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
             backend=backend,
             pg_container=pg_container,
             pg_db=pg_db,
-            release_id=(state.get("release_id") or state.get("id")),
+            release_id=(release_id or state.get("release_id") or state.get("id")),
+            pg_schema=pg_schema,
+            no_cache=no_cache,
         )
     else:
         vec_backend = get_vector_backend(backend=backend, vector_db=vector_db)
-    sem_rows = vec_backend.search(q_vec, root_name, top_k=top_k)
+    q_hash = hashlib.sha256(f"{query_text.strip().lower()}:{DEFAULT_EMBED_MODEL}:{DEFAULT_EMBED_DIM}".encode("utf-8")).hexdigest()
+    q_vec = None
+    if use_v2 and embed_fn is None and not no_cache and isinstance(vec_backend, PgVectorBackend):
+        q_vec = vec_backend.lookup_query_cache(q_hash)
+    if q_vec is None:
+        q_vec = embed_fn(query_text) if embed_fn is not None else embed_query(query_text, project=project)
+        if use_v2 and embed_fn is None and not no_cache and isinstance(vec_backend, PgVectorBackend):
+            vec_backend.store_query_cache(q_hash, q_vec)
+    if use_v2 and isinstance(vec_backend, PgVectorBackend):
+        sem_rows = vec_backend.search_v2(q_vec, root_name, query_text=query_text, top_k=top_k, per_doc_cap=PER_FILE)
+    else:
+        sem_rows = vec_backend.search(q_vec, root_name, top_k=top_k)
 
     # Reciprocal Rank Fusion (k = 60)
     fused = []
@@ -2750,7 +2871,7 @@ def release_line(state):
 def main(argv, root=ROOT, embed_fn=None, releases=None):
     try:
         (terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db, scan,
-         vector_backend, pg_container, pg_db, no_cache) = parse(argv)
+         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse(argv)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
@@ -2781,7 +2902,7 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
                                      project=project, embed_fn=embed_fn, state=state,
                                      backend=chosen_backend,
                                      pg_container=pg_container, pg_db=pg_db, fts_db=fts_db,
-                                     no_cache=no_cache)
+                                     no_cache=no_cache, pg_schema=pg_schema, release_id=release_id_opt)
         except (FileNotFoundError, RuntimeError, ValueError, sqlite3.Error, OSError) as e:
             LIMIT = original_limit
             sys.stderr.write(f"find: {e}\n")
