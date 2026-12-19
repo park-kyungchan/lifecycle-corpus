@@ -210,6 +210,7 @@ def write_import_v2_sql(rp, out, manifest, index_path, corpus_root=None, enforce
             + " ON CONFLICT DO NOTHING;\n"
         )
     out.write(
+        "SET LOCAL max_parallel_maintenance_workers = 0;\n"
         f"CREATE INDEX {part}_hnsw_idx ON {part} USING hnsw (embedding {DISTANCE_SPEC['opclass']}) WITH (m = 16, ef_construction = 128);\n"
         f"CREATE INDEX {part}_tsv_gin_idx ON {part} USING gin (tsv);\n"
         f"CREATE INDEX {part}_root_idx ON {part} (root, path);\n"
