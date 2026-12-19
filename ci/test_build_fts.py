@@ -244,6 +244,35 @@ class BuildFts(unittest.TestCase):
         self.assertTrue(names <= set(sys.stdlib_module_names), names)
         self.assertFalse(names & {"socket", "subprocess", "urllib", "http"})
 
+    def test_build_fts_model_priority_list(self):
+        self.add_context("docs/alpha.md", "Primary alpha.", ["q1"], model="new-m")
+        self.add_context("docs/alpha.md", "Fallback alpha.", ["q2"], model="old-m")
+        self.add_context("docs/beta.md", "Fallback beta.", ["q3"], model="old-m")
+        self.add_context("docs/gamma.md", "Unlisted gamma.", ["q4"], model="other-m")
+        out, err = io.StringIO(), io.StringIO()
+        code = self.fts.main(
+            ["--index", str(self.index), "--model", "new-m,old-m", "--corpus-root", str(self.corpus)],
+            out, err,
+        )
+        self.assertEqual(code, 0, err.getvalue())
+        self.assertEqual(out.getvalue(), "fts: 5 rows, 2 with context, 0 stale chunks skipped\n")
+        rows, meta = self.fts_rows()
+        by_path = {r[0]: r for r in rows}
+        self.assertEqual(by_path["docs/alpha.md"][8:], ("Primary alpha.", "q1"))
+        self.assertEqual(by_path["docs/beta.md"][8:], ("Fallback beta.", "q3"))
+        self.assertEqual(by_path["docs/gamma.md"][8:], ("", ""))
+        self.assertEqual(meta["fts_model"], "new-m,old-m")
+        for bad in ("new-m,,old-m", ",old-m", "new-m, ", ""):
+            out2, err2 = io.StringIO(), io.StringIO()
+            self.assertEqual(
+                self.fts.main(
+                    ["--index", str(self.index), "--model", bad, "--corpus-root", str(self.corpus)],
+                    out2, err2,
+                ),
+                2,
+            )
+            self.assertIn("build_fts: usage:", err2.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
