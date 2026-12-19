@@ -68,26 +68,35 @@ def parse(argv):
     for name, required in OPTIONS.items():
         if required and name not in opts:
             raise Refusal("usage", f"build_fts needs {name}")
-    if not opts["--model"]:
+    if not opts["--model"] or any(not m.strip() for m in opts["--model"].split(",")):
         raise Refusal("usage", "--model is not empty")
     return opts
 
 
 def contexts(conn, names, model, version):
-    """{(path, start_line, end_line, sha256): (context, questions joined by newlines)}."""
+    """{(path, start_line, end_line, sha256): (context, questions joined by newlines)}.
+
+    Accepts a single model name or a priority-ordered comma-separated list (e.g.
+    'gemini-helium,gemini-3-flash-preview'); the first listed model wins per chunk.
+    """
     if "chunk_context" not in names:
         return {}
+    models = [m.strip() for m in model.split(",") if m.strip()]
     out = {}
-    for path, a, b, sha, ctx, qs in conn.execute(
-            "SELECT path, start_line, end_line, sha256, context, questions FROM chunk_context"
-            " WHERE model=? AND prompt_version=?", (model, version)):
-        try:
-            questions = json.loads(qs)
-        except (TypeError, ValueError):
-            questions = []
-        if not isinstance(questions, list):
-            questions = []
-        out[(path, a, b, sha)] = (ctx or "", "\n".join(q for q in questions if isinstance(q, str)))
+    for m in models:
+        for path, a, b, sha, ctx, qs in conn.execute(
+                "SELECT path, start_line, end_line, sha256, context, questions FROM chunk_context"
+                " WHERE model=? AND prompt_version=?", (m, version)):
+            key = (path, a, b, sha)
+            if key in out:
+                continue
+            try:
+                questions = json.loads(qs)
+            except (TypeError, ValueError):
+                questions = []
+            if not isinstance(questions, list):
+                questions = []
+            out[key] = (ctx or "", "\n".join(q for q in questions if isinstance(q, str)))
     return out
 
 
