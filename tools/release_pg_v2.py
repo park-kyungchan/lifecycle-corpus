@@ -227,6 +227,7 @@ def write_import_v2_sql(rp, out, manifest, index_path, corpus_root=None, enforce
 
 def cmd_migrate_v2(rp, args):
     cmd = rp.transport_cmd(args)
+    rp.run_psql(cmd, "CREATE EXTENSION IF NOT EXISTS vector;\n")
     caps = pg_check_capabilities(rp, cmd)
     rp.run_psql(cmd, SCHEMA_V2_SQL.read_text(encoding='utf-8'))
     print(json.dumps({'ok': True, 'capabilities': caps, 'schema_sql': SCHEMA_V2_SQL.name}, sort_keys=True))
