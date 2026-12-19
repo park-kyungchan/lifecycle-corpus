@@ -225,8 +225,7 @@ def build_sync_rulings_sql(rulings, allow_empty=False):
             vals.append(f"({_sql_str(r['path'])}, {_sql_str(r['ruling_state'])}, {canon}, now(), {_sql_str(SYNC_SOURCE)})")
         lines.append(
             'INSERT INTO public.corpus_live_rulings (path, ruling_state, canonical_path, effective_at, source) VALUES '
-            + ', '.join(vals) + ' ON CONFLICT (path) DO UPDATE SET '
-            'ruling_state = EXCLUDED.ruling_state, canonical_path = EXCLUDED.canonical_path, source = EXCLUDED.source;'
+            + ', '.join(vals) + ' ON CONFLICT (path) DO NOTHING;'
         )
     lines.append('COMMIT;')
     return '\n'.join(lines) + '\n'
@@ -337,7 +336,7 @@ def main(argv=None):
             ok, rep = verify_snapshot(args.path, expired_ok=args.expired_ok)
             print(json.dumps(rep, sort_keys=True))
             return 0 if ok else 2
-    except (RuntimeError, ValueError, OSError, KeyError, AttributeError, json.JSONDecodeError) as exc:
+    except (RuntimeError, ValueError, TypeError, OSError, KeyError, AttributeError, json.JSONDecodeError) as exc:
         sys.stderr.write(f'ontology_sync: {exc}\n')
         return 2
     return 2

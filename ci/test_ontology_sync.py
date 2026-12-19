@@ -149,7 +149,8 @@ class OntologySyncLiveTest(unittest.TestCase):
                 "INSERT INTO corpus.object_publication_ruling VALUES "
                 "('r1','{\"native_key\":\"k1\"}'::jsonb,'test_withdraw','open');\n"
                 "INSERT INTO public.corpus_live_rulings (path, ruling_state, canonical_path, source) VALUES "
-                "('palantir/docs/old.md', 'superseded', 'palantir/docs/canon.md', 'manual_ruling');\n",
+                "('palantir/docs/old.md', 'superseded', 'palantir/docs/canon.md', 'manual_ruling'),"
+                "('palantir/docs/dup.md', 'withdrawn', NULL, 'manual_ruling');\n",
                 target=db_name,
             )
             rulings = osync.fetch_live_rulings(cmd)
@@ -157,12 +158,13 @@ class OntologySyncLiveTest(unittest.TestCase):
             dup_r = next(r for r in rulings if r["path"] == "palantir/docs/dup.md")
             self.assertEqual(dup_r["canonical_path"], "palantir/docs/canon.md")
             osync._run_psql(cmd, osync.build_sync_rulings_sql(rulings))
-            synced = admin("SELECT path, ruling_state, COALESCE(canonical_path,'') FROM public.corpus_live_rulings ORDER BY path;\n", target=db_name).splitlines()
+            # Manual ruling on overlapping dup.md MUST keep source='manual_ruling' and state='withdrawn' (not overwritten!)
+            synced = admin("SELECT path, ruling_state, COALESCE(canonical_path,''), source FROM public.corpus_live_rulings ORDER BY path;\n", target=db_name).splitlines()
             self.assertEqual(synced, [
-                "palantir/docs/dup.md|same_as_redirect|palantir/docs/canon.md",
-                "palantir/docs/old.md|superseded|palantir/docs/canon.md",
-                "palantir/docs/rem.md|removed|",
-                "palantir/docs/w.md|withdrawn|",
+                "palantir/docs/dup.md|withdrawn||manual_ruling",
+                "palantir/docs/old.md|superseded|palantir/docs/canon.md|manual_ruling",
+                "palantir/docs/rem.md|removed||ontology_sync",
+                "palantir/docs/w.md|withdrawn||ontology_sync",
             ])
         finally:
             admin(f'DROP DATABASE IF EXISTS "{db_name}";\n')
