@@ -83,6 +83,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 212 › Identify missing indexes · 227 › Identify unused indexes · 239 › Index-only scans (covering index)
 - palantir/docs/foundry/slate/references-writeback.md · Documentation | Read and write data > Write back data to Phonograph · copied 2026-12-05 · 520 lines
   - 22 Add the source dataset · 42 Query examples · 53 › Select rows · 104 › q\_getRows example · 168 › Edit data · 226 › Set the query to run manually · 264 › Add a new row · 272 › Delete a row · 288 › Search for rows · 403 Write back to Foundry · 413 Advanced · 415 › Bulk endpoint · 450 › Manage latency · 460 › Aggregations
+- palantir/docs/foundry/slate/slate-alternatives.md · Documentation | Slate [Legacy] > Slate alternatives · copied 2026-12-19 · 36 lines
+  - 15 Alternatives by use case · 27 Alternatives by data source
 - palantir/docs/foundry/slate/style-overview.md · Documentation | Styles > Overview · copied 2026-12-05 · 17 lines
 - palantir/docs/foundry/slate/styles-global-stylesheet.md · Documentation | Styles > Global stylesheets · copied 2026-12-05 · 29 lines
 - palantir/docs/foundry/slate/widgets-advanced.md · Documentation | Widgets > Advanced · copied 2026-12-05 · 536 lines

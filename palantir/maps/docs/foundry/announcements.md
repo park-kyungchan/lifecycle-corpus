@@ -8,4 +8,4 @@ Over 40960 bytes, so in 3 parts, in order:
 
 - palantir/maps/docs/foundry/announcements-01.md: 2022-08 to 2024-12
 - palantir/maps/docs/foundry/announcements-02.md: 2025-01 to 2026-02
-- palantir/maps/docs/foundry/announcements-03.md: 2026-03 to release-notes
+- palantir/maps/docs/foundry/announcements-03.md: 2026-03 to 2026-12

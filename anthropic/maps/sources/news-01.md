@@ -6,6 +6,11 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sources/news-02.md.
 
+- 2026-12-18 · Expanding our safeguards on AI research · anthropic/writing/news/expanding-safeguards-ai-research.md · https://www.anthropic.com/news/expanding-safeguards-ai-research
+- 2026-12-16 · Advancing the Model Hardware Standard with Arm · anthropic/writing/news/model-hardware-standard-arm.md · https://www.anthropic.com/news/model-hardware-standard-arm
+- 2026-12-15 · Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine · anthropic/writing/news/disrupting-deceptive-recruitment-russia.md · https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+- 2026-12-15 · Policy principles for embedding independent evaluators in frontier AI companies · anthropic/writing/news/policy-principles-embedded-evaluators.md · https://www.anthropic.com/news/policy-principles-embedded-evaluators
+- 2026-12-10 · Updating the alignment and AI R&D risk assessments from our August Risk Report · anthropic/writing/news/risk-report-updates.md · https://www.anthropic.com/news/risk-report-updates
 - 2026-12-05 · Joint statement from Anthropic and OpenAI on recent advances in cryptography · anthropic/writing/news/joint-statement-cryptography.md · https://www.anthropic.com/news/joint-statement-cryptography
 - 2026-12-02 · Joint statement on transition to post-quantum cryptography · anthropic/writing/news/joint-statement-post-quantum-cryptography.md · https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
 - 2026-11-20 · Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement  · anthropic/writing/news/ipo-close.md · https://www.anthropic.com/news/ipo-close
@@ -195,7 +200,3 @@ Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sourc
 - 2025-07-15 · Investing in energy to secure America's AI future  · anthropic/writing/news/investing-in-energy-to-secure-america-s-ai-future.md · https://www.anthropic.com/news/investing-in-energy-to-secure-america-s-ai-future
 - 2025-07-15 · Paul Smith to join Anthropic as Chief Commercial Officer · anthropic/writing/news/paul-smith-to-join-anthropic.md · https://www.anthropic.com/news/paul-smith-to-join-anthropic
 - 2025-07-14 · Anthropic and the Department of Defense to advance responsible AI in defense operations · anthropic/writing/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations.md · https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations
-- 2025-07-09 · Advancing Claude for Education · anthropic/writing/news/advancing-claude-for-education.md · https://www.anthropic.com/news/advancing-claude-for-education
-- 2025-07-09 · Lawrence Livermore National Laboratory expands Claude for Enterprise use to empower scientists and researchers · anthropic/writing/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and.md · https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and
-- 2025-07-07 · The need for transparency in Frontier AI · anthropic/writing/news/the-need-for-transparency-in-frontier-ai.md · https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai
-- 2025-06-27 · Introducing the Anthropic Economic Futures Program · anthropic/writing/news/introducing-the-anthropic-economic-futures-program.md · https://www.anthropic.com/news/introducing-the-anthropic-economic-futures-program

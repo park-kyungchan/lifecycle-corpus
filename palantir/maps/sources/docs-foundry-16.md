@@ -1,283 +1,298 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
 
-# Documentation pages: foundry (part 16 of 17)
+# Documentation pages: foundry (part 16 of 18)
 
 By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
 
-Part 16 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-15.md; next palantir/maps/sources/docs-foundry-17.md.
+Part 16 of 18, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-15.md; next palantir/maps/sources/docs-foundry-17.md.
 
-## foundry/superrepo (9/9 copied)
+## foundry/quiver (289/289 copied) (continued)
+- Filter · palantir/docs/foundry/quiver/cards-transform-table-index-filter.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-filter/
+- Functions · palantir/docs/foundry/quiver/cards-transform-table-index-functions.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-functions/
+- Group · palantir/docs/foundry/quiver/cards-transform-table-index-group.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-group/
+- Join · palantir/docs/foundry/quiver/cards-transform-table-index-join.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-join/
+- Null/error handling · palantir/docs/foundry/quiver/cards-transform-table-index-null-error-handling.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-null-error-handling/
+- Number comparisons · palantir/docs/foundry/quiver/cards-transform-table-index-number-comparisons.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-comparisons/
+- Number operations · palantir/docs/foundry/quiver/cards-transform-table-index-number-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-number-operations/
+- Range operations · palantir/docs/foundry/quiver/cards-transform-table-index-range-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-range-operations/
+- String comparisons · palantir/docs/foundry/quiver/cards-transform-table-index-string-comparisons.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-comparisons/
+- String operations · palantir/docs/foundry/quiver/cards-transform-table-index-string-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-string-operations/
+- Time comparisons · palantir/docs/foundry/quiver/cards-transform-table-index-time-comparisons.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-comparisons/
+- Time operations · palantir/docs/foundry/quiver/cards-transform-table-index-time-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-time-operations/
+- Time series operations · palantir/docs/foundry/quiver/cards-transform-table-index-timeseries-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-timeseries-operations/
+- User information · palantir/docs/foundry/quiver/cards-transform-table-index-user-info.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-user-info/
+- Index of transform table transformations · palantir/docs/foundry/quiver/cards-transform-table-index.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index/
+- Transform tables · palantir/docs/foundry/quiver/cards-transform-table.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table/
+- Vega plots · palantir/docs/foundry/quiver/cards-vega-plot.md · https://www.palantir.com/docs/foundry/quiver/cards-vega-plot/
+- Core concepts · palantir/docs/foundry/quiver/core-concepts.md · https://www.palantir.com/docs/foundry/quiver/core-concepts/
+- Add to a Carbon workspace · palantir/docs/foundry/quiver/dashboards-carbon.md · https://www.palantir.com/docs/foundry/quiver/dashboards-carbon/
+- Create a dashboard · palantir/docs/foundry/quiver/dashboards-create.md · https://www.palantir.com/docs/foundry/quiver/dashboards-create/
+- Use a dashboard within an analysis · palantir/docs/foundry/quiver/dashboards-in-analysis.md · https://www.palantir.com/docs/foundry/quiver/dashboards-in-analysis/
+- Add Quiver dashboard to a Marketplace product · palantir/docs/foundry/quiver/dashboards-marketplace.md · https://www.palantir.com/docs/foundry/quiver/dashboards-marketplace/
+- Add to a Notepad document · palantir/docs/foundry/quiver/dashboards-notepad.md · https://www.palantir.com/docs/foundry/quiver/dashboards-notepad/
+- Embed in an Object View · palantir/docs/foundry/quiver/dashboards-object-view.md · https://www.palantir.com/docs/foundry/quiver/dashboards-object-view/
+- Overview · palantir/docs/foundry/quiver/dashboards-overview.md · https://www.palantir.com/docs/foundry/quiver/dashboards-overview/
+- Publish and share a dashboard · palantir/docs/foundry/quiver/dashboards-publish-share.md · https://www.palantir.com/docs/foundry/quiver/dashboards-publish-share/
+- Embed in a Workshop module · palantir/docs/foundry/quiver/dashboards-workshop.md · https://www.palantir.com/docs/foundry/quiver/dashboards-workshop/
+- Getting started · palantir/docs/foundry/quiver/getting-started.md · https://www.palantir.com/docs/foundry/quiver/getting-started/
+- Visualize objects with charts · palantir/docs/foundry/quiver/objects-chart-drilldown.md · https://www.palantir.com/docs/foundry/quiver/objects-chart-drilldown/
+- Filter object sets · palantir/docs/foundry/quiver/objects-filter.md · https://www.palantir.com/docs/foundry/quiver/objects-filter/
+- Export an object set · palantir/docs/foundry/quiver/objects-import-export.md · https://www.palantir.com/docs/foundry/quiver/objects-import-export/
+- Search around to linked objects · palantir/docs/foundry/quiver/objects-import-linked.md · https://www.palantir.com/docs/foundry/quiver/objects-import-linked/
+- Add objects · palantir/docs/foundry/quiver/objects-overview.md · https://www.palantir.com/docs/foundry/quiver/objects-overview/
+- Drill down to objects and properties · palantir/docs/foundry/quiver/objects-property-drilldown.md · https://www.palantir.com/docs/foundry/quiver/objects-property-drilldown/
+- Overview · palantir/docs/foundry/quiver/overview.md · https://www.palantir.com/docs/foundry/quiver/overview/
+- AIP features · palantir/docs/foundry/quiver/quiver-aip.md · https://www.palantir.com/docs/foundry/quiver/quiver-aip/
+- Best practices · palantir/docs/foundry/quiver/quiver-best-practices.md · https://www.palantir.com/docs/foundry/quiver/quiver-best-practices/
+- Convert a canvas template [Deprecated] to a dashboard · palantir/docs/foundry/quiver/templates-convert-to-dashboard.md · https://www.palantir.com/docs/foundry/quiver/templates-convert-to-dashboard/
+- Time series aggregations · palantir/docs/foundry/quiver/timeseries-aggregations.md · https://www.palantir.com/docs/foundry/quiver/timeseries-aggregations/
+- Analyze events data · palantir/docs/foundry/quiver/timeseries-analyze-events-data.md · https://www.palantir.com/docs/foundry/quiver/timeseries-analyze-events-data/
+- Batch analyze time series · palantir/docs/foundry/quiver/timeseries-batch-analyze.md · https://www.palantir.com/docs/foundry/quiver/timeseries-batch-analyze/
+- Time series metrics · palantir/docs/foundry/quiver/timeseries-metric-cards.md · https://www.palantir.com/docs/foundry/quiver/timeseries-metric-cards/
+- Add time series · palantir/docs/foundry/quiver/timeseries-overview.md · https://www.palantir.com/docs/foundry/quiver/timeseries-overview/
+- Parameterize and pivot time series · palantir/docs/foundry/quiver/timeseries-parameterize-pivot.md · https://www.palantir.com/docs/foundry/quiver/timeseries-parameterize-pivot/
+- Time and value ranges · palantir/docs/foundry/quiver/timeseries-ranges.md · https://www.palantir.com/docs/foundry/quiver/timeseries-ranges/
+- Reference profiles · palantir/docs/foundry/quiver/timeseries-reference-profiles.md · https://www.palantir.com/docs/foundry/quiver/timeseries-reference-profiles/
+- Compare series in relative time · palantir/docs/foundry/quiver/timeseries-relative-time.md · https://www.palantir.com/docs/foundry/quiver/timeseries-relative-time/
+- Search for anomalies · palantir/docs/foundry/quiver/timeseries-search-anomalies.md · https://www.palantir.com/docs/foundry/quiver/timeseries-search-anomalies/
+- Transform time series · palantir/docs/foundry/quiver/timeseries-transform.md · https://www.palantir.com/docs/foundry/quiver/timeseries-transform/
+- Visualize time series · palantir/docs/foundry/quiver/timeseries-visualize.md · https://www.palantir.com/docs/foundry/quiver/timeseries-visualize/
+- Transform table computation differences · palantir/docs/foundry/quiver/transform-table-computation-differences.md · https://www.palantir.com/docs/foundry/quiver/transform-table-computation-differences/
+- Create and use visual functions · palantir/docs/foundry/quiver/visual-functions-create.md · https://www.palantir.com/docs/foundry/quiver/visual-functions-create/
+- Overview · palantir/docs/foundry/quiver/visual-functions-overview.md · https://www.palantir.com/docs/foundry/quiver/visual-functions-overview/
+- Time series X/Y plots · palantir/docs/foundry/quiver/xy-plots.md · https://www.palantir.com/docs/foundry/quiver/xy-plots/
 
-- Advanced workflows · palantir/docs/foundry/superrepo/advanced-workflows.md · https://www.palantir.com/docs/foundry/superrepo/advanced-workflows/
-- Core concepts · palantir/docs/foundry/superrepo/core-concepts.md · https://www.palantir.com/docs/foundry/superrepo/core-concepts/
-- Create a SuperRepo · palantir/docs/foundry/superrepo/create-a-superrepo.md · https://www.palantir.com/docs/foundry/superrepo/create-a-superrepo/
-- FAQ · palantir/docs/foundry/superrepo/faq.md · https://www.palantir.com/docs/foundry/superrepo/faq/
-- Foundry CLI · palantir/docs/foundry/superrepo/foundry-cli.md · https://www.palantir.com/docs/foundry/superrepo/foundry-cli/
-- Coming in the future · palantir/docs/foundry/superrepo/in-development.md · https://www.palantir.com/docs/foundry/superrepo/in-development/
-- Overview · palantir/docs/foundry/superrepo/overview.md · https://www.palantir.com/docs/foundry/superrepo/overview/
-- Prepare for your first deployment · palantir/docs/foundry/superrepo/prepare-first-deploy.md · https://www.palantir.com/docs/foundry/superrepo/prepare-first-deploy/
-- Tutorial: Develop with a SuperRepo · palantir/docs/foundry/superrepo/tutorial-develop-with-a-superrepo.md · https://www.palantir.com/docs/foundry/superrepo/tutorial-develop-with-a-superrepo/
+## foundry/realtime-audio (2/2 copied)
 
-## foundry/threads (2/2 copied)
+- Build a voice-enabled OSDK application · palantir/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application.md · https://www.palantir.com/docs/foundry/realtime-audio/build-a-voice-enabled-osdk-application/
+- Overview · palantir/docs/foundry/realtime-audio/overview.md · https://www.palantir.com/docs/foundry/realtime-audio/overview/
 
-- Getting started · palantir/docs/foundry/threads/getting-started.md · https://www.palantir.com/docs/foundry/threads/getting-started/
-- Overview · palantir/docs/foundry/threads/overview.md · https://www.palantir.com/docs/foundry/threads/overview/
+## foundry/recipes (6/6 copied)
 
-## foundry/time-series (41/41 copied)
+- Configure notifications · palantir/docs/foundry/recipes/configure-notifications.md · https://www.palantir.com/docs/foundry/recipes/configure-notifications/
+- Core concepts · palantir/docs/foundry/recipes/core-concepts.md · https://www.palantir.com/docs/foundry/recipes/core-concepts/
+- Create a recipe · palantir/docs/foundry/recipes/create-a-recipe.md · https://www.palantir.com/docs/foundry/recipes/create-a-recipe/
+- Edit a recipe · palantir/docs/foundry/recipes/edit-a-recipe.md · https://www.palantir.com/docs/foundry/recipes/edit-a-recipe/
+- Overview · palantir/docs/foundry/recipes/overview.md · https://www.palantir.com/docs/foundry/recipes/overview/
+- View all recipes · palantir/docs/foundry/recipes/view-recipes.md · https://www.palantir.com/docs/foundry/recipes/view-recipes/
 
-- Advanced setup · palantir/docs/foundry/time-series/advanced-setup.md · https://www.palantir.com/docs/foundry/time-series/advanced-setup/
-- Additional configurations · palantir/docs/foundry/time-series/alerting-additional-configurations.md · https://www.palantir.com/docs/foundry/time-series/alerting-additional-configurations/
-- FAQ · palantir/docs/foundry/time-series/alerting-common-questions.md · https://www.palantir.com/docs/foundry/time-series/alerting-common-questions/
-- Overview · palantir/docs/foundry/time-series/alerting-overview.md · https://www.palantir.com/docs/foundry/time-series/alerting-overview/
-- Set up a time series alerting automation · palantir/docs/foundry/time-series/alerting-setup.md · https://www.palantir.com/docs/foundry/time-series/alerting-setup/
-- Compute usage · palantir/docs/foundry/time-series/compute-usage.md · https://www.palantir.com/docs/foundry/time-series/compute-usage/
-- Create or select a time series object type · palantir/docs/foundry/time-series/create-or-select-ts-ot.md · https://www.palantir.com/docs/foundry/time-series/create-or-select-ts-ot/
-- Sensor object type setup · palantir/docs/foundry/time-series/create-sensor-ot.md · https://www.palantir.com/docs/foundry/time-series/create-sensor-ot/
-- FAQ · palantir/docs/foundry/time-series/derived-series-common-questions.md · https://www.palantir.com/docs/foundry/time-series/derived-series-common-questions/
-- Create derived series · palantir/docs/foundry/time-series/derived-series-create.md · https://www.palantir.com/docs/foundry/time-series/derived-series-create/
-- Overview · palantir/docs/foundry/time-series/derived-series-overview.md · https://www.palantir.com/docs/foundry/time-series/derived-series-overview/
-- Derived series permissions · palantir/docs/foundry/time-series/derived-series-permissions.md · https://www.palantir.com/docs/foundry/time-series/derived-series-permissions/
-- Embed in a Workshop module · palantir/docs/foundry/time-series/derived-series-widget.md · https://www.palantir.com/docs/foundry/time-series/derived-series-widget/
-- FAQ · palantir/docs/foundry/time-series/faqs.md · https://www.palantir.com/docs/foundry/time-series/faqs/
-- Work with time series in FoundryTS · palantir/docs/foundry/time-series/foundryts.md · https://www.palantir.com/docs/foundry/time-series/foundryts/
-- Getting started · palantir/docs/foundry/time-series/function-backed-time-series-getting-started.md · https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-getting-started/
-- Overview · palantir/docs/foundry/time-series/function-backed-time-series-overview.md · https://www.palantir.com/docs/foundry/time-series/function-backed-time-series-overview/
-- Create geospatial time series objects with Ontology Manager · palantir/docs/foundry/time-series/geospatial-time-series-ontology.md · https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-ontology/
-- Create geospatial time series properties with Pipeline Builder · palantir/docs/foundry/time-series/geospatial-time-series-pipeline.md · https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-pipeline/
-- Visualize geospatial time series objects on a map · palantir/docs/foundry/time-series/geospatial-time-series-use-case-map.md · https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case-map/
-- Overview · palantir/docs/foundry/time-series/geospatial-time-series-use-case.md · https://www.palantir.com/docs/foundry/time-series/geospatial-time-series-use-case/
-- Time series interpolation · palantir/docs/foundry/time-series/interpolation-overview.md · https://www.palantir.com/docs/foundry/time-series/interpolation-overview/
-- Manage derived series · palantir/docs/foundry/time-series/manage-derived-series.md · https://www.palantir.com/docs/foundry/time-series/manage-derived-series/
-- Manually save derived series to the Ontology · palantir/docs/foundry/time-series/manual-ontology-saving.md · https://www.palantir.com/docs/foundry/time-series/manual-ontology-saving/
-- Create sensor object types with Ontology Manager · palantir/docs/foundry/time-series/sensor-object-end-to-end-ontology.md · https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-ontology/
-- Use sensor object type time series data in Workshop and Quiver · palantir/docs/foundry/time-series/sensor-object-end-to-end-operational.md · https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-operational/
-- Create sensor object type data in Pipeline Builder · palantir/docs/foundry/time-series/sensor-object-end-to-end-pipeline.md · https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-pipeline/
-- Overview · palantir/docs/foundry/time-series/sensor-object-end-to-end.md · https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end/
-- Concepts glossary · palantir/docs/foundry/time-series/time-series-concepts-glossary.md · https://www.palantir.com/docs/foundry/time-series/time-series-concepts-glossary/
-- Use time series in Functions · palantir/docs/foundry/time-series/time-series-in-functions.md · https://www.palantir.com/docs/foundry/time-series/time-series-in-functions/
-- Overview · palantir/docs/foundry/time-series/time-series-overview.md · https://www.palantir.com/docs/foundry/time-series/time-series-overview/
-- Time series permissions · palantir/docs/foundry/time-series/time-series-permissions.md · https://www.palantir.com/docs/foundry/time-series/time-series-permissions/
-- Add time series properties to objects with Ontology Manager · palantir/docs/foundry/time-series/time-series-properties-use-case-ontology.md · https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-ontology/
-- Use time series properties on objects in a Workshop module and Quiver analysis · palantir/docs/foundry/time-series/time-series-properties-use-case-operational.md · https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-operational/
-- Create time series properties with Pipeline Builder · palantir/docs/foundry/time-series/time-series-properties-use-case-pipeline.md · https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-pipeline/
-- Overview · palantir/docs/foundry/time-series/time-series-properties-use-case.md · https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case/
-- Time series properties · palantir/docs/foundry/time-series/time-series-properties.md · https://www.palantir.com/docs/foundry/time-series/time-series-properties/
-- Set up a time series · palantir/docs/foundry/time-series/time-series-setup.md · https://www.palantir.com/docs/foundry/time-series/time-series-setup/
-- Time series syncs · palantir/docs/foundry/time-series/time-series-syncs.md · https://www.palantir.com/docs/foundry/time-series/time-series-syncs/
-- Time Series Catalog · palantir/docs/foundry/time-series/time-series-time-series-catalog.md · https://www.palantir.com/docs/foundry/time-series/time-series-time-series-catalog/
-- Use time series in Foundry · palantir/docs/foundry/time-series/time-series-usage.md · https://www.palantir.com/docs/foundry/time-series/time-series-usage/
+## foundry/release-notes (5/5 copied)
 
-## foundry/transforms-common (3/3 copied)
+- 2022 · palantir/docs/foundry/release-notes/2022.md · https://www.palantir.com/docs/foundry/release-notes/2022/
+- 2023 · palantir/docs/foundry/release-notes/2023.md · https://www.palantir.com/docs/foundry/release-notes/2023/
+- 2024 · palantir/docs/foundry/release-notes/2024.md · https://www.palantir.com/docs/foundry/release-notes/2024/
+- 2025 · palantir/docs/foundry/release-notes/2025.md · https://www.palantir.com/docs/foundry/release-notes/2025/
+- 2026 · palantir/docs/foundry/release-notes/2026.md · https://www.palantir.com/docs/foundry/release-notes/2026/
 
-- Local preview · palantir/docs/foundry/transforms-common/local-preview.md · https://www.palantir.com/docs/foundry/transforms-common/local-preview/
-- Optimize multi-output transforms · palantir/docs/foundry/transforms-common/optimize-multi-output-transforms.md · https://www.palantir.com/docs/foundry/transforms-common/optimize-multi-output-transforms/
-- Transforms versions · palantir/docs/foundry/transforms-common/transforms-versions.md · https://www.palantir.com/docs/foundry/transforms-common/transforms-versions/
+## foundry/reports (21/21 copied)
 
-## foundry/transforms-container (2/2 copied)
+- Add content from other Foundry applications · palantir/docs/foundry/reports/add-content-from-other-apps.md · https://www.palantir.com/docs/foundry/reports/add-content-from-other-apps/
+- Add content · palantir/docs/foundry/reports/add-content.md · https://www.palantir.com/docs/foundry/reports/add-content/
+- Add a parameter · palantir/docs/foundry/reports/add-parameter.md · https://www.palantir.com/docs/foundry/reports/add-parameter/
+- Change a parameter · palantir/docs/foundry/reports/change-parameter.md · https://www.palantir.com/docs/foundry/reports/change-parameter/
+- Add a title · palantir/docs/foundry/reports/change-title.md · https://www.palantir.com/docs/foundry/reports/change-title/
+- Change width and height · palantir/docs/foundry/reports/change-width-and-height.md · https://www.palantir.com/docs/foundry/reports/change-width-and-height/
+- Collaborate on a report · palantir/docs/foundry/reports/collaborate.md · https://www.palantir.com/docs/foundry/reports/collaborate/
+- Copy a report's text as markdown · palantir/docs/foundry/reports/copy-as-markdown.md · https://www.palantir.com/docs/foundry/reports/copy-as-markdown/
+- Duplicate a report · palantir/docs/foundry/reports/duplicate-report.md · https://www.palantir.com/docs/foundry/reports/duplicate-report/
+- Export a board's data to CSV · palantir/docs/foundry/reports/export-board-to-csv.md · https://www.palantir.com/docs/foundry/reports/export-board-to-csv/
+- Export to PDF or PowerPoint · palantir/docs/foundry/reports/export-to-pdf-ppt.md · https://www.palantir.com/docs/foundry/reports/export-to-pdf-ppt/
+- Merge multiple parameters · palantir/docs/foundry/reports/merge-multiple-parameters.md · https://www.palantir.com/docs/foundry/reports/merge-multiple-parameters/
+- Overview · palantir/docs/foundry/reports/overview.md · https://www.palantir.com/docs/foundry/reports/overview/
+- Overview · palantir/docs/foundry/reports/parameters-overview.md · https://www.palantir.com/docs/foundry/reports/parameters-overview/
+- Reorder widgets · palantir/docs/foundry/reports/reorder-widgets.md · https://www.palantir.com/docs/foundry/reports/reorder-widgets/
+- Convert legacy reports · palantir/docs/foundry/reports/report-conversion.md · https://www.palantir.com/docs/foundry/reports/report-conversion/
+- Share a report with others · palantir/docs/foundry/reports/share.md · https://www.palantir.com/docs/foundry/reports/share/
+- Show and hide content · palantir/docs/foundry/reports/show-and-hide-content.md · https://www.palantir.com/docs/foundry/reports/show-and-hide-content/
+- Show suggested values · palantir/docs/foundry/reports/show-suggested-values.md · https://www.palantir.com/docs/foundry/reports/show-suggested-values/
+- Update data automatically · palantir/docs/foundry/reports/update-data-automatically.md · https://www.palantir.com/docs/foundry/reports/update-data-automatically/
+- Use a parameter as a widget title prefix · palantir/docs/foundry/reports/use-a-parameter-as-widget-title-prefix.md · https://www.palantir.com/docs/foundry/reports/use-a-parameter-as-widget-title-prefix/
 
-- Overview · palantir/docs/foundry/transforms-container/container-overview.md · https://www.palantir.com/docs/foundry/transforms-container/container-overview/
-- Spark sidecar transforms · palantir/docs/foundry/transforms-container/transforms-sidecar.md · https://www.palantir.com/docs/foundry/transforms-container/transforms-sidecar/
+## foundry/resource-management (12/12 copied)
 
-## foundry/transforms-java (12/12 copied)
+- Analysis · palantir/docs/foundry/resource-management/analysis.md · https://www.palantir.com/docs/foundry/resource-management/analysis/
+- Anomaly detection · palantir/docs/foundry/resource-management/anomaly-detection.md · https://www.palantir.com/docs/foundry/resource-management/anomaly-detection/
+- Budgets · palantir/docs/foundry/resource-management/budgets.md · https://www.palantir.com/docs/foundry/resource-management/budgets/
+- Configure access · palantir/docs/foundry/resource-management/configure-access.md · https://www.palantir.com/docs/foundry/resource-management/configure-access/
+- Ecosystem · palantir/docs/foundry/resource-management/ecosystem.md · https://www.palantir.com/docs/foundry/resource-management/ecosystem/
+- Foundry usage and limits · palantir/docs/foundry/resource-management/foundry-usage-and-limits.md · https://www.palantir.com/docs/foundry/resource-management/foundry-usage-and-limits/
+- Monitors · palantir/docs/foundry/resource-management/monitors.md · https://www.palantir.com/docs/foundry/resource-management/monitors/
+- Overview tab · palantir/docs/foundry/resource-management/overview-tab.md · https://www.palantir.com/docs/foundry/resource-management/overview-tab/
+- Overview · palantir/docs/foundry/resource-management/overview.md · https://www.palantir.com/docs/foundry/resource-management/overview/
+- Project usage · palantir/docs/foundry/resource-management/project-usage.md · https://www.palantir.com/docs/foundry/resource-management/project-usage/
+- Resource Queues · palantir/docs/foundry/resource-management/resource-queues.md · https://www.palantir.com/docs/foundry/resource-management/resource-queues/
+- Usage types · palantir/docs/foundry/resource-management/usage-types.md · https://www.palantir.com/docs/foundry/resource-management/usage-types/
 
-- Advanced configuration · palantir/docs/foundry/transforms-java/advanced-configuration.md · https://www.palantir.com/docs/foundry/transforms-java/advanced-configuration/
-- Getting started · palantir/docs/foundry/transforms-java/getting-started.md · https://www.palantir.com/docs/foundry/transforms-java/getting-started/
-- Incremental transforms · palantir/docs/foundry/transforms-java/incremental-transforms.md · https://www.palantir.com/docs/foundry/transforms-java/incremental-transforms/
-- Set up local development · palantir/docs/foundry/transforms-java/local-development.md · https://www.palantir.com/docs/foundry/transforms-java/local-development/
-- Overview · palantir/docs/foundry/transforms-java/overview.md · https://www.palantir.com/docs/foundry/transforms-java/overview/
-- Share code across repositories · palantir/docs/foundry/transforms-java/share-code.md · https://www.palantir.com/docs/foundry/transforms-java/share-code/
-- Syntax cheat sheet · palantir/docs/foundry/transforms-java/spark-syntax.md · https://www.palantir.com/docs/foundry/transforms-java/spark-syntax/
-- Examples · palantir/docs/foundry/transforms-java/transforms-examples.md · https://www.palantir.com/docs/foundry/transforms-java/transforms-examples/
-- Transforms and pipelines · palantir/docs/foundry/transforms-java/transforms-pipelines.md · https://www.palantir.com/docs/foundry/transforms-java/transforms-pipelines/
-- Unit tests · palantir/docs/foundry/transforms-java/unit-tests.md · https://www.palantir.com/docs/foundry/transforms-java/unit-tests/
-- Read and write unstructured files · palantir/docs/foundry/transforms-java/unstructured-files.md · https://www.palantir.com/docs/foundry/transforms-java/unstructured-files/
-- User-defined functions · palantir/docs/foundry/transforms-java/user-defined-functions.md · https://www.palantir.com/docs/foundry/transforms-java/user-defined-functions/
+## foundry/retention (6/6 copied)
 
-## foundry/transforms-python (38/39 copied)
+- Dataset selectors · palantir/docs/foundry/retention/dataset-selectors.md · https://www.palantir.com/docs/foundry/retention/dataset-selectors/
+- Managing retention policies · palantir/docs/foundry/retention/manage-retention-policies.md · https://www.palantir.com/docs/foundry/retention/manage-retention-policies/
+- Navigation · palantir/docs/foundry/retention/navigation.md · https://www.palantir.com/docs/foundry/retention/navigation/
+- Overview · palantir/docs/foundry/retention/overview.md · https://www.palantir.com/docs/foundry/retention/overview/
+- Policy execution · palantir/docs/foundry/retention/policy-execution.md · https://www.palantir.com/docs/foundry/retention/policy-execution/
+- Transaction selectors · palantir/docs/foundry/retention/transaction-selectors.md · https://www.palantir.com/docs/foundry/retention/transaction-selectors/
 
-- Abort transactions · palantir/docs/foundry/transforms-python/abort-transactions.md · https://www.palantir.com/docs/foundry/transforms-python/abort-transactions/
-- Advanced compute options · palantir/docs/foundry/transforms-python/advanced-compute.md · https://www.palantir.com/docs/foundry/transforms-python/advanced-compute/
-- Bring your own container · palantir/docs/foundry/transforms-python/bring-container.md · https://www.palantir.com/docs/foundry/transforms-python/bring-container/
-- Compute engine selection · palantir/docs/foundry/transforms-python/compute-engines.md · https://www.palantir.com/docs/foundry/transforms-python/compute-engines/
-- Configure resources · palantir/docs/foundry/transforms-python/configure-resources.md · https://www.palantir.com/docs/foundry/transforms-python/configure-resources/
-- Create historical dataset from snapshots · palantir/docs/foundry/transforms-python/create-historical-dataset.md · https://www.palantir.com/docs/foundry/transforms-python/create-historical-dataset/
-- Getting started · palantir/docs/foundry/transforms-python/data-expectations-getting-started.md · https://www.palantir.com/docs/foundry/transforms-python/data-expectations-getting-started/
-- Data expectations reference · palantir/docs/foundry/transforms-python/data-expectations-reference.md · https://www.palantir.com/docs/foundry/transforms-python/data-expectations-reference/
-- Debugging · palantir/docs/foundry/transforms-python/debugging.md · https://www.palantir.com/docs/foundry/transforms-python/debugging/
-- DuckDB API · palantir/docs/foundry/transforms-python/duckdb.md · https://www.palantir.com/docs/foundry/transforms-python/duckdb/
-- Environment creation overview · palantir/docs/foundry/transforms-python/environment-creation-overview.md · https://www.palantir.com/docs/foundry/transforms-python/environment-creation-overview/
-- Overview · palantir/docs/foundry/transforms-python/environment-overview.md · https://www.palantir.com/docs/foundry/transforms-python/environment-overview/
-- Troubleshooting guide · palantir/docs/foundry/transforms-python/environment-troubleshooting.md · https://www.palantir.com/docs/foundry/transforms-python/environment-troubleshooting/
-- File processing · palantir/docs/foundry/transforms-python/file-processing.md · https://www.palantir.com/docs/foundry/transforms-python/file-processing/
-- Getting started · palantir/docs/foundry/transforms-python/getting-started.md · https://www.palantir.com/docs/foundry/transforms-python/getting-started/
-- Overview · palantir/docs/foundry/transforms-python/incremental-overview.md · https://www.palantir.com/docs/foundry/transforms-python/incremental-overview/
-- Usage guide · palantir/docs/foundry/transforms-python/incremental-usage.md · https://www.palantir.com/docs/foundry/transforms-python/incremental-usage/
-- Single-node API evolution · palantir/docs/foundry/transforms-python/lightweight-api-evolution.md · https://www.palantir.com/docs/foundry/transforms-python/lightweight-api-evolution/
-- Set up local development · palantir/docs/foundry/transforms-python/local-development.md · https://www.palantir.com/docs/foundry/transforms-python/local-development/
-- Media set transforms API reference · palantir/docs/foundry/transforms-python/media-set-transforms-api.md · https://www.palantir.com/docs/foundry/transforms-python/media-set-transforms-api/
-- Use media sets with Python transforms · palantir/docs/foundry/transforms-python/media-sets.md · https://www.palantir.com/docs/foundry/transforms-python/media-sets/
-- Metrics · palantir/docs/foundry/transforms-python/metrics.md · https://www.palantir.com/docs/foundry/transforms-python/metrics/
-- Output column metadata · not copied · https://www.palantir.com/docs/foundry/transforms-python/output-column-metadata/
-- Overview · palantir/docs/foundry/transforms-python/overview.md · https://www.palantir.com/docs/foundry/transforms-python/overview/
-- Pipelines · palantir/docs/foundry/transforms-python/pipelines.md · https://www.palantir.com/docs/foundry/transforms-python/pipelines/
-- Polars lazy API · palantir/docs/foundry/transforms-python/polars-lazy.md · https://www.palantir.com/docs/foundry/transforms-python/polars-lazy/
-- Project structure · palantir/docs/foundry/transforms-python/project-structure.md · https://www.palantir.com/docs/foundry/transforms-python/project-structure/
-- Python version support · palantir/docs/foundry/transforms-python/python-versions.md · https://www.palantir.com/docs/foundry/transforms-python/python-versions/
-- Share Python libraries · palantir/docs/foundry/transforms-python/share-python-libraries.md · https://www.palantir.com/docs/foundry/transforms-python/share-python-libraries/
-- API reference · palantir/docs/foundry/transforms-python/tables-api.md · https://www.palantir.com/docs/foundry/transforms-python/tables-api/
-- BigQuery compute pushdown · palantir/docs/foundry/transforms-python/tables-bigquery.md · https://www.palantir.com/docs/foundry/transforms-python/tables-bigquery/
-- Compute pushdown · palantir/docs/foundry/transforms-python/tables-compute-pushdown.md · https://www.palantir.com/docs/foundry/transforms-python/tables-compute-pushdown/
-- Databricks compute pushdown · palantir/docs/foundry/transforms-python/tables-databricks.md · https://www.palantir.com/docs/foundry/transforms-python/tables-databricks/
-- Overview · palantir/docs/foundry/transforms-python/tables-overview.md · https://www.palantir.com/docs/foundry/transforms-python/tables-overview/
-- Snowflake compute pushdown · palantir/docs/foundry/transforms-python/tables-snowflake.md · https://www.palantir.com/docs/foundry/transforms-python/tables-snowflake/
-- Transforms · palantir/docs/foundry/transforms-python/transforms.md · https://www.palantir.com/docs/foundry/transforms-python/transforms/
-- Unit tests · palantir/docs/foundry/transforms-python/unit-tests.md · https://www.palantir.com/docs/foundry/transforms-python/unit-tests/
-- Unstructured files · palantir/docs/foundry/transforms-python/unstructured-files.md · https://www.palantir.com/docs/foundry/transforms-python/unstructured-files/
-- Discover and use Python libraries · palantir/docs/foundry/transforms-python/use-python-libraries.md · https://www.palantir.com/docs/foundry/transforms-python/use-python-libraries/
+## foundry/sap (25/25 copied)
 
-## foundry/transforms-python-spark (25/25 copied)
+- Add-on parameters · palantir/docs/foundry/sap/addon-parameters.md · https://www.palantir.com/docs/foundry/sap/addon-parameters/
+- Architecture · palantir/docs/foundry/sap/architecture.md · https://www.palantir.com/docs/foundry/sap/architecture/
+- Add-on authorization roles · palantir/docs/foundry/sap/authorization-roles.md · https://www.palantir.com/docs/foundry/sap/authorization-roles/
+- Add-on backup and restore · palantir/docs/foundry/sap/backup-restore.md · https://www.palantir.com/docs/foundry/sap/backup-restore/
+- Configure custom authorizations and role management · palantir/docs/foundry/sap/configure-custom-authorizations.md · https://www.palantir.com/docs/foundry/sap/configure-custom-authorizations/
+- Configure extractors · palantir/docs/foundry/sap/configure-extractors.md · https://www.palantir.com/docs/foundry/sap/configure-extractors/
+- Configure SAP SLT · palantir/docs/foundry/sap/configure-sap-slt.md · https://www.palantir.com/docs/foundry/sap/configure-sap-slt/
+- Create an RFC connection · palantir/docs/foundry/sap/create-sap-rfc-connection.md · https://www.palantir.com/docs/foundry/sap/create-sap-rfc-connection/
+- SAP Data Accelerator · palantir/docs/foundry/sap/data-accelerator.md · https://www.palantir.com/docs/foundry/sap/data-accelerator/
+- Download · palantir/docs/foundry/sap/download-sap-addon.md · https://www.palantir.com/docs/foundry/sap/download-sap-addon/
+- Extract long text from SAP · palantir/docs/foundry/sap/extract-long-text.md · https://www.palantir.com/docs/foundry/sap/extract-long-text/
+- FAQ · palantir/docs/foundry/sap/faq.md · https://www.palantir.com/docs/foundry/sap/faq/
+- Add-on housekeeping · palantir/docs/foundry/sap/housekeeping.md · https://www.palantir.com/docs/foundry/sap/housekeeping/
+- Ingest HANA views from SAP · palantir/docs/foundry/sap/ingest-hana-views.md · https://www.palantir.com/docs/foundry/sap/ingest-hana-views/
+- Install the Connector · palantir/docs/foundry/sap/install-sap-connector.md · https://www.palantir.com/docs/foundry/sap/install-sap-connector/
+- Install a Fix Pack · palantir/docs/foundry/sap/install-sap-fixpack.md · https://www.palantir.com/docs/foundry/sap/install-sap-fixpack/
+- Install a Remote Agent for 4.6C/620/640 · palantir/docs/foundry/sap/install-sap-remote-agent-620.md · https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent-620/
+- Install a Remote Agent · palantir/docs/foundry/sap/install-sap-remote-agent.md · https://www.palantir.com/docs/foundry/sap/install-sap-remote-agent/
+- Install a Support Package · palantir/docs/foundry/sap/install-sap-support-package.md · https://www.palantir.com/docs/foundry/sap/install-sap-support-package/
+- Installation overview · palantir/docs/foundry/sap/install-sap.md · https://www.palantir.com/docs/foundry/sap/install-sap/
+- Use OData for SAP SLT syncs · palantir/docs/foundry/sap/migrate-slt-to-odata.md · https://www.palantir.com/docs/foundry/sap/migrate-slt-to-odata/
+- User-attributed SAP writeback with OAuth 2.0 · palantir/docs/foundry/sap/oauth2-writeback.md · https://www.palantir.com/docs/foundry/sap/oauth2-writeback/
+- Overview · palantir/docs/foundry/sap/overview.md · https://www.palantir.com/docs/foundry/sap/overview/
+- Add-on Cockpit · palantir/docs/foundry/sap/sap-cockpit.md · https://www.palantir.com/docs/foundry/sap/sap-cockpit/
+- Uninstall the Connector or Remote Agent · palantir/docs/foundry/sap/uninstall-sap.md · https://www.palantir.com/docs/foundry/sap/uninstall-sap/
 
-- Examples · palantir/docs/foundry/transforms-python-spark/incremental-examples.md · https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-examples/
-- Incremental media sets · palantir/docs/foundry/transforms-python-spark/incremental-media-sets.md · https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-media-sets/
-- Limit batch size of incremental inputs · palantir/docs/foundry/transforms-python-spark/incremental-transaction-limits.md · https://www.palantir.com/docs/foundry/transforms-python-spark/incremental-transaction-limits/
-- Output column metadata · palantir/docs/foundry/transforms-python-spark/output-column-metadata.md · https://www.palantir.com/docs/foundry/transforms-python-spark/output-column-metadata/
-- Overview · palantir/docs/foundry/transforms-python-spark/overview.md · https://www.palantir.com/docs/foundry/transforms-python-spark/overview/
-- Use Palantir-provided language models within transforms · palantir/docs/foundry/transforms-python-spark/palantir-provided-models.md · https://www.palantir.com/docs/foundry/transforms-python-spark/palantir-provided-models/
-- Aggregation and pivot tables · palantir/docs/foundry/transforms-python-spark/pyspark-aggregation.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-aggregation/
-- Concept: Columns · palantir/docs/foundry/transforms-python-spark/pyspark-columns.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-columns/
-- Coming from Python · palantir/docs/foundry/transforms-python-spark/pyspark-coming-from-python.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-coming-from-python/
-- Dates and timestamps · palantir/docs/foundry/transforms-python-spark/pyspark-dates.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-dates/
-- Filtering · palantir/docs/foundry/transforms-python-spark/pyspark-filtering.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-filtering/
-- Joins · palantir/docs/foundry/transforms-python-spark/pyspark-joins.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-joins/
-- Logging · palantir/docs/foundry/transforms-python-spark/pyspark-logging.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-logging/
-- Math · palantir/docs/foundry/transforms-python-spark/pyspark-math.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-math/
-- Other · palantir/docs/foundry/transforms-python-spark/pyspark-other.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-other/
-- Overview · palantir/docs/foundry/transforms-python-spark/pyspark-overview.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-overview/
-- Concept: Queries · palantir/docs/foundry/transforms-python-spark/pyspark-queries.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-queries/
-- Strings · palantir/docs/foundry/transforms-python-spark/pyspark-strings.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-strings/
-- Style guide · palantir/docs/foundry/transforms-python-spark/pyspark-style-guide.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-style-guide/
-- Syntax cheat sheet · palantir/docs/foundry/transforms-python-spark/pyspark-syntax-cheat-sheet.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-syntax-cheat-sheet/
-- Concept: User-defined functions · palantir/docs/foundry/transforms-python-spark/pyspark-udfs.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-udfs/
-- Window · palantir/docs/foundry/transforms-python-spark/pyspark-window.md · https://www.palantir.com/docs/foundry/transforms-python-spark/pyspark-window/
-- Read files in a repository · palantir/docs/foundry/transforms-python-spark/read-files-repository.md · https://www.palantir.com/docs/foundry/transforms-python-spark/read-files-repository/
-- Foundry connectors · palantir/docs/foundry/transforms-python-spark/transforms-python-foundry-connectors.md · https://www.palantir.com/docs/foundry/transforms-python-spark/transforms-python-foundry-connectors/
-- Accelerate Spark with Velox · palantir/docs/foundry/transforms-python-spark/velox-overview.md · https://www.palantir.com/docs/foundry/transforms-python-spark/velox-overview/
+## foundry/security (45/45 copied)
 
-## foundry/transforms-r (2/2 copied)
+- Access control propagation · palantir/docs/foundry/security/access-control-propagation.md · https://www.palantir.com/docs/foundry/security/access-control-propagation/
+- View audit log details · palantir/docs/foundry/security/audit-explorer-log-details.md · https://www.palantir.com/docs/foundry/security/audit-explorer-log-details/
+- Audit Explorer [Beta] · palantir/docs/foundry/security/audit-explorer-overview.md · https://www.palantir.com/docs/foundry/security/audit-explorer-overview/
+- Review audit log results · palantir/docs/foundry/security/audit-explorer-review-results.md · https://www.palantir.com/docs/foundry/security/audit-explorer-review-results/
+- Search and filter audit logs · palantir/docs/foundry/security/audit-explorer-search.md · https://www.palantir.com/docs/foundry/security/audit-explorer-search/
+- Explore user sessions · palantir/docs/foundry/security/audit-explorer-sessions.md · https://www.palantir.com/docs/foundry/security/audit-explorer-sessions/
+- Set up Audit Explorer · palantir/docs/foundry/security/audit-explorer-set-up.md · https://www.palantir.com/docs/foundry/security/audit-explorer-set-up/
+- Audit log categories · palantir/docs/foundry/security/audit-log-categories.md · https://www.palantir.com/docs/foundry/security/audit-log-categories/
+- Audit logs · palantir/docs/foundry/security/audit-logs-overview.md · https://www.palantir.com/docs/foundry/security/audit-logs-overview/
+- Branching restricted views · palantir/docs/foundry/security/branching-restricted-views.md · https://www.palantir.com/docs/foundry/security/branching-restricted-views/
+- Checking permissions · palantir/docs/foundry/security/checking-permissions.md · https://www.palantir.com/docs/foundry/security/checking-permissions/
+- Classification-based Access Controls · palantir/docs/foundry/security/classification-based-access-controls.md · https://www.palantir.com/docs/foundry/security/classification-based-access-controls/
+- Code scanning overview · palantir/docs/foundry/security/code-scanning-overview.md · https://www.palantir.com/docs/foundry/security/code-scanning-overview/
+- Cover pages · palantir/docs/foundry/security/cover-pages.md · https://www.palantir.com/docs/foundry/security/cover-pages/
+- Cross-Organization collaboration · palantir/docs/foundry/security/cross-organization-collaboration.md · https://www.palantir.com/docs/foundry/security/cross-organization-collaboration/
+- Data protection and governance · palantir/docs/foundry/security/data-protection-and-governance.md · https://www.palantir.com/docs/foundry/security/data-protection-and-governance/
+- Disaster recovery · palantir/docs/foundry/security/disaster-recovery.md · https://www.palantir.com/docs/foundry/security/disaster-recovery/
+- Download controls · palantir/docs/foundry/security/download-controls.md · https://www.palantir.com/docs/foundry/security/download-controls/
+- Emulation mode · palantir/docs/foundry/security/emulation-mode.md · https://www.palantir.com/docs/foundry/security/emulation-mode/
+- Enable code scanning · palantir/docs/foundry/security/enable-code-scanning.md · https://www.palantir.com/docs/foundry/security/enable-code-scanning/
+- Manage code scanning rules · palantir/docs/foundry/security/manage-code-scanning-rules.md · https://www.palantir.com/docs/foundry/security/manage-code-scanning-rules/
+- Markings · palantir/docs/foundry/security/markings.md · https://www.palantir.com/docs/foundry/security/markings/
+- Monitor audit logs · palantir/docs/foundry/security/monitor-audit-logs.md · https://www.palantir.com/docs/foundry/security/monitor-audit-logs/
+- Monitoring for vulnerabilities · palantir/docs/foundry/security/monitor-for-vulnerabilities.md · https://www.palantir.com/docs/foundry/security/monitor-for-vulnerabilities/
+- Organizations and spaces · palantir/docs/foundry/security/orgs-and-spaces.md · https://www.palantir.com/docs/foundry/security/orgs-and-spaces/
+- Overview · palantir/docs/foundry/security/overview.md · https://www.palantir.com/docs/foundry/security/overview/
+- Portfolios · palantir/docs/foundry/security/portfolios.md · https://www.palantir.com/docs/foundry/security/portfolios/
+- Project constraints · palantir/docs/foundry/security/project-constraints.md · https://www.palantir.com/docs/foundry/security/project-constraints/
+- Projects and roles · palantir/docs/foundry/security/projects-and-roles.md · https://www.palantir.com/docs/foundry/security/projects-and-roles/
+- Property security markings · palantir/docs/foundry/security/property-security-markings.md · https://www.palantir.com/docs/foundry/security/property-security-markings/
+- Protecting your on-premise Foundry Data Connector · palantir/docs/foundry/security/protect-data-connector-installation.md · https://www.palantir.com/docs/foundry/security/protect-data-connector-installation/
+- Protecting your self-hosted Foundry installation · palantir/docs/foundry/security/protect-foundry-installation.md · https://www.palantir.com/docs/foundry/security/protect-foundry-installation/
+- Protecting against malicious files · palantir/docs/foundry/security/protect-malicious-files.md · https://www.palantir.com/docs/foundry/security/protect-malicious-files/
+- Protecting against phishing · palantir/docs/foundry/security/protect-phishing.md · https://www.palantir.com/docs/foundry/security/protect-phishing/
+- Protecting tokens and API keys · palantir/docs/foundry/security/protect-tokens-api-keys.md · https://www.palantir.com/docs/foundry/security/protect-tokens-api-keys/
+- Protecting sensitive data · palantir/docs/foundry/security/protecting-sensitive-data.md · https://www.palantir.com/docs/foundry/security/protecting-sensitive-data/
+- Reporting security concerns · palantir/docs/foundry/security/report-security-concerns.md · https://www.palantir.com/docs/foundry/security/report-security-concerns/
+- Requesting justification for sensitive actions · palantir/docs/foundry/security/requesting-justification-for-sensitive-actions.md · https://www.palantir.com/docs/foundry/security/requesting-justification-for-sensitive-actions/
+- Restricted views · palantir/docs/foundry/security/restricted-views.md · https://www.palantir.com/docs/foundry/security/restricted-views/
+- Securing a business application · palantir/docs/foundry/security/securing-a-business-application.md · https://www.palantir.com/docs/foundry/security/securing-a-business-application/
+- Securing a data foundation · palantir/docs/foundry/security/securing-a-data-foundation.md · https://www.palantir.com/docs/foundry/security/securing-a-data-foundation/
+- Security glossary · palantir/docs/foundry/security/security-glossary.md · https://www.palantir.com/docs/foundry/security/security-glossary/
+- Shared security responsibility model · palantir/docs/foundry/security/shared-security-responsibility-model.md · https://www.palantir.com/docs/foundry/security/shared-security-responsibility-model/
+- Protecting identity · palantir/docs/foundry/security/single-sign-on-security.md · https://www.palantir.com/docs/foundry/security/single-sign-on-security/
+- Users and groups · palantir/docs/foundry/security/users-and-groups.md · https://www.palantir.com/docs/foundry/security/users-and-groups/
 
-- Getting started · palantir/docs/foundry/transforms-r/getting-started.md · https://www.palantir.com/docs/foundry/transforms-r/getting-started/
-- Overview · palantir/docs/foundry/transforms-r/overview.md · https://www.palantir.com/docs/foundry/transforms-r/overview/
+## foundry/sensitive-data-scanner (7/7 copied)
 
-## foundry/transforms-sql (2/2 copied)
+- Best practices · palantir/docs/foundry/sensitive-data-scanner/best-practices.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/best-practices/
+- Core concepts · palantir/docs/foundry/sensitive-data-scanner/core-concepts.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/core-concepts/
+- Create a sensitive data scan · palantir/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan/
+- Create match actions · palantir/docs/foundry/sensitive-data-scanner/create-match-actions.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-actions/
+- Create match conditions · palantir/docs/foundry/sensitive-data-scanner/create-match-conditions.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-match-conditions/
+- Media set scanning · palantir/docs/foundry/sensitive-data-scanner/media-set-scanning.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/media-set-scanning/
+- Overview · palantir/docs/foundry/sensitive-data-scanner/overview.md · https://www.palantir.com/docs/foundry/sensitive-data-scanner/overview/
 
-- Overview · palantir/docs/foundry/transforms-sql/overview.md · https://www.palantir.com/docs/foundry/transforms-sql/overview/
-- Spark SQL Reference · palantir/docs/foundry/transforms-sql/spark-reference.md · https://www.palantir.com/docs/foundry/transforms-sql/spark-reference/
+## foundry/slate (48/48 copied)
 
-## foundry/upgrade-assistant (8/8 copied)
+- Create applications · palantir/docs/foundry/slate/applications-create.md · https://www.palantir.com/docs/foundry/slate/applications-create/
+- Debug applications · palantir/docs/foundry/slate/applications-debug-problems.md · https://www.palantir.com/docs/foundry/slate/applications-debug-problems/
+- View application dependencies · palantir/docs/foundry/slate/applications-dependencies.md · https://www.palantir.com/docs/foundry/slate/applications-dependencies/
+- Import, export, and duplicate applications · palantir/docs/foundry/slate/applications-import-export.md · https://www.palantir.com/docs/foundry/slate/applications-import-export/
+- Merge application changes · palantir/docs/foundry/slate/applications-merging.md · https://www.palantir.com/docs/foundry/slate/applications-merging/
+- Pages · palantir/docs/foundry/slate/applications-pages.md · https://www.palantir.com/docs/foundry/slate/applications-pages/
+- Custom styles on widgets · palantir/docs/foundry/slate/applications-style-text.md · https://www.palantir.com/docs/foundry/slate/applications-style-text/
+- Application types · palantir/docs/foundry/slate/applications-types.md · https://www.palantir.com/docs/foundry/slate/applications-types/
+- Manage application versions · palantir/docs/foundry/slate/applications-versioning.md · https://www.palantir.com/docs/foundry/slate/applications-versioning/
+- Write back data with Actions · palantir/docs/foundry/slate/applications-writeback.md · https://www.palantir.com/docs/foundry/slate/applications-writeback/
+- Understand dependencies · palantir/docs/foundry/slate/best-practices-app-functionality.md · https://www.palantir.com/docs/foundry/slate/best-practices-app-functionality/
+- Build complex layouts · palantir/docs/foundry/slate/best-practices-complex-layouts.md · https://www.palantir.com/docs/foundry/slate/best-practices-complex-layouts/
+- Enable user interaction · palantir/docs/foundry/slate/best-practices-user-interaction.md · https://www.palantir.com/docs/foundry/slate/best-practices-user-interaction/
+- Events and actions index · palantir/docs/foundry/slate/concepts-events-and-actions-index.md · https://www.palantir.com/docs/foundry/slate/concepts-events-and-actions-index/
+- Configure Events and Actions · palantir/docs/foundry/slate/concepts-events.md · https://www.palantir.com/docs/foundry/slate/concepts-events/
+- Use Foundry Functions in Slate · palantir/docs/foundry/slate/concepts-foundry-functions.md · https://www.palantir.com/docs/foundry/slate/concepts-foundry-functions/
+- Define and run Slate functions · palantir/docs/foundry/slate/concepts-functions.md · https://www.palantir.com/docs/foundry/slate/concepts-functions/
+- Access values with Handlebars · palantir/docs/foundry/slate/concepts-handlebars.md · https://www.palantir.com/docs/foundry/slate/concepts-handlebars/
+- Retrieve individual objects · palantir/docs/foundry/slate/concepts-object-context.md · https://www.palantir.com/docs/foundry/slate/concepts-object-context/
+- Create or retrieve object sets · palantir/docs/foundry/slate/concepts-object-sets.md · https://www.palantir.com/docs/foundry/slate/concepts-object-sets/
+- Use the Ontology SDK (OSDK) in Slate · palantir/docs/foundry/slate/concepts-osdk.md · https://www.palantir.com/docs/foundry/slate/concepts-osdk/
+- Use the Platform SDK (PSDK) in Slate · palantir/docs/foundry/slate/concepts-psdk.md · https://www.palantir.com/docs/foundry/slate/concepts-psdk/
+- Read and write to data systems · palantir/docs/foundry/slate/concepts-queries.md · https://www.palantir.com/docs/foundry/slate/concepts-queries/
+- Configure and apply styles · palantir/docs/foundry/slate/concepts-styles.md · https://www.palantir.com/docs/foundry/slate/concepts-styles/
+- Store values in variables · palantir/docs/foundry/slate/concepts-variables.md · https://www.palantir.com/docs/foundry/slate/concepts-variables/
+- FAQ · palantir/docs/foundry/slate/faq.md · https://www.palantir.com/docs/foundry/slate/faq/
+- Overview · palantir/docs/foundry/slate/logic-overview.md · https://www.palantir.com/docs/foundry/slate/logic-overview/
+- Add Slate application to a Marketplace product · palantir/docs/foundry/slate/marketplace-slate.md · https://www.palantir.com/docs/foundry/slate/marketplace-slate/
+- Navigation · palantir/docs/foundry/slate/navigation.md · https://www.palantir.com/docs/foundry/slate/navigation/
+- Overview · palantir/docs/foundry/slate/overview.md · https://www.palantir.com/docs/foundry/slate/overview/
+- Upload data for public applications · palantir/docs/foundry/slate/public-applications-data-upload.md · https://www.palantir.com/docs/foundry/slate/public-applications-data-upload/
+- Overview · palantir/docs/foundry/slate/read-write-overview.md · https://www.palantir.com/docs/foundry/slate/read-write-overview/
+- Convert between row and column schemas · palantir/docs/foundry/slate/references-convert-rows-columns.md · https://www.palantir.com/docs/foundry/slate/references-convert-rows-columns/
+- Handlebar helpers · palantir/docs/foundry/slate/references-helpers.md · https://www.palantir.com/docs/foundry/slate/references-helpers/
+- Optimize indexes and schema design · palantir/docs/foundry/slate/references-indexes.md · https://www.palantir.com/docs/foundry/slate/references-indexes/
+- Optimize queries in Postgres · palantir/docs/foundry/slate/references-query-perf.md · https://www.palantir.com/docs/foundry/slate/references-query-perf/
+- Write back data to Phonograph · palantir/docs/foundry/slate/references-writeback.md · https://www.palantir.com/docs/foundry/slate/references-writeback/
+- Slate alternatives · palantir/docs/foundry/slate/slate-alternatives.md · https://www.palantir.com/docs/foundry/slate/slate-alternatives/
+- Overview · palantir/docs/foundry/slate/style-overview.md · https://www.palantir.com/docs/foundry/slate/style-overview/
+- Global stylesheets · palantir/docs/foundry/slate/styles-global-stylesheet.md · https://www.palantir.com/docs/foundry/slate/styles-global-stylesheet/
+- Advanced · palantir/docs/foundry/slate/widgets-advanced.md · https://www.palantir.com/docs/foundry/slate/widgets-advanced/
+- Chart · palantir/docs/foundry/slate/widgets-chart.md · https://www.palantir.com/docs/foundry/slate/widgets-chart/
+- Container · palantir/docs/foundry/slate/widgets-container.md · https://www.palantir.com/docs/foundry/slate/widgets-container/
+- Control · palantir/docs/foundry/slate/widgets-control.md · https://www.palantir.com/docs/foundry/slate/widgets-control/
+- Platform · palantir/docs/foundry/slate/widgets-platform.md · https://www.palantir.com/docs/foundry/slate/widgets-platform/
+- Text · palantir/docs/foundry/slate/widgets-text.md · https://www.palantir.com/docs/foundry/slate/widgets-text/
+- Time · palantir/docs/foundry/slate/widgets-time.md · https://www.palantir.com/docs/foundry/slate/widgets-time/
+- Visualization · palantir/docs/foundry/slate/widgets-visualization.md · https://www.palantir.com/docs/foundry/slate/widgets-visualization/
 
-- Ignore resources · palantir/docs/foundry/upgrade-assistant/ignore-resources.md · https://www.palantir.com/docs/foundry/upgrade-assistant/ignore-resources/
-- Identify impacted resources · palantir/docs/foundry/upgrade-assistant/impacted-resources.md · https://www.palantir.com/docs/foundry/upgrade-assistant/impacted-resources/
-- Notifications · palantir/docs/foundry/upgrade-assistant/notifications.md · https://www.palantir.com/docs/foundry/upgrade-assistant/notifications/
-- Overview · palantir/docs/foundry/upgrade-assistant/overview.md · https://www.palantir.com/docs/foundry/upgrade-assistant/overview/
-- Platform changes · palantir/docs/foundry/upgrade-assistant/platform-changes.md · https://www.palantir.com/docs/foundry/upgrade-assistant/platform-changes/
-- Resource assignment · palantir/docs/foundry/upgrade-assistant/resource-assignment.md · https://www.palantir.com/docs/foundry/upgrade-assistant/resource-assignment/
-- Resource type · palantir/docs/foundry/upgrade-assistant/resource-type.md · https://www.palantir.com/docs/foundry/upgrade-assistant/resource-type/
-- Maintenance Operators · palantir/docs/foundry/upgrade-assistant/technical-maintenance-operators.md · https://www.palantir.com/docs/foundry/upgrade-assistant/technical-maintenance-operators/
+## foundry/solution-designer (7/7 copied)
 
-## foundry/use-case-examples (19/19 copied)
+- AIP Architect · palantir/docs/foundry/solution-designer/aip-architect.md · https://www.palantir.com/docs/foundry/solution-designer/aip-architect/
+- AIP Critic · palantir/docs/foundry/solution-designer/aip-critic.md · https://www.palantir.com/docs/foundry/solution-designer/aip-critic/
+- Diagrams · palantir/docs/foundry/solution-designer/diagrams.md · https://www.palantir.com/docs/foundry/solution-designer/diagrams/
+- Navigation · palantir/docs/foundry/solution-designer/navigation.md · https://www.palantir.com/docs/foundry/solution-designer/navigation/
+- Overview · palantir/docs/foundry/solution-designer/overview.md · https://www.palantir.com/docs/foundry/solution-designer/overview/
+- Troubleshooting · palantir/docs/foundry/solution-designer/troubleshooting.md · https://www.palantir.com/docs/foundry/solution-designer/troubleshooting/
+- Tutorial: Create your first diagram · palantir/docs/foundry/solution-designer/tutorial-create-your-first-diagram.md · https://www.palantir.com/docs/foundry/solution-designer/tutorial-create-your-first-diagram/
 
-- Drive revenue with integrated pricing · palantir/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing.md · https://www.palantir.com/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing/
-- Adjust sales and marketing pipelines on the fly · palantir/docs/foundry/use-case-examples/effectively-adjusting-sales-and-marketing-pipelines-on-the-fly.md · https://www.palantir.com/docs/foundry/use-case-examples/effectively-adjusting-sales-and-marketing-pipelines-on-the-fly/
-- Improve customer satisfaction and retention through intelligent task management · palantir/docs/foundry/use-case-examples/improving-customer-satisfaction-and-retention-through-intelligent-task-management.md · https://www.palantir.com/docs/foundry/use-case-examples/improving-customer-satisfaction-and-retention-through-intelligent-task-management/
-- Improve decision-making through holistic power grid network modeling · palantir/docs/foundry/use-case-examples/improving-decision-making-through-holistic-power-grid-network-modelling.md · https://www.palantir.com/docs/foundry/use-case-examples/improving-decision-making-through-holistic-power-grid-network-modelling/
-- Improve invoice collection through intelligent dispute resolution · palantir/docs/foundry/use-case-examples/improving-invoice-collection-through-intelligent-dispute-resolution.md · https://www.palantir.com/docs/foundry/use-case-examples/improving-invoice-collection-through-intelligent-dispute-resolution/
-- Improve production yield through standardized KPI reporting · palantir/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting.md · https://www.palantir.com/docs/foundry/use-case-examples/improving-production-yield-through-standardized-kpi-reporting/
-- Improve profitability of EV chargepoints through integrated location optimization · palantir/docs/foundry/use-case-examples/improving-profitability-of-ev-chargepoints-through-integrated-location-optimization.md · https://www.palantir.com/docs/foundry/use-case-examples/improving-profitability-of-ev-chargepoints-through-integrated-location-optimization/
-- Improve retention and collection performance through intelligent repricing · palantir/docs/foundry/use-case-examples/improving-retention-and-collection-performance-through-intelligent-repricing.md · https://www.palantir.com/docs/foundry/use-case-examples/improving-retention-and-collection-performance-through-intelligent-repricing/
-- Increase client engagement with integrated campaign management · palantir/docs/foundry/use-case-examples/increasing-client-engagement-through-integrated-campaign-management.md · https://www.palantir.com/docs/foundry/use-case-examples/increasing-client-engagement-through-integrated-campaign-management/
-- Optimize claims & reduce spend through warranty analytics · palantir/docs/foundry/use-case-examples/optimize-claims-reduce-spend-through-warranty-analytics.md · https://www.palantir.com/docs/foundry/use-case-examples/optimize-claims-reduce-spend-through-warranty-analytics/
-- Optimize production with ERP data across the supply chain · palantir/docs/foundry/use-case-examples/optimizing-production-with-erp-data-across-the-supply-chain.md · https://www.palantir.com/docs/foundry/use-case-examples/optimizing-production-with-erp-data-across-the-supply-chain/
-- Prevent transformer failure via alerting and investigation support · palantir/docs/foundry/use-case-examples/preventing-transformer-failure-via-alerting-and-investigation-support.md · https://www.palantir.com/docs/foundry/use-case-examples/preventing-transformer-failure-via-alerting-and-investigation-support/
-- Public safety power shutoff (PSPS) scoping · palantir/docs/foundry/use-case-examples/public-safety-power-shutoff-psps-scoping.md · https://www.palantir.com/docs/foundry/use-case-examples/public-safety-power-shutoff-psps-scoping/
-- Reduce rail disruptions through intelligent maintenance prioritization · palantir/docs/foundry/use-case-examples/reduce-rail-disruptions-through-intelligent-maintenance-prioritization.md · https://www.palantir.com/docs/foundry/use-case-examples/reduce-rail-disruptions-through-intelligent-maintenance-prioritization/
-- Reduce cost by analyzing and alerting on provider performance · palantir/docs/foundry/use-case-examples/reducing-cost-from-health-network-providers-through-alerting-and-understanding-provider-performance.md · https://www.palantir.com/docs/foundry/use-case-examples/reducing-cost-from-health-network-providers-through-alerting-and-understanding-provider-performance/
-- Reduce over- and under-payments to health care providers · palantir/docs/foundry/use-case-examples/reducing-over-and-under-payments-to-health-care-providers.md · https://www.palantir.com/docs/foundry/use-case-examples/reducing-over-and-under-payments-to-health-care-providers/
-- Reduce number of containers shipped by optimizing utilization · palantir/docs/foundry/use-case-examples/reducing-the-number-of-containers-shipped-by-optimizing-their-utilization.md · https://www.palantir.com/docs/foundry/use-case-examples/reducing-the-number-of-containers-shipped-by-optimizing-their-utilization/
-- Respond to global security incidents with integrated alerting and triaging · palantir/docs/foundry/use-case-examples/responding-to-global-security-incidents-via-an-integrated-alerting-and-triaging-application.md · https://www.palantir.com/docs/foundry/use-case-examples/responding-to-global-security-incidents-via-an-integrated-alerting-and-triaging-application/
-- Translate from OMOP to FHIR to bridge the gap between electronic health record formats · palantir/docs/foundry/use-case-examples/translating-from-omop-to-fhir-to-bridge-the-gap-between-electronic-health-record-formats.md · https://www.palantir.com/docs/foundry/use-case-examples/translating-from-omop-to-fhir-to-bridge-the-gap-between-electronic-health-record-formats/
+## foundry/sql-warehousing (15/15 copied)
 
-## foundry/use-case-life-cycle (5/5 copied)
-
-- Distilling functional requirements · palantir/docs/foundry/use-case-life-cycle/distilling-functional-requirements.md · https://www.palantir.com/docs/foundry/use-case-life-cycle/distilling-functional-requirements/
-- Overview · palantir/docs/foundry/use-case-life-cycle/overview.md · https://www.palantir.com/docs/foundry/use-case-life-cycle/overview/
-- Sequencing development · palantir/docs/foundry/use-case-life-cycle/sequencing-development.md · https://www.palantir.com/docs/foundry/use-case-life-cycle/sequencing-development/
-- Solution Design · palantir/docs/foundry/use-case-life-cycle/solution-design.md · https://www.palantir.com/docs/foundry/use-case-life-cycle/solution-design/
-- Use case roles · palantir/docs/foundry/use-case-life-cycle/use-case-roles.md · https://www.palantir.com/docs/foundry/use-case-life-cycle/use-case-roles/
-
-## foundry/use-case-patterns (5/5 copied)
-
-- Alerting workflow · palantir/docs/foundry/use-case-patterns/alerting-workflow.md · https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow/
-- Investigation and cohorting · palantir/docs/foundry/use-case-patterns/investigation-and-cohorting.md · https://www.palantir.com/docs/foundry/use-case-patterns/investigation-and-cohorting/
-- Multi-organization ecosystems · palantir/docs/foundry/use-case-patterns/multi-organization-ecosystems.md · https://www.palantir.com/docs/foundry/use-case-patterns/multi-organization-ecosystems/
-- Operational process coordination · palantir/docs/foundry/use-case-patterns/operational-process-coordination.md · https://www.palantir.com/docs/foundry/use-case-patterns/operational-process-coordination/
-- Resource allocation & optimization · palantir/docs/foundry/use-case-patterns/resource-allocation-optimization.md · https://www.palantir.com/docs/foundry/use-case-patterns/resource-allocation-optimization/
-
-## foundry/use-cases (8/8 copied)
-
-- Add application resources · palantir/docs/foundry/use-cases/add-application-resources.md · https://www.palantir.com/docs/foundry/use-cases/add-application-resources/
-- Edit metadata · palantir/docs/foundry/use-cases/edit-metadata.md · https://www.palantir.com/docs/foundry/use-cases/edit-metadata/
-- Getting started · palantir/docs/foundry/use-cases/getting-started.md · https://www.palantir.com/docs/foundry/use-cases/getting-started/
-- Migrate an existing Project · palantir/docs/foundry/use-cases/migrate-existing-project.md · https://www.palantir.com/docs/foundry/use-cases/migrate-existing-project/
-- Navigation · palantir/docs/foundry/use-cases/navigation.md · https://www.palantir.com/docs/foundry/use-cases/navigation/
-- Permission a use case · palantir/docs/foundry/use-cases/permission-use-case.md · https://www.palantir.com/docs/foundry/use-cases/permission-use-case/
-- Overview · palantir/docs/foundry/use-cases/use-case-overview.md · https://www.palantir.com/docs/foundry/use-cases/use-case-overview/
-- View resources · palantir/docs/foundry/use-cases/view-resources.md · https://www.palantir.com/docs/foundry/use-cases/view-resources/
-
-## foundry/vertex (30/30 copied)
-
-- Configure chained models [Sunset] · palantir/docs/foundry/vertex/chained-models.md · https://www.palantir.com/docs/foundry/vertex/chained-models/
-- Configure events · palantir/docs/foundry/vertex/configure-events.md · https://www.palantir.com/docs/foundry/vertex/configure-events/
-- Configure thresholds · palantir/docs/foundry/vertex/configure-thresholds.md · https://www.palantir.com/docs/foundry/vertex/configure-thresholds/
-- Derive properties using Functions · palantir/docs/foundry/vertex/derive-property-functions.md · https://www.palantir.com/docs/foundry/vertex/derive-property-functions/
-- Create and edit diagrams · palantir/docs/foundry/vertex/diagrams.md · https://www.palantir.com/docs/foundry/vertex/diagrams/
-- Embed a graph in a Workshop module · palantir/docs/foundry/vertex/embed-graph-workshop.md · https://www.palantir.com/docs/foundry/vertex/embed-graph-workshop/
-- Overview · palantir/docs/foundry/vertex/events-overview.md · https://www.palantir.com/docs/foundry/vertex/events-overview/
-- Example use cases · palantir/docs/foundry/vertex/example-use-cases.md · https://www.palantir.com/docs/foundry/vertex/example-use-cases/
-- Explore object relationships · palantir/docs/foundry/vertex/explore-object-relationships.md · https://www.palantir.com/docs/foundry/vertex/explore-object-relationships/
-- Explore related events · palantir/docs/foundry/vertex/explore-related-events.md · https://www.palantir.com/docs/foundry/vertex/explore-related-events/
-- Explore related time series · palantir/docs/foundry/vertex/explore-time-series.md · https://www.palantir.com/docs/foundry/vertex/explore-time-series/
-- Generate a graph from other applications · palantir/docs/foundry/vertex/generate-graph-apps.md · https://www.palantir.com/docs/foundry/vertex/generate-graph-apps/
-- Generate graphs using Functions · palantir/docs/foundry/vertex/generate-graph-functions.md · https://www.palantir.com/docs/foundry/vertex/generate-graph-functions/
-- Object and edge display options · palantir/docs/foundry/vertex/graphs-display-options.md · https://www.palantir.com/docs/foundry/vertex/graphs-display-options/
-- Explore existing graphs · palantir/docs/foundry/vertex/graphs-explore.md · https://www.palantir.com/docs/foundry/vertex/graphs-explore/
-- Create a graph template · palantir/docs/foundry/vertex/graphs-template.md · https://www.palantir.com/docs/foundry/vertex/graphs-template/
-- Configure link merging · palantir/docs/foundry/vertex/link-merging.md · https://www.palantir.com/docs/foundry/vertex/link-merging/
-- Add Vertex graph templates to a Marketplace product · palantir/docs/foundry/vertex/marketplace-vertex.md · https://www.palantir.com/docs/foundry/vertex/marketplace-vertex/
-- Media layers and image annotations · palantir/docs/foundry/vertex/media-layers.md · https://www.palantir.com/docs/foundry/vertex/media-layers/
-- Overview · palantir/docs/foundry/vertex/overview.md · https://www.palantir.com/docs/foundry/vertex/overview/
-- Read-only mode · palantir/docs/foundry/vertex/read-only-mode.md · https://www.palantir.com/docs/foundry/vertex/read-only-mode/
-- Save, share, and collaborate · palantir/docs/foundry/vertex/save-share.md · https://www.palantir.com/docs/foundry/vertex/save-share/
-- Saved Search Around V1 · palantir/docs/foundry/vertex/saved-search-around-v1.md · https://www.palantir.com/docs/foundry/vertex/saved-search-around-v1/
-- Saved Search Around V2 · palantir/docs/foundry/vertex/saved-search-around-v2.md · https://www.palantir.com/docs/foundry/vertex/saved-search-around-v2/
-- Getting started · palantir/docs/foundry/vertex/scenarios-getting-started.md · https://www.palantir.com/docs/foundry/vertex/scenarios-getting-started/
-- Scenario options · palantir/docs/foundry/vertex/scenarios-options.md · https://www.palantir.com/docs/foundry/vertex/scenarios-options/
-- Overview · palantir/docs/foundry/vertex/scenarios-overview.md · https://www.palantir.com/docs/foundry/vertex/scenarios-overview/
-- View and filter events on a timeline · palantir/docs/foundry/vertex/timeline.md · https://www.palantir.com/docs/foundry/vertex/timeline/
-- Use time selection · palantir/docs/foundry/vertex/use-time-selection.md · https://www.palantir.com/docs/foundry/vertex/use-time-selection/
-- Configure settings in Control Panel · palantir/docs/foundry/vertex/vertex-settings-control-panel.md · https://www.palantir.com/docs/foundry/vertex/vertex-settings-control-panel/
-
-## foundry/vs-code (6/6 copied)
-
-- AI development tools · palantir/docs/foundry/vs-code/ai-development-tools.md · https://www.palantir.com/docs/foundry/vs-code/ai-development-tools/
-- Benefits of VS Code workspaces · palantir/docs/foundry/vs-code/benefits.md · https://www.palantir.com/docs/foundry/vs-code/benefits/
-- Global Branching · palantir/docs/foundry/vs-code/global-branching.md · https://www.palantir.com/docs/foundry/vs-code/global-branching/
-- Choose between local development and VS Code workspaces · palantir/docs/foundry/vs-code/local-vs-workspace-guide.md · https://www.palantir.com/docs/foundry/vs-code/local-vs-workspace-guide/
-- Overview · palantir/docs/foundry/vs-code/overview.md · https://www.palantir.com/docs/foundry/vs-code/overview/
-- Troubleshooting · palantir/docs/foundry/vs-code/troubleshooting.md · https://www.palantir.com/docs/foundry/vs-code/troubleshooting/
-
-## foundry/vulcan (4/4 copied)
-
-- Overview · palantir/docs/foundry/vulcan/overview.md · https://www.palantir.com/docs/foundry/vulcan/overview/
-- Schema reference · palantir/docs/foundry/vulcan/schema-reference.md · https://www.palantir.com/docs/foundry/vulcan/schema-reference/
-- Tools · palantir/docs/foundry/vulcan/tool-overview.md · https://www.palantir.com/docs/foundry/vulcan/tool-overview/
-- Embed Vulcan in a Workshop module · palantir/docs/foundry/vulcan/widget.md · https://www.palantir.com/docs/foundry/vulcan/widget/
+- Arrow Flight SQL · palantir/docs/foundry/sql-warehousing/arrow-flight-sql.md · https://www.palantir.com/docs/foundry/sql-warehousing/arrow-flight-sql/
+- Compute usage · palantir/docs/foundry/sql-warehousing/compute-usage.md · https://www.palantir.com/docs/foundry/sql-warehousing/compute-usage/
+- Furnace · palantir/docs/foundry/sql-warehousing/furnace.md · https://www.palantir.com/docs/foundry/sql-warehousing/furnace/
+- Ad hoc Iceberg metadata updates · palantir/docs/foundry/sql-warehousing/iceberg-metadata.md · https://www.palantir.com/docs/foundry/sql-warehousing/iceberg-metadata/
+- Add SQL worksheets to a Marketplace product · palantir/docs/foundry/sql-warehousing/marketplace-sql-worksheets.md · https://www.palantir.com/docs/foundry/sql-warehousing/marketplace-sql-worksheets/
+- Ontology SQL · palantir/docs/foundry/sql-warehousing/ontology-sql.md · https://www.palantir.com/docs/foundry/sql-warehousing/ontology-sql/
+- Overview · palantir/docs/foundry/sql-warehousing/overview.md · https://www.palantir.com/docs/foundry/sql-warehousing/overview/
+- SQL console · palantir/docs/foundry/sql-warehousing/sql-console.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-console/
+- Manage SQL definitions for an output · palantir/docs/foundry/sql-warehousing/sql-definitions.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-definitions/
+- SQL dialect · palantir/docs/foundry/sql-warehousing/sql-dialect.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-dialect/
+- SQL examples · palantir/docs/foundry/sql-warehousing/sql-examples.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-examples/
+- Ontology SQL functions · palantir/docs/foundry/sql-warehousing/sql-functions.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-functions/
+- SQL permissions · palantir/docs/foundry/sql-warehousing/sql-permissions.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-permissions/
+- SQL Studio · palantir/docs/foundry/sql-warehousing/sql-studio.md · https://www.palantir.com/docs/foundry/sql-warehousing/sql-studio/
+- SQL worksheets · palantir/docs/foundry/sql-warehousing/worksheets.md · https://www.palantir.com/docs/foundry/sql-warehousing/worksheets/

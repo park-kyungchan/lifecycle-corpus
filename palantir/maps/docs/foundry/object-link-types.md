@@ -51,6 +51,10 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/object-link-types/metadata-statuses.md · Documentation | Metadata > Statuses · copied 2026-11-28 · 118 lines
   - 17 Available Status Values · 29 › `Promoted` status (object types only) · 45 Operations that are not allowed · 52 Edit a status · 92 Bulk edit statuses · 94 › Properties · 104 › Object types · 110 Troubleshooting · 112 › Conflicts between property status and link type status · 116 › Conflicts between object type status and link type status
 - palantir/docs/foundry/object-link-types/metadata-typeclasses.md · Documentation | Metadata > Type classes · copied 2026-11-28 · 90 lines
+- palantir/docs/foundry/object-link-types/metadata-visibility.md · Documentation | Metadata > Visibility · copied 2026-12-19 · 49 lines
+  - 25 How applications use visibility · 41 Best practices
+- palantir/docs/foundry/object-link-types/object-instance-icons.md · Documentation | Object types > Object instance icons · copied 2026-12-19 · 84 lines
+  - 24 Configure object instance icons · 39 › Add a custom symbol source · 47 › Add a media reference source · 51 How Foundry selects an object's icon · 69 Supported parameter types · 81 Limitations
 - palantir/docs/foundry/object-link-types/object-type-metadata.md · Documentation | Object types > Metadata reference · copied 2026-11-28 · 28 lines
 - palantir/docs/foundry/object-link-types/object-types-overview.md · Documentation | Object types > Overview · copied 2026-11-28 · 23 lines
 - palantir/docs/foundry/object-link-types/properties-overview.md · Documentation | Properties > Overview · copied 2026-11-28 · 38 lines

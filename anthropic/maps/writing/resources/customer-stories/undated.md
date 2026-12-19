@@ -7,7 +7,7 @@ One block a copy, newest first: path, title, published date (`undated` when the 
 
 Over 40960 bytes, so in 4 parts, in order:
 
-- anthropic/maps/writing/resources/customer-stories/undated-01.md: adalat-ai to descript
-- anthropic/maps/writing/resources/customer-stories/undated-02.md: doctolib to micro1
-- anthropic/maps/writing/resources/customer-stories/undated-03.md: mid-ohio-food-collective to skillfully
-- anthropic/maps/writing/resources/customer-stories/undated-04.md: skt to zoom
+- anthropic/maps/writing/resources/customer-stories/undated-01.md: adalat-ai to deepgram
+- anthropic/maps/writing/resources/customer-stories/undated-02.md: delightai-qa to lyft
+- anthropic/maps/writing/resources/customer-stories/undated-03.md: magicschool-qa to rocket-money
+- anthropic/maps/writing/resources/customer-stories/undated-04.md: rocket to zoom

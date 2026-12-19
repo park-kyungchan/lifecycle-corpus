@@ -36,6 +36,8 @@ Part 2 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; pr
   - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 39 › Example 2: Null case
 - palantir/docs/foundry/pb-functions-expression/extractOffsetFromLegacyOffsetDateTimeV1.md · Documentation | Pipeline Builder Expressions > Extract offset from legacy OffsetDateTime · copied 2026-12-05 · 51 lines
   - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 39 › Example 2: Null case
+- palantir/docs/foundry/pb-functions-expression/factorialV1.md · Documentation | Pipeline Builder Expressions > Factorial · copied 2026-12-19 · 47 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 37 › Example 2: Null case
 - palantir/docs/foundry/pb-functions-expression/filterArrayElementV1.md · Documentation | Pipeline Builder Expressions > Filter array elements · copied 2026-12-05 · 134 lines
   - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 41 › Example 2: Base case · 54 › Example 3: Base case · 67 › Example 4: Base case · 82 › Example 5: Base case · 95 › Example 6: Base case · 110 › Example 7: Base case · 123 › Example 8: Null case
 - palantir/docs/foundry/pb-functions-expression/firstNonNullV1.md · Documentation | Pipeline Builder Expressions > First non null value (coalesce) · copied 2026-12-05 · 67 lines
@@ -259,5 +261,3 @@ Part 2 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; pr
   - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 39 › Example 2: Base case · 50 › Example 3: Base case · 61 › Example 4: Base case · 72 › Example 5: Null case · 87 › Example 6: Null case
 - palantir/docs/foundry/pb-functions-expression/mapFromArraysV1.md · Documentation | Pipeline Builder Expressions > Create map from arrays · copied 2026-12-05 · 143 lines
   - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 39 › Example 2: Base case · 52 › Example 3: Null case · 65 › Example 4: Null case · 78 › Example 5: Null case · 93 › Example 6: Null case · 106 › Example 7: Null case · 119 › Example 8: Edge case · 132 › Example 9: Edge case
-- palantir/docs/foundry/pb-functions-expression/mapValuesV2.md · Documentation | Pipeline Builder Expressions > Map values · copied 2026-12-05 · 88 lines
-  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case · 45 › Example 2: Base case · 60 › Example 3: Base case · 75 › Example 4: Null case

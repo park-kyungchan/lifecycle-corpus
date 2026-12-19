@@ -6,5 +6,5 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Over 40960 bytes, so in 2 parts, in order:
 
-- anthropic/maps/sources/news-01.md: 2026-12-05 to 2025-06-27
-- anthropic/maps/sources/news-02.md: 2025-06-11 to 2021-05-28
+- anthropic/maps/sources/news-01.md: 2026-12-18 to 2025-07-14
+- anthropic/maps/sources/news-02.md: 2025-07-09 to 2021-05-28

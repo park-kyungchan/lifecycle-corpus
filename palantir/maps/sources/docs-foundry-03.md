@@ -1,12 +1,19 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
 
-# Documentation pages: foundry (part 3 of 17)
+# Documentation pages: foundry (part 3 of 18)
 
 By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
 
-Part 3 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-02.md; next palantir/maps/sources/docs-foundry-04.md.
+Part 3 of 18, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-02.md; next palantir/maps/sources/docs-foundry-04.md.
 
-## foundry/api (442/442 copied) (continued)
+## foundry/api (448/448 copied) (continued)
+- Get Folders Batch · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch/
+- List Children Of Folder · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder/
+- Add Project Resource References · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references/
+- List Project Resource References · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references/
+- Project Resource Reference basics · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics/
+- Remove Project Resource References · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references/
+- Add Organizations · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations/
 - Create Project From Template · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project-from-template/
 - Create Project · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/create-project/
 - Get Project · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/get-project/
@@ -17,6 +24,10 @@ Part 3 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - List Resource Roles · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles/
 - Remove Resource Roles · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles/
 - Resource Role basics · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/resource-role-basics.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/resource-role-basics/
+- Add Resource Tags · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/add-resource-tags.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/add-resource-tags/
+- List Resource Tags · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/list-resource-tags.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/list-resource-tags/
+- Remove Resource Tags · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/remove-resource-tags.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/remove-resource-tags/
+- Resource Tag basics · palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/resource-tag-basics.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/resource-tag-basics/
 - Add Markings · palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings/
 - Delete Resource · palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource/
 - Get Access Requirements · palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements/
@@ -92,6 +103,8 @@ Part 3 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - Get Model Function · palantir/docs/foundry/api/v2/models-v2-resources/model-functions/get-model-function.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/get-model-function/
 - Model Function basics · palantir/docs/foundry/api/v2/models-v2-resources/model-functions/model-function-basics.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/model-function-basics/
 - Replace Model Function · palantir/docs/foundry/api/v2/models-v2-resources/model-functions/replace-model-function.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-functions/replace-model-function/
+- List Model Studio Checkpoints · palantir/docs/foundry/api/v2/models-v2-resources/model-studio-checkpoints/list-model-studio-checkpoints.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-checkpoints/list-model-studio-checkpoints/
+- Model Studio Checkpoint basics · palantir/docs/foundry/api/v2/models-v2-resources/model-studio-checkpoints/model-studio-checkpoint-basics.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-checkpoints/model-studio-checkpoint-basics/
 - Create Model Studio Config Version · palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/create-model-studio-config-version.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/create-model-studio-config-version/
 - Get Model Studio Config Version · palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/get-model-studio-config-version.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/get-model-studio-config-version/
 - Latest Model Studio Config Versions · palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/latest-model-studio-config-versions.md · https://www.palantir.com/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/latest-model-studio-config-versions/
@@ -173,16 +186,3 @@ Part 3 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - Load Object Set · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-object-sets/load-object-set.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-object-sets/load-object-set/
 - Ontology Object Set basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-object-sets/ontology-object-set-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-object-sets/ontology-object-set-basics/
 - Aggregate Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/aggregate-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/aggregate-objects/
-- Get Object · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/get-object.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/get-object/
-- List Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/list-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/list-objects/
-- Ontology Object basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/ontology-object-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/ontology-object-basics/
-- Search Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/search-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/search-objects/
-- Create Ontology Scenario · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/create-ontology-scenario.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/create-ontology-scenario/
-- List Scenario Conflicting Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-conflicting-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-conflicting-objects/
-- List Scenario Edited Entity Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-entity-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-entity-types/
-- List Scenario Edited Link Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-link-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-link-types/
-- List Scenario Edited Links · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-links.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-links/
-- List Scenario Edited Object Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-object-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-object-types/
-- List Scenario Edited Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-objects/
-- Ontology Scenario basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/ontology-scenario-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/ontology-scenario-basics/
-- Rebase Ontology Scenario · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/rebase-ontology-scenario.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/rebase-ontology-scenario/

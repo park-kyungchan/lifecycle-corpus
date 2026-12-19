@@ -263,6 +263,15 @@ No route of role said yet.
 
 No route of role said yet.
 
+### aipcon12 (4 sessions)
+
+- palantir/talks/aipcon12/aipcon12-01-atTOmOwOnvg.md · Apollo for the Agentic Era of Software Complexity | Cisco at AIPCon 12 · interview · 19:03
+- palantir/talks/aipcon12/aipcon12-02-VtAVHHk44SY.md · Why We Built Palantir Apollo: Resilient Software at Scale | In the Spotlight at AIPCon 12 · interview · 06:49
+- palantir/talks/aipcon12/aipcon12-03-3-H9qNxI1Fw.md · Deploying Open-Source Models to the Operator | Thinking Machines Lab at AIPCon 12 · demo · 09:01
+- palantir/talks/aipcon12/aipcon12-04-g4G7t46sFFY.md · How AIP Helps Run AIPCon | In the Spotlight at AIPCon 12 · interview · 05:40
+
+No route of role said yet.
+
 ### aipcon11 (16 sessions)
 
 - palantir/talks/aipcon11/aipcon11-01--DD52e-SsFU.md · Sippin' Sovereignty | Acrisure at AIPCon 11 · interview · 06:28

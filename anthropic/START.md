@@ -90,21 +90,21 @@ Each hit gives path:a-b (its section), the line count of its file, `writing: <ki
 
 | Kind | Copies | Dated | Newest | Writing map | Catalog |
 | --- | --- | --- | --- | --- | --- |
-| news (`writing/news/`) | 281 | 281 | 2026-12-05 | anthropic/maps/writing/news.md | anthropic/maps/sources/news.md |
+| news (`writing/news/`) | 286 | 286 | 2026-12-18 | anthropic/maps/writing/news.md | anthropic/maps/sources/news.md |
 | engineering post (`writing/engineering/`) | 30 | 30 | 2026-11-25 | anthropic/maps/writing/engineering.md | anthropic/maps/sources/engineering.md |
-| research post (`writing/research/`) | 194 | 194 | 2026-12-07 | anthropic/maps/writing/research.md | anthropic/maps/sources/research.md |
-| claude.dev blog post (`writing/blog/`) | 21 | 21 | 2026-11-24 | anthropic/maps/writing/blog.md | anthropic/maps/sources/blog.md |
-| resource article (`writing/resources/articles/`) | 302 | 302 | 2026-12-07 | anthropic/maps/writing/resources/articles.md | anthropic/maps/sources/resource-article.md |
+| research post (`writing/research/`) | 200 | 200 | 2026-12-17 | anthropic/maps/writing/research.md | anthropic/maps/sources/research.md |
+| claude.dev blog post (`writing/blog/`) | 24 | 24 | 2026-12-16 | anthropic/maps/writing/blog.md | anthropic/maps/sources/blog.md |
+| resource article (`writing/resources/articles/`) | 326 | 326 | 2026-12-18 | anthropic/maps/writing/resources/articles.md | anthropic/maps/sources/resource-article.md |
 | resource guide (`writing/resources/guides/`) | 145 | 0 | undated | anthropic/maps/writing/resources/guides.md | anthropic/maps/sources/resource-guide.md |
-| customer story (`writing/resources/customer-stories/`) | 299 | 0 | undated | anthropic/maps/writing/resources/customer-stories.md | anthropic/maps/sources/customer-story.md |
+| customer story (`writing/resources/customer-stories/`) | 310 | 0 | undated | anthropic/maps/writing/resources/customer-stories.md | anthropic/maps/sources/customer-story.md |
 | Claude Academy page (`writing/academy/`) | 8 | 0 | undated | anthropic/maps/writing/academy.md | anthropic/maps/sources/academy.md |
-| other page (`writing/other/`) | 8 | 1 | 2026-04-24 | anthropic/maps/writing/other.md | anthropic/maps/sources/other.md |
+| other page (`writing/other/`) | 9 | 2 | 2026-12-15 | anthropic/maps/writing/other.md | anthropic/maps/sources/other.md |
 
 ## Newest months
 
 Every month, from 2021-05 to 2026-12, is listed in the writing map of each kind above.
 
-- 2026-12: 13 copies: news 2: anthropic/maps/writing/news/2026-12.md; research post 6: anthropic/maps/writing/research/2026-12.md; resource article 5: anthropic/maps/writing/resources/articles/2026-12.md
+- 2026-12: 52 copies: news 7: anthropic/maps/writing/news/2026-12.md; research post 12: anthropic/maps/writing/research/2026-12.md; claude.dev blog post 3: anthropic/maps/writing/blog/2026-12.md; resource article 29: anthropic/maps/writing/resources/articles/2026-12.md; other page 1: anthropic/maps/writing/other/2026-12.md
 - 2026-11: 47 copies: news 4: anthropic/maps/writing/news/2026-11.md; engineering post 3: anthropic/maps/writing/engineering/2026-11.md; research post 10: anthropic/maps/writing/research/2026-11.md; claude.dev blog post 5: anthropic/maps/writing/blog/2026-11.md; resource article 25: anthropic/maps/writing/resources/articles/2026-11.md
 - 2026-10: 64 copies: news 18: anthropic/maps/writing/news/2026-10.md; engineering post 1: anthropic/maps/writing/engineering/2026-10.md; research post 17: anthropic/maps/writing/research/2026-10.md; claude.dev blog post 4: anthropic/maps/writing/blog/2026-10.md; resource article 24: anthropic/maps/writing/resources/articles/2026-10.md
 - 2026-09: 46 copies: news 6: anthropic/maps/writing/news/2026-09.md; research post 10: anthropic/maps/writing/research/2026-09.md; claude.dev blog post 6: anthropic/maps/writing/blog/2026-09.md; resource article 24: anthropic/maps/writing/resources/articles/2026-09.md
@@ -118,7 +118,7 @@ Every name with the passages that say so: anthropic/maps/aliases.md.
 
 ## Counts
 
-Copies of Anthropic writing: 1288 (0 with the same body as another); decisions: 122 (0 silent); routes: 522; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-08.
+Copies of Anthropic writing: 1338 (0 with the same body as another); decisions: 122 (0 silent); routes: 522; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-19.
 
 ## Silent decisions
 

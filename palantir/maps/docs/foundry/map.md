@@ -59,8 +59,6 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 17 User settings · 21 › Units · 29 › Enable GeoJSON panel · 35 Map settings · 39 › Polling interval · 43 › Time series buckets · 47 › Time zone · 54 › Time format · 64 › Theme · 70 › Enable experimental labels
 - palantir/docs/foundry/map/shapes.md · Documentation | Interact with maps > Shapes · copied 2026-12-05 · 62 lines
   - 13 Create a shape · 20 › Draw a shape · 30 › From selection · 36 Modify a shape · 53 Perform operations with an active shape
-- palantir/docs/foundry/map/styling.md · Documentation | Map > Styling · copied 2026-12-05 · 177 lines
-  - 13 Styling options · 21 › Color · 40 › Opacity · 57 › Zoom levels · 67 › Stroke width · 71 › Stroke style · 86 › Fill polygons · 90 › Icon · 98 › Marker shape · 109 › Include in legend · 113 › Labels and tooltips · 137 Object layer stylers · 141 › Edit object layer stylers · 167 Saved Styles
 - palantir/docs/foundry/map/templates.md · Documentation | Templates and Workshop widget > Map templates · copied 2026-12-05 · 72 lines
   - 15 Create a map template · 21 Configure a map template · 23 › Parameters · 32 › Search Arounds · 40 › Layers · 50 › Series · 54 › Interface · 62 Use a map template
 - palantir/docs/foundry/map/time-overview.md · Documentation | Time > Overview · copied 2026-12-05 · 51 lines

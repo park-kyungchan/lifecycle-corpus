@@ -14,7 +14,11 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 17 Artifacts profiles · 27 Configuring Code Workbook profiles · 29 › Conda environment · 44 › Spark settings · 52 › Prewarming · 60 › Permissions · 68 FAQ · 70 › Who can configure Code Workbook profiles? · 77 › Who can configure warm module queues? · 81 › Which profile is used by default for all users? · 85 › What profiles can I see in Control Panel?
 - palantir/docs/foundry/administration/configure-code-workspaces-profiles.md · Documentation | Enrollment settings > Configure Code Workspaces compute profiles · copied 2026-12-05 · 61 lines
   - 15 Enable compute profile management · 26 How compute profiles affect users · 34 › Select a compute profile · 41 › Allocate compute for the workspace · 45 Grant larger compute for a project · 49 Remove a compute profile from a project · 59 Permissions
+- palantir/docs/foundry/administration/configure-code-workspaces-subdomain.md · Documentation | Enrollment settings > Configure a subdomain for Code Workspaces · copied 2026-12-19 · 55 lines
+  - 13 Request the subdomain · 27 Allow the workspace origin in the content security policy · 43 Select the subdomain for an organization
 - palantir/docs/foundry/administration/configure-cors.md · Documentation | Enrollment settings > Configure CORS (cross-origin resource sharing) · copied 2026-12-05 · 33 lines
+- palantir/docs/foundry/administration/configure-docker-registry-subdomain.md · Documentation | Enrollment settings > Configure a subdomain for the Docker registry · copied 2026-12-19 · 39 lines
+  - 13 Request the subdomain · 27 Select the subdomain for an organization
 - palantir/docs/foundry/administration/configure-documentation-provider.md · Documentation | Enrollment settings > Configure documentation provider · copied 2026-12-05 · 30 lines
   - 18 › Public documentation website · 26 › In-platform mirror
 - palantir/docs/foundry/administration/configure-domains-and-certificates.md · Documentation | Enrollment settings > Configure domains and certificates · copied 2026-12-05 · 183 lines
@@ -58,6 +62,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 23 Configure member discovery settings · 36 Consumer mode benefits · 40 › User privacy · 44 › Group isolation · 48 › Security enhancement · 52 › Expected behavior · 56 Impact on functionality
 - palantir/docs/foundry/administration/configure-vpn-ingress.md · Documentation | Enrollment settings > Configure VPN ingress · copied 2026-12-05 · 115 lines
   - 17 Ingress limits · 21 Configure a VPN · 29 › 1. Enter configuration details for the VPN to connect to Foundry · 41 › 2. Select a CIDR range for Foundry to use · 47 › 3. Configure tunnels · 59 › 4. Configure your gateway device · 71 › 5. Connect to Foundry · 101 Manage a VPN · 103 › Manage VPN state · 111 › Access and review VPN logs
+- palantir/docs/foundry/administration/configure-widget-subdomain.md · Documentation | Enrollment settings > Configure a subdomain for custom widgets · copied 2026-12-19 · 47 lines
+  - 13 Request the subdomain · 27 Allow the Widgets origin in the content security policy · 35 Select the subdomain for an organization
 - palantir/docs/foundry/administration/configure-workshop.md · Documentation | Organization settings > Configure Workshop · copied 2026-12-05 · 25 lines
   - 11 Kiosk mode
 - palantir/docs/foundry/administration/configure-workspaces.md · Documentation | Organization settings > Configure workspaces · copied 2026-12-05 · 68 lines
@@ -86,6 +92,10 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/administration/overview.md · Documentation | Management & enablement > Overview · copied 2026-12-05 · 50 lines
   - 15 Control Panel · 19 Configure and manage enrollments · 25 Authentication · 31 Resource management · 37 Platform experience · 46 Platform announcements
 - palantir/docs/foundry/administration/platform-communications.md · Documentation | Control Panel > Configure contact information · copied 2026-12-05 · 26 lines
+- palantir/docs/foundry/administration/post-quantum-cryptography-transition.md · Documentation | Enrollment settings > Post-quantum cryptography transition · copied 2026-12-19 · 45 lines
+  - 15 Scope and technical details · 19 Compare egress and ingress · 30 Plan your transition
+- palantir/docs/foundry/administration/post-quantum-key-exchange-ingress.md · Documentation | Enrollment settings > Post-quantum key exchange for ingress · copied 2026-12-19 · 98 lines
+  - 17 Assess readiness with observability · 23 › What the views show · 35 › Identify clients that are not negotiating post-quantum key exchange · 45 Before you require post-quantum key exchange · 59 Require post-quantum key exchange for a domain · 78 Troubleshoot rejected connections · 91 Disable the requirement
 - palantir/docs/foundry/administration/secure-tunnels-ingress.md · Documentation | Enrollment settings > Configure secure tunnel ingress · copied 2026-12-05 · 107 lines
   - 19 How secure tunnel ingress works · 39 › Gateway ports · 48 Prerequisites · 56 Limitations · 63 Configure the ingress allowlist · 82 › Data Connection agent configuration · 86 › Apollo configuration · 90 Connect a client · 97 Troubleshooting
 - palantir/docs/foundry/administration/secure-tunnels.md · Documentation | Enrollment settings > Configure secure tunnels · copied 2026-12-05 · 189 lines

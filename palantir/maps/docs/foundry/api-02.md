@@ -7,6 +7,10 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 Part 2 of 2, listed in palantir/maps/docs/foundry/api.md; previous palantir/maps/docs/foundry/api-01.md.
 
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/create-live-deployment.md · Create Live Deployment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md · Disable Live Deployment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/live-deployment-basics.md · Live Deployment basics · copied 2026-12-05 · 9 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/replace-live-deployment.md · Replace Live Deployment · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/start-live-deployment.md · Start Live Deployment · copied 2026-12-05 · 25 lines
@@ -15,6 +19,8 @@ Part 2 of 2, listed in palantir/maps/docs/foundry/api.md; previous palantir/maps
 - palantir/docs/foundry/api/v2/models-v2-resources/model-functions/get-model-function.md · Get Model Function · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/model-functions/model-function-basics.md · Model Function basics · copied 2026-12-05 · 9 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/model-functions/replace-model-function.md · Replace Model Function · copied 2026-12-05 · 24 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/model-studio-checkpoints/list-model-studio-checkpoints.md · List Model Studio Checkpoints · copied 2026-12-19 · 25 lines
+- palantir/docs/foundry/api/v2/models-v2-resources/model-studio-checkpoints/model-studio-checkpoint-basics.md · Model Studio Checkpoint basics · copied 2026-12-19 · 9 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/create-model-studio-config-version.md · Create Model Studio Config Version · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/get-model-studio-config-version.md · Get Model Studio Config Version · copied 2026-12-05 · 24 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/model-studio-config-versions/latest-model-studio-config-versions.md · Latest Model Studio Config Versions · copied 2026-12-05 · 24 lines

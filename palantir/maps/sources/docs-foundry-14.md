@@ -1,280 +1,261 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
 
-# Documentation pages: foundry (part 14 of 17)
+# Documentation pages: foundry (part 14 of 18)
 
 By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
 
-Part 14 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-13.md; next palantir/maps/sources/docs-foundry-15.md.
+Part 14 of 18, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-13.md; next palantir/maps/sources/docs-foundry-15.md.
 
-## foundry/questions-answers (32/32 copied)
+## foundry/pb-functions-transform (89/89 copied)
 
-- Automate · palantir/docs/foundry/questions-answers/automate.md · https://www.palantir.com/docs/foundry/questions-answers/automate/
-- Builds · palantir/docs/foundry/questions-answers/builds.md · https://www.palantir.com/docs/foundry/questions-answers/builds/
-- Carbon (Community) · palantir/docs/foundry/questions-answers/carbon-community.md · https://www.palantir.com/docs/foundry/questions-answers/carbon-community/
-- Code Repositories (Community) · palantir/docs/foundry/questions-answers/code-repositories-community.md · https://www.palantir.com/docs/foundry/questions-answers/code-repositories-community/
-- Code Repositories · palantir/docs/foundry/questions-answers/code-repositories.md · https://www.palantir.com/docs/foundry/questions-answers/code-repositories/
-- Code Workspaces (Community) · palantir/docs/foundry/questions-answers/code-workspaces-community.md · https://www.palantir.com/docs/foundry/questions-answers/code-workspaces-community/
-- Code Workspaces · palantir/docs/foundry/questions-answers/code-workspaces.md · https://www.palantir.com/docs/foundry/questions-answers/code-workspaces/
-- Contour (Community) · palantir/docs/foundry/questions-answers/contour-community.md · https://www.palantir.com/docs/foundry/questions-answers/contour-community/
-- Contour · palantir/docs/foundry/questions-answers/contour.md · https://www.palantir.com/docs/foundry/questions-answers/contour/
-- Data Connection · palantir/docs/foundry/questions-answers/data-connection.md · https://www.palantir.com/docs/foundry/questions-answers/data-connection/
-- Foundry Metadata (Community) · palantir/docs/foundry/questions-answers/foundry-metadata-community.md · https://www.palantir.com/docs/foundry/questions-answers/foundry-metadata-community/
-- Functions (Community) · palantir/docs/foundry/questions-answers/functions-community.md · https://www.palantir.com/docs/foundry/questions-answers/functions-community/
-- Functions · palantir/docs/foundry/questions-answers/functions.md · https://www.palantir.com/docs/foundry/questions-answers/functions/
-- Linter · palantir/docs/foundry/questions-answers/linter.md · https://www.palantir.com/docs/foundry/questions-answers/linter/
-- Media sets (Community) · palantir/docs/foundry/questions-answers/media-sets-community.md · https://www.palantir.com/docs/foundry/questions-answers/media-sets-community/
-- Media sets · palantir/docs/foundry/questions-answers/media-sets.md · https://www.palantir.com/docs/foundry/questions-answers/media-sets/
-- Notepad · palantir/docs/foundry/questions-answers/notepad.md · https://www.palantir.com/docs/foundry/questions-answers/notepad/
-- Notifications (Community) · palantir/docs/foundry/questions-answers/notifications-community.md · https://www.palantir.com/docs/foundry/questions-answers/notifications-community/
-- Object Views (Community) · palantir/docs/foundry/questions-answers/object-views-community.md · https://www.palantir.com/docs/foundry/questions-answers/object-views-community/
-- Ontology SDK · palantir/docs/foundry/questions-answers/ontology-sdk.md · https://www.palantir.com/docs/foundry/questions-answers/ontology-sdk/
-- Ontology · palantir/docs/foundry/questions-answers/ontology.md · https://www.palantir.com/docs/foundry/questions-answers/ontology/
-- Pipeline Builder (Community) · palantir/docs/foundry/questions-answers/pipeline-builder-community.md · https://www.palantir.com/docs/foundry/questions-answers/pipeline-builder-community/
-- Pipeline Builder · palantir/docs/foundry/questions-answers/pipeline-builder.md · https://www.palantir.com/docs/foundry/questions-answers/pipeline-builder/
-- Projects (Community) · palantir/docs/foundry/questions-answers/projects-community.md · https://www.palantir.com/docs/foundry/questions-answers/projects-community/
-- Quiver (Community) · palantir/docs/foundry/questions-answers/quiver-community.md · https://www.palantir.com/docs/foundry/questions-answers/quiver-community/
-- Quiver · palantir/docs/foundry/questions-answers/quiver.md · https://www.palantir.com/docs/foundry/questions-answers/quiver/
-- Slate · palantir/docs/foundry/questions-answers/slate.md · https://www.palantir.com/docs/foundry/questions-answers/slate/
-- Streaming · palantir/docs/foundry/questions-answers/streaming.md · https://www.palantir.com/docs/foundry/questions-answers/streaming/
-- Vertex · palantir/docs/foundry/questions-answers/vertex.md · https://www.palantir.com/docs/foundry/questions-answers/vertex/
-- Webhooks · palantir/docs/foundry/questions-answers/webhooks.md · https://www.palantir.com/docs/foundry/questions-answers/webhooks/
-- Workshop (Community) · palantir/docs/foundry/questions-answers/workshop-community.md · https://www.palantir.com/docs/foundry/questions-answers/workshop-community/
-- Workshop · palantir/docs/foundry/questions-answers/workshop.md · https://www.palantir.com/docs/foundry/questions-answers/workshop/
+- Aggregate on condition · palantir/docs/foundry/pb-functions-transform/aggregateOnConditionV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/aggregateOnConditionV1/
+- Aggregate over window · palantir/docs/foundry/pb-functions-transform/aggregateOverWindowV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/aggregateOverWindowV2/
+- Aggregate · palantir/docs/foundry/pb-functions-transform/aggregateV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/aggregateV1/
+- Apply expression · palantir/docs/foundry/pb-functions-transform/applyExpressionV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/applyExpressionV1/
+- Apply over window · palantir/docs/foundry/pb-functions-transform/applyOverWindowV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/applyOverWindowV1/
+- Array elements to columns · palantir/docs/foundry/pb-functions-transform/arrayToColumnsV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/arrayToColumnsV1/
+- Assign timestamps and watermarks · palantir/docs/foundry/pb-functions-transform/assignTimestampsAndWatermarksV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/assignTimestampsAndWatermarksV1/
+- Coalesce data · palantir/docs/foundry/pb-functions-transform/coalesceV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/coalesceV1/
+- Anti join · palantir/docs/foundry/pb-functions-transform/complexAntiJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexAntiJoinV1/
+- Cross join · palantir/docs/foundry/pb-functions-transform/complexCrossJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexCrossJoinV1/
+- Inner join · palantir/docs/foundry/pb-functions-transform/complexInnerJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexInnerJoinV1/
+- KNN join · palantir/docs/foundry/pb-functions-transform/complexKnnJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexKnnJoinV1/
+- Left join · palantir/docs/foundry/pb-functions-transform/complexLeftJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexLeftJoinV1/
+- Outer join · palantir/docs/foundry/pb-functions-transform/complexOuterJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexOuterJoinV1/
+- Semi join · palantir/docs/foundry/pb-functions-transform/complexSemiJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/complexSemiJoinV1/
+- Compute if expression absent · palantir/docs/foundry/pb-functions-transform/computeExpressionIfAbsentV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/computeExpressionIfAbsentV1/
+- Date distribution · palantir/docs/foundry/pb-functions-transform/dateDistributionV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/dateDistributionV1/
+- Drop duplicates · palantir/docs/foundry/pb-functions-transform/dropDuplicatesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/dropDuplicatesV1/
+- Drop columns · palantir/docs/foundry/pb-functions-transform/dropV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/dropV1/
+- Empty file · palantir/docs/foundry/pb-functions-transform/emptyFileV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/emptyFileV1/
+- Empty media set file · palantir/docs/foundry/pb-functions-transform/emptyMediaSetFileV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/emptyMediaSetFileV1/
+- Empty table · palantir/docs/foundry/pb-functions-transform/emptyTableV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/emptyTableV1/
+- Extract rows from a dataset of email files · palantir/docs/foundry/pb-functions-transform/extractEmailDataAsRowsV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/extractEmailDataAsRowsV1/
+- Extract file metadata from dataset as rows · palantir/docs/foundry/pb-functions-transform/extractFileMetadataAsRowsV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/extractFileMetadataAsRowsV1/
+- Filter files · palantir/docs/foundry/pb-functions-transform/filterFilesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/filterFilesV1/
+- Filter · palantir/docs/foundry/pb-functions-transform/filterV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/filterV1/
+- First union by name · palantir/docs/foundry/pb-functions-transform/firstUnionByNameV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/firstUnionByNameV1/
+- Flatten struct · palantir/docs/foundry/pb-functions-transform/flattenStructV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/flattenStructV2/
+- Frequent pattern growth · palantir/docs/foundry/pb-functions-transform/fpGrowthV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/fpGrowthV1/
+- Outer caching join · palantir/docs/foundry/pb-functions-transform/frontendOuterCachingJoinV3.md · https://www.palantir.com/docs/foundry/pb-functions-transform/frontendOuterCachingJoinV3/
+- Geo distance inner join · palantir/docs/foundry/pb-functions-transform/geoDistanceInnerJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoDistanceInnerJoinV1/
+- Geo distance left join · palantir/docs/foundry/pb-functions-transform/geoDistanceLeftJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoDistanceLeftJoinV1/
+- Geo intersection left anti join · palantir/docs/foundry/pb-functions-transform/geoIntersectionAntiJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionAntiJoinV1/
+- Geo intersection inner join · palantir/docs/foundry/pb-functions-transform/geoIntersectionInnerJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionInnerJoinV1/
+- Geometry intersection join · palantir/docs/foundry/pb-functions-transform/geoIntersectionJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionJoinV1/
+- Geo intersection left join · palantir/docs/foundry/pb-functions-transform/geoIntersectionLeftJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoIntersectionLeftJoinV1/
+- Geometry knn inner join · palantir/docs/foundry/pb-functions-transform/geoKnnInnerJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoKnnInnerJoinV1/
+- Geometry knn left join · palantir/docs/foundry/pb-functions-transform/geoKnnLeftJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoKnnLeftJoinV1/
+- GeoPoint-to-GeoPoint 3d distance inner join · palantir/docs/foundry/pb-functions-transform/geoPointToPoint3dDistanceInnerJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/geoPointToPoint3dDistanceInnerJoinV1/
+- Extract many struct fields · palantir/docs/foundry/pb-functions-transform/getManyStructFieldsV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/getManyStructFieldsV1/
+- Heartbeat detection · palantir/docs/foundry/pb-functions-transform/heartbeatDetectionV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/heartbeatDetectionV2/
+- Join · palantir/docs/foundry/pb-functions-transform/joinV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/joinV2/
+- Keeps duplicates · palantir/docs/foundry/pb-functions-transform/keepDuplicatesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/keepDuplicatesV1/
+- Key by · palantir/docs/foundry/pb-functions-transform/keyByV3.md · https://www.palantir.com/docs/foundry/pb-functions-transform/keyByV3/
+- K-means clustering · palantir/docs/foundry/pb-functions-transform/kmeansV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/kmeansV1/
+- Left lookup join · palantir/docs/foundry/pb-functions-transform/leftLookupJoinV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/leftLookupJoinV2/
+- Get media references (datasets) · palantir/docs/foundry/pb-functions-transform/loadMediaReferencesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/loadMediaReferencesV1/
+- Convert media set to table rows · palantir/docs/foundry/pb-functions-transform/loadMediaSetReferencesV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/loadMediaSetReferencesV2/
+- Manually entered table · palantir/docs/foundry/pb-functions-transform/manuallyEnteredTableV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/manuallyEnteredTableV1/
+- Mapping join · palantir/docs/foundry/pb-functions-transform/mappingJoinV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/mappingJoinV1/
+- Narrow union by name · palantir/docs/foundry/pb-functions-transform/narrowUnionByNameV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/narrowUnionByNameV1/
+- New operator chain · palantir/docs/foundry/pb-functions-transform/newOperatorChainV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/newOperatorChainV1/
+- Normalize column names · palantir/docs/foundry/pb-functions-transform/normalizeColumnNamesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/normalizeColumnNamesV1/
+- Numeric distribution · palantir/docs/foundry/pb-functions-transform/numericDistributionV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/numericDistributionV2/
+- Outer caching join · palantir/docs/foundry/pb-functions-transform/outerCachingJoinV3.md · https://www.palantir.com/docs/foundry/pb-functions-transform/outerCachingJoinV3/
+- Extract rows from a CSV file · palantir/docs/foundry/pb-functions-transform/parseCsvV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseCsvV1/
+- Extract rows from an Excel file · palantir/docs/foundry/pb-functions-transform/parseExcelV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseExcelV2/
+- Extract rows from a GeoJSON file · palantir/docs/foundry/pb-functions-transform/parseGeoJsonV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseGeoJsonV1/
+- Extract rows from a JSON file · palantir/docs/foundry/pb-functions-transform/parseJsonV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseJsonV1/
+- Parse KML files into geometry lists · palantir/docs/foundry/pb-functions-transform/parseKmlFilesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseKmlFilesV1/
+- Extract rows from shapefile · palantir/docs/foundry/pb-functions-transform/parseShapefileV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseShapefileV1/
+- Extract rows from a dataset of text files · palantir/docs/foundry/pb-functions-transform/parseTextFileV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/parseTextFileV1/
+- Pivot · palantir/docs/foundry/pb-functions-transform/pivotV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/pivotV1/
+- Apply to multiple columns · palantir/docs/foundry/pb-functions-transform/projectOnConditionV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/projectOnConditionV1/
+- Apply multiple expressions · palantir/docs/foundry/pb-functions-transform/projectV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/projectV1/
+- Range · palantir/docs/foundry/pb-functions-transform/rangeV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/rangeV1/
+- Rename columns · palantir/docs/foundry/pb-functions-transform/renameColumnsV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/renameColumnsV1/
+- Repartition data · palantir/docs/foundry/pb-functions-transform/repartitionV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/repartitionV1/
+- Rollup · palantir/docs/foundry/pb-functions-transform/rollUpV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/rollUpV1/
+- Row size · palantir/docs/foundry/pb-functions-transform/rowSizeV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/rowSizeV1/
+- Select columns · palantir/docs/foundry/pb-functions-transform/selectV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/selectV1/
+- Sort · palantir/docs/foundry/pb-functions-transform/sortV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/sortV2/
+- Split on condition · palantir/docs/foundry/pb-functions-transform/splitOnConditionV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/splitOnConditionV1/
+- Text block · palantir/docs/foundry/pb-functions-transform/textBlockV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/textBlockV1/
+- Time bounded drop duplicates · palantir/docs/foundry/pb-functions-transform/timeBoundedDropDuplicatesV3.md · https://www.palantir.com/docs/foundry/pb-functions-transform/timeBoundedDropDuplicatesV3/
+- Time bounded drop out of order · palantir/docs/foundry/pb-functions-transform/timeBoundedDropOutOfOrderTransformV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/timeBoundedDropOutOfOrderTransformV1/
+- Time bounded event time sort · palantir/docs/foundry/pb-functions-transform/timeBoundedEventTimeSortV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/timeBoundedEventTimeSortV1/
+- Top rows · palantir/docs/foundry/pb-functions-transform/topRowV2.md · https://www.palantir.com/docs/foundry/pb-functions-transform/topRowV2/
+- Decompress gzip files · palantir/docs/foundry/pb-functions-transform/ungzipFilesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/ungzipFilesV1/
+- Union by name · palantir/docs/foundry/pb-functions-transform/unionByNameV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/unionByNameV1/
+- Union files · palantir/docs/foundry/pb-functions-transform/unionFilesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/unionFilesV1/
+- Unpivot · palantir/docs/foundry/pb-functions-transform/unpivotV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/unpivotV1/
+- Decompress tar files · palantir/docs/foundry/pb-functions-transform/untarFilesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/untarFilesV1/
+- Unzip files · palantir/docs/foundry/pb-functions-transform/unzipFilesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/unzipFilesV1/
+- Uppercase column names · palantir/docs/foundry/pb-functions-transform/uppercaseColumnNamesV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/uppercaseColumnNamesV1/
+- Wide union by name · palantir/docs/foundry/pb-functions-transform/wideUnionByNameV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/wideUnionByNameV1/
+- Window · palantir/docs/foundry/pb-functions-transform/windowV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/windowV1/
+- Project over window · palantir/docs/foundry/pb-functions-transform/windowedProjectV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/windowedProjectV1/
+- Extract rows from an XML file · palantir/docs/foundry/pb-functions-transform/xmlTagExtractV1.md · https://www.palantir.com/docs/foundry/pb-functions-transform/xmlTagExtractV1/
 
-## foundry/quiver (289/289 copied)
+## foundry/peer-manager (12/12 copied)
 
-- Canvas mode · palantir/docs/foundry/quiver/analysis-canvas.md · https://www.palantir.com/docs/foundry/quiver/analysis-canvas/
-- Data model · palantir/docs/foundry/quiver/analysis-data-model.md · https://www.palantir.com/docs/foundry/quiver/analysis-data-model/
-- Global identifiers · palantir/docs/foundry/quiver/analysis-global-identifiers.md · https://www.palantir.com/docs/foundry/quiver/analysis-global-identifiers/
-- Graph color groups · palantir/docs/foundry/quiver/analysis-graph-color-groups.md · https://www.palantir.com/docs/foundry/quiver/analysis-graph-color-groups/
-- Organize and filter the graph · palantir/docs/foundry/quiver/analysis-graph-organization.md · https://www.palantir.com/docs/foundry/quiver/analysis-graph-organization/
-- Graph mode · palantir/docs/foundry/quiver/analysis-graph.md · https://www.palantir.com/docs/foundry/quiver/analysis-graph/
-- Saving and sharing · palantir/docs/foundry/quiver/analysis-save-share.md · https://www.palantir.com/docs/foundry/quiver/analysis-save-share/
-- Settings · palantir/docs/foundry/quiver/analysis-settings.md · https://www.palantir.com/docs/foundry/quiver/analysis-settings/
-- Analysis toolbars · palantir/docs/foundry/quiver/analysis-toolbars.md · https://www.palantir.com/docs/foundry/quiver/analysis-toolbars/
-- Analysis types · palantir/docs/foundry/quiver/analysis-types.md · https://www.palantir.com/docs/foundry/quiver/analysis-types/
-- Action button · palantir/docs/foundry/quiver/card-action-button.md · https://www.palantir.com/docs/foundry/quiver/card-action-button/
-- After · palantir/docs/foundry/quiver/card-after.md · https://www.palantir.com/docs/foundry/quiver/card-after/
-- Align series to event set · palantir/docs/foundry/quiver/card-align-series-to-event-set.md · https://www.palantir.com/docs/foundry/quiver/card-align-series-to-event-set/
-- Align to date · palantir/docs/foundry/quiver/card-align-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-align-to-date/
-- Array contains · palantir/docs/foundry/quiver/card-array-contains.md · https://www.palantir.com/docs/foundry/quiver/card-array-contains/
-- Array end · palantir/docs/foundry/quiver/card-array-end.md · https://www.palantir.com/docs/foundry/quiver/card-array-end/
-- Array join · palantir/docs/foundry/quiver/card-array-join.md · https://www.palantir.com/docs/foundry/quiver/card-array-join/
-- Array length · palantir/docs/foundry/quiver/card-array-length.md · https://www.palantir.com/docs/foundry/quiver/card-array-length/
-- Array sort · palantir/docs/foundry/quiver/card-array-sort.md · https://www.palantir.com/docs/foundry/quiver/card-array-sort/
-- Array start · palantir/docs/foundry/quiver/card-array-start.md · https://www.palantir.com/docs/foundry/quiver/card-array-start/
-- Backing object from time series · palantir/docs/foundry/quiver/card-backing-object-from-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-backing-object-from-time-series/
-- Bar chart · palantir/docs/foundry/quiver/card-bar-chart.md · https://www.palantir.com/docs/foundry/quiver/card-bar-chart/
-- Before · palantir/docs/foundry/quiver/card-before.md · https://www.palantir.com/docs/foundry/quiver/card-before/
-- Between (inclusive) · palantir/docs/foundry/quiver/card-between-inclusive.md · https://www.palantir.com/docs/foundry/quiver/card-between-inclusive/
-- Bollinger bands · palantir/docs/foundry/quiver/card-bollinger-bands.md · https://www.palantir.com/docs/foundry/quiver/card-bollinger-bands/
-- Boolean formula · palantir/docs/foundry/quiver/card-boolean-formula.md · https://www.palantir.com/docs/foundry/quiver/card-boolean-formula/
-- Boolean parameter · palantir/docs/foundry/quiver/card-boolean-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-boolean-parameter/
-- Categorical formula plot · palantir/docs/foundry/quiver/card-categorical-formula-plot.md · https://www.palantir.com/docs/foundry/quiver/card-categorical-formula-plot/
-- Categorical plot from dataset · palantir/docs/foundry/quiver/card-categorical-plot-dataset.md · https://www.palantir.com/docs/foundry/quiver/card-categorical-plot-dataset/
-- Categorical scatter plot · palantir/docs/foundry/quiver/card-categorical-scatter-plot.md · https://www.palantir.com/docs/foundry/quiver/card-categorical-scatter-plot/
-- Ceiling · palantir/docs/foundry/quiver/card-ceiling.md · https://www.palantir.com/docs/foundry/quiver/card-ceiling/
-- Coalesce time series · palantir/docs/foundry/quiver/card-coalesce-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-coalesce-time-series/
-- Coalesce · palantir/docs/foundry/quiver/card-coalesce.md · https://www.palantir.com/docs/foundry/quiver/card-coalesce/
-- Code function object set · palantir/docs/foundry/quiver/card-code-function-object-set.md · https://www.palantir.com/docs/foundry/quiver/card-code-function-object-set/
-- Code function time series · palantir/docs/foundry/quiver/card-code-function-timeseries.md · https://www.palantir.com/docs/foundry/quiver/card-code-function-timeseries/
-- Code function value · palantir/docs/foundry/quiver/card-code-function-value.md · https://www.palantir.com/docs/foundry/quiver/card-code-function-value/
-- Combine time series · palantir/docs/foundry/quiver/card-combine-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-combine-time-series/
-- Concatenate · palantir/docs/foundry/quiver/card-concatenate.md · https://www.palantir.com/docs/foundry/quiver/card-concatenate/
-- Contains · palantir/docs/foundry/quiver/card-contains.md · https://www.palantir.com/docs/foundry/quiver/card-contains/
-- Correlation matrix · palantir/docs/foundry/quiver/card-correlation-matrix.md · https://www.palantir.com/docs/foundry/quiver/card-correlation-matrix/
-- Create array · palantir/docs/foundry/quiver/card-create-array.md · https://www.palantir.com/docs/foundry/quiver/card-create-array/
-- Create range · palantir/docs/foundry/quiver/card-create-range.md · https://www.palantir.com/docs/foundry/quiver/card-create-range/
-- Create values · palantir/docs/foundry/quiver/card-create-values.md · https://www.palantir.com/docs/foundry/quiver/card-create-values/
-- Cross filter · palantir/docs/foundry/quiver/card-cross-filter.md · https://www.palantir.com/docs/foundry/quiver/card-cross-filter/
-- Cross join transform tables · palantir/docs/foundry/quiver/card-cross-join-transform-tables.md · https://www.palantir.com/docs/foundry/quiver/card-cross-join-transform-tables/
-- Cumulative aggregate · palantir/docs/foundry/quiver/card-cumulative-aggregate.md · https://www.palantir.com/docs/foundry/quiver/card-cumulative-aggregate/
-- Custom plot (transform table) · palantir/docs/foundry/quiver/card-custom-plot.md · https://www.palantir.com/docs/foundry/quiver/card-custom-plot/
-- Dataset SQL · palantir/docs/foundry/quiver/card-dataset-sql.md · https://www.palantir.com/docs/foundry/quiver/card-dataset-sql/
-- Date difference · palantir/docs/foundry/quiver/card-date-difference.md · https://www.palantir.com/docs/foundry/quiver/card-date-difference/
-- Date to string · palantir/docs/foundry/quiver/card-date-to-string.md · https://www.palantir.com/docs/foundry/quiver/card-date-to-string/
-- Date/time parameter · palantir/docs/foundry/quiver/card-datetime-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-datetime-parameter/
-- Date/time range parameter · palantir/docs/foundry/quiver/card-datetime-range-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-datetime-range-parameter/
-- Day of month · palantir/docs/foundry/quiver/card-day-of-month.md · https://www.palantir.com/docs/foundry/quiver/card-day-of-month/
-- Day of week · palantir/docs/foundry/quiver/card-day-of-week.md · https://www.palantir.com/docs/foundry/quiver/card-day-of-week/
-- Day of year · palantir/docs/foundry/quiver/card-day-of-year.md · https://www.palantir.com/docs/foundry/quiver/card-day-of-year/
-- Day to date · palantir/docs/foundry/quiver/card-day-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-day-to-date/
-- Deduplicate event set · palantir/docs/foundry/quiver/card-deduplicate-event-set.md · https://www.palantir.com/docs/foundry/quiver/card-deduplicate-event-set/
-- Defined by property · palantir/docs/foundry/quiver/card-defined-by-property.md · https://www.palantir.com/docs/foundry/quiver/card-defined-by-property/
-- Derivative · palantir/docs/foundry/quiver/card-derivative.md · https://www.palantir.com/docs/foundry/quiver/card-derivative/
-- Derived property from function on objects · palantir/docs/foundry/quiver/card-derived-property-from-function-on-objects.md · https://www.palantir.com/docs/foundry/quiver/card-derived-property-from-function-on-objects/
-- Does not contain · palantir/docs/foundry/quiver/card-does-not-contain.md · https://www.palantir.com/docs/foundry/quiver/card-does-not-contain/
-- DSP filter · palantir/docs/foundry/quiver/card-dsp-filter.md · https://www.palantir.com/docs/foundry/quiver/card-dsp-filter/
-- Duration unit parameter · palantir/docs/foundry/quiver/card-duration-unit-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-duration-unit-parameter/
-- Edit values · palantir/docs/foundry/quiver/card-edit-values.md · https://www.palantir.com/docs/foundry/quiver/card-edit-values/
-- Ends with · palantir/docs/foundry/quiver/card-ends-with.md · https://www.palantir.com/docs/foundry/quiver/card-ends-with/
-- Enum value at time · palantir/docs/foundry/quiver/card-enum-value-at-time.md · https://www.palantir.com/docs/foundry/quiver/card-enum-value-at-time/
-- Equal to · palantir/docs/foundry/quiver/card-equal-to.md · https://www.palantir.com/docs/foundry/quiver/card-equal-to/
-- Event comparison plot · palantir/docs/foundry/quiver/card-event-comparison-plot.md · https://www.palantir.com/docs/foundry/quiver/card-event-comparison-plot/
-- Event indicator series · palantir/docs/foundry/quiver/card-event-indicator-series.md · https://www.palantir.com/docs/foundry/quiver/card-event-indicator-series/
-- Event set from ranges · palantir/docs/foundry/quiver/card-event-set-from-ranges.md · https://www.palantir.com/docs/foundry/quiver/card-event-set-from-ranges/
-- Event set from tabular data · palantir/docs/foundry/quiver/card-event-set-from-tabular-data.md · https://www.palantir.com/docs/foundry/quiver/card-event-set-from-tabular-data/
-- Event statistics · palantir/docs/foundry/quiver/card-event-statistics.md · https://www.palantir.com/docs/foundry/quiver/card-event-statistics/
-- Expression · palantir/docs/foundry/quiver/card-expression.md · https://www.palantir.com/docs/foundry/quiver/card-expression/
-- Extract time series bound · palantir/docs/foundry/quiver/card-extract-time-series-bound.md · https://www.palantir.com/docs/foundry/quiver/card-extract-time-series-bound/
-- Filter dataset · palantir/docs/foundry/quiver/card-filter-dataset.md · https://www.palantir.com/docs/foundry/quiver/card-filter-dataset/
-- Filter object set · palantir/docs/foundry/quiver/card-filter-object-set.md · https://www.palantir.com/docs/foundry/quiver/card-filter-object-set/
-- Filter time series · palantir/docs/foundry/quiver/card-filter-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-filter-time-series/
-- Filter transform table · palantir/docs/foundry/quiver/card-filter-transform-table.md · https://www.palantir.com/docs/foundry/quiver/card-filter-transform-table/
-- Find and replace · palantir/docs/foundry/quiver/card-find-and-replace.md · https://www.palantir.com/docs/foundry/quiver/card-find-and-replace/
-- Floor · palantir/docs/foundry/quiver/card-floor.md · https://www.palantir.com/docs/foundry/quiver/card-floor/
-- Foundry dataset · palantir/docs/foundry/quiver/card-foundry-dataset-beta.md · https://www.palantir.com/docs/foundry/quiver/card-foundry-dataset-beta/
-- Code function categorical plot · palantir/docs/foundry/quiver/card-function-on-objects-plot.md · https://www.palantir.com/docs/foundry/quiver/card-function-on-objects-plot/
-- Greater than or equal to · palantir/docs/foundry/quiver/card-greater-than-or-equal-to.md · https://www.palantir.com/docs/foundry/quiver/card-greater-than-or-equal-to/
-- Greater than · palantir/docs/foundry/quiver/card-greater-than.md · https://www.palantir.com/docs/foundry/quiver/card-greater-than/
-- Group by · palantir/docs/foundry/quiver/card-group-by.md · https://www.palantir.com/docs/foundry/quiver/card-group-by/
-- Grouped time series plot · palantir/docs/foundry/quiver/card-grouped-time-series-plot.md · https://www.palantir.com/docs/foundry/quiver/card-grouped-time-series-plot/
-- Heat grid · palantir/docs/foundry/quiver/card-heat-grid.md · https://www.palantir.com/docs/foundry/quiver/card-heat-grid/
-- Hour of day · palantir/docs/foundry/quiver/card-hour-of-day.md · https://www.palantir.com/docs/foundry/quiver/card-hour-of-day/
-- Import saved object set · palantir/docs/foundry/quiver/card-import-saved-object-set.md · https://www.palantir.com/docs/foundry/quiver/card-import-saved-object-set/
-- Integral · palantir/docs/foundry/quiver/card-integral.md · https://www.palantir.com/docs/foundry/quiver/card-integral/
-- Is not · palantir/docs/foundry/quiver/card-is-not.md · https://www.palantir.com/docs/foundry/quiver/card-is-not/
-- Is · palantir/docs/foundry/quiver/card-is.md · https://www.palantir.com/docs/foundry/quiver/card-is/
-- Join datasets · palantir/docs/foundry/quiver/card-join-datasets.md · https://www.palantir.com/docs/foundry/quiver/card-join-datasets/
-- Join to linked objects · palantir/docs/foundry/quiver/card-join-to-linked-objects.md · https://www.palantir.com/docs/foundry/quiver/card-join-to-linked-objects/
-- Join to transform table · palantir/docs/foundry/quiver/card-join-to-transform-table.md · https://www.palantir.com/docs/foundry/quiver/card-join-to-transform-table/
-- Joined group by · palantir/docs/foundry/quiver/card-joined-group-by.md · https://www.palantir.com/docs/foundry/quiver/card-joined-group-by/
-- Latest value for enum time series · palantir/docs/foundry/quiver/card-latest-value-for-enum-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-latest-value-for-enum-time-series/
-- Less than or equal to · palantir/docs/foundry/quiver/card-less-than-or-equal-to.md · https://www.palantir.com/docs/foundry/quiver/card-less-than-or-equal-to/
-- Less than · palantir/docs/foundry/quiver/card-less-than.md · https://www.palantir.com/docs/foundry/quiver/card-less-than/
-- Line chart · palantir/docs/foundry/quiver/card-line-chart.md · https://www.palantir.com/docs/foundry/quiver/card-line-chart/
-- Linear aggregation · palantir/docs/foundry/quiver/card-linear-aggregation.md · https://www.palantir.com/docs/foundry/quiver/card-linear-aggregation/
-- Linked event set · palantir/docs/foundry/quiver/card-linked-event-set.md · https://www.palantir.com/docs/foundry/quiver/card-linked-event-set/
-- Linked series aggregation · palantir/docs/foundry/quiver/card-linked-series-aggregation.md · https://www.palantir.com/docs/foundry/quiver/card-linked-series-aggregation/
-- List · palantir/docs/foundry/quiver/card-list.md · https://www.palantir.com/docs/foundry/quiver/card-list/
-- Manual entry transform table · palantir/docs/foundry/quiver/card-manual-entry-transform-table.md · https://www.palantir.com/docs/foundry/quiver/card-manual-entry-transform-table/
-- Map · palantir/docs/foundry/quiver/card-map.md · https://www.palantir.com/docs/foundry/quiver/card-map/
-- Media property · palantir/docs/foundry/quiver/card-media-property.md · https://www.palantir.com/docs/foundry/quiver/card-media-property/
-- Month to date · palantir/docs/foundry/quiver/card-month-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-month-to-date/
-- Month · palantir/docs/foundry/quiver/card-month.md · https://www.palantir.com/docs/foundry/quiver/card-month/
-- Multi chart time series · palantir/docs/foundry/quiver/card-multi-chart-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-multi-chart-time-series/
-- Multipass attribute · palantir/docs/foundry/quiver/card-multipass-attribute.md · https://www.palantir.com/docs/foundry/quiver/card-multipass-attribute/
-- Not equal to · palantir/docs/foundry/quiver/card-not-equal-to.md · https://www.palantir.com/docs/foundry/quiver/card-not-equal-to/
-- Not on · palantir/docs/foundry/quiver/card-not-on.md · https://www.palantir.com/docs/foundry/quiver/card-not-on/
-- Number array aggregation · palantir/docs/foundry/quiver/card-number-array-aggregation.md · https://www.palantir.com/docs/foundry/quiver/card-number-array-aggregation/
-- Number to date · palantir/docs/foundry/quiver/card-number-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-number-to-date/
-- Numeric aggregation (dataset) · palantir/docs/foundry/quiver/card-numeric-aggregation-dataset.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation-dataset/
-- Numeric aggregation · palantir/docs/foundry/quiver/card-numeric-aggregation.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-aggregation/
-- Numeric formula · palantir/docs/foundry/quiver/card-numeric-formula.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-formula/
-- Numeric parameter · palantir/docs/foundry/quiver/card-numeric-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-parameter/
-- Numeric range parameter · palantir/docs/foundry/quiver/card-numeric-range-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-range-parameter/
-- Numeric range to date range · palantir/docs/foundry/quiver/card-numeric-range-to-date-range.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-range-to-date-range/
-- Numeric series formula · palantir/docs/foundry/quiver/card-numeric-series-formula.md · https://www.palantir.com/docs/foundry/quiver/card-numeric-series-formula/
-- Numerical scatter plot · palantir/docs/foundry/quiver/card-numerical-scatter-plot.md · https://www.palantir.com/docs/foundry/quiver/card-numerical-scatter-plot/
-- Object property · palantir/docs/foundry/quiver/card-object-property.md · https://www.palantir.com/docs/foundry/quiver/card-object-property/
-- Object selector · palantir/docs/foundry/quiver/card-object-selector.md · https://www.palantir.com/docs/foundry/quiver/card-object-selector/
-- Object set dataset · palantir/docs/foundry/quiver/card-object-set-dataset.md · https://www.palantir.com/docs/foundry/quiver/card-object-set-dataset/
-- Object view · palantir/docs/foundry/quiver/card-object-view.md · https://www.palantir.com/docs/foundry/quiver/card-object-view/
-- On or after · palantir/docs/foundry/quiver/card-on-or-after.md · https://www.palantir.com/docs/foundry/quiver/card-on-or-after/
-- On or before · palantir/docs/foundry/quiver/card-on-or-before.md · https://www.palantir.com/docs/foundry/quiver/card-on-or-before/
-- On · palantir/docs/foundry/quiver/card-on.md · https://www.palantir.com/docs/foundry/quiver/card-on/
-- Ontology SQL · palantir/docs/foundry/quiver/card-ontology-sql.md · https://www.palantir.com/docs/foundry/quiver/card-ontology-sql/
-- Overlay chart · palantir/docs/foundry/quiver/card-overlay-chart.md · https://www.palantir.com/docs/foundry/quiver/card-overlay-chart/
-- Periodic aggregate · palantir/docs/foundry/quiver/card-periodic-aggregate.md · https://www.palantir.com/docs/foundry/quiver/card-periodic-aggregate/
-- Pie chart · palantir/docs/foundry/quiver/card-pie-chart.md · https://www.palantir.com/docs/foundry/quiver/card-pie-chart/
-- Pivot table · palantir/docs/foundry/quiver/card-pivot-table.md · https://www.palantir.com/docs/foundry/quiver/card-pivot-table/
-- Pivot transform table · palantir/docs/foundry/quiver/card-pivot-transform-table.md · https://www.palantir.com/docs/foundry/quiver/card-pivot-transform-table/
-- Property value select parameter · palantir/docs/foundry/quiver/card-property-value-select-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-property-value-select-parameter/
-- Range end · palantir/docs/foundry/quiver/card-range-end.md · https://www.palantir.com/docs/foundry/quiver/card-range-end/
-- Range start · palantir/docs/foundry/quiver/card-range-start.md · https://www.palantir.com/docs/foundry/quiver/card-range-start/
-- Reference profile bounds · palantir/docs/foundry/quiver/card-reference-profile-bounds.md · https://www.palantir.com/docs/foundry/quiver/card-reference-profile-bounds/
-- Relative time [Sunset] · palantir/docs/foundry/quiver/card-relative-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-relative-time-series/
-- Rename columns · palantir/docs/foundry/quiver/card-rename-columns.md · https://www.palantir.com/docs/foundry/quiver/card-rename-columns/
-- Rolling aggregate · palantir/docs/foundry/quiver/card-rolling-aggregate.md · https://www.palantir.com/docs/foundry/quiver/card-rolling-aggregate/
-- Row number · palantir/docs/foundry/quiver/card-row-number.md · https://www.palantir.com/docs/foundry/quiver/card-row-number/
-- Sample · palantir/docs/foundry/quiver/card-sample.md · https://www.palantir.com/docs/foundry/quiver/card-sample/
-- Scatter plot regression coefficients · palantir/docs/foundry/quiver/card-scatter-plot-regression-coefficients.md · https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression-coefficients/
-- Scatter plot regression · palantir/docs/foundry/quiver/card-scatter-plot-regression.md · https://www.palantir.com/docs/foundry/quiver/card-scatter-plot-regression/
-- Segment formula plot · palantir/docs/foundry/quiver/card-segment-formula-plot.md · https://www.palantir.com/docs/foundry/quiver/card-segment-formula-plot/
-- Segment statistics [Sunset] · palantir/docs/foundry/quiver/card-segment-statistics.md · https://www.palantir.com/docs/foundry/quiver/card-segment-statistics/
-- Select columns · palantir/docs/foundry/quiver/card-select-columns.md · https://www.palantir.com/docs/foundry/quiver/card-select-columns/
-- Set math (dataset) · palantir/docs/foundry/quiver/card-set-math-dataset.md · https://www.palantir.com/docs/foundry/quiver/card-set-math-dataset/
-- Set math · palantir/docs/foundry/quiver/card-set-math.md · https://www.palantir.com/docs/foundry/quiver/card-set-math/
-- Shift date/time · palantir/docs/foundry/quiver/card-shift-datetime.md · https://www.palantir.com/docs/foundry/quiver/card-shift-datetime/
-- Shift time series · palantir/docs/foundry/quiver/card-shift-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-shift-time-series/
-- Split · palantir/docs/foundry/quiver/card-split.md · https://www.palantir.com/docs/foundry/quiver/card-split/
-- Starts with · palantir/docs/foundry/quiver/card-starts-with.md · https://www.palantir.com/docs/foundry/quiver/card-starts-with/
-- Static time · palantir/docs/foundry/quiver/card-static-time.md · https://www.palantir.com/docs/foundry/quiver/card-static-time/
-- Status filter · palantir/docs/foundry/quiver/card-status-filter.md · https://www.palantir.com/docs/foundry/quiver/card-status-filter/
-- Stepped array · palantir/docs/foundry/quiver/card-stepped-array.md · https://www.palantir.com/docs/foundry/quiver/card-stepped-array/
-- String array parameter · palantir/docs/foundry/quiver/card-string-array-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-string-array-parameter/
-- String parameter · palantir/docs/foundry/quiver/card-string-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-string-parameter/
-- String selector · palantir/docs/foundry/quiver/card-string-selector.md · https://www.palantir.com/docs/foundry/quiver/card-string-selector/
-- String to Boolean · palantir/docs/foundry/quiver/card-string-to-boolean.md · https://www.palantir.com/docs/foundry/quiver/card-string-to-boolean/
-- String to date · palantir/docs/foundry/quiver/card-string-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-string-to-date/
-- String to number · palantir/docs/foundry/quiver/card-string-to-number.md · https://www.palantir.com/docs/foundry/quiver/card-string-to-number/
-- Strings to booleans · palantir/docs/foundry/quiver/card-strings-to-booleans.md · https://www.palantir.com/docs/foundry/quiver/card-strings-to-booleans/
-- Strings to dates · palantir/docs/foundry/quiver/card-strings-to-dates.md · https://www.palantir.com/docs/foundry/quiver/card-strings-to-dates/
-- Strings to numbers · palantir/docs/foundry/quiver/card-strings-to-numbers.md · https://www.palantir.com/docs/foundry/quiver/card-strings-to-numbers/
-- Substring · palantir/docs/foundry/quiver/card-substring.md · https://www.palantir.com/docs/foundry/quiver/card-substring/
-- Switch to linked object set · palantir/docs/foundry/quiver/card-switch-to-linked-object-set.md · https://www.palantir.com/docs/foundry/quiver/card-switch-to-linked-object-set/
-- Table · palantir/docs/foundry/quiver/card-table.md · https://www.palantir.com/docs/foundry/quiver/card-table/
-- Tabular time series · palantir/docs/foundry/quiver/card-tabular-time-series.md · https://www.palantir.com/docs/foundry/quiver/card-tabular-time-series/
-- Time series bounds · palantir/docs/foundry/quiver/card-time-series-bounds.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-bounds/
-- Time series distribution · palantir/docs/foundry/quiver/card-time-series-distribution.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-distribution/
-- Time series end date · palantir/docs/foundry/quiver/card-time-series-end-date.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-end-date/
-- Time series forecast · palantir/docs/foundry/quiver/card-time-series-forecast.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-forecast/
-- Time series formula · palantir/docs/foundry/quiver/card-time-series-formula.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-formula/
-- Time series heat grid · palantir/docs/foundry/quiver/card-time-series-heat-grid.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-heat-grid/
-- Time series numeric aggregation · palantir/docs/foundry/quiver/card-time-series-numeric-aggregation.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-numeric-aggregation/
-- Time series property · palantir/docs/foundry/quiver/card-time-series-property.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-property/
-- Time series regression coefficients · palantir/docs/foundry/quiver/card-time-series-regression-coefficients.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-regression-coefficients/
-- Time series regression · palantir/docs/foundry/quiver/card-time-series-regression.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-regression/
-- Time series scatter plot · palantir/docs/foundry/quiver/card-time-series-scatter-plot.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-scatter-plot/
-- Time series search · palantir/docs/foundry/quiver/card-time-series-search.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-search/
-- Time series start date · palantir/docs/foundry/quiver/card-time-series-start-date.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-start-date/
-- Time series sync · palantir/docs/foundry/quiver/card-time-series-sync.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-sync/
-- Time series unit · palantir/docs/foundry/quiver/card-time-series-unit.md · https://www.palantir.com/docs/foundry/quiver/card-time-series-unit/
-- Time shift event set · palantir/docs/foundry/quiver/card-time-shift-event-set.md · https://www.palantir.com/docs/foundry/quiver/card-time-shift-event-set/
-- To lower case · palantir/docs/foundry/quiver/card-to-lower-case.md · https://www.palantir.com/docs/foundry/quiver/card-to-lower-case/
-- To upper case · palantir/docs/foundry/quiver/card-to-upper-case.md · https://www.palantir.com/docs/foundry/quiver/card-to-upper-case/
-- Transform table aggregation · palantir/docs/foundry/quiver/card-transform-table-aggregation.md · https://www.palantir.com/docs/foundry/quiver/card-transform-table-aggregation/
-- Transform table column values · palantir/docs/foundry/quiver/card-transform-table-column-values.md · https://www.palantir.com/docs/foundry/quiver/card-transform-table-column-values/
-- Categorical plot from transform table · palantir/docs/foundry/quiver/card-transform-table-plot.md · https://www.palantir.com/docs/foundry/quiver/card-transform-table-plot/
-- Transform table row selector · palantir/docs/foundry/quiver/card-transform-table-row-selector.md · https://www.palantir.com/docs/foundry/quiver/card-transform-table-row-selector/
-- Transform table · palantir/docs/foundry/quiver/card-transform-table.md · https://www.palantir.com/docs/foundry/quiver/card-transform-table/
-- Union (transform table) · palantir/docs/foundry/quiver/card-union-transform-table.md · https://www.palantir.com/docs/foundry/quiver/card-union-transform-table/
-- Unique column values (dataset) · palantir/docs/foundry/quiver/card-unique-column-values-dataset.md · https://www.palantir.com/docs/foundry/quiver/card-unique-column-values-dataset/
-- Unique property values · palantir/docs/foundry/quiver/card-unique-property-values.md · https://www.palantir.com/docs/foundry/quiver/card-unique-property-values/
-- Unique values · palantir/docs/foundry/quiver/card-unique-values.md · https://www.palantir.com/docs/foundry/quiver/card-unique-values/
-- Value at index · palantir/docs/foundry/quiver/card-value-at-index.md · https://www.palantir.com/docs/foundry/quiver/card-value-at-index/
-- Value at time · palantir/docs/foundry/quiver/card-value-at-time.md · https://www.palantir.com/docs/foundry/quiver/card-value-at-time/
-- Vega plot · palantir/docs/foundry/quiver/card-vega-plot.md · https://www.palantir.com/docs/foundry/quiver/card-vega-plot/
-- Visual function boolean · palantir/docs/foundry/quiver/card-visual-function-boolean.md · https://www.palantir.com/docs/foundry/quiver/card-visual-function-boolean/
-- Visual function date/time · palantir/docs/foundry/quiver/card-visual-function-datetime.md · https://www.palantir.com/docs/foundry/quiver/card-visual-function-datetime/
-- Visual function metric · palantir/docs/foundry/quiver/card-visual-function-metric.md · https://www.palantir.com/docs/foundry/quiver/card-visual-function-metric/
-- Visual function property select · palantir/docs/foundry/quiver/card-visual-function-property-select.md · https://www.palantir.com/docs/foundry/quiver/card-visual-function-property-select/
-- Visual function string · palantir/docs/foundry/quiver/card-visual-function-string.md · https://www.palantir.com/docs/foundry/quiver/card-visual-function-string/
-- Visual function time range · palantir/docs/foundry/quiver/card-visual-function-time-range.md · https://www.palantir.com/docs/foundry/quiver/card-visual-function-time-range/
-- Waterfall plot · palantir/docs/foundry/quiver/card-waterfall-plot.md · https://www.palantir.com/docs/foundry/quiver/card-waterfall-plot/
-- Week to date · palantir/docs/foundry/quiver/card-week-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-week-to-date/
-- X/Y range parameter · palantir/docs/foundry/quiver/card-xy-range-parameter.md · https://www.palantir.com/docs/foundry/quiver/card-xy-range-parameter/
-- Year to date · palantir/docs/foundry/quiver/card-year-to-date.md · https://www.palantir.com/docs/foundry/quiver/card-year-to-date/
-- Year · palantir/docs/foundry/quiver/card-year.md · https://www.palantir.com/docs/foundry/quiver/card-year/
-- Formula syntax · palantir/docs/foundry/quiver/cards-formula-syntax.md · https://www.palantir.com/docs/foundry/quiver/cards-formula-syntax/
-- Formulas · palantir/docs/foundry/quiver/cards-formulas.md · https://www.palantir.com/docs/foundry/quiver/cards-formulas/
-- Array · palantir/docs/foundry/quiver/cards-index-array.md · https://www.palantir.com/docs/foundry/quiver/cards-index-array/
-- Boolean · palantir/docs/foundry/quiver/cards-index-boolean.md · https://www.palantir.com/docs/foundry/quiver/cards-index-boolean/
-- Chart · palantir/docs/foundry/quiver/cards-index-charts.md · https://www.palantir.com/docs/foundry/quiver/cards-index-charts/
-- Dataset · palantir/docs/foundry/quiver/cards-index-datasets.md · https://www.palantir.com/docs/foundry/quiver/cards-index-datasets/
-- Date/Time · palantir/docs/foundry/quiver/cards-index-datetime.md · https://www.palantir.com/docs/foundry/quiver/cards-index-datetime/
-- Display · palantir/docs/foundry/quiver/cards-index-display.md · https://www.palantir.com/docs/foundry/quiver/cards-index-display/
-- Event set · palantir/docs/foundry/quiver/cards-index-event-sets.md · https://www.palantir.com/docs/foundry/quiver/cards-index-event-sets/
-- Numeric · palantir/docs/foundry/quiver/cards-index-numeric.md · https://www.palantir.com/docs/foundry/quiver/cards-index-numeric/
-- Object · palantir/docs/foundry/quiver/cards-index-objects.md · https://www.palantir.com/docs/foundry/quiver/cards-index-objects/
-- String · palantir/docs/foundry/quiver/cards-index-string.md · https://www.palantir.com/docs/foundry/quiver/cards-index-string/
-- Table · palantir/docs/foundry/quiver/cards-index-tables.md · https://www.palantir.com/docs/foundry/quiver/cards-index-tables/
-- Time series · palantir/docs/foundry/quiver/cards-index-time-series.md · https://www.palantir.com/docs/foundry/quiver/cards-index-time-series/
-- Writeback · palantir/docs/foundry/quiver/cards-index-writeback.md · https://www.palantir.com/docs/foundry/quiver/cards-index-writeback/
-- Index of cards · palantir/docs/foundry/quiver/cards-index.md · https://www.palantir.com/docs/foundry/quiver/cards-index/
-- Interpolation · palantir/docs/foundry/quiver/cards-interpolation-usage.md · https://www.palantir.com/docs/foundry/quiver/cards-interpolation-usage/
-- Parameters · palantir/docs/foundry/quiver/cards-parameters.md · https://www.palantir.com/docs/foundry/quiver/cards-parameters/
-- Array operations · palantir/docs/foundry/quiver/cards-transform-table-index-array-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-array-operations/
-- Boolean comparisons · palantir/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-comparisons/
-- Boolean operations · palantir/docs/foundry/quiver/cards-transform-table-index-boolean-operations.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-boolean-operations/
-- Edit columns · palantir/docs/foundry/quiver/cards-transform-table-index-edit-columns.md · https://www.palantir.com/docs/foundry/quiver/cards-transform-table-index-edit-columns/
+- Configure file peering · palantir/docs/foundry/peer-manager/configure-file-peering.md · https://www.palantir.com/docs/foundry/peer-manager/configure-file-peering/
+- Configure Ontology peering · palantir/docs/foundry/peer-manager/configure-ontology-peering.md · https://www.palantir.com/docs/foundry/peer-manager/configure-ontology-peering/
+- Core concepts · palantir/docs/foundry/peer-manager/core-concepts.md · https://www.palantir.com/docs/foundry/peer-manager/core-concepts/
+- Create a peer connection · palantir/docs/foundry/peer-manager/create-a-peer-connection.md · https://www.palantir.com/docs/foundry/peer-manager/create-a-peer-connection/
+- Establish a data relay connection · palantir/docs/foundry/peer-manager/establish-data-relay-connection.md · https://www.palantir.com/docs/foundry/peer-manager/establish-data-relay-connection/
+- Establish a Multipass exchanger connection · palantir/docs/foundry/peer-manager/establish-mpx-connection.md · https://www.palantir.com/docs/foundry/peer-manager/establish-mpx-connection/
+- FAQ · palantir/docs/foundry/peer-manager/faq.md · https://www.palantir.com/docs/foundry/peer-manager/faq/
+- Ontology peering · palantir/docs/foundry/peer-manager/ontology-peering-overview.md · https://www.palantir.com/docs/foundry/peer-manager/ontology-peering-overview/
+- Overview · palantir/docs/foundry/peer-manager/overview.md · https://www.palantir.com/docs/foundry/peer-manager/overview/
+- Update a peer connection's settings · palantir/docs/foundry/peer-manager/peer-connection-settings.md · https://www.palantir.com/docs/foundry/peer-manager/peer-connection-settings/
+- Peer profiles · palantir/docs/foundry/peer-manager/peer-profiles.md · https://www.palantir.com/docs/foundry/peer-manager/peer-profiles/
+- Peering jobs · palantir/docs/foundry/peer-manager/peering-jobs.md · https://www.palantir.com/docs/foundry/peer-manager/peering-jobs/
+
+## foundry/pilot (15/15 copied)
+
+- Branches, changes, and proposals · palantir/docs/foundry/pilot/branches-and-proposals.md · https://www.palantir.com/docs/foundry/pilot/branches-and-proposals/
+- Build a custom widget · palantir/docs/foundry/pilot/build-a-widget.md · https://www.palantir.com/docs/foundry/pilot/build-a-widget/
+- Build an application · palantir/docs/foundry/pilot/build-an-application.md · https://www.palantir.com/docs/foundry/pilot/build-an-application/
+- Deploy a custom widget · palantir/docs/foundry/pilot/deploy-a-widget.md · https://www.palantir.com/docs/foundry/pilot/deploy-a-widget/
+- Deploy an application · palantir/docs/foundry/pilot/deploy-an-application.md · https://www.palantir.com/docs/foundry/pilot/deploy-an-application/
+- Getting started · palantir/docs/foundry/pilot/getting-started.md · https://www.palantir.com/docs/foundry/pilot/getting-started/
+- Import an existing project from outside Foundry · palantir/docs/foundry/pilot/import-a-project.md · https://www.palantir.com/docs/foundry/pilot/import-a-project/
+- Models and agent modes · palantir/docs/foundry/pilot/models-and-modes.md · https://www.palantir.com/docs/foundry/pilot/models-and-modes/
+- Ontology tab · palantir/docs/foundry/pilot/ontology-tab.md · https://www.palantir.com/docs/foundry/pilot/ontology-tab/
+- Overview · palantir/docs/foundry/pilot/overview.md · https://www.palantir.com/docs/foundry/pilot/overview/
+- Provide context and attachments · palantir/docs/foundry/pilot/provide-context.md · https://www.palantir.com/docs/foundry/pilot/provide-context/
+- Troubleshooting · palantir/docs/foundry/pilot/troubleshooting.md · https://www.palantir.com/docs/foundry/pilot/troubleshooting/
+- Build a to-do application · palantir/docs/foundry/pilot/tutorial-todo-application.md · https://www.palantir.com/docs/foundry/pilot/tutorial-todo-application/
+- Work with data · palantir/docs/foundry/pilot/work-with-data.md · https://www.palantir.com/docs/foundry/pilot/work-with-data/
+- Overview · palantir/docs/foundry/pilot/workspace-overview.md · https://www.palantir.com/docs/foundry/pilot/workspace-overview/
+
+## foundry/pipeline-builder (65/65 copied)
+
+- Approve a change · palantir/docs/foundry/pipeline-builder/branches-approve-a-change.md · https://www.palantir.com/docs/foundry/pipeline-builder/branches-approve-a-change/
+- Create a branch · palantir/docs/foundry/pipeline-builder/branches-create-a-branch.md · https://www.palantir.com/docs/foundry/pipeline-builder/branches-create-a-branch/
+- Fallback branches · palantir/docs/foundry/pipeline-builder/branches-fallback-branches.md · https://www.palantir.com/docs/foundry/pipeline-builder/branches-fallback-branches/
+- Overview · palantir/docs/foundry/pipeline-builder/branches-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/branches-overview/
+- Propose a change · palantir/docs/foundry/pipeline-builder/branches-propose-a-change.md · https://www.palantir.com/docs/foundry/pipeline-builder/branches-propose-a-change/
+- Branch protection · palantir/docs/foundry/pipeline-builder/branches-protected-branches.md · https://www.palantir.com/docs/foundry/pipeline-builder/branches-protected-branches/
+- Breaking changes · palantir/docs/foundry/pipeline-builder/breaking-changes.md · https://www.palantir.com/docs/foundry/pipeline-builder/breaking-changes/
+- Bulk migrate pipelines · palantir/docs/foundry/pipeline-builder/bulk-migrate-pipelines.md · https://www.palantir.com/docs/foundry/pipeline-builder/bulk-migrate-pipelines/
+- Compute profile permissions · palantir/docs/foundry/pipeline-builder/compute-profile-permissions.md · https://www.palantir.com/docs/foundry/pipeline-builder/compute-profile-permissions/
+- Core concepts · palantir/docs/foundry/pipeline-builder/core-concepts.md · https://www.palantir.com/docs/foundry/pipeline-builder/core-concepts/
+- Configure data health checks · palantir/docs/foundry/pipeline-builder/dataexpectations-configure-health-check.md · https://www.palantir.com/docs/foundry/pipeline-builder/dataexpectations-configure-health-check/
+- Overview · palantir/docs/foundry/pipeline-builder/dataexpectations-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/dataexpectations-overview/
+- Configure unit tests · palantir/docs/foundry/pipeline-builder/dataexpectations-unit-tests.md · https://www.palantir.com/docs/foundry/pipeline-builder/dataexpectations-unit-tests/
+- Add datasets · palantir/docs/foundry/pipeline-builder/datasets-add.md · https://www.palantir.com/docs/foundry/pipeline-builder/datasets-add/
+- Computation modes for batch · palantir/docs/foundry/pipeline-builder/datasets-computation-modes-for-batch.md · https://www.palantir.com/docs/foundry/pipeline-builder/datasets-computation-modes-for-batch/
+- Add generated data · palantir/docs/foundry/pipeline-builder/datasets-generated.md · https://www.palantir.com/docs/foundry/pipeline-builder/datasets-generated/
+- Overview · palantir/docs/foundry/pipeline-builder/datasets-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/datasets-overview/
+- Configure sources and dataset syncs · palantir/docs/foundry/pipeline-builder/datasets-sources.md · https://www.palantir.com/docs/foundry/pipeline-builder/datasets-sources/
+- Evaluation suite · palantir/docs/foundry/pipeline-builder/evaluation-suite.md · https://www.palantir.com/docs/foundry/pipeline-builder/evaluation-suite/
+- Export pipeline code · palantir/docs/foundry/pipeline-builder/export-pipeline.md · https://www.palantir.com/docs/foundry/pipeline-builder/export-pipeline/
+- Functions Index · palantir/docs/foundry/pipeline-builder/functions-index.md · https://www.palantir.com/docs/foundry/pipeline-builder/functions-index/
+- Build settings · palantir/docs/foundry/pipeline-builder/management-build-settings.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-build-settings/
+- Charts · palantir/docs/foundry/pipeline-builder/management-charts.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-charts/
+- Checkpoints · palantir/docs/foundry/pipeline-builder/management-checkpoints.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-checkpoints/
+- Color groups · palantir/docs/foundry/pipeline-builder/management-color-groups.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-color-groups/
+- Create custom functions · palantir/docs/foundry/pipeline-builder/management-create-custom-functions.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-create-custom-functions/
+- Folders in Pipeline Builder · palantir/docs/foundry/pipeline-builder/management-file-tree.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-file-tree/
+- Find and replace · palantir/docs/foundry/pipeline-builder/management-find-and-replace.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-find-and-replace/
+- Add an input sampling strategy · palantir/docs/foundry/pipeline-builder/management-input-sampling.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-input-sampling/
+- Job groups · palantir/docs/foundry/pipeline-builder/management-job-groups.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-job-groups/
+- Overview · palantir/docs/foundry/pipeline-builder/management-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-overview/
+- Pipeline parameters · palantir/docs/foundry/pipeline-builder/management-parameter-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-parameter-overview/
+- Show and hide nodes · palantir/docs/foundry/pipeline-builder/management-show-hide-nodes.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-show-hide-nodes/
+- Text nodes · palantir/docs/foundry/pipeline-builder/management-text-nodes.md · https://www.palantir.com/docs/foundry/pipeline-builder/management-text-nodes/
+- Add pipeline to a Marketplace product · palantir/docs/foundry/pipeline-builder/marketplace-pipeline-builder.md · https://www.palantir.com/docs/foundry/pipeline-builder/marketplace-pipeline-builder/
+- Navigation · palantir/docs/foundry/pipeline-builder/navigation.md · https://www.palantir.com/docs/foundry/pipeline-builder/navigation/
+- Null handling · palantir/docs/foundry/pipeline-builder/null-handling.md · https://www.palantir.com/docs/foundry/pipeline-builder/null-handling/
+- Add a dataset output · palantir/docs/foundry/pipeline-builder/outputs-add-dataset-output.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-dataset-output/
+- Add a geotemporal series sync output · palantir/docs/foundry/pipeline-builder/outputs-add-geotemporal-series-output.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-geotemporal-series-output/
+- Add a media set output · palantir/docs/foundry/pipeline-builder/outputs-add-media-set-output.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-media-set-output/
+- Add an Ontology output · palantir/docs/foundry/pipeline-builder/outputs-add-ontology-output.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-ontology-output/
+- Add a virtual table output · palantir/docs/foundry/pipeline-builder/outputs-add-virtual-table-output.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-add-virtual-table-output/
+- Deliver pipeline · palantir/docs/foundry/pipeline-builder/outputs-deliver-pipeline.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-deliver-pipeline/
+- Overview · palantir/docs/foundry/pipeline-builder/outputs-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-overview/
+- Preview pipeline · palantir/docs/foundry/pipeline-builder/outputs-preview-pipeline.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-preview-pipeline/
+- Remove markings on outputs and organizations · palantir/docs/foundry/pipeline-builder/outputs-remove-markings-and-organizations.md · https://www.palantir.com/docs/foundry/pipeline-builder/outputs-remove-markings-and-organizations/
+- Overview · palantir/docs/foundry/pipeline-builder/overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/overview/
+- AIP features · palantir/docs/foundry/pipeline-builder/pipeline-builder-aip.md · https://www.palantir.com/docs/foundry/pipeline-builder/pipeline-builder-aip/
+- Use LLM node · palantir/docs/foundry/pipeline-builder/pipeline-builder-llm.md · https://www.palantir.com/docs/foundry/pipeline-builder/pipeline-builder-llm/
+- Create a schedule · palantir/docs/foundry/pipeline-builder/schedules-create-schedule.md · https://www.palantir.com/docs/foundry/pipeline-builder/schedules-create-schedule/
+- Overview · palantir/docs/foundry/pipeline-builder/schedules-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/schedules-overview/
+- Create a schedule with AIP · palantir/docs/foundry/pipeline-builder/schedules-scheduler-aip.md · https://www.palantir.com/docs/foundry/pipeline-builder/schedules-scheduler-aip/
+- Subgraphs · palantir/docs/foundry/pipeline-builder/subgraphs.md · https://www.palantir.com/docs/foundry/pipeline-builder/subgraphs/
+- Tips and tricks · palantir/docs/foundry/pipeline-builder/tips-and-tricks.md · https://www.palantir.com/docs/foundry/pipeline-builder/tips-and-tricks/
+- Create geospatial transforms · palantir/docs/foundry/pipeline-builder/transforms-geospatial.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-geospatial/
+- Join data · palantir/docs/foundry/pipeline-builder/transforms-join-data.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-join-data/
+- Overview · palantir/docs/foundry/pipeline-builder/transforms-overview.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-overview/
+- Pattern mining · palantir/docs/foundry/pipeline-builder/transforms-pattern-mining.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-pattern-mining/
+- Split transform · palantir/docs/foundry/pipeline-builder/transforms-split.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-split/
+- Joins in streaming pipelines · palantir/docs/foundry/pipeline-builder/transforms-streaming-joins.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-streaming-joins/
+- Trained model node · palantir/docs/foundry/pipeline-builder/transforms-trained-model.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-trained-model/
+- Transform data · palantir/docs/foundry/pipeline-builder/transforms-transform-data.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-transform-data/
+- Transform media · palantir/docs/foundry/pipeline-builder/transforms-transform-media.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-transform-media/
+- Union data · palantir/docs/foundry/pipeline-builder/transforms-union-data.md · https://www.palantir.com/docs/foundry/pipeline-builder/transforms-union-data/
+- Create unique IDs · palantir/docs/foundry/pipeline-builder/unique-id-creation.md · https://www.palantir.com/docs/foundry/pipeline-builder/unique-id-creation/
+
+## foundry/platform-announcements (1/1 copied)
+
+- Overview · palantir/docs/foundry/platform-announcements/overview.md · https://www.palantir.com/docs/foundry/platform-announcements/overview/
+
+## foundry/platform-overview (5/5 copied)
+
+- AIP capabilities · palantir/docs/foundry/platform-overview/aip-capabilities.md · https://www.palantir.com/docs/foundry/platform-overview/aip-capabilities/
+- Architecture · palantir/docs/foundry/platform-overview/architecture.md · https://www.palantir.com/docs/foundry/platform-overview/architecture/
+- Development lifecycle · palantir/docs/foundry/platform-overview/development-life-cycle.md · https://www.palantir.com/docs/foundry/platform-overview/development-life-cycle/
+- Interoperability · palantir/docs/foundry/platform-overview/interoperability.md · https://www.palantir.com/docs/foundry/platform-overview/interoperability/
+- Overview · palantir/docs/foundry/platform-overview/overview.md · https://www.palantir.com/docs/foundry/platform-overview/overview/
+
+## foundry/platform-security-management (11/11 copied)
+
+- Migrate from and disable "Ignore inherited permissions" setting [Planned deprecation] · palantir/docs/foundry/platform-security-management/disabling-ignore-inherited-permissions.md · https://www.palantir.com/docs/foundry/platform-security-management/disabling-ignore-inherited-permissions/
+- Migrate from and disable "Propagate view requirements" setting [Planned deprecation] · palantir/docs/foundry/platform-security-management/disabling-propagate-view-requirements.md · https://www.palantir.com/docs/foundry/platform-security-management/disabling-propagate-view-requirements/
+- Manage granular policies · palantir/docs/foundry/platform-security-management/manage-granular-policies.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-granular-policies/
+- Manage groups · palantir/docs/foundry/platform-security-management/manage-groups.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-groups/
+- Manage markings · palantir/docs/foundry/platform-security-management/manage-markings.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-markings/
+- Manage organizations and spaces · palantir/docs/foundry/platform-security-management/manage-orgs-and-spaces.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-orgs-and-spaces/
+- Manage Project constraints · palantir/docs/foundry/platform-security-management/manage-project-constraints.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-project-constraints/
+- Manage Project templates · palantir/docs/foundry/platform-security-management/manage-project-templates.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates/
+- Manage restricted views · palantir/docs/foundry/platform-security-management/manage-restricted-views.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-restricted-views/
+- Manage roles · palantir/docs/foundry/platform-security-management/manage-roles.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-roles/
+- Manage users · palantir/docs/foundry/platform-security-management/manage-users.md · https://www.palantir.com/docs/foundry/platform-security-management/manage-users/
+
+## foundry/platform-security-third-party (9/9 copied)
+
+- Foundry third-party application & API guidance · palantir/docs/foundry/platform-security-third-party/3pa-api-guidance.md · https://www.palantir.com/docs/foundry/platform-security-third-party/3pa-api-guidance/
+- Authorizing third-party application access · palantir/docs/foundry/platform-security-third-party/authorizing-3pa-access.md · https://www.palantir.com/docs/foundry/platform-security-third-party/authorizing-3pa-access/
+- Danger zone actions · palantir/docs/foundry/platform-security-third-party/danger-zone-actions.md · https://www.palantir.com/docs/foundry/platform-security-third-party/danger-zone-actions/
+- Enabling third-party application access · palantir/docs/foundry/platform-security-third-party/enabling-3pa-access.md · https://www.palantir.com/docs/foundry/platform-security-third-party/enabling-3pa-access/
+- Managing third-party applications · palantir/docs/foundry/platform-security-third-party/manage-3pa.md · https://www.palantir.com/docs/foundry/platform-security-third-party/manage-3pa/
+- Registering third-party applications · palantir/docs/foundry/platform-security-third-party/register-3pa.md · https://www.palantir.com/docs/foundry/platform-security-third-party/register-3pa/
+- Overview · palantir/docs/foundry/platform-security-third-party/third-party-apps-overview.md · https://www.palantir.com/docs/foundry/platform-security-third-party/third-party-apps-overview/
+- User-generated tokens · palantir/docs/foundry/platform-security-third-party/user-generated-tokens.md · https://www.palantir.com/docs/foundry/platform-security-third-party/user-generated-tokens/
+- Writing OAuth2 clients for Foundry · palantir/docs/foundry/platform-security-third-party/writing-oauth2-clients.md · https://www.palantir.com/docs/foundry/platform-security-third-party/writing-oauth2-clients/
+
+## foundry/preparation (7/7 copied)
+
+- Advanced examples · palantir/docs/foundry/preparation/advanced-examples.md · https://www.palantir.com/docs/foundry/preparation/advanced-examples/
+- Basic examples · palantir/docs/foundry/preparation/basic-examples.md · https://www.palantir.com/docs/foundry/preparation/basic-examples/
+- FAQ · palantir/docs/foundry/preparation/faq.md · https://www.palantir.com/docs/foundry/preparation/faq/
+- Getting started · palantir/docs/foundry/preparation/getting-started.md · https://www.palantir.com/docs/foundry/preparation/getting-started/
+- Overview · palantir/docs/foundry/preparation/overview.md · https://www.palantir.com/docs/foundry/preparation/overview/
+- Create a simple preparation · palantir/docs/foundry/preparation/preparation-tutorial.md · https://www.palantir.com/docs/foundry/preparation/preparation-tutorial/
+- Project references · palantir/docs/foundry/preparation/project-references.md · https://www.palantir.com/docs/foundry/preparation/project-references/
+
+## foundry/privacy-civil-liberties (2/2 copied)
+
+- Overview · palantir/docs/foundry/privacy-civil-liberties/overview.md · https://www.palantir.com/docs/foundry/privacy-civil-liberties/overview/
+- Privacy and civil liberties in practice · palantir/docs/foundry/privacy-civil-liberties/pcl-in-practice.md · https://www.palantir.com/docs/foundry/privacy-civil-liberties/pcl-in-practice/
+
+## foundry/private-link (5/5 copied)
+
+- AWS Private Link · palantir/docs/foundry/private-link/aws-private-link.md · https://www.palantir.com/docs/foundry/private-link/aws-private-link/
+- Azure Private link · palantir/docs/foundry/private-link/azure-private-link.md · https://www.palantir.com/docs/foundry/private-link/azure-private-link/
+- Customer-owned domain with Private Link · palantir/docs/foundry/private-link/customer-owned-domain-private-link.md · https://www.palantir.com/docs/foundry/private-link/customer-owned-domain-private-link/
+- GCP Private Service Connect · palantir/docs/foundry/private-link/gcp-private-service-connect.md · https://www.palantir.com/docs/foundry/private-link/gcp-private-service-connect/
+- Overview · palantir/docs/foundry/private-link/overview.md · https://www.palantir.com/docs/foundry/private-link/overview/

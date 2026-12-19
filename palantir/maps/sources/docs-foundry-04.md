@@ -1,12 +1,25 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
 
-# Documentation pages: foundry (part 4 of 17)
+# Documentation pages: foundry (part 4 of 18)
 
 By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
 
-Part 4 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-03.md; next palantir/maps/sources/docs-foundry-05.md.
+Part 4 of 18, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-03.md; next palantir/maps/sources/docs-foundry-05.md.
 
-## foundry/api (442/442 copied) (continued)
+## foundry/api (448/448 copied) (continued)
+- Get Object · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/get-object.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/get-object/
+- List Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/list-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/list-objects/
+- Ontology Object basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/ontology-object-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/ontology-object-basics/
+- Search Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/search-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-objects/search-objects/
+- Create Ontology Scenario · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/create-ontology-scenario.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/create-ontology-scenario/
+- List Scenario Conflicting Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-conflicting-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-conflicting-objects/
+- List Scenario Edited Entity Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-entity-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-entity-types/
+- List Scenario Edited Link Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-link-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-link-types/
+- List Scenario Edited Links · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-links.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-links/
+- List Scenario Edited Object Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-object-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-object-types/
+- List Scenario Edited Objects · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-objects.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/list-scenario-edited-objects/
+- Ontology Scenario basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/ontology-scenario-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/ontology-scenario-basics/
+- Rebase Ontology Scenario · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/rebase-ontology-scenario.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-scenarios/rebase-ontology-scenario/
 - Get Ontology Value Type · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/get-ontology-value-type.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/get-ontology-value-type/
 - List Ontology Value Types · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/list-ontology-value-types.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/list-ontology-value-types/
 - Ontology Value Type basics · palantir/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/ontology-value-type-basics.md · https://www.palantir.com/docs/foundry/api/v2/ontologies-v2-resources/ontology-value-types/ontology-value-type-basics/
@@ -191,44 +204,3 @@ Part 4 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - Configure hardware passkeys for FIPS and AAL3 · palantir/docs/foundry/authentication/user-directory-passkey-government.md · https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-government/
 - Configure passkey profiles · palantir/docs/foundry/authentication/user-directory-passkey-profiles.md · https://www.palantir.com/docs/foundry/authentication/user-directory-passkey-profiles/
 - Manage users within your enrollment · palantir/docs/foundry/authentication/user-directory.md · https://www.palantir.com/docs/foundry/authentication/user-directory/
-
-## foundry/automate (38/38 copied)
-
-- Automation administrators · palantir/docs/foundry/automate/automation-administrators.md · https://www.palantir.com/docs/foundry/automate/automation-administrators/
-- Automation dependencies · palantir/docs/foundry/automate/automation-dependencies.md · https://www.palantir.com/docs/foundry/automate/automation-dependencies/
-- Automations on Ontology scenarios · palantir/docs/foundry/automate/automations-on-ontology-scenarios.md · https://www.palantir.com/docs/foundry/automate/automations-on-ontology-scenarios/
-- Branching automations · palantir/docs/foundry/automate/branching-automations.md · https://www.palantir.com/docs/foundry/automate/branching-automations/
-- Dataset condition · palantir/docs/foundry/automate/condition-dataset.md · https://www.palantir.com/docs/foundry/automate/condition-dataset/
-- Object set conditions · palantir/docs/foundry/automate/condition-objects.md · https://www.palantir.com/docs/foundry/automate/condition-objects/
-- Condition settings · palantir/docs/foundry/automate/condition-settings.md · https://www.palantir.com/docs/foundry/automate/condition-settings/
-- Time condition · palantir/docs/foundry/automate/condition-time.md · https://www.palantir.com/docs/foundry/automate/condition-time/
-- Action effects · palantir/docs/foundry/automate/effect-actions.md · https://www.palantir.com/docs/foundry/automate/effect-actions/
-- Fallback effects · palantir/docs/foundry/automate/effect-fallback.md · https://www.palantir.com/docs/foundry/automate/effect-fallback/
-- Function effects · palantir/docs/foundry/automate/effect-function.md · https://www.palantir.com/docs/foundry/automate/effect-function/
-- Logic effects · palantir/docs/foundry/automate/effect-logic.md · https://www.palantir.com/docs/foundry/automate/effect-logic/
-- Notification effects · palantir/docs/foundry/automate/effect-notification.md · https://www.palantir.com/docs/foundry/automate/effect-notification/
-- Effect settings · palantir/docs/foundry/automate/effect-settings.md · https://www.palantir.com/docs/foundry/automate/effect-settings/
-- (no title) · palantir/docs/foundry/automate/effects.md · https://www.palantir.com/docs/foundry/automate/effects/
-- Error reference · palantir/docs/foundry/automate/errors.md · https://www.palantir.com/docs/foundry/automate/errors/
-- Evaluation frequency · palantir/docs/foundry/automate/evaluation-frequency.md · https://www.palantir.com/docs/foundry/automate/evaluation-frequency/
-- Notify contract owner when status changes · palantir/docs/foundry/automate/example-dynamic-contract-owner.md · https://www.palantir.com/docs/foundry/automate/example-dynamic-contract-owner/
-- Close tickets after a specified time · palantir/docs/foundry/automate/example-relative-time-condition.md · https://www.palantir.com/docs/foundry/automate/example-relative-time-condition/
-- Send a weekly report · palantir/docs/foundry/automate/example-weekly-report.md · https://www.palantir.com/docs/foundry/automate/example-weekly-report/
-- Execution settings · palantir/docs/foundry/automate/execution-settings.md · https://www.palantir.com/docs/foundry/automate/execution-settings/
-- Getting started · palantir/docs/foundry/automate/getting-started.md · https://www.palantir.com/docs/foundry/automate/getting-started/
-- History visibility and scope · palantir/docs/foundry/automate/history-visibility-and-scope.md · https://www.palantir.com/docs/foundry/automate/history-visibility-and-scope/
-- Automation history · palantir/docs/foundry/automate/history.md · https://www.palantir.com/docs/foundry/automate/history/
-- Integrations · palantir/docs/foundry/automate/integrations.md · https://www.palantir.com/docs/foundry/automate/integrations/
-- Limits · palantir/docs/foundry/automate/limits.md · https://www.palantir.com/docs/foundry/automate/limits/
-- Manual executions · palantir/docs/foundry/automate/manual-execution.md · https://www.palantir.com/docs/foundry/automate/manual-execution/
-- Add an automation to a Marketplace product · palantir/docs/foundry/automate/marketplace-automate.md · https://www.palantir.com/docs/foundry/automate/marketplace-automate/
-- Muting, pausing, and expiration · palantir/docs/foundry/automate/muting-pausing-expiration.md · https://www.palantir.com/docs/foundry/automate/muting-pausing-expiration/
-- Notification settings · palantir/docs/foundry/automate/notification-settings.md · https://www.palantir.com/docs/foundry/automate/notification-settings/
-- (no title) · palantir/docs/foundry/automate/overview.md · https://www.palantir.com/docs/foundry/automate/overview/
-- Performance best practices · palantir/docs/foundry/automate/performance-best-practices.md · https://www.palantir.com/docs/foundry/automate/performance-best-practices/
-- Permissions · palantir/docs/foundry/automate/permissions.md · https://www.palantir.com/docs/foundry/automate/permissions/
-- Manual and automatic retries · palantir/docs/foundry/automate/retries.md · https://www.palantir.com/docs/foundry/automate/retries/
-- Security · palantir/docs/foundry/automate/security.md · https://www.palantir.com/docs/foundry/automate/security/
-- Streaming · palantir/docs/foundry/automate/streaming.md · https://www.palantir.com/docs/foundry/automate/streaming/
-- Third-party application ownership · palantir/docs/foundry/automate/third-party-app-ownership.md · https://www.palantir.com/docs/foundry/automate/third-party-app-ownership/
-- Troubleshooting performance · palantir/docs/foundry/automate/troubleshooting-performance.md · https://www.palantir.com/docs/foundry/automate/troubleshooting-performance/

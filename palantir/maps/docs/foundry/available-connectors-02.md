@@ -78,7 +78,6 @@ Part 2 of 2, listed in palantir/maps/docs/foundry/available-connectors.md; previ
   - 25 Supported capabilities · 39 Configuration · 59 Networking · 77 OAuth 2.0 authentication · 85 Table exports
 - palantir/docs/foundry/available-connectors/salesforce-marketing-cloud.md · Documentation | Available connectors > Salesforce Marketing Cloud · copied 2026-12-05 · 82 lines
   - 21 Supported capabilities · 35 Configuration · 54 Networking · 70 OAuth 2.0 authentication · 78 Table exports
-- palantir/docs/foundry/available-connectors/salesforce-v2.md · Documentation | Available connectors > Salesforce V2 · copied 2026-12-05 · 11 lines
 - palantir/docs/foundry/available-connectors/salesforce.md · Documentation | Available connectors > Salesforce · copied 2026-12-05 · 267 lines
   - 17 Supported capabilities · 24 Data model · 28 › Data type mapping · 57 Performance and limitations · 63 Setup · 71 Authentication · 79 › JWT token · 156 › Username-password · 184 › Networking · 199 › Certificates and private keys · 203 Configuration options · 215 Sync data from Salesforce · 219 › Incremental · 223 › Filtering · 238 Migration · 242 › Migrate connector · 261 › Migrate syncs
 - palantir/docs/foundry/available-connectors/salesloft.md · Documentation | Available connectors > Salesloft · copied 2026-12-05 · 82 lines

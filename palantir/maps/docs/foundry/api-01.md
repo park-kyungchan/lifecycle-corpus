@@ -211,6 +211,10 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/list-resource-roles.md · List Resource Roles · copied 2026-12-05 · 20 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/remove-resource-roles.md · Remove Resource Roles · copied 2026-12-05 · 17 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-roles/resource-role-basics.md · Resource Role basics · copied 2026-12-05 · 10 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/add-resource-tags.md · Add Resource Tags · copied 2026-12-19 · 24 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/list-resource-tags.md · List Resource Tags · copied 2026-12-19 · 25 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/remove-resource-tags.md · Remove Resource Tags · copied 2026-12-19 · 24 lines
+- palantir/docs/foundry/api/v2/filesystem-v2-resources/resource-tags/resource-tag-basics.md · Resource Tag basics · copied 2026-12-19 · 10 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/add-markings.md · Add Markings · copied 2026-12-05 · 19 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/delete-resource.md · Delete Resource · copied 2026-12-05 · 21 lines
 - palantir/docs/foundry/api/v2/filesystem-v2-resources/resources/get-access-requirements.md · Get Access Requirements · copied 2026-12-05 · 21 lines
@@ -274,7 +278,3 @@ Part 1 of 2, listed in palantir/maps/docs/foundry/api.md; next palantir/maps/doc
 - palantir/docs/foundry/api/v2/models-v2-resources/experiments/experiment-basics.md · Experiment basics · copied 2026-12-05 · 10 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/experiments/get-experiment.md · Get Experiment · copied 2026-12-05 · 25 lines
 - palantir/docs/foundry/api/v2/models-v2-resources/experiments/search-experiments.md · Search Experiments · copied 2026-12-05 · 27 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/create-live-deployment.md · Create Live Deployment · copied 2026-12-05 · 25 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/disable-live-deployment.md · Disable Live Deployment · copied 2026-12-05 · 25 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/get-live-deployment.md · Get Live Deployment · copied 2026-12-05 · 25 lines
-- palantir/docs/foundry/api/v2/models-v2-resources/live-deployments/list-live-deployments.md · List Live Deployments · copied 2026-12-05 · 25 lines

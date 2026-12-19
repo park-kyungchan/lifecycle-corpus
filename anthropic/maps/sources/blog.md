@@ -4,6 +4,9 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
 
+- 2026-12-16 · Rethinking Claude Code best practices · anthropic/writing/blog/rethinking-claude-code-best-practices.md · https://claude.dev/blog/rethinking-claude-code-best-practices/
+- 2026-12-08 · Our PRs doubled every 45 days. Here's how code review kept up. · anthropic/writing/blog/our-prs-doubled-every-45-days.md · https://claude.dev/blog/our-prs-doubled-every-45-days/
+- 2026-12-08 · Unhobbling agent harnesses · anthropic/writing/blog/unhobbling-agent-harnesses.md · https://claude.dev/blog/unhobbling-agent-harnesses/
 - 2026-11-24 · A practical guide to shipping with Claude Code · anthropic/writing/blog/the-work-after-you-open-a-pr.md · https://claude.dev/blog/the-work-after-you-open-a-pr/
 - 2026-11-17 · Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests · anthropic/writing/blog/chaos-loop-claude-docs-launch.md · https://claude.dev/blog/chaos-loop-claude-docs-launch/
 - 2026-11-16 · How the Claude Code team thinks about verification · anthropic/writing/blog/how-the-claude-code-team-thinks-about-verification.md · https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/

@@ -6,6 +6,17 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Part 2 of 2, listed in palantir/maps/sources/docs-apollo.md; previous palantir/maps/sources/docs-apollo-01.md.
 
+## apollo/managing-entities (8/8 copied)
+
+- Adding and Managing Entities · palantir/docs/apollo/managing-entities/add-and-edit-entities.md · https://www.palantir.com/docs/apollo/managing-entities/add-and-edit-entities/
+- Overview · palantir/docs/apollo/managing-entities/overview.md · https://www.palantir.com/docs/apollo/managing-entities/overview/
+- Prevent Product Release upgrades for an Entity · palantir/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity.md · https://www.palantir.com/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity/
+- Reporting Entities · palantir/docs/apollo/managing-entities/report-entities.md · https://www.palantir.com/docs/apollo/managing-entities/report-entities/
+- Setting config overrides · palantir/docs/apollo/managing-entities/set-config-overrides.md · https://www.palantir.com/docs/apollo/managing-entities/set-config-overrides/
+- Stopping and Starting Entities · palantir/docs/apollo/managing-entities/stopping-and-starting-entities.md · https://www.palantir.com/docs/apollo/managing-entities/stopping-and-starting-entities/
+- Uninstalling and unmanaging Entities · palantir/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities.md · https://www.palantir.com/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities/
+- Issuing commands · palantir/docs/apollo/managing-entities/user-issued-commands.md · https://www.palantir.com/docs/apollo/managing-entities/user-issued-commands/
+
 ## apollo/managing-environments (13/13 copied)
 
 - Best practices for deploying software to new Environments · palantir/docs/apollo/managing-environments/best-practices.md · https://www.palantir.com/docs/apollo/managing-environments/best-practices/
@@ -37,10 +48,11 @@ Part 2 of 2, listed in palantir/maps/sources/docs-apollo.md; previous palantir/m
 - Product Release labels · palantir/docs/apollo/managing-labels/product-release-labels.md · https://www.palantir.com/docs/apollo/managing-labels/product-release-labels/
 - Team labels · palantir/docs/apollo/managing-labels/team-labels.md · https://www.palantir.com/docs/apollo/managing-labels/team-labels/
 
-## apollo/managing-modules (6/6 copied)
+## apollo/managing-modules (7/7 copied)
 
 - Composite Modules · palantir/docs/apollo/managing-modules/composite-modules.md · https://www.palantir.com/docs/apollo/managing-modules/composite-modules/
-- Create, edit, and delete a Module · palantir/docs/apollo/managing-modules/create-module.md · https://www.palantir.com/docs/apollo/managing-modules/create-module/
+- Create, edit, and delete a Module · palantir/docs/apollo/managing-modules/create-module-ui.md · https://www.palantir.com/docs/apollo/managing-modules/create-module-ui/
+- Create, edit, and delete a Module · removed by its publisher · https://www.palantir.com/docs/apollo/managing-modules/create-module/
 - Store Module definitions in Git repositories · palantir/docs/apollo/managing-modules/git-module.md · https://www.palantir.com/docs/apollo/managing-modules/git-module/
 - Install a Module · palantir/docs/apollo/managing-modules/install-module.md · https://www.palantir.com/docs/apollo/managing-modules/install-module/
 - Overview · palantir/docs/apollo/managing-modules/overview.md · https://www.palantir.com/docs/apollo/managing-modules/overview/
@@ -83,7 +95,7 @@ Part 2 of 2, listed in palantir/maps/sources/docs-apollo.md; previous palantir/m
 - Team contacts · palantir/docs/apollo/managing-teams/team-contacts.md · https://www.palantir.com/docs/apollo/managing-teams/team-contacts/
 - View or edit existing teams · palantir/docs/apollo/managing-teams/view-edit-existing-teams.md · https://www.palantir.com/docs/apollo/managing-teams/view-edit-existing-teams/
 
-## apollo/managing-vulnerabilities (8/8 copied)
+## apollo/managing-vulnerabilities (9/9 copied)
 
 - Base image vulnerability management · palantir/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/base-image-vulnerability-management/
 - Upgrade Entities to CVE-recalled Releases · palantir/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/cve-recalled-releases-upgrades/
@@ -91,6 +103,7 @@ Part 2 of 2, listed in palantir/maps/sources/docs-apollo.md; previous palantir/m
 - Package-based suppressions · palantir/docs/apollo/managing-vulnerabilities/package-based-suppressions.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/package-based-suppressions/
 - Add security information to promotion evaluation · palantir/docs/apollo/managing-vulnerabilities/promotion-evaluation-security.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/promotion-evaluation-security/
 - Remediating vulnerabilities · palantir/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities/
+- Security profiles · palantir/docs/apollo/managing-vulnerabilities/security-profiles.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/security-profiles/
 - Vulnerability scanning · palantir/docs/apollo/managing-vulnerabilities/vulnerability-scanning.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-scanning/
 - Vulnerability suppressions · palantir/docs/apollo/managing-vulnerabilities/vulnerability-suppressions.md · https://www.palantir.com/docs/apollo/managing-vulnerabilities/vulnerability-suppressions/
 

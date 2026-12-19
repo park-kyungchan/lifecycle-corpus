@@ -97,4 +97,3 @@ Part 3 of 3, listed in palantir/maps/docs/foundry/announcements.md; previous pal
 - palantir/docs/foundry/announcements/2026-12.md · Documentation | Announcements > December 2026 · copied 2026-12-05 · 143 lines
   - 17 Inkling 2 Mini and Inkling 2 Small now available in AIP · 23 › Model overviews · 29 › Getting started · 39 › Your feedback matters · 45 Connect external agents with user-scoped Ontology MCP servers · 53 › Get started · 77 › Control access to marked data · 91 Grok 4.6 and 4.7 now available through Amazon Bedrock for US government enrollments · 99 › Getting started
   - 107 › Your feedback matters · 113 View and bulk upgrade custom widgets in Workflow Lineage · 131 › Get started · 141 › Share your feedback
-- palantir/docs/foundry/announcements/release-notes.md · foundry Release Notes (2026) · copied 2026-12-05 · 13969 lines · same body as palantir/docs/foundry/release-notes/2026.md: cite that copy

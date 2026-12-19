@@ -40,6 +40,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/aip/llm-enrollment-rate-limits.md · Documentation | Administration > LLM enrollment rate limits · copied 2026-12-05 · 224 lines
 - palantir/docs/foundry/aip/llm-provider-compatible-apis.md · Documentation | AI Platform (AIP) > LLM-provider compatible APIs · copied 2026-12-05 · 112 lines
   - 28 Prerequisites · 35 Request shapes · 51 Web search · 69 Session affinity and prompt caching · 92 Preserve conversation history · 108 AIP integration and data governance
+- palantir/docs/foundry/aip/model-studio-backed-models.md · Documentation | Bring your own model > Models fine-tuned in Model Studio · copied 2026-12-19 · 89 lines
+  - 15 Start the model deployment · 21 › Adjust inference settings · 73 Register the model in Control Panel
 - palantir/docs/foundry/aip/overview.md · AI Platform (AIP) > Overview · copy date not recorded · 57 lines
   - 23 Seamless integration · 27 Security and governance · 33 Model management · 37 Scalability and performance · 43 Explainability and transparency · 51 Table of Contents · 55 Page Navigation
 - palantir/docs/foundry/aip/rest-api-backed-models.md · Documentation | Bring your own model > Models backed by external sources (REST API) · copied 2026-12-05 · 50 lines

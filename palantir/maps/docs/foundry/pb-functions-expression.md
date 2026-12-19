@@ -7,6 +7,6 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 Over 40960 bytes, so in 4 parts, in order:
 
 - palantir/maps/docs/foundry/pb-functions-expression-01.md: GeocentricToGeodesicV1 to endsWithV1
-- palantir/maps/docs/foundry/pb-functions-expression-02.md: epochMillisToDateV1 to mapValuesV2
-- palantir/maps/docs/foundry/pb-functions-expression-03.md: maxByV1 to titleCaseV1
-- palantir/maps/docs/foundry/pb-functions-expression-04.md: tokenSetRatioV1 to xzCurveEncodeV1
+- palantir/maps/docs/foundry/pb-functions-expression-02.md: epochMillisToDateV1 to mapFromArraysV1
+- palantir/maps/docs/foundry/pb-functions-expression-03.md: mapValuesV2 to timestampTruncateV1
+- palantir/maps/docs/foundry/pb-functions-expression-04.md: titleCaseV1 to xzCurveEncodeV1

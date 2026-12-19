@@ -114,6 +114,10 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 19 › Flags · 25 › Flags inherited from parent commands · 44 › See also
 - palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_create.md · Documentation | Apollo CLI > apollo-cli interface release create [Experimental] · copied 2026-12-05 · 54 lines
   - 25 › Flags · 33 › Flags inherited from parent commands · 52 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_get.md · Documentation | Apollo CLI > apollo-cli interface release get [Experimental] · copied 2026-12-19 · 62 lines
+  - 35 › Flags · 41 › Flags inherited from parent commands · 60 › See also
+- palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_list.md · Documentation | Apollo CLI > apollo-cli interface release list [Experimental] · copied 2026-12-19 · 55 lines
+  - 25 › Flags · 34 › Flags inherited from parent commands · 53 › See also
 - palantir/docs/apollo/apollo-cli/apollo-cli_label.md · Documentation | Apollo CLI > apollo-cli label [Experimental] · copied 2026-12-05 · 62 lines
   - 31 › Flags · 37 › Flags inherited from parent commands · 56 › See also
 - palantir/docs/apollo/apollo-cli/apollo-cli_label_delete.md · Documentation | Apollo CLI > apollo-cli label delete [Experimental] · copied 2026-12-05 · 75 lines

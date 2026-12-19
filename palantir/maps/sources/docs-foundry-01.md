@@ -1,10 +1,10 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
 
-# Documentation pages: foundry (part 1 of 17)
+# Documentation pages: foundry (part 1 of 18)
 
 By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
 
-Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/maps/sources/docs-foundry-02.md.
+Part 1 of 18, listed in palantir/maps/sources/docs-foundry.md; next palantir/maps/sources/docs-foundry-02.md.
 
 ## foundry (0/1 copied)
 
@@ -52,14 +52,16 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - Use actions in the platform · palantir/docs/foundry/action-types/use-actions.md · https://www.palantir.com/docs/foundry/action-types/use-actions/
 - Webhooks · palantir/docs/foundry/action-types/webhooks.md · https://www.palantir.com/docs/foundry/action-types/webhooks/
 
-## foundry/administration (43/43 copied)
+## foundry/administration (48/48 copied)
 
 - Analyze user activity metrics · palantir/docs/foundry/administration/analyze-user-activity-metrics.md · https://www.palantir.com/docs/foundry/administration/analyze-user-activity-metrics/
 - Configure application access · palantir/docs/foundry/administration/configure-application-access.md · https://www.palantir.com/docs/foundry/administration/configure-application-access/
 - Configure cloud identities · palantir/docs/foundry/administration/configure-cloud-identities.md · https://www.palantir.com/docs/foundry/administration/configure-cloud-identities/
 - Configure Code Workbook profiles · palantir/docs/foundry/administration/configure-code-workbook-profiles.md · https://www.palantir.com/docs/foundry/administration/configure-code-workbook-profiles/
 - Configure Code Workspaces compute profiles · palantir/docs/foundry/administration/configure-code-workspaces-profiles.md · https://www.palantir.com/docs/foundry/administration/configure-code-workspaces-profiles/
+- Configure a subdomain for Code Workspaces · palantir/docs/foundry/administration/configure-code-workspaces-subdomain.md · https://www.palantir.com/docs/foundry/administration/configure-code-workspaces-subdomain/
 - Configure CORS (cross-origin resource sharing) · palantir/docs/foundry/administration/configure-cors.md · https://www.palantir.com/docs/foundry/administration/configure-cors/
+- Configure a subdomain for the Docker registry · palantir/docs/foundry/administration/configure-docker-registry-subdomain.md · https://www.palantir.com/docs/foundry/administration/configure-docker-registry-subdomain/
 - Configure documentation provider · palantir/docs/foundry/administration/configure-documentation-provider.md · https://www.palantir.com/docs/foundry/administration/configure-documentation-provider/
 - Configure domains and certificates · palantir/docs/foundry/administration/configure-domains-and-certificates.md · https://www.palantir.com/docs/foundry/administration/configure-domains-and-certificates/
 - Configure egress certificates · palantir/docs/foundry/administration/configure-egress-certificates.md · https://www.palantir.com/docs/foundry/administration/configure-egress-certificates/
@@ -79,6 +81,7 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - Configure support types · palantir/docs/foundry/administration/configure-support-types.md · https://www.palantir.com/docs/foundry/administration/configure-support-types/
 - Configure user and group visibility · palantir/docs/foundry/administration/configure-user-and-group-visibility.md · https://www.palantir.com/docs/foundry/administration/configure-user-and-group-visibility/
 - Configure VPN ingress · palantir/docs/foundry/administration/configure-vpn-ingress.md · https://www.palantir.com/docs/foundry/administration/configure-vpn-ingress/
+- Configure a subdomain for custom widgets · palantir/docs/foundry/administration/configure-widget-subdomain.md · https://www.palantir.com/docs/foundry/administration/configure-widget-subdomain/
 - Configure Workshop · palantir/docs/foundry/administration/configure-workshop.md · https://www.palantir.com/docs/foundry/administration/configure-workshop/
 - Configure workspaces · palantir/docs/foundry/administration/configure-workspaces.md · https://www.palantir.com/docs/foundry/administration/configure-workspaces/
 - Connected hubs · palantir/docs/foundry/administration/connected-hubs.md · https://www.palantir.com/docs/foundry/administration/connected-hubs/
@@ -95,6 +98,8 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - Network egress observability · palantir/docs/foundry/administration/network-egress-observability.md · https://www.palantir.com/docs/foundry/administration/network-egress-observability/
 - Overview · palantir/docs/foundry/administration/overview.md · https://www.palantir.com/docs/foundry/administration/overview/
 - Configure contact information · palantir/docs/foundry/administration/platform-communications.md · https://www.palantir.com/docs/foundry/administration/platform-communications/
+- Post-quantum cryptography transition · palantir/docs/foundry/administration/post-quantum-cryptography-transition.md · https://www.palantir.com/docs/foundry/administration/post-quantum-cryptography-transition/
+- Post-quantum key exchange for ingress · palantir/docs/foundry/administration/post-quantum-key-exchange-ingress.md · https://www.palantir.com/docs/foundry/administration/post-quantum-key-exchange-ingress/
 - Configure secure tunnel ingress · palantir/docs/foundry/administration/secure-tunnels-ingress.md · https://www.palantir.com/docs/foundry/administration/secure-tunnels-ingress/
 - Configure secure tunnels · palantir/docs/foundry/administration/secure-tunnels.md · https://www.palantir.com/docs/foundry/administration/secure-tunnels/
 
@@ -103,6 +108,14 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - Core concepts · palantir/docs/foundry/agent-builder/core-concepts.md · https://www.palantir.com/docs/foundry/agent-builder/core-concepts/
 - Getting started · palantir/docs/foundry/agent-builder/getting-started.md · https://www.palantir.com/docs/foundry/agent-builder/getting-started/
 - Overview · palantir/docs/foundry/agent-builder/overview.md · https://www.palantir.com/docs/foundry/agent-builder/overview/
+
+## foundry/agent-fleet (5/5 copied)
+
+- Configure a fleet · palantir/docs/foundry/agent-fleet/configure-a-fleet.md · https://www.palantir.com/docs/foundry/agent-fleet/configure-a-fleet/
+- Create a fleet · palantir/docs/foundry/agent-fleet/create-a-fleet.md · https://www.palantir.com/docs/foundry/agent-fleet/create-a-fleet/
+- Agent Fleet modes · palantir/docs/foundry/agent-fleet/modes.md · https://www.palantir.com/docs/foundry/agent-fleet/modes/
+- Overview · palantir/docs/foundry/agent-fleet/overview.md · https://www.palantir.com/docs/foundry/agent-fleet/overview/
+- Use skills and templates · palantir/docs/foundry/agent-fleet/skills-and-templates.md · https://www.palantir.com/docs/foundry/agent-fleet/skills-and-templates/
 
 ## foundry/agent-manager (2/2 copied)
 
@@ -139,7 +152,7 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - Pre-fill sessions with URL parameters · palantir/docs/foundry/ai-fde/prefill-sessions.md · https://www.palantir.com/docs/foundry/ai-fde/prefill-sessions/
 - Security and governance · palantir/docs/foundry/ai-fde/security-and-governance.md · https://www.palantir.com/docs/foundry/ai-fde/security-and-governance/
 
-## foundry/aip (22/22 copied)
+## foundry/aip (23/23 copied)
 
 - Overview · palantir/docs/foundry/aip/agent-stack.md · https://www.palantir.com/docs/foundry/aip/agent-stack/
 - Compute usage with AIP · palantir/docs/foundry/aip/aip-compute-usage.md · https://www.palantir.com/docs/foundry/aip/aip-compute-usage/
@@ -158,6 +171,7 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - LLM capacity management · palantir/docs/foundry/aip/llm-capacity-management.md · https://www.palantir.com/docs/foundry/aip/llm-capacity-management/
 - LLM enrollment rate limits · palantir/docs/foundry/aip/llm-enrollment-rate-limits.md · https://www.palantir.com/docs/foundry/aip/llm-enrollment-rate-limits/
 - LLM-provider compatible APIs · palantir/docs/foundry/aip/llm-provider-compatible-apis.md · https://www.palantir.com/docs/foundry/aip/llm-provider-compatible-apis/
+- Models fine-tuned in Model Studio · palantir/docs/foundry/aip/model-studio-backed-models.md · https://www.palantir.com/docs/foundry/aip/model-studio-backed-models/
 - Overview · palantir/docs/foundry/aip/overview.md · https://www.palantir.com/docs/foundry/aip/overview/
 - Models backed by external sources (REST API) · palantir/docs/foundry/aip/rest-api-backed-models.md · https://www.palantir.com/docs/foundry/aip/rest-api-backed-models/
 - Self-host models with AIP · palantir/docs/foundry/aip/self-host-models.md · https://www.palantir.com/docs/foundry/aip/self-host-models/
@@ -296,17 +310,9 @@ Part 1 of 17, listed in palantir/maps/sources/docs-foundry.md; next palantir/map
 - October 2026 · palantir/docs/foundry/announcements/2026-10.md · https://www.palantir.com/docs/foundry/announcements/2026-10/
 - November 2026 · palantir/docs/foundry/announcements/2026-11.md · https://www.palantir.com/docs/foundry/announcements/2026-11/
 - December 2026 · palantir/docs/foundry/announcements/2026-12.md · https://www.palantir.com/docs/foundry/announcements/2026-12/
-- Release notes · palantir/docs/foundry/announcements/release-notes.md · https://www.palantir.com/docs/foundry/announcements/release-notes/
+- Release notes · removed by its publisher · https://www.palantir.com/docs/foundry/announcements/release-notes/
 
-## foundry/api (442/442 copied)
+## foundry/api (448/448 copied)
 
 - REST API · palantir/docs/foundry/api/v2.md · https://www.palantir.com/docs/foundry/api/v2/
 - Authentication Provider basics · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/authentication-provider-basics/
-- Get Authentication Provider · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider/
-- List Authentication Providers · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers/
-- Preregister Group · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group/
-- Preregister User · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user/
-- Cbac Banner basics · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics/
-- Get Cbac Banner · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner/
-- Cbac Marking Restrictions basics · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics/
-- Get Cbac Marking Restrictions · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions/

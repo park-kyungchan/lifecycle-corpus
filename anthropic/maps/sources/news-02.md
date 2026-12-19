@@ -6,6 +6,10 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 2 of 2, listed in anthropic/maps/sources/news.md; previous anthropic/maps/sources/news-01.md.
 
+- 2025-07-09 · Advancing Claude for Education · anthropic/writing/news/advancing-claude-for-education.md · https://www.anthropic.com/news/advancing-claude-for-education
+- 2025-07-09 · Lawrence Livermore National Laboratory expands Claude for Enterprise use to empower scientists and researchers · anthropic/writing/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and.md · https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and
+- 2025-07-07 · The need for transparency in Frontier AI · anthropic/writing/news/the-need-for-transparency-in-frontier-ai.md · https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai
+- 2025-06-27 · Introducing the Anthropic Economic Futures Program · anthropic/writing/news/introducing-the-anthropic-economic-futures-program.md · https://www.anthropic.com/news/introducing-the-anthropic-economic-futures-program
 - 2025-06-11 · Claude in Amazon Bedrock: Approved for use in FedRAMP High and DoD IL4/5 workloads · anthropic/writing/news/claude-in-amazon-bedrock-fedramp-high.md · https://www.anthropic.com/news/claude-in-amazon-bedrock-fedramp-high
 - 2025-06-07 · National security expert Richard Fontaine appointed to Anthropic’s long-term benefit trust  · anthropic/writing/news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust.md · https://www.anthropic.com/news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust
 - 2025-06-06 · Claude Gov models for U.S. national security customers · anthropic/writing/news/claude-gov-models-for-u-s-national-security-customers.md · https://www.anthropic.com/news/claude-gov-models-for-u-s-national-security-customers

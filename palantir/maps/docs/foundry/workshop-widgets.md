@@ -17,6 +17,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 29 Configuration options · 37 › General setup · 50 › Action configuration · 61 › Output variables
 - palantir/docs/foundry/workshop-widgets/button-group.md · Documentation | Core display > Button Group · copied 2026-12-05 · 147 lines
   - 25 Widget configuration options · 39 Button configuration options · 67 › On click
+- palantir/docs/foundry/workshop-widgets/checkbox.md · Documentation | Filtering and selection > Checkbox · copied 2026-12-19 · 25 lines
+  - 13 Configuration options · 23 Save the checkbox state
 - palantir/docs/foundry/workshop-widgets/comments.md · Documentation | Events, actions, and edits > Comments · copied 2026-12-05 · 96 lines
   - 13 References · 23 Permissions · 29 › Note on granular permissions · 33 › (Advanced) Making comments searchable in Ontology · 46 Notifications · 52 › Default notifications · 56 › Custom notifications · 72 Attachments · 78 Action Log · 84 Frequently asked questions
 - palantir/docs/foundry/workshop-widgets/current-location.md · Documentation | Mobile > Current Location Manager · copied 2026-12-05 · 27 lines
@@ -24,6 +26,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/workshop-widgets/custom-widget.md · Documentation | Advanced and custom widgets > Custom widget · copied 2026-12-05 · 15 lines
 - palantir/docs/foundry/workshop-widgets/data-freshness.md · Documentation | Text display > Data Freshness · copied 2026-12-05 · 25 lines
   - 17 Configuration options
+- palantir/docs/foundry/workshop-widgets/date-input.md · Documentation | Filtering and selection > Date input · copied 2026-12-19 · 28 lines
+  - 13 Configuration options · 26 Save the selected dates
 - palantir/docs/foundry/workshop-widgets/date-time-picker.md · Documentation | Filtering and selection > Date and Time Picker · copied 2026-12-05 · 31 lines
   - 15 Configuration Options
 - palantir/docs/foundry/workshop-widgets/edits-history.md · Documentation | Events, actions, and edits > Edits History · copied 2026-12-05 · 27 lines
@@ -40,10 +44,14 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 17 Available cards · 19 › Core display cards · 24 › Object cards · 30 › Table cards · 35 › Visualizations · 43 Connect to other Palantir applications · 50 Configuration options
 - palantir/docs/foundry/workshop-widgets/gantt-chart.md · Documentation | Visual display > Gantt Chart · copied 2026-12-05 · 59 lines
   - 15 Configuration options
+- palantir/docs/foundry/workshop-widgets/header-text.md · Documentation | Text display > Header text · copied 2026-12-19 · 20 lines
+  - 13 Configuration options
 - palantir/docs/foundry/workshop-widgets/iframe.md · Documentation | Advanced and custom widgets > Iframe · copied 2026-12-05 · 217 lines
   - 31 URL · 41 Slate · 47 › Slate source · 54 › URL parameters · 64 › Input parameters · 86 › Output parameters · 116 › Triggerable events · 142 Bidirectional · 148 › When to use · 152 › Configure bidirectional widgets · 198 › Limitations · 209 Local network access
 - palantir/docs/foundry/workshop-widgets/image-annotation.md · Documentation | Media processing > Image Annotation · copied 2026-12-05 · 107 lines
   - 37 Set up annotation writeback · 48 › Step 1: Model the annotation object type · 57 › Step 2: Create the Actions · 67 › Step 3: Configure the widget inputs · 78 › Step 4: Save new annotations to the Ontology · 88 Configuration options
+- palantir/docs/foundry/workshop-widgets/image-display.md · Documentation | Media processing > Image display · copied 2026-12-19 · 23 lines
+  - 13 Configure the widget
 - palantir/docs/foundry/workshop-widgets/inline-action-form.md · Documentation | Events, actions, and edits > Inline Action Form · copied 2026-12-05 · 50 lines
   - 19 Action form · 23 Action table (Action grid) · 31 Configuration · 35 › Primary features · 43 › Additional features
 - palantir/docs/foundry/workshop-widgets/linked-compass-resources.md · Documentation | Text display > Linked Compass Resources · copied 2026-12-05 · 20 lines
@@ -71,6 +79,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 25 Configuration options
 - palantir/docs/foundry/workshop-widgets/object-list.md · Documentation | Core display > Object List · copied 2026-12-05 · 105 lines
   - 34 Configuration options · 65 Media configuration · 67 › Configuration options · 80 Reordering configuration · 86 › Limitations · 92 › Configuration options
+- palantir/docs/foundry/workshop-widgets/object-selector.md · Documentation | Filtering and selection > Objects selector · copied 2026-12-19 · 32 lines
+  - 13 Configure the widget · 23 Customize selection behavior
 - palantir/docs/foundry/workshop-widgets/object-set-title.md · Documentation | Text display > Object Set Title · copied 2026-12-05 · 32 lines
   - 13 Configuration Options
 - palantir/docs/foundry/workshop-widgets/object-table.md · Documentation | Core display > Object Table · copied 2026-12-05 · 472 lines
@@ -104,6 +114,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 17 Configuration Options · 28 Learn more
 - palantir/docs/foundry/workshop-widgets/spreadsheet-display.md · Documentation | Media processing > Spreadsheet Display · copied 2026-12-05 · 63 lines
   - 17 Configuration options
+- palantir/docs/foundry/workshop-widgets/status-tracker.md · Documentation | Visual display > Status tracker · copied 2026-12-19 · 39 lines
+  - 13 Configure input data and states · 26 Configure paths · 32 Configure display options
 - palantir/docs/foundry/workshop-widgets/stepper.md · Documentation | Events, actions, and edits > Stepper · copied 2026-12-05 · 55 lines
   - 15 Configuration options · 37 Active step · 45 › Set up steps that switch tabs
 - palantir/docs/foundry/workshop-widgets/string-selector.md · Documentation | Filtering and selection > String Selector · copied 2026-12-05 · 38 lines
@@ -123,5 +135,7 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 13 What is Vega? · 22 Vega data inputs · 56 Data configuration · 122 Specification · 128 › Vega vs. Vega-Lite · 136 › Theme configuration · 146 › Inline editor · 162 › Inline editor: Preview · 170 Selection Parameters (Vega-Lite Only)
 - palantir/docs/foundry/workshop-widgets/video-display.md · Documentation | Media processing > Video Display · copied 2026-12-05 · 43 lines
   - 17 Configuration options
+- palantir/docs/foundry/workshop-widgets/waterfall-chart.md · Documentation | Visual display > Waterfall chart · copied 2026-12-19 · 38 lines
+  - 13 Configure a series · 25 Segment an automatically grouped series · 29 Configure the chart display
 - palantir/docs/foundry/workshop-widgets/xy-chart.md · Documentation | Visual display > XY Chart · copied 2026-12-05 · 458 lines
   - 27 Configuration options · 33 › Layer configuration options · 95 › Runtime configuration options · 103 › Chart-wide configuration options · 149 Function aggregations (Function-backed layers) · 155 › Aggregation return value shape · 210 › Two-dimensional aggregation example · 320 › Three-dimensional aggregation example

@@ -44,6 +44,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 13 Apollo Agents · 15 › helm-chart-operator · 44 › apollo-auth-broker · 48 Health · 50 › expected-state-k8s
 - palantir/docs/apollo/core/supported-browsers.md · Documentation | Apollo > Supported browsers · copied 2026-12-05 · 18 lines
 - palantir/docs/apollo/core/teams.md · Documentation | Core concepts > Teams · copied 2026-12-05 · 17 lines
+- palantir/docs/apollo/core/third-party-applications.md · Documentation | Security > Third-party applications · copied 2026-12-19 · 46 lines
+  - 13 Register a third-party application · 24 Enable the application · 28 Assign Apollo roles · 34 Authenticate with the application · 38 Manage the application
 - palantir/docs/apollo/core/troubleshooting-in-cluster.md · Documentation | Best practices > Troubleshooting in Kubernetes clusters · copied 2026-12-05 · 216 lines
   - 15 Kubernetes · 25 › Get pods · 42 › Describe pod · 83 › Pod logs · 121 Debug running pods · 125 › Get services · 139 Common issues and troubleshooting · 145 › Missing LoadBalancer · 157 Helm charts · 163 › Helm list · 172 › Helm Release History · 186 › Helm get values · 205 Environments · 210 › Reapply manifest · 214 › Create a new Environment
 - palantir/docs/apollo/core/whats-new.md · Documentation | Apollo > What's new · copied 2026-12-05 · 1875 lines
