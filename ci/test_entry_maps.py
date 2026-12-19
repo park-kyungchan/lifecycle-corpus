@@ -104,6 +104,50 @@ class EntryMapsTest(unittest.TestCase):
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
         self.assertIn("palantir/", good.stdout)
 
+    def test_section_matching_hard_fail_and_fence_skip(self):
+        compiler = _load("compile_entry_maps_sec", ROOT / "tools" / "compile_entry_maps.py")
+        # Exact match wins over earlier prefix match
+        sections = {"Rust migration": 10, "Rust": 42}
+        self.assertEqual(compiler._find_section_line(sections, "Rust"), 42)
+        self.assertEqual(compiler._find_section_line(sections, "Rust mig"), 10)
+        self.assertIsNone(compiler._find_section_line(sections, "Missing"))
+
+        # Comments inside fenced code blocks must not be treated as headings
+        reg = "## Real Heading\n```bash\n# Fake Heading\n```\n"
+        _, parsed_sec = compiler._extract_registry_stats(reg)
+        self.assertIn("Real Heading", parsed_sec)
+        self.assertNotIn("Fake Heading", parsed_sec)
+
+        # Missing registry section fails hard during compile_routes_md
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            (tmp / "index").mkdir()
+            (tmp / "index" / "routes-registry.md").write_text("## Other\n", encoding="utf-8")
+            (tmp / "index" / "decision-families.yaml").write_text(
+                (ROOT / "index" / "decision-families.yaml").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                compiler.compile_routes_md(root=tmp)
+
+    def test_find_rejects_invalid_family_root(self):
+        import tempfile
+        find = _load("find_root_val_test", ROOT / "tools" / "find.py")
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            (tmp / "index").mkdir()
+            (tmp / "index" / "decision-families.yaml").write_text(
+                "families:\n"
+                "  - id: bad-root\n"
+                "    title: Bad\n"
+                "    root: bogus\n"
+                "    seed_query: test\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(find.UsageError):
+                find._load_decision_families(tmp)
+
 
 if __name__ == "__main__":
     unittest.main()

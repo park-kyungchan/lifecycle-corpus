@@ -55,5 +55,5 @@ families:
     root: all
     seed_query: "official llms.txt claude code API youtube transcript"
     primary_route: "docs/anthropic/16-platform-claude-com-context-windows.md:1-60"
-    secondary_route: "docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md:21-87"
+    secondary_route: "docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:1-60"
     registry_section: "Official documentation indexes"

@@ -198,6 +198,9 @@ class UsageError(Exception):
     pass
 
 
+VALID_FAMILY_ROOTS = ("palantir", "anthropic", "docs", "youtube", "all")
+
+
 def _load_decision_families(corpus_root=ROOT):
     """Load index/decision-families.yaml using Python stdlib only."""
     path = pathlib.Path(corpus_root) / "index" / "decision-families.yaml"
@@ -234,6 +237,12 @@ def _load_decision_families(corpus_root=ROOT):
             current[k.strip()] = v
     if current is not None and current.get("id"):
         families[current["id"]] = current
+    for fid, fam in families.items():
+        fam_root = fam.get("root")
+        if fam_root not in VALID_FAMILY_ROOTS:
+            raise UsageError(
+                f"invalid root {fam_root!r} for family {fid!r}; expected one of: {', '.join(VALID_FAMILY_ROOTS)}"
+            )
     return families
 
 
