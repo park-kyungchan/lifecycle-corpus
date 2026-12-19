@@ -47,11 +47,13 @@ import contextlib
 import importlib.util
 import io
 import json
+import math
 import os
 import pathlib
 import re
 import shutil
 import statistics
+import subprocess
 import sys
 import time
 
@@ -71,7 +73,7 @@ STRATA = ("general", "first_proof", "identifier", "stale", "conflict", "slide")
 KEYS = {"id", "question", "deciding", "class", "from"}
 USAGE = ("usage: python3 -I -B tools/eval_retrieval.py [--gold F] [--mode lexical|scan|hybrid|hybrid-pg]"
          " [--max N] [--vector-db PATH] [--pg-container NAME] [--pg-db NAME]"
-         " [--releases DIR] [--sealed] [--out F]\n")
+         " [--releases DIR] [--sealed] [--no-cache] [--cold-process] [--out F]\n")
 STOP = frozenset((
     "a an the and or but nor so yet of to in on at by for from with without into onto over under about after before between during through while"
     " as is are was were be been being am do does did done doing have has had having it its this that"
@@ -283,21 +285,61 @@ def fractions(ranks):
             for k in KS}
 
 
+def hit_counts(ranks):
+    return {str(k): sum(1 for r in ranks if r is not None and r <= k) for k in KS}
+
+
+def percentile(values, q):
+    """Nearest-rank percentile over a non-empty list of floats."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    idx = max(0, min(len(ordered) - 1, math.ceil(q * len(ordered)) - 1))
+    return round(ordered[idx], 3)
+
+
+def git_head_commit(root):
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=5, check=True,
+        )
+        return proc.stdout.strip() or None
+    except (subprocess.SubprocessError, OSError):
+        return None
+
+
 def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
-           pg_container=None, pg_db=None):
+           pg_container=None, pg_db=None, no_cache=False, cold_process=False):
     """The ranges one question gets back, cut at cap."""
     args = arguments(row["question"])
     if mode == "hybrid":
         argv = args + ["--hybrid", "--max", str(cap)] + (["--vector-db", vector_db] if vector_db else [])
-        return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
-    if mode == "hybrid-pg":
+        if no_cache:
+            argv.append("--no-cache")
+    elif mode == "hybrid-pg":
         argv = args + ["--hybrid", "--vector-backend", "pg", "--max", str(cap)]
         if pg_container:
             argv += ["--pg-container", pg_container]
         if pg_db:
             argv += ["--pg-db", pg_db]
-        return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
-    argv = args + (["--scan"] if mode == "scan" else []) + ["--max", str(cap)]
+        if no_cache:
+            argv.append("--no-cache")
+    else:
+        argv = args + (["--scan"] if mode == "scan" else []) + ["--max", str(cap)]
+    if cold_process:
+        if releases is not None:
+            argv = argv + ["--releases", str(releases)]
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", str(FIND)] + argv,
+            cwd=str(root), capture_output=True, text=True, timeout=120, check=False,
+        )
+        if proc.returncode not in (0, 1):
+            if sealed:
+                raise Failure(f"find.py exit {proc.returncode} on line {row.line}")
+            why = next((s.strip() for s in proc.stderr.splitlines() if s.strip()), "no message")
+            raise Failure(f"find.py exit {proc.returncode} on {row['id']}: {why[:200]}")
+        return ranges(proc.stdout, root, row, sealed)[:cap]
     return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
 
 
@@ -308,7 +350,7 @@ def credential_present():
 
 
 def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=False,
-             pg_container=None, pg_db=None):
+             pg_container=None, pg_db=None, no_cache=False, cold_process=False):
     state, _ = find.load_release(releases)
     authority = {"rows": 0, "transcript_first": 0}
     ok = searchable(find, mode, root, rows)
@@ -318,10 +360,12 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
         if row["id"] not in ok:
             continue
         t0 = time.perf_counter()
-        returned = (search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
-                           pg_container=pg_container, pg_db=pg_db)
-                    if mode == "hybrid-pg"
-                    else search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed))
+        if no_cache or cold_process or mode == "hybrid-pg":
+            returned = search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
+                              pg_container=pg_container, pg_db=pg_db,
+                              no_cache=no_cache, cold_process=cold_process)
+        else:
+            returned = search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed)
         seconds.append(time.perf_counter() - t0)
         ranks[row["id"]] = first_hit(returned, row)
         if row["class"] in SCORED:
@@ -329,10 +373,14 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
             if returned and returned[0][0].startswith(("youtube/", "palantir/talks/")):
                 authority["transcript_first"] += 1
     by_class = {}
+    by_class_hit_counts = {}
     for c in CLASSES:
         rs = [ranks[r["id"]] for r in rows if r["class"] == c and r["id"] in ranks]
         by_class[c] = {"n": len(rs), "hit_at": fractions(rs)}
+        by_class_hit_counts[c] = {"n": len(rs), "hit_counts": hit_counts(rs)}
     scored = [r for r in rows if r["class"] in SCORED and r["id"] in ranks]
+    scored_ranks = [ranks[r["id"]] for r in scored]
+    scored_ids = sorted(r["id"] for r in scored)
     by_stratum = {}
     for stratum in STRATA:
         members = [r for r in rows if r.get("stratum", "general") == stratum]
@@ -348,13 +396,22 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
         reported_db = None
     return {
         "by_stratum": by_stratum, "authority": authority, "release": state["id"],
+        "corpus_commit": git_head_commit(root),
         "mode": mode,
         "vector_db": reported_db,
+        "no_cache": bool(no_cache),
+        "cold_process": bool(cold_process),
         "n": len(rows),
         "searched": len(ranks),
-        "hit_at": fractions([ranks[r["id"]] for r in scored]),
+        "scored_n": len(scored),
+        "scored_query_ids_sha256": hashlib.sha256("\n".join(scored_ids).encode("utf-8")).hexdigest(),
+        "hit_counts": hit_counts(scored_ranks),
+        "hit_at": fractions(scored_ranks),
         "by_class": by_class,
+        "by_class_hit_counts": by_class_hit_counts,
         "median_seconds": round(statistics.median(seconds), 3) if seconds else None,
+        "p50_seconds": percentile(seconds, 0.50),
+        "p95_seconds": percentile(seconds, 0.95),
         "misses": [r["id"] for r in scored if ranks[r["id"]] is None or ranks[r["id"]] > 10],
         "unsearched": unsearched,
     }
@@ -362,12 +419,19 @@ def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=
 
 def parse(argv):
     opts = {"gold": None, "mode": "lexical", "max": DEFAULT_MAX, "vector_db": None,
-            "pg_container": None, "pg_db": None, "out": None, "releases": None, "sealed": False}
+            "pg_container": None, "pg_db": None, "out": None, "releases": None, "sealed": False,
+            "no_cache": False, "cold_process": False}
     args = list(argv)
     while args:
         a = args.pop(0)
         if a == "--sealed":
             opts["sealed"] = True
+            continue
+        if a == "--no-cache":
+            opts["no_cache"] = True
+            continue
+        if a == "--cold-process":
+            opts["cold_process"] = True
             continue
         name, eq, value = a.partition("=")
         if name not in ("--gold", "--mode", "--max", "--vector-db", "--pg-container", "--pg-db", "--out", "--releases"):
@@ -400,7 +464,8 @@ def run(argv, root, embed_fn):
     rows = read_gold(root, gold, opts["sealed"])
     releases = pathlib.Path(opts["releases"] or os.environ.get("CORPUS_RELEASES") or "/var/lib/agent-platform/corpus-releases")
     result = evaluate(load_find(), rows, opts["mode"], opts["max"], opts["vector_db"], root, embed_fn,
-                      releases, opts["sealed"], pg_container=opts["pg_container"], pg_db=opts["pg_db"])
+                      releases, opts["sealed"], pg_container=opts["pg_container"], pg_db=opts["pg_db"],
+                      no_cache=opts["no_cache"], cold_process=opts["cold_process"])
     result["gold_sha256"] = hashlib.sha256(gold.read_bytes()).hexdigest()
     if opts["sealed"]:
         result["misses"] = len(result["misses"])

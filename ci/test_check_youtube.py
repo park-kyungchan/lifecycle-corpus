@@ -182,6 +182,28 @@ class BuildTest(Base):
         self.assertEqual(out[-1], "youtube: 0 written, 6 unchanged, 0 removed")
         self.assertEqual(before, {p: (self.root / p).stat().st_mtime_ns for p in self.files()})
 
+    def test_genuine_repeated_speech_preserved_while_rolling_overlap_collapsed(self):
+        # Plain uploader VTT with a clear pause (>0.5s) repeating the exact phrase must preserve both cues.
+        self.video(
+            info("repeatSp001", subtitles={"en": []}),
+            en=plain([(0.0, "Never skip validation."), (4.0, "Never skip validation."), (8.0, "Check the hash.")]),
+        )
+        # Rolling auto-captions (touching timestamps + <c> tags) must still collapse overlaps.
+        self.video(
+            info("rollOver001"),
+            en_orig=rolling(["alpha beta", "gamma delta"]),
+        )
+        self.build()
+        rep = self.read("youtube/cloudxberry/2026-08-01-repeatSp001.md")
+        self.assertEqual(rep.count("Never skip validation."), 2)
+        self.assertIn("Check the hash.", rep)
+        rol = self.read("youtube/cloudxberry/2026-08-01-rollOver001.md")
+        self.assertEqual(rol.count("alpha beta"), 1)
+        self.assertEqual(rol.count("gamma delta"), 1)
+        readme = self.read("youtube/README.md")
+        self.assertIn("gemini-vertex", readme)
+        self.assertIn("youtube-automatic", readme)
+
     def test_a_later_dir_adds_captions_and_a_video_no_longer_kept_is_removed(self):
         self.build()
         later = self.dl.parent / "dl2"

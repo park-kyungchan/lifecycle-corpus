@@ -28,7 +28,11 @@ _spec.loader.exec_module(cy)
 
 FOLDERS = {name: folder for folder, name in cy.CHANNELS.items()}
 STAMP_EVERY = 30
-TIMING = re.compile(r"(?:([0-9]+):)?([0-9]{2}):([0-9]{2})\.([0-9]{3})[ \t]+-->")
+TIMING = re.compile(
+    r"(?:([0-9]+):)?([0-9]{2}):([0-9]{2})\.([0-9]{3})[ \t]+-->"
+    r"(?:[ \t]+(?:([0-9]+):)?([0-9]{2}):([0-9]{2})\.([0-9]{3}))?"
+)
+ROLLING_GAP_SECONDS = 0.5
 TAG = re.compile(r"<[^>]*>")
 URL_ID = re.compile(r"(?:[?&]v=|youtu\.be/|^)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")
 
@@ -52,9 +56,12 @@ def caption_lines(vtt):
     """(start seconds, text) of each new caption line of a WebVTT file, the rolling repeats removed.
 
     A cue's lines are its text after the timing line, tags removed, entities unescaped and white
-    space collapsed. A cue whose first lines repeat the last lines already taken (YouTube's rolling
-    automatic captions, and a cue repeated whole) adds only the lines after the repeat."""
+    space collapsed. A cue whose first lines repeat the last lines already taken is collapsed when
+    it is a rolling/adjacent cue (start <= prev_end + ROLLING_GAP_SECONDS or carrying inline
+    caption timing tags `<c>` / multi-line rolling overlap); genuine repeated speech spoken after
+    a clear pause (start > prev_end + ROLLING_GAP_SECONDS) in non-rolling cues is preserved."""
     taken = []
+    prev_end = None
     for block in re.split(r"\n{2,}", vtt.replace("\r\n", "\n").replace("\r", "\n")):
         lines = block.split("\n")
         at = next((i for i, l in enumerate(lines) if "-->" in l), None)
@@ -62,15 +69,22 @@ def caption_lines(vtt):
         if not m:
             continue
         start = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) + int(m.group(4)) / 1000
-        text = [" ".join(html.unescape(TAG.sub("", l)).split()) for l in lines[at + 1:]]
+        end = (int(m.group(5) or 0) * 3600 + int(m.group(6)) * 60 + int(m.group(7)) + int(m.group(8)) / 1000
+               if m.group(6) is not None else None)
+        raw_text_lines = lines[at + 1:]
+        is_tagged_rolling = any("<c>" in l or "</c>" in l for l in raw_text_lines)
+        text = [" ".join(html.unescape(TAG.sub("", l)).split()) for l in raw_text_lines]
         text = [t for t in text if t]
+        adjacent = prev_end is None or start <= prev_end + ROLLING_GAP_SECONDS
         recent = [t for _, t in taken[-len(text):]] if text else []
         k = 0
-        for n in range(min(len(text), len(recent)), 0, -1):
-            if text[:n] == recent[-n:]:
-                k = n
-                break
+        if adjacent or is_tagged_rolling:
+            for n in range(min(len(text), len(recent)), 0, -1):
+                if text[:n] == recent[-n:]:
+                    k = n
+                    break
         taken.extend((start, t) for t in text[k:])
+        prev_end = end if end is not None else start
     return taken
 
 
@@ -123,15 +137,19 @@ def render_readme(kept, infos, counts):
     lines = [
         "Rendered by \x60python3 -I -B tools/youtube_build.py\x60; do not edit it by hand.",
         "",
-        "# youtube/: raw caption text of two YouTube channels",
+        "# youtube/: transcripts of two YouTube channels",
         "",
-        "Each file here is the English caption text of one video as YouTube serves it, converted from WebVTT"
-        " and not edited: class \x60transcript\x60, for personal study. It says what was spoken in the video"
-        " (often by automatic speech recognition, so names and terms can be misheard); it is never a decision,"
-        " a route or a rule of this host, and never evidence of a publisher's documentation. Cite a passage as"
-        " \x60path\x60 and its \x60[MM:SS]\x60 stamp; check it against the video when the words matter.",
+        "Each file here is a transcript of one video: class `transcript`, for personal study. Files come in"
+        " two distinct kinds recorded in their `captions` front-matter field: YouTube English captions"
+        " (`youtube-automatic` or `uploader`, converted from WebVTT and not edited) and multimodal Vertex AI"
+        " Gemini transcripts (`gemini-vertex`, audio and visual slides transcribed with recorded recipe fields"
+        " `prompt_version`, `fps`, `resolution`, `chunk_seconds`, `covered_seconds`). It says what was spoken"
+        " or shown in the video; automatic speech recognition and model transcription can mishear names and"
+        " terms. It is never a decision, a route or a rule of this host, and never evidence of a publisher's"
+        " documentation. Cite a passage as `path` and its `[MM:SS]` stamp; check it against the video when"
+        " the words matter.",
         "",
-        "| Folder | Channel | In scope | With English captions | Without |",
+        "| Folder | Channel | In scope | With transcripts | Without |",
         "| --- | --- | --- | --- | --- |",
     ]
     for folder, name in cy.CHANNELS.items():
@@ -139,11 +157,12 @@ def render_readme(kept, infos, counts):
         lines.append(f"| \x60{folder}/\x60 ([INDEX.md]({folder}/INDEX.md)) | {name} | {n} | {w} | {n - w} |")
     lines += [
         "",
-        "A transcript is \x60<channel>/<YYYY-MM-DD>-<video id>.md\x60: a front matter (title, channel, video_id, url,"
-        " upload_date, duration, captions \x60youtube-automatic\x60 or \x60uploader\x60, track, fetched, text) and the"
-        " caption lines, the rolling repeats of automatic captions removed, HTML entities unescaped, in paragraphs"
-        " opened by a \x60[MM:SS]\x60 or \x60[H:MM:SS]\x60 stamp about every 30 seconds. Search them with"
-        " \x60rg -n -i '<words>' youtube/\x60; each \x60INDEX.md\x60 lists a channel's videos newest first.",
+        "A transcript is `<channel>/<YYYY-MM-DD>-<video id>.md`: a front matter (title, channel, video_id, url,"
+        " upload_date, duration, captions `youtube-automatic`, `uploader`, or `gemini-vertex`, track, fetched,"
+        " text; multimodal files also hold the 5 recipe fields) and the transcript lines, rolling automatic-"
+        "caption overlaps removed while preserving genuine repeated speech across pauses, HTML entities"
+        " unescaped, in paragraphs opened by a `[MM:SS]` or `[H:MM:SS]` stamp about every 30 seconds. Search"
+        " them with `rg -n -i '<words>' youtube/`; each `INDEX.md` lists a channel's videos newest first.",
         "",
         "## Scope",
         "",
