@@ -1756,16 +1756,17 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
     lex_source = "scan"
     fts_regs = None
     got = None
+    stale_seen = set()
     if fts_db is not None:
         kept = offline_terms(terms)
         fts_alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
         fts_alts = [a for k, a in enumerate(fts_alts) if a not in fts_alts[:k]]
         fts_regs = [pattern(a) for a in fts_alts]
-        got = fts_search(corpus_root, fts_db, fts_alts, target_roots, ctxs, state, regs=fts_regs)
+        got = fts_search(corpus_root, fts_db, fts_alts, target_roots, ctxs, state, regs=fts_regs,
+                         stale_seen=stale_seen)
     if got is not None:
         lex_source = "fts"
         lex_hits, searched_files = got
-        lex_hits = lex_hits[:top_k]
     else:
         sig_terms = [t for t in word_terms if t[0] not in HYBRID_STOPWORDS and len(t[0]) >= 2]
         lex_hits, searched_files = _collect_hybrid_lexical(
@@ -1773,6 +1774,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in lex_hits)
         lex_hits = [h for h in lex_hits if h["rel"] not in state["withdrawn"]]
         lex_hits.sort(key=lambda h: (-h.get("matched_terms", 0), -h.get("spec_score", 0), *rank(h)))
+    lex_hits = lex_hits[:top_k]
     plain_regs = [pattern([t]) for t in word_terms]
     query_text = " ".join(" ".join(t) for t in terms)
     q_vec = embed_fn(query_text) if embed_fn is not None else embed_query(query_text, project=project)
@@ -1810,7 +1812,12 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
                 cache[rel] = None
         data = cache[rel]
         if data is None or hashlib.sha256(data).hexdigest() != row.get("sha256"):
-            state["stale"] += 1
+            sa_k = max(row["start_line"], 1) - 1
+            sb_k = max(row["end_line"], row["start_line"], 1) - 1
+            stale_key = (rel, sa_k, sb_k)
+            if stale_key not in stale_seen:
+                stale_seen.add(stale_key)
+                state["stale"] += 1
             continue
         if rel in state["withdrawn"]:
             state["withdrawn_count"] += 1
@@ -2191,7 +2198,7 @@ def fts_rank_class(rel, bound):
     return "transcript"
 
 
-def fts_search(root, fts_db, alts, names, ctxs, state, regs=()):
+def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None):
     """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by blended text+context
     FTS5 bm25 plus manifest title term boost and 0.90 transcript factor (R41), equal scores by class, then
     path and line; a row under no root of names or of a copy the search leaves out (left_out) is not read, a
@@ -2250,7 +2257,11 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=()):
             except OSError:
                 digests[rel] = None
         if digests[rel] is None or digests[rel] != h["sha256"]:
-            state["stale"] += 1
+            stale_key = (rel, h["a"], h["b"])
+            if stale_seen is None or stale_key not in stale_seen:
+                if stale_seen is not None:
+                    stale_seen.add(stale_key)
+                state["stale"] += 1
             continue
         if rel in state["withdrawn"]:
             state["withdrawn_count"] += 1
