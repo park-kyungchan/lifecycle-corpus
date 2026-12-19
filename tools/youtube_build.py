@@ -56,10 +56,9 @@ def caption_lines(vtt):
     """(start seconds, text) of each new caption line of a WebVTT file, the rolling repeats removed.
 
     A cue's lines are its text after the timing line, tags removed, entities unescaped and white
-    space collapsed. A cue whose first lines repeat the last lines already taken is collapsed when
-    it is a rolling/adjacent cue (start <= prev_end + ROLLING_GAP_SECONDS or carrying inline
-    caption timing tags `<c>` / multi-line rolling overlap); genuine repeated speech spoken after
-    a clear pause (start > prev_end + ROLLING_GAP_SECONDS) in non-rolling cues is preserved."""
+    space collapsed. A cue whose first lines repeat the last lines already taken is collapsed only
+    when it is temporally continuous (start <= prev_end + ROLLING_GAP_SECONDS); genuine repeated
+    speech spoken after a clear pause (start > prev_end + ROLLING_GAP_SECONDS) is preserved."""
     taken = []
     prev_end = None
     for block in re.split(r"\n{2,}", vtt.replace("\r\n", "\n").replace("\r", "\n")):
@@ -71,14 +70,12 @@ def caption_lines(vtt):
         start = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) + int(m.group(4)) / 1000
         end = (int(m.group(5) or 0) * 3600 + int(m.group(6)) * 60 + int(m.group(7)) + int(m.group(8)) / 1000
                if m.group(6) is not None else None)
-        raw_text_lines = lines[at + 1:]
-        is_tagged_rolling = any("<c>" in l or "</c>" in l for l in raw_text_lines)
-        text = [" ".join(html.unescape(TAG.sub("", l)).split()) for l in raw_text_lines]
+        text = [" ".join(html.unescape(TAG.sub("", l)).split()) for l in lines[at + 1:]]
         text = [t for t in text if t]
         adjacent = prev_end is None or start <= prev_end + ROLLING_GAP_SECONDS
         recent = [t for _, t in taken[-len(text):]] if text else []
         k = 0
-        if adjacent or is_tagged_rolling:
+        if adjacent:
             for n in range(min(len(text), len(recent)), 0, -1):
                 if text[:n] == recent[-n:]:
                     k = n

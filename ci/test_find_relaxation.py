@@ -83,8 +83,7 @@ class AdcTokenCacheAndCliTest(unittest.TestCase):
                 io.BytesIO(b"SUPER_SECRET_VALUE leaked body"),
             )
             with mock.patch.object(self.find, "_adc_credential_paths", return_value=[adc]), \
-                 mock.patch.object(self.find.urllib.request, "urlopen", side_effect=err), \
-                 mock.patch.object(self.find.subprocess, "run", side_effect=FileNotFoundError("no gcloud")):
+                 mock.patch.object(self.find.urllib.request, "urlopen", side_effect=err):
                 with self.assertRaises(RuntimeError) as ctx:
                     self.find._gcloud_access_token()
             msg = str(ctx.exception)

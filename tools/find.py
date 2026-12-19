@@ -1,6 +1,9 @@
 """Search the corpus offline with Python: ranked path:a-b with heading context, from every root.
 
-  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--scan] [--hybrid] [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME] [--pg-db NAME] [--project ID]
+  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--scan] [--hybrid] [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME] [--pg-db NAME] [--project ID] [--no-cache]
+
+--no-cache is reserved in PR 1 for bypassing PR 2's PG query embedding cache (no-op on v1;
+in-process RAM ADC token caching remains active).
 
 --root names the root searched: palantir, anthropic, docs, youtube or all (the default, with or without
 --hybrid). The checklist of anthropic/ is built the same way from its records.
@@ -1067,10 +1070,10 @@ def _exchange_authorized_user_adc(cred_path):
 
 
 def _gcloud_access_token(force_refresh=False):
-    """Fetch ADC access token using in-process RAM cache (stdlib OAuth2 primary, gcloud fallback).
+    """Fetch ADC access token strictly in-process (stdlib OAuth2 RAM cache; zero subprocess, zero disk writes).
 
     Caches (token, expires_at_mono) strictly in RAM with a 300s proactive refresh margin.
-    Never prints, logs, or writes tokens to disk.
+    Never prints, logs, or writes tokens to disk, and never invokes external gcloud subprocesses.
     """
     with _TOKEN_LOCK:
         now = time.monotonic()
@@ -1092,35 +1095,7 @@ def _gcloud_access_token(force_refresh=False):
         except RuntimeError as exc:
             last_err = str(exc)
 
-    base_env = dict(os.environ)
-    envs = []
-    cur_adc = pathlib.Path(base_env.get("HOME", "")) / ".config/gcloud/application_default_credentials.json"
-    if not cur_adc.is_file() and ADC_ROOT_PATH.is_file():
-        root_env = dict(base_env)
-        root_env["HOME"] = "/root"
-        envs.extend([root_env, base_env])
-    else:
-        envs.append(base_env)
-        if ADC_ROOT_PATH.is_file():
-            root_env = dict(base_env)
-            root_env["HOME"] = "/root"
-            envs.append(root_env)
-    for env in envs:
-        try:
-            proc = subprocess.run(
-                ["gcloud", "auth", "application-default", "print-access-token"],
-                env=env, capture_output=True, text=True, timeout=30, check=True,
-            )
-            tok = proc.stdout.strip()
-            if tok:
-                with _TOKEN_LOCK:
-                    _TOKEN_CACHE["token"] = tok
-                    _TOKEN_CACHE["expires_at_mono"] = time.monotonic() + _ADC_FALLBACK_TTL_SEC
-                return tok
-        except (subprocess.SubprocessError, OSError) as exc:
-            if not last_err:
-                last_err = exc.__class__.__name__
-    raise RuntimeError(f"failed to obtain gcloud ADC token ({last_err or 'empty'})")
+    raise RuntimeError(f"failed to obtain in-process ADC token ({last_err or 'no authorized_user credentials'})")
 
 
 def _l2_normalize(values):
@@ -1160,8 +1135,7 @@ def embed_query(query_text, project=DEFAULT_PROJECT, location=DEFAULT_LOCATION,
             if exc.code == 401 and attempt == 0:
                 _clear_adc_token_cache()
                 continue
-            err = exc.read().decode("utf-8", errors="replace")[:300]
-            raise RuntimeError(f"Vertex AI HTTP {exc.code}: {err}") from None
+            raise RuntimeError(f"Vertex AI HTTP {exc.code}") from None
     preds = (body or {}).get("predictions") or []
     if not preds:
         raise RuntimeError("Vertex AI returned no predictions")
@@ -1753,17 +1727,25 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
     def build_spec(rname, tlist):
         if rname in ROOTS:
             alts = expand(tlist, aliases(ctxs[rname]["alias_recs"]))
-            regs = [pattern(a) for a in alts]
-            needles = [sorted({max(words, key=len) for words in a}) for a in alts]
         else:
-            regs = [pattern([t]) for t in tlist]
-            needles = [[max(t, key=len)] for t in tlist]
+            alts = [[t] for t in tlist]
+        # Deduplicate equivalent expanded alias groups so aliases never inflate MSM slots.
+        dedup_alts, seen_groups = [], set()
+        for a in alts:
+            group_key = frozenset(tuple(words) for words in a)
+            if group_key and group_key not in seen_groups:
+                seen_groups.add(group_key)
+                dedup_alts.append(a)
+        regs = [pattern(a) for a in dedup_alts]
+        needles = [sorted({max(words, key=len) for words in a}) for a in dedup_alts]
         return regs, needles
 
     dedup_sig = _dedupe_terms(sig_terms)
     dedup_words = _dedupe_terms(word_terms)
     fallback_terms = dedup_sig or dedup_words
-    msm_min = max(2, math.ceil(0.6 * len(fallback_terms))) if len(fallback_terms) >= 2 else 1
+
+    def _msm_threshold(n_groups):
+        return max(2, math.ceil(0.6 * n_groups)) if n_groups >= 2 else 1
 
     do_word_stage = len(terms) == 1 and len(terms[0]) > 1
     searched_files = 0
@@ -1845,28 +1827,32 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
             _record_tier("strict_and")
             return eligible_s2 + stage1_withdrawn + withdrawn_s2, searched_files
 
-    # Tier 2: relaxed_msm (post-eligibility)
+    # Tier 2: relaxed_msm (post-eligibility, threshold from per-root deduplicated alias groups)
     pool = stage2_candidates + stage3_candidates
     eligible_msm, withdrawn_msm = [], []
-    if msm_min >= 2:
-        for rname, rel, data in pool:
-            s3 = specs_by_root[rname][2]
-            if s3 is None:
-                continue
-            is_struct = rname in ROOTS
-            rec = ctxs[rname]["manifest"].get(rel, {}) if is_struct else {}
-            dates = ctxs[rname]["dates"] if is_struct else {}
-            got_msm = _relaxed_search_file(
-                corpus_root, rel, rec, dates, s3[0], s3[1], is_struct, rname,
-                data=data, min_terms=msm_min)
-            if got_msm:
-                if rel in withdrawn_set:
-                    withdrawn_msm.extend(got_msm)
-                else:
-                    eligible_msm.extend(got_msm)
-        if eligible_msm:
-            _record_tier("relaxed_msm")
-            return eligible_msm + stage1_withdrawn + withdrawn_s2 + withdrawn_msm, searched_files
+    any_msm = False
+    for rname, rel, data in pool:
+        s3 = specs_by_root[rname][2]
+        if s3 is None:
+            continue
+        r_msm = _msm_threshold(len(s3[1]))
+        if r_msm < 2:
+            continue
+        any_msm = True
+        is_struct = rname in ROOTS
+        rec = ctxs[rname]["manifest"].get(rel, {}) if is_struct else {}
+        dates = ctxs[rname]["dates"] if is_struct else {}
+        got_msm = _relaxed_search_file(
+            corpus_root, rel, rec, dates, s3[0], s3[1], is_struct, rname,
+            data=data, min_terms=r_msm)
+        if got_msm:
+            if rel in withdrawn_set:
+                withdrawn_msm.extend(got_msm)
+            else:
+                eligible_msm.extend(got_msm)
+    if any_msm and eligible_msm:
+        _record_tier("relaxed_msm")
+        return eligible_msm + stage1_withdrawn + withdrawn_s2 + withdrawn_msm, searched_files
 
     # Tier 3: relaxed_or_fallback (post-eligibility, >= 1 term)
     eligible_or, withdrawn_or = [], []
@@ -1953,7 +1939,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         fts_alts = [a for k, a in enumerate(fts_alts) if a not in fts_alts[:k]]
         fts_regs = [pattern(a) for a in fts_alts]
         got = fts_search(corpus_root, fts_db, fts_alts, target_roots, ctxs, state, regs=fts_regs,
-                         stale_seen=stale_seen)
+                         stale_seen=stale_seen, tiered=True)
     if got is not None:
         lex_source = "fts"
         lex_hits, searched_files = got
@@ -2389,26 +2375,43 @@ def fts_rank_class(rel, bound):
     return "transcript"
 
 
-def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None):
+def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None, tiered=False, tier_out=None):
     """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by blended text+context
     FTS5 bm25 plus manifest title term boost and 0.90 transcript factor (R41), equal scores by class, then
     path and line; a row under no root of names or of a copy the search leaves out (left_out) is not read, a
     row whose sha256 is not the working file's is dropped and counted stale, one of a withdrawn path dropped
-    and counted. None when the index holds no chunk_fts or cannot be read (the caller scans)."""
+    and counted. When tiered=True, selects strict_and -> relaxed_msm -> relaxed_or_fallback strictly on
+    post-eligibility hits. None when the index holds no chunk_fts or cannot be read (the caller scans)."""
     conn = fts_open(fts_db)
     if conn is None:
         return None
-    query = fts_query(alts)
+    # Deduplicate equivalent alias groups so aliases never inflate Tier-2 MSM slots.
+    dedup_alts, seen_groups = [], set()
+    for a in alts:
+        gk = frozenset(tuple(w) for w in a)
+        if gk and gk not in seen_groups:
+            seen_groups.add(gk)
+            dedup_alts.append(a)
+    query = fts_query(dedup_alts)
     text_w = ", ".join(str(w) for w in FTS_TEXT_WEIGHTS)
     ctx_w = ", ".join(str(w) for w in FTS_WEIGHTS)
     try:
         paths = [p for (p,) in conn.execute(f"SELECT DISTINCT path FROM {FTS_TABLE}")]
-        rows = conn.execute(
-            f"SELECT path, start_line, end_line, sha256, heading,"
-            f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w})"
-            f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
-            (query,)).fetchall() if query else []
+        if tiered and dedup_alts:
+            rows = conn.execute(
+                f"SELECT path, start_line, end_line, sha256, heading,"
+                f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w}),"
+                f" body, context, questions"
+                f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+                (query,)).fetchall() if query else []
+        else:
+            rows = conn.execute(
+                f"SELECT path, start_line, end_line, sha256, heading,"
+                f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w})"
+                f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+                (query,)).fetchall() if query else []
     except sqlite3.Error:
+        conn.close()
         return None
     finally:
         conn.close()
@@ -2421,7 +2424,9 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None)
         return keep[rel]
     n_files = sum(1 for p in set(paths) if kept(p))
     bound, classes, title_hits, ranked = [None], {}, {}, []
-    for rel, a, b, sha, heading, text_bm25, ctx_bm25 in rows:
+    group_regs = [pattern(a) for a in dedup_alts] if tiered else []
+    for row_vals in rows:
+        rel, a, b, sha, heading, text_bm25, ctx_bm25 = row_vals[:7]
         if not kept(rel) or not isinstance(a, int) or not isinstance(b, int):
             continue
         if rel not in classes:
@@ -2435,11 +2440,15 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None)
                  + FTS_TITLE_BOOST * title_hits[rel])
         if cls == "transcript":
             score *= FTS_TRANSCRIPT_FACTOR
-        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a),
-                       {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
-                        "heading": heading or "", "cls": cls}))
+        entry = {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
+                 "heading": heading or "", "cls": cls}
+        if tiered and len(row_vals) >= 10:
+            blob = " ".join(str(x or "") for x in (heading, row_vals[7], row_vals[8], row_vals[9]))
+            matched_groups = sum(1 for gr in group_regs if gr.search(blob))
+            entry["_matched_groups"] = matched_groups
+        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a), entry))
     ranked.sort(key=lambda x: x[0])
-    digests, hits = {}, []
+    digests, eligible = {}, []
     for _, h in ranked:
         rel = h["rel"]
         if rel not in digests:
@@ -2457,8 +2466,27 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None)
         if rel in state["withdrawn"]:
             state["withdrawn_count"] += 1
             continue
-        hits.append(h)
-    return hits, n_files
+        eligible.append(h)
+    if tiered:
+        n_groups = len(dedup_alts)
+        msm_min = max(2, math.ceil(0.6 * n_groups)) if n_groups >= 2 else 1
+        t1 = [h for h in eligible if h.get("_matched_groups", 0) >= n_groups and n_groups > 0]
+        if t1:
+            hits, chosen = t1, "strict_and"
+        elif msm_min >= 2:
+            t2 = [h for h in eligible if h.get("_matched_groups", 0) >= msm_min]
+            if t2:
+                hits, chosen = t2, "relaxed_msm"
+            else:
+                hits, chosen = eligible, "relaxed_or_fallback"
+        else:
+            hits, chosen = eligible, "relaxed_or_fallback"
+        for h in hits:
+            h.pop("_matched_groups", None)
+        if isinstance(tier_out, dict):
+            tier_out["tier"] = chosen
+        return hits, n_files
+    return eligible, n_files
 
 
 def fts_fill(root, h, ctxs, regs):

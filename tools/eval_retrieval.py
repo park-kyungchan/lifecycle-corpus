@@ -330,10 +330,15 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
     if cold_process:
         if releases is not None:
             argv = argv + ["--releases", str(releases)]
-        proc = subprocess.run(
-            [sys.executable, "-I", "-B", str(FIND)] + argv,
-            cwd=str(root), capture_output=True, text=True, timeout=120, check=False,
-        )
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-I", "-B", str(FIND)] + argv,
+                cwd=str(root), capture_output=True, text=True, timeout=120, check=False,
+            )
+        except (subprocess.SubprocessError, OSError) as exc:
+            if sealed:
+                raise Failure(f"find.py subprocess failed ({exc.__class__.__name__}) on line {row.line}")
+            raise Failure(f"find.py subprocess failed on {row['id']}: {exc.__class__.__name__}")
         if proc.returncode not in (0, 1):
             if sealed:
                 raise Failure(f"find.py exit {proc.returncode} on line {row.line}")
@@ -343,10 +348,24 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
     return ranges(call(find, argv, root, embed_fn, row, releases, sealed)[1], root, row, sealed)[:cap]
 
 
+def _is_authorized_user_adc(path):
+    try:
+        cred = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return (isinstance(cred, dict) and cred.get("type") == "authorized_user"
+            and all(isinstance(cred.get(k), str) and cred.get(k) for k in ("client_id", "client_secret", "refresh_token")))
+
+
 def credential_present():
     home = os.environ.get("HOME")
     files = ([pathlib.Path(home) / ADC] if home else []) + [ADC_ROOT]
-    return any(f.is_file() for f in files) and shutil.which("gcloud") is not None
+    existing = [f for f in files if f.is_file()]
+    if not existing:
+        return False
+    if any(_is_authorized_user_adc(f) for f in existing):
+        return True
+    return shutil.which("gcloud") is not None
 
 
 def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=False,

@@ -143,6 +143,19 @@ class FindRrfMergeTest(unittest.TestCase):
         # If rank 3 had been double-added, lex1 would wrongly jump ahead.
         self.assertEqual(self._hit_ranges(out), [(35, 40), (10, 20)])
 
+        # Discriminating max(sem_score) update check: lex1 gets rank 2 (0.50) then rank 3 (0.95),
+        # while lex2 gets rank 1 (0.70). Tie on RRF (1/61 + 1/62); lex1 wins ONLY if sem_score updates to 0.95!
+        code2, out2 = self._run_rrf(
+            [self._lex(10, 20), self._lex(35, 40)],
+            [
+                (0.70, self._sem(35, 40)),  # sem rank 1 -> lex2
+                (0.50, self._sem(12, 18)),  # sem rank 2 -> lex1 (first overlap)
+                (0.95, self._sem(14, 19)),  # sem rank 3 -> lex1 (second overlap: updates max score to 0.95)
+            ],
+        )
+        self.assertEqual(code2, 0, out2)
+        self.assertEqual(self._hit_ranges(out2), [(10, 20), (35, 40)])
+
     def test_4_non_overlapping_sem_appends_separately(self):
         code, out = self._run_rrf(
             [self._lex(10, 20)],
