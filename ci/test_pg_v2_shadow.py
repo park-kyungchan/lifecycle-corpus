@@ -77,8 +77,10 @@ class PgV2UnitTest(unittest.TestCase):
         self.assertTrue(parsed[-3])
         with self.assertRaises(find.UsageError):
             find.parse(["alpha", "--pg-schema", "3"])
+        parsed_fam = find.parse(["alpha", "--family", "ontology"])
+        self.assertEqual(parsed_fam[2], "palantir")
         with self.assertRaises(find.UsageError):
-            find.parse(["alpha", "--family", "ontology"])
+            find.parse(["alpha", "--family", "nonexistent"])
 
 
 @unittest.skipUnless(os.environ.get("CORPUS_PG_TEST"), "set CORPUS_PG_TEST=<container> for live PG17 v2 shadow tests")

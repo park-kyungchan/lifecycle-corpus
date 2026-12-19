@@ -117,8 +117,10 @@ class AdcTokenCacheAndCliTest(unittest.TestCase):
         self.assertTrue(parsed[13])
         self.assertEqual(parsed[3], False)  # bare query stays offline lexical
         self.assertEqual(parsed[10], "sqlite")  # --hybrid default stays sqlite until PR 3
+        parsed_fam = self.find.parse(["alpha", "--family", "ontology"])
+        self.assertEqual(parsed_fam[2], "palantir")
         with self.assertRaises(self.find.UsageError):
-            self.find.parse(["alpha", "--family", "ontology"])  # PR 4 only
+            self.find.parse(["alpha", "--family", "unknown-family"])
 
 
 class LexicalRelaxationTest(unittest.TestCase):

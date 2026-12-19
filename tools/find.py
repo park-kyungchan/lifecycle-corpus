@@ -175,7 +175,7 @@ MARK = re.compile(r"^(?: {0,3}(?:\x60{3}|~{3})|#)", re.M)
 ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentials.json")
 YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
-         " [--root palantir|anthropic|docs|youtube|all] [--scan] [--hybrid]"
+         " [--root palantir|anthropic|docs|youtube|all] [--family ID] [--scan] [--hybrid]"
          " [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME]"
          " [--pg-db NAME] [--pg-schema auto|1|2] [--release-id ID]"
          " [--project ID] [--releases DIR] [--expired-ok] [--no-cache]\n")
@@ -198,15 +198,54 @@ class UsageError(Exception):
     pass
 
 
-def parse(argv):
+def _load_decision_families(corpus_root=ROOT):
+    """Load index/decision-families.yaml using Python stdlib only."""
+    path = pathlib.Path(corpus_root) / "index" / "decision-families.yaml"
+    if not path.is_file():
+        raise UsageError(f"decision families registry missing: {path}")
+    families = {}
+    current = None
+    in_families = False
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped == "families:":
+            in_families = True
+            continue
+        if not in_families:
+            raise UsageError("invalid decision-families.yaml header")
+        if raw.startswith("  - "):
+            if current is not None and current.get("id"):
+                families[current["id"]] = current
+            current = {}
+            rest = raw[4:].strip()
+            if rest and ":" in rest:
+                k, v = rest.split(":", 1)
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in ('"', "'"):
+                    v = v[1:-1]
+                current[k.strip()] = v
+        elif raw.startswith("    ") and current is not None and ":" in stripped:
+            k, v = stripped.split(":", 1)
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in ('"', "'"):
+                v = v[1:-1]
+            current[k.strip()] = v
+    if current is not None and current.get("id"):
+        families[current["id"]] = current
+    return families
+
+
+def parse(argv, corpus_root=ROOT):
     """(terms, max, root, hybrid, vector_db, project, releases, expired_ok, explicit_db, scan,
-    vector_backend, pg_container, pg_db, no_cache): each term a list of its lower-case words."""
+    vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt): each term a list of its lower-case words."""
     terms, cap, root, hybrid = [], DEFAULT_MAX, None, False
     vector_db, project = DEFAULT_VECTOR_DB, DEFAULT_PROJECT
     releases, expired_ok, explicit_db, scan = None, False, False, False
     vector_backend, pg_container, pg_db = DEFAULT_VECTOR_BACKEND, DEFAULT_PG_CONTAINER, DEFAULT_PG_DB
     no_cache = False
-    pg_schema, release_id_opt = "auto", None
+    pg_schema, release_id_opt, family_id = "auto", None, None
     args = list(argv)
     while args:
         a = args.pop(0)
@@ -263,6 +302,11 @@ def parse(argv):
             if not v:
                 raise UsageError("--release-id requires a release id")
             release_id_opt = v
+        elif a == "--family" or a.startswith("--family="):
+            v = a[9:] if a.startswith("--family=") else (args.pop(0) if args else "")
+            if not v:
+                raise UsageError("--family requires a family id")
+            family_id = v
         elif a == "--project" or a.startswith("--project="):
             v = a[10:] if a.startswith("--project=") else (args.pop(0) if args else "")
             if not v:
@@ -274,6 +318,17 @@ def parse(argv):
             words = a.replace('"', " ").split()
             if words:
                 terms.append([w.lower() for w in words])
+    if family_id is not None:
+        families = _load_decision_families(corpus_root)
+        fam = families.get(family_id)
+        if fam is None:
+            known = ", ".join(sorted(families))
+            raise UsageError(f"unknown --family {family_id!r}; expected one of: {known}")
+        if root is None and fam.get("root"):
+            root = fam["root"]
+        if not terms and fam.get("seed_query"):
+            for w in fam["seed_query"].replace('"', " ").split():
+                terms.append([w.lower()])
     if not terms:
         raise UsageError("no words to search for")
     if vector_backend not in VECTOR_BACKENDS:
@@ -2875,7 +2930,7 @@ def release_line(state):
 def main(argv, root=ROOT, embed_fn=None, releases=None):
     try:
         (terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db, scan,
-         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse(argv)
+         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse(argv, corpus_root=root)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
