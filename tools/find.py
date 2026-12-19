@@ -1,6 +1,9 @@
 """Search the corpus offline with Python: ranked path:a-b with heading context, from every root.
 
-  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--scan] [--hybrid] [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME] [--pg-db NAME] [--project ID]
+  python3 -I -B tools/find.py <words...> [--max N] [--root NAME] [--scan] [--hybrid] [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME] [--pg-db NAME] [--project ID] [--no-cache]
+
+--no-cache is reserved in PR 1 for bypassing PR 2's PG query embedding cache (no-op on v1;
+in-process RAM ADC token caching remains active).
 
 --root names the root searched: palantir, anthropic, docs, youtube or all (the default, with or without
 --hybrid). The checklist of anthropic/ is built the same way from its records.
@@ -95,6 +98,7 @@ import sqlite3
 import struct
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -173,7 +177,7 @@ YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
          " [--root palantir|anthropic|docs|youtube|all] [--scan] [--hybrid]"
          " [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME]"
-         " [--pg-db NAME] [--project ID] [--releases DIR] [--expired-ok]\n")
+         " [--pg-db NAME] [--project ID] [--releases DIR] [--expired-ok] [--no-cache]\n")
 
 
 def use(name):
@@ -195,16 +199,19 @@ class UsageError(Exception):
 
 def parse(argv):
     """(terms, max, root, hybrid, vector_db, project, releases, expired_ok, explicit_db, scan,
-    vector_backend, pg_container, pg_db): each term a list of its lower-case words."""
+    vector_backend, pg_container, pg_db, no_cache): each term a list of its lower-case words."""
     terms, cap, root, hybrid = [], DEFAULT_MAX, None, False
     vector_db, project = DEFAULT_VECTOR_DB, DEFAULT_PROJECT
     releases, expired_ok, explicit_db, scan = None, False, False, False
     vector_backend, pg_container, pg_db = DEFAULT_VECTOR_BACKEND, DEFAULT_PG_CONTAINER, DEFAULT_PG_DB
+    no_cache = False
     args = list(argv)
     while args:
         a = args.pop(0)
         if a == "--expired-ok":
             expired_ok = True
+        elif a == "--no-cache":
+            no_cache = True
         elif a == "--releases" or a.startswith("--releases="):
             releases = a[11:] if a.startswith("--releases=") else (args.pop(0) if args else "")
             if not releases:
@@ -269,7 +276,7 @@ def parse(argv):
     if root not in HYBRID_ROOT_CHOICES:
         raise UsageError(f"--root wants one of {', '.join(HYBRID_ROOT_CHOICES)}, not {root!r}")
     return (terms, cap, root, hybrid, vector_db, project, releases, expired_ok, explicit_db, scan,
-            vector_backend, pg_container, pg_db)
+            vector_backend, pg_container, pg_db, no_cache)
 
 
 def shown(terms):
@@ -988,34 +995,107 @@ def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=F
 
 # ---- hybrid semantic search (Contextual Retrieval + RRF, preserving all START.md guarantees) -------
 
-def _gcloud_access_token():
-    """Fetch ADC access token via gcloud with HOME=/root fallback; never prints tokens."""
-    base_env = dict(os.environ)
-    envs = []
-    cur_adc = pathlib.Path(base_env.get("HOME", "")) / ".config/gcloud/application_default_credentials.json"
-    if not cur_adc.is_file() and ADC_ROOT_PATH.is_file():
-        root_env = dict(base_env)
-        root_env["HOME"] = "/root"
-        envs.extend([root_env, base_env])
-    else:
-        envs.append(base_env)
-        if ADC_ROOT_PATH.is_file():
-            root_env = dict(base_env)
-            root_env["HOME"] = "/root"
-            envs.append(root_env)
+_ADC_REFRESH_MARGIN_SEC = 300.0
+_ADC_FALLBACK_TTL_SEC = 600.0
+_OAUTH2_TOKEN_URL = "https://oauth2.googleapis.com/token"
+_TOKEN_LOCK = threading.Lock()
+_TOKEN_CACHE = {"token": None, "expires_at_mono": 0.0}
+
+
+def _clear_adc_token_cache():
+    """Clear the in-process ADC token cache."""
+    with _TOKEN_LOCK:
+        _TOKEN_CACHE["token"] = None
+        _TOKEN_CACHE["expires_at_mono"] = 0.0
+
+
+def _adc_credential_paths():
+    """Candidate ADC JSON paths in priority order (never reads or logs contents to stdout/stderr)."""
+    paths = []
+    env_cred = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+    if env_cred:
+        paths.append(pathlib.Path(env_cred))
+    home = os.environ.get("HOME", "")
+    if home:
+        paths.append(pathlib.Path(home) / ".config/gcloud/application_default_credentials.json")
+    if ADC_ROOT_PATH not in paths:
+        paths.append(ADC_ROOT_PATH)
+    return [p for p in paths if p.is_file()]
+
+
+def _exchange_authorized_user_adc(cred_path):
+    """Exchange authorized_user ADC refresh token in-process via stdlib urllib (zero disk token writes).
+
+    Returns (access_token, ttl_seconds) or None if the credential file is not authorized_user.
+    Never logs or includes credentials or OAuth response bodies in error messages.
+    """
+    try:
+        cred = json.loads(cred_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(cred, dict) or cred.get("type") != "authorized_user":
+        return None
+    client_id = cred.get("client_id")
+    client_secret = cred.get("client_secret")
+    refresh_token = cred.get("refresh_token")
+    if not all(isinstance(v, str) and v for v in (client_id, client_secret, refresh_token)):
+        return None
+    token_uri = cred.get("token_uri") or _OAUTH2_TOKEN_URL
+    if not isinstance(token_uri, str) or not token_uri.startswith("https://"):
+        token_uri = _OAUTH2_TOKEN_URL
+    form = urllib.parse.urlencode({
+        "grant_type": "refresh_token",
+        "client_id": client_id,
+        "client_secret": client_secret,
+        "refresh_token": refresh_token,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        token_uri, data=form,
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"ADC token endpoint HTTP {exc.code}") from None
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        raise RuntimeError(f"ADC token exchange failed ({exc.__class__.__name__})") from None
+    tok = body.get("access_token") if isinstance(body, dict) else None
+    if not isinstance(tok, str) or not tok.strip():
+        raise RuntimeError("ADC token endpoint returned empty access_token")
+    raw_exp = body.get("expires_in")
+    ttl = float(raw_exp) if isinstance(raw_exp, (int, float)) and not isinstance(raw_exp, bool) and raw_exp > 0 else 0.0
+    return tok.strip(), ttl
+
+
+def _gcloud_access_token(force_refresh=False):
+    """Fetch ADC access token strictly in-process (stdlib OAuth2 RAM cache; zero subprocess, zero disk writes).
+
+    Caches (token, expires_at_mono) strictly in RAM with a 300s proactive refresh margin.
+    Never prints, logs, or writes tokens to disk, and never invokes external gcloud subprocesses.
+    """
+    with _TOKEN_LOCK:
+        now = time.monotonic()
+        cached_tok = _TOKEN_CACHE["token"]
+        cached_exp = _TOKEN_CACHE["expires_at_mono"]
+        if not force_refresh and cached_tok and now < cached_exp - _ADC_REFRESH_MARGIN_SEC:
+            return cached_tok
+
     last_err = ""
-    for env in envs:
+    for cred_path in _adc_credential_paths():
         try:
-            proc = subprocess.run(
-                ["gcloud", "auth", "application-default", "print-access-token"],
-                env=env, capture_output=True, text=True, timeout=30, check=True,
-            )
-            tok = proc.stdout.strip()
-            if tok:
+            got = _exchange_authorized_user_adc(cred_path)
+            if got is not None:
+                tok, ttl = got
+                with _TOKEN_LOCK:
+                    _TOKEN_CACHE["token"] = tok
+                    _TOKEN_CACHE["expires_at_mono"] = time.monotonic() + ttl
                 return tok
-        except (subprocess.SubprocessError, OSError) as exc:
+        except RuntimeError as exc:
             last_err = str(exc)
-    raise RuntimeError(f"failed to obtain gcloud ADC token ({last_err or 'empty'})")
+
+    raise RuntimeError(f"failed to obtain in-process ADC token ({last_err or 'no authorized_user credentials'})")
 
 
 def _l2_normalize(values):
@@ -1028,27 +1108,35 @@ def _l2_normalize(values):
 
 
 def embed_query(query_text, project=DEFAULT_PROJECT, location=DEFAULT_LOCATION,
-                model=DEFAULT_EMBED_MODEL, dim=DEFAULT_EMBED_DIM):
-    """Embed a query string with Vertex AI gemini-embedding-001 (RETRIEVAL_QUERY, normalized)."""
-    token = _gcloud_access_token()
+                model=DEFAULT_EMBED_MODEL, dim=DEFAULT_EMBED_DIM, force_refresh_adc=False):
+    """Embed a query string with Vertex AI gemini-embedding-001 (RETRIEVAL_QUERY, normalized).
+
+    Uses in-process ADC token cache with a single automatic refresh retry on HTTP 401.
+    """
     url = (f"https://{location}-aiplatform.googleapis.com/v1/projects/{project}"
            f"/locations/{location}/publishers/google/models/{model}:predict")
     payload = json.dumps({
         "instances": [{"content": query_text, "task_type": "RETRIEVAL_QUERY"}],
         "parameters": {"outputDimensionality": dim},
     }).encode("utf-8")
-    req = urllib.request.Request(
-        url, data=payload,
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        err = exc.read().decode("utf-8", errors="replace")[:300]
-        raise RuntimeError(f"Vertex AI HTTP {exc.code}: {err}") from None
-    preds = body.get("predictions") or []
+    body = None
+    for attempt in range(2):
+        token = _gcloud_access_token(force_refresh=(force_refresh_adc or attempt == 1))
+        req = urllib.request.Request(
+            url, data=payload,
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 401 and attempt == 0:
+                _clear_adc_token_cache()
+                continue
+            raise RuntimeError(f"Vertex AI HTTP {exc.code}") from None
+    preds = (body or {}).get("predictions") or []
     if not preds:
         raise RuntimeError("Vertex AI returned no predictions")
     return _l2_normalize(preds[0]["embeddings"]["values"])
@@ -1539,8 +1627,25 @@ def _is_specific_token(tok):
     return len(tok) >= 8 or any(ch.isdigit() or ch in "_-./" for ch in tok)
 
 
-def _relaxed_search_file(corpus_root, rel, rec, dates, regs, needles, is_palantir_or_ant, root_name, data=None):
-    """OR-scored lexical fallback for hybrid mode when strict AND returns 0 hits."""
+def _dedupe_terms(terms):
+    """Deduplicate single/multi-word term lists while preserving order (prevents alias MSM inflation)."""
+    out, seen = [], set()
+    for t in terms:
+        key = tuple(t)
+        if key and key not in seen:
+            seen.add(key)
+            out.append(list(t))
+    return out
+
+
+def _relaxed_search_file(corpus_root, rel, rec, dates, regs, needles, is_palantir_or_ant, root_name,
+                         data=None, min_terms=1):
+    """Tier-2 MSM / Tier-3 OR-scored lexical fallback for hybrid mode.
+
+    When min_terms >= 2 (Tier-2 relaxed_msm), requires >= min_terms distinct query terms in window/heading
+    OR at least one specific technical identifier. When min_terms == 1 (Tier-3 relaxed_or_fallback),
+    accepts any single matching query term to prevent eligible false-zeros.
+    """
     if data is None:
         data = (corpus_root / rel).read_bytes()
     text = data.decode("utf-8", errors="replace")
@@ -1549,8 +1654,9 @@ def _relaxed_search_file(corpus_root, rel, rec, dates, regs, needles, is_palanti
     matched_idx = [k for k, ns in enumerate(needles) if any(n in low for n in ns)]
     if not matched_idx:
         return []
-    # Require >=2 distinct query terms in the file, OR at least one specific identifier
-    if len(matched_idx) < 2 and not any(_is_specific_token(n) for k in matched_idx for n in needles[k]):
+    if min_terms >= 2 and len(matched_idx) < min_terms and not any(
+        _is_specific_token(n) for k in matched_idx for n in needles[k]
+    ):
         return []
     if "/api/" in rel:
         cut = API_BODY.search(text)
@@ -1582,8 +1688,8 @@ def _relaxed_search_file(corpus_root, rel, rec, dates, regs, needles, is_palanti
         near = [any(abs(j - i) <= WINDOW for j in w) for w in where]
         matched_here = sum(1 for n, h in zip(near, in_head) if n or h)
         spec_score = sum(w for w, n, h in zip(sub_weights, near, in_head) if n or h)
-        if matched_here < 2:
-            # Allow 1-term hit only if it matches a specific identifier on the line or heading
+        if min_terms >= 2 and matched_here < min_terms:
+            # Allow below-threshold hit in Tier 2 only if it matches a specific identifier
             if not any((n or h) and any(_is_specific_token(nd) for nd in needles[matched_idx[idx]])
                        for idx, (n, h) in enumerate(zip(near, in_head))):
                 continue
@@ -1603,22 +1709,47 @@ def _relaxed_search_file(corpus_root, rel, rec, dates, regs, needles, is_palanti
     return list(hits.values())
 
 
-def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, sig_terms):
-    """Single-pass file read for hybrid lexical search (strict phrase -> strict words -> relaxed OR)."""
-    # Build per-root specs for up to 3 stages without re-reading non-matching files from disk
+def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, sig_terms,
+                            withdrawn=None, tier_out=None):
+    """Single-pass file read for 3-tier post-eligibility hybrid lexical search.
+
+    Tier 1 (`strict_and`): phrase -> all words within WINDOW/heading.
+    Tier 2 (`relaxed_msm`): ceil(0.6 * N_unique_sig_terms) or specific identifier.
+    Tier 3 (`relaxed_or_fallback`): any deduplicated significant term (or any word term if all stopwords).
+    Decides tier transitions strictly on post-eligibility (non-withdrawn) hits.
+    """
+    withdrawn_set = set(withdrawn or ())
+
+    def _record_tier(name):
+        if isinstance(tier_out, dict):
+            tier_out["tier"] = name
+
     def build_spec(rname, tlist):
         if rname in ROOTS:
             alts = expand(tlist, aliases(ctxs[rname]["alias_recs"]))
-            regs = [pattern(a) for a in alts]
-            needles = [sorted({max(words, key=len) for words in a}) for a in alts]
         else:
-            regs = [pattern([t]) for t in tlist]
-            needles = [[max(t, key=len)] for t in tlist]
+            alts = [[t] for t in tlist]
+        # Deduplicate equivalent expanded alias groups so aliases never inflate MSM slots.
+        dedup_alts, seen_groups = [], set()
+        for a in alts:
+            group_key = frozenset(tuple(words) for words in a)
+            if group_key and group_key not in seen_groups:
+                seen_groups.add(group_key)
+                dedup_alts.append(a)
+        regs = [pattern(a) for a in dedup_alts]
+        needles = [sorted({max(words, key=len) for words in a}) for a in dedup_alts]
         return regs, needles
+
+    dedup_sig = _dedupe_terms(sig_terms)
+    dedup_words = _dedupe_terms(word_terms)
+    fallback_terms = dedup_sig or dedup_words
+
+    def _msm_threshold(n_groups):
+        return max(2, math.ceil(0.6 * n_groups)) if n_groups >= 2 else 1
 
     do_word_stage = len(terms) == 1 and len(terms[0]) > 1
     searched_files = 0
-    stage1_hits, stage2_candidates, stage3_candidates = [], [], []
+    stage1_hits, stage1_withdrawn, stage2_candidates, stage3_candidates = [], [], [], []
     specs_by_root = {}
 
     for rname in target_roots:
@@ -1626,7 +1757,7 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
             continue
         s1 = build_spec(rname, terms)
         s2 = build_spec(rname, word_terms) if do_word_stage else None
-        s3 = build_spec(rname, sig_terms) if sig_terms else None
+        s3 = build_spec(rname, fallback_terms) if fallback_terms else None
         specs_by_root[rname] = (s1, s2, s3)
         any_needles = sorted({
             n for sp in (s1, s2, s3) if sp is not None for ns in sp[1] for n in ns
@@ -1662,7 +1793,10 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
                 else:
                     got_s1 = _search_plain_file(corpus_root, rname, rel, data, s1[0], s1[1])
             if got_s1:
-                stage1_hits.extend(got_s1)
+                if rel in withdrawn_set:
+                    stage1_withdrawn.extend(got_s1)
+                else:
+                    stage1_hits.extend(got_s1)
             elif not stage1_hits:
                 if s2 is not None and all(any(n in low for n in ns) for ns in s2[1]):
                     stage2_candidates.append((rname, rel, data))
@@ -1670,33 +1804,75 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
                     stage3_candidates.append((rname, rel, data))
 
     if stage1_hits:
-        return stage1_hits, searched_files
+        _record_tier("strict_and")
+        return stage1_hits + stage1_withdrawn, searched_files
 
+    eligible_s2, withdrawn_s2 = [], []
     if stage2_candidates:
-        stage2_hits = []
         for rname, rel, data in stage2_candidates:
             s2 = specs_by_root[rname][1]
             if rname in ROOTS:
                 use(rname)
-                stage2_hits.extend(search_file(
+                got_s2 = search_file(
                     corpus_root, rel, ctxs[rname]["manifest"].get(rel, {}),
-                    ctxs[rname]["dates"], s2[0], s2[1]))
+                    ctxs[rname]["dates"], s2[0], s2[1])
             else:
-                stage2_hits.extend(_search_plain_file(corpus_root, rname, rel, data, s2[0], s2[1]))
-        if stage2_hits:
-            return stage2_hits, searched_files
+                got_s2 = _search_plain_file(corpus_root, rname, rel, data, s2[0], s2[1])
+            if got_s2:
+                if rel in withdrawn_set:
+                    withdrawn_s2.extend(got_s2)
+                else:
+                    eligible_s2.extend(got_s2)
+        if eligible_s2:
+            _record_tier("strict_and")
+            return eligible_s2 + stage1_withdrawn + withdrawn_s2, searched_files
 
-    stage3_hits = []
-    for rname, rel, data in stage2_candidates + stage3_candidates:
+    # Tier 2: relaxed_msm (post-eligibility, threshold from per-root deduplicated alias groups)
+    pool = stage2_candidates + stage3_candidates
+    eligible_msm, withdrawn_msm = [], []
+    any_msm = False
+    for rname, rel, data in pool:
+        s3 = specs_by_root[rname][2]
+        if s3 is None:
+            continue
+        r_msm = _msm_threshold(len(s3[1]))
+        if r_msm < 2:
+            continue
+        any_msm = True
+        is_struct = rname in ROOTS
+        rec = ctxs[rname]["manifest"].get(rel, {}) if is_struct else {}
+        dates = ctxs[rname]["dates"] if is_struct else {}
+        got_msm = _relaxed_search_file(
+            corpus_root, rel, rec, dates, s3[0], s3[1], is_struct, rname,
+            data=data, min_terms=r_msm)
+        if got_msm:
+            if rel in withdrawn_set:
+                withdrawn_msm.extend(got_msm)
+            else:
+                eligible_msm.extend(got_msm)
+    if any_msm and eligible_msm:
+        _record_tier("relaxed_msm")
+        return eligible_msm + stage1_withdrawn + withdrawn_s2 + withdrawn_msm, searched_files
+
+    # Tier 3: relaxed_or_fallback (post-eligibility, >= 1 term)
+    eligible_or, withdrawn_or = [], []
+    for rname, rel, data in pool:
         s3 = specs_by_root[rname][2]
         if s3 is None:
             continue
         is_struct = rname in ROOTS
         rec = ctxs[rname]["manifest"].get(rel, {}) if is_struct else {}
         dates = ctxs[rname]["dates"] if is_struct else {}
-        stage3_hits.extend(_relaxed_search_file(
-            corpus_root, rel, rec, dates, s3[0], s3[1], is_struct, rname, data=data))
-    return stage3_hits, searched_files
+        got_or = _relaxed_search_file(
+            corpus_root, rel, rec, dates, s3[0], s3[1], is_struct, rname,
+            data=data, min_terms=1)
+        if got_or:
+            if rel in withdrawn_set:
+                withdrawn_or.extend(got_or)
+            else:
+                eligible_or.extend(got_or)
+    _record_tier("relaxed_or_fallback")
+    return eligible_or + stage1_withdrawn + withdrawn_s2 + withdrawn_msm + withdrawn_or, searched_files
 
 
 def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
@@ -1737,7 +1913,7 @@ def _search_plain_file(corpus_root, root_name, rel, data, regs, needles):
 
 def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECTOR_DB,
                 project=DEFAULT_PROJECT, embed_fn=None, backend=DEFAULT_VECTOR_BACKEND, state=None,
-                pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB, fts_db=None):
+                pg_container=DEFAULT_PG_CONTAINER, pg_db=DEFAULT_PG_DB, fts_db=None, no_cache=False):
     """Hybrid lexical + Contextual semantic search fused via RRF(k=60).
 
     Uses chunk_fts via fts_search when fts_db names an index holding chunk_fts (R45),
@@ -1763,14 +1939,15 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         fts_alts = [a for k, a in enumerate(fts_alts) if a not in fts_alts[:k]]
         fts_regs = [pattern(a) for a in fts_alts]
         got = fts_search(corpus_root, fts_db, fts_alts, target_roots, ctxs, state, regs=fts_regs,
-                         stale_seen=stale_seen)
+                         stale_seen=stale_seen, tiered=True)
     if got is not None:
         lex_source = "fts"
         lex_hits, searched_files = got
     else:
         sig_terms = [t for t in word_terms if t[0] not in HYBRID_STOPWORDS and len(t[0]) >= 2]
         lex_hits, searched_files = _collect_hybrid_lexical(
-            corpus_root, target_roots, ctxs, terms, word_terms, sig_terms)
+            corpus_root, target_roots, ctxs, terms, word_terms, sig_terms,
+            withdrawn=state["withdrawn"])
         state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in lex_hits)
         lex_hits = [h for h in lex_hits if h["rel"] not in state["withdrawn"]]
         lex_hits.sort(key=lambda h: (-h.get("matched_terms", 0), -h.get("spec_score", 0), *rank(h)))
@@ -2198,26 +2375,70 @@ def fts_rank_class(rel, bound):
     return "transcript"
 
 
-def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None):
+def _exact_group_regex(alt):
+    """Whole-word/phrase regex for FTS tier counting so prefix matches do not inflate strict_and."""
+    parts = [r"\s+".join(re.escape(w) for w in words) for words in alt if words]
+    if not parts:
+        return None
+    return re.compile(r"(?<![0-9A-Za-z_])(?:" + "|".join(parts) + r")(?![0-9A-Za-z_])", re.I)
+
+
+def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None, tiered=False, tier_out=None):
     """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by blended text+context
     FTS5 bm25 plus manifest title term boost and 0.90 transcript factor (R41), equal scores by class, then
     path and line; a row under no root of names or of a copy the search leaves out (left_out) is not read, a
     row whose sha256 is not the working file's is dropped and counted stale, one of a withdrawn path dropped
-    and counted. None when the index holds no chunk_fts or cannot be read (the caller scans)."""
+    and counted. When tiered=True, selects strict_and -> relaxed_msm -> relaxed_or_fallback strictly on
+    post-eligibility hits (breaking quoted phrases into word groups when the phrase returns 0 hits).
+    None when the index holds no chunk_fts or cannot be read (the caller scans)."""
     conn = fts_open(fts_db)
     if conn is None:
         return None
-    query = fts_query(alts)
+    # Deduplicate equivalent alias groups so aliases never inflate Tier-2 MSM slots.
+    dedup_alts, seen_groups = [], set()
+    for a in alts:
+        gk = frozenset(tuple(w) for w in a)
+        if gk and gk not in seen_groups:
+            seen_groups.add(gk)
+            dedup_alts.append(a)
+    query = fts_query(dedup_alts)
     text_w = ", ".join(str(w) for w in FTS_TEXT_WEIGHTS)
     ctx_w = ", ".join(str(w) for w in FTS_WEIGHTS)
     try:
         paths = [p for (p,) in conn.execute(f"SELECT DISTINCT path FROM {FTS_TABLE}")]
-        rows = conn.execute(
-            f"SELECT path, start_line, end_line, sha256, heading,"
-            f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w})"
-            f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
-            (query,)).fetchall() if query else []
+        if tiered and dedup_alts:
+            rows = conn.execute(
+                f"SELECT path, start_line, end_line, sha256, heading,"
+                f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w}),"
+                f" body, context, questions"
+                f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+                (query,)).fetchall() if query else []
+            # If a quoted multi-word phrase returns 0 rows, expand into individual word groups.
+            if not rows and any(len(w) > 1 for a in dedup_alts for w in a):
+                word_alts, seen_w = [], set()
+                for a in dedup_alts:
+                    for words in a:
+                        for w in words:
+                            if any(ch.isalnum() for ch in w) and w not in seen_w:
+                                seen_w.add(w)
+                                word_alts.append([[w]])
+                if word_alts:
+                    dedup_alts = word_alts
+                    query = fts_query(dedup_alts)
+                    rows = conn.execute(
+                        f"SELECT path, start_line, end_line, sha256, heading,"
+                        f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w}),"
+                        f" body, context, questions"
+                        f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+                        (query,)).fetchall() if query else []
+        else:
+            rows = conn.execute(
+                f"SELECT path, start_line, end_line, sha256, heading,"
+                f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w})"
+                f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+                (query,)).fetchall() if query else []
     except sqlite3.Error:
+        conn.close()
         return None
     finally:
         conn.close()
@@ -2230,7 +2451,9 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None)
         return keep[rel]
     n_files = sum(1 for p in set(paths) if kept(p))
     bound, classes, title_hits, ranked = [None], {}, {}, []
-    for rel, a, b, sha, heading, text_bm25, ctx_bm25 in rows:
+    group_regs = [r for r in (_exact_group_regex(a) for a in dedup_alts) if r is not None] if tiered else []
+    for row_vals in rows:
+        rel, a, b, sha, heading, text_bm25, ctx_bm25 = row_vals[:7]
         if not kept(rel) or not isinstance(a, int) or not isinstance(b, int):
             continue
         if rel not in classes:
@@ -2244,11 +2467,15 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None)
                  + FTS_TITLE_BOOST * title_hits[rel])
         if cls == "transcript":
             score *= FTS_TRANSCRIPT_FACTOR
-        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a),
-                       {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
-                        "heading": heading or "", "cls": cls}))
+        entry = {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
+                 "heading": heading or "", "cls": cls}
+        if tiered and len(row_vals) >= 10:
+            blob = " ".join(str(x or "") for x in (heading, row_vals[7], row_vals[8], row_vals[9]))
+            matched_groups = sum(1 for gr in group_regs if gr.search(blob))
+            entry["_matched_groups"] = matched_groups
+        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a), entry))
     ranked.sort(key=lambda x: x[0])
-    digests, hits = {}, []
+    digests, eligible = {}, []
     for _, h in ranked:
         rel = h["rel"]
         if rel not in digests:
@@ -2266,8 +2493,27 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None)
         if rel in state["withdrawn"]:
             state["withdrawn_count"] += 1
             continue
-        hits.append(h)
-    return hits, n_files
+        eligible.append(h)
+    if tiered:
+        n_groups = len(dedup_alts)
+        msm_min = max(2, math.ceil(0.6 * n_groups)) if n_groups >= 2 else 1
+        t1 = [h for h in eligible if h.get("_matched_groups", 0) >= n_groups and n_groups > 0]
+        if t1:
+            hits, chosen = t1, "strict_and"
+        elif msm_min >= 2:
+            t2 = [h for h in eligible if h.get("_matched_groups", 0) >= msm_min]
+            if t2:
+                hits, chosen = t2, "relaxed_msm"
+            else:
+                hits, chosen = eligible, "relaxed_or_fallback"
+        else:
+            hits, chosen = eligible, "relaxed_or_fallback"
+        for h in hits:
+            h.pop("_matched_groups", None)
+        if isinstance(tier_out, dict):
+            tier_out["tier"] = chosen
+        return hits, n_files
+    return eligible, n_files
 
 
 def fts_fill(root, h, ctxs, regs):
@@ -2504,7 +2750,7 @@ def release_line(state):
 def main(argv, root=ROOT, embed_fn=None, releases=None):
     try:
         (terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db, scan,
-         vector_backend, pg_container, pg_db) = parse(argv)
+         vector_backend, pg_container, pg_db, no_cache) = parse(argv)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
@@ -2534,7 +2780,8 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
             code, text = find_hybrid(root, terms, cap, root_name=name, vector_db=vector_db,
                                      project=project, embed_fn=embed_fn, state=state,
                                      backend=chosen_backend,
-                                     pg_container=pg_container, pg_db=pg_db, fts_db=fts_db)
+                                     pg_container=pg_container, pg_db=pg_db, fts_db=fts_db,
+                                     no_cache=no_cache)
         except (FileNotFoundError, RuntimeError, ValueError, sqlite3.Error, OSError) as e:
             LIMIT = original_limit
             sys.stderr.write(f"find: {e}\n")

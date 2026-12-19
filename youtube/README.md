@@ -1,15 +1,15 @@
 Rendered by `python3 -I -B tools/youtube_build.py`; do not edit it by hand.
 
-# youtube/: raw caption text of two YouTube channels
+# youtube/: transcripts of two YouTube channels
 
-Each file here is the English caption text of one video as YouTube serves it, converted from WebVTT and not edited: class `transcript`, for personal study. It says what was spoken in the video (often by automatic speech recognition, so names and terms can be misheard); it is never a decision, a route or a rule of this host, and never evidence of a publisher's documentation. Cite a passage as `path` and its `[MM:SS]` stamp; check it against the video when the words matter.
+Each file here is a transcript of one video: class `transcript`, for personal study. Files come in two distinct kinds recorded in their `captions` front-matter field: YouTube English captions (`youtube-automatic` or `uploader`, converted from WebVTT and not edited) and multimodal Vertex AI Gemini transcripts (`gemini-vertex`, audio and visual slides transcribed with recorded recipe fields `prompt_version`, `fps`, `resolution`, `chunk_seconds`, `covered_seconds`). It says what was spoken or shown in the video; automatic speech recognition and model transcription can mishear names and terms. It is never a decision, a route or a rule of this host, and never evidence of a publisher's documentation. Cite a passage as `path` and its `[MM:SS]` stamp; check it against the video when the words matter.
 
-| Folder | Channel | In scope | With English captions | Without |
+| Folder | Channel | In scope | With transcripts | Without |
 | --- | --- | --- | --- | --- |
 | `cloudxberry/` ([INDEX.md](cloudxberry/INDEX.md)) | Cloud X Berry | 165 | 163 | 2 |
 | `aidotengineer/` ([INDEX.md](aidotengineer/INDEX.md)) | AI Engineer | 724 | 724 | 0 |
 
-A transcript is `<channel>/<YYYY-MM-DD>-<video id>.md`: a front matter (title, channel, video_id, url, upload_date, duration, captions `youtube-automatic` or `uploader`, track, fetched, text) and the caption lines, the rolling repeats of automatic captions removed, HTML entities unescaped, in paragraphs opened by a `[MM:SS]` or `[H:MM:SS]` stamp about every 30 seconds. Search them with `rg -n -i '<words>' youtube/`; each `INDEX.md` lists a channel's videos newest first.
+A transcript is `<channel>/<YYYY-MM-DD>-<video id>.md`: a front matter (title, channel, video_id, url, upload_date, duration, captions `youtube-automatic`, `uploader`, or `gemini-vertex`, track, fetched, text; multimodal files also hold the 5 recipe fields) and the transcript lines, rolling automatic-caption overlaps removed while preserving genuine repeated speech across pauses, HTML entities unescaped, in paragraphs opened by a `[MM:SS]` or `[H:MM:SS]` stamp about every 30 seconds. Search them with `rg -n -i '<words>' youtube/`; each `INDEX.md` lists a channel's videos newest first.
 
 ## Scope
 
