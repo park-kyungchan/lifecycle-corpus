@@ -72,7 +72,7 @@ def caption_lines(vtt):
                if m.group(6) is not None else None)
         text = [" ".join(html.unescape(TAG.sub("", l)).split()) for l in lines[at + 1:]]
         text = [t for t in text if t]
-        adjacent = prev_end is None or start <= prev_end + ROLLING_GAP_SECONDS
+        adjacent = prev_end is not None and start <= prev_end + ROLLING_GAP_SECONDS
         recent = [t for _, t in taken[-len(text):]] if text else []
         k = 0
         if adjacent:
@@ -81,7 +81,7 @@ def caption_lines(vtt):
                     k = n
                     break
         taken.extend((start, t) for t in text[k:])
-        prev_end = end if end is not None else start
+        prev_end = end
     return taken
 
 

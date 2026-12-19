@@ -444,7 +444,7 @@ class Hybrid(Base):
     def test_without_a_credential_it_is_refused_and_never_runs_offline(self):
         home = self.root / "home"
         home.mkdir()
-        with mock.patch.dict(os.environ, {"HOME": str(home)}), \
+        with mock.patch.dict(os.environ, {"HOME": str(home), "GOOGLE_APPLICATION_CREDENTIALS": ""}), \
                 mock.patch.object(self.ev, "ADC_ROOT", self.root / "none.json"), \
                 mock.patch.object(self.ev, "load_find", side_effect=AssertionError("find was loaded")):
             code, out, err = self.run_eval("--mode", "hybrid")
@@ -455,7 +455,7 @@ class Hybrid(Base):
         home = self.root / "home"
         adc = home / ".config" / "gcloud"
         adc.mkdir(parents=True)
-        with mock.patch.dict(os.environ, {"HOME": str(home)}), \
+        with mock.patch.dict(os.environ, {"HOME": str(home), "GOOGLE_APPLICATION_CREDENTIALS": ""}), \
                 mock.patch.object(self.ev, "ADC_ROOT", self.root / "none.json"):
             with mock.patch.object(self.ev.shutil, "which", return_value="/usr/bin/gcloud"):
                 self.assertFalse(self.ev.credential_present())
@@ -512,7 +512,7 @@ class Hybrid(Base):
     def test_hybrid_pg_requires_credentials_and_forwards_pg_flags(self):
         home = self.root / "home-pg"
         home.mkdir()
-        with mock.patch.dict(os.environ, {"HOME": str(home)}), \
+        with mock.patch.dict(os.environ, {"HOME": str(home), "GOOGLE_APPLICATION_CREDENTIALS": ""}), \
                 mock.patch.object(self.ev, "ADC_ROOT", self.root / "none.json"), \
                 mock.patch.object(self.ev, "load_find", side_effect=AssertionError("find was loaded")):
             code, out, err = self.run_eval("--mode", "hybrid-pg")

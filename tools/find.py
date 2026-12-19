@@ -2375,13 +2375,22 @@ def fts_rank_class(rel, bound):
     return "transcript"
 
 
+def _exact_group_regex(alt):
+    """Whole-word/phrase regex for FTS tier counting so prefix matches do not inflate strict_and."""
+    parts = [r"\s+".join(re.escape(w) for w in words) for words in alt if words]
+    if not parts:
+        return None
+    return re.compile(r"(?<![0-9A-Za-z_])(?:" + "|".join(parts) + r")(?![0-9A-Za-z_])", re.I)
+
+
 def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None, tiered=False, tier_out=None):
     """(hits, files searched) of the rows of chunk_fts in the index at fts_db, ranked by blended text+context
     FTS5 bm25 plus manifest title term boost and 0.90 transcript factor (R41), equal scores by class, then
     path and line; a row under no root of names or of a copy the search leaves out (left_out) is not read, a
     row whose sha256 is not the working file's is dropped and counted stale, one of a withdrawn path dropped
     and counted. When tiered=True, selects strict_and -> relaxed_msm -> relaxed_or_fallback strictly on
-    post-eligibility hits. None when the index holds no chunk_fts or cannot be read (the caller scans)."""
+    post-eligibility hits (breaking quoted phrases into word groups when the phrase returns 0 hits).
+    None when the index holds no chunk_fts or cannot be read (the caller scans)."""
     conn = fts_open(fts_db)
     if conn is None:
         return None
@@ -2404,6 +2413,24 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
                 f" body, context, questions"
                 f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
                 (query,)).fetchall() if query else []
+            # If a quoted multi-word phrase returns 0 rows, expand into individual word groups.
+            if not rows and any(len(w) > 1 for a in dedup_alts for w in a):
+                word_alts, seen_w = [], set()
+                for a in dedup_alts:
+                    for words in a:
+                        for w in words:
+                            if any(ch.isalnum() for ch in w) and w not in seen_w:
+                                seen_w.add(w)
+                                word_alts.append([[w]])
+                if word_alts:
+                    dedup_alts = word_alts
+                    query = fts_query(dedup_alts)
+                    rows = conn.execute(
+                        f"SELECT path, start_line, end_line, sha256, heading,"
+                        f" bm25({FTS_TABLE}, {text_w}), bm25({FTS_TABLE}, {ctx_w}),"
+                        f" body, context, questions"
+                        f" FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?",
+                        (query,)).fetchall() if query else []
         else:
             rows = conn.execute(
                 f"SELECT path, start_line, end_line, sha256, heading,"
@@ -2424,7 +2451,7 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
         return keep[rel]
     n_files = sum(1 for p in set(paths) if kept(p))
     bound, classes, title_hits, ranked = [None], {}, {}, []
-    group_regs = [pattern(a) for a in dedup_alts] if tiered else []
+    group_regs = [r for r in (_exact_group_regex(a) for a in dedup_alts) if r is not None] if tiered else []
     for row_vals in rows:
         rel, a, b, sha, heading, text_bm25, ctx_bm25 = row_vals[:7]
         if not kept(rel) or not isinstance(a, int) or not isinstance(b, int):

@@ -335,7 +335,7 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
                 [sys.executable, "-I", "-B", str(FIND)] + argv,
                 cwd=str(root), capture_output=True, text=True, timeout=120, check=False,
             )
-        except (subprocess.SubprocessError, OSError) as exc:
+        except (subprocess.SubprocessError, OSError, UnicodeDecodeError) as exc:
             if sealed:
                 raise Failure(f"find.py subprocess failed ({exc.__class__.__name__}) on line {row.line}")
             raise Failure(f"find.py subprocess failed on {row['id']}: {exc.__class__.__name__}")
@@ -358,6 +358,11 @@ def _is_authorized_user_adc(path):
 
 
 def credential_present():
+    env_cred = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+    if env_cred:
+        p = pathlib.Path(env_cred)
+        if p.is_file() and _is_authorized_user_adc(p):
+            return True
     home = os.environ.get("HOME")
     files = ([pathlib.Path(home) / ADC] if home else []) + [ADC_ROOT]
     existing = [f for f in files if f.is_file()]

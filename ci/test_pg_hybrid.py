@@ -493,7 +493,7 @@ class PgHybridTest(unittest.TestCase):
         home = self.tmp / "empty-home"
         home.mkdir()
         out_s, err_s = io.StringIO(), io.StringIO()
-        with mock.patch.dict(os.environ, {"HOME": str(home)}), \
+        with mock.patch.dict(os.environ, {"HOME": str(home), "GOOGLE_APPLICATION_CREDENTIALS": ""}), \
                 mock.patch.object(self.ev, "ADC_ROOT", self.tmp / "none.json"), \
                 contextlib.redirect_stdout(out_s), contextlib.redirect_stderr(err_s):
             code = self.ev.main(["--gold", str(gold), "--mode", "hybrid-pg"], root=self.root)
