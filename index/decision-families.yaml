@@ -1,0 +1,59 @@
+# Canonical decision-family seed registry (tools/find.py --family <id>, tools/compile_entry_maps.py).
+# Pure Git-pinned inputs only (zero timestamps, zero live DB reads).
+families:
+  - id: context-governance
+    title: "Context governance (instruction files, skills, compaction, containment)"
+    root: all
+    seed_query: "instruction file AGENTS.md skills progressive disclosure compaction context engineering"
+    primary_route: "anthropic/writing/resources/articles/the-ai-native-sdlc-playbook.md:335-394"
+    secondary_route: "docs/spec-driven-development/25-claude-code-docs-how-claude-remembers-your-project.md:32-47"
+    registry_section: "Context governance"
+  - id: lifecycle-stages
+    title: "Life cycle stages (intent, design, plan, build, verify, evals, deploy, maintain)"
+    root: all
+    seed_query: "intent design spec plan verify eval review deploy release pipeline"
+    primary_route: "docs/00-LIFE-CYCLE-DESIGN-PLAYBOOK.md:1-60"
+    secondary_route: "palantir/docs/apollo/managing-release-channels/configure-promotion-pipeline.md:50-78"
+    registry_section: "The life cycle, stage by stage"
+  - id: spec-driven-development
+    title: "Spec-Driven Development (SDD, Spec Kit, Kiro, constitutions)"
+    root: docs
+    seed_query: "spec driven development constitution Spec Kit Kiro steering"
+    primary_route: "docs/spec-driven-development/04-github-spec-kit-spec-driven.md:284-423"
+    secondary_route: "docs/spec-driven-development/16-kiro-steering.md:16-64"
+    registry_section: "Spec-Driven Development"
+  - id: ontology
+    title: "Ontology in Palantir's sense (objects, links, actions, criteria, functions, security)"
+    root: palantir
+    seed_query: "ontology object type link action type submission criteria function security"
+    primary_route: "palantir/docs/foundry/architecture-center/ontology-system.md:1-60"
+    secondary_route: "palantir/docs/foundry/action-types/submission-criteria.md:1-50"
+    registry_section: "The Ontology in Palantir's sense"
+  - id: anthropic-writing
+    title: "Anthropic writing (engineering, research, news, claude.dev, resources, Academy)"
+    root: anthropic
+    seed_query: "contextual retrieval effective context engineering agent memory evals"
+    primary_route: "anthropic/writing/engineering/contextual-retrieval.md:71-182"
+    secondary_route: "anthropic/writing/engineering/effective-context-engineering-for-ai-agents.md:74-134"
+    registry_section: "Anthropic's writing"
+  - id: rust-migration
+    title: "Rust (migration patterns, verification, systems evidence, Cargo/lints)"
+    root: docs
+    seed_query: "rust migration verification cargo clippy lints safety"
+    primary_route: "docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:35-60"
+    secondary_route: "docs/rust/02-github-copilot-runtime-to-rust.md:18-55"
+    registry_section: "Rust"
+  - id: tailscale-network
+    title: "Hosts and network: Tailscale"
+    root: docs
+    seed_query: "tailscale tailnet ACL SSH subnet router magicdns"
+    primary_route: "docs/tailscale/01-tailscale-com-tailscale-ssh.md:62-93"
+    secondary_route: "docs/tailscale/03-tailscale-com-grants-vs-acls.md:10-111"
+    registry_section: "Hosts and network: Tailscale"
+  - id: official-docs
+    title: "Official documentation indexes & YouTube transcripts"
+    root: all
+    seed_query: "official llms.txt claude code API youtube transcript"
+    primary_route: "docs/anthropic/16-platform-claude-com-context-windows.md:1-60"
+    secondary_route: "docs/rust/13-youtube-why-ai-infrastructure-rust-transcript.md:21-87"
+    registry_section: "Official documentation indexes"
