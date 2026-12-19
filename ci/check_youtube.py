@@ -17,7 +17,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 README = "youtube/README.md"
-CHANNELS = {"cloudxberry": "Cloud X Berry", "aidotengineer": "AI Engineer"}
+CHANNELS_YAML = "youtube/channels.yaml"
+CHANNELS = {"cloudxberry": "Cloud X Berry", "aidotengineer": "AI Engineer", "palantirdev": "Palantir Developers"}
 CUTOFF = "2026-06-05"
 FIELDS = ("title", "channel", "video_id", "url", "upload_date", "duration", "captions", "track", "fetched", "text")
 CAPTIONS = ("youtube-automatic", "uploader", "gemini-vertex")
@@ -170,7 +171,7 @@ def check(root):
     transcripts = {}
     for rel in files:
         parts = rel.split("/")
-        if rel == README:
+        if rel in (README, CHANNELS_YAML):
             continue
         if len(parts) != 3 or parts[1] not in CHANNELS:
             out.append(f"file_unexpected@{rel}")

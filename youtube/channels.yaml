@@ -1,0 +1,30 @@
+# Pinned YouTube channel allowlist (specs/youtube.md, Round 4 contract lock MF-07).
+# Each channel_id was resolved live via yt-dlp on 2026-12-19 to guard against handle renames.
+channels:
+  - folder: cloudxberry
+    handle: "@TheCloudXBerry"
+    channel_id: "UCa4bTXWVuhtMJh6bQXAK38A"
+    channel_name: "Cloud X Berry"
+    authority_tier: 4
+    source_class: "transcript"
+    since_date: "2026-06-05"
+  - folder: aidotengineer
+    handle: "@aiDotEngineer"
+    channel_id: "UCLKPca3kwwd-B59HNr-_lvA"
+    channel_name: "AI Engineer"
+    authority_tier: 4
+    source_class: "transcript"
+    since_date: "2026-06-05"
+  - folder: palantirdev
+    handle: "@palantirdevelopers"
+    channel_id: "UCQRc3PMlCsoodxbR4IsglKQ"
+    channel_name: "Palantir Developers"
+    authority_tier: 3
+    source_class: "transcript"
+    since_date: "2024-01-01"
+exclusions:
+  min_duration_sec: 120
+  exclude_livestreams: true
+  exclude_private_or_members: true
+  exclude_non_en_auto_only: true
+dedup_key: ["video_id", "transcript_sha256", "caption_mode"]
