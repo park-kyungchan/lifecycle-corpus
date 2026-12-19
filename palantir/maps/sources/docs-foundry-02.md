@@ -1,12 +1,20 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/pages.jsonl; do not edit it by hand.
 
-# Documentation pages: foundry (part 2 of 17)
+# Documentation pages: foundry (part 2 of 18)
 
 By section of the catalog: one line a page, its title, its copy (or `not copied`) and its URL.
 
-Part 2 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-01.md; next palantir/maps/sources/docs-foundry-03.md.
+Part 2 of 18, listed in palantir/maps/sources/docs-foundry.md; previous palantir/maps/sources/docs-foundry-01.md; next palantir/maps/sources/docs-foundry-03.md.
 
-## foundry/api (442/442 copied) (continued)
+## foundry/api (448/448 copied) (continued)
+- Get Authentication Provider · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/get-authentication-provider/
+- List Authentication Providers · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/list-authentication-providers/
+- Preregister Group · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-group/
+- Preregister User · palantir/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/authentication-providers/preregister-user/
+- Cbac Banner basics · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-banners/cbac-banner-basics/
+- Get Cbac Banner · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-banners/get-cbac-banner/
+- Cbac Marking Restrictions basics · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/cbac-marking-restrictions-basics/
+- Get Cbac Marking Restrictions · palantir/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/cbac-marking-restrictions-objects/get-cbac-marking-restrictions/
 - Add Enrollment Role Assignments · palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/add-enrollment-role-assignments/
 - Enrollment Role Assignment basics · palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/enrollment-role-assignment-basics/
 - List Enrollment Role Assignments · palantir/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments.md · https://www.palantir.com/docs/foundry/api/v2/admin-v2-resources/enrollment-role-assignments/list-enrollment-role-assignments/
@@ -184,10 +192,3 @@ Part 2 of 17, listed in palantir/maps/sources/docs-foundry.md; previous palantir
 - Create Folder · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/create-folder.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/create-folder/
 - Folder basics · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/folder-basics.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/folder-basics/
 - Get Folder · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folder.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folder/
-- Get Folders Batch · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/get-folders-batch/
-- List Children Of Folder · palantir/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/folders/list-children-of-folder/
-- Add Project Resource References · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/add-project-resource-references/
-- List Project Resource References · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/list-project-resource-references/
-- Project Resource Reference basics · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/project-resource-reference-basics/
-- Remove Project Resource References · palantir/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/project-resource-references/remove-project-resource-references/
-- Add Organizations · palantir/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations.md · https://www.palantir.com/docs/foundry/api/v2/filesystem-v2-resources/projects/add-organizations/

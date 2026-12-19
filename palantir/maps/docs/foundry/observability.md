@@ -10,3 +10,5 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 17 Feature areas · 26 When to use each feature · 33 Alerts and notifications · 41 Accessing health checks on resources
 - palantir/docs/foundry/observability/overview.md · Documentation | Observability > Overview · copied 2026-12-05 · 73 lines
   - 23 Monitoring · 34 › Metrics · 43 Debugging · 47 › Ontology and AIP observability · 53 › Logs · 63 Log export
+- palantir/docs/foundry/observability/speed-test.md · Documentation | Observability > Speed Test · copied 2026-12-19 · 45 lines
+  - 19 Run a network speed test · 33 Run a browser benchmark test · 39 Run a WebSocket test

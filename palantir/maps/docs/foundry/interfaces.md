@@ -21,3 +21,5 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/interfaces/interface-metadata.md · Documentation | Interfaces > Metadata reference · copied 2026-11-28 · 19 lines
 - palantir/docs/foundry/interfaces/interface-overview.md · Interfaces · copy date not recorded · 81 lines
   - 22 Interface features · 28 Differences between interfaces and object types · 40 Interface permissions · 44 Current levels of support · 65 Get started with interfaces · 69 Table of Contents · 78 Page Navigation
+- palantir/docs/foundry/interfaces/upgrade-interface-implementation.md · Documentation | Interfaces > Upgrade an interface implementation · copied 2026-12-19 · 85 lines
+  - 21 Changes that require an upgrade · 32 Identify object types that require an upgrade · 38 Upgrade an object type · 42 › 1. Open the migration assistant · 46 › 2. View the migration · 52 › 3. Map the constraints · 62 › 4. Review and apply the migration · 70 Migration deadlines · 79 Migrations in Marketplace installations · 83 Permissions

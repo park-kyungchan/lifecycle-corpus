@@ -6,5 +6,5 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Over 40960 bytes, so in 2 parts, in order:
 
-- palantir/maps/sources/docs-apollo-01.md: apollo/apollo-cli to apollo/managing-entities
-- palantir/maps/sources/docs-apollo-02.md: apollo/managing-environments to apollo/recalling-releases
+- palantir/maps/sources/docs-apollo-01.md: apollo/apollo-cli to apollo/managing-changes
+- palantir/maps/sources/docs-apollo-02.md: apollo/managing-entities to apollo/recalling-releases

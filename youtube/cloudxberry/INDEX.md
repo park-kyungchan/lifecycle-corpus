@@ -2,10 +2,13 @@ Rendered by `python3 -I -B tools/youtube_build.py` from yt-dlp metadata and the 
 
 # Cloud X Berry: caption transcripts, newest first
 
-162 videos in scope: 160 with English captions, 2 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
+165 videos in scope: 163 with English captions, 2 without. Each file is the raw caption text of one video, never a decision; see ../README.md.
 
 | Date | Title | Length | File |
 | --- | --- | --- | --- |
+| 2026-12-18 | Give Me 27 Minutes, I'll Make Backend System Design Click Forever | 27:30 | [2026-12-18-7uTGxYXR2ZU.md](2026-12-18-7uTGxYXR2ZU.md) |
+| 2026-12-17 | ARTEX Explained: How Agentic Cyberattacks Work | 15:00 | [2026-12-17-DUyYDwIEbMg.md](2026-12-17-DUyYDwIEbMg.md) |
+| 2026-12-13 | API Security Laws of Senior Backend Developer | 29:00 | [2026-12-13-NWOsfd8pnQY.md](2026-12-13-NWOsfd8pnQY.md) |
 | 2026-12-07 | The Apollo 11 Code Is Now Open Source (and it's full of surprises) | 10:05 | [2026-12-07-Su46Pzd-8_8.md](2026-12-07-Su46Pzd-8_8.md) |
 | 2026-12-06 | The "God" Architecture Behind Handling Big Tech's Millions of Requests | 13:20 | [2026-12-06-Uoo7Yef3_Fo.md](2026-12-06-Uoo7Yef3_Fo.md) |
 | 2026-12-05 | WTF is Post-Quantum Cryptography? | 1:50 | [2026-12-05-UEBYxRENz8o.md](2026-12-05-UEBYxRENz8o.md) |

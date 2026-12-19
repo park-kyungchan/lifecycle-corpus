@@ -111,6 +111,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 13 Query decorator · 38 › Example: API-named query · 96 API name validations · 108 Version and update API-named queries · 119 Search and view queries · 135 Call a query function
 - palantir/docs/foundry/functions/resource-imports-sidebar.md · Documentation | TypeScript v1 > Import resources into Code Repositories · copied 2026-11-28 · 126 lines
   - 19 Select an Ontology · 31 Import resources · 57 Manage imported resources · 71 Importing resources without API names · 77 Import resources with value type dependencies · 85 File-based repository imports · 106 Enable resource types
+- palantir/docs/foundry/functions/rune-cli.md · Documentation | Language-agnostic features > Develop functions from the command line · copied 2026-12-19 · 96 lines
+  - 24 Install the command line tool · 34 Authentication · 46 Prepare your environment · 56 Manage a local Ontology SDK · 60 Discover functions · 72 Execute functions · 88 Release a function version
 - palantir/docs/foundry/functions/scoped-mode.md · Documentation | Language-agnostic features > Use scoped mode · copied 2026-12-05 · 334 lines
   - 24 Choose an execution mode · 34 Enable scoped mode · 54 › Migrate an existing repository with the default scope · 60 Define a scope · 66 › Use the repository defaults · 119 › Declare an explicit scope · 270 Supported capabilities and limitations · 287 Troubleshoot scoped functions · 291 › Publishing fails · 307 › Token creation fails · 322 › Execution fails after the token is created
 - palantir/docs/foundry/functions/source-aliases.md · Documentation | Aliases > Source aliases · copied 2026-11-28 · 111 lines

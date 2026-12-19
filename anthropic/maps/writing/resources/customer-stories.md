@@ -2,6 +2,6 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 # Writing map: customer story (anthropic/writing/resources/customer-stories/)
 
-299 copies of Anthropic's customer storys, 0 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
+310 copies of Anthropic's customer storys, 0 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
 
-- undated: 299 copies: anthropic/maps/writing/resources/customer-stories/undated.md
+- undated: 310 copies: anthropic/maps/writing/resources/customer-stories/undated.md

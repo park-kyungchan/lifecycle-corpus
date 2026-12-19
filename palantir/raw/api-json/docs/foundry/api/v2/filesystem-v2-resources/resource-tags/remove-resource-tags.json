@@ -1,0 +1,143 @@
+{
+  "type": "endpoint",
+  "endpoint": {
+    "operationId": "v2.removeResourceTags",
+    "path": "/api/v2/filesystem/resources/{resourceRid}/tags/remove",
+    "operationType": {
+      "type": "post",
+      "post": {}
+    },
+    "description": ":::callout{theme=warning title=Warning}\n  This endpoint is in preview and may be modified or removed at any time.\n  To use this endpoint, add `preview=true` to the request query parameters.\n:::\n\nRemove tags from a resource.\n\nThird-party applications using this endpoint via OAuth2 must request the following operation scope: `api:filesystem-write`.\n",
+    "scopes": [
+      {
+        "name": "api:filesystem-write"
+      }
+    ],
+    "pathParameters": [
+      {
+        "name": "resourceRid",
+        "description": "The unique resource identifier (RID) of a resource.",
+        "generalDescription": null,
+        "type": {
+          "type": "stringType",
+          "stringType": {}
+        },
+        "required": true,
+        "format": {
+          "type": "stringFormat",
+          "stringFormat": {}
+        },
+        "example": "ri.foundry.main.dataset.c26f11c8-cdb3-4f44-9f5d-9816ea1c82da",
+        "children": []
+      }
+    ],
+    "queryParameters": [
+      {
+        "name": "preview",
+        "description": "Enables the use of preview functionality.",
+        "generalDescription": null,
+        "type": {
+          "type": "booleanType",
+          "booleanType": {}
+        },
+        "required": false,
+        "format": null,
+        "example": "true",
+        "children": []
+      }
+    ],
+    "request": {
+      "body": {
+        "name": "RemoveResourceTagsRequest",
+        "description": null,
+        "generalDescription": null,
+        "type": {
+          "type": "objectType",
+          "objectType": {}
+        },
+        "required": true,
+        "format": null,
+        "example": null,
+        "children": [
+          {
+            "name": "tagRids",
+            "description": null,
+            "generalDescription": null,
+            "type": {
+              "type": "listType",
+              "listType": {
+                "listItemAlias": "TagRid",
+                "listItemType": {
+                  "type": "stringType",
+                  "stringType": {}
+                }
+              }
+            },
+            "required": false,
+            "format": null,
+            "example": "",
+            "children": [
+              {
+                "name": "TagRid",
+                "description": "The unique resource identifier (RID) of a Tag.",
+                "generalDescription": null,
+                "type": {
+                  "type": "stringType",
+                  "stringType": {}
+                },
+                "required": true,
+                "format": null,
+                "example": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "example": "{\"tagRids\":[\"ri.compass.main.tag.c410f510-2937-420e-8ea3-8c9bcb3c1791\"]}"
+    },
+    "response": null,
+    "errorResponses": [
+      {
+        "name": "TagNotFound",
+        "errorCode": "NOT_FOUND",
+        "description": "At least one of the provided tag RIDs could not be found.",
+        "parameters": [
+          "tagRids"
+        ]
+      },
+      {
+        "name": "ForbiddenOperationOnHiddenResource",
+        "errorCode": "INVALID_ARGUMENT",
+        "description": "Performing this operation on a hidden resource is not supported.",
+        "parameters": [
+          "resourceRid"
+        ]
+      },
+      {
+        "name": "ForbiddenOperationOnAutosavedResource",
+        "errorCode": "INVALID_ARGUMENT",
+        "description": "Performing this operation on an autosaved resource is not supported.",
+        "parameters": [
+          "resourceRid"
+        ]
+      },
+      {
+        "name": "RemoveResourceTagsPermissionDenied",
+        "errorCode": "PERMISSION_DENIED",
+        "description": "Could not remove the ResourceTag.",
+        "parameters": [
+          "resourceRid"
+        ]
+      },
+      {
+        "name": "ResourceNotFound",
+        "errorCode": "NOT_FOUND",
+        "description": "The given Resource could not be found.",
+        "parameters": [
+          "resourceRid"
+        ]
+      }
+    ]
+  }
+}

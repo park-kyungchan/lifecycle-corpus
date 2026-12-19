@@ -6,6 +6,12 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 2 of 2, listed in anthropic/maps/sources/customer-story.md; previous anthropic/maps/sources/customer-story-01.md.
 
+- undated · Qualified Health and the University of Texas System use Claude to identify patients who need life-saving care · anthropic/writing/resources/customer-stories/qualified-health.md · https://claude.com/customers/qualified-health
+- undated · Quantium drives company-wide AI adoption with Claude · anthropic/writing/resources/customer-stories/quantium.md · https://claude.com/customers/quantium
+- undated · Quantium scales Claude across Australia’s largest enterprises · anthropic/writing/resources/customer-stories/quantium-qa.md · https://claude.com/customers/quantium-qa
+- undated · Quillit eliminates 80% of the time-consuming tasks of qualitative research using Claude · anthropic/writing/resources/customer-stories/quillit.md · https://claude.com/customers/quillit
+- undated · RAINN brings crisis support to encrypted messaging platforms with Claude · anthropic/writing/resources/customer-stories/rainn.md · https://claude.com/customers/rainn
+- undated · Rakuten accelerates development with Claude Code · anthropic/writing/resources/customer-stories/rakuten.md · https://claude.com/customers/rakuten
 - undated · Inside Rakuten’s plan to turn every employee into a builder with Claude Managed Agents · anthropic/writing/resources/customer-stories/rakuten-qa.md · https://claude.com/customers/rakuten-qa
 - undated · How Ramp’s engineering operates at hyperspeed with Claude Code · anthropic/writing/resources/customer-stories/ramp.md · https://claude.com/customers/ramp
 - undated · Office Hours: Building for the model that doesn’t exist yet · anthropic/writing/resources/customer-stories/ramp-boris-office-hours.md · https://claude.com/customers/ramp-boris-office-hours
@@ -17,6 +23,7 @@ Part 2 of 2, listed in anthropic/maps/sources/customer-story.md; previous anthro
 - undated · How Rocket Money built its personal finance agent with Claude · anthropic/writing/resources/customer-stories/rocket-money.md · https://claude.com/customers/rocket-money
 - undated · Rocket Money on building agents that fix their own code · anthropic/writing/resources/customer-stories/rocket-money-qa.md · https://claude.com/customers/rocket-money-qa
 - undated · How Rogo evaluates frontier models for institutional finance · anthropic/writing/resources/customer-stories/rogo.md · https://claude.com/customers/rogo
+- undated · How Runway is directing 60+ media models from one brief with Claude · anthropic/writing/resources/customer-stories/runway.md · https://claude.com/customers/runway
 - undated · Re-engineering how a global enterprise builds itself · anthropic/writing/resources/customer-stories/salesforce.md · https://claude.com/customers/salesforce
 - undated · How Satispay’s engineers write 75% of their code with Claude · anthropic/writing/resources/customer-stories/satispay.md · https://claude.com/customers/satispay
 - undated · Scribd, Inc. boosts content discovery and engagement with Claude · anthropic/writing/resources/customer-stories/scribd.md · https://claude.com/customers/scribd
@@ -48,8 +55,10 @@ Part 2 of 2, listed in anthropic/maps/sources/customer-story.md; previous anthro
 - undated · Supermetrics lets marketers manage ad campaigns from a conversation with Claude · anthropic/writing/resources/customer-stories/supermetrics.md · https://claude.com/customers/supermetrics
 - undated · How Syracuse University deployed Claude to every student, faculty member, and staff · anthropic/writing/resources/customer-stories/syracuse.md · https://claude.com/customers/syracuse
 - undated · Why Syracuse University gave Claude to 30,000 students, faculty, and staff · anthropic/writing/resources/customer-stories/syracuse-university.md · https://claude.com/customers/syracuse-university
+- undated · How T-Mobile engineers use Claude to work across the systems behind every tap · anthropic/writing/resources/customer-stories/t-mobile.md · https://claude.com/customers/t-mobile
 - undated · Tabnine solves developers’ pain points and enhances productivity with Claude · anthropic/writing/resources/customer-stories/tabnine.md · https://claude.com/customers/tabnine
 - undated · Tahoe Lead Removal Project cleans up Lake Tahoe with Claude · anthropic/writing/resources/customer-stories/tahoe-lead-removal-project.md · https://claude.com/customers/tahoe-lead-removal-project
+- undated · TAMKO puts AI to work on its biggest manufacturing problems with Claude · anthropic/writing/resources/customer-stories/tamko.md · https://claude.com/customers/tamko
 - undated · How Tasklet built 24/7 business automation with Claude · anthropic/writing/resources/customer-stories/tasklet.md · https://claude.com/customers/tasklet
 - undated · TELUS boosts workplace innovation with Claude · anthropic/writing/resources/customer-stories/telus.md · https://claude.com/customers/telus
 - undated · Thomson Reuters enhances tax guidance with Claude in Amazon Bedrock · anthropic/writing/resources/customer-stories/thomson-reuters.md · https://claude.com/customers/thomson-reuters
@@ -78,6 +87,7 @@ Part 2 of 2, listed in anthropic/maps/sources/customer-story.md; previous anthro
 - undated · Wondr Health scales trusted health coaching with Claude · anthropic/writing/resources/customer-stories/wondr-health.md · https://claude.com/customers/wondr-health
 - undated · Wordsmith uses Claude to transform legal operations from 4-day bottlenecks to 4-minute workflows · anthropic/writing/resources/customer-stories/wordsmith.md · https://claude.com/customers/wordsmith
 - undated · Workato connects enterprise AI agents to business systems with Claude · anthropic/writing/resources/customer-stories/workato.md · https://claude.com/customers/workato
+- undated · World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude · anthropic/writing/resources/customer-stories/world-wide-technology.md · https://claude.com/customers/world-wide-technology
 - undated · WRTN pioneers AI entertainment and storytelling across Asia with Claude · anthropic/writing/resources/customer-stories/wrtn.md · https://claude.com/customers/wrtn
 - undated · How YMCA South Australia is building an AI-powered nonprofit with Claude · anthropic/writing/resources/customer-stories/ymca-south-australia.md · https://claude.com/customers/ymca-south-australia
 - undated · Yoodli turns high-stakes sales conversations into repeatable practice with Claude · anthropic/writing/resources/customer-stories/yoodli.md · https://claude.com/customers/yoodli

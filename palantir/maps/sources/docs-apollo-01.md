@@ -6,7 +6,7 @@ By section of the catalog: one line a page, its title, its copy (or `not copied`
 
 Part 1 of 2, listed in palantir/maps/sources/docs-apollo.md; next palantir/maps/sources/docs-apollo-02.md.
 
-## apollo/apollo-cli (127/127 copied)
+## apollo/apollo-cli (129/129 copied)
 
 - apollo-cli · palantir/docs/apollo/apollo-cli/apollo-cli.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli/
 - apollo-cli artifact-registry · palantir/docs/apollo/apollo-cli/apollo-cli_artifact-registry.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_artifact-registry/
@@ -63,6 +63,8 @@ Part 1 of 2, listed in palantir/maps/sources/docs-apollo.md; next palantir/maps/
 - apollo-cli interface list [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_interface_list.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_list/
 - apollo-cli interface release [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_interface_release.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release/
 - apollo-cli interface release create [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_create.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release_create/
+- apollo-cli interface release get [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_get.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release_get/
+- apollo-cli interface release list [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_interface_release_list.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_interface_release_list/
 - apollo-cli label [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_label.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label/
 - apollo-cli label delete [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_label_delete.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_delete/
 - apollo-cli label get [Experimental] · palantir/docs/apollo/apollo-cli/apollo-cli_label_get.md · https://www.palantir.com/docs/apollo/apollo-cli/apollo-cli_label_get/
@@ -188,7 +190,7 @@ Part 1 of 2, listed in palantir/maps/sources/docs-apollo.md; next palantir/maps/
 - Change type API reference · palantir/docs/apollo/cel-policies/input-types.md · https://www.palantir.com/docs/apollo/cel-policies/input-types/
 - Overview · palantir/docs/apollo/cel-policies/overview.md · https://www.palantir.com/docs/apollo/cel-policies/overview/
 
-## apollo/core (23/23 copied)
+## apollo/core (24/24 copied)
 
 - Apollo Agents · palantir/docs/apollo/core/agents.md · https://www.palantir.com/docs/apollo/core/agents/
 - Authentication · palantir/docs/apollo/core/authentication.md · https://www.palantir.com/docs/apollo/core/authentication/
@@ -211,6 +213,7 @@ Part 1 of 2, listed in palantir/maps/sources/docs-apollo.md; next palantir/maps/
 - Spoke Control Plane · palantir/docs/apollo/core/spoke-control-plane.md · https://www.palantir.com/docs/apollo/core/spoke-control-plane/
 - Supported browsers · palantir/docs/apollo/core/supported-browsers.md · https://www.palantir.com/docs/apollo/core/supported-browsers/
 - Teams · palantir/docs/apollo/core/teams.md · https://www.palantir.com/docs/apollo/core/teams/
+- Third-party applications · palantir/docs/apollo/core/third-party-applications.md · https://www.palantir.com/docs/apollo/core/third-party-applications/
 - Troubleshooting in Kubernetes clusters · palantir/docs/apollo/core/troubleshooting-in-cluster.md · https://www.palantir.com/docs/apollo/core/troubleshooting-in-cluster/
 - What's new · palantir/docs/apollo/core/whats-new.md · https://www.palantir.com/docs/apollo/core/whats-new/
 
@@ -253,14 +256,3 @@ Part 1 of 2, listed in palantir/maps/sources/docs-apollo.md; next palantir/maps/
 - Change Types · palantir/docs/apollo/managing-changes/change-types.md · https://www.palantir.com/docs/apollo/managing-changes/change-types/
 - Overview · palantir/docs/apollo/managing-changes/overview.md · https://www.palantir.com/docs/apollo/managing-changes/overview/
 - Required Approvers · palantir/docs/apollo/managing-changes/required-approvers.md · https://www.palantir.com/docs/apollo/managing-changes/required-approvers/
-
-## apollo/managing-entities (8/8 copied)
-
-- Adding and Managing Entities · palantir/docs/apollo/managing-entities/add-and-edit-entities.md · https://www.palantir.com/docs/apollo/managing-entities/add-and-edit-entities/
-- Overview · palantir/docs/apollo/managing-entities/overview.md · https://www.palantir.com/docs/apollo/managing-entities/overview/
-- Prevent Product Release upgrades for an Entity · palantir/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity.md · https://www.palantir.com/docs/apollo/managing-entities/prevent-product-release-upgrades-for-an-entity/
-- Reporting Entities · palantir/docs/apollo/managing-entities/report-entities.md · https://www.palantir.com/docs/apollo/managing-entities/report-entities/
-- Setting config overrides · palantir/docs/apollo/managing-entities/set-config-overrides.md · https://www.palantir.com/docs/apollo/managing-entities/set-config-overrides/
-- Stopping and Starting Entities · palantir/docs/apollo/managing-entities/stopping-and-starting-entities.md · https://www.palantir.com/docs/apollo/managing-entities/stopping-and-starting-entities/
-- Uninstalling and unmanaging Entities · palantir/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities.md · https://www.palantir.com/docs/apollo/managing-entities/uninstalling-and-unmanaging-entities/
-- Issuing commands · palantir/docs/apollo/managing-entities/user-issued-commands.md · https://www.palantir.com/docs/apollo/managing-entities/user-issued-commands/

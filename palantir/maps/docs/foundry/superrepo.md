@@ -17,6 +17,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 17 Installation · 25 › Step 1: Set your Foundry URL · 37 › Step 2: Provide a token to the installer · 51 › Step 3: Install the CLI · 66 Authenticate with Foundry · 82 Update the CLI · 90 Learn more
 - palantir/docs/foundry/superrepo/in-development.md · Documentation | SuperRepo > Coming in the future · copied 2026-11-28 · 31 lines
   - 19 Functions · 25 Platform coverage
+- palantir/docs/foundry/superrepo/migrations.md · Documentation | Development > Migrations · copied 2026-12-19 · 74 lines
+  - 19 Understand migration versions · 34 Preview an upgrade · 44 Apply an upgrade · 56 Continue after manual changes · 66 Upgrade pull requests in Foundry
 - palantir/docs/foundry/superrepo/overview.md · Documentation | SuperRepo > Overview · copied 2026-11-28 · 34 lines
   - 30 Next steps
 - palantir/docs/foundry/superrepo/prepare-first-deploy.md · Documentation | Deployment > Prepare for your first deployment · copied 2026-12-05 · 111 lines

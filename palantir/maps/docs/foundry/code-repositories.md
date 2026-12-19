@@ -32,6 +32,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 - palantir/docs/foundry/code-repositories/debug-transforms.md · Documentation | Transforms > Debug transforms · copied 2026-12-05 · 111 lines
   - 19 Setting breakpoints · 31 Running the debugger · 54 Previewing dataframes · 68 Examining variables · 72 › Frames · 78 › Variables · 88 › Console · 101 Configuring the debugger
 - palantir/docs/foundry/code-repositories/delete-artifact-repository.md · Documentation | Artifact repositories > Delete an Artifact repository · copied 2026-12-05 · 25 lines
+- palantir/docs/foundry/code-repositories/docker-image-expiration.md · Documentation | Artifact repositories > Configure expiration for Docker images · copied 2026-12-19 · 85 lines
+  - 17 Expiration policies · 32 Expiration behavior · 42 Add an expiration policy to an image · 46 › 1. Log in to your Artifact repository · 54 › 2. Build and push the image · 77 › 3. Confirm the policy
 - palantir/docs/foundry/code-repositories/faq.md · Documentation | Code Repositories > FAQ · copied 2026-12-05 · 115 lines
   - 26 Can I publish a Python package from the latest commit on a branch without requiring tagging? · 38 How do I restore previously deleted code in my code repository? · 46 Can I duplicate my code repository? · 54 How do I know if I need to upgrade my branch? · 64 Can my transform dynamically select inputs and outputs whenever a build starts? · 72 In Code Preview, code works but builds fail
   - 85 Code running in Code Workbook but not in Code Repositories · 103 Checks are failing due to a missing Python library, in a code repository where that library was previously working

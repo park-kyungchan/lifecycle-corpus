@@ -6,6 +6,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 Part 4 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; previous palantir/maps/docs/foundry/pb-functions-expression-03.md.
 
+- palantir/docs/foundry/pb-functions-expression/titleCaseV1.md · Documentation | Pipeline Builder Expressions > Title case · copied 2026-12-05 · 53 lines
+  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Null case · 45 › Example 3: Edge case
 - palantir/docs/foundry/pb-functions-expression/tokenSetRatioV1.md · Documentation | Pipeline Builder Expressions > Token set ratio · copied 2026-12-05 · 77 lines
   - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 45 › Example 2: Base case · 63 › Example 3: Null case
 - palantir/docs/foundry/pb-functions-expression/transformArrayElementV1.md · Documentation | Pipeline Builder Expressions > Transform array element · copied 2026-12-05 · 110 lines
@@ -36,6 +38,10 @@ Part 4 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; pr
   - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case
 - palantir/docs/foundry/pb-functions-expression/uuidV5V1.md · Documentation | Pipeline Builder Expressions > UUID V5 · copied 2026-12-05 · 77 lines
   - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 43 › Example 2: Null case · 58 › Example 3: Edge case
+- palantir/docs/foundry/pb-functions-expression/valueAtMaxV1.md · Documentation | Pipeline Builder Expressions > Value at max · copied 2026-12-19 · 98 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 45 › Example 2: Null case · 63 › Example 3: Null case · 82 › Example 4: Null case
+- palantir/docs/foundry/pb-functions-expression/valueAtMinV1.md · Documentation | Pipeline Builder Expressions > Value at min · copied 2026-12-19 · 98 lines
+  - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 45 › Example 2: Null case · 63 › Example 3: Null case · 82 › Example 4: Null case
 - palantir/docs/foundry/pb-functions-expression/valueFromMapV1.md · Documentation | Pipeline Builder Expressions > Value from map · copied 2026-12-05 · 107 lines
   - 17 Declared arguments · 26 Examples · 28 › Example 1: Base case · 39 › Example 2: Base case · 50 › Example 3: Base case · 61 › Example 4: Base case · 72 › Example 5: Base case · 83 › Example 6: Base case · 94 › Example 7: Null case
 - palantir/docs/foundry/pb-functions-expression/varianceV1.md · Documentation | Pipeline Builder Expressions > Variance · copied 2026-12-05 · 59 lines

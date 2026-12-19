@@ -6,6 +6,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
 
 Part 3 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; previous palantir/maps/docs/foundry/pb-functions-expression-02.md; next palantir/maps/docs/foundry/pb-functions-expression-04.md.
 
+- palantir/docs/foundry/pb-functions-expression/mapValuesV2.md · Documentation | Pipeline Builder Expressions > Map values · copied 2026-12-05 · 88 lines
+  - 17 Declared arguments · 27 Examples · 29 › Example 1: Base case · 45 › Example 2: Base case · 60 › Example 3: Base case · 75 › Example 4: Null case
 - palantir/docs/foundry/pb-functions-expression/maxByV1.md · Documentation | Pipeline Builder Expressions > Max by · copied 2026-12-05 · 65 lines
   - 17 Declared arguments · 25 Examples · 27 › Example 1: Base case · 47 › Example 2: Base case
 - palantir/docs/foundry/pb-functions-expression/maxV1.md · Documentation | Pipeline Builder Expressions > Max · copied 2026-12-05 · 59 lines
@@ -223,5 +225,3 @@ Part 3 of 4, listed in palantir/maps/docs/foundry/pb-functions-expression.md; pr
   - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 59 › Example 4: Base case · 70 › Example 5: Base case · 81 › Example 6: Null case
 - palantir/docs/foundry/pb-functions-expression/timestampTruncateV1.md · Documentation | Pipeline Builder Expressions > Truncate timestamp · copied 2026-12-05 · 123 lines
   - 17 Declared arguments · 24 Examples · 26 › Example 1: Base case · 37 › Example 2: Base case · 48 › Example 3: Base case · 59 › Example 4: Base case · 70 › Example 5: Base case · 81 › Example 6: Base case · 92 › Example 7: Base case · 103 › Example 8: Base case · 114 › Example 9: Null case
-- palantir/docs/foundry/pb-functions-expression/titleCaseV1.md · Documentation | Pipeline Builder Expressions > Title case · copied 2026-12-05 · 53 lines
-  - 17 Declared arguments · 23 Examples · 25 › Example 1: Base case · 35 › Example 2: Null case · 45 › Example 3: Edge case

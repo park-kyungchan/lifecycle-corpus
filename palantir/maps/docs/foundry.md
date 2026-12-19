@@ -2,24 +2,25 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 
 # Docs map: foundry
 
-3801 copies of the publisher's documentation of foundry, by section. Each section's map lists its copies with their headings and line numbers.
+3836 copies of the publisher's documentation of foundry, by section. Each section's map lists its copies with their headings and line numbers.
 
 - `action-types`: 39 copies: palantir/maps/docs/foundry/action-types.md
-- `administration`: 43 copies: palantir/maps/docs/foundry/administration.md
+- `administration`: 48 copies: palantir/maps/docs/foundry/administration.md
 - `agent-builder`: 3 copies: palantir/maps/docs/foundry/agent-builder.md
+- `agent-fleet`: 5 copies: palantir/maps/docs/foundry/agent-fleet.md
 - `agent-manager`: 2 copies: palantir/maps/docs/foundry/agent-manager.md
 - `agent-sdk`: 4 copies: palantir/maps/docs/foundry/agent-sdk.md
 - `agents`: 9 copies: palantir/maps/docs/foundry/agents.md
 - `ai-fde`: 8 copies: palantir/maps/docs/foundry/ai-fde.md
-- `aip`: 22 copies: palantir/maps/docs/foundry/aip.md
+- `aip`: 23 copies: palantir/maps/docs/foundry/aip.md
 - `aip-analyst`: 8 copies: palantir/maps/docs/foundry/aip-analyst.md
 - `aip-evals`: 10 copies: palantir/maps/docs/foundry/aip-evals.md
 - `aip-evolve`: 1 copy: palantir/maps/docs/foundry/aip-evolve.md
 - `aip-observability`: 8 copies: palantir/maps/docs/foundry/aip-observability.md
 - `analytics`: 8 copies: palantir/maps/docs/foundry/analytics.md
 - `analytics-connectivity`: 24 copies: palantir/maps/docs/foundry/analytics-connectivity.md
-- `announcements`: 54 copies: palantir/maps/docs/foundry/announcements.md
-- `api`: 442 copies: palantir/maps/docs/foundry/api.md
+- `announcements`: 53 copies: palantir/maps/docs/foundry/announcements.md
+- `api`: 448 copies: palantir/maps/docs/foundry/api.md
 - `api-reference`: 52 copies: palantir/maps/docs/foundry/api-reference.md
 - `app-building`: 5 copies: palantir/maps/docs/foundry/app-building.md
 - `approvals`: 2 copies: palantir/maps/docs/foundry/approvals.md
@@ -28,15 +29,14 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `authentication`: 21 copies: palantir/maps/docs/foundry/authentication.md
 - `automate`: 38 copies: palantir/maps/docs/foundry/automate.md
 - `autopilot`: 9 copies: palantir/maps/docs/foundry/autopilot.md
-- `available-connectors`: 215 copies: palantir/maps/docs/foundry/available-connectors.md
-- `boardroom`: 5 copies: palantir/maps/docs/foundry/boardroom.md
+- `available-connectors`: 214 copies: palantir/maps/docs/foundry/available-connectors.md
 - `building-pipelines`: 43 copies: palantir/maps/docs/foundry/building-pipelines.md
 - `carbon`: 24 copies: palantir/maps/docs/foundry/carbon.md
 - `chatbot-studio`: 12 copies: palantir/maps/docs/foundry/chatbot-studio.md
 - `checkpoints`: 6 copies: palantir/maps/docs/foundry/checkpoints.md
 - `cipher`: 9 copies: palantir/maps/docs/foundry/cipher.md
 - `code-examples`: 16 copies: palantir/maps/docs/foundry/code-examples.md
-- `code-repositories`: 35 copies: palantir/maps/docs/foundry/code-repositories.md
+- `code-repositories`: 36 copies: palantir/maps/docs/foundry/code-repositories.md
 - `code-workbook`: 42 copies: palantir/maps/docs/foundry/code-workbook.md
 - `code-workspaces`: 14 copies: palantir/maps/docs/foundry/code-workspaces.md
 - `compass`: 10 copies: palantir/maps/docs/foundry/compass.md
@@ -48,7 +48,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `custom-endpoints`: 6 copies: palantir/maps/docs/foundry/custom-endpoints.md
 - `custom-widgets`: 18 copies: palantir/maps/docs/foundry/custom-widgets.md
 - `data-connection`: 54 copies: palantir/maps/docs/foundry/data-connection.md
-- `data-integration`: 24 copies: palantir/maps/docs/foundry/data-integration.md
+- `data-integration`: 23 copies: palantir/maps/docs/foundry/data-integration.md
 - `data-lifetime`: 9 copies: palantir/maps/docs/foundry/data-lifetime.md
 - `data-lineage`: 19 copies: palantir/maps/docs/foundry/data-lineage.md
 - `dataset-preview`: 4 copies: palantir/maps/docs/foundry/dataset-preview.md
@@ -66,7 +66,7 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `foundry-devops`: 13 copies: palantir/maps/docs/foundry/foundry-devops.md
 - `foundry-rules`: 27 copies: palantir/maps/docs/foundry/foundry-rules.md
 - `foundryts`: 42 copies: palantir/maps/docs/foundry/foundryts.md
-- `functions`: 73 copies: palantir/maps/docs/foundry/functions.md
+- `functions`: 74 copies: palantir/maps/docs/foundry/functions.md
 - `fusion`: 21 copies: palantir/maps/docs/foundry/fusion.md
 - `geospatial`: 12 copies: palantir/maps/docs/foundry/geospatial.md
 - `getting-help`: 6 copies: palantir/maps/docs/foundry/getting-help.md
@@ -78,20 +78,20 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `iceberg`: 31 copies: palantir/maps/docs/foundry/iceberg.md
 - `insight`: 14 copies: palantir/maps/docs/foundry/insight.md
 - `integrate-models`: 40 copies: palantir/maps/docs/foundry/integrate-models.md
-- `interfaces`: 9 copies: palantir/maps/docs/foundry/interfaces.md
+- `interfaces`: 10 copies: palantir/maps/docs/foundry/interfaces.md
 - `linter`: 6 copies: palantir/maps/docs/foundry/linter.md
 - `logic`: 11 copies: palantir/maps/docs/foundry/logic.md
 - `machinery`: 6 copies: palantir/maps/docs/foundry/machinery.md
 - `maintaining-pipelines`: 5 copies: palantir/maps/docs/foundry/maintaining-pipelines.md
 - `manage-models`: 17 copies: palantir/maps/docs/foundry/manage-models.md
-- `map`: 41 copies: palantir/maps/docs/foundry/map.md
+- `map`: 40 copies: palantir/maps/docs/foundry/map.md
 - `marketplace`: 7 copies: palantir/maps/docs/foundry/marketplace.md
 - `media-sets-advanced-formats`: 15 copies: palantir/maps/docs/foundry/media-sets-advanced-formats.md
 - `microsoft-excel`: 1 copy: palantir/maps/docs/foundry/microsoft-excel.md
 - `migrate-models`: 3 copies: palantir/maps/docs/foundry/migrate-models.md
 - `model-catalog`: 2 copies: palantir/maps/docs/foundry/model-catalog.md
 - `model-integration`: 20 copies: palantir/maps/docs/foundry/model-integration.md
-- `model-studio`: 11 copies: palantir/maps/docs/foundry/model-studio.md
+- `model-studio`: 17 copies: palantir/maps/docs/foundry/model-studio.md
 - `monitoring-views`: 7 copies: palantir/maps/docs/foundry/monitoring-views.md
 - `notepad`: 48 copies: palantir/maps/docs/foundry/notepad.md
 - `object-backend`: 4 copies: palantir/maps/docs/foundry/object-backend.md
@@ -99,21 +99,21 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `object-edits`: 6 copies: palantir/maps/docs/foundry/object-edits.md
 - `object-explorer`: 16 copies: palantir/maps/docs/foundry/object-explorer.md
 - `object-indexing`: 6 copies: palantir/maps/docs/foundry/object-indexing.md
-- `object-link-types`: 45 copies: palantir/maps/docs/foundry/object-link-types.md
+- `object-link-types`: 47 copies: palantir/maps/docs/foundry/object-link-types.md
 - `object-monitors`: 11 copies: palantir/maps/docs/foundry/object-monitors.md
 - `object-permissioning`: 7 copies: palantir/maps/docs/foundry/object-permissioning.md
 - `object-views`: 21 copies: palantir/maps/docs/foundry/object-views.md
-- `observability`: 3 copies: palantir/maps/docs/foundry/observability.md
+- `observability`: 4 copies: palantir/maps/docs/foundry/observability.md
 - `ontologies`: 11 copies: palantir/maps/docs/foundry/ontologies.md
 - `ontology`: 23 copies: palantir/maps/docs/foundry/ontology.md
 - `ontology-manager`: 9 copies: palantir/maps/docs/foundry/ontology-manager.md
 - `ontology-mcp`: 7 copies: palantir/maps/docs/foundry/ontology-mcp.md
-- `ontology-sdk`: 13 copies: palantir/maps/docs/foundry/ontology-sdk.md
+- `ontology-sdk`: 14 copies: palantir/maps/docs/foundry/ontology-sdk.md
 - `ontology-sdk-react-applications`: 17 copies: palantir/maps/docs/foundry/ontology-sdk-react-applications.md
 - `optimizing-pipelines`: 21 copies: palantir/maps/docs/foundry/optimizing-pipelines.md
 - `palantir-extension-for-visual-studio-code`: 11 copies: palantir/maps/docs/foundry/palantir-extension-for-visual-studio-code.md
-- `palantir-mcp`: 7 copies: palantir/maps/docs/foundry/palantir-mcp.md
-- `pb-functions-expression`: 371 copies: palantir/maps/docs/foundry/pb-functions-expression.md
+- `palantir-mcp`: 9 copies: palantir/maps/docs/foundry/palantir-mcp.md
+- `pb-functions-expression`: 374 copies: palantir/maps/docs/foundry/pb-functions-expression.md
 - `pb-functions-transform`: 89 copies: palantir/maps/docs/foundry/pb-functions-transform.md
 - `peer-manager`: 12 copies: palantir/maps/docs/foundry/peer-manager.md
 - `pilot`: 15 copies: palantir/maps/docs/foundry/pilot.md
@@ -136,10 +136,10 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `sap`: 25 copies: palantir/maps/docs/foundry/sap.md
 - `security`: 45 copies: palantir/maps/docs/foundry/security.md
 - `sensitive-data-scanner`: 7 copies: palantir/maps/docs/foundry/sensitive-data-scanner.md
-- `slate`: 47 copies: palantir/maps/docs/foundry/slate.md
+- `slate`: 48 copies: palantir/maps/docs/foundry/slate.md
 - `solution-designer`: 7 copies: palantir/maps/docs/foundry/solution-designer.md
 - `sql-warehousing`: 15 copies: palantir/maps/docs/foundry/sql-warehousing.md
-- `superrepo`: 9 copies: palantir/maps/docs/foundry/superrepo.md
+- `superrepo`: 10 copies: palantir/maps/docs/foundry/superrepo.md
 - `threads`: 2 copies: palantir/maps/docs/foundry/threads.md
 - `time-series`: 41 copies: palantir/maps/docs/foundry/time-series.md
 - `transforms-common`: 3 copies: palantir/maps/docs/foundry/transforms-common.md
@@ -161,4 +161,4 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/ma
 - `workflow-builder`: 2 copies: palantir/maps/docs/foundry/workflow-builder.md
 - `workflow-lineage`: 7 copies: palantir/maps/docs/foundry/workflow-lineage.md
 - `workshop`: 60 copies: palantir/maps/docs/foundry/workshop.md
-- `workshop-widgets`: 60 copies: palantir/maps/docs/foundry/workshop-widgets.md
+- `workshop-widgets`: 67 copies: palantir/maps/docs/foundry/workshop-widgets.md

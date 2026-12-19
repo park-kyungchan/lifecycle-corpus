@@ -109,10 +109,10 @@ Facts on which copies disagree, and the value that is current. The map of the ce
 AIP Chatbot Studio (formerly AIP Agent Studio / Agent Studio) · Foundry Rules (formerly Taurus) · AIP Chatbots (formerly AIP Agents) · Workflow Lineage (formerly Workflow Builder) · Faster pipelines (formerly lightweight pipelines) · GeoPoint (formerly Point / Geohash) · Global Branching (formerly Foundry Branching) · Microsoft Entra ID (formerly Azure AD / Azure Active Directory)
 SAP ABAP platform (formerly SAP NetWeaver Application Server) · Sensitive Data Scanner (formerly Foundry Inference) · Spaces (formerly Namespaces) · AIP Agent widget (formerly AIP Interactive widget) · AIP Assist chatbots (formerly AIP Assist agents) · AIP Chatbot (formerly AIP Agent) · AIP Chatbot widget (formerly AIP Agent widget) · Entra ID (formerly Azure AD)
 Filter to time range (formerly Time range / Time series time slice) · Map [Legacy] widget (formerly Map widget) · Map widget (formerly Map Application Template widget) · Package Static Dataset (formerly Package Product) · SDK Generation (formerly Version history) · Space (formerly Namespace) · Space management (formerly Spaces tab) · String Selector widget (formerly String Dropdown widget)
-application state (formerly parameters) · archived (formerly closed) · continuous recurring scans (formerly recurring scans) · .in_ (formerly .is_member_of) · AVEVA PI System (formerly OSIsoft PI) · Action tables (formerly Action grids) · Active page (formerly Customize starting page) · Admin License (formerly Transforms License) · Agent workers (formerly Data Connection Agents)
-Badges (formerly Display) · Builds application (formerly Job Tracker) · Change scope (formerly Cast) · Chatbot Studio (formerly Agent Studio) · Created by you (formerly My requests) · Data Manager License (formerly High Trust License) · Dataset sync (formerly Datasets) · Datasets (formerly Materializations) · Foundry worker sources (formerly direct connection sources)
-Manage application access (formerly Manage Foundry suite workspaces) · Media types (formerly MIME types) · Numeric Series Formula (formerly Numeric Formula) · Ontology branches (formerly ontology proposals) · Operational User License (formerly Frontend License) · Pending approval (formerly In progress) · Quiver functions (formerly Functions) · Segment Statistics (formerly Segment Transformation)
-And 14 more; every name with the passages that say so: palantir/maps/aliases.md. Search for the earlier names too.
+application state (formerly parameters) · archived (formerly closed) · continuous recurring scans (formerly recurring scans) · .in_ (formerly .is_member_of) · AVEVA PI System (formerly OSIsoft PI) · Action tables (formerly Action grids) · Active page (formerly Customize starting page) · Admin License (formerly Transforms License) · Agent Fleet (formerly Boardroom)
+Agent workers (formerly Data Connection Agents) · Badges (formerly Display) · Builds application (formerly Job Tracker) · Change scope (formerly Cast) · Chatbot Studio (formerly Agent Studio) · Created by you (formerly My requests) · Data Manager License (formerly High Trust License) · Dataset sync (formerly Datasets) · Datasets (formerly Materializations)
+Foundry worker sources (formerly direct connection sources) · Manage application access (formerly Manage Foundry suite workspaces) · Media types (formerly MIME types) · Numeric Series Formula (formerly Numeric Formula) · Ontology branches (formerly ontology proposals) · Operational User License (formerly Frontend License) · Pending approval (formerly In progress)
+And 17 more; every name with the passages that say so: palantir/maps/aliases.md. Search for the earlier names too.
 
 ## Newest months of changes
 
@@ -129,8 +129,8 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Maps and indexes
 
-- Docs of apollo: 282 copies in 24 sections: palantir/maps/docs/apollo.md
-- Docs of foundry: 3801 copies in 158 sections: palantir/maps/docs/foundry.md
+- Docs of apollo: 286 copies in 24 sections: palantir/maps/docs/apollo.md
+- Docs of foundry: 3836 copies in 158 sections: palantir/maps/docs/foundry.md
 - Docs of gotham: 9 copies in 2 sections: palantir/maps/docs/gotham.md
 - Decisions, one line per cell: palantir/INDEX.md
 - Changes by month and talks by event: palantir/TRENDS.md
@@ -139,7 +139,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 4092; publisher writings: 475; community threads: 1382; talk transcripts: 135, of 19 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 134; copies made 2026-11-19 to 2026-12-06.
+Docs copies: 4131; publisher writings: 475; community threads: 1382; talk transcripts: 139, of 20 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 136; copies made 2026-11-19 to 2026-12-19.
 
 ## Silent decisions
 

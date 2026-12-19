@@ -17,6 +17,8 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 18 Gate promotion on scans being run · 31 Gate promotion on the results of scans
 - palantir/docs/apollo/managing-vulnerabilities/remediating-vulnerabilities.md · Documentation | Managing Vulnerabilities > Remediating vulnerabilities · copied 2026-12-05 · 65 lines
   - 21 Minimal dependency footprint · 35 Decoupled software components · 43 Automated releases and dependency upgrades · 49 Rapid promotion and deployment · 59 Visibility into deployed and impacted software
+- palantir/docs/apollo/managing-vulnerabilities/security-profiles.md · Documentation | Managing Vulnerabilities > Security profiles · copied 2026-12-19 · 59 lines
+  - 15 Prerequisites · 24 Configure security profiles · 39 Share security profiles through templates · 45 Configure security profiles for Mission Manager Environments · 49 › Mission Manager toolbox · 55 › Fleet Management
 - palantir/docs/apollo/managing-vulnerabilities/vulnerability-scanning.md · Documentation | Managing Vulnerabilities > Vulnerability scanning · copied 2026-12-05 · 81 lines
   - 13 Viewing vulnerabilities · 61 Resolve image scan failures · 69 Automatic recalls based on vulnerabilities · 75 Manually run vulnerability scans
 - palantir/docs/apollo/managing-vulnerabilities/vulnerability-suppressions.md · Documentation | Managing Vulnerabilities > Vulnerability suppressions · copied 2026-12-05 · 68 lines

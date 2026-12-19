@@ -4,6 +4,10 @@ Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/so
 
 Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
 
+- 2026-12-17 · Apollo for the Agentic Era of Software Complexity | Cisco at AIPCon 12 · palantir/talks/aipcon12/aipcon12-01-atTOmOwOnvg.md · https://www.youtube.com/watch?v=atTOmOwOnvg
+- 2026-12-11 · Deploying Open-Source Models to the Operator | Thinking Machines Lab at AIPCon 12 · palantir/talks/aipcon12/aipcon12-03-3-H9qNxI1Fw.md · https://www.youtube.com/watch?v=3-H9qNxI1Fw
+- 2026-12-11 · Why We Built Palantir Apollo: Resilient Software at Scale | In the Spotlight at AIPCon 12 · palantir/talks/aipcon12/aipcon12-02-VtAVHHk44SY.md · https://www.youtube.com/watch?v=VtAVHHk44SY
+- 2026-12-11 · How AIP Helps Run AIPCon | In the Spotlight at AIPCon 12 · palantir/talks/aipcon12/aipcon12-04-g4G7t46sFFY.md · https://www.youtube.com/watch?v=g4G7t46sFFY
 - undated · Sippin' Sovereignty | Acrisure at AIPCon 11 · palantir/talks/aipcon11/aipcon11-01--DD52e-SsFU.md · https://www.youtube.com/watch?v=-DD52e-SsFU
 - undated · Fine-Tuning x McCarthy for Improved Cost Certainty | DevCon 7 · palantir/talks/devcon7/devcon7-05--DwUZpvHjsg.md · https://www.youtube.com/watch?v=-DwUZpvHjsg
 - undated · Feature Release: Interfaces in Workshop · palantir/talks/devcon6/devcon6-16--QAUe2SoJFs.md · https://www.youtube.com/watch?v=-QAUe2SoJFs

@@ -18,7 +18,6 @@ One line a copy: path, title, copy date, length; then its level-2 headings as `l
   - 15 Data Connection · 25 HyperAuto · 29 External transforms
 - palantir/docs/foundry/data-integration/data-pipeline.md · Documentation | Data connectivity & integration > What is a data pipeline? · copied 2026-12-05 · 78 lines
   - 28 Pipeline setup · 36 Build scheduling · 46 Data quality · 61 Security and governance · 71 Support processes and documentation
-- palantir/docs/foundry/data-integration/dataproxy.md · Documentation | Data connectivity & integration > DataProxy · copied 2026-12-05 · 13 lines
 - palantir/docs/foundry/data-integration/datasets.md · Documentation | Core concepts > Datasets · copied 2026-12-05 · 179 lines
   - 19 Transactions · 31 › Transaction types · 35 › `SNAPSHOT` · 41 › `APPEND` · 49 › `UPDATE` · 66 › `DELETE` · 74 › Example of transaction types · 85 › Retention · 89 › View retention policies for a dataset \[Beta] · 99 Branches · 105 Dataset views · 122 Schemas · 132 › Supported field types · 161 › Schema options · 165 › File formats · 177 Backing filesystem
 - palantir/docs/foundry/data-integration/flink-streaming.md · Documentation | Resource guides > Flink fundamentals · copied 2026-12-05 · 40 lines

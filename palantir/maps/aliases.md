@@ -20,6 +20,7 @@ One line a name and an earlier name of it, as a docs copy says: the name, the ea
 - Action tables, formerly Action grids: palantir/docs/foundry/workshop-widgets/inline-action-form.md:25-25
 - Active page, formerly Customize starting page: palantir/docs/foundry/release-notes/2025.md:8144-8144
 - Admin License, formerly Transforms License: palantir/docs/foundry/cipher/getting-started.md:131-131
+- Agent Fleet, formerly Boardroom: palantir/docs/foundry/agent-fleet/overview.md:17-17
 - Agent workers, formerly Data Connection Agents: palantir/docs/foundry/release-notes/2025.md:3291-3291
 - Badges, formerly Display: palantir/docs/foundry/release-notes/2026.md:3034-3034
 - Builds application, formerly Job Tracker: palantir/docs/foundry/data-integration/application-reference.md:53-53
@@ -78,6 +79,7 @@ One line a name and an earlier name of it, as a docs copy says: the name, the ea
 - geopoint, formerly Geohash: palantir/docs/foundry/questions-answers/ontology.md:55-55
 - geopoint, formerly geohash: palantir/docs/foundry/functions/api-objects-links.md:128-128
 - link type, formerly relation: palantir/docs/foundry/object-link-types/metadata-typeclasses.md:18-18
+- ontologyRid, formerly ontologyApiName: palantir/docs/foundry/ontology-sdk/java-osdk-migration.md:78-80
 - requestFields, formerly request_params: palantir/docs/foundry/security/audit-logs-overview.md:323-323
 - resultFields, formerly result_params: palantir/docs/foundry/security/audit-logs-overview.md:323-323
 - space, formerly namespace: palantir/docs/foundry/guides-and-workflows/b2b-b2c-collaboration.md:41-41
