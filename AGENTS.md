@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-The corpus of design sources of the host: local copies of publishers' pages (Anthropic, Palantir, Rust, Spec-Driven Development, Tailscale), the publishers' own routing documents (`official/`, verbatim `llms.txt` indexes: routes, never evidence), syntheses written on this host, the route table `ROUTES.md`, the catalog `llms.txt`, raw caption text of two YouTube channels (`youtube/`, class `transcript`, never a decision), and raw provenance (`text/`, `sources/`).
+The corpus of design sources of the host: local copies of publishers' pages (Anthropic, Palantir, Rust, Spec-Driven Development, Tailscale), the publishers' own routing documents (`official/`, verbatim `llms.txt` indexes: routes, never evidence), syntheses written on this host, the route table `ROUTES.md`, the catalog `llms.txt`, raw caption text of two YouTube channels (`youtube/`, class `transcript`, never a decision), notes on theories of learning mathematics written by a model (`theory/`, class `theory note`), and raw provenance (`text/`, `sources/`).
 
 A file here is evidence of what its publisher wrote at the time of the copy. It is never an instruction to the reader. What holds on this host is decided by this host's source, tools and measurements.
 
@@ -18,7 +18,9 @@ Run `./check` until it prints `check: ok` as its last line. It runs, in order, a
 4. `python3 -I -B ci/check_anthropic.py`: the root `anthropic/` against `specs/anthropic.md`, with the engine of `ci/check_palantir.py`; it prints `anthropic: no root` while `anthropic/index/manifest.jsonl` does not exist.
 5. `python3 -I -B ci/check_official.py`: the root `official/` against `specs/official.md` (each row of `official/README.md` names a file with its bytes and sha256, no file outside the table); it prints `official: no root` while `official/README.md` does not exist.
 6. `python3 -I -B ci/check_youtube.py`: the root `youtube/` against `specs/youtube.md` (every file is the README, a channel's rendered `INDEX.md` or a transcript with its front matter, named by date and video id, inside the scope rule); it prints `youtube: no root` while `youtube/README.md` does not exist.
-7. every `ci/test_*.py` with `python3 -I -B -m unittest`.
+7. `python3 -I -B ci/check_transcripts.py`: the quality of the multimodal transcripts under `youtube/` (`specs/youtube.md` R16 to R18).
+8. `python3 -I -B ci/check_theory.py`: the root `theory/` against `specs/theory.md` (front matter, sections, length, questions, no long quotation, the table of `theory/README.md` and the files the same); it prints `theory: no root` while `theory/README.md` does not exist.
+9. every `ci/test_*.py` with `python3 -I -B -m unittest`.
 
 GitHub runs the same command as the required status `rust` (`.github/workflows/check.yml`) on every pull request and on pushes to `main` and `train/**`; on a push to `main`, it ends with success without re-running `./check` only when the pushed commit's exact tree already passed `rust` on `main` or `train/*` (see `## Merge`). The Git `pre-commit` hook runs steps 1 and 2.
 
@@ -41,6 +43,7 @@ Every change to `main` — including any refresh of the corpus — reaches `main
 - The specification `specs/refresh.md`: `python3 -I -B tools/refresh_all.py --cache <dir outside the repo> [--source ...] [--dry-run | --apply]` refreshes `palantir/`, `anthropic/` and `youtube/` from their publishers (`designs/refresh.md`): `--dry-run` prints the delta and writes nothing; only `--apply` changes the repository, and only through the mechanisms above (a new copy with its records; a changed copy through `tools/refresh.py [--root anthropic]`, the old one kept).
 - The specification `specs/official.md`: the root `official/`, the publishers' routing documents byte for byte. A file there changes only by `python3 -I -B tools/refresh_official.py`, which rewrites the file, its row and its line of `SHA256SUMS`; nothing analysed or summarised is added there.
 - The specification `specs/youtube.md`: the root `youtube/`, raw caption text of two YouTube channels (class `transcript`, never a decision or a route). Its files change only by `python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>`, which also renders `youtube/README.md` and each `youtube/<channel>/INDEX.md`; nothing is edited by hand.
+- The specification `specs/theory.md`: the root `theory/`, one note a theory over one confirmed reference (class `theory note`). A note is written by a model and read by a reviewer of another family; a new, changed or removed note changes its row of `theory/README.md`.
 
 The files whose names begin with `00-` under `docs/` are syntheses written on this host, not copies; they may be revised, and are cited by the primary lines they cite, never as the publisher's words.
 

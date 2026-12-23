@@ -1,12 +1,12 @@
 """Check every `path:a-b` of ROUTES.md (and index/routes-registry.md when present) against the repository.
 
-A path begins with `docs/`, `palantir/`, `anthropic/` or `github/`; `:a-b` alone refers to the path before it.
+A path begins with `docs/`, `palantir/`, `anthropic/`, `github/` or `theory/`; `:a-b` alone refers to the path before it.
 Prints one fault per line, exit 1 on any.
 """
 import pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent
-ref = re.compile(r"(?:((?:docs/|(?<![\w/.-])(?:palantir|anthropic|github)/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?")
+ref = re.compile(r"(?:((?:docs/|(?<![\w/.-])(?:palantir|anthropic|github|theory)/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?")
 targets = ["ROUTES.md"]
 if (root / "index" / "routes-registry.md").is_file():
     targets.append("index/routes-registry.md")

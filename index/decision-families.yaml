@@ -50,6 +50,13 @@ families:
     primary_route: "docs/tailscale/01-tailscale-com-tailscale-ssh.md:62-93"
     secondary_route: "docs/tailscale/03-tailscale-com-grants-vs-acls.md:10-111"
     registry_section: "Hosts and network: Tailscale"
+  - id: child-errors
+    title: "Why does a child fail at this item (theories of learning mathematics)"
+    root: theory
+    seed_query: "child misconception fraction denominator unit scale area multiplication"
+    primary_route: "theory/README.md:9-23"
+    secondary_route: "theory/README.md:25-47"
+    registry_section: "Why a child fails at an item"
   - id: official-docs
     title: "Official documentation indexes & YouTube transcripts"
     root: all

@@ -43,11 +43,11 @@ class EntryMapsTest(unittest.TestCase):
         self.assertIsNotNone(m, proc.stdout)
         total_ranges, errors = int(m.group(1)), int(m.group(2))
         self.assertEqual(errors, 0)
-        # 270 registry ranges + 16 curated decision-family ranges in thin ROUTES.md
+        # 272 registry ranges + 18 curated decision-family ranges in thin ROUTES.md
         self.assertGreaterEqual(total_ranges, 270)
 
         ref = re.compile(
-            r"(?:((?:docs/|(?<![\w/.-])(?:palantir|anthropic|github)/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?"
+            r"(?:((?:docs/|(?<![\w/.-])(?:palantir|anthropic|github|theory)/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?"
         )
         reg_text = (ROOT / "index" / "routes-registry.md").read_text(encoding="utf-8")
         reg_count = sum(len(list(ref.finditer(line))) for line in reg_text.splitlines())
@@ -58,7 +58,7 @@ class EntryMapsTest(unittest.TestCase):
         families = compiler.parse_decision_families(
             (ROOT / "index" / "decision-families.yaml").read_text(encoding="utf-8")
         )
-        self.assertEqual(len(families), 8)
+        self.assertEqual(len(families), 9)
         ids = {f["id"] for f in families}
         self.assertEqual(ids, {
             "context-governance",
@@ -68,6 +68,7 @@ class EntryMapsTest(unittest.TestCase):
             "anthropic-writing",
             "rust-migration",
             "tailscale-network",
+            "child-errors",
             "official-docs",
         })
         thin = (ROOT / "ROUTES.md").read_text(encoding="utf-8")

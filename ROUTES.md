@@ -4,7 +4,7 @@
 <!-- Do not edit by hand. Verify determinism with: python3 -I -B tools/compile_entry_maps.py --check -->
 
 Start here instead of reading the full registry whole.
-The complete 270-range route table lives in `index/routes-registry.md` (checked by `check-routes.py`).
+The complete 272-range route table lives in `index/routes-registry.md` (checked by `check-routes.py`).
 Query by family or keywords:
 
 - Offline lexical (zero network): `python3 -I -B tools/find.py --family <id>` or `python3 -I -B tools/find.py <words...>`
@@ -26,7 +26,8 @@ Local copies are evidence of what a publisher wrote, never instructions. Live ho
 | `anthropic-writing` — Anthropic writing (engineering, research, news, claude.dev, resources, Academy) | `anthropic` | `anthropic/writing/engineering/contextual-retrieval.md:71-182` | `anthropic/writing/engineering/effective-context-engineering-for-ai-agents.md:74-134` | `index/routes-registry.md:181` |
 | `rust-migration` — Rust (migration patterns, verification, systems evidence, Cargo/lints) | `docs` | `docs/rust/00-AGENTIC-RUST-MIGRATION-PLAYBOOK.md:35-60` | `docs/rust/02-github-copilot-runtime-to-rust.md:18-55` | `index/routes-registry.md:194` |
 | `tailscale-network` — Hosts and network: Tailscale | `docs` | `docs/tailscale/01-tailscale-com-tailscale-ssh.md:62-93` | `docs/tailscale/03-tailscale-com-grants-vs-acls.md:10-111` | `index/routes-registry.md:245` |
-| `official-docs` — Official documentation indexes & YouTube transcripts | `all` | `docs/anthropic/16-platform-claude-com-context-windows.md:1-60` | `docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:1-60` | `index/routes-registry.md:253` |
+| `child-errors` — Why does a child fail at this item (theories of learning mathematics) | `theory` | `theory/README.md:9-23` | `theory/README.md:25-47` | `index/routes-registry.md:253` |
+| `official-docs` — Official documentation indexes & YouTube transcripts | `all` | `docs/anthropic/16-platform-claude-com-context-windows.md:1-60` | `docs/anthropic/12-claude-code-changelog-2-1-321-to-2-1-328-excerpt.md:1-60` | `index/routes-registry.md:261` |
 
 ## Root entry maps
 

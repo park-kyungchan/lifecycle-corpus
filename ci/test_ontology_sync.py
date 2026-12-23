@@ -111,6 +111,7 @@ class OntologySyncUnitTest(unittest.TestCase):
         self.assertEqual(rel_pg_v2.authority_tier_for("palantir/docs/a.md", "documentation"), 1)
         self.assertEqual(rel_pg_v2.authority_tier_for("youtube/palantirdev/2026-12-01-abcdefghijk.md", "transcript"), 3)
         self.assertEqual(rel_pg_v2.authority_tier_for("youtube/cloudxberry/2026-12-01-abcdefghijk.md", "transcript"), 4)
+        self.assertEqual(rel_pg_v2.authority_tier_for("theory/whole-number-bias.md", "theory note"), 3)
 
 
 @unittest.skipUnless(os.environ.get("CORPUS_PG_TEST"), "set CORPUS_PG_TEST=<container> for live PG17 ruling sync test")
