@@ -9,7 +9,7 @@ the repository holding this file) is where a chunk's path is read.
 It writes the FTS5 table chunk_fts (tokenizer unicode61 remove_diacritics 2), columns path,
 start_line, end_line, sha256, source_class, doc_date (these six UNINDEXED), heading, body, context
 and questions, with one row per row of chunks whose file's working bytes still have the chunk's
-SHA-256 (the files tools/chunk_context.py reads: under palantir/, anthropic/, docs/ or youtube/,
+SHA-256 (the files tools/chunk_context.py reads: under palantir/, anthropic/, docs/, theory/ or youtube/,
 outside raw, index, maps, text and sources). body is the chunk's lines from the working copy,
 front matter excluded as chunk_file of tools/build_embeddings.py excludes it; context and
 questions are the two columns of the chunk's chunk_context row of model M and the prompt version

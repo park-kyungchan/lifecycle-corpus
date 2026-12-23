@@ -5,8 +5,8 @@
 --no-cache is reserved in PR 1 for bypassing PR 2's PG query embedding cache (no-op on v1;
 in-process RAM ADC token caching remains active).
 
---root names the root searched: palantir, anthropic, docs, youtube or all (the default, with or without
---hybrid). The checklist of anthropic/ is built the same way from its records.
+--root names the root searched: palantir, anthropic, docs, theory, youtube or all (the default, with or
+without --hybrid). The checklist of anthropic/ is built the same way from its records.
 
 Default (without --hybrid) is 100% offline: no socket, no process, no index built. With --hybrid, combines
 lexical search with Vertex AI gemini-embedding-001 semantic search over a local SQLite vector DB via
@@ -24,17 +24,18 @@ most 40 lines. A section that holds at least one term is a hit (OR). Hits are ra
 b 0.75; a unit's length its words; document frequency and average length over every section read by
 the call), plus the term's weight times TITLE_BOOST for a term in the file's title and HEAD_BOOST for
 one in the section's heading path; equal scores by class (documentation and docs, then writing and
-synthesis, then talks and transcripts), then path, then line.
+synthesis, then theory notes, then talks and transcripts), then path, then line.
 
-Searched without --root: palantir, anthropic, docs and youtube. palantir: palantir/docs/** (an API
+Searched without --root: palantir, anthropic, docs, theory and youtube. palantir: palantir/docs/** (an API
 endpoint page under docs/<product>/api/ only above its last line "Content as served (<kind>), as JSON:
 <raw path>", R57, or above an inline "## Content as served" JSON body), palantir/writing/** and the
 "## Transcript" section of each palantir/talks/<event>/*.md. Left out: raw/, index/, maps/, every
 README.md and INDEX.md of talks/, each copy whose manifest record holds same_as (cite the copy it
 names), and each copy whose record holds publisher_state "removed" (its publisher removed it; it stays
 in the manifest, R61), with the conflict values and alias records on it. anthropic: anthropic/writing/**
-under the same rules. docs: every docs/**/*.md. youtube: every youtube/**/*.md but README.md and
-INDEX.md. No front matter is searched.
+under the same rules. docs: every docs/**/*.md. theory: every theory/**/*.md but README.md (class
+"theory note", specs/theory.md). youtube: every youtube/**/*.md but README.md and INDEX.md. No front
+matter is searched.
 
 One block a hit, ranked as above. At most PER_FILE hits a file and --max hits (default 20) are shown, and at most 20,480 bytes:
 
@@ -81,6 +82,7 @@ line. A hit's range is the chunk's stored range (not cut to 40 lines), its headi
 heading, its line the range's first holding a term (else its first non-empty line). The output is the
 form above; after the release line a line `search: fts` (or `search: scan` for the file scan) names the
 path taken. With --scan, a release without context or an index without chunk_fts, the file scan above.
+While the table holds no row of theory/, the call says so in one line (theory/ is then only in the scan).
 """
 import array
 import bisect
@@ -136,10 +138,12 @@ API_BODY = re.compile(r"\n(?:## Content as served|Content as served \([^)\n]*\),
 HEADING = re.compile(r"(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*\Z")
 FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
 CLASS_RANK = {"documentation": 0, "docs": 0, "writing": 1, "community": 1, "synthesis": 1,
-              "talk transcript": 2, "transcript": 2}
-HYBRID_ROOTS = ("palantir", "anthropic", "docs", "youtube")
+              "theory note": 2, "talk transcript": 3, "transcript": 3}
+CLASS_LAST = 4      # a class CLASS_RANK does not know
+HYBRID_ROOTS = ("palantir", "anthropic", "docs", "theory", "youtube")
+NOT_SEARCHED = {"theory": ("README.md",), "youtube": ("README.md", "INDEX.md")}     # catalogs, by root
 HYBRID_ROOT_CHOICES = HYBRID_ROOTS + ("all",)
-HYBRID_EXTRA_LABELS = ("synthesis", "docs", "transcript")
+HYBRID_EXTRA_LABELS = ("synthesis", "docs", "theory note", "transcript")
 DEFAULT_VECTOR_DB = "/var/lib/agent-platform/corpus-vectors.sqlite"
 DEFAULT_VECTOR_BACKEND = "sqlite"
 DEFAULT_PG_CONTAINER = "ap-pg"
@@ -175,7 +179,7 @@ MARK = re.compile(r"^(?: {0,3}(?:\x60{3}|~{3})|#)", re.M)
 ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentials.json")
 YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
-         " [--root palantir|anthropic|docs|youtube|all] [--family ID] [--scan] [--hybrid]"
+         " [--root palantir|anthropic|docs|theory|youtube|all] [--family ID] [--scan] [--hybrid]"
          " [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME]"
          " [--pg-db NAME] [--pg-schema auto|1|2] [--release-id ID]"
          " [--project ID] [--releases DIR] [--expired-ok] [--no-cache]\n")
@@ -198,7 +202,7 @@ class UsageError(Exception):
     pass
 
 
-VALID_FAMILY_ROOTS = ("palantir", "anthropic", "docs", "youtube", "all")
+VALID_FAMILY_ROOTS = HYBRID_ROOT_CHOICES
 
 
 def _load_decision_families(corpus_root=ROOT):
@@ -1048,6 +1052,10 @@ def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=F
     if docs and len(docs) < len(labels):
         tail.append(f"classes here: {', '.join(labels)}: say which class each claim comes from; for a"
                     f" talk/writing/community-only claim also state what the docs say on it")
+    elif labels == ["theory note"]:
+        tail.append("classes here: theory note only: a model's text over one reference, not the work itself; cite"
+                    " path:a-b as a reason for a choice, with the note's reference, never as proof of what the"
+                    " work says")
     elif labels and not docs:
         tail.append(f"classes here: {', '.join(labels)} only, no documentation hit: say which class each"
                     f" claim comes from; search again with other or fewer words for what the docs say on it,"
@@ -1644,6 +1652,8 @@ def _plain_class_and_date(root_name, rel, fm):
         cls = "synthesis" if name.startswith("00-") else "docs"
         d = fm.get("date") or fm.get("date_copied") or "undated"
         return cls, d
+    if root_name == "theory":
+        return "theory note", fm.get("written") or "undated"
     cls = "transcript"
     d = fm.get("upload_date")
     if not d:
@@ -1655,7 +1665,7 @@ def _plain_class_and_date(root_name, rel, fm):
 
 
 def _search_plain_root(corpus_root, root_name, regs, needles):
-    """Lexical search for docs/ and youtube/ roots (same window/heading rules as search_file)."""
+    """Lexical search for docs/, theory/ and youtube/ roots (same window/heading rules as search_file)."""
     base = corpus_root / root_name
     if not base.is_dir():
         return [], 0
@@ -1664,7 +1674,7 @@ def _search_plain_root(corpus_root, root_name, regs, needles):
         if not p.is_file():
             continue
         rel = p.relative_to(corpus_root).as_posix()
-        if root_name == "youtube" and rel.rsplit("/", 1)[-1] in ("README.md", "INDEX.md"):
+        if rel.rsplit("/", 1)[-1] in NOT_SEARCHED.get(root_name, ()):
             continue
         rels.append(rel)
     rels.sort(key=lambda s: s.encode("utf-8"))
@@ -1947,7 +1957,7 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
             base = corpus_root / rname
             rels = sorted(
                 (p.relative_to(corpus_root).as_posix() for p in base.rglob("*.md")
-                 if p.is_file() and not (rname == "youtube" and p.name in ("README.md", "INDEX.md"))),
+                 if p.is_file() and p.name not in NOT_SEARCHED.get(rname, ())),
                 key=lambda s: s.encode("utf-8"),
             )
         searched_files += len(rels)
@@ -2217,12 +2227,12 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     words = shown(terms)
     if not fused:
-        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source})\n" + release_line(state)
+        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source})\n" + release_line(state) + unindexed_line(state)
 
     fused.sort(key=lambda h: (
         -h["rrf"],
         -(h["sem_score"] if h["sem_score"] is not None else -1.0),
-        CLASS_RANK.get(h["cls"].split(":")[0], 3),
+        CLASS_RANK.get(h["cls"].split(":")[0], CLASS_LAST),
         h["rel"].encode("utf-8"),
         h["a"],
     ))
@@ -2238,7 +2248,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
             f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; lexical {lex_source}; read only the range a hit"
             f" names, cite path:a-b within its file's lines, and use the indented notes\n")
 
-    head += release_line(state)
+    head += release_line(state) + unindexed_line(state)
     # Initialize per-root seen tracking + top registry block
     seen_by_root = {}
     reg_blocks = []
@@ -2322,8 +2332,8 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
 def root_files(corpus_root, name, manifest=None):
     """The files the offline call reads under one root, as paths from the corpus root, in byte order:
-    for palantir and anthropic the files of candidates(); for docs every *.md; for youtube every *.md
-    but a README.md or INDEX.md. Leaves the module bound to the root when it is palantir or anthropic."""
+    for palantir and anthropic the files of candidates(); for docs, theory and youtube every *.md but
+    the names of NOT_SEARCHED. Leaves the module bound to the root when it is palantir or anthropic."""
     if name in ROOTS:
         use(name)
         return candidates(corpus_root, records(corpus_root)[0] if manifest is None else manifest)
@@ -2331,7 +2341,7 @@ def root_files(corpus_root, name, manifest=None):
     if not base.is_dir():
         return []
     out = [p.relative_to(corpus_root).as_posix() for p in base.rglob("*.md")
-           if p.is_file() and not (name == "youtube" and p.name in ("README.md", "INDEX.md"))]
+           if p.is_file() and p.name not in NOT_SEARCHED.get(name, ())]
     return sorted(out, key=lambda s: s.encode("utf-8"))
 
 
@@ -2508,7 +2518,7 @@ def bm25(hits, n_units, n_words, n_terms):
 
 
 def offline_rank(h):
-    return (-h["score"], CLASS_RANK.get(h["cls"].split(":")[0], 3), h["rel"].encode("utf-8"), h["i"])
+    return (-h["score"], CLASS_RANK.get(h["cls"].split(":")[0], CLASS_LAST), h["rel"].encode("utf-8"), h["i"])
 
 
 FTS_TABLE = "chunk_fts"
@@ -2561,7 +2571,7 @@ def fts_rank_class(rel, bound):
         return class_name(rel)
     if name == "docs":
         return "synthesis" if rel.rsplit("/", 1)[-1].startswith("00-") else "docs"
-    return "transcript"
+    return "theory note" if name == "theory" else "transcript"
 
 
 def _exact_group_regex(alt):
@@ -2631,6 +2641,8 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
         return None
     finally:
         conn.close()
+    state["theory_unindexed"] = ("theory" in names and (root / "theory").is_dir()
+                                 and not any(isinstance(p, str) and p.startswith("theory/") for p in paths))
     keep = {}
 
     def kept(rel):
@@ -2662,7 +2674,7 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
             blob = " ".join(str(x or "") for x in (heading, row_vals[7], row_vals[8], row_vals[9]))
             matched_groups = sum(1 for gr in group_regs if gr.search(blob))
             entry["_matched_groups"] = matched_groups
-        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], 3), rel.encode("utf-8"), a), entry))
+        ranked.append(((-round(score, 9), CLASS_RANK.get(cls.split(":")[0], CLASS_LAST), rel.encode("utf-8"), a), entry))
     ranked.sort(key=lambda x: x[0])
     digests, eligible = {}, []
     for _, h in ranked:
@@ -2735,9 +2747,15 @@ def fts_fill(root, h, ctxs, regs):
     return h
 
 
+def unindexed_line(state):
+    """One line when the served table was read and holds no row of theory/, though the tree has the root."""
+    return ("theory/: not in the served release, only in the file scan: search it with --scan --root theory\n"
+            if state.get("theory_unindexed") else "")
+
+
 def find(root, terms, cap, state=None, root_name="all", fts_db=None):
     """(exit code, output text) of the offline call: the sections of every root named (all: palantir,
-    anthropic, docs and youtube) that hold at least one term, ranked by bm25(); or, when fts_db names an
+    anthropic, docs, theory and youtube) that hold at least one term, ranked by bm25(); or, when fts_db names an
     index holding chunk_fts (the served release whose recipe holds context, specs/corpus.md R41), the rows
     of that table ranked by FTS5 bm25 (fts_search()). A line `search: fts` or `search: scan` names the path."""
     state = state if state is not None else release_state()
@@ -2793,7 +2811,7 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
     """(exit code, output text) of the offline call over its ranked hits, in the form of R38; fill gives
     a hit its shown members before it is shown (the rows of chunk_fts)."""
     words = shown(terms)
-    line = f"search: {search}\n"
+    line = f"search: {search}\n" + unindexed_line(state)
     if not hits:
         return 1, f"no hits for {words}; searched {n_files} files\n" + release_line(state) + line
     per, picked = {}, []

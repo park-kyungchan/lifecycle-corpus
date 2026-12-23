@@ -37,7 +37,7 @@ class CheckTest(unittest.TestCase):
         (self.root / "ROUTES.md").write_text("- Q: docs/a.md:1-3\n", encoding="utf-8")
         (self.root / "ci").mkdir()
         for name in ("check_palantir.py", "check_anthropic.py", "check_official.py", "check_youtube.py",
-                     "check_transcripts.py"):
+                     "check_transcripts.py", "check_theory.py"):
             shutil.copy2(ROOT / "ci" / name, self.root / "ci" / name)
         (self.root / "ci" / "test_ok.py").write_text(
             "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n",
@@ -52,6 +52,7 @@ class CheckTest(unittest.TestCase):
         self.assertIn("anthropic: no root", out)
         self.assertIn("official: no root", out)
         self.assertIn("youtube: no root", out)
+        self.assertIn("theory: no root", out)
 
     def test_wrong_checksum(self):
         (self.root / "docs" / "a.md").write_text("one\ntwo\nthree\nfour\n", encoding="utf-8")
@@ -192,6 +193,20 @@ class CheckTest(unittest.TestCase):
         self.assertIn("youtube: 3 files, 0 errors", out)
         self.assertLess(out.index("youtube: 3 files, 0 errors"), out.index(f"youtube/cloudxberry/{name} timestamps"))
         self.assertIn("transcripts: 1 files, 0 captions, 0 legacy, 1 multimodal, 1 failing", out)
+        self.assertNotIn("test ran", out)
+
+    def test_order_transcripts_theory_tests(self):
+        (self.root / "theory").mkdir()
+        (self.root / "theory" / "README.md").write_text("# theory/\n", encoding="utf-8")
+        (self.root / "theory" / "notes.txt").write_text("x\n", encoding="utf-8")
+        (self.root / "ci" / "test_bad.py").write_text(
+            "import unittest\n\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        print('test ran')\n", encoding="utf-8")
+        sums(self.root)
+        code, out = run(self.root)
+        self.assertNotEqual(code, 0)
+        self.assertIn("file_unexpected@theory/notes.txt", out)
+        self.assertLess(out.index("transcripts: 0 files"), out.index("theory: 0 notes, 1 errors"))
         self.assertNotIn("test ran", out)
 
     def test_failing_test(self):

@@ -21,7 +21,7 @@ requests  writes one JSON line per selected chunk, a Vertex AI generateContent b
           `prompt <PROMPT_VERSION>`; then the title, heading path, class and date, the chunk's
           lines read from the working copy, and the instruction to answer with JSON
           {"context": <1-2 sentences>, "questions": [3-5 questions]}.
-          A chunk gets a request when its path lies under palantir/, anthropic/, docs/ or youtube/
+          A chunk gets a request when its path lies under palantir/, anthropic/, docs/, theory/ or youtube/
           (no part `raw`, `index`, `maps`, `text`, `sources`, no `..`), the working file exists and
           its SHA-256 equals the chunk's; a youtube/ file whose front matter `captions` is not
           gemini-vertex gets none and its chunks are counted as caption chunks skipped (they keep
@@ -73,7 +73,7 @@ import tempfile
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 ROOT = TOOLS.parent
-ROOTS = ("palantir", "anthropic", "docs", "youtube")
+ROOTS = ("palantir", "anthropic", "docs", "theory", "youtube")
 SKIP_PARTS = frozenset({"raw", "index", "maps", "text", "sources"})
 MULTIMODAL = "gemini-vertex"
 MAX_PASSAGE_CHARS = 12000

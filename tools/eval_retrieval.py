@@ -14,7 +14,7 @@ lower-casing) minus STOP, each word one argument. The harness loads tools/find.p
 and calls its main() in-process, standard output captured:
 
   lexical  one call of the offline default, no --root: one BM25 ranking over every root it searches
-           (find.OFFLINE_ROOTS: palantir, anthropic, docs, youtube), no network, no process; the rows of
+           (find.OFFLINE_ROOTS: palantir, anthropic, docs, theory, youtube), no network, no process; the rows of
            the served release's chunk_fts when its recipe holds context (specs/corpus.md R41), else the
            file scan
   scan     the same call with --scan: the file scan of R38 whatever the release, so both rankings of one

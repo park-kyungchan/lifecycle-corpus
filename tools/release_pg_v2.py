@@ -49,7 +49,7 @@ def authority_tier_for(path, source_class):
         return 1
     if path.startswith(('anthropic/writing/', 'palantir/blog/')):
         return 2
-    if path.startswith(('palantir/talks/', 'youtube/palantirdev/')):
+    if path.startswith(('palantir/talks/', 'theory/', 'youtube/palantirdev/')):
         return 3
     if path.startswith('youtube/'):
         return 4

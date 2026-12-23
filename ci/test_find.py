@@ -32,7 +32,7 @@ ANN = "palantir/docs/widgetry/announcements/2026-01.md"
 NOTES = "palantir/docs/widgetry/release-notes/2026.md"
 QUALIFIERS = ("re-read each cited range: copy every qualifier (scope, exception, limit type, 'only', 'except',"
               " 'not') into the answer")
-HIT = re.compile(r"((?:palantir|docs|youtube|anthropic)/\S+):([0-9]+)-([0-9]+) · ([0-9]+) lines · (documentation|writing|community|talk transcript|docs|synthesis|transcript|writing: [a-z/-]+)"
+HIT = re.compile(r"((?:palantir|docs|theory|youtube|anthropic)/\S+):([0-9]+)-([0-9]+) · ([0-9]+) lines · (documentation|writing|community|talk transcript|docs|synthesis|theory note|transcript|writing: [a-z/-]+)"
                  r" · ([^·]+) · (.+)\Z")
 LINE = re.compile(r"  ([0-9]+): (.*)\Z")
 
@@ -486,6 +486,26 @@ class OfflineAllRoots(Base):
             self.assertEqual((code, out), (2, ""), args)
             self.assertIn("usage: python3 -I -B tools/find.py", err)
 
+    def test_theory_notes_are_a_root_of_the_scan(self):
+        note = "theory/kiwi-counting.md"
+        self.write(note, "---\ntitle: \"Kiwi counting\"\nclass: \"theory-note\"\nwritten: \"2026-01-02\"\n---\n\n"
+                         "## Claim\nA kiwi counts by the plumage.\n\n## Limits\nNo emus.\n")
+        self.write("theory/README.md", "# Kiwi plumage\n\nkiwi plumage\n")
+        for args in (["--root", "theory", "kiwi", "plumage"], ["--scan", "--root", "theory", "kiwi", "plumage"]):
+            self.assertEqual({h["path"] for h in self.blocks(*args)}, {note})     # the README is left out
+        hit = self.blocks("--scan", "--root", "theory", "plumage")[0]
+        self.assertEqual((hit["a"], hit["b"], hit["cls"], hit["date"], hit["head"], hit["text"]),
+                         (7, 8, "theory note", "2026-01-02", "Claim", "A kiwi counts by the plumage."))
+        self.assertTrue(self.checklist[0].startswith("classes here: theory note only: a model's text"), self.checklist)
+        self.assertEqual(self.files_searched("--root", "theory", "kiwi"), 1)
+        # beside the other roots, and among equal scores after docs and synthesis, before a transcript
+        self.assertIn(note, {h["path"] for h in self.blocks("--scan", "kiwi")})
+        same = "# Emu\n\nThe cassowary walks.\n"
+        for rel in ("youtube/demo/2026-01-01-emu.md", "theory/emu.md", "docs/00-emu.md", "docs/emu.md"):
+            self.write(rel, same)
+        self.assertEqual([h["path"] for h in self.blocks("cassowary")],
+                         ["docs/emu.md", "docs/00-emu.md", "theory/emu.md", "youtube/demo/2026-01-01-emu.md"])
+
     def test_offline_all_roots_ranks_sections_by_bm25_with_or(self):
         find = self.load("find")
         # the formula: k1 1.2, b 0.75, idf log(1 + (N - df + 0.5) / (df + 0.5)), boosts times idf
@@ -687,6 +707,40 @@ class FtsDefault(Base):
         self.assertEqual(got, {"palantir", "anthropic", "docs", "youtube"})
         self.assertEqual({h["path"] for h in self.blocks("--root", "youtube", "kiwi")}, {self.YT})
         self.assertEqual({h["path"] for h in self.blocks("--root", "docs", "kiwi")}, {"docs/other/kiwi.md"})
+
+    def test_fts_default_says_that_theory_is_only_in_the_scan(self):
+        only = "theory/: not in the served release, only in the file scan: search it with --scan --root theory"
+        index, _ = self.built()
+        self.serve(index)
+        self.assertNotIn(only, self.run_find("kiwi")[1])      # a tree without the root says nothing
+        note = "theory/kiwi-counting.md"
+        self.write(note, "---\ntitle: \"Kiwi counting\"\nwritten: \"2026-01-02\"\n---\n\n## Claim\nA kiwi counts plumage.\n")
+        code, out, err = self.run_find("--root", "theory", "plumage")
+        self.assertEqual((code, err, out.splitlines()[-2:]), (1, "", ["search: fts", only]))
+        code, out, err = self.run_find("kiwi")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertEqual(out.splitlines()[2:4], ["search: fts", only])
+        code, out, err = self.run_find("--scan", "--root", "theory", "plumage")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertIn(note + ":6-7", out)
+        self.assertNotIn(only, out)
+        # a release that holds the root: its rows are ranked and nothing is said
+        self.serve(self.table([(note, 6, 7, "Claim", "A kiwi counts plumage.", "", "")], "theory.sqlite"))
+        code, out, err = self.run_find("--root", "theory", "plumage")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertIn(f"{note}:6-7 · 7 lines · theory note · 2026-01-02 · Claim", out)
+        self.assertNotIn(only, out)
+
+    def test_theory_notes_are_chunks_of_the_index_without_the_readme(self):
+        self.write("theory/README.md", "# Notes\n\nplumage\n")
+        self.write("theory/kiwi-counting.md", "---\ntitle: \"Kiwi counting\"\nwritten: \"2026-01-02\"\n---\n\n## Claim\nPlumage.\n")
+        builder = self.fts.context_tool().builder()
+        self.assertIn("theory", builder.VALID_ROOTS)
+        self.assertIn("theory", self.fts.context_tool().ROOTS)
+        ((name, rel, rec, dates),) = builder.discover_files(self.root, ("theory",))
+        _, _, found = builder.chunk_file(self.root, name, rel, rec, dates)
+        self.assertEqual({(c["path"], c["source_class"], c["doc_date"]) for c in found},
+                         {("theory/kiwi-counting.md", "theory note", "2026-01-02")})
 
     def test_fts_default_scores_by_bm25_with_the_column_weights_then_class_path_and_line(self):
         find = load_tool("find", "fts_find_weights")

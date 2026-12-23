@@ -15,4 +15,5 @@ Block the pull request when:
 - A route of `palantir/index/routes.jsonl` names lines that do not decide, add to or say what its decision asks; a talk is routed as `decides`; a decision is marked `silent` without the search that showed it.
 - A file of `ci/fixtures/` holds text of the corpus instead of invented text.
 - A file under `youtube/` is edited by hand instead of written by `tools/youtube_build.py`, or a transcript there is summarised, routed to as an answer, or cited as a decision or as documentation.
+- A note under `theory/` claims what its reference does not claim, quotes the work, hides that a finding is about older children, or is cited as proof of what the work says.
 - The check, the workflow or the job name `rust` is weakened or renamed.

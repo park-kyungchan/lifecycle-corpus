@@ -47,7 +47,7 @@ DEFAULT_DIM = 768
 VALID_DTYPES = ("float16", "float32")
 DEFAULT_DTYPE = "float16"
 DTYPE_STRUCT_FMT = {"float16": "e", "float32": "f"}
-VALID_ROOTS = ("palantir", "anthropic", "docs", "youtube")
+VALID_ROOTS = ("palantir", "anthropic", "docs", "theory", "youtube")
 SKIP_DIRS = frozenset({"raw", "index", "maps", "text", "sources"})
 COST_PER_MILLION_TOKENS = 0.15
 
@@ -163,6 +163,8 @@ def classify_file(root_name, rel):
     if root_name == "docs":
         name = rel.rsplit("/", 1)[-1]
         return "synthesis" if name.startswith("00-") else "docs"
+    if root_name == "theory":
+        return "theory note"
     if root_name == "youtube":
         return "transcript"
     return root_name
@@ -189,6 +191,8 @@ def extract_date(root_name, rel, rec, fm, dates):
         if ch and d:
             return f"{ch}, {d}"
         return d or ch or "undated"
+    if root_name == "theory":
+        return fm.get("written") or "undated"
     d = fm.get("date") or fm.get("date_copied") or ""
     return d or "undated"
 
@@ -216,8 +220,8 @@ def discover_files(corpus_root, roots):
             scan_dirs = [corpus_root / "anthropic" / "writing"]
         elif root_name == "docs":
             scan_dirs = [corpus_root / "docs"]
-        elif root_name == "youtube":
-            scan_dirs = [corpus_root / "youtube"]
+        elif root_name in ("theory", "youtube"):
+            scan_dirs = [corpus_root / root_name]
         else:
             continue
 
@@ -236,6 +240,8 @@ def discover_files(corpus_root, roots):
                     subparts = parts[1:]  # talks/...
                     if len(subparts) == 2 or subparts[-1] in ("README.md", "INDEX.md"):
                         continue
+                if root_name == "theory" and parts[-1] == "README.md":
+                    continue
                 if root_name == "youtube":
                     if parts[-1] in ("README.md", "INDEX.md"):
                         continue
@@ -840,7 +846,7 @@ def parse_args(argv):
     p.add_argument(
         "--roots",
         default=",".join(VALID_ROOTS),
-        help="Comma-separated roots to index (subset of palantir,anthropic,docs,youtube)",
+        help="Comma-separated roots to index (subset of palantir,anthropic,docs,theory,youtube)",
     )
     p.add_argument("--batch-size", type=int, default=25, help="Chunks per Vertex AI predict call (default 25)")
     p.add_argument("--workers", type=int, default=4, help="Concurrent Vertex AI worker threads (default 4)")

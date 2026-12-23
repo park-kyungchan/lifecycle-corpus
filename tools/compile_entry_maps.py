@@ -1,8 +1,8 @@
 """Compile thin deterministic ROUTES.md from index/decision-families.yaml and index/routes-registry.md.
 
 Pure Python 3 stdlib, zero timestamps, zero live DB reads.
-- Input 1: index/decision-families.yaml (8 canonical decision families)
-- Input 2: index/routes-registry.md (full 270-range route table, preserved verbatim)
+- Input 1: index/decision-families.yaml (9 canonical decision families)
+- Input 2: index/routes-registry.md (the full route table, preserved verbatim)
 - Output:  ROUTES.md (<= 12,288 UTF-8 bytes)
 
 Usage:
@@ -16,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAX_ROUTES_BYTES = 12288
-VALID_ROOTS = ("palantir", "anthropic", "docs", "youtube", "all")
+VALID_ROOTS = ("palantir", "anthropic", "docs", "theory", "youtube", "all")
 REQUIRED_FIELDS = (
     "id",
     "title",
@@ -27,7 +27,7 @@ REQUIRED_FIELDS = (
     "registry_section",
 )
 ROUTE_REF = re.compile(
-    r"(?:((?:docs/|(?<![\w/.-])(?:palantir|anthropic|github)/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?"
+    r"(?:((?:docs/|(?<![\w/.-])(?:palantir|anthropic|github|theory)/)[^\s`:;]+)|(?<![\w/.-])):(\d+)(?:-(\d+))?"
 )
 
 
