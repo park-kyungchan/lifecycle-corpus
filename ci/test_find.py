@@ -576,7 +576,7 @@ class OfflineAllRoots(Base):
                 contextlib.redirect_stderr(err):
             self.assertEqual(ev.main(["--gold", str(gold), "--releases", str(self.root / "releases")],
                                      root=self.root), 0, err.getvalue())
-        self.assertEqual(calls, [["pecks", "gate", "--max", "10"]])
+        self.assertEqual(calls, [["pecks", "gate", "--rows-only", "--max", "10"]])
         r = json.loads(out.getvalue())
         self.assertEqual((r["searched"], r["unsearched"], r["by_class"]["transcript"]["hit_at"]["3"]), (1, [], 1.0))
 
@@ -722,7 +722,7 @@ class FtsDefault(Base):
         # rows of the table match: they stand first, the newer file last and beyond --max
         code, out, err = self.run_find("kiwi", "--max", "1")
         self.assertEqual((code, err), (0, ""), out)
-        self.assertIn("; the best 1 stand last\n", out)
+        self.assertIn(" files that the release does not hold match; 1 of them stand last\n", out)
         self.assertEqual([p for p in re.findall(r"^(\S+\.md):\d+-\d+ · ", out, re.M)][1:], [note])
         # a newer file with fewer than 0.6 of the terms is not shown, nor a withdrawn one
         self.assertNotIn(note, self.run_find("kiwi", "crate", "yard")[1])
@@ -741,6 +741,22 @@ class FtsDefault(Base):
         code, out, err = self.run_find("--root", "theory", "takahe")
         self.assertEqual((code, err), (0, ""), out)
         self.assertIn(note + ":6-7", out)
+        self.assertIn(" in 1 of 1 files searched", out)      # a changed file is counted once
+        # a release is judged by its own rows alone
+        self.assertEqual(self.run_find("--rows-only", "--root", "theory", "takahe")[0], 1)
+
+    def test_fts_default_shows_a_newer_file_with_its_notes_inside_the_bound(self):
+        for n in range(30):
+            self.write(f"docs/other/long-{n}.md", "# Long " + "heading " * 60 + "\n\nThe takahe " + "walks far " * 40 + "\n")
+        rows = [(f"docs/other/long-{n}.md", 1, 3, "Long " + "heading " * 60, "The takahe walks far", "", "") for n in range(30)]
+        self.serve(self.table(rows, "long.sqlite"))
+        self.write("theory/takahe.md", "---\ntitle: \"Takahe\"\nwritten: \"2026-01-02\"\n---\n\n## Claim\nA takahe counts.\n")
+        code, out, err = self.run_find("takahe", "--max", "30")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertLessEqual(len(out.encode()), 20480)
+        self.assertIn("; 1 of them stand last\n", out)
+        self.assertIn("theory/takahe.md:6-7", out)
+        self.assertIn("theory note", out[out.index("answer checklist: "):])      # its class reached the checklist
 
     def test_theory_notes_are_chunks_of_the_index_without_the_readme(self):
         self.write("theory/README.md", "# Notes\n\nplumage\n")

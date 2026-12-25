@@ -82,7 +82,9 @@ line. A hit's range is the chunk's stored range (not cut to 40 lines), its headi
 heading, its line the range's first holding a term (else its first non-empty line). The output is the
 form above; after the release line a line `search: fts` (or `search: scan` for the file scan) names the
 path taken. With --scan, a release without context or an index without chunk_fts, the file scan above.
-While the table holds no row of theory/, the call says so in one line (theory/ is then only in the scan).
+A file that the table does not hold as it stands (no row, or a digest that is not its line of SHA256SUMS) is
+scanned in the same call: up to NEWER_SHOWN of these files follow the ranked hits, and a line `newer: ...` says
+so. --rows-only leaves this scan out: tools/eval_retrieval.py judges a release by its own rows.
 """
 import array
 import bisect
@@ -2528,8 +2530,8 @@ FTS_TEXT_BLEND = 0.5
 FTS_CTX_BLEND = 1.0
 FTS_TITLE_BOOST = 2.0
 FTS_TRANSCRIPT_FACTOR = 0.90
-SCAN_NEWER = True    # tools/eval_retrieval.py turns it off: a release is judged by its own rows
 NEWER_SHOWN = 2     # hits of files newer than the release, shown after the ranked ones
+NEWER_ROOM = 3000   # bytes the ranked hits leave for them, their notes and their lines of the checklist
 
 
 def fts_query(alts):
@@ -2762,15 +2764,21 @@ def newer_hits(root, names, ctxs, regs, alts, state):
     except (OSError, UnicodeDecodeError):
         pass
     indexed = state["indexed"]
-    hits, n_files = scan_hits(root, names, ctxs, regs, alts,
-                              only=lambda rel: rel not in indexed or sums.get(rel, indexed[rel]) != indexed[rel])
-    state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
+    scanned = state["scanned"] = set()
+
+    def lacking(rel):
+        if rel in indexed and sums.get(rel, indexed[rel]) == indexed[rel]:
+            return False
+        scanned.add(rel)
+        return True
+    hits, n_files = scan_hits(root, names, ctxs, regs, alts, only=lacking)
     need = math.ceil(0.6 * len(regs))
     best = {}
     for h in sorted(hits, key=offline_rank):
-        if h["rel"] not in state["withdrawn"] and len(set(h["tf"]) | h["in_title"]) >= need:
+        if len(set(h["tf"]) | h["in_title"] | set(h["in_head"])) >= need:
             best.setdefault(h["rel"], h)
-    return list(best.values()), n_files
+    state["withdrawn_count"] += sum(rel in state["withdrawn"] for rel in best)
+    return [h for rel, h in best.items() if rel not in state["withdrawn"]], n_files
 
 
 def unindexed_line(state):
@@ -2779,11 +2787,12 @@ def unindexed_line(state):
             if state.get("theory_unindexed") else "")
 
 
-def find(root, terms, cap, state=None, root_name="all", fts_db=None):
+def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files=True):
     """(exit code, output text) of the offline call: the sections of every root named (all: palantir,
     anthropic, docs, theory and youtube) that hold at least one term, ranked by bm25(); or, when fts_db names an
     index holding chunk_fts (the served release whose recipe holds context, specs/corpus.md R41), the rows
-    of that table ranked by FTS5 bm25 (fts_search()). A line `search: fts` or `search: scan` names the path."""
+    of that table ranked by FTS5 bm25 (fts_search()). A line `search: fts` or `search: scan` names the path.
+    newer_files also scans the files that the release does not hold (newer_hits())."""
     state = state if state is not None else release_state()
     names = list(OFFLINE_ROOTS) if root_name == "all" else [root_name]
     ctxs = {}
@@ -2804,12 +2813,11 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None):
     if got is not None:
         hits, n_files = got
         search, fill = "fts", (lambda h: fts_fill(root, h, ctxs, regs))
-        newer, n_newer = newer_hits(root, names, ctxs, regs, alts, state) if SCAN_NEWER else ([], 0)
-        state["theory_unindexed"] = state["theory_unindexed"] and not SCAN_NEWER    # else just scanned
-        n_files += n_newer
+        newer, n_newer = newer_hits(root, names, ctxs, regs, alts, state) if newer_files else ([], 0)
+        state["theory_unindexed"] = state["theory_unindexed"] and not newer_files    # else just scanned
+        n_files += n_newer - sum(rel in state["indexed"] for rel in state.get("scanned", ()))    # each file once
         if newer:
-            state["newer"] = (f"newer: {len(newer)} of {n_newer} files that the release does not hold match"
-                              + (f"; the best {min(len(newer), NEWER_SHOWN)} stand last\n" if hits else "\n"))
+            state["newer"] = f"newer: {len(newer)} of {n_newer} files that the release does not hold match"
         if not hits:
             hits, newer, fill = newer, [], None
     else:
@@ -2849,7 +2857,8 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
     a hit its shown members before it is shown (the rows of chunk_fts); the first NEWER_SHOWN of newer, hits
     of files that the release does not hold (newer_hits()), follow the ranked ones, beyond cap."""
     words = shown(terms)
-    line = f"search: {search}\n" + state.get("newer", "") + unindexed_line(state)
+    newer = list(newer)[:NEWER_SHOWN]
+    line = f"search: {search}\n" + (state["newer"] + "\n" if state.get("newer") else "") + unindexed_line(state)
     if not hits:
         return 1, f"no hits for {words}; searched {n_files} files\n" + release_line(state) + line
     per, picked = {}, []
@@ -2883,12 +2892,10 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         return checklist(seen["facts"], shown_hits, confs, al, extra_labels=extra, normalize_writing=normal)
 
     out, size, n, shown_hits = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0, []
-    newer = list(newer)[:NEWER_SHOWN]
-    room = sum(len(block(h).encode("utf-8")) for h in newer)
 
-    for h in picked[:cap]:
-        if fill is not None:
-            fill(h)
+    def show(h, keep):
+        """Append the block of h with its notes when it, the tail, the checklist and keep bytes fit; else leave all."""
+        nonlocal seen, size
         before = {k: list(v) if isinstance(v, list) else set(v) for k, v in seen.items()}
         ctx = ctxs.get(h["rel"].split("/", 1)[0])
         if ctx is not None:
@@ -2897,22 +2904,28 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         else:
             notes = []
         b = block(h, notes)
-        tail = f"... {len(hits) - n - 1} more hits not shown: add a word, or quote a phrase\n"
-        foot = footer(shown_hits + [h])
-        if size + sum(len(x.encode("utf-8")) for x in (b, tail, foot)) + room > LIMIT:
+        tail = f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n"
+        if size + sum(len(x.encode("utf-8")) for x in (b, tail, footer(shown_hits + [h]))) + keep > LIMIT:
             seen = before
-            break
+            return False
         out.append(b)
         shown_hits.append(h)
         size += len(b.encode("utf-8"))
+        return True
+
+    for h in picked[:cap]:
+        if fill is not None:
+            fill(h)
+        if not show(h, NEWER_ROOM if newer else 0):
+            break
         n += 1
+    shown_newer = 0
     for h in newer:
-        b = block(h)
-        tail = f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n"
-        if size + sum(len(x.encode("utf-8")) for x in (b, tail, footer(shown_hits + [h]))) <= LIMIT:
-            out.append(b)
-            shown_hits.append(h)
-            size += len(b.encode("utf-8"))
+        if not show(h, 0):
+            break
+        shown_newer += 1
+    if newer:
+        out[0] = out[0].replace(state["newer"], state["newer"] + f"; {shown_newer} of them stand last")
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
     out.append(footer(shown_hits))
@@ -3003,9 +3016,10 @@ def release_line(state):
     return line + "\n"
 
 def main(argv, root=ROOT, embed_fn=None, releases=None):
+    rows_only = "--rows-only" in argv
     try:
         (terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db, scan,
-         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse(argv, corpus_root=root)
+         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse([a for a in argv if a != "--rows-only"], corpus_root=root)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
@@ -3045,7 +3059,8 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
         # the served release's index, when its recipe holds context, is read for chunk_fts (R41); else, or
         # with --scan, the file scan of R38
         fts_db = directory / state["id"] / "index.sqlite" if state["id"] and state["context"] and not scan else None
-        code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db)
+        code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db,
+                          newer_files=not rows_only)
     LIMIT = original_limit
     sys.stdout.buffer.write((warning + text).encode("utf-8"))
     sys.stdout.flush()

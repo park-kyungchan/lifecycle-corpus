@@ -233,7 +233,6 @@ def searchable(find, mode, root, rows):
 
 def call(find, argv, root, embed_fn, row, releases, sealed):
     """(exit code, standard output) of find.main; Failure naming the question when it ends in an error."""
-    find.SCAN_NEWER = False     # the release is judged, not the files it lacks (R41)
     buf = io.BytesIO()
     out, err = io.TextIOWrapper(buf, encoding="utf-8"), io.StringIO()
     try:
@@ -327,7 +326,8 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
         if no_cache:
             argv.append("--no-cache")
     else:
-        argv = args + (["--scan"] if mode == "scan" else []) + ["--max", str(cap)]
+        # --rows-only: the release is judged, not the files that it lacks (specs/corpus.md R41)
+        argv = args + (["--scan"] if mode == "scan" else ["--rows-only"]) + ["--max", str(cap)]
     if cold_process:
         if releases is not None:
             argv = argv + ["--releases", str(releases)]
