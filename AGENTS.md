@@ -20,7 +20,7 @@ Run `./check` until it prints `check: ok` as its last line. It runs, in order, a
 6. `python3 -I -B ci/check_youtube.py`: the root `youtube/` against `specs/youtube.md` (every file is the README, a channel's rendered `INDEX.md` or a transcript with its front matter, named by date and video id, inside the scope rule); it prints `youtube: no root` while `youtube/README.md` does not exist.
 7. `python3 -I -B ci/check_transcripts.py`: the quality of the multimodal transcripts under `youtube/` (`specs/youtube.md` R16 to R18).
 8. `python3 -I -B ci/check_theory.py`: the root `theory/` against `specs/theory.md` (front matter, sections, length, questions, no long quotation, the table of `theory/README.md` and the files the same); it prints `theory: no root` while `theory/README.md` does not exist.
-9. every `ci/test_*.py` with `python3 -I -B -m unittest`.
+9. every `ci/test_*.py` with `python3 -I -B -m unittest`, side by side, one a processor.
 
 GitHub runs the same command as the required status `rust` (`.github/workflows/check.yml`) on every pull request and on pushes to `main` and `train/**`; on a push to `main`, it ends with success without re-running `./check` only when the pushed commit's exact tree already passed `rust` on `main` or `train/*` (see `## Merge`). The Git `pre-commit` hook runs steps 1 and 2.
 

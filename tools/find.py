@@ -2528,6 +2528,8 @@ FTS_TEXT_BLEND = 0.5
 FTS_CTX_BLEND = 1.0
 FTS_TITLE_BOOST = 2.0
 FTS_TRANSCRIPT_FACTOR = 0.90
+SCAN_NEWER = True    # tools/eval_retrieval.py turns it off: a release is judged by its own rows
+NEWER_SHOWN = 2     # hits of files newer than the release, shown after the ranked ones
 
 
 def fts_query(alts):
@@ -2604,7 +2606,8 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
     text_w = ", ".join(str(w) for w in FTS_TEXT_WEIGHTS)
     ctx_w = ", ".join(str(w) for w in FTS_WEIGHTS)
     try:
-        paths = [p for (p,) in conn.execute(f"SELECT DISTINCT path FROM {FTS_TABLE}")]
+        indexed = dict(conn.execute(f"SELECT DISTINCT path, sha256 FROM {FTS_TABLE}"))
+        paths = list(indexed)
         if tiered and dedup_alts:
             rows = conn.execute(
                 f"SELECT path, start_line, end_line, sha256, heading,"
@@ -2641,6 +2644,7 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
         return None
     finally:
         conn.close()
+    state["indexed"] = indexed
     state["theory_unindexed"] = ("theory" in names and (root / "theory").is_dir()
                                  and not any(isinstance(p, str) and p.startswith("theory/") for p in paths))
     keep = {}
@@ -2747,6 +2751,28 @@ def fts_fill(root, h, ctxs, regs):
     return h
 
 
+def newer_hits(root, names, ctxs, regs, alts, state):
+    """(hits, files) of the file scan over the files that the table read by fts_search() does not hold as
+    they stand: no row, or a digest that is not the file's line of SHA256SUMS. One hit a file, of the files
+    holding at least 0.6 of the terms, ranked among themselves (bm25()): their scores are not those of FTS5."""
+    sums = {}
+    try:
+        for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+            sums[line[66:]] = line[:64]
+    except (OSError, UnicodeDecodeError):
+        pass
+    indexed = state["indexed"]
+    hits, n_files = scan_hits(root, names, ctxs, regs, alts,
+                              only=lambda rel: rel not in indexed or sums.get(rel, indexed[rel]) != indexed[rel])
+    state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
+    need = math.ceil(0.6 * len(regs))
+    best = {}
+    for h in sorted(hits, key=offline_rank):
+        if h["rel"] not in state["withdrawn"] and len(set(h["tf"]) | h["in_title"]) >= need:
+            best.setdefault(h["rel"], h)
+    return list(best.values()), n_files
+
+
 def unindexed_line(state):
     """One line when the served table was read and holds no row of theory/, though the tree has the root."""
     return ("theory/: not in the served release, only in the file scan: search it with --scan --root theory\n"
@@ -2774,26 +2800,37 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None):
     alts = [a for k, a in enumerate(alts) if a not in alts[:k]]
     regs = [pattern(a) for a in alts]
     got = fts_search(root, fts_db, alts, names, ctxs, state, regs=regs) if fts_db is not None else None
+    newer = []
     if got is not None:
         hits, n_files = got
         search, fill = "fts", (lambda h: fts_fill(root, h, ctxs, regs))
+        newer, n_newer = newer_hits(root, names, ctxs, regs, alts, state) if SCAN_NEWER else ([], 0)
+        state["theory_unindexed"] = state["theory_unindexed"] and not SCAN_NEWER    # else just scanned
+        n_files += n_newer
+        if newer:
+            state["newer"] = (f"newer: {len(newer)} of {n_newer} files that the release does not hold match"
+                              + (f"; the best {min(len(newer), NEWER_SHOWN)} stand last\n" if hits else "\n"))
+        if not hits:
+            hits, newer, fill = newer, [], None
     else:
         search, fill = "scan", None
         hits, n_files = scan_hits(root, names, ctxs, regs, alts)
         state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
         hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
         hits.sort(key=offline_rank)
-    return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill)
+    return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill, newer)
 
 
-def scan_hits(root, names, ctxs, regs, alts):
-    """(hits scored by bm25(), files read) of the file scan of R38 over the roots of names."""
+def scan_hits(root, names, ctxs, regs, alts, only=None):
+    """(hits scored by bm25(), files read) of the file scan of R38 over the roots of names, or over those of
+    their files that only() admits."""
     lows = [re.compile("|".join(r"\s+".join(re.escape(w) for w in words) for words in a)) for a in alts]
     needles = [sorted({max(words, key=len) for words in a}) for a in alts]
     hits, n_files, n_units, n_words = [], 0, 0, 0
     for name in names:
         ctx = ctxs.get(name, {"manifest": {}, "dates": {}})
         rels = root_files(root, name, ctx["manifest"]) if name not in ROOTS or name in ctxs else []
+        rels = rels if only is None else [r for r in rels if only(r)]
         n_files += len(rels)
         for rel in rels:
             if name in ROOTS:
@@ -2807,11 +2844,12 @@ def scan_hits(root, names, ctxs, regs, alts):
     return hits, n_files
 
 
-def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill=None):
+def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill=None, newer=()):
     """(exit code, output text) of the offline call over its ranked hits, in the form of R38; fill gives
-    a hit its shown members before it is shown (the rows of chunk_fts)."""
+    a hit its shown members before it is shown (the rows of chunk_fts); the first NEWER_SHOWN of newer, hits
+    of files that the release does not hold (newer_hits()), follow the ranked ones, beyond cap."""
     words = shown(terms)
-    line = f"search: {search}\n" + unindexed_line(state)
+    line = f"search: {search}\n" + state.get("newer", "") + unindexed_line(state)
     if not hits:
         return 1, f"no hits for {words}; searched {n_files} files\n" + release_line(state) + line
     per, picked = {}, []
@@ -2845,6 +2883,9 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         return checklist(seen["facts"], shown_hits, confs, al, extra_labels=extra, normalize_writing=normal)
 
     out, size, n, shown_hits = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0, []
+    newer = list(newer)[:NEWER_SHOWN]
+    room = sum(len(block(h).encode("utf-8")) for h in newer)
+
     for h in picked[:cap]:
         if fill is not None:
             fill(h)
@@ -2858,13 +2899,20 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         b = block(h, notes)
         tail = f"... {len(hits) - n - 1} more hits not shown: add a word, or quote a phrase\n"
         foot = footer(shown_hits + [h])
-        if size + sum(len(x.encode("utf-8")) for x in (b, tail, foot)) > LIMIT:
+        if size + sum(len(x.encode("utf-8")) for x in (b, tail, foot)) + room > LIMIT:
             seen = before
             break
         out.append(b)
         shown_hits.append(h)
         size += len(b.encode("utf-8"))
         n += 1
+    for h in newer:
+        b = block(h)
+        tail = f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n"
+        if size + sum(len(x.encode("utf-8")) for x in (b, tail, footer(shown_hits + [h]))) <= LIMIT:
+            out.append(b)
+            shown_hits.append(h)
+            size += len(b.encode("utf-8"))
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
     out.append(footer(shown_hits))
