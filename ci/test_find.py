@@ -757,6 +757,23 @@ class FtsDefault(Base):
         self.assertIn("; 1 of them stand last\n", out)
         self.assertIn("theory/takahe.md:6-7", out)
         self.assertIn("theory note", out[out.index("answer checklist: "):])      # its class reached the checklist
+        # the number shown is part of the bound: one byte less than the whole output holds, the newer block is left out
+        spec = importlib.util.spec_from_file_location("find_bound", self.root / "tools" / "find.py")
+        find = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(find)
+        find.NEWER_ROOM = 0
+
+        def at(limit):
+            find.LIMIT = limit
+            with contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO(), encoding="utf-8")) as text:
+                self.assertEqual(find.main(["takahe", "--max", "3"], root=self.root, releases=self.root / "releases"), 0)
+            return text.buffer.getvalue()
+        whole = at(20480)
+        self.assertIn(b"; 1 of them stand last\n", whole)
+        self.assertEqual(at(len(whole)), whole)
+        for less in (1, 22):
+            self.assertIn(b"; 0 of them stand last\n", at(len(whole) - less))
+            self.assertLessEqual(len(at(len(whole) - less)), len(whole) - less)
 
     def test_theory_notes_are_chunks_of_the_index_without_the_readme(self):
         self.write("theory/README.md", "# Notes\n\nplumage\n")

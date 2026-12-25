@@ -2892,6 +2892,8 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         return checklist(seen["facts"], shown_hits, confs, al, extra_labels=extra, normalize_writing=normal)
 
     out, size, n, shown_hits = [head, reg], len(head.encode("utf-8")) + len(reg.encode("utf-8")), 0, []
+    said = "; {} of them stand last"
+    size += len(said.format(0)) if newer else 0    # written below, once the number shown is known
 
     def show(h, keep):
         """Append the block of h with its notes when it, the tail, the checklist and keep bytes fit; else leave all."""
@@ -2925,7 +2927,7 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
             break
         shown_newer += 1
     if newer:
-        out[0] = out[0].replace(state["newer"], state["newer"] + f"; {shown_newer} of them stand last")
+        out[0] = f"\n{state['newer']}{said.format(shown_newer)}\n".join(out[0].rsplit(f"\n{state['newer']}\n", 1))
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
     out.append(footer(shown_hits))
