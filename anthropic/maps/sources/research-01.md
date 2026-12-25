@@ -6,6 +6,11 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 1 of 2, listed in anthropic/maps/sources/research.md; next anthropic/maps/sources/research-02.md.
 
+- 2026-12-23 · Tools for building a golden library for all of mathematics · anthropic/writing/research/tools-for-a-golden-library.md · https://www.anthropic.com/research/tools-for-a-golden-library
+- 2026-12-22 · OSS Scanner: Early results and updates · anthropic/writing/research/oss-scanner-dec-2026.md · https://www.anthropic.com/research/oss-scanner-dec-2026
+- 2026-12-22 · Will Claude discover dark matter? No, but it can help (a lot) · anthropic/writing/research/will-claude-discover-dark-matter.md · https://www.anthropic.com/research/will-claude-discover-dark-matter
+- 2026-12-21 · How AI is changing AI research · anthropic/writing/research/ai-changing-ai-research.md · https://www.anthropic.com/research/ai-changing-ai-research
+- 2026-12-21 · Sharing our current approach to aligning Claude · anthropic/writing/research/aligning-claude.md · https://www.anthropic.com/research/aligning-claude
 - 2026-12-17 · Progress on FlashProve: New features and improved efficiency · anthropic/writing/research/progress-on-flashprove.md · https://www.anthropic.com/research/progress-on-flashprove
 - 2026-12-15 · Anthropic Economic Index data release: December 2026 · anthropic/writing/research/economic-index-data-release-december-2026.md · https://www.anthropic.com/research/economic-index-data-release-december-2026
 - 2026-12-15 · Anthropic Economic Index report: Undercurrents · anthropic/writing/research/economic-index-december-2026-report.md · https://www.anthropic.com/research/economic-index-december-2026-report
@@ -200,6 +205,3 @@ Part 1 of 2, listed in anthropic/maps/sources/research.md; next anthropic/maps/s
 - 2022-08-22 · Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned · anthropic/writing/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned.md · https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned
 - 2022-07-11 · Language models (mostly) know what they know · anthropic/writing/research/language-models-mostly-know-what-they-know.md · https://www.anthropic.com/research/language-models-mostly-know-what-they-know
 - 2022-06-17 · Softmax Linear Units · anthropic/writing/research/softmax-linear-units.md · https://www.anthropic.com/research/softmax-linear-units
-- 2022-05-21 · Scaling laws and interpretability of learning from repeated data · anthropic/writing/research/scaling-laws-and-interpretability-of-learning-from-repeated-data.md · https://www.anthropic.com/research/scaling-laws-and-interpretability-of-learning-from-repeated-data
-- 2022-04-12 · Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback · anthropic/writing/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback.md · https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback
-- 2022-03-08 · In-context learning and induction heads · anthropic/writing/research/in-context-learning-and-induction-heads.md · https://www.anthropic.com/research/in-context-learning-and-induction-heads

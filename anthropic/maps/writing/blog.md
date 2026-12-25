@@ -2,9 +2,9 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 # Writing map: claude.dev blog post (anthropic/writing/blog/)
 
-24 copies of Anthropic's claude.dev blog posts, 24 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
+25 copies of Anthropic's claude.dev blog posts, 25 of them dated, by month of publication, newest first, undated last. Each month's map lists its copies with their headings and line numbers.
 
-- 2026-12: 3 copies: anthropic/maps/writing/blog/2026-12.md
+- 2026-12: 4 copies: anthropic/maps/writing/blog/2026-12.md
 - 2026-11: 5 copies: anthropic/maps/writing/blog/2026-11.md
 - 2026-10: 4 copies: anthropic/maps/writing/blog/2026-10.md
 - 2026-09: 6 copies: anthropic/maps/writing/blog/2026-09.md

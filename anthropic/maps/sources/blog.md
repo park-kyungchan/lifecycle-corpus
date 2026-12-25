@@ -4,6 +4,7 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 
 Newest first, undated last: one line a publication, its date, title, copy (or `not copied`) and URL.
 
+- 2026-12-21 · Getting the most out of Opus 5.6 · anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md · https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
 - 2026-12-16 · Rethinking Claude Code best practices · anthropic/writing/blog/rethinking-claude-code-best-practices.md · https://claude.dev/blog/rethinking-claude-code-best-practices/
 - 2026-12-08 · Our PRs doubled every 45 days. Here's how code review kept up. · anthropic/writing/blog/our-prs-doubled-every-45-days.md · https://claude.dev/blog/our-prs-doubled-every-45-days/
 - 2026-12-08 · Unhobbling agent harnesses · anthropic/writing/blog/unhobbling-agent-harnesses.md · https://claude.dev/blog/unhobbling-agent-harnesses/

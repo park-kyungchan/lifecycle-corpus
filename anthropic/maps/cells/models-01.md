@@ -33,9 +33,16 @@ Part 1 of 2, listed in anthropic/maps/cells/models.md; next anthropic/maps/cells
 
 ## `models.effort`: How should effort be set for a model, and what does it trade?
 
+- decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:433-433 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § Tell it how closely to review
+  - conflict `runtime.effort-per-task`: Whether to tune effort per task or keep it as a general preference.
+    - Use the default; treat effort as a general preference, not a task-by-task decision · anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · 2026-07-07 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05
+    - Pick low/medium/high/max by task and vary it even mid-conversation with /effort · anthropic/writing/blog/spending-your-effort.md:171-180 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
+    - On Opus 5.6 start at medium, the default; levels don't map across models, so retest what you used with Opus 5.5, and try low where you can check quickly · anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:433-433 · 2026-12-21 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25
+    - current: Vary effort by task (medium to start, low where the result is quickly checked, higher where a gain was measured) and retest it on each new model. Why: The later dated posts (2026-09-25, 2026-12-21) recommend per-task effort; the newest, for Opus 5.6, adds that levels don't map across models.
 - decides: anthropic/writing/blog/which-claude-model-should-you-build-with.md:52-54 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § TL;DR
 - decides: anthropic/writing/blog/spending-your-effort.md:117-131 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § Higher effort levels help when there are many edge cases
 - decides: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:180-184 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § Raise effort before you change models
+- also: anthropic/writing/news/claude-opus-5-6-and-sonnet-5-6.md:131-131 · Anthropic writing: news, published 2026-12-21, copied 2026-12-25 · § Benchmarks
 - also: anthropic/writing/blog/building-with-claude-sonnet-5-5.md:222-226 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05 · § Re-run your effort sweep
   - conflict `models.thinking-prompts`: Whether to put "think hard" / "think carefully" style lines in prompts to make Claude think more.
     - Use "think" < "think hard" < "think harder" < "ultrathink" to raise the thinking budget when planning · anthropic/writing/engineering/claude-code-best-practices.md:148-157 · 2025-04-18 · Anthropic writing: engineering post, published 2025-04-18, copied 2026-12-05
@@ -44,10 +51,7 @@ Part 1 of 2, listed in anthropic/maps/cells/models.md; next anthropic/maps/cells
     - asking in the system prompt to think less does not reliably reduce it; lower effort (Sonnet 5.5) · anthropic/writing/blog/building-with-claude-sonnet-5-5.md:222-226 · 2026-09-28 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05
     - current: Remove thinking-steering lines and use the effort setting on current models. Why: The Opus 5.5 and Sonnet 5.5 guides (2026-09) are the latest dated posts and describe models that always think or think by default; the 2025 Claude Code best practices and the Opus 4.7 guidance predate them.
 - also: anthropic/writing/blog/spending-your-effort.md:171-180 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § When to use different effort levels in Claude Code
-  - conflict `runtime.effort-per-task`: Whether to tune effort per task or keep it as a general preference.
-    - Use the default; treat effort as a general preference, not a task-by-task decision · anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · 2026-07-07 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05
-    - Pick low/medium/high/max by task and vary it even mid-conversation with /effort · anthropic/writing/blog/spending-your-effort.md:171-180 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
-    - current: Vary effort by task (medium for routine work, high for edge-case-heavy or verification work). Why: The later dated post (2026-09-25), written for Opus 5.5 and Fable 5.1, recommends per-task effort.
+  - conflict `runtime.effort-per-task`: as above
 
 ## `models.eval-awareness`: Can a model recognise it is being evaluated, and what does that mean for benchmark and safety results?
 
@@ -99,6 +103,7 @@ Part 1 of 2, listed in anthropic/maps/cells/models.md; next anthropic/maps/cells
 
 ## `models.newest-frontier`: Which are Anthropic's newest Claude models, and when were they released?
 
+- decides: anthropic/writing/news/claude-opus-5-6-and-sonnet-5-6.md:24-26 · Anthropic writing: news, published 2026-12-21, copied 2026-12-25 · § Claude Opus 5.6 and Claude Sonnet 5.6
 - decides: anthropic/writing/blog/which-claude-model-should-you-build-with.md:32-34 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku
 - decides: anthropic/writing/news/claude-fable-and-mythos-5-2.md:10-22 · Anthropic writing: news, published 2026-11-09, copied 2026-12-05
 - also: anthropic/writing/news/claude-haiku-5-5.md:10-18 · Anthropic writing: news, published 2026-10-07, copied 2026-12-05
@@ -136,8 +141,17 @@ Part 1 of 2, listed in anthropic/maps/cells/models.md; next anthropic/maps/cells
 - also: anthropic/writing/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work.md:68-73 · Anthropic writing: resource article, published 2026-11-12, copied 2026-12-05 · § Change these prompting habits
 - also: anthropic/writing/news/claude-opus-5-5.md:10-26 · Anthropic writing: news, published 2026-09-22, copied 2026-12-05 · § Claude Opus 5.5
 
+## `models.opus-5-6`: What is Opus 5.6 for, and how should it be prompted, limited and run?
+
+- decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:57-61 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § QUICK TIPS
+- decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:386-405 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § Tell it how closely to review
+- decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:417-429 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § Tell it how closely to review
+- decides: anthropic/writing/news/claude-opus-5-6-and-sonnet-5-6.md:26-26 · Anthropic writing: news, published 2026-12-21, copied 2026-12-25 · § Claude Opus 5.6 and Claude Sonnet 5.6
+- also: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:466-473 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § SET UP YOUR API CALLS
+
 ## `models.prompt-migration`: How should prompts change when moving to a newer model?
 
+- decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:431-431 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § Tell it how closely to review
 - decides: anthropic/writing/blog/building-with-claude-sonnet-5-5.md:228-230 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05 · § Remove Sonnet 5 workarounds
 - decides: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:234-240 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § Check your prompts when you migrate
 - decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-5.md:64-70 · Anthropic writing: claude.dev blog post, published 2026-09-22, copied 2026-12-05 · § Stop telling it to “think hard”
@@ -173,6 +187,7 @@ Part 1 of 2, listed in anthropic/maps/cells/models.md; next anthropic/maps/cells
     - current: On current models (Sonnet 5.5, Opus 5.5, Fable 5.2) forced tool_choice is rejected; send auto, mark the tool strict and say in the prompt when to use it. Why: The 2026 posts are the later dated posts and name the current models; the 2024 post describes the Claude 3 family.
 - decides: anthropic/writing/blog/building-with-claude-sonnet-5-5.md:266-272 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05 · § REFUSALS AND FALLBACK
 - decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-5.md:229-252 · Anthropic writing: claude.dev blog post, published 2026-09-22, copied 2026-12-05 · § 5. WHEN A MESSAGE IS FLAGGED
+- also: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:460-460 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § FLAG IT IF A SAFE TASK GETS BLOCKED
 - also: anthropic/writing/news/claude-opus-5-5.md:416-420 · Anthropic writing: news, published 2026-09-22, copied 2026-12-05 · § Safeguards
 - also: anthropic/writing/resources/articles/bringing-claude-mythos-5-to-more-defenders.md:57-63 · Anthropic writing: resource article, published 2026-08-21, copied 2026-12-05 · § Expanding our Cyber Verification Program
 
@@ -219,37 +234,3 @@ Part 1 of 2, listed in anthropic/maps/cells/models.md; next anthropic/maps/cells
 - decides: anthropic/writing/engineering/swe-bench-sonnet.md:28-34 · Anthropic writing: engineering post, published 2025-01-06, copied 2026-12-05 · § Achieving state-of-the-art
 - also: anthropic/writing/engineering/swe-bench-sonnet.md:342-348 · Anthropic writing: engineering post, published 2025-01-06, copied 2026-12-05 · § Challenges
 - also: anthropic/writing/engineering/swe-bench-sonnet.md:350-351 · Anthropic writing: engineering post, published 2025-01-06, copied 2026-12-05 · § Challenges
-
-## `models.switch-compat`: What must change when a request moves to another current Claude model (thinking, tool_choice, history)?
-
-- decides: anthropic/writing/blog/which-claude-model-should-you-build-with.md:205-213 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § CHECK COMPATIBILITY BEFORE MIGRATING
-  - conflict `api.forced-tool-choice`: Whether a request can force Claude to call a tool with tool_choice of type any or tool.
-    - Forced tool use is supported: developers can specify which tools Claude should use · anthropic/writing/resources/articles/tool-use-ga.md:28-33 · 2024-05-30 · Anthropic writing: resource article, published 2024-05-30, copied 2026-12-05
-    - On Sonnet 5.5, tool_choice any or tool returns a 400 error; send auto with strict tools · anthropic/writing/blog/building-with-claude-sonnet-5-5.md:168-170 · 2026-09-28 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05
-    - tool_choice any or tool returns a 400 error on Sonnet 5.5, Opus 5.5 and Fable 5.2 · anthropic/writing/blog/which-claude-model-should-you-build-with.md:205-216 · 2026-11-09 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05
-    - current: On current models (Sonnet 5.5, Opus 5.5, Fable 5.2) forced tool_choice is rejected; send auto, mark the tool strict and say in the prompt when to use it. Why: The 2026 posts are the later dated posts and name the current models; the 2024 post describes the Claude 3 family.
-  - conflict `api.thinking-budget`: How a request sets how much Claude thinks: a fixed thinking token budget or adaptive thinking with an effort level.
-    - Set a thinking budget of up to N tokens (up to 128K) via the API · anthropic/writing/news/claude-3-7-sonnet.md:26-28 · 2025-02-24 · Anthropic writing: news, published 2025-02-24, copied 2026-12-05
-    - A fixed thinking budget is not supported on Opus 4.7; it uses adaptive thinking · anthropic/writing/resources/articles/best-practices-for-using-claude-opus-4-7-with-claude-code.md:50-52 · 2026-04-16 · Anthropic writing: resource article, published 2026-04-16, copied 2026-12-05
-    - Replace budget_tokens with an effort level; Opus 5.5 and Fable 5.2 always think · anthropic/writing/blog/which-claude-model-should-you-build-with.md:205-213 · 2026-11-09 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05
-    - current: Adaptive thinking controlled by an effort level; manual budget_tokens is retired on current models. Why: The later dated posts (2026-04-16, 2026-11-09) describe the current models and say fixed budgets are unsupported or to be replaced by effort.
-  - conflict `models.preserved-thinking-scope`: Which API accounts preserved thinking (the anti-distillation rule on edited prior context) applies to.
-    - Fable 5.1 and Opus 5.5, API accounts created on or after August 31, 2026 · anthropic/writing/news/claude-opus-5-5.md:428-432 · 2026-09-22 · Anthropic writing: news, published 2026-09-22, copied 2026-12-05
-    - now applies to all accounts · anthropic/writing/news/claude-fable-and-mythos-5-2.md:349-351 · 2026-11-09 · Anthropic writing: news, published 2026-11-09, copied 2026-12-05
-    - Fable 5.2 extends preserved thinking to every API account · anthropic/writing/blog/which-claude-model-should-you-build-with.md:205-209 · 2026-11-09 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05
-    - current: All API accounts. Why: The Fable 5.2 launch post and model guide (2026-11-09) expand the rollout announced with Opus 5.5 (2026-09-22).
-- decides: anthropic/writing/blog/which-claude-model-should-you-build-with.md:205-216 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § CHECK COMPATIBILITY BEFORE MIGRATING
-  - conflict `api.forced-tool-choice`: as above
-  - conflict `api.thinking-budget`: as above
-  - conflict `models.preserved-thinking-scope`: as above
-- decides: anthropic/writing/blog/building-with-claude-sonnet-5-5.md:124-130 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05 · § MIGRATING FROM SONNET 5
-- also: anthropic/writing/blog/which-claude-model-should-you-build-with.md:150-158 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § Switch at a natural break
-- also: anthropic/writing/blog/building-with-claude-sonnet-5-5.md:62-68 · Anthropic writing: claude.dev blog post, published 2026-09-28, copied 2026-12-05 · § Building with Claude Sonnet 5.5
-
-## `models.task-cost`: What does a task cost on a model, and which settings change the cost?
-
-- decides: anthropic/writing/blog/which-claude-model-should-you-build-with.md:96-106 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § Capability and cost per finished task
-- decides: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:32-44 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § THE COST OF A TASK, AND THE COST OF A RETRY
-- decides: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:48-60 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § WHAT DOES A TASK COST?
-- also: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:72-78 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § Cache reads
-- also: anthropic/writing/blog/what-a-task-costs-on-opus-5-5.md:180-184 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05 · § Raise effort before you change models

@@ -6,6 +6,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 2 of 2, listed in anthropic/maps/sources/resource-article.md; previous anthropic/maps/sources/resource-article-01.md.
 
+- 2026-06-30 · Loop engineering: Getting started with loops · anthropic/writing/resources/articles/getting-started-with-loops.md · https://claude.com/resources/articles/getting-started-with-loops
 - 2026-06-29 · Claude in Microsoft Foundry is now generally available · anthropic/writing/resources/articles/claude-in-microsoft-foundry.md · https://claude.com/resources/articles/claude-in-microsoft-foundry
 - 2026-06-29 · Introducing the Claude apps gateway for Amazon Bedrock and Google Cloud · anthropic/writing/resources/articles/introducing-the-claude-apps-gateway.md · https://claude.com/resources/articles/introducing-the-claude-apps-gateway
 - 2026-06-24 · Agent identity in Claude Tag: a new access model for autonomous, team-wide AI · anthropic/writing/resources/articles/agent-identity-access-model.md · https://claude.com/resources/articles/agent-identity-access-model
