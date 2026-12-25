@@ -173,7 +173,7 @@ class Lexical(Base):
             code, _, err = self.run_eval()
         self.assertEqual(code, 0, err)
         # one call a question, no --root: one ranking over every root of the offline call
-        self.assertEqual(calls, [["stamp", "written", "gate", "--max", "10"]])
+        self.assertEqual(calls, [["stamp", "written", "gate", "--rows-only", "--max", "10"]])
 
     def test_the_stop_list_and_the_words(self):
         self.assertEqual(self.ev.arguments("When does the Automation mute ITSELF after 3 failing-effects?"),
@@ -432,7 +432,7 @@ class Errors(Base):
                 code, out, err = self.run_eval("--mode", mode, "--releases", str(releases))
                 self.assertEqual(code, 0, err)
                 got[mode] = json.loads(out)
-        self.assertEqual(calls, [["stamp", "written", "gate", "--max", "10"],
+        self.assertEqual(calls, [["stamp", "written", "gate", "--rows-only", "--max", "10"],
                                  ["stamp", "written", "gate", "--scan", "--max", "10"]])
         self.assertEqual([o.splitlines()[2] for o in outputs], ["search: fts", "search: scan"])
         for mode, r in got.items():

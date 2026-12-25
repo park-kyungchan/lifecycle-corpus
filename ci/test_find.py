@@ -73,8 +73,8 @@ class Base(unittest.TestCase):
         lines = out.splitlines()
         self.assertTrue(lines[0].startswith("find: "), out)
         k, self.registry = 1, []
-        while k < len(lines) and lines[k].startswith(("release: ", "search: ")):
-            k += 1  # the release line (R30) and the line naming the path taken (R41)
+        while k < len(lines) and lines[k].startswith(("release: ", "search: ", "newer: ")):
+            k += 1  # the release line (R30), the line naming the path taken and that on newer files (R41)
         if len(lines) > k and lines[k].startswith("registry: "):
             k += 1
             while k < len(lines) and lines[k].startswith("  "):
@@ -576,7 +576,7 @@ class OfflineAllRoots(Base):
                 contextlib.redirect_stderr(err):
             self.assertEqual(ev.main(["--gold", str(gold), "--releases", str(self.root / "releases")],
                                      root=self.root), 0, err.getvalue())
-        self.assertEqual(calls, [["pecks", "gate", "--max", "10"]])
+        self.assertEqual(calls, [["pecks", "gate", "--rows-only", "--max", "10"]])
         r = json.loads(out.getvalue())
         self.assertEqual((r["searched"], r["unsearched"], r["by_class"]["transcript"]["hit_at"]["3"]), (1, [], 1.0))
 
@@ -708,28 +708,72 @@ class FtsDefault(Base):
         self.assertEqual({h["path"] for h in self.blocks("--root", "youtube", "kiwi")}, {self.YT})
         self.assertEqual({h["path"] for h in self.blocks("--root", "docs", "kiwi")}, {"docs/other/kiwi.md"})
 
-    def test_fts_default_says_that_theory_is_only_in_the_scan(self):
-        only = "theory/: not in the served release, only in the file scan: search it with --scan --root theory"
+    def test_fts_default_scans_the_files_that_the_release_does_not_hold(self):
         index, _ = self.built()
         self.serve(index)
-        self.assertNotIn(only, self.run_find("kiwi")[1])      # a tree without the root says nothing
+        self.assertNotIn("newer:", self.run_find("kiwi")[1])      # nothing newer matches: nothing is said
         note = "theory/kiwi-counting.md"
         self.write(note, "---\ntitle: \"Kiwi counting\"\nwritten: \"2026-01-02\"\n---\n\n## Claim\nA kiwi counts plumage.\n")
+        # no row of the table matches: the newer file is the answer
         code, out, err = self.run_find("--root", "theory", "plumage")
-        self.assertEqual((code, err, out.splitlines()[-2:]), (1, "", ["search: fts", only]))
-        code, out, err = self.run_find("kiwi")
         self.assertEqual((code, err), (0, ""), out)
-        self.assertEqual(out.splitlines()[2:4], ["search: fts", only])
-        code, out, err = self.run_find("--scan", "--root", "theory", "plumage")
+        self.assertRegex(out, r"\nsearch: fts\nnewer: 1 of \d+ files that the release does not hold match\n")
+        self.assertIn(f"{note}:6-7 · 7 lines · theory note · 2026-01-02 · Claim", out)
+        # rows of the table match: they stand first, the newer file last and beyond --max
+        code, out, err = self.run_find("kiwi", "--max", "1")
         self.assertEqual((code, err), (0, ""), out)
-        self.assertIn(note + ":6-7", out)
-        self.assertNotIn(only, out)
-        # a release that holds the root: its rows are ranked and nothing is said
+        self.assertIn(" files that the release does not hold match; 1 of them stand last\n", out)
+        self.assertEqual([p for p in re.findall(r"^(\S+\.md):\d+-\d+ · ", out, re.M)][1:], [note])
+        # a newer file with fewer than 0.6 of the terms is not shown, nor a withdrawn one
+        self.assertNotIn(note, self.run_find("kiwi", "crate", "yard")[1])
+        self.serve(index, withdrawn=[note])
+        self.assertNotIn(note + ":", self.run_find("kiwi")[1])
+        # a release that holds the file: its row is ranked and nothing is said
         self.serve(self.table([(note, 6, 7, "Claim", "A kiwi counts plumage.", "", "")], "theory.sqlite"))
         code, out, err = self.run_find("--root", "theory", "plumage")
         self.assertEqual((code, err), (0, ""), out)
         self.assertIn(f"{note}:6-7 · 7 lines · theory note · 2026-01-02 · Claim", out)
-        self.assertNotIn(only, out)
+        self.assertNotIn("newer:", out)
+        # the file changed after the release, and SHA256SUMS says so: the new words are found
+        self.write(note, "---\ntitle: \"Kiwi counting\"\nwritten: \"2026-01-02\"\n---\n\n## Claim\nA takahe counts plumage.\n")
+        digest = hashlib.sha256((self.root / note).read_bytes()).hexdigest()
+        self.write("SHA256SUMS", f"{digest}  {note}\n")
+        code, out, err = self.run_find("--root", "theory", "takahe")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertIn(note + ":6-7", out)
+        self.assertIn(" in 1 of 1 files searched", out)      # a changed file is counted once
+        # a release is judged by its own rows alone
+        self.assertEqual(self.run_find("--rows-only", "--root", "theory", "takahe")[0], 1)
+
+    def test_fts_default_shows_a_newer_file_with_its_notes_inside_the_bound(self):
+        for n in range(30):
+            self.write(f"docs/other/long-{n}.md", "# Long " + "heading " * 60 + "\n\nThe takahe " + "walks far " * 40 + "\n")
+        rows = [(f"docs/other/long-{n}.md", 1, 3, "Long " + "heading " * 60, "The takahe walks far", "", "") for n in range(30)]
+        self.serve(self.table(rows, "long.sqlite"))
+        self.write("theory/takahe.md", "---\ntitle: \"Takahe\"\nwritten: \"2026-01-02\"\n---\n\n## Claim\nA takahe counts.\n")
+        code, out, err = self.run_find("takahe", "--max", "30")
+        self.assertEqual((code, err), (0, ""), out)
+        self.assertLessEqual(len(out.encode()), 20480)
+        self.assertIn("; 1 of them stand last\n", out)
+        self.assertIn("theory/takahe.md:6-7", out)
+        self.assertIn("theory note", out[out.index("answer checklist: "):])      # its class reached the checklist
+        # the number shown is part of the bound: one byte less than the whole output holds, the newer block is left out
+        spec = importlib.util.spec_from_file_location("find_bound", self.root / "tools" / "find.py")
+        find = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(find)
+        find.NEWER_ROOM = 0
+
+        def at(limit):
+            find.LIMIT = limit
+            with contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO(), encoding="utf-8")) as text:
+                self.assertEqual(find.main(["takahe", "--max", "3"], root=self.root, releases=self.root / "releases"), 0)
+            return text.buffer.getvalue()
+        whole = at(20480)
+        self.assertIn(b"; 1 of them stand last\n", whole)
+        self.assertEqual(at(len(whole)), whole)
+        for less in (1, 22):
+            self.assertIn(b"; 0 of them stand last\n", at(len(whole) - less))
+            self.assertLessEqual(len(at(len(whole) - less)), len(whole) - less)
 
     def test_theory_notes_are_chunks_of_the_index_without_the_readme(self):
         self.write("theory/README.md", "# Notes\n\nplumage\n")
@@ -810,7 +854,8 @@ class FtsDefault(Base):
         ]
         self.serve(self.table(title_rows, "title.sqlite"))
         # Without title-matching term, RULES (3x narwhal) beats DOC (1x narwhal)
-        self.assertEqual([h["path"] for h in self.blocks("narwhal")], [RULES, DOC])
+        # (body-hit.md has no row in this table: the scan of newer files adds it at the end)
+        self.assertEqual([h["path"] for h in self.blocks("narwhal")], [RULES, DOC, "docs/other/body-hit.md"])
         # With "overview" (in DOC's manifest title, absent from both chunks), DOC gets +2.0 and beats RULES
         self.assertEqual([h["path"] for h in self.blocks("narwhal", "overview")], [DOC, RULES])
 

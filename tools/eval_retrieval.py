@@ -326,7 +326,8 @@ def search(find, mode, row, cap, vector_db, root, embed_fn, releases, sealed,
         if no_cache:
             argv.append("--no-cache")
     else:
-        argv = args + (["--scan"] if mode == "scan" else []) + ["--max", str(cap)]
+        # --rows-only: the release is judged, not the files that it lacks (specs/corpus.md R41)
+        argv = args + (["--scan"] if mode == "scan" else ["--rows-only"]) + ["--max", str(cap)]
     if cold_process:
         if releases is not None:
             argv = argv + ["--releases", str(releases)]

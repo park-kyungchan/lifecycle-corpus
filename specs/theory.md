@@ -26,7 +26,7 @@ A refusal is printed as one line `<code>@<path>[:<line>]`, the path from the cor
 ### The search
 
 - R12: `tools/find.py` shall search the notes as the root `theory` (alone with `--root theory`, else beside the other roots), give a hit the class `theory note` and the date `written`, order it among equal scores after documentation and writing and before talks and transcripts, and leave out `theory/README.md`. When every hit shown is a theory note, the answer checklist shall say what such a note counts for. Held by `ci/test_find.py` through `test_theory_notes_are_a_root_of_the_scan`.
-- R13: While the full-text table of the served release holds no row of `theory/`, the call without `--scan` shall not fail and shall say in one line that the root is only in the file scan. Held by `ci/test_find.py` through `test_fts_default_says_that_theory_is_only_in_the_scan`.
+- R13: While the full-text table of the served release holds no row of a note of `theory/`, the call without `--scan` shall find the note by the scan of newer files (`specs/corpus.md` R41). Held by `ci/test_find.py` through `test_fts_default_scans_the_files_that_the_release_does_not_hold`.
 
 ## Not included
 
