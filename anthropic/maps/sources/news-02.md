@@ -6,6 +6,8 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 2 of 2, listed in anthropic/maps/sources/news.md; previous anthropic/maps/sources/news-01.md.
 
+- 2025-07-15 · Paul Smith to join Anthropic as Chief Commercial Officer · anthropic/writing/news/paul-smith-to-join-anthropic.md · https://www.anthropic.com/news/paul-smith-to-join-anthropic
+- 2025-07-14 · Anthropic and the Department of Defense to advance responsible AI in defense operations · anthropic/writing/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations.md · https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations
 - 2025-07-09 · Advancing Claude for Education · anthropic/writing/news/advancing-claude-for-education.md · https://www.anthropic.com/news/advancing-claude-for-education
 - 2025-07-09 · Lawrence Livermore National Laboratory expands Claude for Enterprise use to empower scientists and researchers · anthropic/writing/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and.md · https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and
 - 2025-07-07 · The need for transparency in Frontier AI · anthropic/writing/news/the-need-for-transparency-in-frontier-ai.md · https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai

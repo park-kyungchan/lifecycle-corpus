@@ -37,7 +37,7 @@ RECHECK = True
 SITEMAPS = ("https://www.anthropic.com/sitemap.xml", "https://claude.com/sitemap.xml", "https://claude.dev/sitemap.xml")
 SCOPE = (
     re.compile(r"https://www\.anthropic\.com/(news|research|engineering|features|institute)/[^/]+"),
-    re.compile(r"https://www\.anthropic\.com/claude-[a-z-]+-\d+-\d+"),
+    re.compile(r"https://www\.anthropic\.com/claude-[a-z-]+-\d+-\d+(-and-[a-z-]+-\d+-\d+)*"),
     re.compile(r"https://claude\.com/resources/(articles|guides)/[^/]+(/[^/]+)?"),
     re.compile(r"https://claude\.com/customers/[^/]+"),
     re.compile(r"https://claude\.dev/blog/[^/]+/?"),

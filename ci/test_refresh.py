@@ -420,6 +420,24 @@ class TestAnthropic(Base):
         self.assertEqual(anthropic.html().page("https://www.anthropic.com/news/tagged", LISTING.encode(), DATE)["state"],
                          "excluded")
 
+    # R11
+    def test_a_page_of_several_models_is_in_scope_and_is_news(self):
+        for slug in ("claude-widget-5-5", "claude-widget-5-6-and-gadget-5-6"):
+            url = "https://www.anthropic.com/" + slug
+            self.assertTrue(anthropic.in_scope(url), url)
+            self.assertEqual(anthropic.html().kind_of(url, "", {}), "news")
+        self.assertFalse(anthropic.in_scope("https://www.anthropic.com/claude-widget-5-6-and-gadget"))
+
+    # R11
+    def test_a_chart_drawn_only_in_svg_gives_its_label(self):
+        svg = '<svg aria-hidden="true"><text>98</text></svg>'
+        chart = f'<div role="img" aria-label="Widget won 98 of  100 games">{svg}</div>'
+        md = lambda h: anthropic.html().to_md(anthropic.html().parse(h), "https://claude.dev/blog/x/")[0]
+        self.assertEqual(md(f"<figure>{chart}<figcaption>Games</figcaption></figure>"),
+                         "[Figure: Widget won 98 of 100 games]\n\n*Games*\n")
+        self.assertEqual(md(f"<div>{chart}</div><p>Text</p>"), "Text\n")  # an icon outside a figure stays out
+        self.assertEqual(md('<figure><div role="img" aria-label="Label"><p>Told</p></div></figure>'), "Told\n")
+
     # R12, R17
     def test_apply_adds_the_copy_its_records_and_sums_then_renders_and_checks(self):
         self.fixture()

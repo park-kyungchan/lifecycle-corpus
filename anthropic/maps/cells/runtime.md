@@ -58,7 +58,8 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
   - conflict `runtime.effort-per-task`: Whether to tune effort per task or keep it as a general preference.
     - Use the default; treat effort as a general preference, not a task-by-task decision · anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · 2026-07-07 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05
     - Pick low/medium/high/max by task and vary it even mid-conversation with /effort · anthropic/writing/blog/spending-your-effort.md:171-180 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
-    - current: Vary effort by task (medium for routine work, high for edge-case-heavy or verification work). Why: The later dated post (2026-09-25), written for Opus 5.5 and Fable 5.1, recommends per-task effort.
+    - On Opus 5.6 start at medium, the default; levels don't map across models, so retest what you used with Opus 5.5, and try low where you can check quickly · anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:433-433 · 2026-12-21 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25
+    - current: Vary effort by task (medium to start, low where the result is quickly checked, higher where a gain was measured) and retest it on each new model. Why: The later dated posts (2026-09-25, 2026-12-21) recommend per-task effort; the newest, for Opus 5.6, adds that levels don't map across models.
 - also: anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05 · § Picking an effort level
   - conflict `runtime.effort-per-task`: as above
 - also: anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:145-147 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05 · § Effort: Claude didn’t try hard enough
@@ -120,6 +121,7 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 ## `runtime.long-run-stops`: What should CLAUDE.md say about when Claude stops to ask and when it keeps going on a long run?
 
+- decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:390-403 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § Tell it how closely to review
 - decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-5.md:99-105 · Anthropic writing: claude.dev blog post, published 2026-09-22, copied 2026-12-05 · § Tell it which stops you want
 - decides: anthropic/writing/blog/getting-the-most-out-of-opus-5-5.md:118-122 · Anthropic writing: claude.dev blog post, published 2026-09-22, copied 2026-12-05 · § Tell it which stops you want
 - also: anthropic/writing/blog/getting-the-most-out-of-opus-5-5.md:144-150 · Anthropic writing: claude.dev blog post, published 2026-09-22, copied 2026-12-05 · § Keep the task list in a file
@@ -241,7 +243,8 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 - Use the default; treat effort as a general preference, not a task-by-task decision · anthropic/writing/resources/articles/claude-model-and-effort-level-in-claude-code.md:115-119 · 2026-07-07 · Anthropic writing: resource article, published 2026-07-07, copied 2026-12-05
 - Pick low/medium/high/max by task and vary it even mid-conversation with /effort · anthropic/writing/blog/spending-your-effort.md:171-180 · 2026-09-25 · Anthropic writing: claude.dev blog post, published 2026-09-25, copied 2026-12-05
-- current: Vary effort by task (medium for routine work, high for edge-case-heavy or verification work). Why: The later dated post (2026-09-25), written for Opus 5.5 and Fable 5.1, recommends per-task effort.
+- On Opus 5.6 start at medium, the default; levels don't map across models, so retest what you used with Opus 5.5, and try low where you can check quickly · anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:433-433 · 2026-12-21 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25
+- current: Vary effort by task (medium to start, low where the result is quickly checked, higher where a gain was measured) and retest it on each new model. Why: The later dated posts (2026-09-25, 2026-12-21) recommend per-task effort; the newest, for Opus 5.6, adds that levels don't map across models.
 
 ## Conflict `runtime.permission-default`: The default permission behavior of Claude Code (ask before each modifying action vs auto mode).
 

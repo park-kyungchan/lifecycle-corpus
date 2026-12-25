@@ -1,7 +1,8 @@
 """Convert a fetched page of www.anthropic.com, claude.com or claude.dev into a copy of anthropic/writing/
 (specs/anthropic.md R5): the converter of the collection of 2026-12-05 (anthropic/raw/fetch-logs/conv.py,
 extract.py and build.py, and its pt.py), gathered into one module with its logic unchanged, so that a page
-the publisher did not change converts to the bytes of its copy.
+the publisher did not change converts to the bytes of its copy; but for one case added on 2026-12-25: a chart
+of a figure that is drawn only in <svg> gives its label (specs/refresh.md R11).
 
   page(url, body, date, route) -> {state: ok, kind, slug, title, date_published, data, route}
                                   or {state: excluded, reason} (a listing or a page that is no article)
@@ -184,7 +185,16 @@ class MD:
             return []
         if t=='summary':
             x=ws(s.inline(c)).strip(); return ['**%s**'%x] if x else []
-        return s.blocks(c,depth)
+        bl=s.blocks(c,depth)
+        # a chart drawn only in <svg>: its numbers stand in the label for screen readers, nowhere else
+        lab=ws(c.a.get('aria-label') or '').strip()
+        if not bl and lab and c.a.get('role')=='img' and s.in_figure(c): return ['[Figure: %s]'%lab]
+        return bl
+    def in_figure(s,n):
+        while n is not None:
+            if n.tag=='figure': return True
+            n=n.p
+        return False
     def pretext(s,c):
         parts=[]
         def walk(n):
@@ -433,7 +443,7 @@ def kind_of(u,b,ml):
         if p.startswith('news/'): return 'news'
         if p.startswith('research/'):
             return 'engineering' if ml.get('Team','').strip().lower()=='engineering' else 'research'
-        if re.match(r'claude-[a-z-]+-\d+-\d+$',p): return 'news'
+        if re.match(r'claude-[a-z-]+-\d+-\d+(-and-[a-z-]+-\d+-\d+)*$',p): return 'news'
         return 'other'
     if host=='claude.dev': return 'blog'
     if p.startswith('resources/articles/'): return 'resource-article'
@@ -442,7 +452,7 @@ def kind_of(u,b,ml):
     return 'other'
 
 
-ANTH_OTHER_OK=re.compile(r'^https://www\.anthropic\.com/(features/|institute/|claude-[a-z-]+-\d+-\d+$)')
+ANTH_OTHER_OK=re.compile(r'^https://www\.anthropic\.com/(features/|institute/|claude-[a-z-]+-\d+-\d+(-and-[a-z-]+-\d+-\d+)*$)')
 
 
 def slug_of(cu):

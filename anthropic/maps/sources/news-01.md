@@ -6,6 +6,9 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sources/news-02.md.
 
+- 2026-12-21 · Introducing Claude Opus 5.6 and Claude Sonnet 5.6 · anthropic/writing/news/claude-opus-5-6-and-sonnet-5-6.md · https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+- 2026-12-21 · Piloting a speed limit on AI self-improvement · anthropic/writing/news/piloting-a-speed-limit.md · https://www.anthropic.com/news/piloting-a-speed-limit
+- 2026-12-21 · Updating Claude’s constitution · anthropic/writing/news/updating-claudes-constitution.md · https://www.anthropic.com/news/updating-claudes-constitution
 - 2026-12-18 · Expanding our safeguards on AI research · anthropic/writing/news/expanding-safeguards-ai-research.md · https://www.anthropic.com/news/expanding-safeguards-ai-research
 - 2026-12-16 · Advancing the Model Hardware Standard with Arm · anthropic/writing/news/model-hardware-standard-arm.md · https://www.anthropic.com/news/model-hardware-standard-arm
 - 2026-12-15 · Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine · anthropic/writing/news/disrupting-deceptive-recruitment-russia.md · https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
@@ -198,5 +201,3 @@ Part 1 of 2, listed in anthropic/maps/sources/news.md; next anthropic/maps/sourc
 - 2025-07-21 · Anthropic to sign the EU Code of Practice · anthropic/writing/news/eu-code-practice.md · https://www.anthropic.com/news/eu-code-practice
 - 2025-07-15 · Claude for Financial Services · anthropic/writing/news/claude-for-financial-services.md · https://www.anthropic.com/news/claude-for-financial-services
 - 2025-07-15 · Investing in energy to secure America's AI future  · anthropic/writing/news/investing-in-energy-to-secure-america-s-ai-future.md · https://www.anthropic.com/news/investing-in-energy-to-secure-america-s-ai-future
-- 2025-07-15 · Paul Smith to join Anthropic as Chief Commercial Officer · anthropic/writing/news/paul-smith-to-join-anthropic.md · https://www.anthropic.com/news/paul-smith-to-join-anthropic
-- 2025-07-14 · Anthropic and the Department of Defense to advance responsible AI in defense operations · anthropic/writing/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations.md · https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations

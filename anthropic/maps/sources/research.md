@@ -6,5 +6,5 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Over 40960 bytes, so in 2 parts, in order:
 
-- anthropic/maps/sources/research-01.md: 2026-12-17 to 2022-03-08
-- anthropic/maps/sources/research-02.md: 2022-02-15 to 2021-12-01
+- anthropic/maps/sources/research-01.md: 2026-12-23 to 2022-06-17
+- anthropic/maps/sources/research-02.md: 2022-05-21 to 2021-12-01

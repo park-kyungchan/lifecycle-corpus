@@ -6,6 +6,7 @@ Newest first, undated last: one line a publication, its date, title, copy (or `n
 
 Part 1 of 2, listed in anthropic/maps/sources/resource-article.md; next anthropic/maps/sources/resource-article-02.md.
 
+- 2026-12-21 · Turn ideas into physical objects with Claude 3D Builds · anthropic/writing/resources/articles/claude-3d-builds.md · https://claude.com/resources/articles/claude-3d-builds
 - 2026-12-18 · Morgan Stanley works with Claude to investigate financial differences and help fund administration · anthropic/writing/resources/articles/morgan-stanley-works-with-claude.md · https://claude.com/resources/articles/morgan-stanley-works-with-claude
 - 2026-12-18 · Salesforce’s Meir Amiel on why safeguards belong in architecture · anthropic/writing/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture.md · https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture
 - 2026-12-18 · Seven security projects for defenders to start now · anthropic/writing/resources/articles/seven-security-projects-defenders-start-now.md · https://claude.com/resources/articles/seven-security-projects-defenders-start-now
@@ -166,4 +167,3 @@ Part 1 of 2, listed in anthropic/maps/sources/resource-article.md; next anthropi
 - 2026-07-07 · How people are using Claude Cowork · anthropic/writing/resources/articles/how-people-are-using-claude-cowork.md · https://claude.com/resources/articles/how-people-are-using-claude-cowork
 - 2026-07-06 · A field guide to Claude Fable 5: Finding your unknowns · anthropic/writing/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns.md · https://claude.com/resources/articles/a-field-guide-to-claude-fable-finding-your-unknowns
 - 2026-07-02 · Giving admins more visibility and control over Claude spend · anthropic/writing/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend.md · https://claude.com/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend
-- 2026-06-30 · Loop engineering: Getting started with loops · anthropic/writing/resources/articles/getting-started-with-loops.md · https://claude.com/resources/articles/getting-started-with-loops

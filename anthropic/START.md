@@ -54,10 +54,10 @@ Each hit gives path:a-b (its section), the line count of its file, `writing: <ki
 
 | Cell | Title | Decisions | Routes | Map |
 | --- | --- | --- | --- | --- |
-| `runtime` | Runtime: Claude Code and agent CLIs on the host | 25 | 103 | anthropic/maps/cells/runtime.md |
+| `runtime` | Runtime: Claude Code and agent CLIs on the host | 25 | 104 | anthropic/maps/cells/runtime.md |
 | `api` | API: the Claude API from a program | 23 | 88 | anthropic/maps/cells/api.md |
-| `agents` | Agents: design, subagents, Agent SDK, managed agents, MCP | 26 | 125 | anthropic/maps/cells/agents.md |
-| `models` | Models: choice, capabilities, prompting, evals | 23 | 109 | anthropic/maps/cells/models.md |
+| `agents` | Agents: design, subagents, Agent SDK, managed agents, MCP | 26 | 126 | anthropic/maps/cells/agents.md |
+| `models` | Models: choice, capabilities, prompting, evals | 24 | 120 | anthropic/maps/cells/models.md |
 | `operations` | Operations: security, cost, governance, deployment, observability | 25 | 97 | anthropic/maps/cells/operations.md |
 
 ## Known conflicts
@@ -83,18 +83,18 @@ Each hit gives path:a-b (its section), the line count of its file, `writing: <ki
 | Which plans can run Claude Code cloud sessions (Claude Code on the web) and on what terms. | Cloud sessions come with Pro, Max, Team and Enterprise plans at no separate compute charge | anthropic/maps/cells/runtime.md |
 | Release status and typical duration of the managed Code Review service for Claude Code. | Generally available for Team and Enterprise; most reviews finish in 6-10 minutes | anthropic/maps/cells/runtime.md |
 | Whether changing the effort level in the middle of a Claude Code conversation breaks the prompt cache. | Depends on setup: on Opus 5.5 / Fable 5.1 with an API key or subscription it keeps the cache; on a cloud provider or gateway, or a top-level change on Sonnet 5.5, it breaks it | anthropic/maps/cells/runtime.md |
-| Whether to tune effort per task or keep it as a general preference. | Vary effort by task (medium for routine work, high for edge-case-heavy or verification work) | anthropic/maps/cells/runtime.md |
+| Whether to tune effort per task or keep it as a general preference. | Vary effort by task (medium to start, low where the result is quickly checked, higher where a gain was measured) and retest it on each new model | anthropic/maps/cells/runtime.md |
 | The default permission behavior of Claude Code (ask before each modifying action vs auto mode). | Auto mode is the default for new Claude Code sessions on Pro, Max, Ultra and Team plans (opt-in on Enterprise and cloud platforms at publication) | anthropic/maps/cells/runtime.md |
 
 ## Writing by kind
 
 | Kind | Copies | Dated | Newest | Writing map | Catalog |
 | --- | --- | --- | --- | --- | --- |
-| news (`writing/news/`) | 286 | 286 | 2026-12-18 | anthropic/maps/writing/news.md | anthropic/maps/sources/news.md |
+| news (`writing/news/`) | 289 | 289 | 2026-12-21 | anthropic/maps/writing/news.md | anthropic/maps/sources/news.md |
 | engineering post (`writing/engineering/`) | 30 | 30 | 2026-11-25 | anthropic/maps/writing/engineering.md | anthropic/maps/sources/engineering.md |
-| research post (`writing/research/`) | 200 | 200 | 2026-12-17 | anthropic/maps/writing/research.md | anthropic/maps/sources/research.md |
-| claude.dev blog post (`writing/blog/`) | 24 | 24 | 2026-12-16 | anthropic/maps/writing/blog.md | anthropic/maps/sources/blog.md |
-| resource article (`writing/resources/articles/`) | 326 | 326 | 2026-12-18 | anthropic/maps/writing/resources/articles.md | anthropic/maps/sources/resource-article.md |
+| research post (`writing/research/`) | 205 | 205 | 2026-12-23 | anthropic/maps/writing/research.md | anthropic/maps/sources/research.md |
+| claude.dev blog post (`writing/blog/`) | 25 | 25 | 2026-12-21 | anthropic/maps/writing/blog.md | anthropic/maps/sources/blog.md |
+| resource article (`writing/resources/articles/`) | 327 | 327 | 2026-12-21 | anthropic/maps/writing/resources/articles.md | anthropic/maps/sources/resource-article.md |
 | resource guide (`writing/resources/guides/`) | 145 | 0 | undated | anthropic/maps/writing/resources/guides.md | anthropic/maps/sources/resource-guide.md |
 | customer story (`writing/resources/customer-stories/`) | 310 | 0 | undated | anthropic/maps/writing/resources/customer-stories.md | anthropic/maps/sources/customer-story.md |
 | Claude Academy page (`writing/academy/`) | 8 | 0 | undated | anthropic/maps/writing/academy.md | anthropic/maps/sources/academy.md |
@@ -104,7 +104,7 @@ Each hit gives path:a-b (its section), the line count of its file, `writing: <ki
 
 Every month, from 2021-05 to 2026-12, is listed in the writing map of each kind above.
 
-- 2026-12: 52 copies: news 7: anthropic/maps/writing/news/2026-12.md; research post 12: anthropic/maps/writing/research/2026-12.md; claude.dev blog post 3: anthropic/maps/writing/blog/2026-12.md; resource article 29: anthropic/maps/writing/resources/articles/2026-12.md; other page 1: anthropic/maps/writing/other/2026-12.md
+- 2026-12: 62 copies: news 10: anthropic/maps/writing/news/2026-12.md; research post 17: anthropic/maps/writing/research/2026-12.md; claude.dev blog post 4: anthropic/maps/writing/blog/2026-12.md; resource article 30: anthropic/maps/writing/resources/articles/2026-12.md; other page 1: anthropic/maps/writing/other/2026-12.md
 - 2026-11: 47 copies: news 4: anthropic/maps/writing/news/2026-11.md; engineering post 3: anthropic/maps/writing/engineering/2026-11.md; research post 10: anthropic/maps/writing/research/2026-11.md; claude.dev blog post 5: anthropic/maps/writing/blog/2026-11.md; resource article 25: anthropic/maps/writing/resources/articles/2026-11.md
 - 2026-10: 64 copies: news 18: anthropic/maps/writing/news/2026-10.md; engineering post 1: anthropic/maps/writing/engineering/2026-10.md; research post 17: anthropic/maps/writing/research/2026-10.md; claude.dev blog post 4: anthropic/maps/writing/blog/2026-10.md; resource article 24: anthropic/maps/writing/resources/articles/2026-10.md
 - 2026-09: 46 copies: news 6: anthropic/maps/writing/news/2026-09.md; research post 10: anthropic/maps/writing/research/2026-09.md; claude.dev blog post 6: anthropic/maps/writing/blog/2026-09.md; resource article 24: anthropic/maps/writing/resources/articles/2026-09.md
@@ -118,7 +118,7 @@ Every name with the passages that say so: anthropic/maps/aliases.md.
 
 ## Counts
 
-Copies of Anthropic writing: 1338 (0 with the same body as another); decisions: 122 (0 silent); routes: 522; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-19.
+Copies of Anthropic writing: 1348 (0 with the same body as another); decisions: 123 (0 silent); routes: 535; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-25.
 
 ## Silent decisions
 

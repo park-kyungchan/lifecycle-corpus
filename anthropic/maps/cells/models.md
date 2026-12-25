@@ -9,5 +9,5 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 Over 40960 bytes, so in 2 parts, in order:
 
-- anthropic/maps/cells/models-01.md: models.ai-resistant-evals to models.task-cost
-- anthropic/maps/cells/models-02.md: models.which-model to models.thinking-prompts
+- anthropic/maps/cells/models-01.md: models.ai-resistant-evals to models.swe-bench
+- anthropic/maps/cells/models-02.md: models.switch-compat to models.thinking-prompts

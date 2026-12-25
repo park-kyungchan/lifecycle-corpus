@@ -170,6 +170,7 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/blog/safely-scaling-multi-agent-teams-with-fable-5-2.md:59-65 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § Collaboration
 - decides: anthropic/writing/blog/safely-scaling-multi-agent-teams-with-fable-5-2.md:79-81 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § SAFETY
 - decides: anthropic/writing/blog/safely-scaling-multi-agent-teams-with-fable-5-2.md:99-101 · Anthropic writing: claude.dev blog post, published 2026-11-09, copied 2026-12-05 · § Real-time monitoring
+- also: anthropic/writing/blog/getting-the-most-out-of-opus-5-6.md:427-429 · Anthropic writing: claude.dev blog post, published 2026-12-21, copied 2026-12-25 · § Tell it how closely to review
 - also: anthropic/writing/engineering/building-c-compiler.md:56-60 · Anthropic writing: engineering post, published 2026-02-05, copied 2026-12-05 · § Running Claude in parallel
 - also: anthropic/writing/engineering/building-c-compiler.md:70-74 · Anthropic writing: engineering post, published 2026-02-05, copied 2026-12-05 · § Write extremely high-quality tests
 
