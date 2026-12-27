@@ -1,5 +1,6 @@
-"""Source youtube: the captions of YouTube channels under the root youtube/<channel>/ (CloudXBerry,
-aiDotEngineer), made by tools/youtube_build.py from yt-dlp's download directories.
+"""Source youtube: transcripts of allowlisted YouTube channels under youtube/<channel>/
+(Cloud X Berry, AI Engineer, Palantir Developers; some gemini-vertex), built by tools/youtube_build.py
+with yt-dlp's download directories.
 
 YouTube is not fetched by this tool: yt-dlp, on another machine, writes <id>.info.json and the captions
 (<id>.<lang>.vtt) of each video into a dl directory, for example
@@ -124,4 +125,6 @@ def apply(ctx):
     after = tree(ctx.repo)
     written = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
     common.update_sums(ctx.repo, written)
+    if done.returncode != 0:
+        raise SystemExit(f"{NAME} apply: youtube_build.py exited {done.returncode}")
     return written

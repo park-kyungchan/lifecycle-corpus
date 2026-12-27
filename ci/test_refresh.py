@@ -564,5 +564,25 @@ class TestTools(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
 
 
+class TestRefreshPart5Youtube(Base):
+    def test_partial_build_failure_updates_sums_and_exits_nonzero(self):
+        dl = self.tmp / "dl"
+        write(dl, "newVid00001.info.json", json.dumps({"id": "newVid00001", "title": "V", "upload_date": "20261201"}))
+        write(self.repo, "tools/youtube_build.py",
+              "import pathlib, sys\n"
+              "p = pathlib.Path('youtube/chan/partial.md')\n"
+              "p.parent.mkdir(parents=True, exist_ok=True)\n"
+              "p.write_text('partial', encoding='utf-8')\n"
+              "sys.exit(1)\n")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        with self.assertRaises(SystemExit) as e:
+            self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
+        self.assertNotEqual(e.exception.code, 0)
+        sums = (self.repo / "SHA256SUMS").read_text(encoding="utf-8")
+        self.assertIn("youtube/chan/partial.md", sums)
+
+
 if __name__ == "__main__":
     unittest.main()

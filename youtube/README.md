@@ -1,6 +1,6 @@
 Rendered by `python3 -I -B tools/youtube_build.py`; do not edit it by hand.
 
-# youtube/: transcripts of two YouTube channels
+# youtube/: transcripts of 3 allowlisted YouTube channels
 
 Each file here is a transcript of one video: class `transcript`, for personal study. Files come in two distinct kinds recorded in their `captions` front-matter field: YouTube English captions (`youtube-automatic` or `uploader`, converted from WebVTT and not edited) and multimodal Vertex AI Gemini transcripts (`gemini-vertex`, audio and visual slides transcribed with recorded recipe fields `prompt_version`, `fps`, `resolution`, `chunk_seconds`, `covered_seconds`). It says what was spoken or shown in the video; automatic speech recognition and model transcription can mishear names and terms. It is never a decision, a route or a rule of this host, and never evidence of a publisher's documentation. Cite a passage as `path` and its `[MM:SS]` stamp; check it against the video when the words matter.
 
@@ -8,20 +8,21 @@ Each file here is a transcript of one video: class `transcript`, for personal st
 | --- | --- | --- | --- | --- |
 | `cloudxberry/` ([INDEX.md](cloudxberry/INDEX.md)) | Cloud X Berry | 165 | 163 | 2 |
 | `aidotengineer/` ([INDEX.md](aidotengineer/INDEX.md)) | AI Engineer | 724 | 724 | 0 |
+| `palantirdev/` (no transcripts yet) | Palantir Developers | 0 | 0 | 0 |
 
 A transcript is `<channel>/<YYYY-MM-DD>-<video id>.md`: a front matter (title, channel, video_id, url, upload_date, duration, captions `youtube-automatic`, `uploader`, or `gemini-vertex`, track, fetched, text; multimodal files also hold the 5 recipe fields) and the transcript lines, rolling automatic-caption overlaps removed while preserving genuine repeated speech across pauses, HTML entities unescaped, in paragraphs opened by a `[MM:SS]` or `[H:MM:SS]` stamp about every 30 seconds. Search them with `rg -n -i '<words>' youtube/`; each `INDEX.md` lists a channel's videos newest first.
 
 ## Scope
 
-The user's decision of 2026-12-05: raw text only, no decisions or routes; newest first; the videos of the channels Cloud X Berry and AI Engineer uploaded on or after 2026-06-05, plus the Data Engineering videos of Cloud X Berry listed below whatever their date; no livestreams. The contract is `specs/youtube.md`; `python3 -I -B ci/check_youtube.py` holds it.
+Allowlisted channels pinned in `youtube/channels.yaml`: Cloud X Berry (from 2026-06-05), AI Engineer (from 2026-06-05), Palantir Developers (from 2024-01-01); plus the videos listed below whatever their date; no livestreams. Raw text only, no decisions or routes; newest first. Existing multimodal `gemini-vertex` transcripts are preserved when WebVTT captions appear in `--dl`. The contract is `specs/youtube.md`; `python3 -I -B ci/check_youtube.py` holds it.
 
 ## Refresh
 
-Download each channel's videos with yt-dlp (`--skip-download --write-info-json --write-subs --write-auto-subs --sub-langs 'en.*,en' --sub-format vtt -o '%(id)s.%(ext)s'`), then run, from the corpus root, with every download directory:
+Download each channel's videos with yt-dlp (`--skip-download --write-info-json --write-subs --write-auto-subs --sub-langs 'en.*,en' --sub-format vtt -o '%(id)s.%(ext)s'`), then run, from the corpus root:
 
-    python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file of the kept URLs>
+    python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] [--de16 <file of the kept URLs>]
 
-then regenerate `SHA256SUMS` and run `./check`. The tool rewrites only files whose bytes change, removes the transcripts of videos outside the scope, and keeps a transcript whose captions are not in the given directories.
+then regenerate `SHA256SUMS` and run `./check`. The tool rewrites only files whose bytes change, preserves existing `gemini-vertex` transcripts, captionless `INDEX.md` rows and kept-list lines whose metadata is absent from `--dl`, removes the transcripts of videos outside the scope, and keeps a transcript whose captions are not in the given directories.
 
 ## Kept regardless of the date
 
