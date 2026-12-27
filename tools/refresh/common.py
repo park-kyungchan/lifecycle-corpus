@@ -445,6 +445,20 @@ def fetch(ctx):
     return rows
 
 
+def canonical_match(url, table):
+    """The key of table equal to url, or differing only by a trailing slash; else None."""
+    if not url:
+        return None
+    if url in table:
+        return url
+    base = url.rstrip("/")
+    if base + "/" in table:
+        return base + "/"
+    if base in table:
+        return base
+    return None
+
+
 def convert(ctx):
     """Step 4: each fetched page into the root's file format, under <cache>/<source>/out/<path in the
     repository>; one record a URL into <cache>/<source>/converted.jsonl. With --dry-run it writes
@@ -459,9 +473,10 @@ def convert(ctx):
     rows = {}
     for f in fetched:
         rec, final = known.get(f["url"]), f.get("final")
-        if final and final != f["url"] and final in every and not (rec and rec.get("path")):
+        match = canonical_match(final, every)
+        if match and final.rstrip("/") != f["url"].rstrip("/") and not (rec and rec.get("path")):
             # the page ends at a copied URL (a redirect): an alias of that copy, no copy of its own
-            res = {"state": "alias", "alias_of": every[final], "reason": f"redirects to {final}, a copied page"}
+            res = {"state": "alias", "alias_of": every[match], "reason": f"redirects to {match}, a copied page"}
         else:
             res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
         res["url"] = f["url"]

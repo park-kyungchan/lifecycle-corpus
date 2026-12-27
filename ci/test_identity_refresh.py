@@ -361,7 +361,7 @@ class TestRedirectFixes(Base):
             base + "/apollo/": (200, lp("# Apollo\n", "/apollo/")),
             base + "/gotham/": (200, lp("# Gotham\n", "/gotham/")),
             old_u: (200, lp("# Overview\n", "/foundry/ontology/overview/")),
-            new_u: (200, lp("# Overview\n", "/foundry/ontology/overview/"), old_u),
+            new_u: (200, lp("# Overview\n", "/foundry/ontology/overview/"), old_u.rstrip("/")),
         })
         out = self.run_all(["--source", "palantir-docs", "--apply"], web)
         self.assertIn("alias 1", out)
