@@ -292,13 +292,14 @@ def build(dirs, de16_text=None, root=ROOT):
             if efm and efm.get("captions") == cy.MULTIMODAL and cy.fields_valid(efm, f):
                 multi_by_id[(f, m.group(2))] = (p, efm)
     stats = {"written": 0, "unchanged": 0, "removed": 0}
-    rows = {folder: {} for folder in cy.CHANNELS}
+    rows, judged = {folder: {} for folder in cy.CHANNELS}, set()
     for vid in sorted(infos):
         info = infos[vid]
         folder = FOLDERS.get(info.get("channel"))
         raw = str(info.get("upload_date") or "")
         if folder is None or not re.fullmatch(r"[0-9]{8}", raw):
             continue
+        judged.add(vid)
         date = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
         title = info.get("title") or vid
         if is_live(info) or not cy.in_scope(date, vid, title, kept, channel=folder):
@@ -341,7 +342,7 @@ def build(dirs, de16_text=None, root=ROOT):
             if row and row["file"] == p.name:
                 continue
             fm = cy.front_matter(p.read_text(encoding="utf-8"))
-            known_out = vid in infos and row is None
+            known_out = vid in judged and row is None
             if (row and row["file"] is None and fm and fm["video_id"] == vid) or (
                     not known_out and row is None and fm and cy.fields_valid(fm, folder)
                     and cy.in_scope(fm["upload_date"], vid, fm["title"], kept, channel=folder)):
@@ -358,7 +359,7 @@ def build(dirs, de16_text=None, root=ROOT):
             print(f"removed {p.relative_to(root).as_posix()}")
         for r in old_captionless:
             vid = r["id"]
-            if vid not in infos and vid not in rows[folder] and cy.in_scope(r["date"], vid, r["title"], kept, channel=folder):
+            if vid not in judged and vid not in rows[folder] and cy.in_scope(r["date"], vid, r["title"], kept, channel=folder):
                 rows[folder][vid] = {"date": r["date"], "id": vid, "title": r["title"], "length": r["length"], "file": None}
         if rows[folder] or d.is_dir():
             write(root, idx_path, cy.render_index(folder, list(rows[folder].values())), stats)

@@ -260,6 +260,12 @@ class BuildTest(Base):
         self.video(info("newCxb00001", date=None))
         self.build()
         self.assertTrue((self.root / moved).is_file())
+        # Sparse info.json (no upload_date) beside normal caption transcript and captionless INDEX row keeps both
+        self.video(info("oldKept0001", date=None))
+        self.video(info("noCaps00001", channel="AI Engineer", date=None))
+        self.build()
+        self.assertTrue((self.root / "youtube/cloudxberry/2026-02-12-oldKept0001.md").is_file())
+        self.assertIn("noCaps00001", self.read("youtube/aidotengineer/INDEX.md"))
         self.assertEqual(self.run_check()[0], 0)
 
     def test_palantirdev_uses_channel_cutoff_2024_01_01(self):

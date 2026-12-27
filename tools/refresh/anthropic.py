@@ -127,6 +127,8 @@ def fetch_one(ctx, entry):
            "sha256": meta.get("sha256"), "fetched_at": meta.get("fetched_at"), "file": str(raw_file(ctx, url))}
     if not ok:
         rec["reason"] = meta.get("reason") or f"http {meta.get('status')}"
+        if meta.get("status") == 200 and not meta.get("bytes"):
+            rec["retryable"] = True
     return rec
 
 

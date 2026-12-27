@@ -243,6 +243,8 @@ class Http:
         return meta
 
     def invalidate(self, dest):
+        if self.offline:
+            return
         dest = pathlib.Path(dest)
         dest.unlink(missing_ok=True)
         dest.with_name(dest.name + ".meta.json").unlink(missing_ok=True)

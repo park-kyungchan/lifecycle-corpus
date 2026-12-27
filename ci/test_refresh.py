@@ -852,6 +852,40 @@ class TestHardening(Base):
         self.assertEqual(common.read_jsonl(self.cache / "palantir-blog/plan.jsonl")[0]["state"], "new")
         self.assertEqual(common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")[0]["route"], "rss")
 
+    def test_offline_invalidate_keeps_cache_and_empty_200_retries(self):
+        # 1. --offline discover over cached truncated sitemap stops without deleting file or .meta.json
+        self.cache = self.tmp / "c-off"
+        sm_p = self.cache / "anthropic/discover/www.anthropic.com-sitemap.xml"
+        sm_m = sm_p.with_name(sm_p.name + ".meta.json")
+        raw_sm = b"<urlset><url>"
+        write(self.cache, "anthropic/discover/www.anthropic.com-sitemap.xml", raw_sm)
+        raw_m = json.dumps({"url": anthropic.SITEMAPS[0], "status": 200, "bytes": len(raw_sm)})
+        write(self.cache, "anthropic/discover/www.anthropic.com-sitemap.xml.meta.json", raw_m)
+        with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
+            refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "anthropic", "--step", "discover", "--offline"], repo=self.repo, http=common.Http(self.cache / "http", get=Web({}), offline=True))
+        self.assertEqual((sm_p.read_bytes(), sm_m.read_text()), (raw_sm, raw_m))
+        # 2. Empty 200 body retries on rerun for both anthropic and palantir-docs
+        u_a, n_a = "https://www.anthropic.com/news/empty-one", [0]
+        def wa(url):
+            if url == anthropic.SITEMAPS[0]: return 200, url, "application/xml", f"<urlset><url><loc>{u_a}</loc></url></urlset>".encode()
+            if url in anthropic.SITEMAPS[1:]: return 200, url, "application/xml", b"<urlset/>"
+            if url != u_a: return 404, url, "text/html", b""
+            n_a[0] += 1; return 200, url, "text/html", (b"" if n_a[0] == 1 else ARTICLE.encode())
+        self.cache = self.tmp / "c-ea"
+        for _ in range(2):
+            with contextlib.redirect_stdout(io.StringIO()):
+                refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "anthropic"], repo=self.repo, http=common.Http(self.cache / "http", get=wa))
+        self.assertEqual((n_a[0], common.read_jsonl(self.cache / "anthropic/fetched.jsonl")[0]["state"]), (2, "ok"))
+        self.cache, ds, n_d = self.tmp / "c-ed", docs_site(), [0]
+        u_d = DOCS + "/foundry/ontology/links/"
+        def wd(url):
+            if url == u_d: n_d[0] += 1; return 200, url, "text/html", (b"" if n_d[0] == 1 else ds[u_d][1])
+            s, b = ds.get(url, (404, b"")); return s, url, "text/html", b if isinstance(b, bytes) else b.encode()
+        for _ in range(2):
+            with contextlib.redirect_stdout(io.StringIO()):
+                refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "palantir-docs"], repo=self.repo, http=common.Http(self.cache / "http", get=wd))
+        self.assertEqual((n_d[0], {f["url"]: f["state"] for f in common.read_jsonl(self.cache / "palantir-docs/fetched.jsonl")}[u_d]), (2, "ok"))
+
 
 if __name__ == "__main__":
     unittest.main()
