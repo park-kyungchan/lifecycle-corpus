@@ -865,6 +865,11 @@ class TestHardening(Base):
         with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
             refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "anthropic", "--step", "discover", "--offline"], repo=self.repo, http=common.Http(self.cache / "http", get=Web({}), offline=True))
         self.assertEqual((sm_p.read_bytes(), sm_m.read_text()), (raw_sm, raw_m))
+        hp, d2, orig, n_u = common.Http(self.cache / "http", get=Web({"https://x.example/z": (200, "z")})), self.tmp / "z.html", pathlib.Path.unlink, [0]
+        hp.fetch("https://x.example/z", d2); pathlib.Path.unlink = lambda p, *a, **k: (_ for _ in ()).throw(OSError("boom")) if (n_u.__setitem__(0, n_u[0] + 1) or n_u[0] == 2) else orig(p, *a, **k)
+        try: self.assertRaises(OSError, hp.invalidate, d2)
+        finally: pathlib.Path.unlink = orig
+        n0 = hp.requests; hp.fetch("https://x.example/z", d2); self.assertEqual(hp.requests, n0 + 1)
         # 2. Empty 200 body retries on rerun for both anthropic and palantir-docs
         u_a, n_a = "https://www.anthropic.com/news/empty-one", [0]
         def wa(url):
