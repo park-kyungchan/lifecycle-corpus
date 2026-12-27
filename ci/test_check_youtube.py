@@ -233,6 +233,66 @@ class BuildTest(Base):
             self.assertNotIn("urllib", text)
             self.assertNotIn("cookie", text.lower())
 
+    def test_preserves_gemini_vertex_transcript_when_vtt_exists(self):
+        self.build()
+        rel = "youtube/cloudxberry/2026-09-01-newCxb00001.md"
+        text = self.read(rel)
+        multi = text.replace('captions: "youtube-automatic"', 'captions: "gemini-vertex"').replace(
+            'text: "original captions, converted from WebVTT; not edited"',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"',
+        ).replace(
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"\n',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"\n'
+            'prompt_version: "v1"\nfps: "1"\nresolution: "low"\nchunk_seconds: "300"\ncovered_seconds: "95"\n',
+        ) + "\n[VISUAL @ 00:10] Slide heading\n"
+        (self.root / rel).write_text(multi, encoding="utf-8")
+        out = self.build()
+        self.assertEqual(self.read(rel), multi)
+        self.assertTrue(any("multimodal" in l and "newCxb00001" in l for l in out), out)
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_optional_de16_preserves_readme_kept_lines_and_captionless_rows(self):
+        self.build()
+        readme_before = self.read("youtube/README.md")
+        self.assertIn("3 allowlisted YouTube channels", readme_before)
+        self.assertIn("`palantirdev/` (no transcripts yet)", readme_before)
+        self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", readme_before)
+        empty = self.root.parent / "empty-dl"
+        empty.mkdir()
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/youtube_build.py", str(empty)],
+                           cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", self.read("youtube/README.md"))
+        self.assertIn("no English captions (noCaps00001)", self.read("youtube/aidotengineer/INDEX.md"))
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_adversary_p5_fixes(self):
+        self.build()
+        # Out-of-scope gemini-vertex transcript (removed from kept) is pruned cleanly so check passes.
+        rel = "youtube/cloudxberry/2026-02-12-oldKept0001.md"
+        multi = self.read(rel).replace('captions: "youtube-automatic"', 'captions: "gemini-vertex"').replace(
+            'text: "original captions, converted from WebVTT; not edited"',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"',
+        )
+        (self.root / rel).write_text(multi, encoding="utf-8")
+        self.de16.write_text("", encoding="utf-8")
+        out = self.build()
+        self.assertFalse((self.root / rel).exists())
+        self.assertIn(f"removed {rel}", out)
+        self.assertEqual(self.run_check()[0], 0)
+        # Empty reserved palantirdev/ directory does not emit INDEX.md or break '(no transcripts yet)'.
+        (self.root / "youtube/palantirdev").mkdir(exist_ok=True)
+        self.build()
+        self.assertFalse((self.root / "youtube/palantirdev/INDEX.md").exists())
+        self.assertIn("`palantirdev/` (no transcripts yet)", self.read("youtube/README.md"))
+        # Unparseable gemini-vertex transcript fails loudly instead of being deleted silently.
+        bad = self.root / "youtube/cloudxberry/2026-09-02-badMulti001.md"
+        bad.write_text('---\ncaptions: "gemini-vertex"\n---\n# Bad\n', encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/youtube_build.py", str(self.dl), "--de16", str(self.de16)],
+                           cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertTrue(bad.exists())
+
 
 class CheckTest(Base):
     def setUp(self):

@@ -110,6 +110,15 @@ def discover(ctx):
     def as_known(u):
         return known_by_key.get(urllib.parse.unquote(u), u)
 
+    if ctx.urls:
+        out = []
+        for u in sorted(ctx.urls):
+            u = u.split("?")[0]
+            if not POST.fullmatch(u):
+                raise SystemExit(f"palantir-blog --url: out of scope: {u}")
+            out.append({"url": as_known(u), "kind": "blog", "date": None, "title": None})
+        return out
+
     def read_sitemap(sm_path, sm_meta):
         if not sm_meta or sm_meta.get("status") != 200:
             return None, f"http {sm_meta and sm_meta.get('status')}"
