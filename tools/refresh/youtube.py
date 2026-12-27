@@ -126,5 +126,5 @@ def apply(ctx):
     written = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
     common.update_sums(ctx.repo, written)
     if done.returncode != 0:
-        raise SystemExit(f"{NAME} apply: youtube_build.py exited {done.returncode}")
+        ctx.failed = True
     return written
