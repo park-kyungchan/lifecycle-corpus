@@ -197,7 +197,7 @@ Part 1 of 2, listed in palantir/maps/cells/engine-data.md; next palantir/maps/ce
     - current: preview for the REST endpoint; GA for Ontology SQL inside Foundry applications. Why: The endpoint page copied 2026-12-05, after the GA date, still requires preview=true, and the GA announcement names applications, functions and the OSDK but not the REST API, so the two statements differ by scope more than by date.
   - conflict `engine-data.ontology-sql-release-stage`: The release stage of Ontology SQL in Foundry applications.
     - generally available on all enrollments as of the week of 9 November 2026 · palantir/docs/foundry/announcements/2026-11.md:425-429 · 2026-11-12 · docs copy, copied 2026-12-05
-    - generally available (GA) · palantir/docs/foundry/release-notes/2026.md:1326-1332 · 2026-11-12 · docs copy, copied 2026-12-05
+    - generally available (GA) · palantir/docs/foundry/release-notes/2026.md:1326-1332 · 2026-11-12 · docs copy, copied 2026-12-27
     - beta; contact Palantir Support to enable · palantir/docs/foundry/object-explorer/analyze-sql.md:9-12 · undated · docs copy, copied 2026-12-05
     - beta · palantir/docs/foundry/quiver/card-ontology-sql.md:9-12 · undated · docs copy, copied 2026-12-05
     - current: generally available (since the week of 2026-11-09). Why: The dated GA announcement is the latest explicit status change; the undated beta callouts on the Object Explorer and Quiver pages were not updated.
@@ -301,7 +301,7 @@ Part 1 of 2, listed in palantir/maps/cells/engine-data.md; next palantir/maps/ce
 ## Conflict `engine-data.ontology-sql-release-stage`: The release stage of Ontology SQL in Foundry applications.
 
 - generally available on all enrollments as of the week of 9 November 2026 · palantir/docs/foundry/announcements/2026-11.md:425-429 · 2026-11-12 · docs copy, copied 2026-12-05
-- generally available (GA) · palantir/docs/foundry/release-notes/2026.md:1326-1332 · 2026-11-12 · docs copy, copied 2026-12-05
+- generally available (GA) · palantir/docs/foundry/release-notes/2026.md:1326-1332 · 2026-11-12 · docs copy, copied 2026-12-27
 - beta; contact Palantir Support to enable · palantir/docs/foundry/object-explorer/analyze-sql.md:9-12 · undated · docs copy, copied 2026-12-05
 - beta · palantir/docs/foundry/quiver/card-ontology-sql.md:9-12 · undated · docs copy, copied 2026-12-05
 - current: generally available (since the week of 2026-11-09). Why: The dated GA announcement is the latest explicit status change; the undated beta callouts on the Object Explorer and Quiver pages were not updated.

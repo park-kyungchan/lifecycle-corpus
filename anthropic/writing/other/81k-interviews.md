@@ -2,10 +2,12 @@
 title: "What 81,000 people want from AI"
 url: https://www.anthropic.com/features/81k-interviews
 kind: other
-date_published: null
-date_copied: 2026-12-05
+date_published: "2026-03-18"
+date_copied: 2026-12-27
 route: direct
 ---
+
+Mar 18, 2026
 
 # What 81,000 people want from AI
 

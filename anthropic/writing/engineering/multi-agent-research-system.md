@@ -3,7 +3,7 @@ title: "How we built our multi-agent research system"
 url: https://www.anthropic.com/research/multi-agent-research-system
 kind: engineering
 date_published: "2025-06-13"
-date_copied: 2026-12-05
+date_copied: 2026-12-27
 route: direct
 ---
 
@@ -116,7 +116,7 @@ Explore courses
 
 ### Contributors
 
-Written by Jeremy Hadfield, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, and Daniel Ford.
+Written by Jeremy Hadfield, Barry Zhang, Kenneth, Florian Scholz, Jeremy Fox, and Daniel Ford.
 
 ### Acknowledgments
 

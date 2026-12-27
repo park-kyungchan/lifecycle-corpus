@@ -114,7 +114,7 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 - Compute modules [Beta] · palantir/docs/foundry/getting-started/application-reference.md:62-62 · undated · docs copy, copied 2026-12-05
 - generally available in Foundry · palantir/docs/foundry/announcements/2026-02.md:604-608 · 2026-02-05 · docs copy, copied 2026-12-05
-- generally available in Foundry · palantir/docs/foundry/release-notes/2026.md:12866-12872 · 2026-02-05 · docs copy, copied 2026-12-05
+- generally available in Foundry · palantir/docs/foundry/release-notes/2026.md:12866-12872 · 2026-02-05 · docs copy, copied 2026-12-27
 - current: generally available (since 2026-02-05). Why: The dated announcement states GA and the compute modules overview page itself carries no beta callout; only the application reference table keeps the [Beta] tag.
 
 ## Conflict `engine-logic.python-3-8-failure-date`: The date from which all workflows relying on Python 3.8 or older are no longer supported and fail (the second Python 3.8 deprecation milestone).
@@ -141,5 +141,5 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 - beta; may not be available on your enrollment · palantir/docs/foundry/pipeline-builder/transforms-overview.md:75-78 · undated · docs copy, copied 2026-12-05
 - generally available on all enrollments from 2026-10-27 · palantir/docs/foundry/announcements/2026-10.md:152-156 · 2026-10-26 · docs copy, copied 2026-12-05
-- generally available on all enrollments from 2026-10-27 · palantir/docs/foundry/release-notes/2026.md:2472-2478 · 2026-10-26 · docs copy, copied 2026-12-05
+- generally available on all enrollments from 2026-10-27 · palantir/docs/foundry/release-notes/2026.md:2472-2478 · 2026-10-26 · docs copy, copied 2026-12-27
 - current: generally available (from 2026-10-27). Why: The dated announcement and release note state the change to GA; the undated beta callout on the transforms overview was not updated.

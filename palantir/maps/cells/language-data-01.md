@@ -213,7 +213,7 @@ Part 1 of 2, listed in palantir/maps/cells/language-data.md; next palantir/maps/
 - decides: palantir/docs/foundry/interfaces/interface-metadata.md:19-19 · docs copy, copied 2026-11-28 · § Metadata reference
   - conflict `language-data.interface-implementing-object-type-limits`: How many object types may implement a searchable and a non-searchable interface.
     - searchable: 90; non-searchable: 5,000 · palantir/docs/foundry/interfaces/interface-metadata.md:19-19 · undated · docs copy, copied 2026-11-28
-    - searchable: 75 (raised from 50); non-searchable: 1,000 · palantir/docs/foundry/release-notes/2026.md:4470-4474 · 2026-09-17 · docs copy, copied 2026-12-05
+    - searchable: 75 (raised from 50); non-searchable: 1,000 · palantir/docs/foundry/release-notes/2026.md:4470-4474 · 2026-09-17 · docs copy, copied 2026-12-27
     - current: searchable 90, non-searchable 5,000. Why: The metadata page copy (copied 2026-11-28) is later than the 2026-09-17 release note and both limits only ever rose; no release note announces the rise to 90/5,000, so this is an inference.
 
 ## `language-data.interface-unsupported`: Should an interface be defined where a tool does not yet support interfaces?

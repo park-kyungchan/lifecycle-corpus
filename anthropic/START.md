@@ -118,7 +118,7 @@ Every name with the passages that say so: anthropic/maps/aliases.md.
 
 ## Counts
 
-Copies of Anthropic writing: 1348 (0 with the same body as another); decisions: 123 (0 silent); routes: 535; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-25.
+Copies of Anthropic writing: 1348 (0 with the same body as another); decisions: 123 (0 silent); routes: 535; known conflicts: 21; aliases: 9; copies made 2026-12-05 to 2026-12-27.
 
 ## Silent decisions
 

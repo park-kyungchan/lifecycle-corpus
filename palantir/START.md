@@ -120,12 +120,12 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 | Month | Announcements | Release-note entries | Marked | Map |
 | --- | --- | --- | --- | --- |
-| 2026-12 | 4 | 27 | 0 | palantir/maps/changes/2026-12.md |
-| 2026-11 | 21 | 241 | 9 | palantir/maps/changes/2026-11.md |
-| 2026-10 | 19 | 140 | 2 | palantir/maps/changes/2026-10.md |
+| 2026-12 | 18 | 73 | 3 | palantir/maps/changes/2026-12.md |
+| 2026-11 | 21 | 244 | 9 | palantir/maps/changes/2026-11.md |
+| 2026-10 | 19 | 141 | 2 | palantir/maps/changes/2026-10.md |
 | 2026-09 | 26 | 140 | 7 | palantir/maps/changes/2026-09.md |
-| 2026-08 | 15 | 83 | 1 | palantir/maps/changes/2026-08.md |
-| 2026-07 | 20 | 93 | 1 | palantir/maps/changes/2026-07.md |
+| 2026-08 | 15 | 84 | 1 | palantir/maps/changes/2026-08.md |
+| 2026-07 | 20 | 100 | 1 | palantir/maps/changes/2026-07.md |
 
 ## Maps and indexes
 
@@ -139,7 +139,7 @@ Every month, from 2022-07 to 2026-12, is listed in palantir/TRENDS.md.
 
 ## Counts
 
-Docs copies: 4131; publisher writings: 475; community threads: 1382; talk transcripts: 139, of 20 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 136; copies made 2026-11-19 to 2026-12-19.
+Docs copies: 4131; publisher writings: 475; community threads: 1382; talk transcripts: 139, of 20 events; decisions: 275 (0 silent); routes: 2342; months of changes: 54; known conflicts: 14; aliases: 136; copies made 2026-11-19 to 2026-12-27.
 
 ## Silent decisions
 

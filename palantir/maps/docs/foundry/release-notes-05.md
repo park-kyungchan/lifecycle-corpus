@@ -1,10 +1,10 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
 
-# Docs map: foundry/release-notes (part 5 of 9)
+# Docs map: foundry/release-notes (part 5 of 10)
 
 One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
 
-Part 5 of 9, listed in palantir/maps/docs/foundry/release-notes.md; previous palantir/maps/docs/foundry/release-notes-04.md; next palantir/maps/docs/foundry/release-notes-06.md.
+Part 5 of 10, listed in palantir/maps/docs/foundry/release-notes.md; previous palantir/maps/docs/foundry/release-notes-04.md; next palantir/maps/docs/foundry/release-notes-06.md.
 
 - palantir/docs/foundry/release-notes/2025.md · foundry Release Notes (2025) · copied 2026-12-05 · 10836 lines (continued)
   - 1602 › What is rebasing? · 1612 › Known limitations · 1616 › We want to hear from you · 1620 Package widget sets automatically with Marketplace products · 1624 Package widget sets automatically with Marketplace products · 1636 › We want to hear from you · 1640 View P95 duration metrics for functions in Ontology Manager · 1646 AIP Observability Docs · 1652 New Iceberg section + changelog docs

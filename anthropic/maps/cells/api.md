@@ -155,10 +155,10 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 ## `api.retrieval`: How should retrieval (RAG) over a knowledge base be built: contextual retrieval or the whole corpus in the prompt?
 
-- decides: anthropic/writing/engineering/contextual-retrieval.md:22-28 · Anthropic writing: engineering post, published 2024-09-19, copied 2026-12-05 · § A note on simply using a longer prompt
-- decides: anthropic/writing/engineering/contextual-retrieval.md:171-182 · Anthropic writing: engineering post, published 2024-09-19, copied 2026-12-05 · § Conclusion
+- decides: anthropic/writing/engineering/contextual-retrieval.md:22-28 · Anthropic writing: engineering post, published 2024-09-19, copied 2026-12-27 · § A note on simply using a longer prompt
+- decides: anthropic/writing/engineering/contextual-retrieval.md:171-182 · Anthropic writing: engineering post, published 2024-09-19, copied 2026-12-27 · § Conclusion
 - also: anthropic/writing/resources/articles/1m-context-ga.md:27-35 · Anthropic writing: resource article, published 2026-03-13, copied 2026-12-05 · § Long context that holds up
-- also: anthropic/writing/engineering/contextual-retrieval.md:71-73 · Anthropic writing: engineering post, published 2024-09-19, copied 2026-12-05 · § Introducing Contextual Retrieval
+- also: anthropic/writing/engineering/contextual-retrieval.md:71-73 · Anthropic writing: engineering post, published 2024-09-19, copied 2026-12-27 · § Introducing Contextual Retrieval
 
 ## `api.structured-outputs`: How should a program get output that always matches a JSON schema?
 
