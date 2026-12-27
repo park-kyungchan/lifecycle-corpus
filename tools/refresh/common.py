@@ -116,7 +116,7 @@ def sitemap_urls(data):
     except xml.etree.ElementTree.ParseError as e:
         raise ValueError(f"invalid or truncated sitemap XML: {e}") from e
     root_tag = root.tag.rsplit("}", 1)[-1]
-    if root_tag not in ("urlset", "sitemapindex"):
+    if root_tag != "urlset":
         raise ValueError(f"unexpected sitemap root element: {root_tag}")
     out = []
     for elem in root:
@@ -242,6 +242,11 @@ class Http:
         meta_path.write_text(json.dumps(meta, ensure_ascii=False) + "\n", encoding="utf-8")
         return meta
 
+    def invalidate(self, dest):
+        dest = pathlib.Path(dest)
+        dest.unlink(missing_ok=True)
+        dest.with_name(dest.name + ".meta.json").unlink(missing_ok=True)
+
 
 def curl_get(url):
     """(status, final url, content type, body) of a GET by curl, redirects followed, compressed.
@@ -351,7 +356,9 @@ def diff(ctx):
         item, rec = listed.get(url), known.get(url)
         entry = {"url": url, "state": None, "path": rec.get("path") if rec else None,
                  "kind": (item or {}).get("kind") or (rec or {}).get("kind"), "date": (item or {}).get("date")}
-        conv = converted.get(url)
+        conv_raw = converted.get(url)
+        conv_retry = bool(conv_raw and conv_raw.get("retryable") and not ctx.http.offline)
+        conv = None if conv_retry else conv_raw
         retryable = (url in fetched and conv is None and not ctx.http.offline and is_transient_fetch(fetched[url]))
         if url in excluded and not (rec and rec.get("path")):
             entry["state"] = "excluded"
@@ -384,7 +391,7 @@ def diff(ctx):
                 entry["state"] = "recheck"
             else:
                 entry["state"] = "removed" if complete and ctx.source.in_scope(url) else "unlisted"
-        elif ctx.urls or ctx.recheck_all or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
+        elif conv_retry or ctx.urls or ctx.recheck_all or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
             entry["state"] = "recheck"
         else:
             not_compared += 1

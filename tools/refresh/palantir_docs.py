@@ -13,8 +13,8 @@ fetch     the page's HTML from www.palantir.com (no workaround needed), into
           tools/pages.py fetch.
 convert   by tools/pages.py: the page's own Markdown (extract), the release notes (releases) or the API
           reference page with its raw JSON (api), the front matter of each with the date of the run.
-diff      tools/pages.py compare (the body of the copy against the fetched page); every copy is
-          fetched again to compare (RECHECK).
+diff      tools/pages.py compare (the body of the copy against the fetched page); delta-first by
+          default (RECHECK is False), every copy fetched again only with --recheck.
 apply     a new page: its copy, its manifest record and its pages.jsonl record; a changed page: through
           tools/refresh.py (the API JSON file of a changed endpoint page rewritten with its record).
 """
@@ -122,6 +122,7 @@ def discover(ctx):
             raise SystemExit(f"palantir-docs discover: {url} failed ({why}); the listing would be incomplete")
         props = pp.read_next_data((ctx.dir / "discover" / (own + ".html")).read_bytes())
         if props is None:
+            ctx.http.invalidate(ctx.dir / "discover" / (own + ".html"))
             raise SystemExit(f"palantir-docs discover: {url} returned 200 without __NEXT_DATA__; the listing would be incomplete")
         for href, _ in links(props.get("navBarProps"), []):
             u = norm(href)

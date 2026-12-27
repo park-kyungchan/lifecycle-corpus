@@ -79,10 +79,21 @@ def discover(ctx):
     def as_known(u):
         return known_by_key.get(urllib.parse.unquote(u), u)
 
+    if ctx.urls:
+        out = []
+        for u in sorted(ctx.urls):
+            u = u.split("?")[0]
+            if not POST.fullmatch(u):
+                raise SystemExit(f"palantir-blog --url: out of scope: {u}")
+            out.append({"url": as_known(u), "kind": "blog", "date": None, "title": None})
+        return out
+
     items = {}
     meta = ctx.http.fetch(SITEMAP, ctx.dir / "discover" / "sitemap.xml")
     sm_file = ctx.dir / "discover" / "sitemap.xml"
     if not meta or meta.get("status") != 200 or b"<urlset" not in sm_file.read_bytes()[:2000]:
+        if meta and meta.get("status") == 200:
+            ctx.http.invalidate(sm_file)
         ctx.say(f"  discover: {SITEMAP} gave {meta and meta.get('status')}; reading its newest Wayback snapshot")
         meta = ctx.http.fetch(WAYBACK.format(stamp=ctx.date[:4] + "1231", url=SITEMAP),
                               ctx.dir / "discover" / "sitemap-wayback.xml")
@@ -92,11 +103,14 @@ def discover(ctx):
         try:
             sm_entries = common.sitemap_urls(sm_file.read_bytes())
         except ValueError as e:
+            ctx.http.invalidate(sm_file)
             raise SystemExit(f"palantir-blog discover: {sm_file.name} {e}; the listing would be incomplete") from e
         for loc, lastmod in sm_entries:
             loc = loc.split("?")[0]
             if POST.fullmatch(loc):
                 items[as_known(loc)] = {"url": as_known(loc), "kind": "blog", "date": lastmod, "title": None}
+    else:
+        raise SystemExit(f"palantir-blog discover: sitemap unreadable ({meta and meta.get('status')}); the listing would be incomplete")
     meta = ctx.http.fetch(FEED, ctx.dir / "discover" / "feed.xml")
     if meta and meta.get("status") == 200:
         for link, title, date in feed_items((ctx.dir / "discover" / "feed.xml").read_bytes()):

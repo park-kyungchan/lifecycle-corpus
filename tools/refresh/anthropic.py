@@ -10,7 +10,7 @@ fetch     the page as served (no workaround needed).
 convert   tools/refresh/anthropic_html.py, the collection's converter: the kind (a research post whose
           team is Engineering is an engineering post), the slug, the front matter, the Markdown.
 diff      the body after the front matter; a copy is fetched again to compare when the sitemap's
-          lastmod is later than its copy date, or the sitemap gives no lastmod (claude.com). A page
+          lastmod is later than its copy date (undated pages are skipped unless --recheck). A page
           whose fetch ends at a copied URL is an alias of that copy (common.convert); one that ends at
           another known URL is excluded.
 apply     a new page: anthropic/writing/<directory of its kind>/<slug>.md, its manifest record and its
@@ -85,6 +85,7 @@ def discover(ctx):
         try:
             entries = common.sitemap_urls((ctx.dir / "discover" / f"{host}-sitemap.xml").read_bytes())
         except ValueError as e:
+            ctx.http.invalidate(ctx.dir / "discover" / f"{host}-sitemap.xml")
             raise SystemExit(f"anthropic discover: {sm} {e}; the listing would be incomplete") from e
         for loc, lastmod in entries:
             if in_scope(loc):
@@ -138,6 +139,9 @@ def convert_one(ctx, fetched, rec, entry):
             return {"state": "excluded", "reason": f"redirects to {final}, a known page"}
     res = html().page(final, pathlib.Path(fetched["file"]).read_bytes(), ctx.date, fetched.get("route") or "direct")
     if res["state"] != "ok":
+        if "truncated html" in res.get("reason", ""):
+            ctx.http.invalidate(fetched["file"])
+            res["retryable"] = True
         return res
     if rec and rec.get("path"):
         rel = rec["path"]

@@ -179,13 +179,15 @@ class TestEntryPoint(Base):
     def test_a_run_from_the_same_cache_is_identical_and_fetches_nothing_again(self):
         docs_repo(self.repo)
         web = Web(docs_site())
-        self.run_all(["--source", "palantir-docs"], web)
+        self.run_all(["--source", "palantir-docs", "--recheck"], web)
         plan = (self.cache / "palantir-docs" / "plan.jsonl").read_bytes()
         n = len(web.calls)
-        _, out2 = self.run_all(["--source", "palantir-docs"], web)
+        _, out2 = self.run_all(["--source", "palantir-docs", "--recheck"], web)
+        self.assertIn("changed 1", out2)
+        self.assertIn("unchanged 1", out2)
         self.assertEqual(len(web.calls), n)
         self.assertEqual((self.cache / "palantir-docs" / "plan.jsonl").read_bytes(), plan)
-        _, out3 = self.run_all(["--source", "palantir-docs"], web)
+        _, out3 = self.run_all(["--source", "palantir-docs", "--recheck"], web)
         strip = lambda s: re.sub(r"; [0-9]+ s$", "", s, flags=re.M)
         self.assertEqual(strip(out2), strip(out3))
 
@@ -602,8 +604,8 @@ class TestHardening(Base):
         self.assertFalse(dest2.with_name(dest2.name + ".meta.json").exists())
 
     def test_sitemap_urls_rejects_truncated_xml(self):
-        with self.assertRaises(ValueError):
-            common.sitemap_urls(b"<urlset><url><loc>https://a.example/1</loc></url>")
+        for bad in (b"<urlset><url><loc>https://a.example/1</loc></url>", b"<sitemapindex/>"):
+            with self.assertRaises(ValueError): common.sitemap_urls(bad)
         self.assertEqual(
             common.sitemap_urls(b'<?xml version="1.0"?><urlset><url><loc>https://a.example/1</loc></url></urlset>'),
             [("https://a.example/1", None)],
@@ -611,20 +613,13 @@ class TestHardening(Base):
 
     def test_palantir_docs_discover_fails_closed_on_503_robots_or_missing_next_data(self):
         docs_repo(self.repo)
-        # 503 on robots.txt must abort instead of marking everything removed
-        web_robots = Web({DOCS + "/robots.txt": (503, "")})
-        with self.assertRaises(SystemExit):
-            self.run_all(["--source", "palantir-docs", "--dry-run"], web_robots)
-        # 200 without __NEXT_DATA__ on landing page must abort
-        site_bad = docs_site()
-        site_bad[DOCS + "/foundry/"] = (200, "<html><body>bot check</body></html>")
-        with self.assertRaises(SystemExit):
-            self.run_all(["--source", "palantir-docs", "--dry-run"], Web(site_bad))
-        # 503 on category page must abort
-        site_503 = docs_site()
-        site_503[DOCS + "/foundry/ontology/overview/"] = (503, "")
-        with self.assertRaises(SystemExit):
-            self.run_all(["--source", "palantir-docs", "--dry-run"], Web(site_503))
+        for name, site, msg in (("c1", {"https://www.palantir.com/robots.txt": (503, "")}, "robots.txt disallows"),
+                                ("c2", {**docs_site(), DOCS + "/foundry/": (200, "<html>bot check</html>")}, "without __NEXT_DATA__"),
+                                ("c3", {**docs_site(), DOCS + "/foundry/ontology/overview/": (503, "")}, "http 503")):
+            self.cache = self.tmp / name
+            with self.assertRaises(SystemExit) as cm: self.run_all(["--source", "palantir-docs", "--dry-run"], Web(site))
+            self.assertIn(msg, str(cm.exception))
+        self.assertFalse((self.tmp / "c2/palantir-docs/discover/foundry.html").exists())
 
     def test_second_source_discover_failure_prevents_first_source_apply(self):
         docs_repo(self.repo)
@@ -673,6 +668,13 @@ class TestHardening(Base):
         # Anthropic undated claude.com page is NOT rechecked by default, only with --recheck
         self.assertFalse(anthropic.wants_recheck(None, {"date": None}, {"copied": "2026-12-01"}))
         self.assertTrue(anthropic.wants_recheck(None, {"date": "2026-12-02"}, {"copied": "2026-12-01"}))
+        # Undated Anthropic copy is skipped by default, rechecked with --recheck
+        u_a = "https://claude.com/resources/articles/u"
+        write(self.repo, "anthropic/index/sources.jsonl", common.dump_jsonl([{"url": u_a, "kind": "resource-article", "path": "anthropic/u.md"}]))
+        write(self.repo, "anthropic/index/manifest.jsonl", common.dump_jsonl([{"path": "anthropic/u.md", "class": "writing", "source": u_a, "copied": "2026-12-01"}]))
+        web_u = Web({anthropic.SITEMAPS[0]: (200, "<urlset/>"), anthropic.SITEMAPS[1]: (200, f"<urlset><url><loc>{u_a}</loc></url></urlset>"), anthropic.SITEMAPS[2]: (200, "<urlset/>")})
+        self.assertIn("recheck 1", self.run_all(["--source", "anthropic", "--dry-run", "--recheck"], web_u)[1])
+        self.cache = self.tmp / "cache-docs"
         # palantir-docs default is delta-first (RECHECK=False), prints not compared: N, --recheck checks all
         docs_repo(self.repo)
         (self.repo / "ci").mkdir()
@@ -762,6 +764,46 @@ class TestHardening(Base):
         code, out = self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
         self.assertNotEqual(code, 0, out)
         self.assertIn("exit 2", out)
+        docs_repo(self.repo)
+        write(self.repo, "ci/check_palantir.py", "import sys; sys.exit(3)\n")
+        self.cache = self.tmp / "cache-render"
+        code, out = self.run_all(["--source", "palantir-docs", "--apply"], Web(docs_site()))
+        self.assertEqual(code, 1, out)
+        self.assertIn("render palantir: exit 3", out)
+
+    def test_blog_url_limit_unreadable_listing_and_bad_200_retry(self):
+        p1, p2 = "https://blog.palantir.com/one-post-0123456789ab", "https://blog.palantir.com/two-post-fedcba987654"
+        for src in ("palantir-talks", "youtube"):
+            with self.assertRaises(SystemExit) as cm, contextlib.redirect_stderr(io.StringIO()):
+                self.run_all(["--source", src, "--url", p1, "--dry-run"], Web({}))
+            self.assertEqual(cm.exception.code, 2)
+        with self.assertRaises(SystemExit) as cm:
+            self.run_all(["--source", "palantir-blog", "--dry-run"], Web({blog.SITEMAP: (503, "")}))
+        self.assertIn("unreadable", str(cm.exception))
+        self.cache, sm, wb = self.tmp / "c-burl", f"<urlset><url><loc>{p1}</loc></url><url><loc>{p2}</loc></url></urlset>", Web({})
+        _, out = self.run_all(["--source", "palantir-blog", "--url", p1, "--dry-run"], wb)
+        self.assertTrue(p1 in out and p2 not in out and wb.calls == [])
+        self.cache, n_sm = self.tmp / "c-sm", [0]
+        def flaky_sm(url):
+            if url == blog.SITEMAP:
+                n_sm[0] += 1
+                return 200, url, "application/xml", (b"<urlset><url>" if n_sm[0] == 1 else sm.encode())
+            return 404, url, "text/html", b""
+        with self.assertRaises(SystemExit):
+            refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "palantir-blog", "--dry-run"], repo=self.repo, http=common.Http(self.cache / "http", get=flaky_sm))
+        with contextlib.redirect_stdout(io.StringIO()):
+            refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "palantir-blog", "--dry-run"], repo=self.repo, http=common.Http(self.cache / "http", get=flaky_sm))
+        self.assertEqual(n_sm[0], 2)
+        self.cache, u, n_h = self.tmp / "c-html", "https://www.anthropic.com/news/widget-eight", [0]
+        def flaky_h(url):
+            if url == anthropic.SITEMAPS[0]: return 200, url, "application/xml", f"<urlset><url><loc>{u}</loc></url></urlset>".encode()
+            if url in anthropic.SITEMAPS[1:]: return 200, url, "application/xml", b"<urlset/>"
+            if url != u: return 404, url, "text/html", b""
+            n_h[0] += 1; return 200, url, "text/html", (b"<html><body>cut" if n_h[0] == 1 else ARTICLE.encode())
+        for _ in range(2):
+            with contextlib.redirect_stdout(io.StringIO()):
+                refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "anthropic"], repo=self.repo, http=common.Http(self.cache / "http", get=flaky_h))
+        self.assertEqual((n_h[0], {c["url"]: c["state"] for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}[u]), (2, "ok"))
 
 
 if __name__ == "__main__":

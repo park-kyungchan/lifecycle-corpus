@@ -283,6 +283,14 @@ def build(dirs, de16_text=None, root=ROOT):
             if m and m.group(1) not in kept:
                 kept.append(m.group(1))
     infos, tracks = load(dirs)
+    multi_by_id = {}
+    for f in cy.CHANNELS:
+        d = root / "youtube" / f
+        for p in sorted(d.glob("*.md")) if d.is_dir() else []:
+            m = cy.NAME.match(p.name)
+            efm = m and cy.front_matter(p.read_text(encoding="utf-8"))
+            if efm and efm.get("captions") == cy.MULTIMODAL and cy.fields_valid(efm, f):
+                multi_by_id[(f, m.group(2))] = (p, efm)
     stats = {"written": 0, "unchanged": 0, "removed": 0}
     rows = {folder: {} for folder in cy.CHANNELS}
     for vid in sorted(infos):
@@ -296,9 +304,9 @@ def build(dirs, de16_text=None, root=ROOT):
         if is_live(info) or not cy.in_scope(date, vid, title, kept, channel=folder):
             continue
         row = {"date": date, "id": vid, "title": title, "length": length(info), "file": None}
-        target = root / "youtube" / folder / f"{date}-{vid}.md"
+        target, existing_fm = multi_by_id.get((folder, vid), (root / "youtube" / folder / f"{date}-{vid}.md", None))
         if target.is_file():
-            existing_fm = cy.front_matter(target.read_text(encoding="utf-8"))
+            existing_fm = existing_fm or cy.front_matter(target.read_text(encoding="utf-8"))
             if existing_fm and existing_fm.get("captions") == cy.MULTIMODAL and cy.fields_valid(existing_fm, folder):
                 row["file"] = target.name
                 row["date"] = existing_fm["upload_date"]

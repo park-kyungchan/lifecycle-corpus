@@ -19,13 +19,14 @@ earlier steps left in the cache. Without --step:
               tools/refresh.py (with the kind of each change), what the run observed of the copies
               written on their records (a URL that is another URL of a copy as one of its aliases, a
               copy's publisher_state; specs/refresh.md R20 to R23), then the renders
-              (ci/check_palantir.py --render, ci/check_anthropic.py --render) and ./check.
+              (ci/check_palantir.py --render, ci/check_anthropic.py --render) for roots written;
+              ./check is not run here.
 
 The cache directory (outside the repository) holds everything fetched and made, under
 <cache>/<source>/ and <cache>/http/; a file already there is not fetched again, so a run can be resumed
 and repeated; start a new cache for a new refresh. --limit N fetches at most N pages a source. The
 summary ends the output: per source the counts of new, changed, removed and the other states, the files
-written, and the last line of ./check.
+written, and a note that ./check was not run.
 
 palantir-talks and youtube only report: talks are transcribed by hand (captions by yt-dlp, else
 speech recognition), and YouTube captions are fetched by yt-dlp on another machine into a dl
@@ -155,6 +156,9 @@ def main(argv=None, repo=REPO, http=None):
         ap.error("--step apply needs --apply (or --dry-run)")
     if args.url and not args.source:
         ap.error("--url requires --source")
+    bad = [s for s in (args.source or []) if s not in ("palantir-docs", "palantir-blog", "anthropic")]
+    if args.url and bad:
+        ap.error(f"--url is not supported for: {', '.join(bad)}")
     common = load_common()
     http = http or common.Http(cache / "http", offline=args.offline, log=print)
     names = args.source or list(SOURCES)

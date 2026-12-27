@@ -249,6 +249,13 @@ class BuildTest(Base):
         out = self.build()
         self.assertEqual(self.read(rel), multi)
         self.assertTrue(any("multimodal" in l and "newCxb00001" in l for l in out), out)
+        # Same video_id with a different filename date must also be preserved (never unlinked)
+        moved = "youtube/cloudxberry/2026-08-31-newCxb00001.md"
+        (self.root / moved).write_text(multi.replace('upload_date: "2026-09-01"', 'upload_date: "2026-08-31"'), encoding="utf-8")
+        (self.root / rel).unlink()
+        self.build()
+        self.assertTrue((self.root / moved).is_file())
+        self.assertFalse((self.root / rel).exists())
         self.assertEqual(self.run_check()[0], 0)
 
     def test_palantirdev_uses_channel_cutoff_2024_01_01(self):
