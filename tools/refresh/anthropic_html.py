@@ -389,8 +389,10 @@ def extract(url,b):
     if t_h1 and sum(ch.isalnum() for ch in t_h1)<0.3*len(t_h1): t_h1=None
     ogt=meta(b,'og:title')
     if ogt: ogt=re.sub(r'\s*[\\|]\s*(Anthropic|Claude)\s*$','',ogt).strip()
-    title=(title or ogt or t_h1) if 'anthropic.com' in host else (t_h1 or title or ogt) or (re.search(r'<title>(.*?)</title>',b,re.S).group(1).strip() if '<title>' in b else '')
-    title=H.unescape(title)
+    m_title = re.search(r'<title\b[^>]*>(.*?)</title>', b, re.S | re.I)
+    title = (title or ogt or t_h1) if 'anthropic.com' in host else (t_h1 or title or ogt)
+    title = title or (m_title.group(1).strip() if m_title else '')
+    title = H.unescape(title or '')
     date=date or meta(b,'article:published_time')
     if not date:
         m=re.search(r'\\"publishedOn\\":\\"([0-9-]+)\\"',b) or re.search(r'"publishedOn":"([0-9-]+)"',b)
@@ -418,9 +420,10 @@ def extract(url,b):
             if mm: date='%s-%02d'%(mm.group(2),['January','February','March','April','May','June','July','August','September','October','November','December'].index(mm.group(1))+1)
     md=md.replace(' (opens in new tab)','').replace('(opens in new tab)','')
     md=re.sub(r'(?m)^\d+ min (remaining|read)\n\n?','',md)
+    empty_body = not re.sub(r'(?m)^#+(?:\s.*)?$', '', md or '').strip()
     if not re.search(r'(?m)^# ',md):
         md='# '+title+'\n\n'+md
-    return {'title':title,'date':date,'md':md,'dropped':dropped,'types':[x.get('@type') for x in lj],'fallback':fallback}
+    return {'title':title,'date':date,'md':md,'dropped':dropped,'types':[x.get('@type') for x in lj],'fallback':fallback,'empty_body':empty_body}
 
 
 # ---------------------------------------------------------------- the copy of a page (build.py)
@@ -466,7 +469,12 @@ def slug_of(cu):
 def page(cu, raw, date, route='direct'):
     """The copy of the page cu (the URL its redirects ended at), fetched as the bytes raw, copied on date."""
     b=raw.decode('utf-8',errors='replace')
+    if not re.search(r'</(?:html|body)\s*>', b, re.I):
+        return {'state':'failed','reason':'truncated html (no closing body/html tag)','retryable':True}
     r=extract(cu,b)
+    md=r['md']
+    if not (r.get('title') or '').strip() or r.get('empty_body'):
+        return {'state':'failed','reason':'empty page (missing title or body)','retryable':True}
     root=parse(b)
     ml=metalist(root)
     k=kind_of(cu,b,ml)
@@ -476,7 +484,6 @@ def page(cu, raw, date, route='direct'):
     if k=='other' and 'anthropic.com' in cu and not ANTH_OTHER_OK.search(cu):
         if not any(t in ('Article','NewsArticle','BlogPosting') for t in types):
             return {'state':'excluded','reason':'out of scope: not an article page (ld+json types %s)'%types}
-    md=r['md']
     if r.get('fallback'): route=route+'+'+r['fallback']
     d=r['date']
     if d and re.match(r'\d{4}-\d\d-\d\dT00:00:00(\.000)?Z$',d): d=d[:10]

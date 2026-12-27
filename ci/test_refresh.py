@@ -383,8 +383,10 @@ class TestAnthropic(Base):
               '<url><loc>https://www.anthropic.com/news/tagged</loc></url>'
               '<url><loc>https://www.anthropic.com/legal/terms</loc></url>'
               '<url><loc>https://www.anthropic.com/research/team/alignment</loc></url></urlset>')
-        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-                anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"), self.NEWS: (200, ARTICLE),
+        return {anthropic.SITEMAPS[0]: (200, sm),
+                anthropic.SITEMAPS[1]: (200, "<urlset><url><loc>https://claude.com/customers/stub-keep</loc></url></urlset>"),
+                anthropic.SITEMAPS[2]: (200, "<urlset><url><loc>https://claude.dev/blog/stub-keep/</loc></url></urlset>"),
+                self.NEWS: (200, ARTICLE),
                 "https://www.anthropic.com/news/tagged": (200, LISTING)}
 
     def fixture(self):
@@ -393,7 +395,9 @@ class TestAnthropic(Base):
         for name in ("check_palantir.py", "check_anthropic.py"):
             shutil.copy2(ROOT / "ci" / name, self.repo / "ci" / name)
         write(self.repo, "anthropic/raw/fetch-logs/not-obtained.jsonl",
-              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n')
+              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n'
+              '{"url": "https://claude.com/customers/stub-keep", "reason": "fixture stub"}\n'
+              '{"url": "https://claude.dev/blog/stub-keep/", "reason": "fixture stub"}\n')
         rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
         rows.append({"path": "anthropic/raw/fetch-logs/not-obtained.jsonl",
                      "sha256": sha((self.repo / "anthropic/raw/fetch-logs/not-obtained.jsonl").read_bytes()),
@@ -457,17 +461,17 @@ class TestAnthropic(Base):
                          {self.NEWS: "ok", "https://www.anthropic.com/news/tagged": "excluded"})
         sums = dict(reversed(line.split("  ", 1)) for line in (self.repo / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(sums[rel], sha((self.repo / rel).read_bytes()))
-        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 2, failed 1, unlisted 4; 4 files written", out)
+        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 4, failed 1, unlisted 4; 4 files written", out)
         self.assertIn("anthropic convert: excluded 1, converted 1", out)
         self.assertIn("render anthropic: exit 0", out)
         self.assertTrue(out.rstrip().endswith("check: check: ok"), out[-500:])
         # the same cache after the apply: the new copy is unchanged, the listing page excluded
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
-        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 2, failed 1", out)
+        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 4, failed 1", out)
         # a new cache: the listing page is excluded by the fetch log of the apply
         shutil.rmtree(self.cache)
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
-        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 2", out)
+        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 4", out)
 
     # R13, R14
     def test_a_changed_copy_is_replaced_through_tools_refresh_py_with_root_anthropic(self):
@@ -755,6 +759,334 @@ class TestRefreshPart3PalantirDocs(Base):
         w3[f"{DOCS}/foundry/ontology/overview/"] = (200, w3[f"{DOCS}/foundry/"][1], f"{DOCS}/foundry/")
         with self.assertRaises(SystemExit):
             self.run_all(["--source", "palantir-docs"], self._rw(w3))
+
+
+class TestRefreshPart2Anthropic(Base):
+    def _rw(self, pages):
+        class RW(Web):
+            def __call__(self, url):
+                self.calls.append(url)
+                v = self.pages.get(url)
+                if v is None:
+                    return 404, url, "text/html", b"nf"
+                body = v[1] if isinstance(v[1], bytes) else v[1].encode()
+                return v[0], (v[2] if len(v) > 2 else url), "text/html", body
+        return RW(pages)
+
+    def test_empty_invalid_sitemapindex_and_out_of_scope_sitemaps_abort_and_invalidate(self):
+        TestAnthropic.fixture(self)
+        for label, bad in (
+            ("empty", "<urlset></urlset>"),
+            ("out_of_scope", "<urlset><url><loc>https://claude.com/pricing</loc></url></urlset>"),
+            ("truncated", "<urlset><url><loc>https://claude.com/customers/a</loc>"),
+            ("sitemapindex", "<sitemapindex><sitemap><loc>https://claude.com/s1.xml</loc></sitemap></sitemapindex>"),
+        ):
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"sm-{label}"
+                pages = {
+                    anthropic.SITEMAPS[0]: (200, "<urlset><url><loc>https://www.anthropic.com/news/stub</loc></url></urlset>"),
+                    anthropic.SITEMAPS[1]: (200, bad),
+                    anthropic.SITEMAPS[2]: (200, "<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>"),
+                }
+                with self.assertRaises(SystemExit):
+                    self.run_all(["--source", "anthropic", "--dry-run"], self._rw(pages))
+                sm1_meta = self.cache / "anthropic/discover/claude.com-sitemap.xml.meta.json"
+                self.assertFalse(sm1_meta.exists(), f"stale sitemap meta left for {label}")
+
+    def test_empty_and_js_shell_pages_refused_as_failed_retryable(self):
+        h = anthropic.html()
+        cases = (
+            ("https://claude.com/customers/acme", b'<html><body><div id="root"></div></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><body><div id="root"></div></body></html>'),
+            ("https://claude.com/customers/acme", b'<html><head><title>Acme | Claude</title></head><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><head><title>Widget | Anthropic</title></head><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><body><main><h1>Only Heading</h1><div id="root"></div></main></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><head><title>Unclosed</head><body></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><body>truncated'),
+        )
+        for u, body in cases:
+            res = h.page(u, body, DATE)
+            self.assertEqual(res["state"], "failed", (u, body, res))
+            self.assertTrue(res.get("retryable"), (u, body, res))
+        ok_attr = h.page("https://claude.com/customers/attr",
+                         b'<html><head><title data-next-head="">Attr Title</title></head><body><main><p>Real article body text here.</p></main></body></html>',
+                         DATE)
+        self.assertEqual(ok_attr["state"], "ok", ok_attr)
+        self.assertEqual(ok_attr["title"], "Attr Title")
+
+    def test_copied_page_redirect_and_out_of_scope_redirect_refused(self):
+        TestAnthropic.fixture(self)
+        copied_url = "https://www.anthropic.com/news/widget-launch"
+        # Wait: ensure copied_url is a copied page in fixture
+        man_rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+        copied_row = next(r for r in man_rows if r.get("class") == "writing" and "news/" in r.get("path", ""))
+        copied_url = "https://www.anthropic.com/news/widget-copied"
+        copied_path = self.repo / "anthropic/writing/news/widget-copied.md"
+        orig_bytes = b'---\ntitle: "Copied"\nurl: https://www.anthropic.com/news/widget-copied\nkind: news\ndate_published: "2026-11-01"\ndate_copied: "2026-11-01"\nroute: direct\n---\n\n# Copied\n\nOriginal body.\n'
+        copied_path.write_bytes(orig_bytes)
+        src_rows = common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")
+        src_rows.append({"url": copied_url, "kind": "news", "title": "Copied", "date_published": "2026-11-01", "path": "anthropic/writing/news/widget-copied.md"})
+        common.write_jsonl(self.repo / "anthropic/index/sources.jsonl", sorted(src_rows, key=lambda r: r["url"]))
+        man_rows.append({"path": "anthropic/writing/news/widget-copied.md", "sha256": sha(orig_bytes), "class": "writing", "source": copied_url, "copied": "2026-11-01", "title": "Copied", "former": []})
+        common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(man_rows, key=lambda r: r["path"]))
+
+        oos_url = "https://claude.com/customers/redirect-out"
+        new_in_scope = "https://www.anthropic.com/news/widget-eight"
+        pages = {
+            anthropic.SITEMAPS[0]: (200, f'<urlset><url><loc>{copied_url}</loc><lastmod>2026-12-20</lastmod></url><url><loc>{new_in_scope}</loc></url></urlset>'),
+            anthropic.SITEMAPS[1]: (200, f'<urlset><url><loc>{oos_url}</loc></url></urlset>'),
+            anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+            # Copied page redirects to listing page (not in sources.jsonl)
+            copied_url: (200, ARTICLE.replace("Eight", "Wrong"), "https://claude.com/customers"),
+            # New page redirects out of scope (not in_scope)
+            oos_url: (200, ARTICLE.replace("Eight", "Pricing"), "https://claude.com/pricing"),
+            new_in_scope: (200, ARTICLE),
+        }
+        self.cache = self.tmp / "redir"
+        # Run discover/diff/fetch/convert/apply
+        self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(copied_path.read_bytes(), orig_bytes)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
+        self.assertEqual(conv[copied_url]["state"], "failed")
+        self.assertIn("redirected", conv[copied_url]["reason"])
+        self.assertEqual(conv[oos_url]["state"], "failed")
+        self.assertIn("out of scope", conv[oos_url]["reason"])
+
+    def test_multiple_new_urls_redirecting_to_one_new_page_single_copy_with_alias(self):
+        TestAnthropic.fixture(self)
+        canon = "https://www.anthropic.com/news/widget-canon"
+        alt1 = "https://www.anthropic.com/news/widget-old-1"
+        alt2 = "https://www.anthropic.com/news/widget-old-2"
+        pages = {
+            anthropic.SITEMAPS[0]: (200, f'<urlset><url><loc>{canon}</loc></url><url><loc>{alt1}</loc></url><url><loc>{alt2}</loc></url></urlset>'),
+            anthropic.SITEMAPS[1]: (200, '<urlset><url><loc>https://claude.com/customers/stub</loc></url></urlset>'),
+            anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+            canon: (200, ARTICLE.replace("Eight", "Canon")),
+            alt1: (200, ARTICLE.replace("Eight", "Canon"), canon),
+            alt2: (200, ARTICLE.replace("Eight", "Canon"), canon + "/"),
+        }
+        self.cache = self.tmp / "dedup"
+        self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        man = [r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl") if "widget-canon" in r.get("path", "") or "widget-old" in r.get("path", "")]
+        self.assertEqual(len(man), 1, man)
+        aliases = set(man[0].get("aliases") or [])
+        self.assertEqual(aliases, {alt1, alt2}, man)
+
+    def test_trailing_slash_normalization_redirect_order_copied_slash_alias_and_slug_collision(self):
+        TestAnthropic.fixture(self)
+        copied_url = "https://www.anthropic.com/news/existing-one"
+        copied_rel = "anthropic/writing/news/existing-one.md"
+        orig = (b'---\ntitle: "Existing"\nurl: https://www.anthropic.com/news/existing-one\nkind: news\n'
+                b'date_published: "2026-11-01"\ndate_copied: "2026-11-01"\nroute: direct\n---\n\n# Existing\n\nBody.\n')
+        write(self.repo, copied_rel, orig)
+        srows = common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")
+        srows.append({"url": copied_url, "kind": "news", "title": "Existing", "date_published": "2026-11-01", "path": copied_rel})
+        common.write_jsonl(self.repo / "anthropic/index/sources.jsonl", sorted(srows, key=lambda r: r["url"]))
+        mrows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+        mrows.append({"path": copied_rel, "sha256": sha(orig), "class": "writing", "source": copied_url,
+                      "copied": "2026-11-01", "title": "Existing", "former": []})
+        common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(mrows, key=lambda r: r["path"]))
+
+        a_old = "https://www.anthropic.com/news/a-old"
+        z_canon = "https://www.anthropic.com/news/z-canon"
+        self_x = "https://www.anthropic.com/news/self-x"
+        old_to_existing = "https://www.anthropic.com/news/existing-alias"
+        feat_dup = "https://www.anthropic.com/features/shared-slug"
+        inst_dup = "https://www.anthropic.com/institute/shared-slug"
+        pages = {
+            anthropic.SITEMAPS[0]: (200, (
+                f'<urlset><url><loc>{copied_url}</loc><lastmod>2026-11-01</lastmod></url>'
+                f'<url><loc>{a_old}</loc></url><url><loc>{z_canon}</loc></url>'
+                f'<url><loc>{self_x}</loc></url><url><loc>{old_to_existing}</loc></url>'
+                f'<url><loc>{feat_dup}</loc></url><url><loc>{inst_dup}</loc></url></urlset>'
+            )),
+            anthropic.SITEMAPS[1]: (200, '<urlset><url><loc>https://claude.com/customers/stub</loc></url></urlset>'),
+            anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+            a_old: (200, ARTICLE.replace("Eight", "Z Canon"), z_canon + "/"),
+            z_canon: (200, ARTICLE.replace("Eight", "Z Canon"), z_canon),
+            self_x: (200, ARTICLE.replace("Eight", "Self X"), self_x + "/"),
+            old_to_existing: (200, ARTICLE.replace("Eight", "Existing"), copied_url + "/"),
+            feat_dup: (200, ARTICLE.replace("Eight", "Feat Body")),
+            inst_dup: (200, ARTICLE.replace("Eight", "Inst Body")),
+        }
+        self.cache = self.tmp / "adv2"
+        self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        man = {r["path"]: r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")}
+        z_rows = [r for r in man.values() if "z-canon" in r.get("path", "") or "a-old" in r.get("path", "")]
+        self.assertEqual(len(z_rows), 1, z_rows)
+        self.assertEqual(z_rows[0]["source"], z_canon)
+        self.assertEqual(set(z_rows[0].get("aliases") or []), {a_old})
+        sx_rows = [r for r in man.values() if "self-x" in r.get("path", "")]
+        self.assertEqual(sx_rows[0]["source"], self_x)
+        self.assertIn(old_to_existing, man[copied_rel].get("aliases") or [])
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
+        self.assertEqual(conv[old_to_existing]["state"], "alias")
+        dup_rows = sorted([r for r in man.values() if "shared-slug" in r.get("path", "")], key=lambda r: r["source"])
+        self.assertEqual(len(dup_rows), 2, dup_rows)
+        bodies = {(self.repo / r["path"]).read_text(encoding="utf-8") for r in dup_rows}
+        self.assertTrue(any("Feat Body" in b for b in bodies), bodies)
+        self.assertTrue(any("Inst Body" in b for b in bodies), bodies)
+
+
+class TestRefreshPart1Common(Base):
+    def test_atomic_write_preserves_mode_or_0644_and_write_jsonl(self):
+        new_f = self.tmp / "new.txt"
+        common.atomic_write_text(new_f, "a\n")
+        self.assertEqual(new_f.stat().st_mode & 0o777, 0o644)
+        f640 = self.tmp / "keep.jsonl"
+        f640.write_text("{}\n", encoding="utf-8")
+        f640.chmod(0o640)
+        common.write_jsonl(f640, [{"k": 1}])
+        self.assertEqual(f640.stat().st_mode & 0o777, 0o640)
+
+    def test_read_jsonl_names_file_on_utf8_json_and_non_dict(self):
+        bad_json = self.tmp / "bad.jsonl"
+        bad_json.write_bytes(b"{trunc")
+        with self.assertRaises(ValueError) as cm:
+            common.read_jsonl(bad_json)
+        self.assertIn("bad.jsonl:1", str(cm.exception))
+        bad_utf8 = self.tmp / "utf8.jsonl"
+        bad_utf8.write_bytes(b"\xff\xfe")
+        with self.assertRaises(ValueError) as cm2:
+            common.read_jsonl(bad_utf8)
+        self.assertIn("utf8.jsonl", str(cm2.exception))
+        non_dict = self.tmp / "list.jsonl"
+        non_dict.write_text("[]\n", encoding="utf-8")
+        with self.assertRaises(ValueError) as cm3:
+            common.read_jsonl(non_dict)
+        self.assertIn("list.jsonl:1", str(cm3.exception))
+
+    def test_corrupt_orphan_non_int_meta_and_invalidate_order(self):
+        w = Web({DOCS + "/foundry/": (200, "ok"), "https://x.example/robots.txt": (404, "")})
+        hp = common.Http(self.cache / "http", get=w)
+        dest = self.cache / "http/page.html"
+        hp.fetch(DOCS + "/foundry/", dest)
+        meta_path = dest.with_name(dest.name + ".meta.json")
+        hp_off = common.Http(self.cache / "http", get=w, offline=True)
+        # Corrupt meta
+        meta_path.write_bytes(b"{bad")
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        self.assertEqual(hp.fetch(DOCS + "/foundry/", dest)["status"], 200)
+        # Orphan meta (200 with missing body)
+        dest.unlink()
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        self.assertEqual(hp.fetch(DOCS + "/foundry/", dest)["status"], 200)
+        self.assertTrue(dest.is_file())
+        # Non-int status
+        meta_path.write_text('{"status": "200"}', encoding="utf-8")
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        # Invalidate unlinks meta first (even if second unlink fails) and is no-op offline
+        hp.fetch(DOCS + "/foundry/", dest)
+        hp_off.invalidate(dest)
+        self.assertTrue(meta_path.is_file())
+        calls = {"n": 0}
+        orig_unlink = pathlib.Path.unlink
+        def flaky_unlink(self_p, *a, **kw):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                raise OSError("boom")
+            return orig_unlink(self_p, *a, **kw)
+        pathlib.Path.unlink = flaky_unlink
+        try:
+            with self.assertRaises(OSError):
+                hp.invalidate(dest)
+        finally:
+            pathlib.Path.unlink = orig_unlink
+        self.assertFalse(meta_path.exists())
+
+    def test_transient_status_not_cached_and_curl_nonzero_is_none(self):
+        self.assertTrue(common.is_transient_status(None))
+        self.assertTrue(common.is_transient_status(429))
+        self.assertTrue(common.is_transient_status(503))
+        self.assertFalse(common.is_transient_status(404))
+        w = Web({"https://x.example/robots.txt": (404, ""), "https://x.example/a": (503, "busy")})
+        hp = common.Http(self.cache / "http", get=w)
+        dest = self.cache / "http/a.html"
+        self.assertEqual(hp.fetch("https://x.example/a", dest)["status"], 503)
+        self.assertFalse(dest.with_name(dest.name + ".meta.json").exists())
+        # curl_get non-zero exit returns status None
+        import unittest.mock as mock
+        fake_done = mock.Mock(returncode=28, stdout="200\thttps://x.example/a\ttext/html", stderr="timeout")
+        with mock.patch.object(common.subprocess, "run", return_value=fake_done):
+            st, _, _, body = common.curl_get("https://x.example/a")
+        self.assertIsNone(st)
+        self.assertEqual(body, b"")
+
+    def test_convert_exception_is_per_page_retryable_and_retries(self):
+        docs_repo(self.repo)
+        w = dict(docs_site())
+        # Stub convert_one to raise on links/ only during first run
+        orig = docs.convert_one
+        bad = {DOCS + "/foundry/ontology/links/"}
+        failed_once = {"done": False}
+        def flaky_convert(ctx, f, rec, entry):
+            if f["url"] in bad and not failed_once["done"]:
+                failed_once["done"] = True
+                raise TypeError("boom in parser")
+            return orig(ctx, f, rec, entry)
+        docs.convert_one = flaky_convert
+        try:
+            self.run_all(["--source", "palantir-docs"], Web(w))
+            conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+            self.assertEqual(conv[DOCS + "/foundry/ontology/links/"]["state"], "failed")
+            self.assertTrue(conv[DOCS + "/foundry/ontology/links/"]["retryable"])
+            # Next run retries and succeeds
+            self.run_all(["--source", "palantir-docs"], Web(w))
+            conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+            self.assertEqual(conv2[DOCS + "/foundry/ontology/links/"]["state"], "ok")
+        finally:
+            docs.convert_one = orig
+
+    def test_adversary_p1_fixes(self):
+        # U+2028 round-trip in write_jsonl / read_jsonl
+        u2028 = self.tmp / "sep.jsonl"
+        common.write_jsonl(u2028, [{"title": "a\u2028b"}])
+        self.assertEqual(common.read_jsonl(u2028), [{"title": "a\u2028b"}])
+        # robots.txt disallows is permanent, not transient; bool/600 not transient
+        self.assertFalse(common.is_transient_fetch({"url": "https://x.example/p", "status": None, "reason": "robots.txt disallows"}))
+        self.assertFalse(common.is_transient_fetch({"url": "https://x.example/p", "status": 404, "reason": "http 500 text"}))
+        self.assertTrue(common.is_transient_fetch({"url": "https://x.example/p", "reason": "wayback http 503"}))
+        self.assertFalse(common.is_transient_status(True))
+        self.assertFalse(common.is_transient_status(600))
+        # Missing status key and truncated body rejected offline
+        w = Web({"https://x.example/robots.txt": (404, ""), "https://x.example/p": (200, "hello")})
+        hp = common.Http(self.cache / "http", get=w)
+        hp_off = common.Http(self.cache / "http", get=w, offline=True)
+        dest = self.cache / "http/p2.html"
+        hp.fetch("https://x.example/p", dest)
+        meta_path = dest.with_name(dest.name + ".meta.json")
+        dest.write_bytes(b"hi")  # truncated vs bytes=5
+        self.assertIsNone(hp_off.fetch("https://x.example/p", dest))
+        meta_path.write_text("{}", encoding="utf-8")
+        self.assertIsNone(hp_off.fetch("https://x.example/p", dest))
+        # Transient robots.txt failure is not cached for the whole process
+        calls = {"n": 0}
+        def flaky_robots(url):
+            calls["n"] += 1
+            if "robots.txt" in url and calls["n"] == 1:
+                return 503, url, "", b""
+            if "robots.txt" in url:
+                return 404, url, "", b""
+            return 200, url, "text/html", b"ok"
+        hp_r = common.Http(self.cache / "http2", get=flaky_robots)
+        self.assertFalse(hp_r.allowed("https://r.example/a"))
+        self.assertTrue(hp_r.allowed("https://r.example/a"))
+        # Shared discover/feed.xml is not invalidated on RSS retry
+        import types
+        src_dir = self.cache / "src"
+        feed_file = src_dir / "discover/feed.xml"
+        feed_file.parent.mkdir(parents=True, exist_ok=True)
+        feed_file.write_text("<rss/>", encoding="utf-8")
+        feed_meta = feed_file.with_name("feed.xml.meta.json")
+        feed_meta.write_text('{"status": 200, "bytes": 6}', encoding="utf-8")
+        common.write_jsonl(src_dir / "plan.jsonl", [{"url": "https://r.example/post", "state": "recheck"}])
+        common.write_jsonl(src_dir / "fetched.jsonl", [{"url": "https://r.example/post", "state": "ok", "route": "rss", "file": str(feed_file), "retryable": True}])
+        fake_src = types.SimpleNamespace(NAME="src", fetch_one=lambda ctx, e: {"url": e["url"], "state": "ok"})
+        ctx = types.SimpleNamespace(dir=src_dir, http=hp_r, source=fake_src, dry_run=False, limit=None, show=5, say=lambda *a, **k: None)
+        common.fetch(ctx)
+        self.assertTrue(feed_file.is_file())
+        self.assertTrue(feed_meta.is_file())
 
 
 if __name__ == "__main__":

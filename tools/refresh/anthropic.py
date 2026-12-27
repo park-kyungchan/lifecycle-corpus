@@ -19,6 +19,7 @@ apply     a new page: anthropic/writing/<directory of its kind>/<slug>.md, its m
 import json
 import re
 import urllib.parse
+import xml.etree.ElementTree
 
 import importlib.util
 import pathlib
@@ -68,16 +69,58 @@ def guess_kind(url):
     return "news" if re.search(r"anthropic\.com/claude-", url) else "other"
 
 
+def _invalidate(ctx, dest):
+    if ctx.http.offline:
+        return
+    dest = pathlib.Path(dest)
+    dest.with_name(dest.name + ".meta.json").unlink(missing_ok=True)
+    dest.unlink(missing_ok=True)
+
+
+def _sitemap_urls(data):
+    """Parse sitemap XML strictly, rejecting truncated XML and non-urlset roots (e.g. sitemapindex)."""
+    try:
+        root = xml.etree.ElementTree.fromstring(data)
+    except xml.etree.ElementTree.ParseError as e:
+        raise ValueError(f"invalid or truncated sitemap XML: {e}") from e
+    if root.tag.rsplit("}", 1)[-1] != "urlset":
+        raise ValueError(f"unexpected sitemap root element: {root.tag.rsplit('}', 1)[-1]}")
+    out = []
+    for elem in root:
+        if elem.tag.rsplit("}", 1)[-1] != "url":
+            continue
+        loc = mod = None
+        for child in elem:
+            ctag = child.tag.rsplit("}", 1)[-1]
+            if ctag == "loc" and child.text and child.text.strip():
+                loc = child.text.strip()
+            elif ctag == "lastmod" and child.text and child.text.strip():
+                mod = child.text.strip()[:10]
+        if loc:
+            out.append((loc, mod))
+    return out
+
+
 def discover(ctx):
     items = []
     for sm in SITEMAPS:
         host = urllib.parse.urlsplit(sm).netloc
-        meta = ctx.http.fetch(sm, ctx.dir / "discover" / f"{host}-sitemap.xml")
+        sm_path = ctx.dir / "discover" / f"{host}-sitemap.xml"
+        meta = ctx.http.fetch(sm, sm_path)
         if not meta or meta.get("status") != 200:
+            _invalidate(ctx, sm_path)
             raise SystemExit(f"anthropic discover: {sm} gave {meta and meta.get('status')}; the listing would be incomplete")
-        for loc, lastmod in common.sitemap_urls((ctx.dir / "discover" / f"{host}-sitemap.xml").read_bytes()):
-            if in_scope(loc):
-                items.append({"url": loc, "kind": guess_kind(loc), "date": lastmod, "title": None})
+        try:
+            entries = _sitemap_urls(sm_path.read_bytes())
+        except (OSError, ValueError) as e:
+            _invalidate(ctx, sm_path)
+            raise SystemExit(f"anthropic discover: {sm} {e}; the listing would be incomplete") from e
+        in_sm = [(loc, lastmod) for loc, lastmod in entries if in_scope(loc)]
+        if not in_sm:
+            _invalidate(ctx, sm_path)
+            raise SystemExit(f"anthropic discover: {sm} yielded no pages in scope; the listing would be incomplete")
+        for loc, lastmod in in_sm:
+            items.append({"url": loc, "kind": guess_kind(loc), "date": lastmod, "title": None})
     return items
 
 
@@ -106,24 +149,40 @@ def raw_file(ctx, url):
 
 def fetch_one(ctx, entry):
     url = entry["url"]
-    meta = ctx.http.fetch(url, raw_file(ctx, url))
+    dest = raw_file(ctx, url)
+    meta = ctx.http.fetch(url, dest)
     if meta is None:
         return {"url": url, "state": "failed", "reason": "not fetched (offline)"}
     ok = meta.get("status") == 200 and meta.get("bytes")
     rec = {"url": url, "state": "ok" if ok else "failed", "status": meta.get("status"), "raw_url": url,
            "final": meta.get("final") or url, "route": "direct", "bytes": meta.get("bytes"),
-           "sha256": meta.get("sha256"), "fetched_at": meta.get("fetched_at"), "file": str(raw_file(ctx, url))}
+           "sha256": meta.get("sha256"), "fetched_at": meta.get("fetched_at"), "file": str(dest)}
     if not ok:
-        rec["reason"] = meta.get("reason") or f"http {meta.get('status')}"
+        if meta.get("status") == 200 and not meta.get("bytes"):
+            rec["reason"] = "empty body (http 200)"
+            rec["retryable"] = True
+            _invalidate(ctx, dest)
+        else:
+            rec["reason"] = meta.get("reason") or f"http {meta.get('status')}"
     return rec
 
 
 def convert_one(ctx, fetched, rec, entry):
     url = fetched["url"]
     final = fetched.get("final") or url
-    if final != url:
-        known = known_urls(ctx)
-        if final in known:
+    if not in_scope(final) and in_scope(final.rstrip("/")):
+        final = final.rstrip("/")
+    if final.rstrip("/") != url.rstrip("/"):
+        if rec and rec.get("path"):
+            return {"state": "failed", "reason": f"redirected to {final}"}
+        if not in_scope(final):
+            return {"state": "failed", "reason": f"redirected out of scope to {final}"}
+        every_norm = {u.rstrip("/"): p for u, p in common.copy_urls(ctx.repo, ROOT)[0].items()}
+        if final.rstrip("/") in every_norm:
+            return {"state": "alias", "alias_of": every_norm[final.rstrip("/")],
+                    "reason": f"redirects to {final}, a copied page"}
+        known_norm = {k.rstrip("/") for k in known_urls(ctx)}
+        if final.rstrip("/") in known_norm:
             return {"state": "excluded", "reason": f"redirects to {final}, a known page"}
     res = html().page(final, pathlib.Path(fetched["file"]).read_bytes(), ctx.date, fetched.get("route") or "direct")
     if res["state"] != "ok":
@@ -136,14 +195,8 @@ def convert_one(ctx, fetched, rec, entry):
             "date_published": res["date_published"], "canonical": final}
 
 
-_KNOWN = {}
-
-
 def known_urls(ctx):
-    key = str(ctx.repo)
-    if key not in _KNOWN:
-        _KNOWN[key] = set(known(ctx))
-    return _KNOWN[key]
+    return set(known(ctx))
 
 
 def compare(ctx, rec, conv):
@@ -161,21 +214,72 @@ def free_path(ctx, rel, taken):
 
 def apply_plan(ctx, todo):
     converted = {c["url"]: c for c in common.read_jsonl(ctx.dir / "converted.jsonl")}
-    taken = {r["path"] for r in common.read_jsonl(ctx.repo / "anthropic/index/manifest.jsonl")}
-    adds, changes = [], []
+    manifest_rows = common.read_jsonl(ctx.repo / "anthropic/index/manifest.jsonl")
+    taken = {r["path"] for r in manifest_rows}
+    taken_urls = set()
+    for r in manifest_rows:
+        if r.get("class") in common.COPY_CLASSES:
+            taken_urls |= {common.item_key(r)} | set(r.get("aliases") or [])
+    rel_counts = {}
+    for e in todo:
+        r = converted[e["url"]]["rel"]
+        rel_counts[r] = rel_counts.get(r, 0) + 1
+    fetched_by_url = {f["url"]: f for f in common.read_jsonl(ctx.dir / "fetched.jsonl")} \
+        if any(v > 1 for v in rel_counts.values()) else {}
+
+    def page_data(e, c, url):
+        if rel_counts.get(c["rel"], 0) > 1:
+            f = fetched_by_url[e["url"]]
+            res = html().page(url, pathlib.Path(f["file"]).read_bytes(), ctx.date, f.get("route") or "direct")
+            if res["state"] != "ok":
+                raise RuntimeError(f"anthropic apply re-render failed for {e['url']}: {res.get('reason')}")
+            return res["data"]
+        return (ctx.dir / "out" / c["rel"]).read_bytes()
+
+    adds, changes, groups = [], [], {}
+    alias_by_rel = {}
     for e in todo:
         c = converted[e["url"]]
-        data = (ctx.dir / "out" / c["rel"]).read_bytes()
         if e["state"] == "changed":
-            changes.append((c["rel"], data))
+            changes.append((c["rel"], page_data(e, c, c.get("canonical") or e["url"])))
             continue
+        url = c.get("canonical") or e["url"]
+        groups.setdefault(url.rstrip("/"), []).append(e)
+    for ckey in sorted(groups):
+        items = groups[ckey]
+        items_sorted = sorted(items, key=lambda e: (
+            e["url"] != (converted[e["url"]].get("canonical") or e["url"]),
+            not in_scope(e["url"]),
+            e["url"].endswith("/"),
+            e["url"],
+        ))
+        primary_e = items_sorted[0]
+        c = converted[primary_e["url"]]
+        url = c.get("canonical") or primary_e["url"]
+        data = page_data(primary_e, c, url)
         rel = free_path(ctx, c["rel"], taken)
         taken.add(rel)
-        url = c.get("canonical") or e["url"]
+        aliases = []
+        for e in items:
+            if e["url"] != url and e["url"] not in taken_urls and e["url"] not in aliases:
+                aliases.append(e["url"])
+                taken_urls.add(e["url"])
+        taken_urls.add(url)
         adds.append({"rel": rel, "data": data, "class": "writing", "source": url, "title": c["title"],
                      "source_record": {"url": url, "kind": c["kind"], "title": c["title"],
                                        "date_published": c["date_published"], "path": rel}})
+        alias_by_rel[rel] = aliases
     written = common.add_copies(ctx, ROOT, adds, sources="sources.jsonl") if adds else []
+    if any(alias_by_rel.values()):
+        mpath = ctx.repo / "anthropic/index/manifest.jsonl"
+        mrows = common.read_jsonl(mpath)
+        for r in mrows:
+            als = alias_by_rel.get(r.get("path"))
+            if als:
+                r["aliases"] = list(dict.fromkeys(list(r.get("aliases") or []) + als))
+        common.write_jsonl(mpath, mrows)
+        if "anthropic/index/manifest.jsonl" not in written:
+            written.append("anthropic/index/manifest.jsonl")
     written += common.replace_copies(ctx, ROOT, changes)
     written += common.fetch_log(ctx, ROOT, [e["url"] for e in todo] + logged_excluded(ctx))
     return written
