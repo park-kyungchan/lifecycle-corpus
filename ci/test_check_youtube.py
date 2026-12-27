@@ -233,6 +233,56 @@ class BuildTest(Base):
             self.assertNotIn("urllib", text)
             self.assertNotIn("cookie", text.lower())
 
+    def test_preserves_gemini_vertex_transcript_when_vtt_exists(self):
+        self.build()
+        rel = "youtube/cloudxberry/2026-09-01-newCxb00001.md"
+        text = self.read(rel)
+        multi = text.replace('captions: "youtube-automatic"', 'captions: "gemini-vertex"').replace(
+            'text: "original captions, converted from WebVTT; not edited"',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"',
+        ).replace(
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"\n',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"\n'
+            'prompt_version: "v1"\nfps: "1"\nresolution: "low"\nchunk_seconds: "300"\ncovered_seconds: "95"\n',
+        ) + "\n[VISUAL @ 00:10] Slide heading\n"
+        (self.root / rel).write_text(multi, encoding="utf-8")
+        out = self.build()
+        self.assertEqual(self.read(rel), multi)
+        self.assertTrue(any("multimodal" in l and "newCxb00001" in l for l in out), out)
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_palantirdev_uses_channel_cutoff_2024_01_01(self):
+        self.video(info("palDev00001", channel="Palantir Developers", date="20250301"), en_orig=rolling(["dev talk"]))
+        self.video(info("cxbOld00001", channel="Cloud X Berry", date="20250301"), en_orig=rolling(["old cxb"]))
+        self.build()
+        self.assertIn("youtube/palantirdev/2025-03-01-palDev00001.md", self.files())
+        self.assertNotIn("youtube/cloudxberry/2025-03-01-cxbOld00001.md", self.files())
+        # Rebuilding without --dl for palDev00001 must keep it too
+        (self.dl / "palDev00001.info.json").unlink()
+        (self.dl / "palDev00001.en-orig.vtt").unlink()
+        self.build()
+        self.assertIn("youtube/palantirdev/2025-03-01-palDev00001.md", self.files())
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_optional_de16_preserves_readme_kept_lines_and_captionless_rows(self):
+        self.build()
+        readme_before = self.read("youtube/README.md")
+        self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", readme_before)
+        # New dl dir holding ONLY one brand-new video, run WITHOUT --de16
+        dl2 = self.dl.parent / "dl2"
+        dl2.mkdir()
+        self.video(info("brandNew001", channel="Cloud X Berry", date="20261220"),
+                   en_orig=rolling(["hello world"]), where=dl2)
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/youtube_build.py", str(dl2)],
+                           cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("youtube/cloudxberry/2026-12-20-brandNew001.md", self.files())
+        # Existing kept line with its metadata must NOT degrade to "(no metadata downloaded)"
+        self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", self.read("youtube/README.md"))
+        # Existing captionless INDEX.md row must NOT be dropped
+        self.assertIn("no English captions (noCaps00001)", self.read("youtube/aidotengineer/INDEX.md"))
+        self.assertEqual(self.run_check()[0], 0)
+
 
 class CheckTest(Base):
     def setUp(self):

@@ -89,7 +89,11 @@ def discover(ctx):
         sm_file = ctx.dir / "discover" / "sitemap-wayback.xml"
         ctx.complete = False
     if meta and meta.get("status") == 200:
-        for loc, lastmod in common.sitemap_urls(sm_file.read_bytes()):
+        try:
+            sm_entries = common.sitemap_urls(sm_file.read_bytes())
+        except ValueError as e:
+            raise SystemExit(f"palantir-blog discover: {sm_file.name} {e}; the listing would be incomplete") from e
+        for loc, lastmod in sm_entries:
             loc = loc.split("?")[0]
             if POST.fullmatch(loc):
                 items[as_known(loc)] = {"url": as_known(loc), "kind": "blog", "date": lastmod, "title": None}

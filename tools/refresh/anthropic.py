@@ -69,13 +69,24 @@ def guess_kind(url):
 
 
 def discover(ctx):
+    if ctx.urls:
+        items = []
+        for u in sorted(ctx.urls):
+            if not in_scope(u):
+                raise SystemExit(f"anthropic --url: out of scope: {u}")
+            items.append({"url": u, "kind": guess_kind(u), "date": None, "title": None})
+        return items
     items = []
     for sm in SITEMAPS:
         host = urllib.parse.urlsplit(sm).netloc
         meta = ctx.http.fetch(sm, ctx.dir / "discover" / f"{host}-sitemap.xml")
         if not meta or meta.get("status") != 200:
             raise SystemExit(f"anthropic discover: {sm} gave {meta and meta.get('status')}; the listing would be incomplete")
-        for loc, lastmod in common.sitemap_urls((ctx.dir / "discover" / f"{host}-sitemap.xml").read_bytes()):
+        try:
+            entries = common.sitemap_urls((ctx.dir / "discover" / f"{host}-sitemap.xml").read_bytes())
+        except ValueError as e:
+            raise SystemExit(f"anthropic discover: {sm} {e}; the listing would be incomplete") from e
+        for loc, lastmod in entries:
             if in_scope(loc):
                 items.append({"url": loc, "kind": guess_kind(loc), "date": lastmod, "title": None})
     return items
@@ -97,7 +108,7 @@ def excluded(ctx):
 
 
 def wants_recheck(ctx, item, rec):
-    return not item.get("date") or not rec.get("copied") or item["date"] > rec["copied"]
+    return bool(item.get("date")) and (not rec.get("copied") or item["date"] > rec["copied"])
 
 
 def raw_file(ctx, url):
@@ -136,14 +147,8 @@ def convert_one(ctx, fetched, rec, entry):
             "date_published": res["date_published"], "canonical": final}
 
 
-_KNOWN = {}
-
-
 def known_urls(ctx):
-    key = str(ctx.repo)
-    if key not in _KNOWN:
-        _KNOWN[key] = set(known(ctx))
-    return _KNOWN[key]
+    return set(known(ctx))
 
 
 def compare(ctx, rec, conv):
@@ -161,23 +166,47 @@ def free_path(ctx, rel, taken):
 
 def apply_plan(ctx, todo):
     converted = {c["url"]: c for c in common.read_jsonl(ctx.dir / "converted.jsonl")}
-    taken = {r["path"] for r in common.read_jsonl(ctx.repo / "anthropic/index/manifest.jsonl")}
+    manifest_rows = common.read_jsonl(ctx.repo / "anthropic/index/manifest.jsonl")
+    taken = {r["path"] for r in manifest_rows}
+    taken_urls = set()
+    for r in manifest_rows:
+        if r.get("class") in common.COPY_CLASSES:
+            taken_urls |= {common.item_key(r)} | set(r.get("aliases") or [])
     adds, changes = [], []
+    adds_by_canonical = {}
+    copy_paths = {}
     for e in todo:
         c = converted[e["url"]]
         data = (ctx.dir / "out" / c["rel"]).read_bytes()
         if e["state"] == "changed":
             changes.append((c["rel"], data))
+            copy_paths[e["url"]] = c["rel"]
+            continue
+        url = c.get("canonical") or e["url"]
+        if url in adds_by_canonical:
+            add = adds_by_canonical[url]
+            if e["url"] != url and e["url"] not in taken_urls and e["url"] not in add["aliases"]:
+                add["aliases"].append(e["url"])
+                taken_urls.add(e["url"])
+            copy_paths[e["url"]] = add["rel"]
             continue
         rel = free_path(ctx, c["rel"], taken)
         taken.add(rel)
-        url = c.get("canonical") or e["url"]
-        adds.append({"rel": rel, "data": data, "class": "writing", "source": url, "title": c["title"],
-                     "source_record": {"url": url, "kind": c["kind"], "title": c["title"],
-                                       "date_published": c["date_published"], "path": rel}})
+        aliases = []
+        if e["url"] != url and e["url"] not in taken_urls:
+            aliases.append(e["url"])
+            taken_urls.add(e["url"])
+        taken_urls.add(url)
+        add = {"rel": rel, "data": data, "class": "writing", "source": url, "title": c["title"],
+               "aliases": aliases,
+               "source_record": {"url": url, "kind": c["kind"], "title": c["title"],
+                                 "date_published": c["date_published"], "path": rel}}
+        adds.append(add)
+        adds_by_canonical[url] = add
+        copy_paths[e["url"]] = rel
     written = common.add_copies(ctx, ROOT, adds, sources="sources.jsonl") if adds else []
     written += common.replace_copies(ctx, ROOT, changes)
-    written += common.fetch_log(ctx, ROOT, [e["url"] for e in todo] + logged_excluded(ctx))
+    written += common.fetch_log(ctx, ROOT, [e["url"] for e in todo] + logged_excluded(ctx), copy_paths=copy_paths)
     return written
 
 

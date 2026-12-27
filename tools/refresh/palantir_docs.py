@@ -33,7 +33,7 @@ common = sys.modules["corpus_refresh_common"]
 NAME = "palantir-docs"
 ROOT = "palantir"
 COMPLETE = True  # the navigation lists every page of the documentation
-RECHECK = True
+RECHECK = False  # delta-first: new and uncopied by default; --recheck checks all copies
 BASE = "https://www.palantir.com/docs"
 PRODUCTS = ("foundry", "apollo", "gotham")
 SECTION_TRIES = 2  # pages of a section visited for its sidebar, at most
@@ -100,6 +100,15 @@ def discover(ctx):
     pages.jsonl that no category's sidebar reached (the API reference, the Q&A, the code examples), the
     sidebar of its first known page."""
     pp = pages()
+    if ctx.urls:
+        items = []
+        for u in sorted(ctx.urls):
+            nu = norm(u)
+            if nu is None:
+                raise SystemExit(f"palantir-docs --url: out of scope: {u}")
+            items.append({"url": nu, "kind": section_of(nu).split("/")[0], "title": None, "date": None,
+                          "section": section_of(nu)})
+        return items
     found = {}
     queue = [f"{BASE}/{product}/" for product in PRODUCTS]
     done = set()
@@ -109,9 +118,11 @@ def discover(ctx):
         own = url[len(BASE) + 1:].strip("/")
         meta = ctx.http.fetch(url, ctx.dir / "discover" / (own + ".html"))
         if not meta or meta.get("status") != 200:
-            ctx.say(f"  discover: {url} gave {meta and meta.get('status')}")
-            return
-        props = pp.read_next_data((ctx.dir / "discover" / (own + ".html")).read_bytes()) or {}
+            why = (meta or {}).get("reason") or f"http {meta and meta.get('status')}"
+            raise SystemExit(f"palantir-docs discover: {url} failed ({why}); the listing would be incomplete")
+        props = pp.read_next_data((ctx.dir / "discover" / (own + ".html")).read_bytes())
+        if props is None:
+            raise SystemExit(f"palantir-docs discover: {url} returned 200 without __NEXT_DATA__; the listing would be incomplete")
         for href, _ in links(props.get("navBarProps"), []):
             u = norm(href)
             if u and u not in done and u not in queue:
@@ -126,6 +137,8 @@ def discover(ctx):
         url = queue.pop(0)
         if url not in done:
             visit(url)
+    if not found:
+        raise SystemExit("palantir-docs discover: navigation yielded no pages; the listing would be incomplete")
     # a section whose known pages the categories did not reach: the sidebar of its first page not
     # reached (at most SECTION_TRIES pages a section, EXTRA_VISITS in all)
     known_urls = [r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")]
@@ -157,7 +170,7 @@ def known(ctx):
 
 
 def in_scope(url):
-    return url.startswith(BASE + "/")
+    return norm(url) == url
 
 
 def wants_recheck(ctx, item, rec):
@@ -166,18 +179,24 @@ def wants_recheck(ctx, item, rec):
 
 def raw_file(ctx, url):
     own = pages().page_path(url)
+    if own is None:
+        raise ValueError(f"invalid docs URL: {url}")
     return ctx.dir / "raw" / "palantir" / "raw" / "pages" / (own + ".html")
 
 
 def fetch_one(ctx, entry):
     url = entry["url"]
-    meta = ctx.http.fetch(url, raw_file(ctx, url))
+    try:
+        dest = raw_file(ctx, url)
+    except ValueError as e:
+        return {"url": url, "state": "failed", "reason": str(e)}
+    meta = ctx.http.fetch(url, dest)
     if meta is None:
         return {"url": url, "state": "failed", "reason": "not fetched (offline)"}
     ok = meta.get("status") == 200 and meta.get("bytes")
     rec = {"url": url, "state": "ok" if ok else "failed", "status": meta.get("status"), "raw_url": url,
-           "bytes": meta.get("bytes"), "sha256": meta.get("sha256"), "fetched_at": meta.get("fetched_at"),
-           "file": str(raw_file(ctx, url))}
+           "final": meta.get("final") or url, "bytes": meta.get("bytes"), "sha256": meta.get("sha256"),
+           "fetched_at": meta.get("fetched_at"), "file": str(dest)}
     if not ok:
         rec["reason"] = meta.get("reason") or f"http {meta.get('status')}"
     return rec

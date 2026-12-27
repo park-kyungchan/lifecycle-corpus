@@ -1,17 +1,20 @@
-"""Build the root youtube/ from yt-dlp downloads: raw caption text of two channels, no edits.
+"""Build the root youtube/ from yt-dlp downloads: raw caption text of allowlisted channels, no edits.
 
-  python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>
+  python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] [--de16 <file>]
 
-Each <dl-dir> holds yt-dlp output: <id>.info.json and <id>.<lang>.vtt. Pass every dl dir each time;
-for a video found in several, the fullest metadata (with a duration, then the latest fetch, then the
-later dir) and the caption file of the later dir are used. --de16 names the videos kept regardless of
-their date (one URL or id a line). The rule (specs/youtube.md): channels "Cloud X Berry" and
-"AI Engineer", uploaded on or after 2026-06-05 or listed in --de16, never a livestream. For each kept
-video with an English caption track (en-orig, else en, else another en* track) the tool writes
-youtube/<channel>/<YYYY-MM-DD>-<id>.md; then each channel's INDEX.md and youtube/README.md. It writes
-only files whose bytes change and removes the transcripts of videos outside the rule; a transcript of
-a kept video whose captions are not in the given dirs is left as it is. It does not touch SHA256SUMS.
-Python 3, standard library only; reads no credential and opens no network.
+Each <dl-dir> holds yt-dlp output: <id>.info.json and <id>.<lang>.vtt. For a video found in several,
+the fullest metadata (with a duration, then the latest fetch, then the later dir) and the caption file
+of the later dir are used. --de16 names the videos kept regardless of their date (one URL or id a line);
+when omitted, existing kept IDs and lines are preserved from youtube/README.md. The rule
+(specs/youtube.md, youtube/channels.yaml): allowlisted channels in ci/check_youtube.py CHANNELS,
+uploaded on or after the channel cutoff (CHANNEL_CUTOFFS) or listed in kept, never a livestream.
+Existing multimodal gemini-vertex transcripts are preserved even when a .vtt file is present in --dl.
+Existing captionless INDEX.md rows whose metadata is absent from --dl are also preserved.
+For each kept video with an English caption track (en-orig, else en, else another en* track) the tool
+writes youtube/<channel>/<YYYY-MM-DD>-<id>.md; then each channel's INDEX.md and youtube/README.md.
+It writes only files whose bytes change and removes the transcripts of videos outside the rule; a
+transcript of a kept video whose captions are not in the given dirs is left as it is. It does not touch
+SHA256SUMS. Python 3, standard library only; reads no credential and opens no network.
 """
 import datetime
 import html
@@ -130,11 +133,32 @@ def render_transcript(fm, body):
     return f"---\n{head}---\n# {cy.one_line(fm['title'])}\n\n{body or '(the caption file holds no text)'}\n"
 
 
-def render_readme(kept, infos, counts):
+def existing_kept(readme_path):
+    """(ids in order, {id: full bullet line}) from an existing youtube/README.md under cy.KEPT_HEADING."""
+    if not readme_path.is_file():
+        return [], {}
+    ids, lines, inside = [], {}, False
+    for line in readme_path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            inside = line == cy.KEPT_HEADING
+            continue
+        m = cy.KEPT_LINE.match(line)
+        if inside and m:
+            vid = m.group(1)
+            if vid not in lines:
+                ids.append(vid)
+                lines[vid] = line
+    return ids, lines
+
+
+def render_readme(kept, infos, counts, kept_lines=None):
+    kept_lines = kept_lines or {}
+    chan_summary = ", ".join(f"{name} (from {cy.CHANNEL_CUTOFFS.get(folder, cy.CUTOFF)})"
+                             for folder, name in cy.CHANNELS.items())
     lines = [
         "Rendered by \x60python3 -I -B tools/youtube_build.py\x60; do not edit it by hand.",
         "",
-        "# youtube/: transcripts of two YouTube channels",
+        f"# youtube/: transcripts of {len(cy.CHANNELS)} allowlisted YouTube channels",
         "",
         "Each file here is a transcript of one video: class `transcript`, for personal study. Files come in"
         " two distinct kinds recorded in their `captions` front-matter field: YouTube English captions"
@@ -163,22 +187,23 @@ def render_readme(kept, infos, counts):
         "",
         "## Scope",
         "",
-        f"The user's decision of 2026-12-05: raw text only, no decisions or routes; newest first; the videos of"
-        f" the channels Cloud X Berry and AI Engineer uploaded on or after {cy.CUTOFF}, plus the Data Engineering"
-        " videos of Cloud X Berry listed below whatever their date; no livestreams. The contract is"
-        " \x60specs/youtube.md\x60; \x60python3 -I -B ci/check_youtube.py\x60 holds it.",
+        f"Allowlisted channels pinned in \x60youtube/channels.yaml\x60: {chan_summary}; plus the videos listed"
+        " below whatever their date; no livestreams. Raw text only, no decisions or routes; newest first."
+        " Existing multimodal `gemini-vertex` transcripts are preserved when WebVTT captions appear in `--dl`."
+        " The contract is \x60specs/youtube.md\x60; \x60python3 -I -B ci/check_youtube.py\x60 holds it.",
         "",
         "## Refresh",
         "",
         "Download each channel's videos with yt-dlp (\x60--skip-download --write-info-json --write-subs"
         " --write-auto-subs --sub-langs 'en.*,en' --sub-format vtt -o '%(id)s.%(ext)s'\x60), then run, from the"
-        " corpus root, with every download directory:",
+        " corpus root:",
         "",
-        "    python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file of the kept URLs>",
+        "    python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] [--de16 <file of the kept URLs>]",
         "",
         "then regenerate \x60SHA256SUMS\x60 and run \x60./check\x60. The tool rewrites only files whose bytes change,"
-        " removes the transcripts of videos outside the scope, and keeps a transcript whose captions are not in"
-        " the given directories.",
+        " preserves existing `gemini-vertex` transcripts, captionless `INDEX.md` rows and kept-list lines whose"
+        " metadata is absent from `--dl`, removes the transcripts of videos outside the scope, and keeps a"
+        " transcript whose captions are not in the given directories.",
         "",
         cy.KEPT_HEADING,
         "",
@@ -188,6 +213,8 @@ def render_readme(kept, infos, counts):
         if info:
             d = info.get("upload_date") or ""
             lines.append(f"- \x60{vid}\x60 {d[:4]}-{d[4:6]}-{d[6:]} {cy.one_line(info.get('title') or '')}")
+        elif vid in kept_lines:
+            lines.append(kept_lines[vid])
         else:
             lines.append(f"- \x60{vid}\x60 (no metadata downloaded)")
     return "\n".join(lines) + "\n"
@@ -245,12 +272,16 @@ def write(root, path, text, stats):
     print(f"wrote {path.relative_to(root).as_posix()}")
 
 
-def build(dirs, de16_text, root=ROOT):
-    kept = []
-    for line in de16_text.splitlines():
-        m = URL_ID.search(line.strip())
-        if m and m.group(1) not in kept:
-            kept.append(m.group(1))
+def build(dirs, de16_text=None, root=ROOT):
+    kept_ids_old, kept_lines = existing_kept(root / "youtube" / "README.md")
+    if de16_text is None:
+        kept = list(kept_ids_old)
+    else:
+        kept = []
+        for line in de16_text.splitlines():
+            m = URL_ID.search(line.strip())
+            if m and m.group(1) not in kept:
+                kept.append(m.group(1))
     infos, tracks = load(dirs)
     stats = {"written": 0, "unchanged": 0, "removed": 0}
     rows = {folder: {} for folder in cy.CHANNELS}
@@ -262,9 +293,21 @@ def build(dirs, de16_text, root=ROOT):
             continue
         date = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
         title = info.get("title") or vid
-        if is_live(info) or not cy.in_scope(date, vid, title, kept):
+        if is_live(info) or not cy.in_scope(date, vid, title, kept, channel=folder):
             continue
         row = {"date": date, "id": vid, "title": title, "length": length(info), "file": None}
+        target = root / "youtube" / folder / f"{date}-{vid}.md"
+        if target.is_file():
+            existing_fm = cy.front_matter(target.read_text(encoding="utf-8"))
+            if existing_fm and existing_fm.get("captions") == cy.MULTIMODAL and cy.fields_valid(existing_fm, folder):
+                row["file"] = target.name
+                row["date"] = existing_fm["upload_date"]
+                row["title"] = existing_fm["title"]
+                row["length"] = existing_fm["duration"]
+                stats["unchanged"] += 1
+                print(f"kept {target.relative_to(root).as_posix()} (multimodal gemini-vertex transcript preserved)")
+                rows[folder][vid] = row
+                continue
         lang = pick_track(tracks.get(vid, {}))
         if lang:
             vtt = tracks[vid][lang].read_text(encoding="utf-8")
@@ -272,10 +315,15 @@ def build(dirs, de16_text, root=ROOT):
                   "url": "https://www.youtube.com/watch?v=" + vid, "upload_date": date, "duration": row["length"],
                   "captions": captions_kind(info, lang, vtt), "track": lang, "fetched": fetched(info), "text": cy.TEXT}
             row["file"] = f"{date}-{vid}.md"
-            write(root, root / "youtube" / folder / row["file"], render_transcript(fm, paragraphs(caption_lines(vtt))), stats)
+            write(root, target, render_transcript(fm, paragraphs(caption_lines(vtt))), stats)
         rows[folder][vid] = row
     for folder in cy.CHANNELS:
         d = root / "youtube" / folder
+        idx_path = d / "INDEX.md"
+        old_captionless = []
+        if idx_path.is_file():
+            parsed_rows, _ = cy.parse_index(idx_path.read_text(encoding="utf-8"))
+            old_captionless = [r for r in parsed_rows if r["file"] is None]
         for p in sorted(d.glob("*.md")) if d.is_dir() else []:
             m = cy.NAME.match(p.name)
             if not m:
@@ -288,7 +336,7 @@ def build(dirs, de16_text, root=ROOT):
             known_out = vid in infos and row is None
             if (row and row["file"] is None and fm and fm["video_id"] == vid) or (
                     not known_out and row is None and fm and cy.fields_valid(fm, folder)
-                    and cy.in_scope(fm["upload_date"], vid, fm["title"], kept)):
+                    and cy.in_scope(fm["upload_date"], vid, fm["title"], kept, channel=folder)):
                 rows[folder][vid] = {"date": fm["upload_date"], "id": vid, "title": fm["title"],
                                      "length": fm["duration"], "file": p.name}
                 print(f"kept {p.relative_to(root).as_posix()} (no captions in the given dirs)")
@@ -296,10 +344,14 @@ def build(dirs, de16_text, root=ROOT):
             p.unlink()
             stats["removed"] += 1
             print(f"removed {p.relative_to(root).as_posix()}")
+        for r in old_captionless:
+            vid = r["id"]
+            if vid not in infos and vid not in rows[folder] and cy.in_scope(r["date"], vid, r["title"], kept, channel=folder):
+                rows[folder][vid] = {"date": r["date"], "id": vid, "title": r["title"], "length": r["length"], "file": None}
         if rows[folder] or d.is_dir():
-            write(root, d / "INDEX.md", cy.render_index(folder, list(rows[folder].values())), stats)
+            write(root, idx_path, cy.render_index(folder, list(rows[folder].values())), stats)
     counts = {f: (len(r), sum(1 for x in r.values() if x["file"])) for f, r in rows.items()}
-    write(root, root / "youtube" / "README.md", render_readme(kept, infos, counts), stats)
+    write(root, root / "youtube" / "README.md", render_readme(kept, infos, counts, kept_lines=kept_lines), stats)
     for folder, (n, w) in counts.items():
         size = sum(p.stat().st_size for p in (root / "youtube" / folder).glob("*.md"))
         print(f"{folder}: {n} in scope, {w} with English captions, {n - w} without, {size} bytes")
@@ -318,10 +370,11 @@ def main(argv):
         else:
             dirs.append(argv[i])
             i += 1
-    if not dirs or de16 is None or not all(pathlib.Path(d).is_dir() for d in dirs):
-        sys.stderr.write("usage: python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] --de16 <file>\n")
+    if not dirs or not all(pathlib.Path(d).is_dir() for d in dirs):
+        sys.stderr.write("usage: python3 -I -B tools/youtube_build.py <dl-dir> [<dl-dir> ...] [--de16 <file>]\n")
         return 2
-    return build(dirs, pathlib.Path(de16).read_text(encoding="utf-8"))
+    de16_text = pathlib.Path(de16).read_text(encoding="utf-8") if de16 is not None else None
+    return build(dirs, de16_text)
 
 
 if __name__ == "__main__":

@@ -466,6 +466,8 @@ def slug_of(cu):
 def page(cu, raw, date, route='direct'):
     """The copy of the page cu (the URL its redirects ended at), fetched as the bytes raw, copied on date."""
     b=raw.decode('utf-8',errors='replace')
+    if not re.search(r'</(?:html|body)\s*>', b, re.I):
+        return {'state':'failed','reason':'truncated html (no closing body/html tag)'}
     r=extract(cu,b)
     root=parse(b)
     ml=metalist(root)

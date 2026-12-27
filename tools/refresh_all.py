@@ -3,7 +3,7 @@
 
   python3 -I -B tools/refresh_all.py --cache <dir> [--source <name> ...] [--step <step>]
                                      [--dry-run | --apply] [--limit N] [--recheck | --no-recheck]
-                                     [--date YYYY-MM-DD] [--offline] [--show N]
+                                     [--url <url> ...] [--date YYYY-MM-DD] [--offline] [--show N]
                                      [--dl <dir> ...] [--de16 <file>]
 
 Sources (all of them by default): palantir-docs, palantir-blog, palantir-talks, anthropic, youtube.
@@ -57,31 +57,42 @@ def load_common():
     return sys.modules[name]
 
 
-def run_source(common, name, args, http, repo=REPO, out=None):
-    """Run the steps of one source; the context (its lines and counts)."""
+def make_ctx(common, name, args, http, repo=REPO, out=None):
     source = common.load(SOURCES[name])
     ctx = common.Ctx(source, repo, args.cache, http=http, date=args.date, dry_run=args.dry_run,
-                     limit=args.limit, recheck=args.recheck, show=args.show, out=out,
+                     limit=args.limit, recheck=args.recheck, recheck_all=(args.recheck is True),
+                     urls=args.url, show=args.show, out=out,
                      options={"dl": args.dl or [], "de16": args.de16})
     ctx.dir.mkdir(parents=True, exist_ok=True)
+    ctx.written = []
+    ctx.seconds = 0.0
+    return ctx
+
+
+def run_steps(common, ctx, steps, args):
+    started = time.monotonic()
+    for step in steps:
+        if step == "apply" and not (args.apply or args.dry_run):
+            ctx.say(f"{ctx.source.NAME} apply: refused without --apply")
+            continue
+        own = getattr(ctx.source, step, None) if step in getattr(ctx.source, "OWN_STEPS", ()) else None
+        result = (own or common.STEPS[step])(ctx)
+        if step == "apply" and result:
+            ctx.written += result
+    ctx.seconds += time.monotonic() - started
+    return ctx
+
+
+def run_source(common, name, args, http, repo=REPO, out=None):
+    """Run the steps of one source; the context (its lines and counts)."""
+    ctx = make_ctx(common, name, args, http, repo=repo, out=out)
     if args.step:
         steps = [args.step]
     elif args.dry_run:
         steps = ["discover", "diff", "fetch", "convert", "apply"]
     else:
         steps = ["discover", "diff", "fetch", "convert", "diff"] + (["apply"] if args.apply else [])
-    ctx.written = []
-    started = time.monotonic()
-    for step in steps:
-        if step == "apply" and not (args.apply or args.dry_run):
-            ctx.say(f"{name} apply: refused without --apply")
-            continue
-        own = getattr(source, step, None) if step in getattr(source, "OWN_STEPS", ()) else None
-        result = (own or common.STEPS[step])(ctx)
-        if step == "apply" and result:
-            ctx.written += result
-    ctx.seconds = time.monotonic() - started
-    return ctx
+    return run_steps(common, ctx, steps, args)
 
 
 def counts(common, ctx):
@@ -92,16 +103,29 @@ def counts(common, ctx):
     return c
 
 
-def finish(repo, sources, out):
-    """The renders of the roots touched and ./check; the last line of ./check."""
+def not_compared_of(ctx):
+    stats = ctx.dir / "stats.json"
+    if stats.is_file():
+        import json
+        try:
+            return int(json.loads(stats.read_text(encoding="utf-8")).get("not_compared", 0))
+        except (OSError, ValueError):
+            pass
+    return getattr(ctx, "not_compared", 0)
+
+
+def finish(repo, written_roots, out):
+    """Run --render only for roots that actually had files written; never run ./check directly here.
+    Returns (ok, status line)."""
+    ok = True
     for root, program in (("palantir", "ci/check_palantir.py"), ("anthropic", "ci/check_anthropic.py")):
-        if any(s.startswith(root) for s in sources):
+        if root in written_roots:
             done = subprocess.run([sys.executable, "-I", "-B", program, "--render"], cwd=repo,
                                   capture_output=True, text=True)
             out(f"render {root}: exit {done.returncode}: {(done.stdout.strip().splitlines() or [''])[-1]}")
-    done = subprocess.run(["./check"], cwd=repo, capture_output=True, text=True)
-    lines = (done.stdout + done.stderr).strip().splitlines()
-    return lines[-1] if lines else f"exit {done.returncode}"
+            if done.returncode != 0:
+                ok = False
+    return ok, "not run (run ap check or GitHub rust)"
 
 
 def main(argv=None, repo=REPO, http=None):
@@ -116,6 +140,7 @@ def main(argv=None, repo=REPO, http=None):
     rc = ap.add_mutually_exclusive_group()
     rc.add_argument("--recheck", dest="recheck", action="store_const", const=True)
     rc.add_argument("--no-recheck", dest="recheck", action="store_const", const=False)
+    ap.add_argument("--url", action="append")
     ap.add_argument("--date")
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--show", type=int, default=10)
@@ -128,23 +153,55 @@ def main(argv=None, repo=REPO, http=None):
     args.cache = cache
     if args.step == "apply" and not (args.apply or args.dry_run):
         ap.error("--step apply needs --apply (or --dry-run)")
+    if args.url and not args.source:
+        ap.error("--url requires --source")
     common = load_common()
     http = http or common.Http(cache / "http", offline=args.offline, log=print)
     names = args.source or list(SOURCES)
-    ctxs = [run_source(common, n, args, http, repo) for n in names]
+    ctxs = [make_ctx(common, n, args, http, repo=repo) for n in names]
+    if args.step:
+        for ctx in ctxs:
+            run_steps(common, ctx, [args.step], args)
+    elif args.dry_run:
+        # Discover all sources first so a listing failure stops before reporting partial state.
+        for ctx in ctxs:
+            run_steps(common, ctx, ["discover", "diff"], args)
+        for ctx in ctxs:
+            run_steps(common, ctx, ["fetch", "convert", "apply"], args)
+    else:
+        # Discover all sources before fetching or applying any source (fail closed, no partial apply).
+        for ctx in ctxs:
+            run_steps(common, ctx, ["discover", "diff"], args)
+        for ctx in ctxs:
+            run_steps(common, ctx, ["fetch", "convert", "diff"], args)
+        if args.apply:
+            for ctx in ctxs:
+                run_steps(common, ctx, ["apply"], args)
     print("summary:")
+    written_roots = set()
+    any_failed = False
     for ctx in ctxs:
         c = counts(common, ctx)
         main_counts = ", ".join(f"{k} {c.get(k, 0)}" for k in ("new", "changed", "removed"))
         rest = ", ".join(f"{k} {v}" for k, v in sorted(c.items()) if k not in ("new", "changed", "removed"))
-        print(f"  {ctx.source.NAME}: {main_counts}{'; ' + rest if rest else ''}; "
+        nc = not_compared_of(ctx)
+        nc_part = f"; not compared: {nc}" if nc else ""
+        if ctx.written:
+            written_roots.add(getattr(ctx.source, "ROOT", None))
+        if ctx.failed:
+            any_failed = True
+        print(f"  {ctx.source.NAME}: {main_counts}{'; ' + rest if rest else ''}{nc_part}; "
               f"{len(set(ctx.written))} files written; {ctx.seconds:.0f} s")
     print(f"  requests: {http.requests}")
-    if args.apply and not args.step or args.step == "apply" and args.apply:
-        print(f"  check: {finish(repo, names, print)}")
+    applied = any(ctx.written for ctx in ctxs)
+    if (args.apply and not args.step or args.step == "apply" and args.apply) and applied:
+        ok, line = finish(repo, written_roots, print)
+        if not ok:
+            any_failed = True
+        print(f"  check: {line}")
     else:
         print("  check: not run (nothing applied)")
-    return 0
+    return 1 if any_failed else 0
 
 
 if __name__ == "__main__":

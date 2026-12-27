@@ -121,6 +121,9 @@ def apply(ctx):
     ctx.say(f"{NAME} apply: {' '.join(command(ctx))}: exit {done.returncode}")
     for line in (done.stdout + done.stderr).strip().splitlines()[-5:]:
         ctx.say(f"  {line}")
+    if done.returncode != 0:
+        ctx.failed = True
+        return []
     after = tree(ctx.repo)
     written = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
     common.update_sums(ctx.repo, written)
