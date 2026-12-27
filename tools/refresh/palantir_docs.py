@@ -233,8 +233,11 @@ def convert_page(raw_bytes, own, date, copy_rel=None):
 def convert_one(ctx, fetched, rec, entry):
     url = fetched["url"]
     own = pages().page_path(url)
-    res = convert_page(pathlib.Path(fetched["file"]).read_bytes(), own, ctx.date, (rec or {}).get("path"))
+    raw = pathlib.Path(fetched["file"]).read_bytes()
+    res = convert_page(raw, own, ctx.date, (rec or {}).get("path"))
     if res is None:
+        if pages().read_next_data(raw) is None:
+            return {"state": "failed", "reason": "no_next_data (truncated or non-docs HTML)", "retryable": True}
         return {"state": "failed", "reason": "no_markdown (no Markdown, release notes or API page)"}
     rel, files, title, form = res
     return {"state": "ok", "rel": rel, "files": files, "title": title, "form": form,

@@ -805,6 +805,53 @@ class TestHardening(Base):
                 refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "anthropic"], repo=self.repo, http=common.Http(self.cache / "http", get=flaky_h))
         self.assertEqual((n_h[0], {c["url"]: c["state"] for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}[u]), (2, "ok"))
 
+    def test_bad_200_safe_offline_url_retry_all_sources_and_blog_url_feed(self):
+        # Anthropic cut-off 200: --offline and --url <other> must not crash; plain rerun retries -> ok
+        u1, u2 = "https://www.anthropic.com/news/cut-one", "https://www.anthropic.com/news/other-two"
+        n_a, sm_a = [0], f"<urlset><url><loc>{u1}</loc></url><url><loc>{u2}</loc></url></urlset>".encode()
+        def web_a(url):
+            if url == anthropic.SITEMAPS[0]: return 200, url, "application/xml", sm_a
+            if url in anthropic.SITEMAPS[1:]: return 200, url, "application/xml", b"<urlset/>"
+            if url == u1: n_a[0] += 1; return 200, url, "text/html", (b"<html><body>cut" if n_a[0] == 1 else ARTICLE.encode())
+            return (200, url, "text/html", ARTICLE.encode()) if url == u2 else (404, url, "text/html", b"")
+        def run(args, fn):
+            with contextlib.redirect_stdout(io.StringIO()):
+                return refresh_all.main(["--cache", str(self.cache), "--date", DATE] + args, repo=self.repo, http=common.Http(self.cache / "http", get=fn, offline="--offline" in args))
+        self.cache = self.tmp / "r-a"
+        run(["--source", "anthropic"], web_a)
+        run(["--source", "anthropic", "--offline"], web_a)
+        run(["--source", "anthropic", "--url", u2], web_a)
+        run(["--source", "anthropic"], web_a)
+        self.assertEqual((n_a[0], {c["url"]: c["state"] for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}[u1]), (2, "ok"))
+        # palantir-docs: no __NEXT_DATA__ retries -> ok; __NEXT_DATA__ with no markdown stays failed
+        self.cache, n_d, ds = self.tmp / "r-d", {"bad": 0, "nomd": 0}, docs_site()
+        u_bad, u_nomd = DOCS + "/foundry/ontology/links/", DOCS + "/foundry/ontology/nomd/"
+        ds[DOCS + "/foundry/ontology/overview/"] = (200, next_page({"sidebarNavProps": [link(DOCS + "/foundry/ontology/overview/", "O"), link(u_bad, "L"), link(u_nomd, "N")]}))
+        good_doc = ds[u_bad][1]
+        def web_d(url):
+            if url == u_bad: n_d["bad"] += 1; return 200, url, "text/html", (b"<html><body>cut" if n_d["bad"] == 1 else good_doc)
+            if url == u_nomd: n_d["nomd"] += 1; return 200, url, "text/html", next_page({})
+            s, b = ds.get(url, (404, b"")); return s, url, "text/html", b if isinstance(b, bytes) else b.encode()
+        run(["--source", "palantir-docs"], web_d); run(["--source", "palantir-docs"], web_d)
+        dc = {c["url"]: c["state"] for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertEqual((n_d["bad"], dc[u_bad], n_d["nomd"], dc[u_nomd]), (2, "ok", 1, "failed"))
+        # palantir-blog: cut-off Wayback 200 retries -> ok; --url feed-only post -> new (rss)
+        self.cache, p_cut, p_rss = self.tmp / "r-b", "https://blog.palantir.com/cut-0123456789ab", "https://blog.palantir.com/rss-fedcba987654"
+        n_b, good_b = [0], '<html><head><script type="application/ld+json">{"datePublished":"2026-12-01T00:00:00Z"}</script></head><body><article><h1 data-testid="storyTitle" id="a">T</h1><p id="b">Body</p></article></body></html>'
+        feed_xml = f'<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><item><title>R</title><link>{p_rss}</link><dc:creator>P</dc:creator><pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate><content:encoded><![CDATA[<p>Feed</p>]]></content:encoded></item></channel></rss>'
+        def web_b(url):
+            if url == blog.SITEMAP: return 200, url, "application/xml", f"<urlset><url><loc>{p_cut}</loc></url></urlset>".encode()
+            if url == blog.FEED: return 200, url, "application/xml", feed_xml.encode()
+            if url == f"https://web.archive.org/web/2026id_/{p_cut}":
+                n_b[0] += 1; return 200, url, "text/html", (b"<html><body><article><p>cut" if n_b[0] == 1 else good_b.encode())
+            return 404, url, "text/html", b""
+        run(["--source", "palantir-blog"], web_b); run(["--source", "palantir-blog"], web_b)
+        self.assertEqual((n_b[0], {f["url"]: f["state"] for f in common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")}[p_cut]), (2, "ok"))
+        self.cache = self.tmp / "r-b-rss"
+        run(["--source", "palantir-blog", "--url", p_rss], web_b)
+        self.assertEqual(common.read_jsonl(self.cache / "palantir-blog/plan.jsonl")[0]["state"], "new")
+        self.assertEqual(common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")[0]["route"], "rss")
+
 
 if __name__ == "__main__":
     unittest.main()

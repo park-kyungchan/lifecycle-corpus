@@ -170,19 +170,24 @@ def fetch_one(ctx, entry):
     rec = {"url": url, "state": "failed", "route": "wayback", "raw_url": via}
     if meta and meta.get("status") == 200:
         text = raw_file(ctx, url, "wayback").read_text("utf-8", "replace")
-        if pages().read_blog_html(text) is not None:
+        if not re.search(r"</(?:body|html)\s*>", text, re.I):
+            rec.update(reason="truncated HTML (missing </body> and </html>)", retryable=True, file=str(raw_file(ctx, url, "wayback")))
+        elif pages().read_blog_html(text) is not None:
             rec.update(state="ok", raw_url=meta.get("final") or via, status=200, bytes=meta.get("bytes"),
                        sha256=meta.get("sha256"), fetched_at=meta.get("fetched_at"), file=str(raw_file(ctx, url, "wayback")))
             return rec
-        rec["reason"] = "the snapshot holds no post"
+        else:
+            rec.update(reason="the snapshot holds no post", retryable=True, file=str(raw_file(ctx, url, "wayback")))
     else:
         rec["reason"] = (meta or {}).get("reason") or f"wayback http {(meta or {}).get('status')}"
     feed = ctx.dir / "discover" / "feed.xml"
-    if feed.is_file() and any(link == url for link, _, _ in feed_items(feed.read_bytes())):
+    fmeta = ctx.http.fetch(FEED, feed)
+    if fmeta and fmeta.get("status") == 200 and any(link == url for link, _, _ in feed_items(feed.read_bytes())):
         data = feed.read_bytes()
         rec.update(state="ok", route="rss", raw_url=FEED, status=200, bytes=len(data), sha256=common.sha256(data),
-                   fetched_at=(ctx.http.fetch(FEED, feed) or {}).get("fetched_at"), file=str(feed))
+                   fetched_at=fmeta.get("fetched_at"), file=str(feed))
         rec.pop("reason", None)
+        rec.pop("retryable", None)
     return rec
 
 

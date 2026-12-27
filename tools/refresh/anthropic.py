@@ -140,7 +140,6 @@ def convert_one(ctx, fetched, rec, entry):
     res = html().page(final, pathlib.Path(fetched["file"]).read_bytes(), ctx.date, fetched.get("route") or "direct")
     if res["state"] != "ok":
         if "truncated html" in res.get("reason", ""):
-            ctx.http.invalidate(fetched["file"])
             res["retryable"] = True
         return res
     if rec and rec.get("path"):

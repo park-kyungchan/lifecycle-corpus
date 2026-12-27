@@ -356,10 +356,10 @@ def diff(ctx):
         item, rec = listed.get(url), known.get(url)
         entry = {"url": url, "state": None, "path": rec.get("path") if rec else None,
                  "kind": (item or {}).get("kind") or (rec or {}).get("kind"), "date": (item or {}).get("date")}
-        conv_raw = converted.get(url)
-        conv_retry = bool(conv_raw and conv_raw.get("retryable") and not ctx.http.offline)
+        frec, conv_raw = fetched.get(url), converted.get(url)
+        conv_retry = bool(not ctx.http.offline and ((conv_raw and conv_raw.get("retryable")) or (conv_raw is None and frec and frec.get("retryable"))))
         conv = None if conv_retry else conv_raw
-        retryable = (url in fetched and conv is None and not ctx.http.offline and is_transient_fetch(fetched[url]))
+        retryable = bool(frec and conv is None and not ctx.http.offline and (is_transient_fetch(frec) or frec.get("retryable")))
         if url in excluded and not (rec and rec.get("path")):
             entry["state"] = "excluded"
         elif conv is not None and conv.get("state") == "excluded" and not (rec and rec.get("path")):
@@ -440,8 +440,12 @@ def fetch(ctx):
         report(ctx, "fetch", {"to fetch": [e["url"] for e in todo]} if todo else {})
         return []
     old = {f["url"]: f for f in read_jsonl(ctx.dir / "fetched.jsonl")}
+    conv = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
     for e in todo:
-        old[e["url"]] = ctx.source.fetch_one(ctx, e)
+        u = e["url"]
+        if not ctx.http.offline and (old.get(u, {}).get("retryable") or conv.get(u, {}).get("retryable")) and old.get(u, {}).get("file"):
+            ctx.http.invalidate(old[u]["file"])
+        old[u] = ctx.source.fetch_one(ctx, e)
     rows = [old[u] for u in sorted(old)]
     write_jsonl(ctx.dir / "fetched.jsonl", rows)
     groups = {}

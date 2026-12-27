@@ -349,6 +349,10 @@ def build(dirs, de16_text=None, root=ROOT):
                                      "length": fm["duration"], "file": p.name}
                 print(f"kept {p.relative_to(root).as_posix()} (no captions in the given dirs)")
                 continue
+            if fm and fm.get("captions") == cy.MULTIMODAL:
+                rows[folder][vid] = {"date": fm["upload_date"], "id": vid, "title": fm["title"], "length": fm["duration"], "file": p.name}
+                print(f"kept {p.relative_to(root).as_posix()} (multimodal gemini-vertex transcript preserved)")
+                continue
             p.unlink()
             stats["removed"] += 1
             print(f"removed {p.relative_to(root).as_posix()}")

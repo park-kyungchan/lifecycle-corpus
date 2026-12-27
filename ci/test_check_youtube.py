@@ -256,6 +256,10 @@ class BuildTest(Base):
         self.build()
         self.assertTrue((self.root / moved).is_file())
         self.assertFalse((self.root / rel).exists())
+        # Sparse info.json (no upload_date) must never unlink a gemini-vertex transcript
+        self.video(info("newCxb00001", date=None))
+        self.build()
+        self.assertTrue((self.root / moved).is_file())
         self.assertEqual(self.run_check()[0], 0)
 
     def test_palantirdev_uses_channel_cutoff_2024_01_01(self):
