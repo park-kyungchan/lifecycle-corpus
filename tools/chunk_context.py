@@ -1,8 +1,8 @@
 """Give each chunk of an index a context and the questions it answers, by a Vertex batch job (R39).
 
   python3 -I -B tools/chunk_context.py requests --index PATH --out FILE [--limit N] [--seed S]
-                                       [--gold F] [--only-missing --model M] [--corpus-root DIR]
-                                       [--max-output-tokens N]
+                                       [--gold F] [--only-missing (--model M[,M2...] | --any-model)]
+                                       [--corpus-root DIR] [--max-output-tokens N]
   python3 -I -B tools/chunk_context.py ingest --index PATH --predictions FILE --model M
   python3 -I -B tools/chunk_context.py pilot-score --index PATH --gold F --model M [--corpus-root DIR]
 
@@ -29,8 +29,10 @@ requests  writes one JSON line per selected chunk, a Vertex AI generateContent b
           a deciding range of a gold row, in the gold file's order; --limit N writes at most N
           requests, those gold chunks then the other chunks ordered by SHA-256 of
           `<seed>:<chunk key>` (--seed S, default 0); without --limit every chunk in index order
-          (path bytes, first line, last line). --only-missing --model M leaves out a chunk that
-          already has a row of model M and PROMPT_VERSION at the chunk's SHA-256, before the limit.
+          (path bytes, first line, last line). --only-missing --model M[,M2...] leaves out a chunk
+          that already has a row of any listed model and PROMPT_VERSION at the chunk's SHA-256
+          (matching tools/build_fts.py); --only-missing --any-model leaves out a chunk that already
+          has a row of ANY model and PROMPT_VERSION at the chunk's SHA-256, before the limit.
           Prints `requests: <n> chunks, <bytes> bytes, <skipped captions> caption chunks skipped`.
 ingest    reads Vertex batch output lines (the request echoed, `response` with candidates, or an
           error in `status`), recovers the chunk key and prompt version from the first two prompt
@@ -115,14 +117,14 @@ CREATE TABLE IF NOT EXISTS chunk_context (
 """
 USAGE = (
     "usage: python3 -I -B tools/chunk_context.py requests --index PATH --out FILE [--limit N] [--seed S]"
-    " [--gold F] [--only-missing --model M] [--corpus-root DIR]\n"
+    " [--gold F] [--only-missing (--model M[,M2...] | --any-model)] [--corpus-root DIR]\n"
     "                                         [--max-output-tokens N]\n"
     "       python3 -I -B tools/chunk_context.py ingest --index PATH --predictions FILE --model M\n"
     "       python3 -I -B tools/chunk_context.py pilot-score --index PATH --gold F --model M"
     " [--corpus-root DIR]\n")
 OPTIONS = {
     "requests": {"--index": True, "--out": True, "--limit": False, "--seed": False, "--gold": False,
-                 "--only-missing": None, "--model": False, "--corpus-root": False,
+                 "--only-missing": None, "--model": False, "--any-model": None, "--corpus-root": False,
                  "--max-output-tokens": False},
     "ingest": {"--index": True, "--predictions": True, "--model": True},
     "pilot-score": {"--index": True, "--gold": True, "--model": True, "--corpus-root": False},
@@ -183,8 +185,17 @@ def parse(argv):
     if command == "requests":
         if "--seed" in opts and "--limit" not in opts:
             raise Refusal("usage", "--seed goes with --limit")
-        if ("--only-missing" in opts) != ("--model" in opts):
-            raise Refusal("usage", "--only-missing and --model go together")
+        has_om = "--only-missing" in opts
+        has_model = "--model" in opts
+        has_any = "--any-model" in opts
+        if has_any and not has_om:
+            raise Refusal("usage", "--any-model requires --only-missing")
+        if has_any and has_model:
+            raise Refusal("usage", "--any-model and --model are mutually exclusive")
+        if has_om != (has_model or has_any):
+            raise Refusal("usage", "--only-missing requires either --model or --any-model")
+        if has_model and (not opts["--model"] or any(not m.strip() for m in opts["--model"].split(","))):
+            raise Refusal("usage", "--model is not empty and takes no empty comma-separated entry")
     return command, opts
 
 
@@ -238,13 +249,26 @@ def index_chunks(conn):
     return out
 
 
-def done_keys(conn, names, model, version=None):
+def done_keys(conn, names, model=None, version=None, any_model=False):
     if "chunk_context" not in names:
         return set()
     version = version or PROMPT_VERSION
+    if any_model:
+        return {tuple(r) for r in conn.execute(
+            "SELECT path, start_line, end_line, sha256 FROM chunk_context WHERE prompt_version=?",
+            (version,))}
+    models = [m.strip() for m in (model or "").split(",") if m.strip()]
+    if not models:
+        return set()
+    if len(models) == 1:
+        return {tuple(r) for r in conn.execute(
+            "SELECT path, start_line, end_line, sha256 FROM chunk_context WHERE model=? AND prompt_version=?",
+            (models[0], version))}
+    placeholders = ", ".join("?" for _ in models)
     return {tuple(r) for r in conn.execute(
-        "SELECT path, start_line, end_line, sha256 FROM chunk_context WHERE model=? AND prompt_version=?",
-        (model, version))}
+        f"SELECT path, start_line, end_line, sha256 FROM chunk_context"
+        f" WHERE prompt_version=? AND model IN ({placeholders})",
+        (version, *models))}
 
 
 # ---------------------------------------------------------------- working copy
@@ -471,7 +495,10 @@ def cmd_requests(opts, out, err):
     conn, names = open_index(opts["--index"])
     try:
         chunks = index_chunks(conn)
-        skip = done_keys(conn, names, opts["--model"]) if "--only-missing" in opts else set()
+        if "--only-missing" in opts:
+            skip = done_keys(conn, names, opts.get("--model"), any_model=("--any-model" in opts))
+        else:
+            skip = set()
     finally:
         conn.close()
     wc = WorkingCopy(opts.get("--corpus-root") or ROOT)
@@ -480,6 +507,11 @@ def cmd_requests(opts, out, err):
     chosen, captions, other = select(chunks, wc, gold, limit, int(opts.get("--seed", "0")), skip)
     tokens = int(opts.get("--max-output-tokens", MAX_OUTPUT_TOKENS))
     size = write_out(opts["--out"], [request_line(c, wc, tokens) for c in chosen])
+    if "--only-missing" in opts and skip:
+        already = sum(1 for c in chunks if (c["path"], c["start_line"], c["end_line"], c["sha256"]) in skip
+                      and wc.state(c) == "ok")
+        if already:
+            err.write(f"chunk_context: {already} chunks left out: already contextualized\n")
     if other:
         err.write(f"chunk_context: {other} chunks left out: working file changed, missing or outside the roots\n")
     out.write(f"requests: {len(chosen)} chunks, {size} bytes, {captions} caption chunks skipped\n")
