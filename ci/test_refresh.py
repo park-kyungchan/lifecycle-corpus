@@ -373,6 +373,11 @@ ARTICLE = ('<html><head><title>x</title><script type="application/ld+json">'
 LISTING = '<html><body><main><h1>News</h1><p>All the news.</p></main></body></html>'
 
 
+SM0_STUB = "<urlset><url><loc>https://www.anthropic.com/news/stub-keep</loc></url></urlset>"
+SM1_STUB = "<urlset><url><loc>https://claude.com/customers/stub-keep</loc></url></urlset>"
+SM2_STUB = "<urlset><url><loc>https://claude.dev/blog/stub-keep/</loc></url></urlset>"
+
+
 class TestAnthropic(Base):
     NEWS = "https://www.anthropic.com/news/widget-eight"
 
@@ -383,8 +388,8 @@ class TestAnthropic(Base):
               '<url><loc>https://www.anthropic.com/news/tagged</loc></url>'
               '<url><loc>https://www.anthropic.com/legal/terms</loc></url>'
               '<url><loc>https://www.anthropic.com/research/team/alignment</loc></url></urlset>')
-        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-                anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"), self.NEWS: (200, ARTICLE),
+        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, SM1_STUB),
+                anthropic.SITEMAPS[2]: (200, SM2_STUB), self.NEWS: (200, ARTICLE),
                 "https://www.anthropic.com/news/tagged": (200, LISTING)}
 
     def fixture(self):
@@ -393,7 +398,9 @@ class TestAnthropic(Base):
         for name in ("check_palantir.py", "check_anthropic.py"):
             shutil.copy2(ROOT / "ci" / name, self.repo / "ci" / name)
         write(self.repo, "anthropic/raw/fetch-logs/not-obtained.jsonl",
-              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n')
+              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n'
+              '{"url": "https://claude.com/customers/stub-keep", "reason": "fixture stub"}\n'
+              '{"url": "https://claude.dev/blog/stub-keep/", "reason": "fixture stub"}\n')
         rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
         rows.append({"path": "anthropic/raw/fetch-logs/not-obtained.jsonl",
                      "sha256": sha((self.repo / "anthropic/raw/fetch-logs/not-obtained.jsonl").read_bytes()),
@@ -457,17 +464,17 @@ class TestAnthropic(Base):
                          {self.NEWS: "ok", "https://www.anthropic.com/news/tagged": "excluded"})
         sums = dict(reversed(line.split("  ", 1)) for line in (self.repo / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(sums[rel], sha((self.repo / rel).read_bytes()))
-        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 2, failed 1, unlisted 4; 4 files written", out)
+        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 4, failed 1, unlisted 4; 4 files written", out)
         self.assertIn("anthropic convert: excluded 1, converted 1", out)
         self.assertIn("render anthropic: exit 0", out)
         self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-500:])
         # the same cache after the apply: the new copy is unchanged, the listing page excluded
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
-        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 2, failed 1", out)
+        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 4, failed 1", out)
         # a new cache: the listing page is excluded by the fetch log of the apply
         shutil.rmtree(self.cache)
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
-        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 2", out)
+        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 4", out)
 
     # R13, R14
     def test_a_changed_copy_is_replaced_through_tools_refresh_py_with_root_anthropic(self):
@@ -628,8 +635,8 @@ class TestHardening(Base):
         write(self.repo, "SHA256SUMS", "")
         site = docs_site()
         site[anthropic.SITEMAPS[0]] = (503, "")
-        site[anthropic.SITEMAPS[1]] = (200, "<urlset></urlset>")
-        site[anthropic.SITEMAPS[2]] = (200, "<urlset></urlset>")
+        site[anthropic.SITEMAPS[1]] = (200, SM1_STUB)
+        site[anthropic.SITEMAPS[2]] = (200, SM2_STUB)
         with self.assertRaises(SystemExit):
             self.run_all(["--source", "palantir-docs", "--source", "anthropic", "--apply"], Web(site))
         # First source must NOT have applied anything
@@ -672,7 +679,7 @@ class TestHardening(Base):
         u_a = "https://claude.com/resources/articles/u"
         write(self.repo, "anthropic/index/sources.jsonl", common.dump_jsonl([{"url": u_a, "kind": "resource-article", "path": "anthropic/u.md"}]))
         write(self.repo, "anthropic/index/manifest.jsonl", common.dump_jsonl([{"path": "anthropic/u.md", "class": "writing", "source": u_a, "copied": "2026-12-01"}]))
-        web_u = Web({anthropic.SITEMAPS[0]: (200, "<urlset/>"), anthropic.SITEMAPS[1]: (200, f"<urlset><url><loc>{u_a}</loc></url></urlset>"), anthropic.SITEMAPS[2]: (200, "<urlset/>")})
+        web_u = Web({anthropic.SITEMAPS[0]: (200, SM0_STUB), anthropic.SITEMAPS[1]: (200, f"<urlset><url><loc>{u_a}</loc></url></urlset>"), anthropic.SITEMAPS[2]: (200, SM2_STUB)})
         self.assertIn("recheck 1", self.run_all(["--source", "anthropic", "--dry-run", "--recheck"], web_u)[1])
         self.cache = self.tmp / "cache-docs"
         # palantir-docs default is delta-first (RECHECK=False), prints not compared: N, --recheck checks all
@@ -707,8 +714,8 @@ class TestHardening(Base):
               f'<url><loc>{u2}</loc><lastmod>2026-12-02</lastmod></url></urlset>')
         web = Web({
             anthropic.SITEMAPS[0]: (200, sm),
-            anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-            anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"),
+            anthropic.SITEMAPS[1]: (200, SM1_STUB),
+            anthropic.SITEMAPS[2]: (200, SM2_STUB),
             u1: (200, ARTICLE),
             u2: (200, ARTICLE),
         })
@@ -729,8 +736,8 @@ class TestHardening(Base):
               f'<url><loc>{u1}</loc><lastmod>2026-12-02</lastmod></url></urlset>')
         web = Web({
             anthropic.SITEMAPS[0]: (200, sm),
-            anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-            anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"),
+            anthropic.SITEMAPS[1]: (200, SM1_STUB),
+            anthropic.SITEMAPS[2]: (200, SM2_STUB),
             u1: (200, ARTICLE),
         })
         code, out = self.run_all(["--source", "anthropic", "--apply"], web)
@@ -798,7 +805,8 @@ class TestHardening(Base):
         self.cache, u, n_h = self.tmp / "c-html", "https://www.anthropic.com/news/widget-eight", [0]
         def flaky_h(url):
             if url == anthropic.SITEMAPS[0]: return 200, url, "application/xml", f"<urlset><url><loc>{u}</loc></url></urlset>".encode()
-            if url in anthropic.SITEMAPS[1:]: return 200, url, "application/xml", b"<urlset/>"
+            if url == anthropic.SITEMAPS[1]: return 200, url, "application/xml", SM1_STUB.encode()
+            if url == anthropic.SITEMAPS[2]: return 200, url, "application/xml", SM2_STUB.encode()
             if url != u: return 404, url, "text/html", b""
             n_h[0] += 1; return 200, url, "text/html", (b"<html><body>cut" if n_h[0] == 1 else ARTICLE.encode())
         for _ in range(2):
@@ -812,7 +820,8 @@ class TestHardening(Base):
         n_a, sm_a = [0], f"<urlset><url><loc>{u1}</loc></url><url><loc>{u2}</loc></url></urlset>".encode()
         def web_a(url):
             if url == anthropic.SITEMAPS[0]: return 200, url, "application/xml", sm_a
-            if url in anthropic.SITEMAPS[1:]: return 200, url, "application/xml", b"<urlset/>"
+            if url == anthropic.SITEMAPS[1]: return 200, url, "application/xml", SM1_STUB.encode()
+            if url == anthropic.SITEMAPS[2]: return 200, url, "application/xml", SM2_STUB.encode()
             if url == u1: n_a[0] += 1; return 200, url, "text/html", (b"<html><body>cut" if n_a[0] == 1 else ARTICLE.encode())
             return (200, url, "text/html", ARTICLE.encode()) if url == u2 else (404, url, "text/html", b"")
         def run(args, fn):
@@ -874,14 +883,15 @@ class TestHardening(Base):
         u_a, n_a = "https://www.anthropic.com/news/empty-one", [0]
         def wa(url):
             if url == anthropic.SITEMAPS[0]: return 200, url, "application/xml", f"<urlset><url><loc>{u_a}</loc></url></urlset>".encode()
-            if url in anthropic.SITEMAPS[1:]: return 200, url, "application/xml", b"<urlset/>"
+            if url == anthropic.SITEMAPS[1]: return 200, url, "application/xml", SM1_STUB.encode()
+            if url == anthropic.SITEMAPS[2]: return 200, url, "application/xml", SM2_STUB.encode()
             if url != u_a: return 404, url, "text/html", b""
             n_a[0] += 1; return 200, url, "text/html", (b"" if n_a[0] == 1 else ARTICLE.encode())
         self.cache = self.tmp / "c-ea"
         for _ in range(2):
             with contextlib.redirect_stdout(io.StringIO()):
                 refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "anthropic"], repo=self.repo, http=common.Http(self.cache / "http", get=wa))
-        self.assertEqual((n_a[0], common.read_jsonl(self.cache / "anthropic/fetched.jsonl")[0]["state"]), (2, "ok"))
+        self.assertEqual((n_a[0], {f["url"]: f["state"] for f in common.read_jsonl(self.cache / "anthropic/fetched.jsonl")}[u_a]), (2, "ok"))
         self.cache, ds, n_d = self.tmp / "c-ed", docs_site(), [0]
         u_d = DOCS + "/foundry/ontology/links/"
         def wd(url):
@@ -937,10 +947,252 @@ class TestHardening(Base):
         for tag, st in (("404", 404), ("410", 410)):
             self.cache = self.tmp / f"fb-{tag}"
             run(["--source", "palantir-docs", "--dry-run"], Web({**docs_site(), gone_u1: (st, ""), gone_u2: (st, "")}))
-            self.assertEqual({e["url"]: e["state"] for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}[gone_u1], "removed")
+            self.assertEqual({e["url"]: e["state"] for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}[gone_u1], "unlisted")
         for tag, over in (("fb503", {gone_u1: (503, ""), gone_u2: (503, "")}), ("q404", {DOCS + "/foundry/ontology/overview/": (404, "")})):
             self.cache = self.tmp / f"fb-{tag}"
             with self.assertRaises(SystemExit): run(["--source", "palantir-docs", "--dry-run"], Web({**docs_site(), **over}))
+
+
+class TestWhole126Mends(Base):
+    def _rw(self, pages):
+        class RW(Web):
+            def __call__(self, url):
+                self.calls.append(url)
+                if url in self.pages:
+                    v = self.pages[url]
+                    b = v[1]
+                    b = b if isinstance(b, bytes) else b.encode("utf-8")
+                    return v[0], (v[2] if len(v) > 2 else url), "text/html", b
+                return 404, url, "text/html", b"nf"
+        return RW(pages)
+
+    def _p(self, md, title, slug, side=(), bar=("/foundry/ontology/overview/",)):
+        return next_page(dict(navBarProps={"items": [link(u, u) for u in bar]},
+                              sidebarNavProps={"items": [link(u, u) for u in side]},
+                              markdown=md, metadata={"data": {"pageTitle": title, "slug": slug}}))
+
+    def _api_section_repo(self):
+        docs_repo(self.repo)
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        m = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        for i in range(5):
+            n = f"p{i}"
+            rel = f"palantir/docs/foundry/api/{n}.md"
+            d = (docs.pages().front_matter(n, f"/foundry/api/{n}/", "2026-11-01") + f"# {n}\n").encode("utf-8")
+            write(self.repo, rel, d)
+            u = f"{DOCS}/foundry/api/{n}/"
+            pg.append({"url": u, "section": "foundry/api", "title": n, "path": rel})
+            m.append({"path": rel, "sha256": sha(d), "class": "documentation", "source": u, "copied": "2026-11-01", "title": n, "former": []})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(m, key=lambda r: r["path"]))
+
+    def test_m1_dead_fallback_section_marks_unlisted_not_removed_and_partial_hit_reaches(self):
+        self._api_section_repo()
+        # Case A: first two known pages return 404 -> ALL 5 stay unlisted, none removed
+        w = dict(docs_site())
+        for i in range(2, 5):
+            w[f"{DOCS}/foundry/api/p{i}/"] = (200, self._p(f"# p{i}\n", f"p{i}", f"/foundry/api/p{i}/", side=[f"/foundry/api/p{j}/" for j in range(2, 5)]))
+        self.cache = self.tmp / "m1-all-gone"
+        self.run_all(["--source", "palantir-docs", "--dry-run"], self._rw(w))
+        states = {e["url"]: e["state"] for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        for i in range(5):
+            self.assertEqual(states[f"{DOCS}/foundry/api/p{i}/"], "unlisted")
+        # Neighbor Case B: try 1 returns 404, try 2 returns 200 listing p2..p4 -> p0,p1 removed, p2..p4 NOT removed
+        w2 = dict(docs_site())
+        w2[f"{DOCS}/foundry/api/p1/"] = (200, self._p("# p1\n", "p1", "/foundry/api/p1/", side=[f"/foundry/api/p{j}/" for j in range(1, 5)]))
+        self.cache = self.tmp / "m1-second-lives"
+        self.run_all(["--source", "palantir-docs", "--dry-run"], self._rw(w2))
+        states2 = {e["url"]: e["state"] for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(states2[f"{DOCS}/foundry/api/p0/"], "removed")
+        for i in range(1, 5):
+            self.assertNotIn(states2.get(f"{DOCS}/foundry/api/p{i}/"), ("removed", "unlisted"))
+
+    def test_m2_copied_docs_page_redirect_fails_without_overwriting(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        target = self.repo / "palantir/docs/foundry/ontology/objects.md"
+        before = target.read_text(encoding="utf-8")
+        w = dict(docs_site())
+        w[DOCS + "/foundry/ontology/objects/"] = (200, w[DOCS + "/foundry/ontology/overview/"][1], DOCS + "/foundry/ontology/overview/")
+        self.cache = self.tmp / "m2"
+        self.run_all(["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/objects/", "--apply"], self._rw(w))
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        rec = conv[DOCS + "/foundry/ontology/objects/"]
+        self.assertEqual(rec["state"], "failed")
+        self.assertIn("overview", rec["reason"])
+        self.assertEqual(target.read_text(encoding="utf-8"), before)
+
+    def test_m3_empty_and_out_of_scope_sitemaps_abort_and_invalidate(self):
+        TestAnthropic.fixture(self)
+        for tag, body in (
+            ("empty", "<urlset></urlset>"),
+            ("oos", "<urlset><url><loc>https://claude.com/pricing</loc></url></urlset>"),
+        ):
+            self.cache = self.tmp / f"m3-{tag}"
+            pages = {sm: (200, body) for sm in anthropic.SITEMAPS}
+            with self.assertRaises(SystemExit) as cm:
+                self.run_all(["--source", "anthropic", "--dry-run"], self._rw(pages))
+            self.assertIn("no pages in scope", str(cm.exception))
+            for sm in anthropic.SITEMAPS:
+                host = sm.split("/")[2]
+                self.assertFalse((self.cache / "anthropic/discover" / f"{host}-sitemap.xml.meta.json").exists())
+
+    def test_m4_new_docs_url_redirect_and_chain_no_duplicate_path(self):
+        docs_repo(self.repo)
+        L = DOCS + "/foundry/ontology/links/"
+        w = dict(docs_site())
+        side = ["/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/", "/foundry/ontology/links-old/", "/foundry/ontology/links-older/"]
+        w[DOCS + "/foundry/ontology/overview/"] = (200, self._p("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview", "/foundry/ontology/overview/", side=side))
+        w[DOCS + "/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=side))
+        w[DOCS + "/foundry/ontology/links-old/"] = (200, w[L][1], L)
+        w[DOCS + "/foundry/ontology/links-older/"] = (200, w[L][1], L)
+        self.cache = self.tmp / "m4"
+        self.run_all(["--source", "palantir-docs", "--apply"], self._rw(w))
+        paths = [r["path"] for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl") if r.get("path")]
+        self.assertEqual(len(paths), len(set(paths)), paths)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertEqual(conv[DOCS + "/foundry/ontology/links-old/"]["state"], "failed")
+        self.assertIn("links", conv[DOCS + "/foundry/ontology/links-old/"]["reason"])
+
+    def test_m5_convert_exception_is_per_page_retryable(self):
+        TestAnthropic.fixture(self)
+        site = TestAnthropic.site(TestAnthropic)
+        bad_url = "https://www.anthropic.com/news/widget-nine"
+        site[anthropic.SITEMAPS[0]] = (
+            200,
+            site[anthropic.SITEMAPS[0]][1].replace("</urlset>", f"<url><loc>{bad_url}</loc></url></urlset>"),
+        )
+        site[bad_url] = (200, ARTICLE.replace("Widget Eight", "Widget Nine"))
+        orig_page = anthropic.html().page
+        calls = {"n": 0}
+        class FlakyHtml:
+            def page(self, cu, raw, date, route="direct"):
+                if cu == bad_url and calls["n"] == 0:
+                    calls["n"] += 1
+                    raise TypeError("boom in parser")
+                return orig_page(cu, raw, date, route)
+        saved_html = anthropic.html
+        try:
+            anthropic.html = lambda: FlakyHtml()
+            self.cache = self.tmp / "m5"
+            self.run_all(["--source", "anthropic"], self._rw(site))
+            conv = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
+            self.assertEqual(conv[bad_url]["state"], "failed")
+            self.assertTrue(conv[bad_url].get("retryable"))
+            # Rerun with same cache succeeds once parser stops raising
+            self.run_all(["--source", "anthropic"], self._rw(site))
+            conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
+            self.assertEqual(conv2[bad_url]["state"], "ok")
+        finally:
+            anthropic.html = saved_html
+
+    def test_m6_corrupt_meta_and_atomic_write(self):
+        docs_repo(self.repo)
+        self.cache = self.tmp / "m6"
+        w = self._rw(docs_site())
+        hp = common.Http(self.cache / "http", get=w)
+        dest = self.cache / "http/p.html"
+        hp.fetch(DOCS + "/foundry/", dest)
+        meta_path = dest.with_name(dest.name + ".meta.json")
+        meta_path.write_bytes(b"{trunc")
+        # Offline treats corrupt meta as absent (None)
+        hp_off = common.Http(self.cache / "http", get=w, offline=True)
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        # Online refetches and repairs meta atomically
+        rec = hp.fetch(DOCS + "/foundry/", dest)
+        self.assertEqual(rec["status"], 200)
+        self.assertEqual(json.loads(meta_path.read_text(encoding="utf-8"))["status"], 200)
+        # Corrupt cache jsonl names the file path in the error
+        bad_jl = self.cache / "palantir-docs/fetched.jsonl"
+        bad_jl.parent.mkdir(parents=True, exist_ok=True)
+        bad_jl.write_bytes(b"{bad")
+        with self.assertRaises(ValueError) as cm:
+            common.read_jsonl(bad_jl)
+        self.assertIn("fetched.jsonl", str(cm.exception))
+
+    def test_m7_empty_anthropic_page_refused_as_failed_retryable(self):
+        h = anthropic.html()
+        cases = (
+            ("https://claude.com/customers/acme", b'<html><body><div id="root"></div></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><body><div id="root"></div></body></html>'),
+            # Defect #1: <title> present on JS shell must not bypass empty-page check via "# <title>"
+            ("https://claude.com/customers/acme", b'<html><head><title>Acme | Claude</title></head><body><div id="root"></div></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><head><title>Post</title></head><body><div id="root"></div></body></html>'),
+            # Defects #2 & #7: empty/JS shell on anthropic.com/news/* must be retryable failed (not excluded / TypeError)
+            ("https://www.anthropic.com/news/widget", b'<html><head><title>Widget | Anthropic</title></head><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><body><div id="root"></div></body></html>'),
+            # Unclosed <title> must not raise AttributeError
+            ("https://claude.dev/blog/x/", b'<html><head><title>Unclosed</head><body></body></html>'),
+        )
+        for u, body in cases:
+            res = h.page(u, body, DATE)
+            self.assertEqual(res["state"], "failed", (u, body, res))
+            self.assertTrue(res.get("retryable"), (u, body, res))
+
+    def test_adversary_cache_and_listing_guards(self):
+        import types
+        docs_repo(self.repo)
+        self.cache = self.tmp / "adv"
+        w = self._rw(docs_site())
+        hp = common.Http(self.cache / "http", get=w)
+        dest = self.cache / "http/p.html"
+        hp.fetch(DOCS + "/foundry/", dest)
+        meta_path = dest.with_name(dest.name + ".meta.json")
+        # Defect #10: orphan meta (200 with missing body)
+        dest.unlink()
+        hp_off = common.Http(self.cache / "http", get=w, offline=True)
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        self.assertEqual(hp.fetch(DOCS + "/foundry/", dest)["status"], 200)
+        self.assertTrue(dest.is_file())
+        # Defect #11: non-int status in meta
+        meta_path.write_text('{"status": "200"}', encoding="utf-8")
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        # Defect #12: invalid UTF-8 and non-dict row in read_jsonl
+        bad_utf8 = self.cache / "palantir-docs/bad_utf8.jsonl"
+        bad_utf8.parent.mkdir(parents=True, exist_ok=True)
+        bad_utf8.write_bytes(b"\xff\xfe")
+        with self.assertRaises(ValueError) as cm:
+            common.read_jsonl(bad_utf8)
+        self.assertIn("bad_utf8.jsonl", str(cm.exception))
+        bad_row = self.cache / "palantir-docs/bad_row.jsonl"
+        bad_row.write_text("[]\n", encoding="utf-8")
+        with self.assertRaises(ValueError) as cm2:
+            common.read_jsonl(bad_row)
+        self.assertIn("bad_row.jsonl:1", str(cm2.exception))
+        # Defect #9: listing.json with wrong JSON types does not crash diff()
+        listing_path = self.cache / "palantir-docs/listing.json"
+        listing_path.write_text("[]", encoding="utf-8")
+        ctx = types.SimpleNamespace(dir=self.cache / "palantir-docs", repo=self.repo, source=docs, urls=None, recheck=False, recheck_all=False, dry_run=False, show=5, say=lambda *a, **k: None, http=hp_off)
+        common.write_jsonl(ctx.dir / "discovered.jsonl", [])
+        self.assertIsInstance(common.diff(ctx), list)
+        listing_path.write_text('{"complete": true, "incomplete_sections": "foundry/api"}', encoding="utf-8")
+        self.assertIsInstance(common.diff(ctx), list)
+
+    def test_adversary_removed_rows_not_flipped_and_self_sidebar_incomplete(self):
+        docs_repo(self.repo)
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        for i in range(4):
+            rel = f"palantir/docs/foundry/api/p{i}.md"
+            data = (docs.pages().front_matter(f"p{i}", f"/foundry/api/p{i}/", "2026-11-01") + f"# p{i}\n").encode()
+            write(self.repo, rel, data)
+            u = f"{DOCS}/foundry/api/p{i}/"
+            pg.append({"url": u, "section": "foundry/api", "title": f"p{i}", "path": rel})
+            row = {"path": rel, "sha256": sha(data), "class": "documentation", "source": u, "copied": "2026-11-01", "title": f"p{i}", "former": []}
+            if i < 2:
+                row["publisher_state"] = "removed"
+            man.append(row)
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+        # p0,p1 already removed (404); p2 answers with self-only sidebar (missing p3) -> p2,p3 must stay incomplete (unlisted)
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/api/p2/"] = (200, next_page(dict(navBarProps={"items": []}, sidebarNavProps={"items": [link("p2", "/foundry/api/p2/")]}, markdown="# p2\n", metadata={"data": {"pageTitle": "p2", "slug": "/foundry/api/p2/"}})))
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        # Previously removed rows are excluded from fallback tries and must not flip removed -> unlisted
+        self.assertEqual(plan.get(f"{DOCS}/foundry/api/p3/"), "unlisted")
 
 
 if __name__ == "__main__":

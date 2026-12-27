@@ -68,7 +68,42 @@ def read_jsonl(path):
     path = pathlib.Path(path)
     if not path.is_file():
         return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as e:
+        raise ValueError(f"{path}: invalid UTF-8: {e}") from e
+    rows = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError as e:
+            raise ValueError(f"{path}:{lineno}: invalid JSON: {e}") from e
+        if not isinstance(obj, dict):
+            raise ValueError(f"{path}:{lineno}: expected JSON object")
+        rows.append(obj)
+    return rows
+
+
+def atomic_write_bytes(path, data):
+    path = pathlib.Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(path, text):
+    atomic_write_bytes(path, text.encode("utf-8"))
 
 
 def dump_jsonl(rows):
@@ -76,9 +111,7 @@ def dump_jsonl(rows):
 
 
 def write_jsonl(path, rows):
-    path = pathlib.Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(dump_jsonl(rows), encoding="utf-8")
+    atomic_write_text(path, dump_jsonl(rows))
 
 
 def body_of(data):
@@ -215,11 +248,28 @@ class Http:
         dest = pathlib.Path(dest)
         meta_path = dest.with_name(dest.name + ".meta.json")
         if meta_path.is_file():
-            cached = json.loads(meta_path.read_text(encoding="utf-8"))
-            if not is_transient_status(cached.get("status")):
-                return cached
-            if self.offline:
-                return cached
+            try:
+                cached = json.loads(meta_path.read_text(encoding="utf-8"))
+                if not isinstance(cached, dict):
+                    raise ValueError("meta record is not an object")
+                st = cached.get("status")
+                if st is not None and (not isinstance(st, int) or isinstance(st, bool)):
+                    raise ValueError("meta status is not an int")
+                if st == 200 and not dest.is_file():
+                    raise ValueError("meta body file missing")
+            except (OSError, ValueError):
+                if self.offline:
+                    return None
+                try:
+                    meta_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                cached = None
+            if cached is not None:
+                if not is_transient_status(cached.get("status")):
+                    return cached
+                if self.offline:
+                    return cached
         if self.offline:
             return None
         if not robots and not self.allowed(url):
@@ -237,9 +287,8 @@ class Http:
         if is_transient_status(status):  # transient failure: never cached, retried on rerun
             meta["reason"] = "no answer" if status is None else f"http {status}"
             return meta
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(body)
-        meta_path.write_text(json.dumps(meta, ensure_ascii=False) + "\n", encoding="utf-8")
+        atomic_write_bytes(dest, body)
+        atomic_write_text(meta_path, json.dumps(meta, ensure_ascii=False) + "\n")
         return meta
 
     def invalidate(self, dest):
@@ -324,7 +373,11 @@ def discover(ctx):
     items = [seen[u] for u in sorted(seen)]
     write_jsonl(ctx.dir / "discovered.jsonl", items)
     complete = getattr(ctx, "complete", ctx.source.COMPLETE)
-    (ctx.dir / "listing.json").write_text(json.dumps({"complete": complete}) + "\n", encoding="utf-8")
+    listing = {"complete": complete}
+    incomplete_sections = getattr(ctx, "incomplete_sections", None)
+    if incomplete_sections:
+        listing["incomplete_sections"] = list(incomplete_sections)
+    atomic_write_text(ctx.dir / "listing.json", json.dumps(listing) + "\n")
     by_kind = {}
     for item in items:
         by_kind.setdefault(item.get("kind") or "page", []).append(item["url"])
@@ -343,7 +396,18 @@ def diff(ctx):
     fetched or converted without a page."""
     listed = {i["url"]: i for i in read_jsonl(ctx.dir / "discovered.jsonl")}
     listing = ctx.dir / "listing.json"
-    complete = json.loads(listing.read_text(encoding="utf-8"))["complete"] if listing.is_file() else ctx.source.COMPLETE
+    if listing.is_file():
+        try:
+            listing_data = json.loads(listing.read_text(encoding="utf-8"))
+            if not isinstance(listing_data, dict):
+                listing_data = {"complete": False}
+        except (OSError, ValueError):
+            listing_data = {"complete": False}
+    else:
+        listing_data = {"complete": ctx.source.COMPLETE}
+    complete = bool(listing_data.get("complete"))
+    raw_inc = listing_data.get("incomplete_sections")
+    incomplete_sections = {s for s in raw_inc if isinstance(s, str)} if isinstance(raw_inc, list) else set()
     known = ctx.source.known(ctx)
     excluded = ctx.source.excluded(ctx) if hasattr(ctx.source, "excluded") else set()
     converted = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
@@ -392,7 +456,7 @@ def diff(ctx):
             if ctx.urls:
                 entry["state"] = "recheck"
             else:
-                entry["state"] = "removed" if complete and ctx.source.in_scope(url) else "unlisted"
+                entry["state"] = "removed" if complete and ctx.source.in_scope(url) and (rec.get("section") not in incomplete_sections) else "unlisted"
         elif conv_retry or ctx.urls or ctx.recheck_all or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
             entry["state"] = "recheck"
         else:
@@ -402,7 +466,7 @@ def diff(ctx):
             entry["copy"] = conv.get("rel")
         plan.append(entry)
     ctx.not_compared = not_compared
-    (ctx.dir / "stats.json").write_text(json.dumps({"not_compared": not_compared}) + "\n", encoding="utf-8")
+    atomic_write_text(ctx.dir / "stats.json", json.dumps({"not_compared": not_compared}) + "\n")
     write_jsonl(ctx.dir / "plan.jsonl", plan)
     groups = {}
     for e in plan:
@@ -491,7 +555,10 @@ def convert(ctx):
             # the page ends at a copied URL (a redirect): an alias of that copy, no copy of its own
             res = {"state": "alias", "alias_of": every[match], "reason": f"redirects to {match}, a copied page"}
         else:
-            res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
+            try:
+                res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
+            except Exception as e:
+                res = {"state": "failed", "reason": f"convert error ({type(e).__name__}: {str(e)[:120]})", "retryable": True}
         res["url"] = f["url"]
         if res.get("state") == "ok":
             for rel, data in res.pop("files").items():
@@ -608,6 +675,8 @@ def registry(ctx, plan):
         path = e.get("path")
         if e["state"] in ("removed", "unlisted") and path in rows and path not in seen:
             seen.add(path)
+            if e["state"] == "unlisted" and rows[path].get("publisher_state") == "removed":
+                continue  # an incomplete listing never overwrites a previously removed record
             if rows[path].get("publisher_state") != e["state"]:
                 out["state"].append((e["url"], path, e["state"]))
     for url, rec in sorted(ctx.source.known(ctx).items()):

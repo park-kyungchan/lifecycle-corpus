@@ -146,8 +146,12 @@ def discover(ctx):
         raise SystemExit("palantir-docs discover: navigation yielded no pages; the listing would be incomplete")
     # a section whose known pages the categories did not reach: the sidebar of its first page not
     # reached (at most SECTION_TRIES pages a section, EXTRA_VISITS in all)
-    known_urls = [r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")]
-    tries = {}
+    manifest = {r["path"]: r for r in common.read_jsonl(ctx.repo / "palantir/index/manifest.jsonl")}
+    known_urls = [
+        r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")
+        if (manifest.get(r["path"]) or {}).get("publisher_state") != "removed"
+    ]
+    tries, covered = {}, set()
     while sum(tries.values()) < EXTRA_VISITS:
         todo, unreached = {}, {}
         for u in known_urls:
@@ -160,7 +164,21 @@ def discover(ctx):
             break
         s = sorted(todo)[0]
         tries[s] = tries.get(s, 0) + 1
+        before = set(found)
         visit(todo[s], allow_gone=True)
+        added_in_s = {u for u in found if u not in before and section_of(u) == s}
+        remaining_in_s = any(u not in found and section_of(u) == s for u in known_urls)
+        if len(added_in_s) >= 2 or (added_in_s and not remaining_in_s):
+            covered.add(s)
+    still_unreached = {}
+    for u in known_urls:
+        s = section_of(u)
+        if u not in found and u not in done and s not in covered:
+            still_unreached[s] = still_unreached.get(s, 0) + 1
+    ctx.incomplete_sections = sorted(
+        {s for s in tries if s not in covered}
+        | {s for s, n in still_unreached.items() if n >= MIN_UNREACHED}
+    )
     return list(found.values())
 
 
@@ -238,6 +256,11 @@ def convert_page(raw_bytes, own, date, copy_rel=None):
 
 def convert_one(ctx, fetched, rec, entry):
     url = fetched["url"]
+    final = fetched.get("final") or url
+    url_n = norm(url) or url
+    final_n = norm(final) or final
+    if final_n.rstrip("/") != url_n.rstrip("/"):
+        return {"state": "failed", "reason": f"redirected to {final}"}
     own = pages().page_path(url)
     raw = pathlib.Path(fetched["file"]).read_bytes()
     res = convert_page(raw, own, ctx.date, (rec or {}).get("path"))
@@ -264,6 +287,8 @@ def apply_plan(ctx, todo):
     converted = {c["url"]: c for c in common.read_jsonl(ctx.dir / "converted.jsonl")}
     listed = {i["url"]: i for i in common.read_jsonl(ctx.dir / "discovered.jsonl")}
     adds, changes, extra_raw = [], [], []
+    existing_paths = {r.get("path") for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl") if r.get("path")}
+    seen_add_paths = set()
     for e in todo:
         c = converted[e["url"]]
         files = {rel: (ctx.dir / "out" / rel).read_bytes() for rel in c["written"]}
@@ -271,6 +296,9 @@ def apply_plan(ctx, todo):
             changes.append((c["rel"], files[c["rel"]]))
             extra_raw += [(rel, data, e["url"], c["title"]) for rel, data in files.items() if rel != c["rel"]]
         else:
+            if c["rel"] in existing_paths or c["rel"] in seen_add_paths:
+                continue
+            seen_add_paths.add(c["rel"])
             adds.append({"rel": c["rel"], "data": files[c["rel"]], "class": "documentation", "source": e["url"],
                          "title": c["title"], "extra": {r: d for r, d in files.items() if r != c["rel"]}})
     written = common.add_copies(ctx, ROOT, adds) if adds else []

@@ -88,9 +88,12 @@ def discover(ctx):
         except ValueError as e:
             ctx.http.invalidate(ctx.dir / "discover" / f"{host}-sitemap.xml")
             raise SystemExit(f"anthropic discover: {sm} {e}; the listing would be incomplete") from e
-        for loc, lastmod in entries:
-            if in_scope(loc):
-                items.append({"url": loc, "kind": guess_kind(loc), "date": lastmod, "title": None})
+        in_sm = [(loc, lastmod) for loc, lastmod in entries if in_scope(loc)]
+        if not in_sm:
+            ctx.http.invalidate(ctx.dir / "discover" / f"{host}-sitemap.xml")
+            raise SystemExit(f"anthropic discover: {sm} yielded no pages in scope; the listing would be incomplete")
+        for loc, lastmod in in_sm:
+            items.append({"url": loc, "kind": guess_kind(loc), "date": lastmod, "title": None})
     return items
 
 

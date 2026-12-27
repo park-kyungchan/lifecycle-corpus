@@ -1,6 +1,6 @@
 Rendered by `python3 -I -B tools/youtube_build.py`; do not edit it by hand.
 
-# youtube/: transcripts of two YouTube channels
+# youtube/: transcripts of three YouTube channels
 
 Each file here is a transcript of one video: class `transcript`, for personal study. Files come in two distinct kinds recorded in their `captions` front-matter field: YouTube English captions (`youtube-automatic` or `uploader`, converted from WebVTT and not edited) and multimodal Vertex AI Gemini transcripts (`gemini-vertex`, audio and visual slides transcribed with recorded recipe fields `prompt_version`, `fps`, `resolution`, `chunk_seconds`, `covered_seconds`). It says what was spoken or shown in the video; automatic speech recognition and model transcription can mishear names and terms. It is never a decision, a route or a rule of this host, and never evidence of a publisher's documentation. Cite a passage as `path` and its `[MM:SS]` stamp; check it against the video when the words matter.
 
