@@ -183,8 +183,9 @@ class TestAnthropic(Base):
 
     def site(self):
         old = "<lastmod>2026-10-01</lastmod>"
-        locs = [(self.ALPHA, old), (self.ALPHA_NEW, "<lastmod>2026-12-01</lastmod>"), (self.GAMMA, old),
-                (self.DELTA, ""), (self.EPSILON, ""), (self.ZETA, ""), (self.ETA, "<lastmod>2026-12-02</lastmod>")]
+        newer = "<lastmod>2026-12-01</lastmod>"
+        locs = [(self.ALPHA, old), (self.ALPHA_NEW, newer), (self.GAMMA, old),
+                (self.DELTA, newer), (self.EPSILON, newer), (self.ZETA, newer), (self.ETA, "<lastmod>2026-12-02</lastmod>")]
         sm = '<?xml version="1.0"?><urlset>' + "".join(f"<url><loc>{u}</loc>{m}</url>" for u, m in locs) + "</urlset>"
         return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
                 anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"),
@@ -209,7 +210,9 @@ class TestAnthropic(Base):
         # --apply
         out = self.run_all(["--source", "anthropic", "--apply"], Web(self.site()))
         self.assertIn("anthropic apply records: alias 1, state 6", out)
-        self.assertTrue(out.rstrip().endswith("check: check: ok"), out[-1500:])
+        self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-1500:])
+        chk = subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py"], cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
         man = self.manifest("anthropic")
         news = "anthropic/writing/news/"
         # a redirect to a copied URL: an alias of that copy, no copy of its own
@@ -310,7 +313,9 @@ class TestPalantirBlog(Base):
         self.assertIn("palantir-blog diff: alias 1, unlisted 1", out)
         self.assertIn("palantir-blog apply records: alias 1, state 1", out)
         self.assertFalse(any(self.NEW.rsplit("/", 1)[1] in u for u in web.calls if u != blog.SITEMAP))
-        self.assertTrue(out.rstrip().endswith("check: check: ok"), out[-1500:])
+        self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-1500:])
+        chk = subprocess.run([sys.executable, "-I", "-B", "ci/check_palantir.py"], cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
         man = self.manifest("palantir")
         self.assertEqual(man[self.REL]["aliases"], [self.NEW])
         self.assertNotIn("publisher_state", man[self.REL])  # listed at its alias: not removed

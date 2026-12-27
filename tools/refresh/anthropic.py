@@ -10,7 +10,7 @@ fetch     the page as served (no workaround needed).
 convert   tools/refresh/anthropic_html.py, the collection's converter: the kind (a research post whose
           team is Engineering is an engineering post), the slug, the front matter, the Markdown.
 diff      the body after the front matter; a copy is fetched again to compare when the sitemap's
-          lastmod is later than its copy date, or the sitemap gives no lastmod (claude.com). A page
+          lastmod is later than its copy date (undated copies are skipped unless --recheck). A page
           whose fetch ends at a copied URL is an alias of that copy (common.convert); one that ends at
           another known URL is excluded.
 apply     a new page: anthropic/writing/<directory of its kind>/<slug>.md, its manifest record and its
@@ -69,6 +69,15 @@ def guess_kind(url):
 
 
 def discover(ctx):
+    if ctx.urls:
+        items = []
+        for raw_u in sorted(ctx.urls):
+            p = urllib.parse.urlsplit(raw_u.split("#", 1)[0])
+            u = urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path, p.query, ""))
+            if p.query or not in_scope(u):
+                raise SystemExit(f"anthropic --url: out of scope: {raw_u}")
+            items.append({"url": u, "kind": guess_kind(u), "date": None, "title": None})
+        return items
     items = []
     for sm in SITEMAPS:
         host = urllib.parse.urlsplit(sm).netloc
@@ -97,7 +106,7 @@ def excluded(ctx):
 
 
 def wants_recheck(ctx, item, rec):
-    return not item.get("date") or not rec.get("copied") or item["date"] > rec["copied"]
+    return bool(item.get("date")) and (not rec.get("copied") or item["date"] > rec["copied"])
 
 
 def raw_file(ctx, url):

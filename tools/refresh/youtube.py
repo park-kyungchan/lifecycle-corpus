@@ -124,4 +124,6 @@ def apply(ctx):
     after = tree(ctx.repo)
     written = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
     common.update_sums(ctx.repo, written)
+    if done.returncode != 0:
+        ctx.failed = True
     return written

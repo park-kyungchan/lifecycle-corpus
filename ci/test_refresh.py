@@ -168,12 +168,17 @@ class TestEntryPoint(Base):
         self.assertEqual(tree(self.repo), before)
         page_urls = [u for u in web.calls if "/ontology/" in u and u != DOCS + "/foundry/ontology/overview/"]
         self.assertEqual(page_urls, [])  # the category page is the listing; no other page fetched
-        self.assertIn("palantir-docs diff (dry run): new 1, recheck 2, removed 1", out)
+        self.assertIn("palantir-docs diff (dry run): new 1, removed 1", out)
         self.assertIn("  new: " + DOCS + "/foundry/ontology/links/", out)
-        self.assertIn("  recheck: ... 1 more", out)
-        self.assertIn("palantir-docs fetch (dry run): to fetch 3", out)
-        self.assertIn("palantir-docs: new 1, changed 0, removed 1; recheck 2; 0 files written", out)
+        self.assertIn("palantir-docs fetch (dry run): to fetch 1", out)
+        self.assertIn("palantir-docs: new 1, changed 0, removed 1; not compared: 2; 0 files written", out)
         self.assertTrue(out.rstrip().endswith("check: not run (nothing applied)"))
+        code_r, out_r = self.run_all(["--source", "palantir-docs", "--dry-run", "--recheck", "--show", "1"], web)
+        self.assertEqual(code_r, 0)
+        self.assertIn("palantir-docs diff (dry run): new 1, recheck 2, removed 1", out_r)
+        self.assertIn("  recheck: ... 1 more", out_r)
+        self.assertIn("palantir-docs fetch (dry run): to fetch 3", out_r)
+        self.assertIn("palantir-docs: new 1, changed 0, removed 1; recheck 2; 0 files written", out_r)
 
     # R3, R4
     def test_a_run_from_the_same_cache_is_identical_and_fetches_nothing_again(self):
@@ -263,7 +268,7 @@ class TestPalantirDocs(Base):
     # R8, R9
     def test_discover_walks_the_navigation_and_the_diff_compares_the_body_of_the_page(self):
         docs_repo(self.repo)
-        ctx, lines = self.ctx(docs, Web(docs_site()))
+        ctx, lines = self.ctx(docs, Web(docs_site()), recheck=True)
         found = {i["url"]: i for i in common.discover(ctx)}
         self.assertEqual(sorted(found), [DOCS + "/foundry/ontology/links/", DOCS + "/foundry/ontology/objects/",
                                          DOCS + "/foundry/ontology/overview/"])
@@ -284,7 +289,7 @@ class TestPalantirDocs(Base):
         (self.repo / "ci").mkdir()
         shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
         write(self.repo, "SHA256SUMS", "")
-        ctx, lines = self.ctx(docs, Web(docs_site()))
+        ctx, lines = self.ctx(docs, Web(docs_site()), recheck=True)
         for step in ("discover", "diff", "fetch", "convert", "diff"):
             common.STEPS[step](ctx)
         old = (self.repo / "palantir/docs/foundry/ontology/objects.md").read_bytes()
@@ -411,7 +416,7 @@ class TestAnthropic(Base):
         self.assertTrue(anthropic.in_scope("https://claude.com/resources/guides/a-guide/a-chapter"))
         self.assertTrue(anthropic.wants_recheck(None, {"date": "2026-12-02"}, {"copied": "2026-12-01"}))
         self.assertFalse(anthropic.wants_recheck(None, {"date": "2026-11-30"}, {"copied": "2026-12-01"}))
-        self.assertTrue(anthropic.wants_recheck(None, {"date": None}, {"copied": "2026-12-01"}))
+        self.assertFalse(anthropic.wants_recheck(None, {"date": None}, {"copied": "2026-12-01"}))
         res = anthropic.html().page(self.NEWS, ARTICLE.encode(), DATE)
         self.assertEqual((res["kind"], res["slug"], res["date_published"]), ("news", "widget-eight", "2026-12-02"))
         self.assertTrue(res["data"].startswith(
@@ -458,7 +463,9 @@ class TestAnthropic(Base):
         self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 2, failed 1, unlisted 4; 4 files written", out)
         self.assertIn("anthropic convert: excluded 1, converted 1", out)
         self.assertIn("render anthropic: exit 0", out)
-        self.assertTrue(out.rstrip().endswith("check: check: ok"), out[-500:])
+        self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-500:])
+        chk = subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py"], cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
         # the same cache after the apply: the new copy is unchanged, the listing page excluded
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
         self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 2, failed 1", out)
@@ -548,7 +555,7 @@ class TestYoutube(Base):
         code, out = self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
         self.assertEqual((self.repo / "youtube/chan/built.txt").read_text(), str(dl))
         self.assertIn("youtube/chan/built.txt", (self.repo / "SHA256SUMS").read_text())
-        self.assertIn("youtube: new 1, changed 0, removed 0; 1 files written", out)
+        self.assertIn("youtube: new 1, changed 0, removed 0; not compared: 1; 1 files written", out)
 
 
 class TestTools(unittest.TestCase):
@@ -560,8 +567,113 @@ class TestTools(unittest.TestCase):
             for m in re.finditer(r"^\s*(?:import|from)\s+([A-Za-z_][\w]*)", text, re.M):
                 self.assertIn(m.group(1), allowed, f"{f.name}: {m.group(0).strip()}")
             for m in re.finditer(r"subprocess\.run\(\s*(\[[^\]]*\]|[a-z_]+\(ctx\))", text):
-                self.assertRegex(m.group(1), r'"curl"|sys\.executable|"\./check"|command\(ctx\)', f.name)
+                self.assertRegex(m.group(1), r'"curl"|sys\.executable|command\(ctx\)', f.name)
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
+
+
+class TestRefreshPart4RefreshAll(Base):
+    NEWS = TestAnthropic.NEWS
+
+    def test_delta_first_defaults_and_recheck_flag(self):
+        docs_repo(self.repo)
+        code, out = self.run_all(["--source", "palantir-docs", "--dry-run"], Web(docs_site()))
+        self.assertEqual(code, 0, out)
+        self.assertIn("palantir-docs diff (dry run): new 1, removed 1", out)
+        self.assertIn("palantir-docs fetch (dry run): to fetch 1", out)
+        self.assertIn("not compared: 2", out)
+        self.cache = self.tmp / "recheck"
+        code2, out2 = self.run_all(["--source", "palantir-docs", "--dry-run", "--recheck"], Web(docs_site()))
+        self.assertEqual(code2, 0, out2)
+        self.assertIn("palantir-docs diff (dry run): new 1, recheck 2, removed 1", out2)
+        self.assertIn("palantir-docs fetch (dry run): to fetch 3", out2)
+        self.assertFalse(anthropic.wants_recheck(None, {"date": None}, {"copied": "2026-12-01"}))
+
+    def test_url_flag_validation_and_single_url_scope(self):
+        docs_repo(self.repo)
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as e:
+                refresh_all.main(["--cache", str(self.cache), "--url", DOCS + "/foundry/ontology/links/"], repo=self.repo)
+            self.assertEqual(e.exception.code, 2)
+            with self.assertRaises(SystemExit) as e:
+                refresh_all.main(["--cache", str(self.cache), "--source", "youtube", "--url", "https://www.youtube.com/watch?v=abc"], repo=self.repo)
+            self.assertEqual(e.exception.code, 2)
+        target = DOCS + "/foundry/ontology/links/"
+        code, out = self.run_all(["--source", "palantir-docs", "--url", target, "--dry-run"], Web(docs_site()))
+        self.assertEqual(code, 0, out)
+        plan = common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")
+        self.assertEqual([e["url"] for e in plan], [target])
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "palantir-docs", "--url", "https://example.com/nope", "--dry-run"], Web(docs_site()))
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "anthropic", "--url", "https://claude.com/pricing", "--dry-run"], Web({}))
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "palantir-blog", "--url", "https://blog.palantir.com/tagged/ai", "--dry-run"], Web({}))
+
+    def test_two_phase_discover_prevents_partial_apply_and_reports_failures(self):
+        TestAnthropic.fixture(self)
+        # Source 1 (anthropic) is valid, source 2 (palantir-docs) fails with out-of-scope --url.
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "anthropic", "--source", "palantir-docs", "--url", "https://example.com/bad", "--apply"],
+                         Web(TestAnthropic.site(self)))
+        self.assertFalse((self.repo / "anthropic/writing/news/widget-eight.md").exists())
+
+        # Failing youtube_build.py returns exit 1 from refresh_all.
+        dl = self.tmp / "dl"
+        write(dl, "newVid00001.info.json", json.dumps({"id": "newVid00001", "title": "V", "upload_date": "20261201"}))
+        write(self.repo, "tools/youtube_build.py", "import sys; sys.exit(1)\n")
+        write(self.repo, "SHA256SUMS", "")
+        self.cache = self.tmp / "yt-fail"
+        code, out = self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
+        self.assertEqual(code, 1, out)
+
+    def test_apply_skips_nested_check_and_caller_runs_plain_checker(self):
+        TestAnthropic.fixture(self)
+        marker = self.tmp / "check-ran"
+        write(self.repo, "check", f"#!/bin/sh\ntouch {marker}\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        code, out = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code, 0, out)
+        self.assertFalse(marker.exists(), "./check must not be invoked by refresh_all.py")
+        self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-400:])
+        done = subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py"], cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    def test_adversary_p4_fixes(self):
+        # 1. --url refuses multi-source, --step, and --no-recheck (exit 2).
+        docs_repo(self.repo)
+        with contextlib.redirect_stderr(io.StringIO()):
+            for bad in (
+                ["--source", "palantir-docs", "--source", "anthropic", "--url", DOCS + "/foundry/ontology/links/"],
+                ["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/links/", "--step", "diff"],
+                ["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/links/", "--no-recheck"],
+            ):
+                with self.assertRaises(SystemExit) as e:
+                    refresh_all.main(["--cache", str(self.cache)] + bad, repo=self.repo)
+                self.assertEqual(e.exception.code, 2, bad)
+        # 2. anthropic --url rejects query strings and lowercases scheme/host.
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "anthropic", "--url", "https://www.anthropic.com/news/foo?utm=1", "--dry-run"], Web({}))
+        self.cache = self.tmp / "anth-upper"
+        code, _ = self.run_all(["--source", "anthropic", "--url", "HTTPS://WWW.ANTHROPIC.COM/news/foo#top", "--dry-run"], Web({}))
+        self.assertEqual(code, 0)
+        disc = common.read_jsonl(self.cache / "anthropic/discovered.jsonl")
+        self.assertEqual([d["url"] for d in disc], ["https://www.anthropic.com/news/foo"])
+        # 3. --recheck on youtube does not emit bogus recheck state.
+        dl = self.tmp / "dl-yt"
+        write(dl, "oldVid00001.info.json", json.dumps({"id": "oldVid00001", "title": "Old", "upload_date": "20261201"}))
+        write(self.repo, "youtube/chan/2026-12-01-oldVid00001.md", "---\nvideo_id: oldVid00001\n---\n")
+        self.cache = self.tmp / "yt-rc"
+        code, out = self.run_all(["--source", "youtube", "--dl", str(dl), "--recheck", "--dry-run"], Web({}))
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("recheck 1", out)
+        # 4. corrupt stats.json (non-dict / null value) does not crash summary.
+        self.cache = self.tmp / "bad-stats"
+        (self.cache / "palantir-docs").mkdir(parents=True, exist_ok=True)
+        for bad in ("[]", '{"not_compared": null}'):
+            (self.cache / "palantir-docs/stats.json").write_text(bad, encoding="utf-8")
+            ctx = type("C", (), {"dir": self.cache / "palantir-docs", "not_compared": 0})()
+            self.assertEqual(refresh_all.not_compared_of(ctx), 0)
+            self.assertEqual(refresh_all.not_compared_of(ctx, use_stats=False), 0)
 
 
 if __name__ == "__main__":
