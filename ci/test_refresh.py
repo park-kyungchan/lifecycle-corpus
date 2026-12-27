@@ -562,7 +562,7 @@ class TestTools(unittest.TestCase):
             for m in re.finditer(r"^\s*(?:import|from)\s+([A-Za-z_][\w]*)", text, re.M):
                 self.assertIn(m.group(1), allowed, f"{f.name}: {m.group(0).strip()}")
             for m in re.finditer(r"subprocess\.run\(\s*(\[[^\]]*\]|[a-z_]+\(ctx\))", text):
-                self.assertRegex(m.group(1), r'"curl"|sys\.executable|"\./check"|command\(ctx\)', f.name)
+                self.assertRegex(m.group(1), r'"curl"|sys\.executable|command\(ctx\)', f.name)
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
 
 
@@ -785,6 +785,7 @@ class TestHardening(Base):
         self.assertTrue(p1 in out and p2 not in out and wb.calls == [])
         self.cache, n_sm = self.tmp / "c-sm", [0]
         def flaky_sm(url):
+            if url == blog.FEED: return 200, url, "application/xml", b"<rss><channel/></rss>"
             if url == blog.SITEMAP:
                 n_sm[0] += 1
                 return 200, url, "application/xml", (b"<urlset><url>" if n_sm[0] == 1 else sm.encode())
@@ -885,6 +886,56 @@ class TestHardening(Base):
             with contextlib.redirect_stdout(io.StringIO()):
                 refresh_all.main(["--cache", str(self.cache), "--date", DATE, "--source", "palantir-docs"], repo=self.repo, http=common.Http(self.cache / "http", get=wd))
         self.assertEqual((n_d[0], {f["url"]: f["state"] for f in common.read_jsonl(self.cache / "palantir-docs/fetched.jsonl")}[u_d]), (2, "ok"))
+
+    def test_blog_transient_retries_feed_listing_stop_and_docs_fallback_gone(self):
+        p = "https://blog.palantir.com/retry-0123456789ab"
+        sm = f"<urlset><url><loc>{p}</loc></url></urlset>".encode()
+        wb = f"https://web.archive.org/web/2026id_/{p}"
+        good_b = b'<html><head><script type="application/ld+json">{"datePublished":"2026-12-01T00:00:00Z"}</script></head><body><article><h1 data-testid="storyTitle" id="a">T</h1><p id="b">Body</p></article></body></html>'
+        feed_ok = b"<rss><channel/></rss>"
+        def run(args, fn):
+            with contextlib.redirect_stdout(io.StringIO()):
+                return refresh_all.main(["--cache", str(self.cache), "--date", DATE] + args, repo=self.repo, http=common.Http(self.cache / "http", get=fn, offline="--offline" in args))
+        def mk(robots=200, snap=(200, good_b), feed=(200, feed_ok), sm_st=(200, sm)):
+            def fn(url):
+                if url == blog.SITEMAP: return sm_st[0], url, "application/xml", sm_st[1]
+                if url == blog.FEED: return feed[0], url, "application/xml", feed[1]
+                if url == "https://web.archive.org/robots.txt": return robots, url, "text/plain", b""
+                return (snap[0], url, "text/html", snap[1]) if url == wb else (404, url, "text/html", b"")
+            return fn
+        # 1. Blog fetch_one transient retries: archive robots 503, --offline first, snapshot 404 + feed 503
+        for tag, first_args, first_fn in (
+            ("rob", ["--source", "palantir-blog"], mk(robots=503)),
+            ("off", ["--source", "palantir-blog", "--url", p, "--offline"], mk()),
+            ("s404f503", ["--source", "palantir-blog", "--url", p], mk(snap=(404, b""), feed=(503, b""))),
+        ):
+            self.cache = self.tmp / f"b-{tag}"
+            run(first_args, first_fn)
+            run(["--source", "palantir-blog"], mk())
+            self.assertEqual({f["url"]: f["state"] for f in common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")}[p], "ok", tag)
+        # Snapshot 404 + valid feed without post stays plain failed (not retryable)
+        self.cache = self.tmp / "b-perm"
+        run(["--source", "palantir-blog"], mk(snap=(404, b"")))
+        self.assertNotIn("retryable", common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")[0])
+        # 2. Blog discover: feed 503 and cut-off feed 200 stop; rerun with same cache succeeds
+        for tag, bad in (("f503", (503, b"")), ("f403", (403, b"")), ("fcut", (200, b"<rss><channel"))):
+            self.cache = self.tmp / f"d-{tag}"
+            with self.assertRaises(SystemExit) as cm: run(["--source", "palantir-blog", "--dry-run"], mk(feed=bad))
+            self.assertIn("feed unreadable", str(cm.exception))
+            run(["--source", "palantir-blog", "--dry-run"], mk())
+            self.assertIn(p, [i["url"] for i in common.read_jsonl(self.cache / "palantir-blog/discovered.jsonl")])
+        # 3. palantir-docs section fallback 404/410 skips cleanly; fallback 503 and queue 404 abort
+        docs_repo(self.repo)
+        gone_u1, gone_u2 = DOCS + "/foundry/retired/a/", DOCS + "/foundry/retired/b/"
+        rows = common.read_jsonl(self.repo / "palantir/index/pages.jsonl") + [{"url": gone_u1, "path": "palantir/docs/foundry/retired/a.md", "section": "foundry/retired"}, {"url": gone_u2, "path": "palantir/docs/foundry/retired/b.md", "section": "foundry/retired"}]
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", rows)
+        for tag, st in (("404", 404), ("410", 410)):
+            self.cache = self.tmp / f"fb-{tag}"
+            run(["--source", "palantir-docs", "--dry-run"], Web({**docs_site(), gone_u1: (st, ""), gone_u2: (st, "")}))
+            self.assertEqual({e["url"]: e["state"] for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}[gone_u1], "removed")
+        for tag, over in (("fb503", {gone_u1: (503, ""), gone_u2: (503, "")}), ("q404", {DOCS + "/foundry/ontology/overview/": (404, "")})):
+            self.cache = self.tmp / f"fb-{tag}"
+            with self.assertRaises(SystemExit): run(["--source", "palantir-docs", "--dry-run"], Web({**docs_site(), **over}))
 
 
 if __name__ == "__main__":

@@ -81,6 +81,7 @@ def discover(ctx):
         host = urllib.parse.urlsplit(sm).netloc
         meta = ctx.http.fetch(sm, ctx.dir / "discover" / f"{host}-sitemap.xml")
         if not meta or meta.get("status") != 200:
+            ctx.http.invalidate(ctx.dir / "discover" / f"{host}-sitemap.xml")
             raise SystemExit(f"anthropic discover: {sm} gave {meta and meta.get('status')}; the listing would be incomplete")
         try:
             entries = common.sitemap_urls((ctx.dir / "discover" / f"{host}-sitemap.xml").read_bytes())

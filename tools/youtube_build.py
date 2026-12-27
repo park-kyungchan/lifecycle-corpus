@@ -210,8 +210,8 @@ def render_readme(kept, infos, counts, kept_lines=None):
     ]
     for vid in kept:
         info = infos.get(vid)
-        if info:
-            d = info.get("upload_date") or ""
+        d = (info or {}).get("upload_date") or ""
+        if info and re.fullmatch(r"[0-9]{8}", d):
             lines.append(f"- \x60{vid}\x60 {d[:4]}-{d[4:6]}-{d[6:]} {cy.one_line(info.get('title') or '')}")
         elif vid in kept_lines:
             lines.append(kept_lines[vid])

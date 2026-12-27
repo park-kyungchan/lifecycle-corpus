@@ -113,12 +113,16 @@ def discover(ctx):
     queue = [f"{BASE}/{product}/" for product in PRODUCTS]
     done = set()
 
-    def visit(url):
+    def visit(url, allow_gone=False):
         done.add(url)
         own = url[len(BASE) + 1:].strip("/")
         meta = ctx.http.fetch(url, ctx.dir / "discover" / (own + ".html"))
         if not meta or meta.get("status") != 200:
+            if allow_gone and meta and meta.get("status") in (404, 410):
+                ctx.say(f"  discover: {url} gave {meta['status']}; skipping removed section")
+                return
             why = (meta or {}).get("reason") or f"http {meta and meta.get('status')}"
+            ctx.http.invalidate(ctx.dir / "discover" / (own + ".html"))
             raise SystemExit(f"palantir-docs discover: {url} failed ({why}); the listing would be incomplete")
         props = pp.read_next_data((ctx.dir / "discover" / (own + ".html")).read_bytes())
         if props is None:
@@ -156,7 +160,7 @@ def discover(ctx):
             break
         s = sorted(todo)[0]
         tries[s] = tries.get(s, 0) + 1
-        visit(todo[s])
+        visit(todo[s], allow_gone=True)
     return list(found.values())
 
 

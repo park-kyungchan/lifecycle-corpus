@@ -265,6 +265,7 @@ class BuildTest(Base):
         self.video(info("noCaps00001", channel="AI Engineer", date=None))
         self.build()
         self.assertTrue((self.root / "youtube/cloudxberry/2026-02-12-oldKept0001.md").is_file())
+        self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", self.read("youtube/README.md"))
         self.assertIn("noCaps00001", self.read("youtube/aidotengineer/INDEX.md"))
         self.assertEqual(self.run_check()[0], 0)
 
