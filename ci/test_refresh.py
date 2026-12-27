@@ -1194,6 +1194,80 @@ class TestWhole126Mends(Base):
         # Previously removed rows are excluded from fallback tries and must not flip removed -> unlisted
         self.assertEqual(plan.get(f"{DOCS}/foundry/api/p3/"), "unlisted")
 
+    def test_atomic_write_preserves_mode_or_0644(self):
+        new_f = self.tmp / "new_mode.txt"
+        common.atomic_write_text(new_f, "a\n")
+        self.assertEqual(new_f.stat().st_mode & 0o777, 0o644)
+
+        f644 = self.tmp / "keep_644.jsonl"
+        f644.write_text("{}\n", encoding="utf-8")
+        f644.chmod(0o644)
+        common.write_jsonl(f644, [{"k": 1}])
+        self.assertEqual(f644.stat().st_mode & 0o777, 0o644)
+
+        f640 = self.tmp / "keep_640.bin"
+        f640.write_bytes(b"old")
+        f640.chmod(0o640)
+        common.atomic_write_bytes(f640, b"new")
+        self.assertEqual(f640.stat().st_mode & 0o777, 0o640)
+
+    def test_slug_collision_without_redirect_reports_failed_with_owner(self):
+        docs_repo(self.repo)
+        ov_url = f"{DOCS}/foundry/ontology/overview/"
+        ov_path = self.repo / "palantir/docs/foundry/ontology/overview.md"
+        ov_before = ov_path.read_bytes()
+        alias_slug_url = f"{DOCS}/foundry/ontology/alias-slug/"
+        a_url = f"{DOCS}/foundry/ontology/links-a/"
+        b_url = f"{DOCS}/foundry/ontology/links-b/"
+        side = ["/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/",
+                "/foundry/ontology/alias-slug/", "/foundry/ontology/links-a/", "/foundry/ontology/links-b/"]
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, next_page(dict(navBarProps={"items": [link("o", "/foundry/ontology/overview/")]}, sidebarNavProps={"items": [link(u, u) for u in side]}, markdown="# F\n", metadata={"data": {"pageTitle": "F", "slug": "/foundry/"}})))
+        w[ov_url] = (200, next_page(dict(navBarProps={"items": [link("o", "/foundry/ontology/overview/")]}, sidebarNavProps={"items": [link(u, u) for u in side]}, markdown="# Ontology\n\nThe ontology.\n", metadata={"data": {"pageTitle": "Documentation | Ontology > Overview", "slug": "/foundry/ontology/overview/"}})))
+        # Non-redirecting new URL whose slug collides with copied overview.md
+        w[alias_slug_url] = (200, next_page(dict(navBarProps={"items": []}, sidebarNavProps={"items": []}, markdown="# Wrong Body\n", metadata={"data": {"pageTitle": "Wrong", "slug": "/foundry/ontology/overview/"}})))
+        # Two non-redirecting new URLs sharing slug /foundry/ontology/links-shared/
+        w[a_url] = (200, next_page(dict(navBarProps={"items": []}, sidebarNavProps={"items": []}, markdown="# Body A\n", metadata={"data": {"pageTitle": "A", "slug": "/foundry/ontology/links-shared/"}})))
+        w[b_url] = (200, next_page(dict(navBarProps={"items": []}, sidebarNavProps={"items": []}, markdown="# Body B\n", metadata={"data": {"pageTitle": "B", "slug": "/foundry/ontology/links-shared/"}})))
+
+        _, out = self.run_all(["--source", "palantir-docs", "--apply"], self._rw(w))
+        self.assertIn("failed 2", out)
+        # Original overview.md untouched
+        self.assertEqual(ov_path.read_bytes(), ov_before)
+        # alias-slug reported as failed with owner overview/
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertEqual(conv[alias_slug_url]["state"], "failed")
+        self.assertEqual(conv[alias_slug_url]["reason"], f"path taken by {ov_url}")
+        # links-a added with Body A (not clobbered by Body B); links-b failed with owner links-a/
+        shared_file = self.repo / "palantir/docs/foundry/ontology/links-shared.md"
+        self.assertTrue(shared_file.is_file())
+        self.assertIn("# Body A", shared_file.read_text(encoding="utf-8"))
+        self.assertNotIn("# Body B", shared_file.read_text(encoding="utf-8"))
+        self.assertEqual(conv[b_url]["state"], "failed")
+        self.assertEqual(conv[b_url]["reason"], f"path taken by {a_url}")
+        # No duplicate paths in pages.jsonl
+        paths = [r["path"] for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl") if r.get("path")]
+        self.assertEqual(len(paths), len(set(paths)), paths)
+        # Rerun with same cache does not leave either colliding URL as new
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        plan2 = {r["url"]: r for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan2[alias_slug_url]["state"], "failed")
+        self.assertEqual(plan2[b_url]["state"], "failed")
+        # Direct apply_plan call with colliding converted.jsonl record reports failed + owner and omits ok fetch_log
+        import types
+        ctx = types.SimpleNamespace(repo=self.repo, dir=self.cache / "palantir-docs", source=docs, date=DATE, dry_run=False, show=5, say=lambda *a, **k: None)
+        msgs = []
+        ctx.say = msgs.append
+        common.write_jsonl(ctx.dir / "converted.jsonl", [
+            {"url": alias_slug_url, "state": "ok", "rel": "palantir/docs/foundry/ontology/overview.md",
+             "written": ["palantir/docs/foundry/ontology/overview.md"], "title": "Wrong"}
+        ])
+        (ctx.dir / "out/palantir/docs/foundry/ontology").mkdir(parents=True, exist_ok=True)
+        (ctx.dir / "out/palantir/docs/foundry/ontology/overview.md").write_bytes(b"bad")
+        docs.apply_plan(ctx, [{"url": alias_slug_url, "state": "new", "copy": "palantir/docs/foundry/ontology/overview.md"}])
+        self.assertTrue(any(f"path taken by {ov_url}" in m for m in msgs), msgs)
+        self.assertEqual(ov_path.read_bytes(), ov_before)
+
 
 if __name__ == "__main__":
     unittest.main()

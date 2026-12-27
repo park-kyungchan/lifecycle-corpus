@@ -269,6 +269,14 @@ def convert_one(ctx, fetched, rec, entry):
             return {"state": "failed", "reason": "no_next_data (truncated or non-docs HTML)", "retryable": True}
         return {"state": "failed", "reason": "no_markdown (no Markdown, release notes or API page)"}
     rel, files, title, form = res
+    claimed = getattr(ctx, "_claimed_paths", None)
+    if claimed is None:
+        claimed = {r["path"]: r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl") if r.get("path")}
+        ctx._claimed_paths = claimed
+    owner = claimed.get(rel)
+    if owner and owner != url:
+        return {"state": "failed", "reason": f"path taken by {owner}"}
+    claimed[rel] = url
     return {"state": "ok", "rel": rel, "files": files, "title": title, "form": form,
             "body_sha256": common.sha256(common.body_of(files[rel]))}
 
@@ -286,19 +294,23 @@ def apply_plan(ctx, todo):
     pp = pages()
     converted = {c["url"]: c for c in common.read_jsonl(ctx.dir / "converted.jsonl")}
     listed = {i["url"]: i for i in common.read_jsonl(ctx.dir / "discovered.jsonl")}
-    adds, changes, extra_raw = [], [], []
-    existing_paths = {r.get("path") for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl") if r.get("path")}
-    seen_add_paths = set()
+    adds, changes, extra_raw, failed, applied_urls = [], [], [], [], []
+    existing_owners = {r["path"]: r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl") if r.get("path")}
+    seen_add_owners = {}
     for e in todo:
         c = converted[e["url"]]
         files = {rel: (ctx.dir / "out" / rel).read_bytes() for rel in c["written"]}
         if e["state"] == "changed":
             changes.append((c["rel"], files[c["rel"]]))
             extra_raw += [(rel, data, e["url"], c["title"]) for rel, data in files.items() if rel != c["rel"]]
+            applied_urls.append(e["url"])
         else:
-            if c["rel"] in existing_paths or c["rel"] in seen_add_paths:
+            owner = existing_owners.get(c["rel"]) or seen_add_owners.get(c["rel"])
+            if owner:
+                failed.append((e["url"], owner))
                 continue
-            seen_add_paths.add(c["rel"])
+            seen_add_owners[c["rel"]] = e["url"]
+            applied_urls.append(e["url"])
             adds.append({"rel": c["rel"], "data": files[c["rel"]], "class": "documentation", "source": e["url"],
                          "title": c["title"], "extra": {r: d for r, d in files.items() if r != c["rel"]}})
     written = common.add_copies(ctx, ROOT, adds) if adds else []
@@ -323,5 +335,7 @@ def apply_plan(ctx, todo):
             written.append(rel)
         rows.sort(key=lambda r: r["path"].encode())
         common.write_jsonl(ctx.repo / "palantir/index/manifest.jsonl", rows)
-    written += common.fetch_log(ctx, ROOT, [e["url"] for e in todo])
+    written += common.fetch_log(ctx, ROOT, applied_urls)
+    if failed:
+        common.report(ctx, "apply", {"failed": [f"{u} (path taken by {o})" for u, o in failed]})
     return written
