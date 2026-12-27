@@ -305,7 +305,7 @@ class TestPalantirBlog(Base):
         self.assertEqual(blog.medium_id(self.NEW), "0123456789ab")
         self.assertIsNone(blog.medium_id("https://blog.palantir.com/tagged/ai"))
         sm = f'<?xml version="1.0"?><urlset><url><loc>{self.NEW}</loc><lastmod>2026-12-01</lastmod></url></urlset>'
-        web = Web({blog.SITEMAP: (200, sm)})
+        web = Web({blog.SITEMAP: (200, sm), blog.FEED: (200, "<rss><channel/></rss>")})
         out = self.run_all(["--source", "palantir-blog", "--apply"], web)
         self.assertIn("palantir-blog diff: alias 1, unlisted 1", out)
         self.assertIn("palantir-blog apply records: alias 1, state 1", out)

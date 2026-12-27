@@ -9,7 +9,7 @@ A refusal is printed as one line `<code>@<path>[:<line>]`, the path from the cor
 ### What a note says
 
 - R1: A theory enters the root only for a question of the list, and only with a reference that two model families named blind and alike (authors, year, title, journal or publisher); asking a model whether a given reference is right does not count. Held by a reviewer.
-- R2: A note says in its own words only what its writer is certain the work or its tradition claims, with no quotation, no page number of a statement, no number of subjects and no per cent; what is not certain is left out, or stands under `## Limits` as a sentence that begins with `Not verified:`. Held by a reviewer of another model family than `author_model`, and for a long quotation by R8.
+- R2: A note says in its own words only what its writer is certain the work or its tradition claims, with no quotation, no page number of a statement, no number of subjects and no per cent; what is not certain is left out, or stands under `## Limits` as a sentence that begins with `Not verified:`. Held by a fresh Opus 5.6 run that did not write the note, and for a long quotation by R8.
 - R3: Under `## Limits` a note says what the theory does not say, and where its findings are about children older than grade 3. Held by a reviewer.
 
 ### The check
