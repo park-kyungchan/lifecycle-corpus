@@ -683,7 +683,8 @@ class TestHardening(Base):
         self.assertIn("not compared: 2", out)
         self.assertIn("palantir-docs diff (dry run): new 1, removed 1", out)
         # --url restricts whole plan including registry() so unrelated removed page is untouched
-        code, out = self.run_all(["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/links/", "--apply"],
+        # Also verify a trailing-slash-free palantir-docs URL is normalized and found in listed.
+        code, out = self.run_all(["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/links", "--apply"],
                                  Web(docs_site()))
         self.assertTrue((self.repo / "palantir/docs/foundry/ontology/links.md").is_file())
         man = {r["path"]: r for r in common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")}

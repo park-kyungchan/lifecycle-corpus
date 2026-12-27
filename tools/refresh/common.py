@@ -344,7 +344,7 @@ def diff(ctx):
     every, recorded = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     aliased = alias_targets(ctx, listed, known, converted, every, recorded)
     listed_paths = {recorded[u] for u in listed if u in recorded} | set(aliased.values())
-    urls_to_check = sorted(ctx.urls) if ctx.urls else sorted(set(listed) | set(known))
+    urls_to_check = sorted(listed) if ctx.urls else sorted(set(listed) | set(known))
     plan = []
     not_compared = 0
     for url in urls_to_check:
