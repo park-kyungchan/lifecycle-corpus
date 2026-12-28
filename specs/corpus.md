@@ -75,6 +75,6 @@ Purpose: The corpus holds the design sources of the host as evidence: copies of 
 
 - The content of any publisher's page, and whether it is true.
 - The Palantir area's own root and its contract: `specs/palantir.md`; Anthropic's: `specs/anthropic.md`.
-- The root `youtube/` (raw caption text of two YouTube channels) and its contract: `specs/youtube.md`.
+- The root `youtube/` (transcripts of three allowlisted YouTube channels: Cloud X Berry, AI Engineer, Palantir Developers; two with transcripts so far, folder `youtube/palantirdev/`) and its contract: `specs/youtube.md`.
 - The root `theory/` (notes on theories of learning mathematics) and its contract: `specs/theory.md`.
 - The ruleset on GitHub: it is applied from the platform repository.
