@@ -617,10 +617,14 @@ class TestRefreshPart4RefreshAll(Base):
 
     def test_two_phase_discover_prevents_partial_apply_and_reports_failures(self):
         TestAnthropic.fixture(self)
-        # Source 1 (anthropic) is valid, source 2 (palantir-docs) fails with out-of-scope --url.
-        with self.assertRaises(SystemExit):
-            self.run_all(["--source", "anthropic", "--source", "palantir-docs", "--url", "https://example.com/bad", "--apply"],
+        before = tree(self.repo)
+        # Source 1 (anthropic) discovers a valid new page; source 2 (palantir-docs) fails discover (404 landing).
+        with self.assertRaises(SystemExit) as cm:
+            self.run_all(["--source", "anthropic", "--source", "palantir-docs", "--apply"],
                          Web(TestAnthropic.site(self)))
+        self.assertIsInstance(cm.exception.code, str)
+        self.assertIn("palantir-docs discover:", cm.exception.code)
+        self.assertEqual(tree(self.repo), before)
         self.assertFalse((self.repo / "anthropic/writing/news/widget-eight.md").exists())
 
         # Failing youtube_build.py returns exit 1 from refresh_all.
@@ -631,6 +635,33 @@ class TestRefreshPart4RefreshAll(Base):
         self.cache = self.tmp / "yt-fail"
         code, out = self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
         self.assertEqual(code, 1, out)
+
+    def test_failed_render_exits_1_and_retries_on_repeat_apply(self):
+        TestAnthropic.fixture(self)
+        checker = self.repo / "ci" / "check_anthropic.py"
+        orig_checker = checker.read_bytes()
+        checker.write_text('import sys; print("broken render"); sys.exit(1)\n', encoding="utf-8")
+        # Run 1: files written, render fails -> exit 1 and pending marker recorded.
+        code1, out1 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code1, 1, out1)
+        self.assertIn("render anthropic: exit 1: broken render", out1)
+        pending = self.cache / "render_pending.json"
+        self.assertTrue(pending.is_file(), out1)
+        # Run 2: nothing new to write, render still broken -> STILL runs render and exits 1.
+        code2, out2 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code2, 1, out2)
+        self.assertIn("render anthropic: exit 1: broken render", out2)
+        self.assertTrue(pending.is_file(), out2)
+        # Run 3: real checker restored, nothing new to write -> retries render, exits 0, clears marker.
+        checker.write_bytes(orig_checker)
+        code3, out3 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code3, 0, out3)
+        self.assertIn("render anthropic: exit 0", out3)
+        self.assertFalse(pending.exists())
+        # Run 4: clean repeat with nothing written and no pending render -> skips render, exits 0.
+        code4, out4 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code4, 0, out4)
+        self.assertIn("check: not run (nothing applied)", out4)
 
     def test_apply_skips_nested_check_and_caller_runs_plain_checker(self):
         TestAnthropic.fixture(self)
@@ -832,7 +863,10 @@ class TestRefreshPart3PalantirDocs(Base):
         w[a_url] = (200, self._p("# Body A\n", "A", "/foundry/ontology/links-shared/"))
         w[b_url] = (200, self._p("# Body B\n", "B", "/foundry/ontology/links-shared/"))
 
-        code, out = self.run_all(["--source", "palantir-docs", "--recheck", "--apply"], self._rw(w))
+        import unittest.mock as mock
+        with mock.patch.object(refresh_all, "finish", return_value=(True, "not run (run ap check or GitHub rust)")) as fin:
+            code, out = self.run_all(["--source", "palantir-docs", "--recheck", "--apply"], self._rw(w))
+        self.assertEqual(fin.call_count, 1)
         self.assertEqual(code, 1, out)
         self.assertIn("check: not run (run ap check or GitHub rust)", out)
         self.assertIn(f"path taken by {ov_url}", out)
@@ -991,7 +1025,10 @@ class TestRefreshPart3PalantirDocs(Base):
                     "source": orig_url, "copied": "2026-11-01", "title": "Orig", "former": []})
         common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
 
-        code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "apply", "--apply"], self._rw(w))
+        import unittest.mock as mock
+        with mock.patch.object(refresh_all, "finish", return_value=(True, "not run (run ap check or GitHub rust)")) as fin:
+            code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "apply", "--apply"], self._rw(w))
+        self.assertEqual(fin.call_count, 1)
         self.assertEqual(code2, 1, out2)
         self.assertIn("check: not run (run ap check or GitHub rust)", out2)
         self.assertIn(stale_url, out2)

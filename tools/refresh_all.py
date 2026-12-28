@@ -36,6 +36,7 @@ Python 3, standard library only; curl fetches the pages (see tools/refresh/commo
 """
 import argparse
 import importlib.util
+import json
 import pathlib
 import subprocess
 import sys
@@ -116,6 +117,25 @@ def not_compared_of(ctx, use_stats=True):
             except (OSError, ValueError, TypeError, AttributeError):
                 pass
     return getattr(ctx, "not_compared", 0)
+
+
+def load_pending_renders(cache):
+    p = pathlib.Path(cache) / "render_pending.json"
+    if not p.is_file():
+        return set()
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return {r for r in data if isinstance(r, str)} if isinstance(data, list) else set()
+    except (OSError, ValueError):
+        return set()
+
+
+def save_pending_renders(cache, roots):
+    p = pathlib.Path(cache) / "render_pending.json"
+    if roots:
+        p.write_text(json.dumps(sorted(roots)) + "\n", encoding="utf-8")
+    else:
+        p.unlink(missing_ok=True)
 
 
 def finish(repo, written_roots, out):
@@ -211,12 +231,24 @@ def main(argv=None, repo=REPO, http=None):
         print(f"  {ctx.source.NAME}: {main_counts}{'; ' + rest if rest else ''}{nc_part}; "
               f"{len(set(ctx.written))} files written; {ctx.seconds:.0f} s")
     print(f"  requests: {http.requests}")
-    applied = any(ctx.written for ctx in ctxs)
-    if (args.apply and not args.step or args.step == "apply" and args.apply) and applied:
-        ok, line = finish(repo, written_roots, print)
-        if not ok:
-            any_failed = True
-        print(f"  check: {line}")
+    if args.apply and not args.step or args.step == "apply" and args.apply:
+        pending = load_pending_renders(cache)
+        requested_roots = {getattr(ctx.source, "ROOT", None) for ctx in ctxs if getattr(ctx.source, "ROOT", None)}
+        to_render = {r for r in written_roots if r} | (pending & requested_roots)
+        if to_render:
+            failed_roots = set()
+            line = "not run (run ap check or GitHub rust)"
+            for root in ("palantir", "anthropic"):
+                if root in to_render:
+                    ok, line = finish(repo, {root}, print)
+                    if not ok:
+                        failed_roots.add(root)
+            save_pending_renders(cache, (pending - to_render) | failed_roots)
+            if failed_roots:
+                any_failed = True
+            print(f"  check: {line}")
+        else:
+            print("  check: not run (nothing applied)")
     else:
         print("  check: not run (nothing applied)")
     return 1 if any_failed else 0
