@@ -564,5 +564,336 @@ class TestTools(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
 
 
+class TestRefreshPart1Common(Base):
+    def test_atomic_write_preserves_mode_or_0644_and_write_jsonl(self):
+        new_f = self.tmp / "new.txt"
+        common.atomic_write_text(new_f, "a\n")
+        self.assertEqual(new_f.stat().st_mode & 0o777, 0o644)
+        f640 = self.tmp / "keep.jsonl"
+        f640.write_text("{}\n", encoding="utf-8")
+        f640.chmod(0o640)
+        common.write_jsonl(f640, [{"k": 1}])
+        self.assertEqual(f640.stat().st_mode & 0o777, 0o640)
+
+    def test_read_jsonl_names_file_on_utf8_json_and_non_dict(self):
+        bad_json = self.tmp / "bad.jsonl"
+        bad_json.write_bytes(b"{trunc")
+        with self.assertRaises(ValueError) as cm:
+            common.read_jsonl(bad_json)
+        self.assertIn("bad.jsonl:1", str(cm.exception))
+        bad_utf8 = self.tmp / "utf8.jsonl"
+        bad_utf8.write_bytes(b"\xff\xfe")
+        with self.assertRaises(ValueError) as cm2:
+            common.read_jsonl(bad_utf8)
+        self.assertIn("utf8.jsonl", str(cm2.exception))
+        non_dict = self.tmp / "list.jsonl"
+        non_dict.write_text("[]\n", encoding="utf-8")
+        with self.assertRaises(ValueError) as cm3:
+            common.read_jsonl(non_dict)
+        self.assertIn("list.jsonl:1", str(cm3.exception))
+
+    def test_corrupt_orphan_non_int_meta_and_invalidate_order(self):
+        w = Web({DOCS + "/foundry/": (200, "ok"), "https://x.example/robots.txt": (404, "")})
+        hp = common.Http(self.cache / "http", get=w)
+        dest = self.cache / "http/page.html"
+        hp.fetch(DOCS + "/foundry/", dest)
+        meta_path = dest.with_name(dest.name + ".meta.json")
+        hp_off = common.Http(self.cache / "http", get=w, offline=True)
+        # Corrupt meta
+        meta_path.write_bytes(b"{bad")
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        self.assertEqual(hp.fetch(DOCS + "/foundry/", dest)["status"], 200)
+        # Orphan meta (200 with missing body)
+        dest.unlink()
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        self.assertEqual(hp.fetch(DOCS + "/foundry/", dest)["status"], 200)
+        self.assertTrue(dest.is_file())
+        # Non-int status
+        meta_path.write_text('{"status": "200"}', encoding="utf-8")
+        self.assertIsNone(hp_off.fetch(DOCS + "/foundry/", dest))
+        # Invalidate unlinks meta first (even if second unlink fails) and is no-op offline
+        hp.fetch(DOCS + "/foundry/", dest)
+        hp_off.invalidate(dest)
+        self.assertTrue(meta_path.is_file())
+        calls = {"n": 0}
+        orig_unlink = pathlib.Path.unlink
+        def flaky_unlink(self_p, *a, **kw):
+            calls["n"] += 1
+            if calls["n"] == 2:
+                raise OSError("boom")
+            return orig_unlink(self_p, *a, **kw)
+        pathlib.Path.unlink = flaky_unlink
+        try:
+            with self.assertRaises(OSError):
+                hp.invalidate(dest)
+        finally:
+            pathlib.Path.unlink = orig_unlink
+        self.assertFalse(meta_path.exists())
+
+    def test_transient_status_not_cached_and_curl_nonzero_is_none(self):
+        self.assertTrue(common.is_transient_status(None))
+        self.assertTrue(common.is_transient_status(429))
+        self.assertTrue(common.is_transient_status(503))
+        self.assertFalse(common.is_transient_status(404))
+        w = Web({"https://x.example/robots.txt": (404, ""), "https://x.example/a": (503, "busy")})
+        hp = common.Http(self.cache / "http", get=w)
+        dest = self.cache / "http/a.html"
+        self.assertEqual(hp.fetch("https://x.example/a", dest)["status"], 503)
+        self.assertFalse(dest.with_name(dest.name + ".meta.json").exists())
+        # curl_get non-zero exit returns status None
+        import unittest.mock as mock
+        fake_done = mock.Mock(returncode=28, stdout="200\thttps://x.example/a\ttext/html", stderr="timeout")
+        with mock.patch.object(common.subprocess, "run", return_value=fake_done):
+            st, _, _, body = common.curl_get("https://x.example/a")
+        self.assertIsNone(st)
+        self.assertEqual(body, b"")
+
+    def test_convert_exception_is_per_page_retryable_and_retries(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir()
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        w = dict(docs_site())
+        # Stub convert_one to raise on links/ only during first run
+        orig = docs.convert_one
+        bad = {DOCS + "/foundry/ontology/links/"}
+        failed_once = {"done": False}
+        def flaky_convert(ctx, f, rec, entry):
+            if f["url"] in bad and not failed_once["done"]:
+                failed_once["done"] = True
+                raise TypeError("boom in parser")
+            return orig(ctx, f, rec, entry)
+        docs.convert_one = flaky_convert
+        try:
+            code, out = self.run_all(["--source", "palantir-docs", "--apply"], Web(w))
+            self.assertEqual(code, 1)
+            self.assertIn("boom in parser", out)
+            self.assertIn(DOCS + "/foundry/ontology/links/", out)
+            self.assertIn("failed 1", out.split("summary:", 1)[1])
+            conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+            self.assertEqual(conv[DOCS + "/foundry/ontology/links/"]["state"], "failed")
+            self.assertTrue(conv[DOCS + "/foundry/ontology/links/"]["retryable"])
+            self.assertEqual(conv[DOCS + "/foundry/ontology/objects/"]["state"], "ok")
+            self.assertEqual(conv[DOCS + "/foundry/ontology/overview/"]["state"], "ok")
+            plan = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+            self.assertEqual(plan[DOCS + "/foundry/ontology/links/"]["state"], "failed")
+            self.assertTrue(plan[DOCS + "/foundry/ontology/links/"].get("retryable"))
+            # Other converted pages were still applied; failing page was not written
+            self.assertIn(b"Objects, changed.", (self.repo / "palantir/docs/foundry/ontology/objects.md").read_bytes())
+            self.assertFalse((self.repo / "palantir/docs/foundry/ontology/links.md").exists())
+            # Next run retries and succeeds with exit 0
+            code2, out2 = self.run_all(["--source", "palantir-docs", "--apply"], Web(w))
+            self.assertEqual(code2, 0)
+            conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+            self.assertEqual(conv2[DOCS + "/foundry/ontology/links/"]["state"], "ok")
+            self.assertTrue((self.repo / "palantir/docs/foundry/ontology/links.md").is_file())
+            self.assertNotIn("failed", out2.split("summary:", 1)[1])
+        finally:
+            docs.convert_one = orig
+
+    def test_transient_503_stays_failed_retryable_in_plan_and_retries(self):
+        docs_repo(self.repo)
+        links = DOCS + "/foundry/ontology/links/"
+        w = dict(docs_site())
+        w[links] = (503, b"busy")
+        code, out = self.run_all(["--source", "palantir-docs"], Web(w))
+        self.assertEqual(code, 1)
+        plan = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[links]["state"], "failed")
+        self.assertEqual(plan[links]["reason"], "http 503")
+        self.assertTrue(plan[links].get("retryable"))
+        self.assertIn("failed 1", out.split("summary:", 1)[1])
+        # Next online run retries the retryable failed row and succeeds
+        w2 = dict(docs_site())
+        code2, out2 = self.run_all(["--source", "palantir-docs"], Web(w2))
+        self.assertEqual(code2, 0)
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan2[links]["state"], "new")
+        self.assertTrue(plan2[links].get("copy"))
+        self.assertNotIn("failed", out2.split("summary:", 1)[1])
+
+    def test_copied_page_convert_error_then_503_is_never_dropped(self):
+        docs_repo(self.repo)
+        obj = DOCS + "/foundry/ontology/objects/"
+        links = DOCS + "/foundry/ontology/links/"
+        orig = docs.convert_one
+        def fail_obj(ctx, f, rec, entry):
+            if f["url"] == obj:
+                raise ValueError("transient parse error")
+            return orig(ctx, f, rec, entry)
+        docs.convert_one = fail_obj
+        try:
+            code1, out1 = self.run_all(["--source", "palantir-docs"], Web(docs_site()))
+            self.assertEqual(code1, 1)
+            self.assertIn("failed 1", out1.split("summary:", 1)[1])
+            plan1 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+            self.assertEqual(plan1[obj]["state"], "failed")
+            self.assertTrue(plan1[obj].get("retryable"))
+        finally:
+            docs.convert_one = orig
+        # Next online --no-recheck run: objects refetches and gets 503 while links succeeds
+        # so converted.jsonl is rewritten without objects.
+        w2 = dict(docs_site())
+        w2[obj] = (503, b"busy")
+        code2, _ = self.run_all(["--source", "palantir-docs", "--no-recheck"], Web(w2))
+        self.assertEqual(code2, 1)
+        conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertNotIn(obj, conv2)
+        self.assertEqual(conv2[links]["state"], "ok")
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertIn(obj, plan2)
+        self.assertEqual(plan2[obj]["state"], "failed")
+        self.assertEqual(plan2[obj]["reason"], "http 503")
+        self.assertTrue(plan2[obj].get("retryable"))
+        # Third online --no-recheck run: objects succeeds and is compared as changed
+        code3, _ = self.run_all(["--source", "palantir-docs", "--no-recheck"], Web(docs_site()))
+        self.assertEqual(code3, 0)
+        plan3 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan3[obj]["state"], "changed")
+
+    def test_wayback_http_none_is_retryable(self):
+        post = "https://blog.palantir.com/offline-post-0123456789ab"
+        self.assertTrue(common.is_transient_fetch({"url": post, "state": "failed", "reason": "wayback http None"}))
+        class Source:
+            NAME, COMPLETE, RECHECK, ROOT = "wtest", False, False, None
+            known = staticmethod(lambda ctx: {})
+            in_scope = staticmethod(lambda url: True)
+            wants_recheck = staticmethod(lambda ctx, item, rec: False)
+            compare = staticmethod(lambda ctx, rec, conv: "unchanged")
+            fetch_one = staticmethod(lambda ctx, e: {"url": e["url"], "state": "ok"})
+        ctx, _ = self.ctx(Source, Web({}))
+        common.write_jsonl(ctx.dir / "discovered.jsonl", [{"url": post, "kind": "blog", "date": None}])
+        common.write_jsonl(ctx.dir / "fetched.jsonl", [{"url": post, "state": "failed", "reason": "wayback http None"}])
+        plan = {e["url"]: e for e in common.diff(ctx)}
+        self.assertEqual(plan[post]["state"], "failed")
+        self.assertTrue(plan[post].get("retryable"))
+        fetched = common.fetch(ctx)
+        self.assertEqual(fetched, [{"url": post, "state": "ok"}])
+
+    def test_adversary_p1_fixes(self):
+        # U+2028 round-trip in write_jsonl / read_jsonl
+        u2028 = self.tmp / "sep.jsonl"
+        common.write_jsonl(u2028, [{"title": "a\u2028b"}])
+        self.assertEqual(common.read_jsonl(u2028), [{"title": "a\u2028b"}])
+        # robots.txt disallows is permanent, not transient; bool/600 not transient
+        self.assertFalse(common.is_transient_fetch({"url": "https://x.example/p", "status": None, "reason": "robots.txt disallows"}))
+        self.assertFalse(common.is_transient_fetch({"url": "https://x.example/p", "status": 404, "reason": "http 500 text"}))
+        self.assertTrue(common.is_transient_fetch({"url": "https://x.example/p", "reason": "wayback http 503"}))
+        self.assertFalse(common.is_transient_status(True))
+        self.assertFalse(common.is_transient_status(600))
+        # Missing status key and truncated body rejected offline
+        w = Web({"https://x.example/robots.txt": (404, ""), "https://x.example/p": (200, "hello")})
+        hp = common.Http(self.cache / "http", get=w)
+        hp_off = common.Http(self.cache / "http", get=w, offline=True)
+        dest = self.cache / "http/p2.html"
+        hp.fetch("https://x.example/p", dest)
+        meta_path = dest.with_name(dest.name + ".meta.json")
+        dest.write_bytes(b"hi")  # truncated vs bytes=5
+        self.assertIsNone(hp_off.fetch("https://x.example/p", dest))
+        meta_path.write_text("{}", encoding="utf-8")
+        self.assertIsNone(hp_off.fetch("https://x.example/p", dest))
+        # Transient robots.txt failure is not cached for the whole process
+        calls = {"n": 0}
+        def flaky_robots(url):
+            calls["n"] += 1
+            if "robots.txt" in url and calls["n"] == 1:
+                return 503, url, "", b""
+            if "robots.txt" in url:
+                return 404, url, "", b""
+            return 200, url, "text/html", b"ok"
+        hp_r = common.Http(self.cache / "http2", get=flaky_robots)
+        self.assertFalse(hp_r.allowed("https://r.example/a"))
+        self.assertTrue(hp_r.allowed("https://r.example/a"))
+        # Shared discover/feed.xml is not invalidated on RSS retry
+        import types
+        src_dir = self.cache / "src"
+        feed_file = src_dir / "discover/feed.xml"
+        feed_file.parent.mkdir(parents=True, exist_ok=True)
+        feed_file.write_text("<rss/>", encoding="utf-8")
+        feed_meta = feed_file.with_name("feed.xml.meta.json")
+        feed_meta.write_text('{"status": 200, "bytes": 6}', encoding="utf-8")
+        common.write_jsonl(src_dir / "plan.jsonl", [{"url": "https://r.example/post", "state": "recheck"}])
+        common.write_jsonl(src_dir / "fetched.jsonl", [{"url": "https://r.example/post", "state": "ok", "route": "rss", "file": str(feed_file), "retryable": True}])
+        fake_src = types.SimpleNamespace(NAME="src", fetch_one=lambda ctx, e: {"url": e["url"], "state": "ok"})
+        ctx = types.SimpleNamespace(dir=src_dir, http=hp_r, source=fake_src, dry_run=False, limit=None, show=5, say=lambda *a, **k: None)
+        common.fetch(ctx)
+        self.assertTrue(feed_file.is_file())
+        self.assertTrue(feed_meta.is_file())
+
+    def test_transient_robots_503_retries_while_real_disallow_stays_permanent(self):
+        def make_source(target_url):
+            class Source:
+                NAME, COMPLETE, RECHECK, ROOT = "rtest", False, False, None
+                discover = staticmethod(lambda ctx: [{"url": target_url, "kind": "page", "date": None}])
+                known = staticmethod(lambda ctx: {})
+                in_scope = staticmethod(lambda url: True)
+                wants_recheck = staticmethod(lambda ctx, item, rec: False)
+                compare = staticmethod(lambda ctx, rec, conv: "unchanged")
+                convert_one = staticmethod(lambda ctx, f, rec, e: {"state": "ok", "files": {}})
+
+                @staticmethod
+                def fetch_one(ctx, entry):
+                    meta = ctx.http.fetch(entry["url"], ctx.dir / "raw.html")
+                    if meta is None:
+                        return {"url": entry["url"], "state": "failed", "reason": "not fetched (offline)"}
+                    ok = meta.get("status") == 200
+                    rec = {"url": entry["url"], "state": "ok" if ok else "failed", "status": meta.get("status")}
+                    if not ok and meta.get("reason"):
+                        rec["reason"] = meta["reason"]
+                    return rec
+
+            return Source
+
+        # Part A: transient 503 on robots.txt must NOT become permanent "robots.txt disallows"
+        page_a = "https://r.example/page"
+        src_a = make_source(page_a)
+        web1 = Web({"https://r.example/robots.txt": (503, ""), page_a: (200, "ok")})
+        ctx1, _ = self.ctx(src_a, web1)
+        common.discover(ctx1)
+        common.diff(ctx1)
+        common.fetch(ctx1)
+        common.diff(ctx1)
+        f1 = {r["url"]: r for r in common.read_jsonl(ctx1.dir / "fetched.jsonl")}[page_a]
+        self.assertEqual(f1["state"], "failed")
+        self.assertNotEqual(f1.get("reason"), "robots.txt disallows")
+        self.assertTrue(common.is_transient_fetch(f1), f1)
+        self.assertTrue(common.is_transient_fetch({"url": page_a, "state": "failed", "reason": f1.get("reason")}), f1)
+        self.assertNotIn(page_a, web1.calls)
+
+        web2 = Web({"https://r.example/robots.txt": (200, "User-agent: *\nAllow: /\n"), page_a: (200, "ok")})
+        ctx2, _ = self.ctx(src_a, web2)
+        common.diff(ctx2)
+        common.fetch(ctx2)
+        f2 = {r["url"]: r for r in common.read_jsonl(ctx2.dir / "fetched.jsonl")}[page_a]
+        self.assertEqual(f2["state"], "ok", f2)
+
+        # Part B: real Disallow in robots.txt stays final and page is never fetched
+        self.cache = self.tmp / "cache-disallow"
+        page_b = "https://d.example/private/p"
+        src_b = make_source(page_b)
+        web_d1 = Web({"https://d.example/robots.txt": (200, "User-agent: *\nDisallow: /private/\n"), page_b: (200, "secret")})
+        ctx_d1, _ = self.ctx(src_b, web_d1)
+        common.discover(ctx_d1)
+        common.diff(ctx_d1)
+        common.fetch(ctx_d1)
+        common.diff(ctx_d1)
+        fd1 = {r["url"]: r for r in common.read_jsonl(ctx_d1.dir / "fetched.jsonl")}[page_b]
+        self.assertEqual(fd1["state"], "failed")
+        self.assertEqual(fd1.get("reason"), "robots.txt disallows")
+        self.assertFalse(common.is_transient_fetch(fd1))
+        self.assertNotIn(page_b, web_d1.calls)
+
+        web_d2 = Web({"https://d.example/robots.txt": (200, "User-agent: *\nAllow: /\n"), page_b: (200, "secret")})
+        ctx_d2, _ = self.ctx(src_b, web_d2)
+        common.diff(ctx_d2)
+        common.fetch(ctx_d2)
+        plan_d2 = {r["url"]: r for r in common.read_jsonl(ctx_d2.dir / "plan.jsonl")}[page_b]
+        self.assertEqual(plan_d2["state"], "failed")
+        self.assertEqual(plan_d2.get("reason"), "robots.txt disallows")
+        self.assertNotIn(page_b, web_d2.calls)
+
+
 if __name__ == "__main__":
     unittest.main()
