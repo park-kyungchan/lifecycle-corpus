@@ -380,7 +380,7 @@ def discover(ctx):
         seen.setdefault(item["url"], item)
     items = [seen[u] for u in sorted(seen)]
     write_jsonl(ctx.dir / "discovered.jsonl", items)
-    complete = getattr(ctx, "complete", ctx.source.COMPLETE)
+    complete = False if getattr(ctx, "urls", None) else getattr(ctx, "complete", ctx.source.COMPLETE)
     incomplete = sorted(getattr(ctx, "incomplete_sections", ()))
     (ctx.dir / "listing.json").write_text(
         json.dumps({"complete": complete, "incomplete_sections": incomplete}) + "\n", encoding="utf-8")
