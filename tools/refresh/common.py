@@ -351,6 +351,7 @@ class Ctx:
         self.out = out or (lambda line: (self.lines.append(line), print(line, flush=True)))
         self.options = options or {}
         self.convert_errors = []
+        self.failed = False
 
     def say(self, line):
         self.out(line)
@@ -379,7 +380,9 @@ def discover(ctx):
     items = [seen[u] for u in sorted(seen)]
     write_jsonl(ctx.dir / "discovered.jsonl", items)
     complete = getattr(ctx, "complete", ctx.source.COMPLETE)
-    (ctx.dir / "listing.json").write_text(json.dumps({"complete": complete}) + "\n", encoding="utf-8")
+    incomplete = sorted(getattr(ctx, "incomplete_sections", ()))
+    (ctx.dir / "listing.json").write_text(
+        json.dumps({"complete": complete, "incomplete_sections": incomplete}) + "\n", encoding="utf-8")
     by_kind = {}
     for item in items:
         by_kind.setdefault(item.get("kind") or "page", []).append(item["url"])
@@ -398,7 +401,20 @@ def diff(ctx):
     fetched or converted without a page."""
     listed = {i["url"]: i for i in read_jsonl(ctx.dir / "discovered.jsonl")}
     listing = ctx.dir / "listing.json"
-    complete = json.loads(listing.read_text(encoding="utf-8"))["complete"] if listing.is_file() else ctx.source.COMPLETE
+    if listing.is_file():
+        try:
+            meta = json.loads(listing.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            raise SystemExit(f"{ctx.source.NAME} diff: listing.json unreadable: {e}") from e
+        if not isinstance(meta, dict) or "complete" not in meta or not isinstance(meta["complete"], bool):
+            raise SystemExit(f"{ctx.source.NAME} diff: listing.json must be a JSON object with boolean complete")
+        complete = meta["complete"]
+        raw_inc = meta.get("incomplete_sections", [])
+        if not isinstance(raw_inc, list) or not all(isinstance(s, str) for s in raw_inc):
+            raise SystemExit(f"{ctx.source.NAME} diff: listing.json incomplete_sections must be a list of strings")
+        incomplete_sections = set(raw_inc)
+    else:
+        complete, incomplete_sections = ctx.source.COMPLETE, set()
     known = ctx.source.known(ctx)
     excluded = ctx.source.excluded(ctx) if hasattr(ctx.source, "excluded") else set()
     converted = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
@@ -443,7 +459,8 @@ def diff(ctx):
         elif item is None and rec["path"] in listed_paths:
             continue  # not listed, but the copy is, at an alias of it (a retitled post, a redirect)
         elif item is None:
-            entry["state"] = "removed" if complete and ctx.source.in_scope(url) else "unlisted"
+            sec = ctx.source.section_of(url) if hasattr(ctx.source, "section_of") else None
+            entry["state"] = "removed" if complete and ctx.source.in_scope(url) and sec not in incomplete_sections else "unlisted"
         elif ctx.recheck and ctx.source.wants_recheck(ctx, item, rec):
             entry["state"] = "recheck"
         else:
@@ -533,6 +550,7 @@ def convert(ctx):
     every, _ = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     rows = {}
     errors = []
+    refused = []
     for f in fetched:
         rec, final = known.get(f["url"]), f.get("final")
         if final and final != f["url"] and final in every and not (rec and rec.get("path")):
@@ -545,7 +563,10 @@ def convert(ctx):
                 reason = f"convert error ({type(e).__name__}: {str(e)[:120]})"
                 res = {"state": "failed", "reason": reason, "retryable": True}
                 errors.append((f["url"], reason))
+        fail_run = bool(res.pop("fail_run", False))
         res["url"] = f["url"]
+        if res.get("state") == "failed" and fail_run:
+            refused.append((f["url"], res.get("reason") or "failed"))
         if res.get("state") == "ok":
             for rel, data in res.pop("files").items():
                 dest = ctx.dir / "out" / rel
@@ -564,6 +585,10 @@ def convert(ctx):
         ctx.convert_errors.extend(errors)
         for u, reason in errors:
             ctx.say(f"  convert error: {u}: {reason}")
+    if refused:
+        ctx.failed = True
+        for u, reason in refused:
+            ctx.say(f"  refused: {u}: {reason}")
     return list(rows.values())
 
 
@@ -633,6 +658,16 @@ def apply(ctx):
             report(ctx, "apply records", members)
         return []
     written = ctx.source.apply_plan(ctx, todo) if todo else []
+    failed = getattr(ctx, "_apply_failed", [])
+    if failed:
+        failed_urls = {u for u, _ in failed}
+        for k in ("add", "replace"):
+            if k in groups:
+                kept = [u for u in groups[k] if u not in failed_urls]
+                if kept:
+                    groups[k] = kept
+                else:
+                    del groups[k]
     if members:
         written += write_registry(ctx, ctx.source.ROOT, reg)
     seal_index(ctx.repo, ctx.source.ROOT, written)
@@ -640,6 +675,8 @@ def apply(ctx):
     report(ctx, "apply", groups, f" ({len(set(written))} files written)")
     if members:
         report(ctx, "apply records", members)
+    if failed:
+        ctx.failed = True
     return sorted(set(written))
 
 
@@ -665,6 +702,8 @@ def registry(ctx, plan):
         path = e.get("path")
         if e["state"] in ("removed", "unlisted") and path in rows and path not in seen:
             seen.add(path)
+            if e["state"] == "unlisted" and rows[path].get("publisher_state") == "removed":
+                continue
             if rows[path].get("publisher_state") != e["state"]:
                 out["state"].append((e["url"], path, e["state"]))
     for url, rec in sorted(ctx.source.known(ctx).items()):
@@ -694,6 +733,8 @@ def write_registry(ctx, root, reg):
         taken.add(url)
     for _, path, state in reg["state"]:
         if path in by_path:
+            if state == "unlisted" and by_path[path].get("publisher_state") == "removed":
+                continue
             by_path[path]["publisher_state"] = state
     write_jsonl(ctx.repo / manifest_rel, rows)
     written = [manifest_rel]
@@ -762,6 +803,8 @@ def fetch_log(ctx, root, urls):
                 r["reason"] = c["reason"]
             if c.get("rel"):
                 r["copy"] = c["rel"]
+            if c.get("retryable"):
+                r["retryable"] = True
         recs.append(r)
     rel = f"{root}/raw/fetch-logs/refresh-{ctx.date}-{ctx.source.NAME}.jsonl"
     old = read_jsonl(ctx.repo / rel)

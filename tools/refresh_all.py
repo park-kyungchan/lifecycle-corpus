@@ -145,7 +145,8 @@ def main(argv=None, repo=REPO, http=None):
     else:
         print("  check: not run (nothing applied)")
     failed = any(
-        getattr(ctx, "convert_errors", ())
+        getattr(ctx, "failed", False)
+        or getattr(ctx, "convert_errors", ())
         or any(e.get("state") == "failed" and e.get("retryable") for e in common.read_jsonl(ctx.dir / "plan.jsonl"))
         for ctx in ctxs
     )

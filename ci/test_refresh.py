@@ -114,10 +114,12 @@ def docs_site():
                       {"type": "section", "items": [link("/foundry/ontology/links/", "Links")]}]}
     page = lambda md, title, slug, **extra: next_page(dict(navBarProps=bar, sidebarNavProps=side, markdown=md,
                                                            metadata={"data": {"pageTitle": title, "slug": slug}}, **extra))
+    empty_page = lambda slug, title: next_page(dict(navBarProps={"items": []}, sidebarNavProps={"items": []},
+                                                    markdown=f"# {title}\n", metadata={"data": {"pageTitle": title, "slug": slug}}))
     return {
         DOCS + "/foundry/": (200, page("# Foundry\n", "Foundry", "/foundry/")),
-        DOCS + "/apollo/": (404, b""),
-        DOCS + "/gotham/": (404, b""),
+        DOCS + "/apollo/": (200, empty_page("/apollo/", "Apollo")),
+        DOCS + "/gotham/": (200, empty_page("/gotham/", "Gotham")),
         DOCS + "/foundry/ontology/overview/": (200, page("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview",
                                                          "/foundry/ontology/overview/")),
         DOCS + "/foundry/ontology/objects/": (200, page("# Objects\n\nObjects, changed.\n", "Documentation | Ontology > Objects",
@@ -566,6 +568,315 @@ class TestTools(unittest.TestCase):
             for m in re.finditer(r"subprocess\.run\(\s*(\[[^\]]*\]|[a-z_]+\(ctx\))", text):
                 self.assertRegex(m.group(1), r'"curl"|sys\.executable|"\./check"|command\(ctx\)', f.name)
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
+
+
+class TestRefreshPart3PalantirDocs(Base):
+    def _rw(self, pages):
+        class RW(Web):
+            def __call__(self, url):
+                self.calls.append(url)
+                v = self.pages.get(url)
+                if v is None:
+                    return 404, url, "text/html", b"nf"
+                body = v[1] if isinstance(v[1], bytes) else v[1].encode()
+                return v[0], (v[2] if len(v) > 2 else url), "text/html", body
+        return RW(pages)
+
+    def _p(self, md, title, slug, side=(), bar=("/foundry/ontology/overview/",)):
+        return next_page(dict(
+            navBarProps={"items": [link(u, u) for u in bar]},
+            sidebarNavProps={"items": [link(u, u) for u in side]},
+            markdown=md,
+            metadata={"data": {"pageTitle": title, "slug": slug}},
+        ))
+
+    def _seed_api(self, count=10, removed_first=0):
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        for i in range(count):
+            rel = f"palantir/docs/foundry/api/p{i}.md"
+            data = (docs.pages().front_matter(f"p{i}", f"/foundry/api/p{i}/", "2026-11-01") + f"# p{i}\n").encode()
+            write(self.repo, rel, data)
+            u = f"{DOCS}/foundry/api/p{i}/"
+            pg.append({"url": u, "section": "foundry/api", "title": f"p{i}", "path": rel})
+            row = {"path": rel, "sha256": sha(data), "class": "documentation", "source": u,
+                   "copied": "2026-11-01", "title": f"p{i}", "former": []}
+            if i < removed_first:
+                row["publisher_state"] = "removed"
+            man.append(row)
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+
+    def test_dead_fallback_section_marks_unlisted_not_removed(self):
+        docs_repo(self.repo)
+        self._seed_api(count=6)
+        w = dict(docs_site())  # foundry/api pages all return 404
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        for i in range(6):
+            self.assertEqual(plan[f"{DOCS}/foundry/api/p{i}/"], "unlisted", plan)
+
+    def test_removed_rows_stay_removed_after_apply_and_self_only_sidebar(self):
+        docs_repo(self.repo)
+        self._seed_api(count=4, removed_first=2)
+        w = dict(docs_site())
+        # Correct link(url, text) order! p2 serves a self-only sidebar listing only p2 (not p3).
+        w[f"{DOCS}/foundry/api/p2/"] = (200, self._p("# p2\n", "p2", "/foundry/api/p2/", side=["/foundry/api/p2/"]))
+        self.run_all(["--source", "palantir-docs", "--apply"], self._rw(w))
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[f"{DOCS}/foundry/api/p3/"], "unlisted", plan)
+        man = {r["path"]: r for r in common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")}
+        self.assertEqual(man["palantir/docs/foundry/api/p0.md"].get("publisher_state"), "removed")
+        self.assertEqual(man["palantir/docs/foundry/api/p1.md"].get("publisher_state"), "removed")
+
+    def test_partial_sidebar_listing_2_of_10_keeps_rest_unlisted(self):
+        docs_repo(self.repo)
+        self._seed_api(count=10)
+        w = dict(docs_site())
+        # p0 answers with a sidebar listing only 2 of the 10 known pages (p0, p1); p2..p9 unreached!
+        w[f"{DOCS}/foundry/api/p0/"] = (200, self._p("# p0\n", "p0", "/foundry/api/p0/", side=["/foundry/api/p0/", "/foundry/api/p1/"]))
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        for i in range(2, 10):
+            self.assertEqual(plan[f"{DOCS}/foundry/api/p{i}/"], "unlisted", (i, plan))
+
+    def test_copied_and_new_redirects_and_slug_collision_fail_with_owner(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        ov_url = f"{DOCS}/foundry/ontology/overview/"
+        ov_path = self.repo / "palantir/docs/foundry/ontology/overview.md"
+        ov_before = ov_path.read_bytes()
+        obj_url = f"{DOCS}/foundry/ontology/objects/"
+        obj_path = self.repo / "palantir/docs/foundry/ontology/objects.md"
+        obj_before = obj_path.read_bytes()
+        alias_slug = f"{DOCS}/foundry/ontology/alias-slug/"
+        a_url = f"{DOCS}/foundry/ontology/links-a/"
+        b_url = f"{DOCS}/foundry/ontology/links-b/"
+        old_links = f"{DOCS}/foundry/ontology/links-old/"
+        side = ["/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/",
+                "/foundry/ontology/links-old/", "/foundry/ontology/alias-slug/",
+                "/foundry/ontology/links-a/", "/foundry/ontology/links-b/"]
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=side))
+        w[ov_url] = (200, self._p("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview", "/foundry/ontology/overview/", side=side))
+        # Copied page objects/ redirects to overview/
+        w[obj_url] = (200, w[ov_url][1], ov_url)
+        # New URL redirects to links/
+        w[old_links] = (200, w[f"{DOCS}/foundry/ontology/links/"][1], f"{DOCS}/foundry/ontology/links/")
+        # Non-redirecting slug collision with copied overview.md
+        w[alias_slug] = (200, self._p("# Wrong\n", "Wrong", "/foundry/ontology/overview/"))
+        # Two non-redirecting new URLs sharing slug /foundry/ontology/links-shared/
+        w[a_url] = (200, self._p("# Body A\n", "A", "/foundry/ontology/links-shared/"))
+        w[b_url] = (200, self._p("# Body B\n", "B", "/foundry/ontology/links-shared/"))
+
+        code, out = self.run_all(["--source", "palantir-docs", "--apply"], self._rw(w))
+        self.assertEqual(code, 1, out)
+        self.assertIn("check: check: ok", out)
+        self.assertIn(f"path taken by {ov_url}", out)
+        self.assertIn(f"path taken by {a_url}", out)
+        self.assertIn(f"redirected to {ov_url}", out)
+        self.assertIn(f"redirected to {DOCS}/foundry/ontology/links/", out)
+        self.assertEqual(ov_path.read_bytes(), ov_before)
+        self.assertEqual(obj_path.read_bytes(), obj_before)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertEqual(conv[obj_url]["state"], "failed")
+        self.assertIn("redirected to", conv[obj_url]["reason"])
+        self.assertEqual(conv[old_links]["state"], "failed")
+        self.assertIn("redirected to", conv[old_links]["reason"])
+        self.assertEqual(conv[alias_slug]["state"], "failed")
+        self.assertEqual(conv[alias_slug]["reason"], f"path taken by {ov_url}")
+        self.assertEqual(conv[b_url]["state"], "failed")
+        self.assertEqual(conv[b_url]["reason"], f"path taken by {a_url}")
+        shared_file = self.repo / "palantir/docs/foundry/ontology/links-shared.md"
+        self.assertIn("# Body A", shared_file.read_text(encoding="utf-8"))
+        self.assertNotIn("# Body B", shared_file.read_text(encoding="utf-8"))
+        paths = [r["path"] for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl") if r.get("path")]
+        self.assertEqual(len(paths), len(set(paths)), paths)
+
+    def test_adversary_p3_fixes(self):
+        # 1. Fallback sidebar listing 9 of 10 known pages (1 genuinely removed) marks p9 as removed, not unlisted.
+        docs_repo(self.repo)
+        self._seed_api(count=10)
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/api/p0/"] = (200, self._p("# p0\n", "p0", "/foundry/api/p0/",
+                                                    side=[f"/foundry/api/p{i}/" for i in range(9)]))
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[f"{DOCS}/foundry/api/p9/"], "removed", plan)
+
+        # 2. listing.json validation rejects corrupt JSON, missing/non-bool complete, falsy non-list incomplete_sections.
+        ctx, _ = self.ctx(docs, Web({}))
+        for bad in ("{not-json", "{}", '{"complete": "false"}', '{"complete": true, "incomplete_sections": false}'):
+            (ctx.dir / "listing.json").write_text(bad, encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                common.diff(ctx)
+
+        # 3. norm() rejects '..' and section_of() returns '' for URLs outside BASE.
+        self.assertIsNone(docs.norm(f"{DOCS}/foundry/../other/"))
+        self.assertEqual(docs.section_of("https://example.com/other/path/here"), "")
+
+        # 4. Slug collision against a manifest-only row (absent from pages.jsonl) fails with owner.
+        self.cache = self.tmp / "man-only"
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        taken_rel = "palantir/docs/foundry/ontology/man-only.md"
+        taken_src = f"{DOCS}/foundry/ontology/original-owner/"
+        write(self.repo, taken_rel, b"# Orig\n")
+        mrows = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        mrows.append({"path": taken_rel, "sha256": sha(b"# Orig\n"), "class": "documentation",
+                      "source": taken_src, "copied": "2026-11-01", "title": "Orig", "former": []})
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(mrows, key=lambda r: r["path"]))
+        col_url = f"{DOCS}/foundry/ontology/collider/"
+        w2 = dict(docs_site())
+        w2[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=["/foundry/ontology/overview/", "/foundry/ontology/collider/"]))
+        w2[col_url] = (200, self._p("# Bad\n", "Bad", "/foundry/ontology/man-only/"))
+        code_col, out_col = self.run_all(["--source", "palantir-docs"], self._rw(w2))
+        self.assertEqual(code_col, 1, out_col)
+        self.assertIn(f"path taken by {taken_src}", out_col)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertEqual(conv[col_url]["state"], "failed")
+        self.assertEqual(conv[col_url]["reason"], f"path taken by {taken_src}")
+
+        # 5. Empty 200 invalidates HTTP cache online and sets empty body reason.
+        self.cache = self.tmp / "empty-200"
+        empty_url = f"{DOCS}/foundry/ontology/empty/"
+        ctx2, _ = self.ctx(docs, self._rw({empty_url: (200, b"")}))
+        rec = docs.fetch_one(ctx2, {"url": empty_url})
+        self.assertEqual(rec["state"], "failed")
+        self.assertTrue(rec.get("retryable"))
+        self.assertIn("empty body", rec["reason"])
+        dest = pathlib.Path(rec["file"])
+        self.assertFalse(dest.with_name(dest.name + ".meta.json").exists())
+
+        # 6. Redirecting category page aborts discover() online.
+        self.cache = self.tmp / "cat-redir"
+        w3 = dict(docs_site())
+        w3[f"{DOCS}/foundry/ontology/overview/"] = (200, w3[f"{DOCS}/foundry/"][1], f"{DOCS}/foundry/")
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "palantir-docs"], self._rw(w3))
+
+    def test_two_page_section_with_empty_sidebar_marks_unlisted_not_removed(self):
+        docs_repo(self.repo)
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        for slug in ("overview", "detail"):
+            rel = f"palantir/docs/foundry/alpha/{slug}.md"
+            data = (docs.pages().front_matter(slug, f"/foundry/alpha/{slug}/", "2026-11-01") + f"# {slug}\n").encode()
+            write(self.repo, rel, data)
+            u = f"{DOCS}/foundry/alpha/{slug}/"
+            pg.append({"url": u, "section": "foundry/alpha", "title": slug, "path": rel})
+            man.append({"path": rel, "sha256": sha(data), "class": "documentation", "source": u,
+                        "copied": "2026-11-01", "title": slug, "former": []})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p(
+            "# Foundry\n", "Foundry", "/foundry/",
+            bar=("/foundry/ontology/overview/", "/foundry/alpha/overview/"),
+            side=("/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/"),
+        ))
+        w[f"{DOCS}/foundry/alpha/overview/"] = (200, self._p("# Overview\n", "Overview", "/foundry/alpha/overview/", side=[]))
+        w[f"{DOCS}/foundry/alpha/detail/"] = (200, self._p("# Detail\n", "Detail", "/foundry/alpha/detail/", side=[]))
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        listing = json.loads((self.cache / "palantir-docs/listing.json").read_text(encoding="utf-8"))
+        self.assertIn("foundry/alpha", listing["incomplete_sections"], listing)
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[f"{DOCS}/foundry/alpha/overview/"], "unlisted", plan)
+        self.assertEqual(plan[f"{DOCS}/foundry/alpha/detail/"], "unlisted", plan)
+
+    def test_apply_plan_stale_cache_collision_exits_1_and_keeps_valid_pages(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        good_url = f"{DOCS}/foundry/ontology/good/"
+        stale_url = f"{DOCS}/foundry/ontology/stale/"
+        on_disk_url = f"{DOCS}/foundry/ontology/on-disk/"
+        orig_url = f"{DOCS}/foundry/ontology/original-owner/"
+        side = ["/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/",
+                "/foundry/ontology/good/", "/foundry/ontology/stale/", "/foundry/ontology/on-disk/"]
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=side))
+        w[f"{DOCS}/foundry/ontology/overview/"] = (
+            200, self._p("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview",
+                         "/foundry/ontology/overview/", side=side))
+        w[good_url] = (200, self._p("# Good\n", "Good", "/foundry/ontology/good/"))
+        w[stale_url] = (200, self._p("# Stale\n", "Stale", "/foundry/ontology/stale/"))
+        w[on_disk_url] = (200, self._p("# OnDisk\n", "OnDisk", "/foundry/ontology/on-disk/"))
+        code1, out1 = self.run_all(["--source", "palantir-docs"], self._rw(w))
+        self.assertEqual(code1, 0, out1)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        for u in (good_url, stale_url, on_disk_url):
+            self.assertEqual(conv[u]["state"], "ok", conv)
+
+        # Mutate repo between convert and --step apply
+        stale_rel = "palantir/docs/foundry/ontology/stale.md"
+        on_disk_rel = "palantir/docs/foundry/ontology/on-disk.md"
+        write(self.repo, stale_rel, b"# Original owner\n")
+        write(self.repo, on_disk_rel, b"# Untracked\n")
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        pg.append({"url": orig_url, "section": "foundry/ontology", "title": "Orig", "path": stale_rel})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        man.append({"path": stale_rel, "sha256": sha(b"# Original owner\n"), "class": "documentation",
+                    "source": orig_url, "copied": "2026-11-01", "title": "Orig", "former": []})
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+
+        code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "apply", "--apply"], self._rw(w))
+        self.assertEqual(code2, 1, out2)
+        self.assertIn("check: check: ok", out2)
+        self.assertIn(stale_url, out2)
+        self.assertIn(orig_url, out2)
+        self.assertIn(on_disk_url, out2)
+        self.assertEqual((self.repo / stale_rel).read_bytes(), b"# Original owner\n")
+        self.assertEqual((self.repo / on_disk_rel).read_bytes(), b"# Untracked\n")
+        pages_after = {r["url"]: r for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl")}
+        self.assertIn(good_url, pages_after)
+        self.assertNotIn(stale_url, pages_after)
+        self.assertNotIn(on_disk_url, pages_after)
+        man_after = {r["path"]: r for r in common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")}
+        good_rel = "palantir/docs/foundry/ontology/good.md"
+        self.assertIn(good_rel, man_after)
+        log = {r["url"]: r for r in common.read_jsonl(self.repo / f"palantir/raw/fetch-logs/refresh-{DATE}-palantir-docs.jsonl")}
+        self.assertIn(good_url, log)
+        self.assertNotIn(stale_url, log)
+        self.assertNotIn(on_disk_url, log)
+        self.assertIn(f"  {good_rel}\n", (self.repo / "SHA256SUMS").read_text(encoding="utf-8"))
+
+    def test_discover_aborts_on_bad_landing_missing_next_data_and_empty_nav(self):
+        docs_repo(self.repo)
+        empty_nav = self._p("# Empty\n", "Empty", "/foundry/", side=(), bar=())
+        cases = (
+            ("landing_404", {f"{DOCS}/apollo/": (404, b"")}, "discover/apollo.html.meta.json"),
+            ("category_404", {f"{DOCS}/foundry/ontology/overview/": (404, b"")}, "discover/foundry/ontology/overview.html.meta.json"),
+            ("missing_next_data", {f"{DOCS}/foundry/": (200, b"<html>no next data</html>")}, "discover/foundry.html.meta.json"),
+            ("empty_nav", {f"{DOCS}/foundry/": (200, empty_nav), f"{DOCS}/apollo/": (200, empty_nav),
+                           f"{DOCS}/gotham/": (200, empty_nav)}, None),
+        )
+        for label, overrides, meta_rel in cases:
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"disc-{label}"
+                w = dict(docs_site())
+                w.update(overrides)
+                with self.assertRaises(SystemExit):
+                    self.run_all(["--source", "palantir-docs", "--dry-run"], self._rw(w))
+                if meta_rel:
+                    self.assertFalse((self.cache / "palantir-docs" / meta_rel).exists(), meta_rel)
 
 
 class TestRefreshPart2Anthropic(Base):
