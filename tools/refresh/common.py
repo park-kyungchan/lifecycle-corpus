@@ -174,7 +174,7 @@ def is_transient_fetch(rec):
         return False
     if "status" in rec:
         return is_transient_status(rec.get("status"))
-    return bool(re.match(r"^(?:no answer|not fetched|robots\.txt unavailable|(?:wayback )?http (?:429|5\d\d))\b", reason))
+    return bool(re.match(r"^(?:no answer|not fetched|robots\.txt unavailable|(?:wayback )?http (?:None|429|5\d\d))\b", reason))
 
 
 def item_key(rec):
@@ -350,6 +350,7 @@ class Ctx:
         self.lines = []
         self.out = out or (lambda line: (self.lines.append(line), print(line, flush=True)))
         self.options = options or {}
+        self.convert_errors = []
 
     def say(self, line):
         self.out(line)
@@ -558,7 +559,11 @@ def convert(ctx):
         groups.setdefault("converted" if r.get("state") == "ok" else r.get("state") or "failed", []).append(u)
     report(ctx, "convert", groups)
     if errors:
-        raise RuntimeError(f"{ctx.source.NAME} convert: {len(errors)} page(s) failed unexpectedly; first: {errors[0][1]}")
+        if not hasattr(ctx, "convert_errors"):
+            ctx.convert_errors = []
+        ctx.convert_errors.extend(errors)
+        for u, reason in errors:
+            ctx.say(f"  convert error: {u}: {reason}")
     return list(rows.values())
 
 
