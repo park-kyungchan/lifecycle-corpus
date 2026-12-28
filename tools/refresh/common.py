@@ -199,10 +199,11 @@ def copy_urls(repo, root):
 
 
 class Http:
-    """GET into a file of the cache, politely: robots.txt of the host first (a 4xx robots.txt allows
-    all, an unreachable one allows nothing), PAUSE seconds between two requests to one host, the
-    generic USER_AGENT, no cookie. A file already in the cache is not fetched again. get may be given
-    (tests): a function url -> (status, final url, content type, body bytes)."""
+    """GET into a file of the cache, politely: robots.txt of the host first (a 4xx robots.txt except
+    429 allows all; 429, 5xx or an unreachable one blocks the host), PAUSE seconds between two
+    requests to one host, the generic USER_AGENT, no cookie. A file already in the cache is not
+    fetched again. get may be given (tests): a function url -> (status, final url, content type,
+    body bytes)."""
 
     def __init__(self, cache, get=None, pause=PAUSE, offline=False, log=None):
         self.cache = pathlib.Path(cache)
@@ -409,10 +410,7 @@ def diff(ctx):
         item, rec = listed.get(url), known.get(url)
         entry = {"url": url, "state": None, "path": rec.get("path") if rec else None,
                  "kind": (item or {}).get("kind") or (rec or {}).get("kind"), "date": (item or {}).get("date")}
-        frec, conv_raw = fetched.get(url), converted.get(url)
-        conv_retry = bool(not ctx.http.offline and ((conv_raw and conv_raw.get("retryable")) or (conv_raw is None and frec and frec.get("retryable"))))
-        conv = None if conv_retry else conv_raw
-        retryable = bool(frec and conv is None and not ctx.http.offline and (is_transient_fetch(frec) or frec.get("retryable")))
+        frec, conv = fetched.get(url), converted.get(url)
         if url in excluded and not (rec and rec.get("path")):
             entry["state"] = "excluded"
         elif conv is not None and conv.get("state") == "excluded" and not (rec and rec.get("path")):
@@ -428,9 +426,13 @@ def diff(ctx):
         elif conv is not None and conv.get("state") != "ok":
             entry["state"] = "failed"
             entry["reason"] = conv.get("reason")
-        elif url in fetched and fetched[url].get("state") != "ok" and conv is None and not retryable:
+            if conv.get("retryable"):
+                entry["retryable"] = True
+        elif frec is not None and frec.get("state") != "ok" and conv is None:
             entry["state"] = "failed"
-            entry["reason"] = fetched[url].get("reason")
+            entry["reason"] = frec.get("reason")
+            if frec.get("retryable") or is_transient_fetch(frec):
+                entry["retryable"] = True
         elif rec is None:
             entry["state"] = "new"
         elif not rec.get("path"):
@@ -441,7 +443,7 @@ def diff(ctx):
             continue  # not listed, but the copy is, at an alias of it (a retitled post, a redirect)
         elif item is None:
             entry["state"] = "removed" if complete and ctx.source.in_scope(url) else "unlisted"
-        elif conv_retry or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
+        elif ctx.recheck and ctx.source.wants_recheck(ctx, item, rec):
             entry["state"] = "recheck"
         else:
             continue  # copied, listed, not to be fetched this time
@@ -477,10 +479,15 @@ def alias_targets(ctx, listed, known, converted, every, recorded):
 
 
 def fetch(ctx):
-    """Step 3: the page of each URL whose state is new, recheck or uncopied (at most --limit), into the
-    cache; one record a URL into <cache>/<source>/fetched.jsonl. With --dry-run it fetches nothing."""
+    """Step 3: the page of each URL whose state is new, recheck or uncopied (or a retryable failed
+    row when online; at most --limit), into the cache; one record a URL into
+    <cache>/<source>/fetched.jsonl. With --dry-run it fetches nothing."""
     plan = read_jsonl(ctx.dir / "plan.jsonl")
-    todo = sorted((e for e in plan if e["state"] in FETCHED), key=lambda e: (FETCHED.index(e["state"]), e["url"]))
+    def want(e):
+        return e["state"] in FETCHED or (not ctx.http.offline and e["state"] == "failed" and bool(e.get("retryable")))
+    def rank(e):
+        return FETCHED.index(e["state"]) if e["state"] in FETCHED else len(FETCHED)
+    todo = sorted((e for e in plan if want(e)), key=lambda e: (rank(e), e["url"]))
     if ctx.limit is not None:
         todo = todo[:ctx.limit]
     if ctx.dry_run or not todo:
@@ -496,7 +503,7 @@ def fetch(ctx):
             not ctx.http.offline
             and f_path
             and rec_f.get("route") != "rss"
-            and (rec_f.get("retryable") or conv.get(u, {}).get("retryable"))
+            and (rec_f.get("retryable") or is_transient_fetch(rec_f) or conv.get(u, {}).get("retryable"))
         ):
             discover_dir = (ctx.dir / "discover").resolve()
             if discover_dir not in pathlib.Path(f_path).resolve().parents:
@@ -524,6 +531,7 @@ def convert(ctx):
     known = ctx.source.known(ctx)
     every, _ = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     rows = {}
+    errors = []
     for f in fetched:
         rec, final = known.get(f["url"]), f.get("final")
         if final and final != f["url"] and final in every and not (rec and rec.get("path")):
@@ -533,7 +541,9 @@ def convert(ctx):
             try:
                 res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
             except Exception as e:
-                res = {"state": "failed", "reason": f"convert error ({type(e).__name__}: {str(e)[:120]})", "retryable": True}
+                reason = f"convert error ({type(e).__name__}: {str(e)[:120]})"
+                res = {"state": "failed", "reason": reason, "retryable": True}
+                errors.append((f["url"], reason))
         res["url"] = f["url"]
         if res.get("state") == "ok":
             for rel, data in res.pop("files").items():
@@ -547,6 +557,8 @@ def convert(ctx):
     for u, r in rows.items():
         groups.setdefault("converted" if r.get("state") == "ok" else r.get("state") or "failed", []).append(u)
     report(ctx, "convert", groups)
+    if errors:
+        raise RuntimeError(f"{ctx.source.NAME} convert: {len(errors)} page(s) failed unexpectedly; first: {errors[0][1]}")
     return list(rows.values())
 
 
