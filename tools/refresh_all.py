@@ -171,7 +171,7 @@ def main(argv=None, repo=REPO, http=None):
         ap.error(f"--url is not supported for: {', '.join(bad)}")
     common = load_common()
     http = http or common.Http(cache / "http", offline=args.offline, log=print)
-    names = args.source or list(SOURCES)
+    names = list(dict.fromkeys(args.source or list(SOURCES)))
     ctxs = [make_ctx(common, n, args, http, repo=repo) for n in names]
     if args.step:
         for ctx in ctxs:
@@ -202,7 +202,11 @@ def main(argv=None, repo=REPO, http=None):
         nc_part = f"; not compared: {nc}" if nc else ""
         if ctx.written:
             written_roots.add(getattr(ctx.source, "ROOT", None))
-        if ctx.failed:
+        if (
+            getattr(ctx, "failed", False)
+            or getattr(ctx, "convert_errors", ())
+            or any(e.get("state") == "failed" and e.get("retryable") for e in common.read_jsonl(ctx.dir / "plan.jsonl"))
+        ):
             any_failed = True
         print(f"  {ctx.source.NAME}: {main_counts}{'; ' + rest if rest else ''}{nc_part}; "
               f"{len(set(ctx.written))} files written; {ctx.seconds:.0f} s")
