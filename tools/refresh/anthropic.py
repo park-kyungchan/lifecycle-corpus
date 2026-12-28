@@ -191,6 +191,8 @@ def convert_one(ctx, fetched, rec, entry):
         rel = rec["path"]
     else:
         rel = f"anthropic/writing/{DIRS[res['kind']]}/{res['slug']}.md"
+        taken = {r["path"] for r in common.read_jsonl(ctx.repo / "anthropic/index/manifest.jsonl")}
+        rel = free_path(ctx, rel, taken)
     return {"state": "ok", "rel": rel, "files": {rel: res["data"]}, "title": res["title"], "kind": res["kind"],
             "date_published": res["date_published"], "canonical": final}
 
