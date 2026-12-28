@@ -681,6 +681,19 @@ class TestRefreshPart4RefreshAll(Base):
             self.assertEqual(refresh_all.not_compared_of(ctx), 0)
             self.assertEqual(refresh_all.not_compared_of(ctx, use_stats=False), 0)
 
+    def test_url_run_writes_incomplete_listing_so_followup_step_diff_never_marks_removed(self):
+        docs_repo(self.repo)
+        code, out = self.run_all(["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/overview/", "--dry-run"], Web(docs_site()))
+        self.assertEqual(code, 0, out)
+        listing = json.loads((self.cache / "palantir-docs/listing.json").read_text(encoding="utf-8"))
+        self.assertIs(listing["complete"], False, listing)
+        code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "diff"], Web(docs_site()))
+        self.assertEqual(code2, 0, out2)
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[DOCS + "/foundry/ontology/objects/"], "unlisted", plan)
+        self.assertEqual(plan[DOCS + "/foundry/ontology/gone/"], "unlisted", plan)
+        self.assertNotIn("removed", plan.values(), plan)
+
 
 class TestRefreshPart3PalantirDocs(Base):
     def _rw(self, pages):
