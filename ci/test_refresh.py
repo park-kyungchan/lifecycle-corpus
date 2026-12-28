@@ -760,6 +760,35 @@ class TestRefreshPart3PalantirDocs(Base):
         with self.assertRaises(SystemExit):
             self.run_all(["--source", "palantir-docs"], self._rw(w3))
 
+    def test_two_page_section_with_empty_sidebar_marks_unlisted_not_removed(self):
+        docs_repo(self.repo)
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        for slug in ("overview", "detail"):
+            rel = f"palantir/docs/foundry/alpha/{slug}.md"
+            data = (docs.pages().front_matter(slug, f"/foundry/alpha/{slug}/", "2026-11-01") + f"# {slug}\n").encode()
+            write(self.repo, rel, data)
+            u = f"{DOCS}/foundry/alpha/{slug}/"
+            pg.append({"url": u, "section": "foundry/alpha", "title": slug, "path": rel})
+            man.append({"path": rel, "sha256": sha(data), "class": "documentation", "source": u,
+                        "copied": "2026-11-01", "title": slug, "former": []})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p(
+            "# Foundry\n", "Foundry", "/foundry/",
+            bar=("/foundry/ontology/overview/", "/foundry/alpha/overview/"),
+            side=("/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/"),
+        ))
+        w[f"{DOCS}/foundry/alpha/overview/"] = (200, self._p("# Overview\n", "Overview", "/foundry/alpha/overview/", side=[]))
+        w[f"{DOCS}/foundry/alpha/detail/"] = (200, self._p("# Detail\n", "Detail", "/foundry/alpha/detail/", side=[]))
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        listing = json.loads((self.cache / "palantir-docs/listing.json").read_text(encoding="utf-8"))
+        self.assertIn("foundry/alpha", listing["incomplete_sections"], listing)
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[f"{DOCS}/foundry/alpha/overview/"], "unlisted", plan)
+        self.assertEqual(plan[f"{DOCS}/foundry/alpha/detail/"], "unlisted", plan)
+
 
 class TestRefreshPart2Anthropic(Base):
     def _rw(self, pages):
