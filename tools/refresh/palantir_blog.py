@@ -79,6 +79,15 @@ def discover(ctx):
     def as_known(u):
         return known_by_key.get(urllib.parse.unquote(u), u)
 
+    if ctx.urls:
+        out = []
+        for u in sorted(ctx.urls):
+            u = u.split("?")[0]
+            if not POST.fullmatch(u):
+                raise SystemExit(f"palantir-blog --url: out of scope: {u}")
+            out.append({"url": as_known(u), "kind": "blog", "date": None, "title": None})
+        return out
+
     items = {}
     meta = ctx.http.fetch(SITEMAP, ctx.dir / "discover" / "sitemap.xml")
     sm_file = ctx.dir / "discover" / "sitemap.xml"
@@ -160,6 +169,8 @@ def fetch_one(ctx, entry):
     else:
         rec["reason"] = (meta or {}).get("reason") or f"wayback http {(meta or {}).get('status')}"
     feed = ctx.dir / "discover" / "feed.xml"
+    if not feed.is_file() and not ctx.http.offline:
+        ctx.http.fetch(FEED, feed)
     if feed.is_file() and any(link == url for link, _, _ in feed_items(feed.read_bytes())):
         data = feed.read_bytes()
         rec.update(state="ok", route="rss", raw_url=FEED, status=200, bytes=len(data), sha256=common.sha256(data),

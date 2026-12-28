@@ -337,7 +337,7 @@ class Ctx:
     copies, the HTTP client and the options."""
 
     def __init__(self, source, repo, cache, *, http=None, date=None, dry_run=False, limit=None,
-                 recheck=None, show=SHOW, out=None, options=None):
+                 recheck=None, recheck_all=False, urls=None, show=SHOW, out=None, options=None):
         self.source = source
         self.repo = pathlib.Path(repo)
         self.dir = pathlib.Path(cache) / source.NAME
@@ -346,12 +346,15 @@ class Ctx:
         self.dry_run = dry_run
         self.limit = limit
         self.recheck = source.RECHECK if recheck is None else recheck
+        self.recheck_all = bool(recheck_all)
+        self.urls = set(urls) if urls else None
+        self.not_compared = 0
+        self.failed = False
         self.show = show
         self.lines = []
         self.out = out or (lambda line: (self.lines.append(line), print(line, flush=True)))
         self.options = options or {}
         self.convert_errors = []
-        self.failed = False
 
     def say(self, line):
         self.out(line)
@@ -379,7 +382,7 @@ def discover(ctx):
         seen.setdefault(item["url"], item)
     items = [seen[u] for u in sorted(seen)]
     write_jsonl(ctx.dir / "discovered.jsonl", items)
-    complete = getattr(ctx, "complete", ctx.source.COMPLETE)
+    complete = False if getattr(ctx, "urls", None) else getattr(ctx, "complete", ctx.source.COMPLETE)
     incomplete = sorted(getattr(ctx, "incomplete_sections", ()))
     (ctx.dir / "listing.json").write_text(
         json.dumps({"complete": complete, "incomplete_sections": incomplete}) + "\n", encoding="utf-8")
@@ -422,8 +425,10 @@ def diff(ctx):
     every, recorded = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     aliased = alias_targets(ctx, listed, known, converted, every, recorded)
     listed_paths = {recorded[u] for u in listed if u in recorded} | set(aliased.values())
+    urls_to_check = sorted(listed) if ctx.urls else sorted(set(listed) | set(known))
     plan = []
-    for url in sorted(set(listed) | set(known)):
+    not_compared = 0
+    for url in urls_to_check:
         item, rec = listed.get(url), known.get(url)
         entry = {"url": url, "state": None, "path": rec.get("path") if rec else None,
                  "kind": (item or {}).get("kind") or (rec or {}).get("kind"), "date": (item or {}).get("date")}
@@ -461,13 +466,16 @@ def diff(ctx):
         elif item is None:
             sec = ctx.source.section_of(url) if hasattr(ctx.source, "section_of") else None
             entry["state"] = "removed" if complete and ctx.source.in_scope(url) and sec not in incomplete_sections else "unlisted"
-        elif ctx.recheck and ctx.source.wants_recheck(ctx, item, rec):
+        elif ctx.urls or (ctx.recheck_all and not getattr(ctx.source, "OWN_STEPS", ())) or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
             entry["state"] = "recheck"
         else:
+            not_compared += 1
             continue  # copied, listed, not to be fetched this time
         if conv is not None and conv.get("state") == "ok":
             entry["copy"] = conv.get("rel")
         plan.append(entry)
+    ctx.not_compared = not_compared
+    (ctx.dir / "stats.json").write_text(json.dumps({"not_compared": not_compared}) + "\n", encoding="utf-8")
     write_jsonl(ctx.dir / "plan.jsonl", plan)
     groups = {}
     for e in plan:
@@ -694,6 +702,8 @@ def registry(ctx, plan):
     if not rows:
         return out
     out["alias"] = [(e["url"], e["alias_of"]) for e in plan if e["state"] == "alias" and e.get("alias_of") in rows]
+    if ctx.urls:
+        return out  # single-URL intake never writes publisher_state for unrelated copies
     _, recorded = copy_urls(ctx.repo, root)
     listed = {i["url"] for i in read_jsonl(ctx.dir / "discovered.jsonl")}
     listed_paths = {recorded[u] for u in listed if u in recorded} | {p for _, p in out["alias"]}

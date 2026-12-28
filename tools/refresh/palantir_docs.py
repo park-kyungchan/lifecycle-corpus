@@ -33,7 +33,7 @@ common = sys.modules["corpus_refresh_common"]
 NAME = "palantir-docs"
 ROOT = "palantir"
 COMPLETE = True  # the navigation lists every page of the documentation
-RECHECK = True
+RECHECK = False  # delta-first: new and uncopied by default; --recheck checks all copies
 BASE = "https://www.palantir.com/docs"
 PRODUCTS = ("foundry", "apollo", "gotham")
 SECTION_TRIES = 2  # pages of a section visited for its sidebar, at most
@@ -110,6 +110,15 @@ def discover(ctx):
     pages.jsonl that no category's sidebar reached (the API reference, the Q&A, the code examples), the
     sidebar of its first known page."""
     pp = pages()
+    if ctx.urls:
+        items = []
+        for u in sorted(ctx.urls):
+            nu = norm(u)
+            if nu is None:
+                raise SystemExit(f"palantir-docs --url: out of scope: {u}")
+            items.append({"url": nu, "kind": section_of(nu).split("/")[0], "title": None, "date": None,
+                          "section": section_of(nu)})
+        return items
     found = {}
     queue = [f"{BASE}/{product}/" for product in PRODUCTS]
     done = set()
