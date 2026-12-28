@@ -223,13 +223,15 @@ def fetch_one(ctx, entry):
             text = None
         if text is not None:
             if not re.search(r"</(?:body|html)\s*>", text, re.I):
-                rec.update(reason="truncated HTML (missing </body> and </html>)", retryable=True, file=str(dest))
+                _invalidate(ctx, dest)
+                rec.update(reason="truncated HTML (missing </body> and </html>)", retryable=True)
             elif pages().read_blog_html(text) is not None:
                 rec.update(state="ok", raw_url=meta.get("final") or via, bytes=meta.get("bytes"),
                            sha256=meta.get("sha256"), fetched_at=meta.get("fetched_at"), file=str(dest))
                 return rec
             else:
-                rec.update(reason="the snapshot holds no post", retryable=True, file=str(dest))
+                _invalidate(ctx, dest)
+                rec.update(reason="the snapshot holds no post", retryable=True)
     elif meta is None:
         rec.update(reason="not fetched (offline)", retryable=True)
     else:
