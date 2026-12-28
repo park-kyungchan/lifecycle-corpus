@@ -177,6 +177,8 @@ class TestAnthropic(Base):
             self.add_copy("anthropic", f"anthropic/writing/news/{slug}.md", u, data, "news", slug.title(), **members)
         log = [{"url": u, "state": "ok", "status": 200, "sha256": sha(self.html[u]),
                 "copy": f"anthropic/writing/news/{u.rsplit('/', 1)[1]}.md"} for u in (self.DELTA, self.EPSILON)]
+        log += [{"url": "https://claude.com/customers/stub-keep", "state": "excluded"},
+                {"url": "https://claude.dev/blog/stub-keep/", "state": "excluded"}]
         self.add_raw("anthropic", f"anthropic/raw/fetch-logs/refresh-{COPIED}-anthropic.jsonl", common.dump_jsonl(log))
         self.seal("anthropic")
         self.assertEqual(self.manifest("anthropic")[f"anthropic/writing/news/gamma.md"]["publisher_state"], "removed")
@@ -186,8 +188,9 @@ class TestAnthropic(Base):
         locs = [(self.ALPHA, old), (self.ALPHA_NEW, "<lastmod>2026-12-01</lastmod>"), (self.GAMMA, old),
                 (self.DELTA, ""), (self.EPSILON, ""), (self.ZETA, ""), (self.ETA, "<lastmod>2026-12-02</lastmod>")]
         sm = '<?xml version="1.0"?><urlset>' + "".join(f"<url><loc>{u}</loc>{m}</url>" for u, m in locs) + "</urlset>"
-        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-                anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"),
+        return {anthropic.SITEMAPS[0]: (200, sm),
+                anthropic.SITEMAPS[1]: (200, "<urlset><url><loc>https://claude.com/customers/stub-keep</loc></url></urlset>"),
+                anthropic.SITEMAPS[2]: (200, "<urlset><url><loc>https://claude.dev/blog/stub-keep/</loc></url></urlset>"),
                 self.ALPHA_NEW: (200, self.html[self.ALPHA], self.ALPHA),
                 self.DELTA: (200, self.revised[self.DELTA]), self.EPSILON: (200, self.html[self.EPSILON]),
                 self.ZETA: (200, self.revised[self.ZETA]), self.ETA: (200, self.html[self.ETA])}
@@ -196,7 +199,7 @@ class TestAnthropic(Base):
     def test_a_refresh_writes_the_members_it_observes_and_the_kind_of_each_change(self):
         before = tree(self.repo)
         out = self.run_all(["--source", "anthropic"], Web(self.site()))
-        self.assertIn("anthropic diff: new 1, alias 1, changed 3, removed 1, unlisted 4, failed 1", out)
+        self.assertIn("anthropic diff: new 1, alias 1, changed 3, removed 1, unlisted 4, excluded 2, failed 1", out)
         self.assertEqual(tree(self.repo), before)
         # --dry-run: the same counts, nothing written
         out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
@@ -250,7 +253,7 @@ class TestAnthropic(Base):
         written = tree(self.repo)
         out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
         self.assertNotIn("apply records", out)
-        self.assertIn("anthropic diff (dry run): unchanged 4, removed 1, unlisted 4, failed 1", out)
+        self.assertIn("anthropic diff (dry run): unchanged 4, removed 1, unlisted 4, excluded 2, failed 1", out)
         self.assertEqual(tree(self.repo), written)
 
     # R23: tools/refresh.py --source-sha256

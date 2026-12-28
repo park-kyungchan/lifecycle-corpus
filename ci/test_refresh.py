@@ -381,8 +381,10 @@ class TestAnthropic(Base):
               '<url><loc>https://www.anthropic.com/news/tagged</loc></url>'
               '<url><loc>https://www.anthropic.com/legal/terms</loc></url>'
               '<url><loc>https://www.anthropic.com/research/team/alignment</loc></url></urlset>')
-        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-                anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"), self.NEWS: (200, ARTICLE),
+        return {anthropic.SITEMAPS[0]: (200, sm),
+                anthropic.SITEMAPS[1]: (200, "<urlset><url><loc>https://claude.com/customers/stub-keep</loc></url></urlset>"),
+                anthropic.SITEMAPS[2]: (200, "<urlset><url><loc>https://claude.dev/blog/stub-keep/</loc></url></urlset>"),
+                self.NEWS: (200, ARTICLE),
                 "https://www.anthropic.com/news/tagged": (200, LISTING)}
 
     def fixture(self):
@@ -391,7 +393,9 @@ class TestAnthropic(Base):
         for name in ("check_palantir.py", "check_anthropic.py"):
             shutil.copy2(ROOT / "ci" / name, self.repo / "ci" / name)
         write(self.repo, "anthropic/raw/fetch-logs/not-obtained.jsonl",
-              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n')
+              '{"url": "https://www.anthropic.com/news/models", "reason": "out of scope: listing page"}\n'
+              '{"url": "https://claude.com/customers/stub-keep", "reason": "fixture stub"}\n'
+              '{"url": "https://claude.dev/blog/stub-keep/", "reason": "fixture stub"}\n')
         rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
         rows.append({"path": "anthropic/raw/fetch-logs/not-obtained.jsonl",
                      "sha256": sha((self.repo / "anthropic/raw/fetch-logs/not-obtained.jsonl").read_bytes()),
@@ -455,17 +459,17 @@ class TestAnthropic(Base):
                          {self.NEWS: "ok", "https://www.anthropic.com/news/tagged": "excluded"})
         sums = dict(reversed(line.split("  ", 1)) for line in (self.repo / "SHA256SUMS").read_text().splitlines())
         self.assertEqual(sums[rel], sha((self.repo / rel).read_bytes()))
-        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 2, failed 1, unlisted 4; 4 files written", out)
+        self.assertIn("anthropic: new 1, changed 0, removed 0; excluded 4, failed 1, unlisted 4; 4 files written", out)
         self.assertIn("anthropic convert: excluded 1, converted 1", out)
         self.assertIn("render anthropic: exit 0", out)
         self.assertTrue(out.rstrip().endswith("check: check: ok"), out[-500:])
         # the same cache after the apply: the new copy is unchanged, the listing page excluded
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
-        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 2, failed 1", out)
+        self.assertIn("anthropic diff (dry run): unchanged 1, unlisted 4, excluded 4, failed 1", out)
         # a new cache: the listing page is excluded by the fetch log of the apply
         shutil.rmtree(self.cache)
         code, out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
-        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 2", out)
+        self.assertIn("anthropic diff (dry run): uncopied 1, unlisted 4, excluded 4", out)
 
     # R13, R14
     def test_a_changed_copy_is_replaced_through_tools_refresh_py_with_root_anthropic(self):
@@ -562,6 +566,232 @@ class TestTools(unittest.TestCase):
             for m in re.finditer(r"subprocess\.run\(\s*(\[[^\]]*\]|[a-z_]+\(ctx\))", text):
                 self.assertRegex(m.group(1), r'"curl"|sys\.executable|"\./check"|command\(ctx\)', f.name)
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
+
+
+class TestRefreshPart2Anthropic(Base):
+    def _rw(self, pages):
+        class RW(Web):
+            def __call__(self, url):
+                self.calls.append(url)
+                v = self.pages.get(url)
+                if v is None:
+                    return 404, url, "text/html", b"nf"
+                body = v[1] if isinstance(v[1], bytes) else v[1].encode()
+                return v[0], (v[2] if len(v) > 2 else url), "text/html", body
+        return RW(pages)
+
+    def test_empty_invalid_sitemapindex_and_out_of_scope_sitemaps_abort_and_invalidate(self):
+        TestAnthropic.fixture(self)
+        for label, bad in (
+            ("empty", "<urlset></urlset>"),
+            ("out_of_scope", "<urlset><url><loc>https://claude.com/pricing</loc></url></urlset>"),
+            ("truncated", "<urlset><url><loc>https://claude.com/customers/a</loc>"),
+            ("sitemapindex", "<sitemapindex><sitemap><loc>https://claude.com/s1.xml</loc></sitemap></sitemapindex>"),
+        ):
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"sm-{label}"
+                pages = {
+                    anthropic.SITEMAPS[0]: (200, "<urlset><url><loc>https://www.anthropic.com/news/stub</loc></url></urlset>"),
+                    anthropic.SITEMAPS[1]: (200, bad),
+                    anthropic.SITEMAPS[2]: (200, "<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>"),
+                }
+                with self.assertRaises(SystemExit):
+                    self.run_all(["--source", "anthropic", "--dry-run"], self._rw(pages))
+                sm1_meta = self.cache / "anthropic/discover/claude.com-sitemap.xml.meta.json"
+                self.assertFalse(sm1_meta.exists(), f"stale sitemap meta left for {label}")
+
+    def test_empty_and_js_shell_pages_refused_as_failed_retryable(self):
+        h = anthropic.html()
+        cases = (
+            ("https://claude.com/customers/acme", b'<html><body><div id="root"></div></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><body><div id="root"></div></body></html>'),
+            ("https://claude.com/customers/acme", b'<html><head><title>Acme | Claude</title></head><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><head><title>Widget | Anthropic</title></head><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><body><div id="root"></div></body></html>'),
+            ("https://www.anthropic.com/news/widget", b'<html><body><main><h1>Only Heading</h1><div id="root"></div></main></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><head><title>Unclosed</head><body></body></html>'),
+            ("https://claude.dev/blog/x/", b'<html><body>truncated'),
+        )
+        for u, body in cases:
+            res = h.page(u, body, DATE)
+            self.assertEqual(res["state"], "failed", (u, body, res))
+            self.assertTrue(res.get("retryable"), (u, body, res))
+        ok_attr = h.page("https://claude.com/customers/attr",
+                         b'<html><head><title data-next-head="">Attr Title</title></head><body><main><p>Real article body text here.</p></main></body></html>',
+                         DATE)
+        self.assertEqual(ok_attr["state"], "ok", ok_attr)
+        self.assertEqual(ok_attr["title"], "Attr Title")
+
+    def test_copied_page_redirect_and_out_of_scope_redirect_refused(self):
+        TestAnthropic.fixture(self)
+        copied_url = "https://www.anthropic.com/news/widget-copied"
+        man_rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+        copied_path = self.repo / "anthropic/writing/news/widget-copied.md"
+        orig_bytes = b'---\ntitle: "Copied"\nurl: https://www.anthropic.com/news/widget-copied\nkind: news\ndate_published: "2026-11-01"\ndate_copied: "2026-11-01"\nroute: direct\n---\n\n# Copied\n\nOriginal body.\n'
+        copied_path.write_bytes(orig_bytes)
+        src_rows = common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")
+        src_rows.append({"url": copied_url, "kind": "news", "title": "Copied", "date_published": "2026-11-01", "path": "anthropic/writing/news/widget-copied.md"})
+        common.write_jsonl(self.repo / "anthropic/index/sources.jsonl", sorted(src_rows, key=lambda r: r["url"]))
+        man_rows.append({"path": "anthropic/writing/news/widget-copied.md", "sha256": sha(orig_bytes), "class": "writing", "source": copied_url, "copied": "2026-11-01", "title": "Copied", "former": []})
+        common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(man_rows, key=lambda r: r["path"]))
+
+        oos_url = "https://claude.com/customers/redirect-out"
+        new_in_scope = "https://www.anthropic.com/news/widget-eight"
+        pages = {
+            anthropic.SITEMAPS[0]: (200, f'<urlset><url><loc>{copied_url}</loc><lastmod>2026-12-20</lastmod></url><url><loc>{new_in_scope}</loc></url></urlset>'),
+            anthropic.SITEMAPS[1]: (200, f'<urlset><url><loc>{oos_url}</loc></url></urlset>'),
+            anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+            # Copied page redirects to listing page (not in sources.jsonl)
+            copied_url: (200, ARTICLE.replace("Eight", "Wrong"), "https://claude.com/customers"),
+            # New page redirects out of scope (not in_scope)
+            oos_url: (200, ARTICLE.replace("Eight", "Pricing"), "https://claude.com/pricing"),
+            new_in_scope: (200, ARTICLE),
+        }
+        self.cache = self.tmp / "redir"
+        # Run discover/diff/fetch/convert/apply
+        code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(code, 0)
+        self.assertIn("check: check: ok", out)
+        self.assertEqual(copied_path.read_bytes(), orig_bytes)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
+        self.assertEqual(conv[copied_url]["state"], "failed")
+        self.assertIn("redirected", conv[copied_url]["reason"])
+        self.assertEqual(conv[oos_url]["state"], "failed")
+        self.assertIn("out of scope", conv[oos_url]["reason"])
+
+    def test_multiple_new_urls_redirecting_to_one_new_page_single_copy_with_alias(self):
+        TestAnthropic.fixture(self)
+        canon = "https://www.anthropic.com/news/widget-canon"
+        alt1 = "https://www.anthropic.com/news/widget-old-1"
+        alt2 = "https://www.anthropic.com/news/widget-old-2"
+        pages = {
+            anthropic.SITEMAPS[0]: (200, f'<urlset><url><loc>{canon}</loc></url><url><loc>{alt1}</loc></url><url><loc>{alt2}</loc></url></urlset>'),
+            anthropic.SITEMAPS[1]: (200, '<urlset><url><loc>https://claude.com/customers/stub</loc></url></urlset>'),
+            anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+            canon: (200, ARTICLE.replace("Eight", "Canon")),
+            alt1: (200, ARTICLE.replace("Eight", "Canon"), canon),
+            alt2: (200, ARTICLE.replace("Eight", "Canon"), canon + "/"),
+        }
+        self.cache = self.tmp / "dedup"
+        code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(code, 0)
+        self.assertIn("check: check: ok", out)
+        man = [r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl") if "widget-canon" in r.get("path", "") or "widget-old" in r.get("path", "")]
+        self.assertEqual(len(man), 1, man)
+        aliases = set(man[0].get("aliases") or [])
+        self.assertEqual(aliases, {alt1, alt2}, man)
+
+    def test_trailing_slash_normalization_redirect_order_copied_slash_alias_and_slug_collision(self):
+        TestAnthropic.fixture(self)
+        copied_url = "https://www.anthropic.com/news/existing-one"
+        copied_rel = "anthropic/writing/news/existing-one.md"
+        orig = (b'---\ntitle: "Existing"\nurl: https://www.anthropic.com/news/existing-one\nkind: news\n'
+                b'date_published: "2026-11-01"\ndate_copied: "2026-11-01"\nroute: direct\n---\n\n# Existing\n\nBody.\n')
+        write(self.repo, copied_rel, orig)
+        srows = common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")
+        srows.append({"url": copied_url, "kind": "news", "title": "Existing", "date_published": "2026-11-01", "path": copied_rel})
+        common.write_jsonl(self.repo / "anthropic/index/sources.jsonl", sorted(srows, key=lambda r: r["url"]))
+        mrows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+        mrows.append({"path": copied_rel, "sha256": sha(orig), "class": "writing", "source": copied_url,
+                      "copied": "2026-11-01", "title": "Existing", "former": []})
+        common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(mrows, key=lambda r: r["path"]))
+
+        a_old = "https://www.anthropic.com/news/a-old"
+        z_canon = "https://www.anthropic.com/news/z-canon"
+        self_x = "https://www.anthropic.com/news/self-x"
+        old_to_existing = "https://www.anthropic.com/news/existing-alias"
+        feat_dup = "https://www.anthropic.com/features/shared-slug"
+        inst_dup = "https://www.anthropic.com/institute/shared-slug"
+        pages = {
+            anthropic.SITEMAPS[0]: (200, (
+                f'<urlset><url><loc>{copied_url}</loc><lastmod>2026-11-01</lastmod></url>'
+                f'<url><loc>{a_old}</loc></url><url><loc>{z_canon}</loc></url>'
+                f'<url><loc>{self_x}</loc></url><url><loc>{old_to_existing}</loc></url>'
+                f'<url><loc>{feat_dup}</loc></url><url><loc>{inst_dup}</loc></url></urlset>'
+            )),
+            anthropic.SITEMAPS[1]: (200, '<urlset><url><loc>https://claude.com/customers/stub</loc></url></urlset>'),
+            anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+            a_old: (200, ARTICLE.replace("Eight", "Z Canon"), z_canon + "/"),
+            z_canon: (200, ARTICLE.replace("Eight", "Z Canon"), z_canon),
+            self_x: (200, ARTICLE.replace("Eight", "Self X"), self_x + "/"),
+            old_to_existing: (200, ARTICLE.replace("Eight", "Existing"), copied_url + "/"),
+            feat_dup: (200, ARTICLE.replace("Eight", "Feat Body")),
+            inst_dup: (200, ARTICLE.replace("Eight", "Inst Body")),
+        }
+        self.cache = self.tmp / "adv2"
+        code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(code, 0)
+        self.assertIn("check: check: ok", out)
+        man = {r["path"]: r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")}
+        z_rows = [r for r in man.values() if "z-canon" in r.get("path", "") or "a-old" in r.get("path", "")]
+        self.assertEqual(len(z_rows), 1, z_rows)
+        self.assertEqual(z_rows[0]["source"], z_canon)
+        self.assertEqual(set(z_rows[0].get("aliases") or []), {a_old})
+        sx_rows = [r for r in man.values() if "self-x" in r.get("path", "")]
+        self.assertEqual(sx_rows[0]["source"], self_x)
+        self.assertIn(old_to_existing, man[copied_rel].get("aliases") or [])
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
+        self.assertEqual(conv[old_to_existing]["state"], "alias")
+        dup_rows = sorted([r for r in man.values() if "shared-slug" in r.get("path", "")], key=lambda r: r["source"])
+        self.assertEqual(len(dup_rows), 2, dup_rows)
+        by_src = {r["source"]: (self.repo / r["path"]).read_text(encoding="utf-8") for r in dup_rows}
+        self.assertIn("Feat Body", by_src[feat_dup])
+        self.assertIn("Inst Body", by_src[inst_dup])
+
+    def test_copied_vs_new_slug_collision_both_orders(self):
+        feat_url = "https://www.anthropic.com/features/shared-slug"
+        inst_url = "https://www.anthropic.com/institute/shared-slug"
+        existing_rel = "anthropic/writing/other/shared-slug.md"
+        for label, copied_url, copied_body, new_url, new_body in (
+            ("institute_copied_features_new", inst_url, "Inst Body", feat_url, "Feat Body"),
+            ("features_copied_institute_new", feat_url, "Feat Body", inst_url, "Inst Body"),
+        ):
+            with self.subTest(order=label):
+                self.repo = self.tmp / f"col-repo-{label}"
+                self.repo.mkdir()
+                self.cache = self.tmp / f"col-cache-{label}"
+                TestAnthropic.fixture(self)
+                res = anthropic.html().page(copied_url, ARTICLE.replace("Eight", copied_body).encode(), DATE)
+                self.assertEqual(res["state"], "ok", res)
+                orig = res["data"]
+                write(self.repo, existing_rel, orig)
+                srows = common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")
+                srows.append({"url": copied_url, "kind": res["kind"], "title": res["title"],
+                              "date_published": res["date_published"], "path": existing_rel})
+                common.write_jsonl(self.repo / "anthropic/index/sources.jsonl", sorted(srows, key=lambda r: r["url"]))
+                mrows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+                mrows.append({"path": existing_rel, "sha256": sha(orig), "class": "writing", "source": copied_url,
+                              "copied": "2026-11-01", "title": res["title"], "former": []})
+                common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(mrows, key=lambda r: r["path"]))
+                subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py", "--render"],
+                               cwd=self.repo, capture_output=True)
+                write(self.repo, "SHA256SUMS",
+                      "".join(f"{h}  {p}\n" for p, h in sorted(tree(self.repo).items()) if p != "SHA256SUMS"))
+
+                pages = {
+                    anthropic.SITEMAPS[0]: (200, (
+                        f'<urlset><url><loc>{copied_url}</loc><lastmod>2026-12-20</lastmod></url>'
+                        f'<url><loc>{new_url}</loc></url></urlset>'
+                    )),
+                    anthropic.SITEMAPS[1]: (200, '<urlset><url><loc>https://claude.com/customers/stub</loc></url></urlset>'),
+                    anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+                    copied_url: (200, ARTICLE.replace("Eight", copied_body)),
+                    new_url: (200, ARTICLE.replace("Eight", new_body)),
+                }
+                code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+                self.assertEqual(code, 0, out)
+                self.assertIn("check: check: ok", out)
+                plan = {e["url"]: e for e in common.read_jsonl(self.cache / "anthropic/plan.jsonl")}
+                self.assertEqual(plan[copied_url]["state"], "unchanged", plan)
+                self.assertEqual(plan[new_url]["state"], "new", plan)
+                man = [r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+                       if "shared-slug" in r.get("path", "")]
+                self.assertEqual(len(man), 2, man)
+                by_src = {r["source"]: (self.repo / r["path"]).read_text(encoding="utf-8") for r in man}
+                self.assertIn(copied_body, by_src[copied_url])
+                self.assertNotIn(new_body, by_src[copied_url])
+                self.assertIn(new_body, by_src[new_url])
+                self.assertNotIn(copied_body, by_src[new_url])
 
 
 class TestRefreshPart1Common(Base):
