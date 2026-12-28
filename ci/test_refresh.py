@@ -577,6 +577,130 @@ class TestTools(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)cookie[s]?\s*=|--cookies|authorization:")
 
 
+class TestRefreshPart6PalantirBlog(Base):
+    def _post_url(self, slug="new-post"):
+        return f"https://blog.palantir.com/{slug}-0123456789ab"
+
+    def test_unreadable_sitemap_and_feed_abort_and_invalidate(self):
+        write(self.repo, "palantir/index/sources.jsonl", "")
+        u = self._post_url()
+        good_sm = f"<urlset><url><loc>{u}</loc></url></urlset>"
+        good_feed = "<rss><channel/></rss>"
+        wb_sm = blog.WAYBACK.format(stamp=DATE[:4] + "1231", url=blog.SITEMAP)
+        for label, pages, meta_name in (
+            ("both_sitemaps_500", {blog.SITEMAP: (500, ""), wb_sm: (500, ""), blog.FEED: (200, good_feed)}, "sitemap-wayback.xml.meta.json"),
+            ("truncated_sitemap", {blog.SITEMAP: (200, "<urlset><url><loc>" + u), wb_sm: (500, ""), blog.FEED: (200, good_feed)}, "sitemap-wayback.xml.meta.json"),
+            ("feed_500", {blog.SITEMAP: (200, good_sm), blog.FEED: (500, "")}, "feed.xml.meta.json"),
+            ("feed_malformed", {blog.SITEMAP: (200, good_sm), blog.FEED: (200, "<rss><channel>")}, "feed.xml.meta.json"),
+        ):
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"p6-{label}"
+                with self.assertRaises(SystemExit):
+                    self.run_all(["--source", "palantir-blog", "--dry-run"], Web(pages))
+                meta_p = self.cache / "palantir-blog/discover" / meta_name
+                self.assertFalse(meta_p.exists(), f"stale meta left for {label}")
+
+    def test_fetch_one_marks_truncated_no_post_and_corrupt_feed_retryable(self):
+        u = self._post_url()
+        via = blog.WAYBACK.format(stamp=DATE[:4], url=u)
+        for label, body, feed_body in (
+            ("truncated_html", "<html><body><article>cut", "<rss><channel/></rss>"),
+            ("no_post", "<html><body><p>not a post</p></body></html>", "<rss><channel/></rss>"),
+            ("corrupt_feed", "<html><body><p>not a post</p></body></html>", "<rss><broken"),
+        ):
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"p6f-{label}"
+                ctx, _ = self.ctx(blog, Web({via: (200, body), blog.FEED: (200, feed_body)}))
+                rec = blog.fetch_one(ctx, {"url": u})
+                self.assertEqual(rec["state"], "failed", (label, rec))
+                self.assertTrue(rec.get("retryable"), (label, rec))
+                if label == "corrupt_feed":
+                    self.assertFalse((ctx.dir / "discover/feed.xml.meta.json").exists())
+
+    def test_adversary_p6_fixes(self):
+        write(self.repo, "palantir/index/sources.jsonl", "")
+        u = self._post_url()
+        good_sm = f"<urlset><url><loc>{u}</loc></url></urlset>"
+        good_feed = "<rss><channel/></rss>"
+        wb_sm = blog.WAYBACK.format(stamp=DATE[:4] + "1231", url=blog.SITEMAP)
+        # 1. Empty or non-POST sitemap falls back to Wayback (incomplete) or aborts if Wayback also empty.
+        self.cache = self.tmp / "p6-empty-sm"
+        self.run_all(["--source", "palantir-blog", "--dry-run"],
+                     Web({blog.SITEMAP: (200, "<urlset></urlset>"), wb_sm: (200, good_sm), blog.FEED: (200, good_feed)}))
+        self.assertFalse(json.loads((self.cache / "palantir-blog/listing.json").read_text())["complete"])
+        self.cache = self.tmp / "p6-empty-both"
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "palantir-blog", "--dry-run"],
+                         Web({blog.SITEMAP: (200, "<urlset></urlset>"), wb_sm: (200, "<urlset><url><loc>https://blog.palantir.com/about</loc></url></urlset>"), blog.FEED: (200, good_feed)}))
+        # 2. Truncated live sitemap (has <urlset in first 2000 bytes) falls back to Wayback instead of aborting.
+        self.cache = self.tmp / "p6-trunc-fb"
+        self.run_all(["--source", "palantir-blog", "--dry-run"],
+                     Web({blog.SITEMAP: (200, "<urlset><url><loc>" + u), wb_sm: (200, good_sm), blog.FEED: (200, good_feed)}))
+        self.assertFalse(json.loads((self.cache / "palantir-blog/listing.json").read_text())["complete"])
+        # 3. Well-formed non-RSS XML feed is rejected and invalidated.
+        self.cache = self.tmp / "p6-html-feed"
+        with self.assertRaises(SystemExit):
+            self.run_all(["--source", "palantir-blog", "--dry-run"],
+                         Web({blog.SITEMAP: (200, good_sm), blog.FEED: (200, "<html><body>challenge</body></html>")}))
+        self.assertFalse((self.cache / "palantir-blog/discover/feed.xml.meta.json").exists())
+        # 4. Wayback 503 marks retryable=True and failing feed is fetched only once per run.
+        self.cache = self.tmp / "p6-retry-once"
+        web = Web({blog.WAYBACK.format(stamp=DATE[:4], url=u): (503, ""),
+                   blog.WAYBACK.format(stamp=DATE[:4], url=self._post_url("second")): (503, ""),
+                   blog.FEED: (500, "")})
+        ctx, _ = self.ctx(blog, web)
+        r1 = blog.fetch_one(ctx, {"url": u})
+        r2 = blog.fetch_one(ctx, {"url": self._post_url("second")})
+        self.assertTrue(r1.get("retryable") and r2.get("retryable"))
+        self.assertEqual(web.calls.count(blog.FEED), 1, web.calls)
+
+    def test_truncated_snapshot_retries_and_recovers_in_same_cache(self):
+        write(self.repo, "palantir/index/sources.jsonl", "")
+        u = self._post_url()
+        via = blog.WAYBACK.format(stamp=DATE[:4], url=u)
+        sm = f"<urlset><url><loc>{u}</loc></url></urlset>"
+        good_feed = "<rss><channel/></rss>"
+        good_html = (
+            '<html><head><script type="application/ld+json">{"datePublished": "2026-12-01T10:00:00Z"}</script></head>'
+            '<body><article><h1 data-testid="storyTitle" id="a1">Recovered Post</h1>'
+            '<p id="b2">Recovered body.</p></article></body></html>'
+        )
+        # 1. End-to-end two-run recovery via refresh_all on the same cache.
+        self.cache = self.tmp / "p6-trunc-recover-all"
+        web1 = Web({blog.SITEMAP: (200, sm), blog.FEED: (200, good_feed), via: (200, "<html><body><article>cut")})
+        code1, out1 = self.run_all(["--source", "palantir-blog"], web1)
+        self.assertNotEqual(code1, 0, out1)
+        plan1 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-blog/plan.jsonl")}
+        self.assertEqual(plan1[u]["state"], "failed", plan1)
+        self.assertTrue(plan1[u].get("retryable"), plan1)
+        wb_meta = self.cache / "palantir-blog/raw/wayback" / (blog.file_name(u) + ".html.meta.json")
+        self.assertFalse(wb_meta.exists(), "truncated wayback cache meta must be invalidated")
+
+        web2 = Web({blog.SITEMAP: (200, sm), blog.FEED: (200, good_feed), via: (200, good_html)})
+        code2, out2 = self.run_all(["--source", "palantir-blog"], web2)
+        self.assertEqual(code2, 0, out2)
+        self.assertIn(via, web2.calls)
+        fetched2 = {r["url"]: r for r in common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")}
+        self.assertEqual((fetched2[u]["state"], fetched2[u]["route"]), ("ok", "wayback"), fetched2)
+        conv2 = {r["url"]: r for r in common.read_jsonl(self.cache / "palantir-blog/converted.jsonl")}
+        self.assertEqual(conv2[u]["state"], "ok", conv2)
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-blog/plan.jsonl")}
+        self.assertEqual(plan2[u]["state"], "new", plan2)
+
+        # 2. Direct fetch_one twice on the same cache also invalidates and recovers.
+        self.cache = self.tmp / "p6-trunc-recover-direct"
+        ctx1, _ = self.ctx(blog, Web({via: (200, "<html><body><article>cut"), blog.FEED: (200, good_feed)}))
+        r1 = blog.fetch_one(ctx1, {"url": u})
+        self.assertEqual(r1["state"], "failed", r1)
+        self.assertTrue(r1.get("retryable"), r1)
+        self.assertFalse((ctx1.dir / "raw/wayback" / (blog.file_name(u) + ".html.meta.json")).exists())
+        web_d2 = Web({via: (200, good_html), blog.FEED: (200, good_feed)})
+        ctx2, _ = self.ctx(blog, web_d2)
+        r2 = blog.fetch_one(ctx2, {"url": u})
+        self.assertEqual((r2["state"], r2["route"]), ("ok", "wayback"), r2)
+        self.assertIn(via, web_d2.calls)
+
+
 class TestRefreshPart5Youtube(Base):
     def test_partial_build_failure_updates_sums_and_exits_nonzero(self):
         dl = self.tmp / "dl"
