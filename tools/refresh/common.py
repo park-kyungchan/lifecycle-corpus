@@ -174,7 +174,7 @@ def is_transient_fetch(rec):
         return False
     if "status" in rec:
         return is_transient_status(rec.get("status"))
-    return bool(re.match(r"^(?:no answer|not fetched|(?:wayback )?http (?:429|5\d\d))\b", reason))
+    return bool(re.match(r"^(?:no answer|not fetched|robots\.txt unavailable|(?:wayback )?http (?:429|5\d\d))\b", reason))
 
 
 def item_key(rec):
@@ -220,7 +220,7 @@ class Http:
             time.sleep(gap)
         self.last[host] = time.monotonic()
 
-    def allowed(self, url):
+    def _robots_check(self, url):
         u = urllib.parse.urlsplit(url)
         host = u.netloc
         if host not in self.robots:
@@ -228,14 +228,20 @@ class Http:
             parser = urllib.robotparser.RobotFileParser()
             transient = meta is None or is_transient_status(meta.get("status"))
             if transient:
-                parser.disallow_all = True
-                return False
+                why = "no answer" if (meta is None or meta.get("status") is None) else f"http {meta.get('status')}"
+                return False, f"robots.txt unavailable ({why})"
             if meta["status"] >= 400:
                 parser.allow_all = True
             else:
                 parser.parse((self.cache / "robots" / f"{host}.txt").read_text("utf-8", "replace").splitlines())
             self.robots[host] = parser
-        return self.robots[host].can_fetch(USER_AGENT, url)
+        if self.robots[host].can_fetch(USER_AGENT, url):
+            return True, None
+        return False, "robots.txt disallows"
+
+    def allowed(self, url):
+        ok, _ = self._robots_check(url)
+        return ok
 
     def fetch(self, url, dest, robots=False):
         """The meta record {url, status, final, content_type, bytes, sha256, fetched_at} of dest, fetched
@@ -272,8 +278,10 @@ class Http:
                     return cached
         if self.offline:
             return None
-        if not robots and not self.allowed(url):
-            return {"url": url, "status": None, "reason": "robots.txt disallows"}
+        if not robots:
+            ok, reason = self._robots_check(url)
+            if not ok:
+                return {"url": url, "status": None, "reason": reason}
         host = urllib.parse.urlsplit(url).netloc
         self.wait(host)
         self.requests += 1
