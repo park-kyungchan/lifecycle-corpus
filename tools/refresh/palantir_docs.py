@@ -174,9 +174,10 @@ def discover(ctx):
         todo, unreached = {}, {}
         for u in known_urls:
             s = section_of(u)
-            if u not in found and u not in done and tries.get(s, 0) < SECTION_TRIES:
-                todo.setdefault(s, u)
+            if u not in found:
                 unreached[s] = unreached.get(s, 0) + 1
+                if u not in done and tries.get(s, 0) < SECTION_TRIES:
+                    todo.setdefault(s, u)
         todo = {s: u for s, u in todo.items() if unreached[s] >= MIN_UNREACHED}
         if not todo:
             break
@@ -191,8 +192,8 @@ def discover(ctx):
             covered.add(s)
     still_unreached = {}
     for u in known_urls:
-        s = section_of(u)
-        if u not in found and u not in done:
+        if u not in found:
+            s = section_of(u)
             still_unreached[s] = still_unreached.get(s, 0) + 1
     ctx.incomplete_sections = sorted(
         {s for s in tries if s not in covered}
