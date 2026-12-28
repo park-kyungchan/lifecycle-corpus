@@ -305,8 +305,10 @@ def build(dirs, de16_text, root=ROOT):
                 if key in multi_by_id:
                     raise SystemExit(f"duplicate multimodal transcript for {fm['video_id']}: {p.relative_to(root).as_posix()}")
                 multi_by_id[key] = (p, fm)
-            elif fm is None and re.search(r'^captions:\s*"gemini-vertex"', raw_text, re.M):
-                raise SystemExit(f"unparseable multimodal transcript: {p.relative_to(root).as_posix()}")
+            elif fm is None:
+                if re.search(r'''^captions:\s*["']?gemini-vertex["']?\s*$''', raw_text, re.M):
+                    raise SystemExit(f"unparseable multimodal transcript: {p.relative_to(root).as_posix()}")
+                raise SystemExit(f"unparseable transcript: {p.relative_to(root).as_posix()}")
     stats = {"written": 0, "unchanged": 0, "removed": 0}
     rows = {folder: {} for folder in cy.CHANNELS}
     judged = set()

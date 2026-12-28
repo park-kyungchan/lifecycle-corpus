@@ -343,6 +343,32 @@ class BuildTest(Base):
         code, chk = self.run_check()
         self.assertEqual(code, 0, chk)
 
+    def test_unparseable_gemini_vertex_forms_fail_loudly_and_preserve_file(self):
+        cases = (
+            ("unquoted", "captions: gemini-vertex", True),
+            ("unquoted", "captions: gemini-vertex", False),
+            ("single_quoted", "captions: 'gemini-vertex'", True),
+            ("single_quoted", "captions: 'gemini-vertex'", False),
+        )
+        for label, line, with_vtt in cases:
+            with self.subTest(label=label, with_vtt=with_vtt):
+                self.setUp()
+                self.build()
+                if with_vtt:
+                    rel = "youtube/cloudxberry/2026-09-01-newCxb00001.md"
+                else:
+                    rel = "youtube/cloudxberry/2026-09-02-badMulti001.md"
+                bad_text = f"---\n{line}\n---\n# Bad {label}\n"
+                bad_path = self.root / rel
+                bad_path.write_text(bad_text, encoding="utf-8")
+                r = subprocess.run(
+                    [sys.executable, "-I", "-B", "tools/youtube_build.py", str(self.dl), "--de16", str(self.de16)],
+                    cwd=self.root, capture_output=True, text=True,
+                )
+                self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn("unparseable multimodal transcript", r.stderr)
+                self.assertEqual(bad_path.read_text(encoding="utf-8"), bad_text)
+
 
 class CheckTest(Base):
     def setUp(self):
