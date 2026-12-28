@@ -637,10 +637,14 @@ class TestRefreshPart4RefreshAll(Base):
 
     def test_two_phase_discover_prevents_partial_apply_and_reports_failures(self):
         TestAnthropic.fixture(self)
-        # Source 1 (anthropic) is valid, source 2 (palantir-docs) fails with out-of-scope --url.
-        with self.assertRaises(SystemExit):
-            self.run_all(["--source", "anthropic", "--source", "palantir-docs", "--url", "https://example.com/bad", "--apply"],
+        before = tree(self.repo)
+        # Source 1 (anthropic) discovers a valid new page; source 2 (palantir-docs) fails discover (404 landing).
+        with self.assertRaises(SystemExit) as cm:
+            self.run_all(["--source", "anthropic", "--source", "palantir-docs", "--apply"],
                          Web(TestAnthropic.site(self)))
+        self.assertIsInstance(cm.exception.code, str)
+        self.assertIn("palantir-docs discover:", cm.exception.code)
+        self.assertEqual(tree(self.repo), before)
         self.assertFalse((self.repo / "anthropic/writing/news/widget-eight.md").exists())
 
         # Failing youtube_build.py returns exit 1 from refresh_all.
@@ -651,6 +655,33 @@ class TestRefreshPart4RefreshAll(Base):
         self.cache = self.tmp / "yt-fail"
         code, out = self.run_all(["--source", "youtube", "--apply", "--dl", str(dl)], Web({}))
         self.assertEqual(code, 1, out)
+
+    def test_failed_render_exits_1_and_retries_on_repeat_apply(self):
+        TestAnthropic.fixture(self)
+        checker = self.repo / "ci" / "check_anthropic.py"
+        orig_checker = checker.read_bytes()
+        checker.write_text('import sys; print("broken render"); sys.exit(1)\n', encoding="utf-8")
+        # Run 1: files written, render fails -> exit 1 and pending marker recorded.
+        code1, out1 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code1, 1, out1)
+        self.assertIn("render anthropic: exit 1: broken render", out1)
+        pending = self.cache / "render_pending.json"
+        self.assertTrue(pending.is_file(), out1)
+        # Run 2: nothing new to write, render still broken -> STILL runs render and exits 1.
+        code2, out2 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code2, 1, out2)
+        self.assertIn("render anthropic: exit 1: broken render", out2)
+        self.assertTrue(pending.is_file(), out2)
+        # Run 3: real checker restored, nothing new to write -> retries render, exits 0, clears marker.
+        checker.write_bytes(orig_checker)
+        code3, out3 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code3, 0, out3)
+        self.assertIn("render anthropic: exit 0", out3)
+        self.assertFalse(pending.exists())
+        # Run 4: clean repeat with nothing written and no pending render -> skips render, exits 0.
+        code4, out4 = self.run_all(["--source", "anthropic", "--apply"], Web(TestAnthropic.site(self)))
+        self.assertEqual(code4, 0, out4)
+        self.assertIn("check: not run (nothing applied)", out4)
 
     def test_apply_skips_nested_check_and_caller_runs_plain_checker(self):
         TestAnthropic.fixture(self)
@@ -713,6 +744,35 @@ class TestRefreshPart4RefreshAll(Base):
         self.assertEqual(plan[DOCS + "/foundry/ontology/objects/"], "unlisted", plan)
         self.assertEqual(plan[DOCS + "/foundry/ontology/gone/"], "unlisted", plan)
         self.assertNotIn("removed", plan.values(), plan)
+
+    def test_targeted_blog_url_falls_back_to_rss_on_fresh_cache(self):
+        tb = TestPalantirBlog()
+        tb.repo = self.repo
+        tb.repo_with_old_post()
+        pages = tb.site(wayback=False)
+        code, out = self.run_all(["--source", "palantir-blog", "--url", tb.POST], Web(pages))
+        self.assertEqual(code, 0, out)
+        plan = common.read_jsonl(self.cache / "palantir-blog/plan.jsonl")
+        self.assertEqual([e["url"] for e in plan], [tb.POST], plan)
+        self.assertEqual(plan[0]["state"], "new", plan)
+        rec = {r["url"]: r for r in common.read_jsonl(self.cache / "palantir-blog/fetched.jsonl")}[tb.POST]
+        self.assertEqual((rec["route"], rec["state"]), ("rss", "ok"), rec)
+        conv = {r["url"]: r for r in common.read_jsonl(self.cache / "palantir-blog/converted.jsonl")}[tb.POST]
+        self.assertEqual(conv["state"], "ok", conv)
+
+    def test_repeated_source_is_deduplicated_before_two_phase_apply(self):
+        TestAnthropic.fixture(self)
+        code, out = self.run_all(
+            ["--source", "anthropic", "--source", "anthropic", "--apply"],
+            Web(TestAnthropic.site(self)),
+        )
+        self.assertEqual(code, 0, out)
+        self.assertIn("render anthropic: exit 0", out)
+        man = [r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+               if "widget-eight" in r.get("path", "")]
+        self.assertEqual(len(man), 1, man)
+        self.assertEqual(man[0]["path"], "anthropic/writing/news/widget-eight.md")
+        self.assertFalse((self.repo / "anthropic/writing/news/widget-eight-2.md").exists())
 
 
 class TestRefreshPart3PalantirDocs(Base):
@@ -823,7 +883,16 @@ class TestRefreshPart3PalantirDocs(Base):
         w[a_url] = (200, self._p("# Body A\n", "A", "/foundry/ontology/links-shared/"))
         w[b_url] = (200, self._p("# Body B\n", "B", "/foundry/ontology/links-shared/"))
 
-        _, out = self.run_all(["--source", "palantir-docs", "--recheck", "--apply"], self._rw(w))
+        import unittest.mock as mock
+        with mock.patch.object(refresh_all, "finish", return_value=(True, "not run (run ap check or GitHub rust)")) as fin:
+            code, out = self.run_all(["--source", "palantir-docs", "--recheck", "--apply"], self._rw(w))
+        self.assertEqual(fin.call_count, 1)
+        self.assertEqual(code, 1, out)
+        self.assertIn("check: not run (run ap check or GitHub rust)", out)
+        self.assertIn(f"path taken by {ov_url}", out)
+        self.assertIn(f"path taken by {a_url}", out)
+        self.assertIn(f"redirected to {ov_url}", out)
+        self.assertIn(f"redirected to {DOCS}/foundry/ontology/links/", out)
         self.assertEqual(ov_path.read_bytes(), ov_before)
         self.assertEqual(obj_path.read_bytes(), obj_before)
         conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
@@ -882,7 +951,9 @@ class TestRefreshPart3PalantirDocs(Base):
         w2 = dict(docs_site())
         w2[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=["/foundry/ontology/overview/", "/foundry/ontology/collider/"]))
         w2[col_url] = (200, self._p("# Bad\n", "Bad", "/foundry/ontology/man-only/"))
-        self.run_all(["--source", "palantir-docs"], self._rw(w2))
+        code_col, out_col = self.run_all(["--source", "palantir-docs"], self._rw(w2))
+        self.assertEqual(code_col, 1, out_col)
+        self.assertIn(f"path taken by {taken_src}", out_col)
         conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
         self.assertEqual(conv[col_url]["state"], "failed")
         self.assertEqual(conv[col_url]["reason"], f"path taken by {taken_src}")
@@ -933,6 +1004,90 @@ class TestRefreshPart3PalantirDocs(Base):
         plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
         self.assertEqual(plan[f"{DOCS}/foundry/alpha/overview/"], "unlisted", plan)
         self.assertEqual(plan[f"{DOCS}/foundry/alpha/detail/"], "unlisted", plan)
+
+    def test_apply_plan_stale_cache_collision_exits_1_and_keeps_valid_pages(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        good_url = f"{DOCS}/foundry/ontology/good/"
+        stale_url = f"{DOCS}/foundry/ontology/stale/"
+        on_disk_url = f"{DOCS}/foundry/ontology/on-disk/"
+        orig_url = f"{DOCS}/foundry/ontology/original-owner/"
+        side = ["/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/",
+                "/foundry/ontology/good/", "/foundry/ontology/stale/", "/foundry/ontology/on-disk/"]
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=side))
+        w[f"{DOCS}/foundry/ontology/overview/"] = (
+            200, self._p("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview",
+                         "/foundry/ontology/overview/", side=side))
+        w[good_url] = (200, self._p("# Good\n", "Good", "/foundry/ontology/good/"))
+        w[stale_url] = (200, self._p("# Stale\n", "Stale", "/foundry/ontology/stale/"))
+        w[on_disk_url] = (200, self._p("# OnDisk\n", "OnDisk", "/foundry/ontology/on-disk/"))
+        code1, out1 = self.run_all(["--source", "palantir-docs"], self._rw(w))
+        self.assertEqual(code1, 0, out1)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        for u in (good_url, stale_url, on_disk_url):
+            self.assertEqual(conv[u]["state"], "ok", conv)
+
+        # Mutate repo between convert and --step apply
+        stale_rel = "palantir/docs/foundry/ontology/stale.md"
+        on_disk_rel = "palantir/docs/foundry/ontology/on-disk.md"
+        write(self.repo, stale_rel, b"# Original owner\n")
+        write(self.repo, on_disk_rel, b"# Untracked\n")
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        pg.append({"url": orig_url, "section": "foundry/ontology", "title": "Orig", "path": stale_rel})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        man.append({"path": stale_rel, "sha256": sha(b"# Original owner\n"), "class": "documentation",
+                    "source": orig_url, "copied": "2026-11-01", "title": "Orig", "former": []})
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+
+        import unittest.mock as mock
+        with mock.patch.object(refresh_all, "finish", return_value=(True, "not run (run ap check or GitHub rust)")) as fin:
+            code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "apply", "--apply"], self._rw(w))
+        self.assertEqual(fin.call_count, 1)
+        self.assertEqual(code2, 1, out2)
+        self.assertIn("check: not run (run ap check or GitHub rust)", out2)
+        self.assertIn(stale_url, out2)
+        self.assertIn(orig_url, out2)
+        self.assertIn(on_disk_url, out2)
+        self.assertEqual((self.repo / stale_rel).read_bytes(), b"# Original owner\n")
+        self.assertEqual((self.repo / on_disk_rel).read_bytes(), b"# Untracked\n")
+        pages_after = {r["url"]: r for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl")}
+        self.assertIn(good_url, pages_after)
+        self.assertNotIn(stale_url, pages_after)
+        self.assertNotIn(on_disk_url, pages_after)
+        man_after = {r["path"]: r for r in common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")}
+        good_rel = "palantir/docs/foundry/ontology/good.md"
+        self.assertIn(good_rel, man_after)
+        log = {r["url"]: r for r in common.read_jsonl(self.repo / f"palantir/raw/fetch-logs/refresh-{DATE}-palantir-docs.jsonl")}
+        self.assertIn(good_url, log)
+        self.assertNotIn(stale_url, log)
+        self.assertNotIn(on_disk_url, log)
+        self.assertIn(f"  {good_rel}\n", (self.repo / "SHA256SUMS").read_text(encoding="utf-8"))
+
+    def test_discover_aborts_on_bad_landing_missing_next_data_and_empty_nav(self):
+        docs_repo(self.repo)
+        empty_nav = self._p("# Empty\n", "Empty", "/foundry/", side=(), bar=())
+        cases = (
+            ("landing_404", {f"{DOCS}/apollo/": (404, b"")}, "discover/apollo.html.meta.json"),
+            ("category_404", {f"{DOCS}/foundry/ontology/overview/": (404, b"")}, "discover/foundry/ontology/overview.html.meta.json"),
+            ("missing_next_data", {f"{DOCS}/foundry/": (200, b"<html>no next data</html>")}, "discover/foundry.html.meta.json"),
+            ("empty_nav", {f"{DOCS}/foundry/": (200, empty_nav), f"{DOCS}/apollo/": (200, empty_nav),
+                           f"{DOCS}/gotham/": (200, empty_nav)}, None),
+        )
+        for label, overrides, meta_rel in cases:
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"disc-{label}"
+                w = dict(docs_site())
+                w.update(overrides)
+                with self.assertRaises(SystemExit):
+                    self.run_all(["--source", "palantir-docs", "--dry-run"], self._rw(w))
+                if meta_rel:
+                    self.assertFalse((self.cache / "palantir-docs" / meta_rel).exists(), meta_rel)
 
 
 class TestRefreshPart2Anthropic(Base):
@@ -991,11 +1146,8 @@ class TestRefreshPart2Anthropic(Base):
 
     def test_copied_page_redirect_and_out_of_scope_redirect_refused(self):
         TestAnthropic.fixture(self)
-        copied_url = "https://www.anthropic.com/news/widget-launch"
-        # Wait: ensure copied_url is a copied page in fixture
-        man_rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
-        copied_row = next(r for r in man_rows if r.get("class") == "writing" and "news/" in r.get("path", ""))
         copied_url = "https://www.anthropic.com/news/widget-copied"
+        man_rows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
         copied_path = self.repo / "anthropic/writing/news/widget-copied.md"
         orig_bytes = b'---\ntitle: "Copied"\nurl: https://www.anthropic.com/news/widget-copied\nkind: news\ndate_published: "2026-11-01"\ndate_copied: "2026-11-01"\nroute: direct\n---\n\n# Copied\n\nOriginal body.\n'
         copied_path.write_bytes(orig_bytes)
@@ -1019,7 +1171,10 @@ class TestRefreshPart2Anthropic(Base):
         }
         self.cache = self.tmp / "redir"
         # Run discover/diff/fetch/convert/apply
-        self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(code, 0)
+        self.assertIn("check: not run (run ap check or GitHub rust)", out)
+        self.assertIn("render anthropic: exit 0", out)
         self.assertEqual(copied_path.read_bytes(), orig_bytes)
         conv = {c["url"]: c for c in common.read_jsonl(self.cache / "anthropic/converted.jsonl")}
         self.assertEqual(conv[copied_url]["state"], "failed")
@@ -1041,7 +1196,10 @@ class TestRefreshPart2Anthropic(Base):
             alt2: (200, ARTICLE.replace("Eight", "Canon"), canon + "/"),
         }
         self.cache = self.tmp / "dedup"
-        self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(code, 0)
+        self.assertIn("check: not run (run ap check or GitHub rust)", out)
+        self.assertIn("render anthropic: exit 0", out)
         man = [r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl") if "widget-canon" in r.get("path", "") or "widget-old" in r.get("path", "")]
         self.assertEqual(len(man), 1, man)
         aliases = set(man[0].get("aliases") or [])
@@ -1085,7 +1243,10 @@ class TestRefreshPart2Anthropic(Base):
             inst_dup: (200, ARTICLE.replace("Eight", "Inst Body")),
         }
         self.cache = self.tmp / "adv2"
-        self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+        self.assertEqual(code, 0)
+        self.assertIn("check: not run (run ap check or GitHub rust)", out)
+        self.assertIn("render anthropic: exit 0", out)
         man = {r["path"]: r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")}
         z_rows = [r for r in man.values() if "z-canon" in r.get("path", "") or "a-old" in r.get("path", "")]
         self.assertEqual(len(z_rows), 1, z_rows)
@@ -1098,9 +1259,65 @@ class TestRefreshPart2Anthropic(Base):
         self.assertEqual(conv[old_to_existing]["state"], "alias")
         dup_rows = sorted([r for r in man.values() if "shared-slug" in r.get("path", "")], key=lambda r: r["source"])
         self.assertEqual(len(dup_rows), 2, dup_rows)
-        bodies = {(self.repo / r["path"]).read_text(encoding="utf-8") for r in dup_rows}
-        self.assertTrue(any("Feat Body" in b for b in bodies), bodies)
-        self.assertTrue(any("Inst Body" in b for b in bodies), bodies)
+        by_src = {r["source"]: (self.repo / r["path"]).read_text(encoding="utf-8") for r in dup_rows}
+        self.assertIn("Feat Body", by_src[feat_dup])
+        self.assertIn("Inst Body", by_src[inst_dup])
+
+    def test_copied_vs_new_slug_collision_both_orders(self):
+        feat_url = "https://www.anthropic.com/features/shared-slug"
+        inst_url = "https://www.anthropic.com/institute/shared-slug"
+        existing_rel = "anthropic/writing/other/shared-slug.md"
+        for label, copied_url, copied_body, new_url, new_body in (
+            ("institute_copied_features_new", inst_url, "Inst Body", feat_url, "Feat Body"),
+            ("features_copied_institute_new", feat_url, "Feat Body", inst_url, "Inst Body"),
+        ):
+            with self.subTest(order=label):
+                self.repo = self.tmp / f"col-repo-{label}"
+                self.repo.mkdir()
+                self.cache = self.tmp / f"col-cache-{label}"
+                TestAnthropic.fixture(self)
+                res = anthropic.html().page(copied_url, ARTICLE.replace("Eight", copied_body).encode(), DATE)
+                self.assertEqual(res["state"], "ok", res)
+                orig = res["data"]
+                write(self.repo, existing_rel, orig)
+                srows = common.read_jsonl(self.repo / "anthropic/index/sources.jsonl")
+                srows.append({"url": copied_url, "kind": res["kind"], "title": res["title"],
+                              "date_published": res["date_published"], "path": existing_rel})
+                common.write_jsonl(self.repo / "anthropic/index/sources.jsonl", sorted(srows, key=lambda r: r["url"]))
+                mrows = common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+                mrows.append({"path": existing_rel, "sha256": sha(orig), "class": "writing", "source": copied_url,
+                              "copied": "2026-11-01", "title": res["title"], "former": []})
+                common.write_jsonl(self.repo / "anthropic/index/manifest.jsonl", sorted(mrows, key=lambda r: r["path"]))
+                subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py", "--render"],
+                               cwd=self.repo, capture_output=True)
+                write(self.repo, "SHA256SUMS",
+                      "".join(f"{h}  {p}\n" for p, h in sorted(tree(self.repo).items()) if p != "SHA256SUMS"))
+
+                pages = {
+                    anthropic.SITEMAPS[0]: (200, (
+                        f'<urlset><url><loc>{copied_url}</loc><lastmod>2026-12-20</lastmod></url>'
+                        f'<url><loc>{new_url}</loc></url></urlset>'
+                    )),
+                    anthropic.SITEMAPS[1]: (200, '<urlset><url><loc>https://claude.com/customers/stub</loc></url></urlset>'),
+                    anthropic.SITEMAPS[2]: (200, '<urlset><url><loc>https://claude.dev/blog/stub/</loc></url></urlset>'),
+                    copied_url: (200, ARTICLE.replace("Eight", copied_body)),
+                    new_url: (200, ARTICLE.replace("Eight", new_body)),
+                }
+                code, out = self.run_all(["--source", "anthropic", "--apply"], self._rw(pages))
+                self.assertEqual(code, 0, out)
+                self.assertIn("check: not run (run ap check or GitHub rust)", out)
+                self.assertIn("render anthropic: exit 0", out)
+                plan = {e["url"]: e for e in common.read_jsonl(self.cache / "anthropic/plan.jsonl")}
+                self.assertEqual(plan[copied_url]["state"], "unchanged", plan)
+                self.assertEqual(plan[new_url]["state"], "new", plan)
+                man = [r for r in common.read_jsonl(self.repo / "anthropic/index/manifest.jsonl")
+                       if "shared-slug" in r.get("path", "")]
+                self.assertEqual(len(man), 2, man)
+                by_src = {r["source"]: (self.repo / r["path"]).read_text(encoding="utf-8") for r in man}
+                self.assertIn(copied_body, by_src[copied_url])
+                self.assertNotIn(new_body, by_src[copied_url])
+                self.assertIn(new_body, by_src[new_url])
+                self.assertNotIn(copied_body, by_src[new_url])
 
 
 class TestRefreshPart1Common(Base):
@@ -1189,6 +1406,11 @@ class TestRefreshPart1Common(Base):
 
     def test_convert_exception_is_per_page_retryable_and_retries(self):
         docs_repo(self.repo)
+        (self.repo / "ci").mkdir()
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
         w = dict(docs_site())
         # Stub convert_one to raise on links/ only during first run
         orig = docs.convert_one
@@ -1200,17 +1422,115 @@ class TestRefreshPart1Common(Base):
                 raise TypeError("boom in parser")
             return orig(ctx, f, rec, entry)
         docs.convert_one = flaky_convert
+        import unittest.mock as mock
         try:
-            self.run_all(["--source", "palantir-docs"], Web(w))
-            conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
-            self.assertEqual(conv[DOCS + "/foundry/ontology/links/"]["state"], "failed")
-            self.assertTrue(conv[DOCS + "/foundry/ontology/links/"]["retryable"])
-            # Next run retries and succeeds
-            self.run_all(["--source", "palantir-docs"], Web(w))
-            conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
-            self.assertEqual(conv2[DOCS + "/foundry/ontology/links/"]["state"], "ok")
+            with mock.patch.object(refresh_all, "finish", return_value=(True, "not run (run ap check or GitHub rust)")) as fin:
+                code, out = self.run_all(["--source", "palantir-docs", "--recheck", "--apply"], Web(w))
+                self.assertEqual(code, 1)
+                self.assertEqual(fin.call_count, 1)
+                self.assertIn("boom in parser", out)
+                self.assertIn(DOCS + "/foundry/ontology/links/", out)
+                self.assertIn("failed 1", out.split("summary:", 1)[1])
+                conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+                self.assertEqual(conv[DOCS + "/foundry/ontology/links/"]["state"], "failed")
+                self.assertTrue(conv[DOCS + "/foundry/ontology/links/"]["retryable"])
+                self.assertEqual(conv[DOCS + "/foundry/ontology/objects/"]["state"], "ok")
+                self.assertEqual(conv[DOCS + "/foundry/ontology/overview/"]["state"], "ok")
+                plan = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+                self.assertEqual(plan[DOCS + "/foundry/ontology/links/"]["state"], "failed")
+                self.assertTrue(plan[DOCS + "/foundry/ontology/links/"].get("retryable"))
+                # Other converted pages were still applied; failing page was not written
+                self.assertIn(b"Objects, changed.", (self.repo / "palantir/docs/foundry/ontology/objects.md").read_bytes())
+                self.assertFalse((self.repo / "palantir/docs/foundry/ontology/links.md").exists())
+                # Next run retries and succeeds with exit 0
+                code2, out2 = self.run_all(["--source", "palantir-docs", "--recheck", "--apply"], Web(w))
+                self.assertEqual(code2, 0, out2)
+                self.assertEqual(fin.call_count, 2)
+                conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+                self.assertEqual(conv2[DOCS + "/foundry/ontology/links/"]["state"], "ok")
+                self.assertTrue((self.repo / "palantir/docs/foundry/ontology/links.md").is_file())
+                self.assertNotIn("failed", out2.split("summary:", 1)[1])
         finally:
             docs.convert_one = orig
+
+    def test_transient_503_stays_failed_retryable_in_plan_and_retries(self):
+        docs_repo(self.repo)
+        links = DOCS + "/foundry/ontology/links/"
+        w = dict(docs_site())
+        w[links] = (503, b"busy")
+        code, out = self.run_all(["--source", "palantir-docs"], Web(w))
+        self.assertEqual(code, 1)
+        plan = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[links]["state"], "failed")
+        self.assertEqual(plan[links]["reason"], "http 503")
+        self.assertTrue(plan[links].get("retryable"))
+        self.assertIn("failed 1", out.split("summary:", 1)[1])
+        # Next online run retries the retryable failed row and succeeds
+        w2 = dict(docs_site())
+        code2, out2 = self.run_all(["--source", "palantir-docs"], Web(w2))
+        self.assertEqual(code2, 0)
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan2[links]["state"], "new")
+        self.assertTrue(plan2[links].get("copy"))
+        self.assertNotIn("failed", out2.split("summary:", 1)[1])
+
+    def test_copied_page_convert_error_then_503_is_never_dropped(self):
+        docs_repo(self.repo)
+        obj = DOCS + "/foundry/ontology/objects/"
+        links = DOCS + "/foundry/ontology/links/"
+        orig = docs.convert_one
+        def fail_obj(ctx, f, rec, entry):
+            if f["url"] == obj:
+                raise ValueError("transient parse error")
+            return orig(ctx, f, rec, entry)
+        docs.convert_one = fail_obj
+        try:
+            code1, out1 = self.run_all(["--source", "palantir-docs", "--recheck"], Web(docs_site()))
+            self.assertEqual(code1, 1)
+            self.assertIn("failed 1", out1.split("summary:", 1)[1])
+            plan1 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+            self.assertEqual(plan1[obj]["state"], "failed")
+            self.assertTrue(plan1[obj].get("retryable"))
+        finally:
+            docs.convert_one = orig
+        # Next online --no-recheck run: objects refetches and gets 503 while links succeeds
+        # so converted.jsonl is rewritten without objects.
+        w2 = dict(docs_site())
+        w2[obj] = (503, b"busy")
+        code2, _ = self.run_all(["--source", "palantir-docs", "--no-recheck"], Web(w2))
+        self.assertEqual(code2, 1)
+        conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertNotIn(obj, conv2)
+        self.assertEqual(conv2[links]["state"], "ok")
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertIn(obj, plan2)
+        self.assertEqual(plan2[obj]["state"], "failed")
+        self.assertEqual(plan2[obj]["reason"], "http 503")
+        self.assertTrue(plan2[obj].get("retryable"))
+        # Third online --no-recheck run: objects succeeds and is compared as changed
+        code3, _ = self.run_all(["--source", "palantir-docs", "--no-recheck"], Web(docs_site()))
+        self.assertEqual(code3, 0)
+        plan3 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan3[obj]["state"], "changed")
+
+    def test_wayback_http_none_is_retryable(self):
+        post = "https://blog.palantir.com/offline-post-0123456789ab"
+        self.assertTrue(common.is_transient_fetch({"url": post, "state": "failed", "reason": "wayback http None"}))
+        class Source:
+            NAME, COMPLETE, RECHECK, ROOT = "wtest", False, False, None
+            known = staticmethod(lambda ctx: {})
+            in_scope = staticmethod(lambda url: True)
+            wants_recheck = staticmethod(lambda ctx, item, rec: False)
+            compare = staticmethod(lambda ctx, rec, conv: "unchanged")
+            fetch_one = staticmethod(lambda ctx, e: {"url": e["url"], "state": "ok"})
+        ctx, _ = self.ctx(Source, Web({}))
+        common.write_jsonl(ctx.dir / "discovered.jsonl", [{"url": post, "kind": "blog", "date": None}])
+        common.write_jsonl(ctx.dir / "fetched.jsonl", [{"url": post, "state": "failed", "reason": "wayback http None"}])
+        plan = {e["url"]: e for e in common.diff(ctx)}
+        self.assertEqual(plan[post]["state"], "failed")
+        self.assertTrue(plan[post].get("retryable"))
+        fetched = common.fetch(ctx)
+        self.assertEqual(fetched, [{"url": post, "state": "ok"}])
 
     def test_adversary_p1_fixes(self):
         # U+2028 round-trip in write_jsonl / read_jsonl

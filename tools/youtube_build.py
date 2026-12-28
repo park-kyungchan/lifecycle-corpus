@@ -314,7 +314,11 @@ def build(dirs, de16_text, root=ROOT):
         info = infos[vid]
         folder = FOLDERS.get(info.get("channel"))
         raw = str(info.get("upload_date") or "")
-        if folder is None or not re.fullmatch(r"[0-9]{8}", raw):
+        if folder is None:
+            if isinstance(info.get("channel"), str) and info.get("channel"):
+                judged.add(vid)
+            continue
+        if not re.fullmatch(r"[0-9]{8}", raw):
             continue
         judged.add(vid)
         date = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
@@ -325,7 +329,12 @@ def build(dirs, de16_text, root=ROOT):
         target, existing_fm = multi_by_id.get((folder, vid), (root / "youtube" / folder / f"{date}-{vid}.md", None))
         if target.is_file():
             existing_fm = existing_fm or cy.front_matter(target.read_text(encoding="utf-8"))
-            if existing_fm and existing_fm.get("captions") == cy.MULTIMODAL and cy.fields_valid(existing_fm, folder):
+            if (
+                existing_fm
+                and existing_fm.get("captions") == cy.MULTIMODAL
+                and cy.fields_valid(existing_fm, folder)
+                and cy.in_scope(existing_fm["upload_date"], vid, existing_fm["title"], kept, channel=folder)
+            ):
                 row["file"] = target.name
                 row["date"] = existing_fm["upload_date"]
                 row["title"] = existing_fm["title"]
@@ -334,6 +343,7 @@ def build(dirs, de16_text, root=ROOT):
                 print(f"kept {target.relative_to(root).as_posix()} (multimodal gemini-vertex transcript preserved)")
                 rows[folder][vid] = row
                 continue
+        target = root / "youtube" / folder / f"{date}-{vid}.md"
         lang = pick_track(tracks.get(vid, {}))
         if lang:
             vtt = tracks[vid][lang].read_text(encoding="utf-8")
@@ -360,7 +370,8 @@ def build(dirs, de16_text, root=ROOT):
                 continue
             fm = cy.front_matter(p.read_text(encoding="utf-8"))
             known_out = vid in judged and row is None
-            if (row and row["file"] is None and fm and fm["video_id"] == vid) or (
+            if (row and row["file"] is None and fm and fm["video_id"] == vid
+                    and cy.in_scope(fm["upload_date"], vid, fm["title"], kept, channel=folder)) or (
                     not known_out and row is None and fm and cy.fields_valid(fm, folder)
                     and cy.in_scope(fm["upload_date"], vid, fm["title"], kept, channel=folder)):
                 rows[folder][vid] = {"date": fm["upload_date"], "id": vid, "title": fm["title"],

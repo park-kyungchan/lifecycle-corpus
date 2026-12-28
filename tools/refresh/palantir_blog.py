@@ -169,6 +169,8 @@ def fetch_one(ctx, entry):
     else:
         rec["reason"] = (meta or {}).get("reason") or f"wayback http {(meta or {}).get('status')}"
     feed = ctx.dir / "discover" / "feed.xml"
+    if not feed.is_file() and not ctx.http.offline:
+        ctx.http.fetch(FEED, feed)
     if feed.is_file() and any(link == url for link, _, _ in feed_items(feed.read_bytes())):
         data = feed.read_bytes()
         rec.update(state="ok", route="rss", raw_url=FEED, status=200, bytes=len(data), sha256=common.sha256(data),

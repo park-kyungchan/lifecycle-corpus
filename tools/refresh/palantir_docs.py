@@ -292,7 +292,7 @@ def convert_one(ctx, fetched, rec, entry):
     url_n = norm(url) or url
     final_n = norm(final) or final
     if final_n.rstrip("/") != url_n.rstrip("/"):
-        return {"state": "failed", "reason": f"redirected to {final}"}
+        return {"state": "failed", "reason": f"redirected to {final}", "fail_run": True}
     own = pages().page_path(url)
     if own is None:
         return {"state": "failed", "reason": f"invalid docs URL: {url}"}
@@ -312,7 +312,7 @@ def convert_one(ctx, fetched, rec, entry):
         ctx._claimed_paths = claimed
     owner = claimed.get(rel)
     if owner and owner != url:
-        return {"state": "failed", "reason": f"path taken by {owner}"}
+        return {"state": "failed", "reason": f"path taken by {owner}", "fail_run": True}
     claimed[rel] = url
     return {"state": "ok", "rel": rel, "files": files, "title": title, "form": form,
             "body_sha256": common.sha256(common.body_of(files[rel]))}
@@ -355,6 +355,9 @@ def apply_plan(ctx, todo):
                          "title": c["title"], "extra": {r: d for r, d in files.items() if r != c["rel"]}})
     written = common.add_copies(ctx, ROOT, adds) if adds else []
     written_set = set(written)
+    for a in adds:
+        if a["rel"] not in written_set:
+            failed.append((a["source"], f"file on disk: {a['rel']}"))
     applied_urls = list(changed_urls) + [a["source"] for a in adds if a["rel"] in written_set]
     if adds:
         recs = {r["url"]: r for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")}
@@ -381,5 +384,7 @@ def apply_plan(ctx, todo):
         written += common.fetch_log(ctx, ROOT, applied_urls)
     if failed:
         ctx._apply_failed = failed
-        common.report(ctx, "apply", {"failed": [f"{u} (path taken by {o})" for u, o in failed]})
+        common.report(ctx, "apply", {
+            "failed": [f"{u} ({o})" if o.startswith("file on disk:") else f"{u} (path taken by {o})" for u, o in failed]
+        })
     return written
