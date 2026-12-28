@@ -822,6 +822,11 @@ class TestRefreshPart1Common(Base):
 
     def test_convert_exception_is_per_page_retryable_and_retries(self):
         docs_repo(self.repo)
+        (self.repo / "ci").mkdir()
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
         w = dict(docs_site())
         # Stub convert_one to raise on links/ only during first run
         orig = docs.convert_one
@@ -834,16 +839,110 @@ class TestRefreshPart1Common(Base):
             return orig(ctx, f, rec, entry)
         docs.convert_one = flaky_convert
         try:
-            self.run_all(["--source", "palantir-docs"], Web(w))
+            code, out = self.run_all(["--source", "palantir-docs", "--apply"], Web(w))
+            self.assertEqual(code, 1)
+            self.assertIn("boom in parser", out)
+            self.assertIn(DOCS + "/foundry/ontology/links/", out)
+            self.assertIn("failed 1", out.split("summary:", 1)[1])
             conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
             self.assertEqual(conv[DOCS + "/foundry/ontology/links/"]["state"], "failed")
             self.assertTrue(conv[DOCS + "/foundry/ontology/links/"]["retryable"])
-            # Next run retries and succeeds
-            self.run_all(["--source", "palantir-docs"], Web(w))
+            self.assertEqual(conv[DOCS + "/foundry/ontology/objects/"]["state"], "ok")
+            self.assertEqual(conv[DOCS + "/foundry/ontology/overview/"]["state"], "ok")
+            plan = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+            self.assertEqual(plan[DOCS + "/foundry/ontology/links/"]["state"], "failed")
+            self.assertTrue(plan[DOCS + "/foundry/ontology/links/"].get("retryable"))
+            # Other converted pages were still applied; failing page was not written
+            self.assertIn(b"Objects, changed.", (self.repo / "palantir/docs/foundry/ontology/objects.md").read_bytes())
+            self.assertFalse((self.repo / "palantir/docs/foundry/ontology/links.md").exists())
+            # Next run retries and succeeds with exit 0
+            code2, out2 = self.run_all(["--source", "palantir-docs", "--apply"], Web(w))
+            self.assertEqual(code2, 0)
             conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
             self.assertEqual(conv2[DOCS + "/foundry/ontology/links/"]["state"], "ok")
+            self.assertTrue((self.repo / "palantir/docs/foundry/ontology/links.md").is_file())
+            self.assertNotIn("failed", out2.split("summary:", 1)[1])
         finally:
             docs.convert_one = orig
+
+    def test_transient_503_stays_failed_retryable_in_plan_and_retries(self):
+        docs_repo(self.repo)
+        links = DOCS + "/foundry/ontology/links/"
+        w = dict(docs_site())
+        w[links] = (503, b"busy")
+        code, out = self.run_all(["--source", "palantir-docs"], Web(w))
+        self.assertEqual(code, 1)
+        plan = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[links]["state"], "failed")
+        self.assertEqual(plan[links]["reason"], "http 503")
+        self.assertTrue(plan[links].get("retryable"))
+        self.assertIn("failed 1", out.split("summary:", 1)[1])
+        # Next online run retries the retryable failed row and succeeds
+        w2 = dict(docs_site())
+        code2, out2 = self.run_all(["--source", "palantir-docs"], Web(w2))
+        self.assertEqual(code2, 0)
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan2[links]["state"], "new")
+        self.assertTrue(plan2[links].get("copy"))
+        self.assertNotIn("failed", out2.split("summary:", 1)[1])
+
+    def test_copied_page_convert_error_then_503_is_never_dropped(self):
+        docs_repo(self.repo)
+        obj = DOCS + "/foundry/ontology/objects/"
+        links = DOCS + "/foundry/ontology/links/"
+        orig = docs.convert_one
+        def fail_obj(ctx, f, rec, entry):
+            if f["url"] == obj:
+                raise ValueError("transient parse error")
+            return orig(ctx, f, rec, entry)
+        docs.convert_one = fail_obj
+        try:
+            code1, out1 = self.run_all(["--source", "palantir-docs"], Web(docs_site()))
+            self.assertEqual(code1, 1)
+            self.assertIn("failed 1", out1.split("summary:", 1)[1])
+            plan1 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+            self.assertEqual(plan1[obj]["state"], "failed")
+            self.assertTrue(plan1[obj].get("retryable"))
+        finally:
+            docs.convert_one = orig
+        # Next online --no-recheck run: objects refetches and gets 503 while links succeeds
+        # so converted.jsonl is rewritten without objects.
+        w2 = dict(docs_site())
+        w2[obj] = (503, b"busy")
+        code2, _ = self.run_all(["--source", "palantir-docs", "--no-recheck"], Web(w2))
+        self.assertEqual(code2, 1)
+        conv2 = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        self.assertNotIn(obj, conv2)
+        self.assertEqual(conv2[links]["state"], "ok")
+        plan2 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertIn(obj, plan2)
+        self.assertEqual(plan2[obj]["state"], "failed")
+        self.assertEqual(plan2[obj]["reason"], "http 503")
+        self.assertTrue(plan2[obj].get("retryable"))
+        # Third online --no-recheck run: objects succeeds and is compared as changed
+        code3, _ = self.run_all(["--source", "palantir-docs", "--no-recheck"], Web(docs_site()))
+        self.assertEqual(code3, 0)
+        plan3 = {e["url"]: e for e in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan3[obj]["state"], "changed")
+
+    def test_wayback_http_none_is_retryable(self):
+        post = "https://blog.palantir.com/offline-post-0123456789ab"
+        self.assertTrue(common.is_transient_fetch({"url": post, "state": "failed", "reason": "wayback http None"}))
+        class Source:
+            NAME, COMPLETE, RECHECK, ROOT = "wtest", False, False, None
+            known = staticmethod(lambda ctx: {})
+            in_scope = staticmethod(lambda url: True)
+            wants_recheck = staticmethod(lambda ctx, item, rec: False)
+            compare = staticmethod(lambda ctx, rec, conv: "unchanged")
+            fetch_one = staticmethod(lambda ctx, e: {"url": e["url"], "state": "ok"})
+        ctx, _ = self.ctx(Source, Web({}))
+        common.write_jsonl(ctx.dir / "discovered.jsonl", [{"url": post, "kind": "blog", "date": None}])
+        common.write_jsonl(ctx.dir / "fetched.jsonl", [{"url": post, "state": "failed", "reason": "wayback http None"}])
+        plan = {e["url"]: e for e in common.diff(ctx)}
+        self.assertEqual(plan[post]["state"], "failed")
+        self.assertTrue(plan[post].get("retryable"))
+        fetched = common.fetch(ctx)
+        self.assertEqual(fetched, [{"url": post, "state": "ok"}])
 
     def test_adversary_p1_fixes(self):
         # U+2028 round-trip in write_jsonl / read_jsonl
