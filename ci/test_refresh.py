@@ -678,7 +678,13 @@ class TestRefreshPart3PalantirDocs(Base):
         w[a_url] = (200, self._p("# Body A\n", "A", "/foundry/ontology/links-shared/"))
         w[b_url] = (200, self._p("# Body B\n", "B", "/foundry/ontology/links-shared/"))
 
-        _, out = self.run_all(["--source", "palantir-docs", "--apply"], self._rw(w))
+        code, out = self.run_all(["--source", "palantir-docs", "--apply"], self._rw(w))
+        self.assertEqual(code, 1, out)
+        self.assertIn("check: check: ok", out)
+        self.assertIn(f"path taken by {ov_url}", out)
+        self.assertIn(f"path taken by {a_url}", out)
+        self.assertIn(f"redirected to {ov_url}", out)
+        self.assertIn(f"redirected to {DOCS}/foundry/ontology/links/", out)
         self.assertEqual(ov_path.read_bytes(), ov_before)
         self.assertEqual(obj_path.read_bytes(), obj_before)
         conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
@@ -737,7 +743,9 @@ class TestRefreshPart3PalantirDocs(Base):
         w2 = dict(docs_site())
         w2[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=["/foundry/ontology/overview/", "/foundry/ontology/collider/"]))
         w2[col_url] = (200, self._p("# Bad\n", "Bad", "/foundry/ontology/man-only/"))
-        self.run_all(["--source", "palantir-docs"], self._rw(w2))
+        code_col, out_col = self.run_all(["--source", "palantir-docs"], self._rw(w2))
+        self.assertEqual(code_col, 1, out_col)
+        self.assertIn(f"path taken by {taken_src}", out_col)
         conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
         self.assertEqual(conv[col_url]["state"], "failed")
         self.assertEqual(conv[col_url]["reason"], f"path taken by {taken_src}")
@@ -788,6 +796,87 @@ class TestRefreshPart3PalantirDocs(Base):
         plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
         self.assertEqual(plan[f"{DOCS}/foundry/alpha/overview/"], "unlisted", plan)
         self.assertEqual(plan[f"{DOCS}/foundry/alpha/detail/"], "unlisted", plan)
+
+    def test_apply_plan_stale_cache_collision_exits_1_and_keeps_valid_pages(self):
+        docs_repo(self.repo)
+        (self.repo / "ci").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "ci" / "check_palantir.py", self.repo / "ci" / "check_palantir.py")
+        write(self.repo, "SHA256SUMS", "")
+        write(self.repo, "check", "#!/bin/sh\necho 'check: ok'\n")
+        (self.repo / "check").chmod(0o755)
+        good_url = f"{DOCS}/foundry/ontology/good/"
+        stale_url = f"{DOCS}/foundry/ontology/stale/"
+        on_disk_url = f"{DOCS}/foundry/ontology/on-disk/"
+        orig_url = f"{DOCS}/foundry/ontology/original-owner/"
+        side = ["/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/",
+                "/foundry/ontology/good/", "/foundry/ontology/stale/", "/foundry/ontology/on-disk/"]
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p("# F\n", "F", "/foundry/", side=side))
+        w[f"{DOCS}/foundry/ontology/overview/"] = (
+            200, self._p("# Ontology\n\nThe ontology.\n", "Documentation | Ontology > Overview",
+                         "/foundry/ontology/overview/", side=side))
+        w[good_url] = (200, self._p("# Good\n", "Good", "/foundry/ontology/good/"))
+        w[stale_url] = (200, self._p("# Stale\n", "Stale", "/foundry/ontology/stale/"))
+        w[on_disk_url] = (200, self._p("# OnDisk\n", "OnDisk", "/foundry/ontology/on-disk/"))
+        code1, out1 = self.run_all(["--source", "palantir-docs"], self._rw(w))
+        self.assertEqual(code1, 0, out1)
+        conv = {c["url"]: c for c in common.read_jsonl(self.cache / "palantir-docs/converted.jsonl")}
+        for u in (good_url, stale_url, on_disk_url):
+            self.assertEqual(conv[u]["state"], "ok", conv)
+
+        # Mutate repo between convert and --step apply
+        stale_rel = "palantir/docs/foundry/ontology/stale.md"
+        on_disk_rel = "palantir/docs/foundry/ontology/on-disk.md"
+        write(self.repo, stale_rel, b"# Original owner\n")
+        write(self.repo, on_disk_rel, b"# Untracked\n")
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        pg.append({"url": orig_url, "section": "foundry/ontology", "title": "Orig", "path": stale_rel})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        man.append({"path": stale_rel, "sha256": sha(b"# Original owner\n"), "class": "documentation",
+                    "source": orig_url, "copied": "2026-11-01", "title": "Orig", "former": []})
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+
+        code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "apply", "--apply"], self._rw(w))
+        self.assertEqual(code2, 1, out2)
+        self.assertIn("check: check: ok", out2)
+        self.assertIn(stale_url, out2)
+        self.assertIn(orig_url, out2)
+        self.assertIn(on_disk_url, out2)
+        self.assertEqual((self.repo / stale_rel).read_bytes(), b"# Original owner\n")
+        self.assertEqual((self.repo / on_disk_rel).read_bytes(), b"# Untracked\n")
+        pages_after = {r["url"]: r for r in common.read_jsonl(self.repo / "palantir/index/pages.jsonl")}
+        self.assertIn(good_url, pages_after)
+        self.assertNotIn(stale_url, pages_after)
+        self.assertNotIn(on_disk_url, pages_after)
+        man_after = {r["path"]: r for r in common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")}
+        good_rel = "palantir/docs/foundry/ontology/good.md"
+        self.assertIn(good_rel, man_after)
+        log = {r["url"]: r for r in common.read_jsonl(self.repo / f"palantir/raw/fetch-logs/refresh-{DATE}-palantir-docs.jsonl")}
+        self.assertIn(good_url, log)
+        self.assertNotIn(stale_url, log)
+        self.assertNotIn(on_disk_url, log)
+        self.assertIn(f"  {good_rel}\n", (self.repo / "SHA256SUMS").read_text(encoding="utf-8"))
+
+    def test_discover_aborts_on_bad_landing_missing_next_data_and_empty_nav(self):
+        docs_repo(self.repo)
+        empty_nav = self._p("# Empty\n", "Empty", "/foundry/", side=(), bar=())
+        cases = (
+            ("landing_404", {f"{DOCS}/apollo/": (404, b"")}, "discover/apollo.html.meta.json"),
+            ("category_404", {f"{DOCS}/foundry/ontology/overview/": (404, b"")}, "discover/foundry/ontology/overview.html.meta.json"),
+            ("missing_next_data", {f"{DOCS}/foundry/": (200, b"<html>no next data</html>")}, "discover/foundry.html.meta.json"),
+            ("empty_nav", {f"{DOCS}/foundry/": (200, empty_nav), f"{DOCS}/apollo/": (200, empty_nav),
+                           f"{DOCS}/gotham/": (200, empty_nav)}, None),
+        )
+        for label, overrides, meta_rel in cases:
+            with self.subTest(case=label):
+                self.cache = self.tmp / f"disc-{label}"
+                w = dict(docs_site())
+                w.update(overrides)
+                with self.assertRaises(SystemExit):
+                    self.run_all(["--source", "palantir-docs", "--dry-run"], self._rw(w))
+                if meta_rel:
+                    self.assertFalse((self.cache / "palantir-docs" / meta_rel).exists(), meta_rel)
 
 
 class TestRefreshPart2Anthropic(Base):

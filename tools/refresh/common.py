@@ -351,6 +351,7 @@ class Ctx:
         self.out = out or (lambda line: (self.lines.append(line), print(line, flush=True)))
         self.options = options or {}
         self.convert_errors = []
+        self.failed = False
 
     def say(self, line):
         self.out(line)
@@ -549,6 +550,7 @@ def convert(ctx):
     every, _ = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     rows = {}
     errors = []
+    refused = []
     for f in fetched:
         rec, final = known.get(f["url"]), f.get("final")
         if final and final != f["url"] and final in every and not (rec and rec.get("path")):
@@ -561,7 +563,10 @@ def convert(ctx):
                 reason = f"convert error ({type(e).__name__}: {str(e)[:120]})"
                 res = {"state": "failed", "reason": reason, "retryable": True}
                 errors.append((f["url"], reason))
+        fail_run = bool(res.pop("fail_run", False))
         res["url"] = f["url"]
+        if res.get("state") == "failed" and fail_run:
+            refused.append((f["url"], res.get("reason") or "failed"))
         if res.get("state") == "ok":
             for rel, data in res.pop("files").items():
                 dest = ctx.dir / "out" / rel
@@ -580,6 +585,10 @@ def convert(ctx):
         ctx.convert_errors.extend(errors)
         for u, reason in errors:
             ctx.say(f"  convert error: {u}: {reason}")
+    if refused:
+        ctx.failed = True
+        for u, reason in refused:
+            ctx.say(f"  refused: {u}: {reason}")
     return list(rows.values())
 
 
@@ -667,7 +676,7 @@ def apply(ctx):
     if members:
         report(ctx, "apply records", members)
     if failed:
-        raise SystemExit(1)
+        ctx.failed = True
     return sorted(set(written))
 
 
