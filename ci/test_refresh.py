@@ -779,6 +779,19 @@ class TestRefreshPart4RefreshAll(Base):
             self.assertEqual(refresh_all.not_compared_of(ctx), 0)
             self.assertEqual(refresh_all.not_compared_of(ctx, use_stats=False), 0)
 
+    def test_url_run_writes_incomplete_listing_so_followup_step_diff_never_marks_removed(self):
+        docs_repo(self.repo)
+        code, out = self.run_all(["--source", "palantir-docs", "--url", DOCS + "/foundry/ontology/overview/", "--dry-run"], Web(docs_site()))
+        self.assertEqual(code, 0, out)
+        listing = json.loads((self.cache / "palantir-docs/listing.json").read_text(encoding="utf-8"))
+        self.assertIs(listing["complete"], False, listing)
+        code2, out2 = self.run_all(["--source", "palantir-docs", "--step", "diff"], Web(docs_site()))
+        self.assertEqual(code2, 0, out2)
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[DOCS + "/foundry/ontology/objects/"], "unlisted", plan)
+        self.assertEqual(plan[DOCS + "/foundry/ontology/gone/"], "unlisted", plan)
+        self.assertNotIn("removed", plan.values(), plan)
+
 
 class TestRefreshPart3PalantirDocs(Base):
     def _rw(self, pages):
@@ -969,6 +982,35 @@ class TestRefreshPart3PalantirDocs(Base):
         w3[f"{DOCS}/foundry/ontology/overview/"] = (200, w3[f"{DOCS}/foundry/"][1], f"{DOCS}/foundry/")
         with self.assertRaises(SystemExit):
             self.run_all(["--source", "palantir-docs"], self._rw(w3))
+
+    def test_two_page_section_with_empty_sidebar_marks_unlisted_not_removed(self):
+        docs_repo(self.repo)
+        pg = common.read_jsonl(self.repo / "palantir/index/pages.jsonl")
+        man = common.read_jsonl(self.repo / "palantir/index/manifest.jsonl")
+        for slug in ("overview", "detail"):
+            rel = f"palantir/docs/foundry/alpha/{slug}.md"
+            data = (docs.pages().front_matter(slug, f"/foundry/alpha/{slug}/", "2026-11-01") + f"# {slug}\n").encode()
+            write(self.repo, rel, data)
+            u = f"{DOCS}/foundry/alpha/{slug}/"
+            pg.append({"url": u, "section": "foundry/alpha", "title": slug, "path": rel})
+            man.append({"path": rel, "sha256": sha(data), "class": "documentation", "source": u,
+                        "copied": "2026-11-01", "title": slug, "former": []})
+        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", sorted(pg, key=lambda r: r["url"]))
+        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"]))
+        w = dict(docs_site())
+        w[f"{DOCS}/foundry/"] = (200, self._p(
+            "# Foundry\n", "Foundry", "/foundry/",
+            bar=("/foundry/ontology/overview/", "/foundry/alpha/overview/"),
+            side=("/foundry/ontology/overview/", "/foundry/ontology/objects/", "/foundry/ontology/links/"),
+        ))
+        w[f"{DOCS}/foundry/alpha/overview/"] = (200, self._p("# Overview\n", "Overview", "/foundry/alpha/overview/", side=[]))
+        w[f"{DOCS}/foundry/alpha/detail/"] = (200, self._p("# Detail\n", "Detail", "/foundry/alpha/detail/", side=[]))
+        self.run_all(["--source", "palantir-docs"], self._rw(w))
+        listing = json.loads((self.cache / "palantir-docs/listing.json").read_text(encoding="utf-8"))
+        self.assertIn("foundry/alpha", listing["incomplete_sections"], listing)
+        plan = {r["url"]: r["state"] for r in common.read_jsonl(self.cache / "palantir-docs/plan.jsonl")}
+        self.assertEqual(plan[f"{DOCS}/foundry/alpha/overview/"], "unlisted", plan)
+        self.assertEqual(plan[f"{DOCS}/foundry/alpha/detail/"], "unlisted", plan)
 
 
 class TestRefreshPart2Anthropic(Base):
@@ -1297,6 +1339,78 @@ class TestRefreshPart1Common(Base):
         common.fetch(ctx)
         self.assertTrue(feed_file.is_file())
         self.assertTrue(feed_meta.is_file())
+
+    def test_transient_robots_503_retries_while_real_disallow_stays_permanent(self):
+        def make_source(target_url):
+            class Source:
+                NAME, COMPLETE, RECHECK, ROOT = "rtest", False, False, None
+                discover = staticmethod(lambda ctx: [{"url": target_url, "kind": "page", "date": None}])
+                known = staticmethod(lambda ctx: {})
+                in_scope = staticmethod(lambda url: True)
+                wants_recheck = staticmethod(lambda ctx, item, rec: False)
+                compare = staticmethod(lambda ctx, rec, conv: "unchanged")
+                convert_one = staticmethod(lambda ctx, f, rec, e: {"state": "ok", "files": {}})
+
+                @staticmethod
+                def fetch_one(ctx, entry):
+                    meta = ctx.http.fetch(entry["url"], ctx.dir / "raw.html")
+                    if meta is None:
+                        return {"url": entry["url"], "state": "failed", "reason": "not fetched (offline)"}
+                    ok = meta.get("status") == 200
+                    rec = {"url": entry["url"], "state": "ok" if ok else "failed", "status": meta.get("status")}
+                    if not ok and meta.get("reason"):
+                        rec["reason"] = meta["reason"]
+                    return rec
+
+            return Source
+
+        # Part A: transient 503 on robots.txt must NOT become permanent "robots.txt disallows"
+        page_a = "https://r.example/page"
+        src_a = make_source(page_a)
+        web1 = Web({"https://r.example/robots.txt": (503, ""), page_a: (200, "ok")})
+        ctx1, _ = self.ctx(src_a, web1)
+        common.discover(ctx1)
+        common.diff(ctx1)
+        common.fetch(ctx1)
+        common.diff(ctx1)
+        f1 = {r["url"]: r for r in common.read_jsonl(ctx1.dir / "fetched.jsonl")}[page_a]
+        self.assertEqual(f1["state"], "failed")
+        self.assertNotEqual(f1.get("reason"), "robots.txt disallows")
+        self.assertTrue(common.is_transient_fetch(f1), f1)
+        self.assertTrue(common.is_transient_fetch({"url": page_a, "state": "failed", "reason": f1.get("reason")}), f1)
+        self.assertNotIn(page_a, web1.calls)
+
+        web2 = Web({"https://r.example/robots.txt": (200, "User-agent: *\nAllow: /\n"), page_a: (200, "ok")})
+        ctx2, _ = self.ctx(src_a, web2)
+        common.diff(ctx2)
+        common.fetch(ctx2)
+        f2 = {r["url"]: r for r in common.read_jsonl(ctx2.dir / "fetched.jsonl")}[page_a]
+        self.assertEqual(f2["state"], "ok", f2)
+
+        # Part B: real Disallow in robots.txt stays final and page is never fetched
+        self.cache = self.tmp / "cache-disallow"
+        page_b = "https://d.example/private/p"
+        src_b = make_source(page_b)
+        web_d1 = Web({"https://d.example/robots.txt": (200, "User-agent: *\nDisallow: /private/\n"), page_b: (200, "secret")})
+        ctx_d1, _ = self.ctx(src_b, web_d1)
+        common.discover(ctx_d1)
+        common.diff(ctx_d1)
+        common.fetch(ctx_d1)
+        common.diff(ctx_d1)
+        fd1 = {r["url"]: r for r in common.read_jsonl(ctx_d1.dir / "fetched.jsonl")}[page_b]
+        self.assertEqual(fd1["state"], "failed")
+        self.assertEqual(fd1.get("reason"), "robots.txt disallows")
+        self.assertFalse(common.is_transient_fetch(fd1))
+        self.assertNotIn(page_b, web_d1.calls)
+
+        web_d2 = Web({"https://d.example/robots.txt": (200, "User-agent: *\nAllow: /\n"), page_b: (200, "secret")})
+        ctx_d2, _ = self.ctx(src_b, web_d2)
+        common.diff(ctx_d2)
+        common.fetch(ctx_d2)
+        plan_d2 = {r["url"]: r for r in common.read_jsonl(ctx_d2.dir / "plan.jsonl")}[page_b]
+        self.assertEqual(plan_d2["state"], "failed")
+        self.assertEqual(plan_d2.get("reason"), "robots.txt disallows")
+        self.assertNotIn(page_b, web_d2.calls)
 
 
 if __name__ == "__main__":
