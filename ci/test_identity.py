@@ -41,7 +41,7 @@ class Finding:
     def find(self, *args):
         (self.root / "tools").mkdir(exist_ok=True)
         shutil.copy2(ROOT / "tools" / "find.py", self.root / "tools" / "find.py")
-        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--releases",
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--rows", "--releases",
                             str(self.root / "no-releases"), *args], cwd=self.root, capture_output=True)
         return r.returncode, r.stdout.decode("utf-8")
 

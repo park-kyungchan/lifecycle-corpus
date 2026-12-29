@@ -18,7 +18,7 @@ This page says what each kind of file of `/root/workspace/external/reference-doc
 
 What holds on this host is decided by this host's source, tools and measurements, not by this corpus.
 
-`docs/` holds about 2.7 MB and `palantir/` without `raw/` about 1.6 MB: never read either whole. A question no row answers: `llms.txt`, then `grep -rn '<words>' /root/workspace/external/reference-docs/docs/`; for Palantir, `palantir/README.md` first.
+`docs/` (~2.7 MB) and `palantir/` without `raw/` (~1.6 MB): never read whole. Search via `tools/find.py <words...>` (incl. `github/docs/`, `philschmid/writing/`; 3 full hits + 5 lines; `--rows` for list).
 
 Keeping it true: a copy keeps its bytes once made; a file added or changed here is followed by a new `SHA256SUMS` (`sha256sum` of every file but itself, sorted by path); a route changes only in `ROUTES.md`, by a commit of this repository, whose `pre-commit` hook checks every line range (`check-routes.py`) and `SHA256SUMS`.
 
