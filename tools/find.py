@@ -2817,6 +2817,18 @@ def unindexed_line(state):
             if state.get("theory_unindexed") else "")
 
 
+def short_mark(notes):
+    tags = []
+    for n in notes:
+        if n.startswith("conflict "):
+            tags.append("conflict " + n.split(" ", 2)[1].rstrip(":"))
+            if (m := re.search(r"\(\+(\d+) more conflict", n)):
+                tags.append(f"+{m.group(1)} conflict")
+        elif n.startswith(("announced:", "published:")):
+            tags.append(n.split(":", 1)[0])
+    return f" [{'; '.join(dict.fromkeys(tags))}]" if tags else ""
+
+
 def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files=True, show_rows=True):
     """(exit code, output text) of the offline call: the sections of every root named (all: palantir,
     anthropic, docs, theory, youtube, github and philschmid) that hold at least one term, ranked by bm25();
@@ -2835,8 +2847,9 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files
                           "confs": conflict_records(root, manifest), "al": Aliases(alias_recs),
                           "changes": Changes(root, manifest)}
     kept = offline_terms(terms)
-    alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
-    alts = [a for k, a in enumerate(alts) if a not in alts[:k]]
+    groups = aliases([r for c in ctxs.values() for r in c["alias_recs"]])
+    raw_alts = expand(kept, groups)
+    alts = [a for k, a in enumerate(raw_alts) if a not in raw_alts[:k]]
     regs = [pattern(a) for a in alts]
     got = fts_search(root, fts_db, alts, names, ctxs, state, regs=regs) if fts_db is not None else None
     newer = []
@@ -2856,6 +2869,16 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files
         state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
         hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
         hits.sort(key=offline_rank)
+    if hits and not (len(kept) > 1 and " ".join(w for t in kept for w in t) in groups):
+        p_idx = [k for k, t in enumerate(kept) if len(t) > 1]
+        if p_idx:
+            if got is not None and got[0]:
+                state["missed_phrases"] = [kept[k] for k in p_idx
+                    if (sub := fts_search(root, fts_db, [raw_alts[k]], names, ctxs, dict(state), regs=[pattern(raw_alts[k])])) is not None and not sub[0]
+                    and not any((i := alts.index(raw_alts[k])) in (*h["tf"], *h["in_title"], *h["in_head"]) for h in newer)]
+            else:
+                seen_k = {i for h in hits for i in (*h["tf"], *h["in_title"], *h["in_head"])}
+                state["missed_phrases"] = [kept[k] for k in p_idx if alts.index(raw_alts[k]) not in seen_k]
     return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill, newer,
                           show_rows=show_rows, root=root)
 
@@ -2911,6 +2934,13 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         primary, extra, normal = next(iter(ctxs), "palantir"), HYBRID_EXTRA_LABELS, True
     confs = [c for ctx in ctxs.values() for c in ctx["confs"]]
     al = Aliases([r for ctx in ctxs.values() for r in ctx["alias_recs"]])
+    def hit_notes(h, seen):
+        ctx = ctxs.get(h["rel"].split("/", 1)[0])
+        if ctx is None:
+            return []
+        use(h["rel"].split("/", 1)[0])
+        return notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
+
     if not show_rows:
         picked_hits = picked[:cap]
         if fill is not None:
@@ -2919,30 +2949,34 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         full_data = [hit_text_lines(root, h) for h in picked_hits[:FULL_HITS]]
         said = "; {} of them stand last"
 
+        def one_line(h, seen):
+            nf = len(seen["facts"])
+            notes = hit_notes(h, seen)
+            seen["facts"][nf:] = [f for f in seen["facts"][nf:] if f[0] != "alias"]
+            return hit_header(h)[:-1] + short_mark(notes) + "\n"
+
+        probe = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
+        full_meta = [(sum(len(f"  {ln}: {txt}\n".encode()) for ln, txt in full_data[k][0]),
+                      sum(len(f"    {n}\n".encode()) for n in hit_notes(picked_hits[k], probe)))
+                     for k in range(len(full_data))]
+
         def render(n_ranked, full_flags, n_newer):
             seen = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
-            blocks = []
-            for k, h in enumerate(picked_hits[:n_ranked]):
-                if full_flags[k]:
-                    ctx = ctxs.get(h["rel"].split("/", 1)[0])
-                    if ctx is not None:
-                        use(h["rel"].split("/", 1)[0])
-                        notes = notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
-                    else:
-                        notes = []
-                    blocks.append(full_block(h, full_data[k][0], full_data[k][1], notes))
-                else:
-                    blocks.append(hit_header(h))
+            blocks = [full_block(h, full_data[k][0], full_data[k][1], hit_notes(h, seen))
+                      if full_flags[k] else one_line(h, seen) for k, h in enumerate(picked_hits[:n_ranked])]
             shown_newer = newer[:n_newer]
-            blocks.extend(hit_header(h) for h in shown_newer)
-            top = head
-            if newer:
-                top = f"\n{state['newer']}{said.format(n_newer)}\n".join(top.rsplit(f"\n{state['newer']}\n", 1))
-            dropped = [k + 1 for k in range(min(FULL_HITS, n_ranked)) if not full_flags[k]]
-            tail = ""
+            blocks.extend(one_line(h, seen) for h in shown_newer)
+            top = f"\n{state['newer']}{said.format(n_newer)}\n".join(head.rsplit(f"\n{state['newer']}\n", 1)) if newer else head
+            dropped = [k for k in range(min(FULL_HITS, n_ranked)) if not full_flags[k]]
+            unshown = [c for c in confs if c["id"] not in seen["conflicts"] and all(r.search(conflict_text(c)) for r in regs)]
+            tail = "".join(f"conflict {c['id']} (registry): {short(c['fact'], 100)}; current: {short(c['current'], 80)}\n"
+                           for c in unshown[:REGISTRY_EACH])
+            if len(unshown) > REGISTRY_EACH:
+                tail += f"and {len(unshown) - REGISTRY_EACH} more: --rows\n"
             if dropped:
-                nums = ", ".join(str(x) for x in dropped)
-                tail += f"... text omitted for hit{'s' if len(dropped) > 1 else ''} {nums} to fit {LIMIT} bytes\n"
+                what = "text and notes" if any(full_meta[k][1] for k in dropped) else "text"
+                cut = sum(full_meta[k][0] + full_meta[k][1] for k in dropped)
+                tail += f"... hit{'s' if len(dropped) > 1 else ''} {', '.join(str(k + 1) for k in dropped)}: {what} left out ({cut} bytes): --rows\n"
             if n_ranked < len(hits):
                 tail += f"... {len(hits) - n_ranked} more hits not shown: add a word, or quote a phrase (--rows for list)\n"
             use(primary)
@@ -2989,12 +3023,7 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         """Append the block of h with its notes when it, the tail, the checklist and keep bytes fit; else leave all."""
         nonlocal seen, size
         before = {k: list(v) if isinstance(v, list) else set(v) for k, v in seen.items()}
-        ctx = ctxs.get(h["rel"].split("/", 1)[0])
-        if ctx is not None:
-            use(h["rel"].split("/", 1)[0])
-            notes = notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
-        else:
-            notes = []
+        notes = hit_notes(h, seen)
         b = block(h, notes)
         tail = f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n"
         if size + sum(len(x.encode("utf-8")) for x in (b, tail, footer(shown_hits + [h]))) + keep > LIMIT:
@@ -3163,15 +3192,15 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
         try:
             code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db,
                               newer_files=not rows_only, show_rows=show_rows)
-            if code == 1 and any(len(t) > 1 for t in terms):
-                word_terms = [[w] for t in terms for w in t]
-                if offline_terms(word_terms):
-                    # no section holds the quoted phrase: search its words, and say so (R38)
-                    note = f"no section holds {shown(terms)} as quoted; searched its words instead\n"
-                    LIMIT -= len(note.encode("utf-8"))
-                    code, text = find(root, word_terms, cap, state=base_state, root_name=name,
-                                      fts_db=fts_db, newer_files=not rows_only, show_rows=show_rows)
-                    text = note + text
+            missed = terms if code == 1 and any(len(t) > 1 for t in terms) else state.get("missed_phrases")
+            if missed and offline_terms([[w] for t in missed for w in t]):
+                # no section holds the quoted phrase: search its words, and say so (R38)
+                word_terms = [w for t in terms for w in ([[x] for x in t] if t in missed else [t])]
+                note = f"no section holds {shown(missed)} as quoted; searched its words instead\n"
+                LIMIT -= len(note.encode("utf-8"))
+                code, text = find(root, word_terms, cap, state=base_state, root_name=name,
+                                  fts_db=fts_db, newer_files=not rows_only, show_rows=show_rows)
+                text = note + text
         except OSError as e:
             LIMIT = original_limit
             sys.stderr.write(f"find: {e}\n")

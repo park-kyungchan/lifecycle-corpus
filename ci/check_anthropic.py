@@ -199,9 +199,10 @@ class AnthropicRender(E.Render):
         out += E.wrap_line("Offline by default: first 3 hits print up to 60 lines with line numbers; 5 more print"
                            " one line; --rows gives the old list. A quoted phrase with no match falls back to its"
                            " words; an expired release scans and says so on line 1. `search: fts` uses the served"
-                           " release's chunk_fts; `search: scan` (or --scan) scans. Notes and checklist print only"
-                           " for shown hits. Each hit gives path:a-b, line count, `writing: <kind>`, dates and"
-                           " heading path. Exit 1 means no section holds the words.")
+                           " release's chunk_fts; `search: scan` (or --scan) scans. Full hits print full notes;"
+                           " one-line and newer hits carry short warning markers, and matching registry conflicts"
+                           " with no hit get one line each (at most 3). Each hit gives path:a-b, line count,"
+                           " `writing: <kind>`, dates and heading path. Exit 1 means no section holds the words.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Routes | Map |", "| --- | --- | --- | --- | --- |"]
         for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {E.cell_text(title)} | {nd} | {nr} | {rel} |")

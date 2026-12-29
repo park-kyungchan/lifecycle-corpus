@@ -239,6 +239,26 @@ class Lexical(Base):
         self.assertEqual(result["gold_sha256"], hashlib.sha256(self.gold.read_bytes()).hexdigest())
         self.assertIsNone(result["release"])
 
+    def test_expired_release_exits_4_before_scoring(self):
+        releases, ident = self.root / "expired-releases", "fedcba9876543210"
+        d = releases / ident
+        d.mkdir(parents=True)
+        m = {"schema": 1, "release_id": ident, "corpus_commit": "a" * 40, "sums_sha256": "b" * 64,
+             "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+             "recipe": {"model": "x", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64},
+             "counts": {"files": 0, "chunks": 0, "by_root": {}, "by_class": {}},
+             "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+             "built_at": "2020-01-01T00:00:00Z", "withdrawn": []}
+        (d / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+        (releases / "current.json").write_text(json.dumps(
+            {"release_id": ident, "previous": None, "switched_at": "2020-01-01T00:00:00Z",
+             "not_after": "2020-02-01T00:00:00Z"}), encoding="utf-8")
+        with mock.patch.object(self.ev, "search", side_effect=AssertionError("scored after expiry")):
+            code, out, err = self.run_eval("--releases", str(releases))
+        self.assertEqual((code, out), (4, ""))
+        self.assertIn("release_expired", err)
+        self.assertIn("2020-02-01T00:00:00Z", err)
+
     def test_identifier_exception_and_invalid_stratum(self):
         item = row("exact", "who says each row carries a crate key", DOC, (3, 4))
         item["stratum"] = "identifier"

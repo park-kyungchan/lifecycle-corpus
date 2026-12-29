@@ -39,7 +39,8 @@ class and its hit_at over them; transcript rows are in by_class.transcript only.
 whose deciding paths the call can return (lexical and scan: not in the files the offline call reads
 under its roots, or below the JSON body of an API page; hybrid: not under a root of find.HYBRID_ROOTS) is in `unsearched`, never
 in `misses`. Exit 0; 2 on a bad gold row, a range a call returns that does not resolve in the
-working copy, or a call of find.py that ends in an error (never counted a miss); 3 on no_credential.
+working copy, or a call of find.py that ends in an error (never counted a miss); 3 on no_credential;
+4 on an expired served release.
 Python 3, standard library only.
 """
 import hashlib
@@ -376,7 +377,10 @@ def credential_present():
 
 def evaluate(find, rows, mode, cap, vector_db, root, embed_fn, releases, sealed=False,
              pg_container=None, pg_db=None, no_cache=False, cold_process=False):
-    state, _ = find.load_release(releases)
+    state, expiry = find.load_release(releases)
+    if expiry and find.datetime.datetime.now(find.datetime.timezone.utc) > find.datetime.datetime.strptime(
+            expiry, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=find.datetime.timezone.utc):
+        raise Failure(f"release_expired: {state['id']} expired {expiry}", 4)
     authority = {"rows": 0, "transcript_first": 0}
     ok = searchable(find, mode, root, rows)
     unsearched = [r["id"] for r in rows if r["id"] not in ok]

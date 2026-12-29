@@ -1752,10 +1752,12 @@ class Render:
                          " match falls back to its words; an expired release scans and says so on line 1."
                          " Each hit gives path:a-b, the line count of its file, class, date and heading path."
                          " `search: fts` uses the served release's chunk_fts; `search: scan` (or --scan) scans.")
-        out += wrap_line("Notes and checklist print only for shown hits. A registry block first names matching"
-                         " conflicts/aliases with --rows, and an `answer checklist:` ends the output: meet each"
-                         " of its lines in the answer form above. Exit 1 means no section holds the words; try"
-                         " an earlier name or other words before calling a fact absent.")
+        out += wrap_line("Full hits print full notes; one-line and newer hits carry short warning markers"
+                         " (conflict id, announced, published), and matching registry conflicts with no hit get"
+                         " one line each (at most 3). With --rows a registry block appears at the top and an"
+                         " `answer checklist:` (with qualifiers) ends the output; otherwise the checklist covers"
+                         " warnings shown. Exit 1 means no section holds the words; try an earlier name or other"
+                         " words before calling a fact absent.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Map |", "| --- | --- | --- | --- |"]
         for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {cell_text(title)} | {nd} | {rel} |")

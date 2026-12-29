@@ -68,10 +68,11 @@ class PhraseFallback(Base):
         self.assertEqual(code2, 1)
         self.assertNotIn(NOTE, text2)
 
-    def test_missing_phrase_beside_matching_term_does_not_fall_back(self):
+    def test_missing_phrase_beside_matching_term_falls_back(self):
         code, text, _ = self.call("nonexistent phrase", "submission")
         self.assertEqual(code, 0)
-        self.assertNotIn(NOTE, text)
+        self.assertTrue(text.startswith('no section holds "nonexistent phrase" ' + NOTE), text)
+        self.assertIn("docs/area/a.md:1-3", text)
 
 
 class OneCallOutput(Base):
@@ -155,9 +156,9 @@ class OneCallOutput(Base):
         self.assertNotIn("  1: # Big 2", text)
         self.assertIn("docs/b1.md:", text)
         self.assertIn("docs/b2.md:", text)
-        self.assertIn("... text omitted for hits 2, 3 to fit 20480 bytes", text)
+        self.assertRegex(text, r"\.\.\. hits 2, 3: text left out \(\d+ bytes\): --rows\n")
 
-    def test_notes_and_checklist_only_for_shown_hits(self):
+    def test_unshown_registry_conflicts_cap_at_three(self):
         self.write("palantir/docs/p/a.md", "# A\n\nTarget word quasar.\n")
         self.write("palantir/docs/p/b.md", "# B\n\nOther word pulsar.\n")
         self.write("palantir/index/manifest.jsonl", "".join(json.dumps(r) + "\n" for r in [
@@ -166,22 +167,103 @@ class OneCallOutput(Base):
             {"path": "palantir/docs/p/b.md", "sha256": "0" * 64, "class": "documentation",
              "source": None, "copied": "2026-01-01", "title": "B", "former": []},
         ]))
-        self.write("palantir/index/conflicts.jsonl", json.dumps({
-            "id": "why.unshown", "fact": "Quasar fact on unshown page.", "current": "v2", "why": "newer",
-            "values": [{"value": "v1", "path": "palantir/docs/p/b.md", "lines": [3, 3],
-                        "date": "2026-01-01", "class": "documentation"},
-                       {"value": "v2", "path": "palantir/docs/p/b.md", "lines": [3, 3],
-                        "date": "2026-02-01", "class": "documentation"}],
-            "basis": [],
-        }) + "\n")
+        confs = [{"id": f"why.unshown{k}", "fact": "Quasar fact on unshown page.", "current": "v2", "why": "newer",
+                  "values": [{"value": "v1", "path": "palantir/docs/p/b.md", "lines": [3, 3],
+                              "date": "2026-01-01", "class": "documentation"},
+                             {"value": "v2", "path": "palantir/docs/p/b.md", "lines": [3, 3],
+                              "date": "2026-02-01", "class": "documentation"}], "basis": []}
+                 for k in range(5)]
+        self.write("palantir/index/conflicts.jsonl", "".join(json.dumps(c) + "\n" for c in confs))
         code, text, _ = self.call("quasar")
         self.assertEqual(code, 0)
-        self.assertNotIn("why.unshown", text)
-        self.assertNotIn("answer checklist:", text)
+        for k in range(3):
+            self.assertIn(f"conflict why.unshown{k} (registry):", text)
+        self.assertNotIn("why.unshown3", text)
+        self.assertIn("and 2 more: --rows", text)
+        self.assertNotIn("registry:", text)
         code2, text2, _ = self.call("--rows", "quasar")
         self.assertEqual(code2, 0)
         self.assertIn("registry:", text2)
-        self.assertIn("why.unshown", text2)
+        self.assertIn("why.unshown0", text2)
+
+    def test_default_warnings_markers_removed_and_bound(self):
+        ann = "palantir/docs/p/announcements/2026-01.md"
+        doc = "palantir/docs/p/doc.md"
+        gone = "palantir/docs/p/gone.md"
+        self.write(ann, "# Ann\n\n## Rename\n\nDate published: 2026-01-20\n\nSee [doc](../doc.md). Quox.\n")
+        self.write(doc, "# Quox Doc\n\nQuox old.\n")
+        self.write(gone, "# Quox Gone\n\nQuox removed.\n")
+        self.write("docs/f0.md", "# Quox F0\n\nQuox.\n")
+        self.write("docs/f1.md", "# Quox F1\n\nQuox.\n")
+        self.write("palantir/index/manifest.jsonl", "".join(json.dumps(r) + "\n" for r in [
+            {"path": ann, "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-20", "title": "Ann", "former": []},
+            {"path": doc, "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-01", "title": "Doc", "former": []},
+            {"path": gone, "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-01", "title": "Gone", "former": [], "publisher_state": "removed"},
+        ]))
+        self.write("palantir/index/conflicts.jsonl", "".join(json.dumps(c) + "\n" for c in [
+            {"id": "p.name", "fact": "Quox term.", "current": "new", "why": "renamed",
+             "values": [{"value": "old", "path": doc, "lines": [3, 3], "date": "2026-01-01", "class": "documentation"},
+                        {"value": "new", "path": gone, "lines": [3, 3], "date": "2026-01-20", "class": "documentation"}], "basis": []},
+            {"id": "p.gone", "fact": "Quox gone.", "current": "v", "why": "removed",
+             "values": [{"value": "old", "path": gone, "lines": [3, 3], "date": "2026-01-01", "class": "documentation"}], "basis": []},
+        ]))
+        code, text, err = self.call("quox")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("conflict p.name: ", text)
+        self.assertIn("announced: " + ann, text)
+        self.assertRegex(text, r"palantir/docs/p/announcements/2026-01\.md:.* \[published\]\n")
+        self.assertIn("- conflict p.name: name both values", text)
+        self.assertNotIn(gone, text)
+        self.assertNotIn("p.gone", text)
+        # Drop full text & notes on hit 3 (doc.md): marker and "text and notes left out" stand
+        self.write("docs/f0.md", "# Quox F0\n\nQuox " + "a" * 11000 + "\n")
+        self.write(doc, "# Quox Doc\n\nQuox " + "b" * 11000 + "\n")
+        with mock.patch.object(find, "LIMIT", 14000):
+            code2, text2, _ = self.call("quox")
+        self.assertEqual(code2, 0)
+        self.assertLessEqual(len(text2.encode("utf-8")), 14000)
+        self.assertRegex(text2, r"\.\.\. hit 3: text and notes left out \(\d+ bytes\): --rows\n")
+        self.assertRegex(text2, r"palantir/docs/p/doc\.md:.* \[conflict p\.name; announced\]\n")
+        self.assertRegex(text2, r"palantir/docs/p/announcements/2026-01\.md:.* \[published\]\n")
+
+    def test_newer_file_inside_byte_bound_without_rows(self):
+        self.write("palantir/docs/p/idx.md", "# Idx\n\nZircon.\n")
+        self.write("palantir/docs/p/new.md", "# New\n\nZircon newer.\n")
+        self.write("palantir/index/manifest.jsonl", "".join(json.dumps(r) + "\n" for r in [
+            {"path": "palantir/docs/p/idx.md", "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-01", "title": "Idx", "former": []},
+            {"path": "palantir/docs/p/new.md", "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-02", "title": "New", "former": []},
+        ]))
+        self.write("palantir/index/conflicts.jsonl", json.dumps(
+            {"id": "p.new", "fact": "Zircon new.", "current": "v2", "why": "newer",
+             "values": [{"value": "v1", "path": "palantir/docs/p/new.md", "lines": [3, 3], "date": "2026-01-02", "class": "documentation"}], "basis": []}) + "\n")
+        ident = "1111222233334444"
+        d = self.releases / ident
+        d.mkdir(parents=True)
+        sha = hashlib.sha256((self.root / "palantir/docs/p/idx.md").read_bytes()).hexdigest()
+        db = sqlite3.connect(d / "index.sqlite")
+        db.execute("CREATE VIRTUAL TABLE chunk_fts USING fts5(path UNINDEXED, start_line UNINDEXED,"
+                   " end_line UNINDEXED, sha256 UNINDEXED, source_class UNINDEXED, doc_date UNINDEXED,"
+                   " heading, body, context, questions, tokenize='unicode61 remove_diacritics 2')")
+        db.execute("INSERT INTO chunk_fts VALUES (?,?,?,?,?,?,?,?,?,?)",
+                   ("palantir/docs/p/idx.md", 1, 3, sha, "documentation", "copied 2026-01-01", "Idx", "Zircon.", "", ""))
+        db.commit()
+        db.close()
+        m = {"schema": 1, "release_id": ident, "corpus_commit": "a" * 40, "sums_sha256": "b" * 64,
+             "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+             "recipe": {"model": "m", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64,
+                        "context": {"model": "m", "prompt_version": "p1", "rows": 1, "context_rows": 1}},
+             "counts": {"files": 1, "chunks": 1, "by_root": {}, "by_class": {}},
+             "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+             "built_at": "2026-01-01T00:00:00Z", "withdrawn": []}
+        (d / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+        (self.releases / "current.json").write_text(json.dumps(
+            {"release_id": ident, "previous": None, "switched_at": "2026-01-01T00:00:00Z", "not_after": None}), encoding="utf-8")
+        code, text, err = self.call("zircon")
+        self.assertEqual((code, err), (0, ""))
+        self.assertLessEqual(len(text.encode("utf-8")), find.LIMIT)
+        self.assertIn("; 1 of them stand last\n", text)
+        self.assertRegex(text, r"palantir/docs/p/new\.md:1-3 .* \[conflict p\.new\]\n")
+        self.assertIn("- conflict p.new:", text)
 
 
 class ExpiredRelease(Base):
