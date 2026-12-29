@@ -2779,7 +2779,8 @@ def fts_fill(root, h, ctxs, regs):
     title = rec.get("title") or fm.get("title") or ""
     h.update(a=a, b=b, i=i, count=data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0),
              date=date, source=rec.get("source"), path=h["heading"] or title or "(no heading)",
-             on_line=sum(1 for r in regs if r.search(lines[i])), line=clip(lines[i], m))
+             on_line=sum(1 for r in regs if r.search(lines[i])), line=clip(lines[i], m),
+             tf={k: 1 for k, r in enumerate(regs) if r.search("\n".join(lines[a:b + 1]))})
     return h
 
 
@@ -2869,18 +2870,10 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files
         state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
         hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
         hits.sort(key=offline_rank)
-    if hits and not (len(kept) > 1 and " ".join(w for t in kept for w in t) in groups):
-        p_idx = [k for k, t in enumerate(kept) if len(t) > 1]
-        if p_idx:
-            if got is not None and got[0]:
-                state["missed_phrases"] = [kept[k] for k in p_idx
-                    if (sub := fts_search(root, fts_db, [raw_alts[k]], names, ctxs, dict(state), regs=[pattern(raw_alts[k])])) is not None and not sub[0]
-                    and not any((i := alts.index(raw_alts[k])) in (*h["tf"], *h["in_title"], *h["in_head"]) for h in newer)]
-            else:
-                seen_k = {i for h in hits for i in (*h["tf"], *h["in_title"], *h["in_head"])}
-                state["missed_phrases"] = [kept[k] for k in p_idx if alts.index(raw_alts[k]) not in seen_k]
+    phrase_idx = ([] if len(kept) > 1 and " ".join(w for t in kept for w in t) in groups else
+                  [(t, alts.index(raw_alts[k])) for k, t in enumerate(kept) if len(t) > 1 and t not in kept[:k]])
     return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill, newer,
-                          show_rows=show_rows, root=root)
+                          show_rows=show_rows, root=root, phrase_idx=phrase_idx)
 
 
 def scan_hits(root, names, ctxs, regs, alts, only=None):
@@ -2907,7 +2900,7 @@ def scan_hits(root, names, ctxs, regs, alts, only=None):
 
 
 def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill=None, newer=(),
-                   show_rows=True, root=None):
+                   show_rows=True, root=None, phrase_idx=()):
     """(exit code, output text) of the offline call over its ranked hits, in the form of R38; fill gives
     a hit its shown members before it is shown (the rows of chunk_fts); the first NEWER_SHOWN of newer, hits
     of files that the release does not hold (newer_hits()), follow the ranked ones, beyond cap. When
@@ -2940,6 +2933,11 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
             return []
         use(h["rel"].split("/", 1)[0])
         return notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
+
+    def pnote(shown_here):
+        seen_k = {i for h in shown_here for i in h["tf"]}
+        missed = [t for t, i in phrase_idx if i not in seen_k]
+        return f"no hit shown here holds {shown(missed)} as quoted\n" if missed else ""
 
     if not show_rows:
         picked_hits = picked[:cap]
@@ -2982,7 +2980,7 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
             use(primary)
             foot = checklist(seen["facts"], picked_hits[:n_ranked] + shown_newer, confs, al,
                              extra_labels=extra, normalize_writing=normal, include_qualifiers=False)
-            return top + "".join(blocks) + tail + foot
+            return pnote(picked_hits[:n_ranked] + shown_newer) + top + "".join(blocks) + tail + foot
 
         n_ranked, n_newer = len(picked_hits), len(newer)
         full_flags = [k < FULL_HITS for k in range(n_ranked)]
@@ -3034,19 +3032,21 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         size += len(b.encode("utf-8"))
         return True
 
+    room = len(pnote([]).encode("utf-8")) if phrase_idx else 0
     for h in picked[:cap]:
         if fill is not None:
             fill(h)
-        if not show(h, NEWER_ROOM if newer else 0):
+        if not show(h, (NEWER_ROOM if newer else 0) + room):
             break
         n += 1
     shown_newer = 0
     for h in newer:
-        if not show(h, 0):
+        if not show(h, room):
             break
         shown_newer += 1
     if newer:
         out[0] = f"\n{state['newer']}{said.format(shown_newer)}\n".join(out[0].rsplit(f"\n{state['newer']}\n", 1))
+    out[0] = pnote(shown_hits) + out[0]
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
     out.append(footer(shown_hits))
@@ -3192,15 +3192,14 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
         try:
             code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db,
                               newer_files=not rows_only, show_rows=show_rows)
-            missed = terms if code == 1 and any(len(t) > 1 for t in terms) else state.get("missed_phrases")
-            if missed and offline_terms([[w] for t in missed for w in t]):
-                # no section holds the quoted phrase: search its words, and say so (R38)
-                word_terms = [w for t in terms for w in ([[x] for x in t] if t in missed else [t])]
-                note = f"no section holds {shown(missed)} as quoted; searched its words instead\n"
-                LIMIT -= len(note.encode("utf-8"))
-                code, text = find(root, word_terms, cap, state=base_state, root_name=name,
-                                  fts_db=fts_db, newer_files=not rows_only, show_rows=show_rows)
-                text = note + text
+            if code == 1 and (phrases := [t for t in terms if len(t) > 1]):
+                word_terms = [[w] for t in terms for w in t]
+                if offline_terms(word_terms):
+                    note = f"no hit for {shown(phrases)} as quoted; searched its words instead\n"
+                    LIMIT -= len(note.encode("utf-8"))
+                    code, text = find(root, word_terms, cap, state=base_state, root_name=name,
+                                      fts_db=fts_db, newer_files=not rows_only, show_rows=show_rows)
+                    text = note + text
         except OSError as e:
             LIMIT = original_limit
             sys.stderr.write(f"find: {e}\n")

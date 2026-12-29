@@ -160,7 +160,7 @@ class Find(Base):
         self.assertIn(TALK2, [h[0] for h in self.hits("row", "written")])
         code, out, err = self.run_find("written row")
         self.assertEqual((code, err), (0, ""))
-        self.assertTrue(out.startswith('no section holds "written row" as quoted; searched its words instead\n'), out)
+        self.assertTrue(out.startswith('no hit for "written row" as quoted; searched its words instead\n'), out)
 
     def test_the_section_is_at_most_40_lines(self):
         ((path, a, b, _, _, head, n, text),) = self.hits("rule line 70")
@@ -546,7 +546,7 @@ class OfflineAllRoots(Base):
         self.assertEqual(span("beta"), [(36, 70)])
         code, out, err = self.run_find("--root", "docs", "alpha beta")
         self.assertEqual((code, err), (0, ""))
-        self.assertTrue(out.startswith('no section holds "alpha beta" as quoted; searched its words instead\n'), out)
+        self.assertTrue(out.startswith('no hit for "alpha beta" as quoted; searched its words instead\n'), out)
         self.assertIn("docs/other/span.md:1-35", out)
         self.assertIn("docs/other/span.md:36-70", out)
 

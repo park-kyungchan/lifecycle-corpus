@@ -40,6 +40,27 @@ class Base(unittest.TestCase):
         out.flush()
         return code, out.buffer.getvalue().decode("utf-8"), err.getvalue()
 
+    def _fts_release(self, ident, rows):
+        d = self.releases / ident
+        d.mkdir(parents=True)
+        db = sqlite3.connect(d / "index.sqlite")
+        db.execute("CREATE VIRTUAL TABLE chunk_fts USING fts5(path UNINDEXED, start_line UNINDEXED,"
+                   " end_line UNINDEXED, sha256 UNINDEXED, source_class UNINDEXED, doc_date UNINDEXED,"
+                   " heading, body, context, questions, tokenize='unicode61 remove_diacritics 2')")
+        db.executemany("INSERT INTO chunk_fts VALUES (?,?,?,?,?,?,?,?,?,?)", rows)
+        db.commit()
+        db.close()
+        m = {"schema": 1, "release_id": ident, "corpus_commit": "a" * 40, "sums_sha256": "b" * 64,
+             "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
+             "recipe": {"model": "m", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64,
+                        "context": {"model": "m", "prompt_version": "p1", "rows": len(rows), "context_rows": len(rows)}},
+             "counts": {"files": len(rows), "chunks": len(rows), "by_root": {}, "by_class": {}},
+             "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
+             "built_at": "2026-01-01T00:00:00Z", "withdrawn": []}
+        (d / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
+        (self.releases / "current.json").write_text(json.dumps(
+            {"release_id": ident, "previous": None, "switched_at": "2026-01-01T00:00:00Z", "not_after": None}), encoding="utf-8")
+
 
 class PhraseFallback(Base):
     def setUp(self):
@@ -49,7 +70,7 @@ class PhraseFallback(Base):
     def test_quoted_question_falls_back_to_its_words(self):
         code, text, err = self.call("how do submission criteria work")
         self.assertEqual((code, err), (0, ""))
-        self.assertTrue(text.startswith('no section holds "how do submission criteria work" ' + NOTE), text)
+        self.assertTrue(text.startswith('no hit for "how do submission criteria work" ' + NOTE), text)
         self.assertIn("docs/area/a.md:1-3 · 3 lines · docs", text)
 
     def test_held_phrase_stays_a_phrase_and_separate_words_get_no_note(self):
@@ -68,11 +89,24 @@ class PhraseFallback(Base):
         self.assertEqual(code2, 1)
         self.assertNotIn(NOTE, text2)
 
-    def test_missing_phrase_beside_matching_term_falls_back(self):
+    def test_missing_phrase_beside_matching_term_says_not_in_shown_hits(self):
         code, text, _ = self.call("nonexistent phrase", "submission")
         self.assertEqual(code, 0)
-        self.assertTrue(text.startswith('no section holds "nonexistent phrase" ' + NOTE), text)
+        self.assertTrue(text.startswith('no hit shown here holds "nonexistent phrase" as quoted\n'), text)
+        self.assertNotIn(NOTE, text)
         self.assertIn("docs/area/a.md:1-3", text)
+
+    def test_fts_does_not_probe_or_claim_phrase_absent(self):
+        self.write("docs/area/unidx.md", "# Unidx\n\nNonexistent phrase lives here.\n")
+        sha = hashlib.sha256((self.root / "docs/area/a.md").read_bytes()).hexdigest()
+        self._fts_release("2222333344445555", [("docs/area/a.md", 1, 3, sha, "docs", "undated",
+                                                "Rules", "Submission criteria.", "nonexistent phrase", "")])
+        with mock.patch.object(find, "fts_search", wraps=find.fts_search) as spy:
+            code, text, err = self.call("--rows-only", "nonexistent phrase", "submission")
+        self.assertEqual((code, err, spy.call_count), (0, "", 1))
+        self.assertTrue(text.startswith('no hit shown here holds "nonexistent phrase" as quoted\n'), text)
+        self.assertNotIn(NOTE, text)
+        self.assertLessEqual(len(text.encode("utf-8")), find.LIMIT)
 
 
 class OneCallOutput(Base):
@@ -227,41 +261,30 @@ class OneCallOutput(Base):
         self.assertRegex(text2, r"palantir/docs/p/announcements/2026-01\.md:.* \[published\]\n")
 
     def test_newer_file_inside_byte_bound_without_rows(self):
-        self.write("palantir/docs/p/idx.md", "# Idx\n\nZircon.\n")
+        idx_bodies = [f"# Idx {k}\n\nZircon " + ("x" * 11000) + "\n" for k in range(2)]
+        for k, body in enumerate(idx_bodies):
+            self.write(f"palantir/docs/p/idx{k}.md", body)
         self.write("palantir/docs/p/new.md", "# New\n\nZircon newer.\n")
         self.write("palantir/index/manifest.jsonl", "".join(json.dumps(r) + "\n" for r in [
-            {"path": "palantir/docs/p/idx.md", "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-01", "title": "Idx", "former": []},
+            {"path": "palantir/docs/p/idx0.md", "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-01", "title": "Idx 0", "former": []},
+            {"path": "palantir/docs/p/idx1.md", "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-01", "title": "Idx 1", "former": []},
             {"path": "palantir/docs/p/new.md", "sha256": "0" * 64, "class": "documentation", "source": None, "copied": "2026-01-02", "title": "New", "former": []},
         ]))
         self.write("palantir/index/conflicts.jsonl", json.dumps(
             {"id": "p.new", "fact": "Zircon new.", "current": "v2", "why": "newer",
              "values": [{"value": "v1", "path": "palantir/docs/p/new.md", "lines": [3, 3], "date": "2026-01-02", "class": "documentation"}], "basis": []}) + "\n")
-        ident = "1111222233334444"
-        d = self.releases / ident
-        d.mkdir(parents=True)
-        sha = hashlib.sha256((self.root / "palantir/docs/p/idx.md").read_bytes()).hexdigest()
-        db = sqlite3.connect(d / "index.sqlite")
-        db.execute("CREATE VIRTUAL TABLE chunk_fts USING fts5(path UNINDEXED, start_line UNINDEXED,"
-                   " end_line UNINDEXED, sha256 UNINDEXED, source_class UNINDEXED, doc_date UNINDEXED,"
-                   " heading, body, context, questions, tokenize='unicode61 remove_diacritics 2')")
-        db.execute("INSERT INTO chunk_fts VALUES (?,?,?,?,?,?,?,?,?,?)",
-                   ("palantir/docs/p/idx.md", 1, 3, sha, "documentation", "copied 2026-01-01", "Idx", "Zircon.", "", ""))
-        db.commit()
-        db.close()
-        m = {"schema": 1, "release_id": ident, "corpus_commit": "a" * 40, "sums_sha256": "b" * 64,
-             "index": {"file": "index.sqlite", "bytes": 0, "sha256": "c" * 64},
-             "recipe": {"model": "m", "dim": 1, "dtype": "float32", "index_schema": 1, "builder_sha256": "d" * 64,
-                        "context": {"model": "m", "prompt_version": "p1", "rows": 1, "context_rows": 1}},
-             "counts": {"files": 1, "chunks": 1, "by_root": {}, "by_class": {}},
-             "coverage": {"stale": [], "unindexed": []}, "eval": None, "parent": None,
-             "built_at": "2026-01-01T00:00:00Z", "withdrawn": []}
-        (d / "manifest.json").write_text(json.dumps(m), encoding="utf-8")
-        (self.releases / "current.json").write_text(json.dumps(
-            {"release_id": ident, "previous": None, "switched_at": "2026-01-01T00:00:00Z", "not_after": None}), encoding="utf-8")
+        self._fts_release("1111222233334444", [
+            (f"palantir/docs/p/idx{k}.md", 1, 3,
+             hashlib.sha256((self.root / f"palantir/docs/p/idx{k}.md").read_bytes()).hexdigest(),
+             "documentation", "copied 2026-01-01", f"Idx {k}", "Zircon.", "", "") for k in range(2)])
         code, text, err = self.call("zircon")
         self.assertEqual((code, err), (0, ""))
         self.assertLessEqual(len(text.encode("utf-8")), find.LIMIT)
         self.assertIn("; 1 of them stand last\n", text)
+        self.assertIn("  1: # Idx 0", text)
+        self.assertNotIn("  1: # Idx 1", text)
+        expected = sum(len(f"  {ln}: {t}\n".encode()) for ln, t in enumerate(idx_bodies[1].splitlines(), 1))
+        self.assertIn(f"... hit 2: text left out ({expected} bytes): --rows\n", text)
         self.assertRegex(text, r"palantir/docs/p/new\.md:1-3 .* \[conflict p\.new\]\n")
         self.assertIn("- conflict p.new:", text)
 

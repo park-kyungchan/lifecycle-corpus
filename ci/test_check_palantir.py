@@ -428,10 +428,11 @@ class Passing(Base):
                      "name that older statement and say it is out of date", "`conflict`: the passages disagree:"
                      " cite both, and say which is current and why", "never cite a line past it",
                      "When a talk or a writing says more than the docs, say which class says it",
-                     "Then run the search", "the line count of its file", "A registry block first names",
+                     "Then run the search", "the line count of its file",
+                     "matching registry conflicts with no hit get one line each (at most 3). With --rows a registry block appears at the top",
                      "Write every answer in this form: the five parts, numbered, in this order",
                      "says \"none found\"", "go through the `answer checklist:` that ends the output of tools/find.py",
-                     "an `answer checklist:` ends the output: meet each of its lines"):
+                     "an `answer checklist:` (with qualifiers) ends the output; otherwise the checklist covers warnings shown"):
             self.assertIn(rule, flat)
         form = [line for line in lines if re.match(r"[1-5]\. (Answer|Out of date|Qualifiers|Sources|Not in the corpus):",
                                                      line)]
