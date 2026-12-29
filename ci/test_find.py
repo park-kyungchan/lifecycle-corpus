@@ -60,7 +60,7 @@ class Base(unittest.TestCase):
         self.write(MANIFEST, "".join(json.dumps(r) + "\n" for r in rows))
 
     def run_find(self, *args):
-        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--releases", str(self.root / "releases"), *args], cwd=self.root,
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--rows", "--releases", str(self.root / "releases"), *args], cwd=self.root,
                            capture_output=True)
         return r.returncode, r.stdout.decode("utf-8"), r.stderr.decode("utf-8")
 
@@ -158,7 +158,9 @@ class Find(Base):
     def test_a_quoted_argument_is_a_phrase(self):
         self.assertEqual([(h[0], h[6]) for h in self.hits("a row is written")], [(RULES, 3)])
         self.assertIn(TALK2, [h[0] for h in self.hits("row", "written")])
-        self.no_hits("written row")
+        code, out, err = self.run_find("written row")
+        self.assertEqual((code, err), (0, ""))
+        self.assertTrue(out.startswith('no section holds "written row" as quoted; searched its words instead\n'), out)
 
     def test_the_section_is_at_most_40_lines(self):
         ((path, a, b, _, _, head, n, text),) = self.hits("rule line 70")
@@ -543,8 +545,10 @@ class OfflineAllRoots(Base):
         self.assertEqual(span("alpha"), [(1, 35)])
         self.assertEqual(span("beta"), [(36, 70)])
         code, out, err = self.run_find("--root", "docs", "alpha beta")
-        self.assertEqual(code, 1, out)
-        self.assertNotIn("docs/other/span.md", out)
+        self.assertEqual((code, err), (0, ""))
+        self.assertTrue(out.startswith('no section holds "alpha beta" as quoted; searched its words instead\n'), out)
+        self.assertIn("docs/other/span.md:1-35", out)
+        self.assertIn("docs/other/span.md:36-70", out)
 
     def test_offline_all_roots_opens_no_socket_and_starts_no_process(self):
         find = self.load("find")
@@ -766,7 +770,7 @@ class FtsDefault(Base):
         def at(limit):
             find.LIMIT = limit
             with contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO(), encoding="utf-8")) as text:
-                self.assertEqual(find.main(["takahe", "--max", "3"], root=self.root, releases=self.root / "releases"), 0)
+                self.assertEqual(find.main(["--rows", "takahe", "--max", "3"], root=self.root, releases=self.root / "releases"), 0)
             return text.buffer.getvalue()
         whole = at(20480)
         self.assertIn(b"; 1 of them stand last\n", whole)
@@ -967,7 +971,9 @@ class FtsDefault(Base):
         self.assertIn(self.YT + ":", text)
         boom.assert_not_called()
         self.assertEqual({p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}, before)
-        self.assertEqual(self.run_find("kiwi", "gate")[1], text)
+        cli = subprocess.run([sys.executable, "-I", "-B", "tools/find.py", "--releases", str(self.releases),
+                              "kiwi", "gate"], cwd=self.root, capture_output=True)
+        self.assertEqual(cli.stdout.decode("utf-8"), text)
 
 
 if __name__ == "__main__":

@@ -192,23 +192,16 @@ class AnthropicRender(E.Render):
         out += E.wrap_line("Search first, from the corpus root (the directory that holds anthropic/), with the"
                            " documented search; never a plain recursive grep, which also reads raw/ and the"
                            " indexes.")
-        out += ["", "```", "python3 -I -B tools/find.py --root anthropic <words...> [--max N]",
+        out += ["", "```", "python3 -I -B tools/find.py --root anthropic <words...> [--max N] [--rows]",
                 "python3 -I -B tools/find.py --root anthropic \"prompt caching\" price",
-                "python3 -I -B tools/find.py <words...>   # every root: palantir/, anthropic/, docs/, youtube/",
+                "python3 -I -B tools/find.py <words...>   # all roots incl. github/docs/ and philschmid/writing/",
                 "```", ""]
-        out += E.wrap_line("Offline, no index built, no network: sections are ranked by BM25. A section that holds"
-                           " any of the words is a hit; rarer and repeated words rank higher, words in the title or"
-                           " heading higher still; common words (the, of, how) are dropped; a quoted argument is"
-                           " a phrase.")
-        out += E.wrap_line("When the served release carries context (its recipe holds context and its index the"
-                           " table chunk_fts), the default call ranks that table's chunks instead, offline and"
-                           " read-only: each chunk's lines, heading, batch-written context and questions by FTS5"
-                           " BM25, a hit's path:a-b the chunk's lines; the line `search: fts` (else `search: scan`)"
-                           " after the release line names the path taken, and --scan forces the scan.")
-        out += E.wrap_line("Each hit gives path:a-b (its section), the line count of its file, `writing: <kind>`,"
-                           " the published and copy dates and the heading path. Exit 1 means no section of the"
-                           " roots searched holds any of the words; try other words before calling a fact"
-                           " absent.")
+        out += E.wrap_line("Offline by default: first 3 hits print up to 60 lines with line numbers; 5 more print"
+                           " one line; --rows gives the old list. A quoted phrase with no match falls back to its"
+                           " words; an expired release scans and says so on line 1. `search: fts` uses the served"
+                           " release's chunk_fts; `search: scan` (or --scan) scans. Notes and checklist print only"
+                           " for shown hits. Each hit gives path:a-b, line count, `writing: <kind>`, dates and"
+                           " heading path. Exit 1 means no section holds the words.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Routes | Map |", "| --- | --- | --- | --- | --- |"]
         for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {E.cell_text(title)} | {nd} | {nr} | {rel} |")

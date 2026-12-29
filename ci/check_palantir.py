@@ -1741,26 +1741,21 @@ class Render:
         out += wrap_line("Search first, from the corpus root (the directory that holds palantir/), with the"
                          " documented search; never a plain recursive grep, which also reads raw/ (the API"
                          " JSON bodies are under raw/api-json/) and the indexes.")
-        out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N]",
+        out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N] [--rows]",
                 "python3 -I -B tools/find.py \"Search Around\" limit",
-                "python3 -I -B tools/find.py --root palantir <words...>   # one root: palantir, anthropic, docs or youtube",
-                "python3 -I -B tools/find.py --hybrid <query>   # semantic + lexical RRF (omit --hybrid for offline lexical)",
+                "python3 -I -B tools/find.py --root palantir <words...>   # palantir|anthropic|docs|theory|youtube|github|philschmid|all",
+                "python3 -I -B tools/find.py --hybrid <query>   # semantic + lexical RRF",
                 "```", ""]
-        out += wrap_line("Without --root it searches every root offline (palantir/, anthropic/, docs/, youtube/;"
-                         " builds no index, no network) and ranks sections by BM25: a section that holds any of the"
-                         " words is a hit, rarer and repeated words rank higher, words in the title or heading"
-                         " higher still; common words (the, of, how) are dropped; a quoted argument is a phrase;"
-                         " old and new names of a rename find each other.")
-        out += wrap_line("Each hit gives path:a-b (its section), the line count of its file, class, copy or"
-                         " talk date and heading path, then its notes (conflict, announced, published, also"
-                         " known as). When the served release carries context, it ranks that release's chunks"
-                         " instead (lines, heading, context, questions; read-only; path:a-b the chunk):"
-                         " `search: fts`, else `search: scan`; --scan forces the scan.")
-        out += wrap_line("A registry block first names the conflicts and aliases the words match, and an"
-                         " `answer checklist:` ends the output: meet each of its lines in the answer form above."
-                         " Read the range of a hit, then cite it. Exit 1 means no section of the roots searched"
-                         " holds any of the words; try an earlier name or other words before calling a fact"
-                         " absent.")
+        out += wrap_line("Offline by default over every root (palantir/, anthropic/, docs/, theory/, youtube/,"
+                         " github/docs/, philschmid/writing/). First 3 hits print up to 60 lines with line numbers"
+                         " and notes; 5 more print one line; --rows gives the old list. A quoted phrase with no"
+                         " match falls back to its words; an expired release scans and says so on line 1."
+                         " Each hit gives path:a-b, the line count of its file, class, date and heading path."
+                         " `search: fts` uses the served release's chunk_fts; `search: scan` (or --scan) scans.")
+        out += wrap_line("Notes and checklist print only for shown hits. A registry block first names matching"
+                         " conflicts/aliases with --rows, and an `answer checklist:` ends the output: meet each"
+                         " of its lines in the answer form above. Exit 1 means no section holds the words; try"
+                         " an earlier name or other words before calling a fact absent.")
         out += ["", "## Cells", "", "| Cell | Title | Decisions | Map |", "| --- | --- | --- | --- |"]
         for cid, title, nd, ns, nr, rel, nk in cells:
             out.append(f"| `{cid}` | {cell_text(title)} | {nd} | {rel} |")
