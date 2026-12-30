@@ -1338,6 +1338,7 @@ class SqliteNumpyBackend(VectorBackend):
         f32_bytes = dim * 4
         t0 = time.perf_counter()
         chunks_scanned = 0
+        zero_vectors = 0
         seen_dtypes = set()
         conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro" + ("&immutable=1" if self.immutable else ""), uri=True)
         try:
@@ -1366,6 +1367,7 @@ class SqliteNumpyBackend(VectorBackend):
                     for r in rows:
                         blob = r[9]
                         if not blob:
+                            zero_vectors += 1
                             continue
                         blen = len(blob)
                         if blen == f16_bytes:
@@ -1378,12 +1380,19 @@ class SqliteNumpyBackend(VectorBackend):
                     ):
                         if not valid:
                             continue
-                        seen_dtypes.add(dtype_name)
-                        chunks_scanned += len(valid)
                         buf = b"".join(r[9] for r in valid)
                         mat = np.frombuffer(buf, dtype=np_dtype).reshape(len(valid), dim)
                         if np_dtype is np.float16:
                             mat = mat.astype(np.float32)
+                        nonzero = (mat != 0).any(axis=1)
+                        if not nonzero.all():
+                            zero_vectors += int((~nonzero).sum())
+                            valid = [r for r, keep in zip(valid, nonzero.tolist()) if keep]
+                            if not valid:
+                                continue
+                            mat = mat[nonzero]
+                        seen_dtypes.add(dtype_name)
+                        chunks_scanned += len(valid)
                         scores = mat @ q_np
                         for r, sc in zip(valid, scores.tolist()):
                             item = (sc, -r[3], r[1], r)
@@ -1402,16 +1411,23 @@ class SqliteNumpyBackend(VectorBackend):
                     for r in rows:
                         blob = r[9]
                         if not blob:
+                            zero_vectors += 1
                             continue
                         blen = len(blob)
                         if blen == f16_bytes:
+                            vec = memoryview(blob).cast("e") if _HAS_MV_FLOAT16 else unpack_f16(blob)
+                            if not any(vec):
+                                zero_vectors += 1
+                                continue
                             seen_dtypes.add("float16")
                             chunks_scanned += 1
-                            vec = memoryview(blob).cast("e") if _HAS_MV_FLOAT16 else unpack_f16(blob)
                         elif blen == f32_bytes:
+                            vec = memoryview(blob).cast("f")
+                            if not any(vec):
+                                zero_vectors += 1
+                                continue
                             seen_dtypes.add("float32")
                             chunks_scanned += 1
-                            vec = memoryview(blob).cast("f")
                         else:
                             continue
                         sc = (sumprod(q_tuple, vec) if sumprod is not None
@@ -1440,6 +1456,7 @@ class SqliteNumpyBackend(VectorBackend):
         self.last_stats = {
             "backend": self.name,
             "chunks": chunks_scanned,
+            "zero_vectors": zero_vectors,
             "scan_ms": round(scan_ms, 3),
             "dtypes": tuple(sorted(seen_dtypes)),
             "scale_warning": scale_warning,
@@ -2201,6 +2218,8 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         sem_rows = vec_backend.search_v2(q_vec, root_name, query_text=query_text, top_k=top_k, per_doc_cap=PER_FILE)
     else:
         sem_rows = vec_backend.search(q_vec, root_name, top_k=top_k)
+    zero_vectors = (getattr(vec_backend, "last_stats", None) or {}).get("zero_vectors", 0)
+    no_vec = f"; {zero_vectors} chunks without vector" if zero_vectors else ""
 
     # Reciprocal Rank Fusion (k = 60)
     fused = []
@@ -2262,7 +2281,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     words = shown(terms)
     if not fused:
-        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source})\n" + release_line(state) + unindexed_line(state)
+        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source}{no_vec})\n" + release_line(state) + unindexed_line(state)
 
     fused.sort(key=lambda h: (
         -h["rrf"],
@@ -2280,7 +2299,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     nfiles = len({h["rel"] for h in fused})
     head = (f"find: {len(fused)} hybrid hits ({len(lex_hits)} lexical, {sem_valid} semantic) for {words}"
-            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; lexical {lex_source}; read only the range a hit"
+            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; lexical {lex_source}{no_vec}; read only the range a hit"
             f" names, cite path:a-b within its file's lines, and use the indented notes\n")
 
     head += release_line(state) + unindexed_line(state)
