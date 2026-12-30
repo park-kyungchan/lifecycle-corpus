@@ -1162,6 +1162,88 @@ class ChunksOnlyIndexTests(unittest.TestCase):
             cur = json.loads((releases / "current.json").read_text())
             self.assertEqual(cur["release_id"], ident)
 
+    def test_chunks_only_then_paid_build_fills_zero_vectors_and_keeps_unchanged(self):
+        import contextlib
+        import struct
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, _, orig_vec = self._make_corpus_and_prev_db(tmp)
+            new_db = tmp / "new.sqlite"
+            self.assertEqual(builder.main([
+                "--chunks-only", "--from", str(prev_db), "--db", str(new_db),
+                "--corpus-root", str(corpus), "--roots", "docs",
+                "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+            ]), 0)
+
+            # Re-running --chunks-only reports remaining zero vectors on the early return.
+            co_out = io.StringIO()
+            with contextlib.redirect_stdout(co_out):
+                rc_co = builder.main([
+                    "--chunks-only", "--db", str(new_db),
+                    "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                ])
+            self.assertEqual(rc_co, 0)
+            self.assertIn("up to date", co_out.getvalue())
+            self.assertIn("2 zero vectors remain", co_out.getvalue())
+
+            # Fake embedder fills every zero vector while unchanged file stays byte for byte identical.
+            filled_vec = struct.pack("4e", 0.0, 1.0, 0.0, 0.0)
+            calls = []
+
+            def fake_embed(texts, _tp, _url, dim=4, task_type="RETRIEVAL_DOCUMENT", dtype="float16"):
+                calls.extend(texts)
+                return [filled_vec] * len(texts), len(texts) * 5
+
+            paid_out, paid_err = io.StringIO(), io.StringIO()
+            with mock.patch.object(builder.TokenProvider, "get", return_value="fake-tok"), \
+                 mock.patch.object(builder, "embed_batch", side_effect=fake_embed), \
+                 contextlib.redirect_stdout(paid_out), contextlib.redirect_stderr(paid_err):
+                rc_paid = builder.main([
+                    "--db", str(new_db), "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                    "--workers", "1",
+                ])
+            self.assertEqual(rc_paid, 0, paid_err.getvalue())
+            self.assertEqual(len(calls), 2)
+            self.assertIn("indexed 2 files (2 chunks", paid_out.getvalue())
+            self.assertIn("skipped 1", paid_out.getvalue())
+
+            conn = sqlite3.connect(str(new_db))
+            rows = dict(conn.execute("SELECT path, embedding FROM chunks").fetchall())
+            conn.close()
+            self.assertEqual(rows["docs/unchanged.md"], orig_vec)
+            self.assertEqual(rows["docs/changed.md"], filled_vec)
+            self.assertEqual(rows["docs/new.md"], filled_vec)
+
+            # Subsequent paid run is up to date with no zero-vector warning and no API calls.
+            up_out = io.StringIO()
+            with mock.patch.object(builder.TokenProvider, "get", side_effect=AssertionError("no token")), \
+                 contextlib.redirect_stdout(up_out):
+                rc_up = builder.main([
+                    "--db", str(new_db), "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                ])
+            self.assertEqual(rc_up, 0)
+            self.assertIn("up to date", up_out.getvalue())
+            self.assertNotIn("zero vectors remain", up_out.getvalue())
+
+    def test_chunks_only_refuses_default_db(self):
+        import contextlib
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, _, _ = self._make_corpus_and_prev_db(tmp)
+            err = io.StringIO()
+            with mock.patch.object(builder, "DEFAULT_DB", prev_db), \
+                 contextlib.redirect_stderr(err):
+                code = builder.main([
+                    "--chunks-only", "--db", str(prev_db),
+                    "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                ])
+            self.assertEqual(code, 2)
+            self.assertIn("source_index", err.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

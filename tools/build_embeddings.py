@@ -889,12 +889,35 @@ def parse_args(argv):
     return args
 
 
+def _is_zero_vector(blob, dim=None, dtype=None):
+    if not blob:
+        return True
+    if not any(blob):
+        return True
+    blen = len(blob)
+    if dim is not None and dtype in DTYPE_STRUCT_FMT:
+        width = 2 if dtype == "float16" else 4
+        if blen == dim * width:
+            return not any(struct.unpack(f"{dim}{DTYPE_STRUCT_FMT[dtype]}", blob))
+    if blen % 4 == 0:
+        return not any(struct.unpack(f"{blen // 4}f", blob))
+    if blen % 2 == 0:
+        return not any(struct.unpack(f"{blen // 2}e", blob))
+    return False
+
+
 def main(argv=None):
     args = parse_args(sys.argv[1:] if argv is None else argv)
     t0 = time.monotonic()
     target = args.db.resolve()
     if target.name == "index.sqlite" and (target.parent / "manifest.json").exists():
         sys.stderr.write("build_embeddings: served_release_is_read_only\n")
+        return 2
+    if args.chunks_only and (
+        target == DEFAULT_DB.resolve()
+        or (target.exists() and DEFAULT_DB.exists() and os.path.samefile(target, DEFAULT_DB))
+    ):
+        sys.stderr.write("build_embeddings: source_index\n")
         return 2
     copied = False
     if args.from_db is not None:
@@ -990,12 +1013,25 @@ def main(argv=None):
             conn.commit()
             deleted_count = len(to_delete)
 
+    zero_paths = set()
+    zero_vector_count = 0
+    if not args.chunks_only:
+        cur = conn.execute(
+            f"SELECT path, embedding FROM chunks WHERE root IN ({placeholders})",
+            args.roots,
+        )
+        while batch := cur.fetchmany(4096):
+            for p, blob in batch:
+                if _is_zero_vector(blob, args.dim, args.dtype):
+                    zero_paths.add(p)
+                    zero_vector_count += 1
+
     pending_files = []
     skipped_files = 0
     for root_name, rel, rec, dates in discovered:
         raw = (args.corpus_root / rel).read_bytes()
         sha = hashlib.sha256(raw).hexdigest()
-        if existing.get(rel) == sha:
+        if existing.get(rel) == sha and rel not in zero_paths:
             skipped_files += 1
             continue
         pending_files.append((root_name, rel, rec, dates))
@@ -1007,10 +1043,20 @@ def main(argv=None):
     if not pending_files:
         total_chunks_db = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         total_files_db = conn.execute("SELECT COUNT(*) FROM files").fetchone()[0]
+        if args.chunks_only:
+            cur = conn.execute(
+                f"SELECT embedding FROM chunks WHERE root IN ({placeholders})",
+                args.roots,
+            )
+            while batch := cur.fetchmany(4096):
+                for (blob,) in batch:
+                    if _is_zero_vector(blob, args.dim, args.dtype):
+                        zero_vector_count += 1
         conn.close()
         elapsed = time.monotonic() - t0
+        zero_note = f", {zero_vector_count} zero vectors remain" if zero_vector_count else ""
         print(
-            f"build_embeddings: up to date ({skipped_files} skipped, {deleted_count} deleted; "
+            f"build_embeddings: up to date ({skipped_files} skipped, {deleted_count} deleted{zero_note}; "
             f"DB has {total_files_db} files, {total_chunks_db} chunks) in {elapsed:.2f}s"
         )
         return 0
