@@ -13,6 +13,7 @@ import pathlib
 import re
 import shutil
 import sqlite3
+import struct
 import subprocess
 import sys
 import tempfile
@@ -887,6 +888,35 @@ class FtsDefault(Base):
         self.serve(tx_idx)
         self.assertEqual([h["path"] for h in self.blocks("platypus")],
                          ["docs/other/doc-longer.md", "youtube/demo/2026-02-06-short.md"])
+
+    def test_fts_default_reorders_by_the_vectors_of_the_index_alone(self):
+        # "wombat" stands with burrows (first axis): a-far.md, the same words but a vector of the second axis, falls
+        # behind near.md; zero.md has no vector (zeros) and stays between them; without vectors the path decides
+        names = ("a-far", "near", "zero")
+        rows, vectors = [], {}
+        for name in names:
+            self.write(f"docs/other/{name}.md", "# Same\n\nThe wombat digs.\n")
+            rows.append((f"docs/other/{name}.md", 1, 3, "Same", "The wombat digs", "", ""))
+        vectors.update({rows[0][0]: (0.0, 1.0), rows[1][0]: (1.0, 0.0), rows[2][0]: (0.0, 0.0)})
+        for k in range(6):
+            rel = f"docs/other/more{k}.md"
+            self.write(rel, "# More\n\nThe wombat.\n" if k < 3 else "# More\n\nA lyre.\n")
+            rows.append((rel, 1, 3, "More", "The wombat sleeps in a burrow all day" if k < 3 else "A lyre", "", ""))
+            vectors[rel] = (1.0, 0.1) if k < 3 else (0.0, 1.0)
+        index = self.table(rows, "vectors.sqlite")
+        mine = lambda: [h["path"][11:-3] for h in self.blocks("wombat", "--max", "9") if h["path"][11:-3] in names]
+        self.serve(index)
+        self.assertEqual(mine(), ["a-far", "near", "zero"])
+        db = sqlite3.connect(index)
+        db.execute("CREATE TABLE meta (key TEXT, value TEXT)")
+        db.execute("INSERT INTO meta VALUES ('dtype', 'float16')")
+        db.execute("CREATE TABLE chunks (id INTEGER PRIMARY KEY, path TEXT, start_line INTEGER, embedding BLOB)")
+        db.executemany("INSERT INTO chunks(path, start_line, embedding) VALUES (?, 1, ?)",
+                       [(rel, struct.pack("2e", *v)) for rel, v in vectors.items()])
+        db.commit()
+        db.close()
+        self.serve(index)
+        self.assertEqual(mine(), ["near", "zero", "a-far"])
 
     def test_fts_default_terms_are_quoted_fts5_strings_with_aliases(self):
         find = load_tool("find", "fts_find_query")

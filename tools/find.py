@@ -76,7 +76,8 @@ and its index.sqlite holds the FTS5 table chunk_fts of tools/build_fts.py, the d
 --scan) ranks the rows of that table instead, read with mode=ro&immutable=1 and no corpus file read for
 ranking: the same terms (aliases expanded), each alternative one quoted FTS5 string, ORed; FTS5 bm25
 with the weights heading 2.0, body 1.0, context 1.0, questions 1.0 (FTS_WEIGHTS); equal scores by class,
-then path and line; rows under the roots named, a copy the search leaves out not read; a row whose
+then path and line; then the first RERANK_POOL reordered with the vectors of the index, no question embedded
+(rerank()); rows under the roots named, a copy the search leaves out not read; a row whose
 sha256 is not the working file's dropped as stale, a withdrawn path dropped, both counted on the release
 line. A hit's range is the chunk's stored range (not cut to 40 lines), its heading path the chunk's
 heading, its line the range's first holding a term (else its first non-empty line). The output is the
@@ -2436,11 +2437,6 @@ def sections_of(rel, lines, start, heads):
     return first, end, units
 
 
-def offset_of(lines, i):
-    """The offset in the text of the first character of line i."""
-    return sum(len(x) + 1 for x in lines[:i])
-
-
 def scan_file(corpus_root, rel, name, rec, dates, regs, lows, needles):
     """(units, words, found) of one file: its number of units of ranking, the number of words of its
     searched lines, and for each unit holding a term a hit with the count of each term (tf), the
@@ -2558,6 +2554,9 @@ FTS_TEXT_BLEND = 0.5
 FTS_CTX_BLEND = 1.0
 FTS_TITLE_BOOST = 2.0
 FTS_TRANSCRIPT_FACTOR = 0.90
+RERANK_POOL = 100   # hits of the table that the vectors of the index reorder
+RERANK_NEAR = 40    # chunks whose mean vector stands for a term
+RERANK_WEIGHT = 2.0
 NEWER_SHOWN = 2     # hits of files newer than the release, shown after the ranked ones
 NEWER_ROOM = 3000   # bytes the ranked hits leave for them, their notes and their lines of the checklist
 
@@ -2705,7 +2704,7 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
         if cls == "transcript":
             score *= FTS_TRANSCRIPT_FACTOR
         entry = {"rel": rel, "a": max(a, 1) - 1, "b": max(b, a, 1) - 1, "sha256": sha,
-                 "heading": heading or "", "cls": cls}
+                 "heading": heading or "", "cls": cls, "score": score}
         if tiered and len(row_vals) >= 10:
             blob = " ".join(str(x or "") for x in (heading, row_vals[7], row_vals[8], row_vals[9]))
             matched_groups = sum(1 for gr in group_regs if gr.search(blob))
@@ -2751,6 +2750,62 @@ def fts_search(root, fts_db, alts, names, ctxs, state, regs=(), stale_seen=None,
             tier_out["tier"] = chosen
         return hits, n_files
     return eligible, n_files
+
+
+def rerank(fts_db, hits, alts):
+    """hits of fts_search(), the first RERANK_POOL reordered by score / best score + RERANK_WEIGHT * likeness.
+    The index holds a vector of every chunk; the question has none, and asking for one needs the network. So each
+    term stands for the mean vector of the RERANK_NEAR chunks that rank first for it alone, and a hit's likeness is
+    its mean cosine with the terms, each weighted by its rarity; all vectors are taken from the mean of about 300
+    chunks spread over the index. A hit without a vector (no row of chunks, or zeros) gets the mean likeness of the
+    others; an index without vectors keeps the order."""
+    def unit(v):
+        length = math.sqrt(sumprod(v, v)) or 1.0
+        return [x / length for x in v]
+
+    def mean(vectors):
+        return [sum(column) / len(vectors) for column in zip(*vectors)]
+
+    def load(where, *args):
+        row = conn.execute(f"SELECT embedding FROM chunks WHERE {where}", args).fetchone()
+        return struct.unpack(f"{len(row[0]) // size}{code}", row[0]) if row and any(row[0]) else None
+
+    def vector(rel, line):
+        if (rel, line) not in cache:
+            v = load("path = ? AND start_line = ?", rel, line)
+            cache[rel, line] = unit([x - y for x, y in zip(v, center)]) if v else None
+        return cache[rel, line]
+
+    sumprod = getattr(math, "sumprod", None) or (lambda a, b: sum(x * y for x, y in zip(a, b)))
+    pool, cache, terms = hits[:RERANK_POOL], {}, []
+    conn = fts_open(fts_db)
+    try:
+        code, size = {"float16": ("e", 2), "float32": ("f", 4)}[
+            conn.execute("SELECT value FROM meta WHERE key = 'dtype'").fetchone()[0]]
+        n, last = conn.execute("SELECT (SELECT count(*) FROM chunks), (SELECT max(id) FROM chunks)").fetchone()
+        center = mean([v for i in range(1, last + 1, max(1, last // 300)) if (v := load("id = ?", i))])
+        weights = ", ".join(str(w) for w in FTS_WEIGHTS)
+        for query in filter(None, (fts_query([a]) for a in alts)):
+            found = f"FROM {FTS_TABLE} WHERE {FTS_TABLE} MATCH ?"
+            near = [v for row in conn.execute(f"SELECT path, start_line {found} ORDER BY bm25({FTS_TABLE}, {weights})"
+                                              f" LIMIT {RERANK_NEAR}", (query,)) if (v := vector(*row))]
+            if near:
+                df = conn.execute(f"SELECT count(*) {found}", (query,)).fetchone()[0]
+                terms.append((math.log(1 + n / df), unit(mean(near))))
+        vectors = [vector(h["rel"], h["a"] + 1) for h in pool]
+    except (sqlite3.Error, TypeError, KeyError):    # no table of chunks, or none of its rows
+        return hits
+    finally:
+        conn.close()
+    likeness = [sum(w * sumprod(v, t) for w, t in terms) / sum(w for w, _ in terms) if v and terms else None
+                for v in vectors]
+    known = [x for x in likeness if x is not None]
+    if not known:
+        return hits
+    middle, best = sum(known) / len(known), pool[0]["score"]
+    for h, x in zip(pool, likeness):
+        h["score"] = h["score"] / best + RERANK_WEIGHT * (middle if x is None else x)
+    return sorted(pool, key=lambda h: -h["score"]) + hits[RERANK_POOL:]
 
 
 def fts_fill(root, h, ctxs, regs):
@@ -2856,6 +2911,7 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files
     newer = []
     if got is not None:
         hits, n_files = got
+        hits = rerank(fts_db, hits, alts) if len(hits) > 1 else hits
         search, fill = "fts", (lambda h: fts_fill(root, h, ctxs, regs))
         newer, n_newer = newer_hits(root, names, ctxs, regs, alts, state) if newer_files else ([], 0)
         state["theory_unindexed"] = state["theory_unindexed"] and not newer_files    # else just scanned
