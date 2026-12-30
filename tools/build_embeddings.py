@@ -1,6 +1,7 @@
 """Build an incremental Contextual Retrieval SQLite vector index for reference-docs.
 
   python3 -I -B tools/build_embeddings.py [--db PATH] [--roots LIST] [--dtype float16|float32] [--batch-size N] [--limit N]
+  python3 -I -B tools/build_embeddings.py --chunks-only --from PREV_DB --db NEW_DB [--roots LIST]
   python3 -I -B tools/build_embeddings.py --repack-float16 [--db PATH]
 
 Uses Python 3 standard library only (zero external packages). Calls Vertex AI
@@ -866,6 +867,11 @@ def parse_args(argv):
         action="store_true",
         help="Atomically convert an existing float32 vector DB to float16 offline ($0 API calls)",
     )
+    p.add_argument(
+        "--chunks-only",
+        action="store_true",
+        help="Chunk new and changed files with zero vectors and no context (no network, no credentials)",
+    )
     p.add_argument("--corpus-root", type=pathlib.Path, default=CORPUS_ROOT, help="Corpus root directory")
     p.add_argument("--dry-run", action="store_true", help="Scan and chunk only; do not call Vertex AI or write DB")
     args = p.parse_args(argv)
@@ -1009,20 +1015,38 @@ def main(argv=None):
         )
         return 0
 
-    url = (
-        f"https://{args.location}-aiplatform.googleapis.com/v1/projects/{args.project}"
-        f"/locations/{args.location}/publishers/google/models/{args.model}:predict"
-    )
-    token_provider = TokenProvider()
-    # Pre-fetch token once before spinning up threads
-    token_provider.get()
+    def write_wave(wave_file_meta, chunk_rows):
+        now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        wave_paths = [m[0] for m in wave_file_meta]
+        with conn:
+            if wave_paths:
+                ph = ",".join("?" for _ in wave_paths)
+                conn.execute(f"DELETE FROM chunks WHERE path IN ({ph})", wave_paths)
+            if chunk_rows:
+                conn.executemany(
+                    """
+                    INSERT INTO chunks(
+                        path, root, start_line, end_line, heading,
+                        source_class, doc_date, sha256, preview, embedding
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    chunk_rows,
+                )
+            conn.executemany(
+                """
+                INSERT OR REPLACE INTO files(path, root, sha256, line_count, chunk_count, indexed_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                [(p, r, s, lc, cc, now_iso) for (p, r, s, lc, cc) in wave_file_meta],
+            )
 
     indexed_files = 0
     indexed_chunks = 0
     total_tokens = 0
     wave_size = 200
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+    if args.chunks_only:
+        zero_blob = bytes(args.dim * (2 if args.dtype == "float16" else 4))
         for w_start in range(0, len(pending_files), wave_size):
             wave = pending_files[w_start: w_start + wave_size]
             wave_file_meta = []
@@ -1031,77 +1055,90 @@ def main(argv=None):
                 sha, line_count, chunks = chunk_file(args.corpus_root, root_name, rel, rec, dates)
                 wave_file_meta.append((rel, root_name, sha, line_count, len(chunks)))
                 wave_chunks.extend(chunks)
-
-            batches = build_batches(wave_chunks, args.batch_size)
-            future_map = {
-                pool.submit(
-                    embed_batch,
-                    [c["embed_text"] for c in batch],
-                    token_provider,
-                    url,
-                    args.dim,
-                    "RETRIEVAL_DOCUMENT",
-                    args.dtype,
-                ): idx
-                for idx, batch in enumerate(batches)
-            }
-            batch_results = [None] * len(batches)
-            for fut in concurrent.futures.as_completed(future_map):
-                idx = future_map[fut]
-                batch_results[idx] = fut.result()
-
-            now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            chunk_rows = []
-            for batch, (blobs, toks) in zip(batches, batch_results):
-                total_tokens += toks
-                for item, blob in zip(batch, blobs):
-                    chunk_rows.append(
-                        (
-                            item["path"],
-                            item["root"],
-                            item["start_line"],
-                            item["end_line"],
-                            item["heading"],
-                            item["source_class"],
-                            item["doc_date"],
-                            item["sha256"],
-                            item["preview"],
-                            blob,
-                        )
-                    )
-
-            wave_paths = [m[0] for m in wave_file_meta]
-            with conn:
-                if wave_paths:
-                    ph = ",".join("?" for _ in wave_paths)
-                    conn.execute(f"DELETE FROM chunks WHERE path IN ({ph})", wave_paths)
-                if chunk_rows:
-                    conn.executemany(
-                        """
-                        INSERT INTO chunks(
-                            path, root, start_line, end_line, heading,
-                            source_class, doc_date, sha256, preview, embedding
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                        """,
-                        chunk_rows,
-                    )
-                conn.executemany(
-                    """
-                    INSERT OR REPLACE INTO files(path, root, sha256, line_count, chunk_count, indexed_at)
-                    VALUES (?, ?, ?, ?, ?, ?)
-                    """,
-                    [(p, r, s, lc, cc, now_iso) for (p, r, s, lc, cc) in wave_file_meta],
+            chunk_rows = [
+                (
+                    item["path"],
+                    item["root"],
+                    item["start_line"],
+                    item["end_line"],
+                    item["heading"],
+                    item["source_class"],
+                    item["doc_date"],
+                    item["sha256"],
+                    item["preview"],
+                    zero_blob,
                 )
-
+                for item in wave_chunks
+            ]
+            write_wave(wave_file_meta, chunk_rows)
             indexed_files += len(wave_file_meta)
             indexed_chunks += len(chunk_rows)
-            elapsed = time.monotonic() - t0
-            est_cost = (total_tokens / 1_000_000.0) * COST_PER_MILLION_TOKENS
-            print(
-                f"  wave {indexed_files}/{len(pending_files)} files | +{len(chunk_rows)} chunks "
-                f"(total {indexed_chunks}) | {total_tokens:,} tokens | ${est_cost:.4f} | {elapsed:.1f}s",
-                flush=True,
-            )
+    else:
+        url = (
+            f"https://{args.location}-aiplatform.googleapis.com/v1/projects/{args.project}"
+            f"/locations/{args.location}/publishers/google/models/{args.model}:predict"
+        )
+        token_provider = TokenProvider()
+        # Pre-fetch token once before spinning up threads
+        token_provider.get()
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            for w_start in range(0, len(pending_files), wave_size):
+                wave = pending_files[w_start: w_start + wave_size]
+                wave_file_meta = []
+                wave_chunks = []
+                for root_name, rel, rec, dates in wave:
+                    sha, line_count, chunks = chunk_file(args.corpus_root, root_name, rel, rec, dates)
+                    wave_file_meta.append((rel, root_name, sha, line_count, len(chunks)))
+                    wave_chunks.extend(chunks)
+
+                batches = build_batches(wave_chunks, args.batch_size)
+                future_map = {
+                    pool.submit(
+                        embed_batch,
+                        [c["embed_text"] for c in batch],
+                        token_provider,
+                        url,
+                        args.dim,
+                        "RETRIEVAL_DOCUMENT",
+                        args.dtype,
+                    ): idx
+                    for idx, batch in enumerate(batches)
+                }
+                batch_results = [None] * len(batches)
+                for fut in concurrent.futures.as_completed(future_map):
+                    idx = future_map[fut]
+                    batch_results[idx] = fut.result()
+
+                chunk_rows = []
+                for batch, (blobs, toks) in zip(batches, batch_results):
+                    total_tokens += toks
+                    for item, blob in zip(batch, blobs):
+                        chunk_rows.append(
+                            (
+                                item["path"],
+                                item["root"],
+                                item["start_line"],
+                                item["end_line"],
+                                item["heading"],
+                                item["source_class"],
+                                item["doc_date"],
+                                item["sha256"],
+                                item["preview"],
+                                blob,
+                            )
+                        )
+
+                write_wave(wave_file_meta, chunk_rows)
+                indexed_files += len(wave_file_meta)
+                indexed_chunks += len(chunk_rows)
+                elapsed = time.monotonic() - t0
+                est_cost = (total_tokens / 1_000_000.0) * COST_PER_MILLION_TOKENS
+                print(
+                    f"  wave {indexed_files}/{len(pending_files)} files | +{len(chunk_rows)} chunks "
+                    f"(total {indexed_chunks}) | {total_tokens:,} tokens | ${est_cost:.4f} | {elapsed:.1f}s",
+                    flush=True,
+                )
 
     total_chunks_db = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
     total_files_db = conn.execute("SELECT COUNT(*) FROM files").fetchone()[0]
@@ -1114,12 +1151,20 @@ def main(argv=None):
     elapsed = time.monotonic() - t0
     est_cost = (total_tokens / 1_000_000.0) * COST_PER_MILLION_TOKENS
     db_mb = args.db.stat().st_size / (1024 * 1024) if args.db.exists() else 0.0
-    print(
-        f"build_embeddings: indexed {indexed_files} files ({indexed_chunks} chunks, dtype={args.dtype}), "
-        f"skipped {skipped_files}, deleted {deleted_count} | "
-        f"DB totals: {total_files_db} files, {total_chunks_db} chunks ({db_mb:.1f} MB) | "
-        f"tokens: {total_tokens:,} | est cost: ${est_cost:.4f} USD | elapsed: {elapsed:.1f}s"
-    )
+    if args.chunks_only:
+        print(
+            f"build_embeddings: chunks-only indexed {indexed_files} files ({indexed_chunks} zero-vector chunks, "
+            f"dtype={args.dtype}), skipped {skipped_files}, deleted {deleted_count} | "
+            f"DB totals: {total_files_db} files, {total_chunks_db} chunks ({db_mb:.1f} MB) | "
+            f"elapsed: {elapsed:.1f}s"
+        )
+    else:
+        print(
+            f"build_embeddings: indexed {indexed_files} files ({indexed_chunks} chunks, dtype={args.dtype}), "
+            f"skipped {skipped_files}, deleted {deleted_count} | "
+            f"DB totals: {total_files_db} files, {total_chunks_db} chunks ({db_mb:.1f} MB) | "
+            f"tokens: {total_tokens:,} | est cost: ${est_cost:.4f} USD | elapsed: {elapsed:.1f}s"
+        )
     return 0
 
 
