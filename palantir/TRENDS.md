@@ -6,13 +6,13 @@ Start at palantir/START.md. First every month of changes: the announcements and 
 
 ## Changes by month
 
-- 2026-12: 4 announcements, 27 release-note entries, 0 marked, 377 copies replaced: palantir/maps/changes/2026-12.md
-- 2026-11: 21 announcements, 241 release-note entries, 9 marked: palantir/maps/changes/2026-11.md
-- 2026-10: 19 announcements, 140 release-note entries, 2 marked: palantir/maps/changes/2026-10.md
+- 2026-12: 18 announcements, 73 release-note entries, 3 marked, 379 copies replaced: palantir/maps/changes/2026-12.md
+- 2026-11: 21 announcements, 244 release-note entries, 9 marked: palantir/maps/changes/2026-11.md
+- 2026-10: 19 announcements, 141 release-note entries, 2 marked: palantir/maps/changes/2026-10.md
 - 2026-09: 26 announcements, 140 release-note entries, 7 marked: palantir/maps/changes/2026-09.md
-- 2026-08: 15 announcements, 83 release-note entries, 1 marked: palantir/maps/changes/2026-08.md
-- 2026-07: 20 announcements, 93 release-note entries, 1 marked: palantir/maps/changes/2026-07.md
-- 2026-06: 18 announcements, 87 release-note entries, 8 marked: palantir/maps/changes/2026-06.md
+- 2026-08: 15 announcements, 84 release-note entries, 1 marked: palantir/maps/changes/2026-08.md
+- 2026-07: 20 announcements, 100 release-note entries, 1 marked: palantir/maps/changes/2026-07.md
+- 2026-06: 18 announcements, 89 release-note entries, 8 marked: palantir/maps/changes/2026-06.md
 - 2026-05: 20 announcements, 74 release-note entries, 3 marked: palantir/maps/changes/2026-05.md
 - 2026-04: 16 announcements, 95 release-note entries, 3 marked: palantir/maps/changes/2026-04.md
 - 2026-03: 22 announcements, 121 release-note entries, 6 marked: palantir/maps/changes/2026-03.md
