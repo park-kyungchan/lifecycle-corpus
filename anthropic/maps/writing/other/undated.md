@@ -5,9 +5,6 @@ Rendered by `python3 -I -B ci/check_anthropic.py --render` from anthropic/index/
 One block a copy, newest first: path, title, published date (`undated` when the page shows none), copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy
   it names.
 
-- anthropic/writing/other/81k-interviews.md · What 81,000 people want from AI · undated · copied 2026-12-27 · 1110 lines
-  - 64 Quote Wall · 68 Seeing the forest and the trees · 78 What people want from AI · 82 What people hope for · 282 Are people getting what they want? · 286 Where AI has delivered on their vision · 480 What people are concerned about · 484 What people worry about · 754 Light and shade · 886 How perspectives vary around the world · 902 AI SENTIMENT BY REGION
-  - 1030 Where do particular visions for AI most resonate? · 1052 Where do particular concerns around AI most resonate? · 1060 Looking forward · 1068 Conclusion · 1078 Quote Wall · 1082 › Authorship and acknowledgments · 1100 › Appendix · 1104 › Footnotes
 - anthropic/writing/other/claude-on-mars.md · Claude AI Powers First AI-Planned Mars Rover Drive · undated · copied 2026-12-05 · 108 lines
   - 100 Explore more from NASA JPL · 102 › MARS PERSEVERANCE ROVER · 106 › NASA ARCHIVES
 - anthropic/writing/other/ebola-response.md · The Situation Report · undated · copied 2026-12-05 · 94 lines

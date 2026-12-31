@@ -96,7 +96,7 @@ Offline by default: first 3 hits print up to 60 lines with line numbers; 5 more 
 | resource guide (`writing/resources/guides/`) | 145 | 0 | undated | anthropic/maps/writing/resources/guides.md | anthropic/maps/sources/resource-guide.md |
 | customer story (`writing/resources/customer-stories/`) | 310 | 0 | undated | anthropic/maps/writing/resources/customer-stories.md | anthropic/maps/sources/customer-story.md |
 | Claude Academy page (`writing/academy/`) | 8 | 0 | undated | anthropic/maps/writing/academy.md | anthropic/maps/sources/academy.md |
-| other page (`writing/other/`) | 9 | 2 | 2026-12-15 | anthropic/maps/writing/other.md | anthropic/maps/sources/other.md |
+| other page (`writing/other/`) | 9 | 3 | 2026-12-15 | anthropic/maps/writing/other.md | anthropic/maps/sources/other.md |
 
 ## Newest months
 
