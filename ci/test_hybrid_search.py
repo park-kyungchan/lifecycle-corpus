@@ -883,5 +883,367 @@ class HybridFtsLegTest(unittest.TestCase):
         self.assertIn("(120 lexical,", out3)
 
 
+class ChunksOnlyIndexTests(unittest.TestCase):
+    """Tests for tools/build_embeddings.py --chunks-only and zero-vector handling (specs/corpus.md R46)."""
+
+    def _load(self, name):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(f"test_co_{name}", ROOT / "tools" / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def _make_corpus_and_prev_db(self, tmp):
+        import struct
+        corpus = tmp / "corpus"
+        (corpus / "docs").mkdir(parents=True)
+        files = {
+            "docs/unchanged.md": "# Unchanged\n\nAlpha stable token stays identical.\n",
+            "docs/changed.md": "# Changed\n\nOld beta token before update.\n",
+            "docs/gone.md": "# Gone\n\nLegacy gamma token removed later.\n",
+        }
+        for rel, text in files.items():
+            (corpus / rel).write_text(text, encoding="utf-8")
+
+        builder = self._load("build_embeddings")
+        cc = self._load("chunk_context")
+        prev_db = tmp / "prev.sqlite"
+        conn = builder.init_db(prev_db, model="gemini-embedding-001", dim=4, dtype="float16")
+        conn.execute(cc.TABLE)
+        vec = struct.pack("4e", 1.0, 0.0, 0.0, 0.0)
+        for rel in sorted(files):
+            sha, lc, chunks = builder.chunk_file(corpus, "docs", rel, {}, {})
+            for c in chunks:
+                conn.execute(
+                    "INSERT INTO chunks(path, root, start_line, end_line, heading, source_class,"
+                    " doc_date, sha256, preview, embedding) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (c["path"], c["root"], c["start_line"], c["end_line"], c["heading"],
+                     c["source_class"], c["doc_date"], c["sha256"], c["preview"], vec),
+                )
+                conn.execute(
+                    "INSERT INTO chunk_context(path, start_line, end_line, sha256, model,"
+                    " prompt_version, context, questions, input_tokens, output_tokens)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (c["path"], c["start_line"], c["end_line"], c["sha256"], "ctx-m1",
+                     cc.PROMPT_VERSION, f"context for {rel}", json.dumps(["What is this?"]), 5, 5),
+                )
+            conn.execute("INSERT INTO files VALUES (?,?,?,?,?,?)",
+                         (rel, "docs", sha, lc, len(chunks), "2026-01-01T00:00:00Z"))
+        conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('updated_at', '2026-01-01T00:00:00Z')")
+        conn.commit()
+        conn.close()
+
+        # Mutate corpus: keep unchanged, modify changed, delete gone, add new.
+        (corpus / "docs/changed.md").write_text("# Changed\n\nUpdated delta token after edit.\n", encoding="utf-8")
+        (corpus / "docs/gone.md").unlink()
+        (corpus / "docs/new.md").write_text("# New\n\nBrand new epsilon token added offline.\n", encoding="utf-8")
+        return corpus, prev_db, builder, cc, vec
+
+    def test_chunks_only_incremental_inherits_and_zeroes_without_network(self):
+        import contextlib
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, cc, orig_vec = self._make_corpus_and_prev_db(tmp)
+            prev_bytes = prev_db.read_bytes()
+            new_db = tmp / "new.sqlite"
+            out = io.StringIO()
+            err = io.StringIO()
+            argv = [
+                "--chunks-only", "--from", str(prev_db), "--db", str(new_db),
+                "--corpus-root", str(corpus), "--roots", "docs",
+                "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+            ]
+            with mock.patch.object(socket, "socket", side_effect=AssertionError("socket opened")), \
+                 mock.patch.object(socket, "create_connection", side_effect=AssertionError("connection opened")), \
+                 mock.patch.object(subprocess, "run", side_effect=AssertionError("process started")), \
+                 mock.patch.object(subprocess, "Popen", side_effect=AssertionError("process started")), \
+                 mock.patch.object(builder.urllib.request, "urlopen", side_effect=AssertionError("http call")), \
+                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = builder.main(argv)
+            self.assertEqual(code, 0, err.getvalue())
+            self.assertIn("chunks-only indexed 2 files (2 zero-vector chunks", out.getvalue())
+            self.assertIn("skipped 1, deleted 1", out.getvalue())
+            self.assertEqual(prev_db.read_bytes(), prev_bytes)
+
+            conn = sqlite3.connect(str(new_db))
+            rows = {
+                r[0]: (r[1], r[2])
+                for r in conn.execute("SELECT path, sha256, embedding FROM chunks").fetchall()
+            }
+            self.assertEqual(set(rows), {"docs/unchanged.md", "docs/changed.md", "docs/new.md"})
+            self.assertEqual(rows["docs/unchanged.md"][1], orig_vec)
+            zero_vec = bytes(4 * 2)
+            self.assertEqual(rows["docs/changed.md"][1], zero_vec)
+            self.assertEqual(rows["docs/new.md"][1], zero_vec)
+
+            # Unchanged chunk keeps its chunk_context row and model; changed/new have none matching.
+            ctx_matches = conn.execute(
+                "SELECT c.path, x.model, x.context FROM chunks c"
+                " JOIN chunk_context x ON x.path=c.path AND x.start_line=c.start_line"
+                " AND x.end_line=c.end_line AND x.sha256=c.sha256"
+            ).fetchall()
+            conn.close()
+            self.assertEqual(ctx_matches, [("docs/unchanged.md", "ctx-m1", "context for docs/unchanged.md")])
+
+    def test_chunks_only_zero_vectors_skipped_and_counted_in_hybrid(self):
+        import builtins
+        import contextlib
+        import struct
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, cc, _ = self._make_corpus_and_prev_db(tmp)
+            new_db = tmp / "new.sqlite"
+            self.assertEqual(builder.main([
+                "--chunks-only", "--from", str(prev_db), "--db", str(new_db),
+                "--corpus-root", str(corpus), "--roots", "docs",
+                "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+            ]), 0)
+            # Also add one empty blob and one -0.0 vector row to confirm both are skipped and counted.
+            conn = sqlite3.connect(str(new_db))
+            conn.execute(
+                "INSERT INTO chunks(path, root, start_line, end_line, heading, source_class,"
+                " doc_date, sha256, preview, embedding) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                ("docs/empty_vec.md", "docs", 1, 1, "H", "docs", "undated", "a" * 64, "p", b""),
+            )
+            neg_zero = struct.pack("4e", -0.0, 0.0, -0.0, 0.0)
+            conn.execute(
+                "INSERT INTO chunks(path, root, start_line, end_line, heading, source_class,"
+                " doc_date, sha256, preview, embedding) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                ("docs/neg_zero.md", "docs", 1, 1, "H", "docs", "undated", "b" * 64, "p", neg_zero),
+            )
+            conn.commit()
+            conn.close()
+
+            find_mod = self._load("find")
+            # Default path (NumPy if installed).
+            be = find_mod.get_vector_backend("sqlite", vector_db=new_db)
+            sem = be.search([1.0, 0.0, 0.0, 0.0], "docs", top_k=10)
+            self.assertEqual([r["path"] for _, r in sem], ["docs/unchanged.md"])
+            self.assertEqual(be.last_stats["zero_vectors"], 4)
+            self.assertEqual(be.last_stats["chunks"], 1)
+
+            # Stdlib fallback path (force ImportError for numpy).
+            real_import = builtins.__import__
+
+            def no_numpy(name, *args, **kwargs):
+                if name == "numpy":
+                    raise ImportError("no numpy")
+                return real_import(name, *args, **kwargs)
+
+            be_std = find_mod.get_vector_backend("sqlite", vector_db=new_db)
+            with mock.patch.object(builtins, "__import__", side_effect=no_numpy):
+                sem_std = be_std.search([1.0, 0.0, 0.0, 0.0], "docs", top_k=10)
+            self.assertEqual([r["path"] for _, r in sem_std], ["docs/unchanged.md"])
+            self.assertEqual(be_std.last_stats["zero_vectors"], 4)
+            self.assertEqual(be_std.last_stats["chunks"], 1)
+
+            # Full hybrid call still finds zero-vector doc via lexical side and reports count.
+            out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = find_mod.main(
+                    ["--hybrid", "--root", "docs", "--vector-db", str(new_db), "epsilon"],
+                    root=corpus, releases=tmp / "no-releases",
+                    embed_fn=lambda q: [1.0, 0.0, 0.0, 0.0],
+                )
+            out.flush()
+            text = out.buffer.getvalue().decode("utf-8")
+            self.assertEqual(code, 0, err.getvalue())
+            self.assertIn("docs/new.md:", text)
+            self.assertIn("4 chunks without vector", text)
+
+            # No-hits hybrid call (all vectors zero, no lexical match) also reports zero-vector count.
+            conn = sqlite3.connect(str(new_db))
+            conn.execute("UPDATE chunks SET embedding = ?", (bytes(4 * 2),))
+            conn.commit()
+            conn.close()
+            out2 = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+            with contextlib.redirect_stdout(out2), contextlib.redirect_stderr(io.StringIO()):
+                code2 = find_mod.main(
+                    ["--hybrid", "--root", "docs", "--vector-db", str(new_db), "nonexistentxyz"],
+                    root=corpus, releases=tmp / "no-releases",
+                    embed_fn=lambda q: [1.0, 0.0, 0.0, 0.0],
+                )
+            out2.flush()
+            self.assertEqual(code2, 1)
+            self.assertIn("5 chunks without vector", out2.buffer.getvalue().decode("utf-8"))
+
+    def test_chunks_only_build_fts_release_verify_and_publish_gold(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, cc, _ = self._make_corpus_and_prev_db(tmp)
+            # Prepare scratch corpus as a git repo for release.py.
+            (corpus / "tools").mkdir()
+            (corpus / "tools/build_embeddings.py").write_text(
+                'VALID_ROOTS=("docs",)\n'
+                'def discover_files(root, roots):\n'
+                '    return [("docs", p.relative_to(root).as_posix(), {}, {})'
+                ' for p in sorted((root / "docs").glob("*.md"))]\n',
+                encoding="utf-8",
+            )
+            lines = []
+            for p in sorted((corpus / "docs").glob("*.md")):
+                sha = hashlib.sha256(p.read_bytes()).hexdigest()
+                lines.append(f"{sha}  ./{p.relative_to(corpus).as_posix()}\n")
+            (corpus / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
+            for args in (
+                ["init", "-q"], ["config", "user.name", "Test"],
+                ["config", "user.email", "test@example.invalid"],
+                ["add", "."], ["commit", "-qm", "fixture"],
+            ):
+                subprocess.run(["git", "-C", str(corpus), *args], check=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+            new_db = tmp / "new.sqlite"
+            self.assertEqual(builder.main([
+                "--chunks-only", "--from", str(prev_db), "--db", str(new_db),
+                "--corpus-root", str(corpus), "--roots", "docs",
+                "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+            ]), 0)
+
+            fts_mod = self._load("build_fts")
+            fts_out, fts_err = io.StringIO(), io.StringIO()
+            code = fts_mod.main(
+                ["--index", str(new_db), "--model", "ctx-m1", "--corpus-root", str(corpus)],
+                fts_out, fts_err,
+            )
+            self.assertEqual(code, 0, fts_err.getvalue())
+            self.assertIn("fts: 3 rows, 1 with context, 0 stale chunks skipped", fts_out.getvalue())
+
+            releases = tmp / "releases"
+            rel_script = ROOT / "tools/release.py"
+            p_build = subprocess.run(
+                ["python3", "-I", "-B", str(rel_script), "build",
+                 "--index", str(new_db), "--out", str(releases), "--corpus", str(corpus)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(p_build.returncode, 0, p_build.stdout + p_build.stderr)
+            ident = p_build.stdout.strip()
+            manifest = json.loads((releases / ident / "manifest.json").read_text())
+            self.assertEqual(manifest["recipe"]["context"]["rows"], 3)
+            self.assertEqual(manifest["recipe"]["context"]["context_rows"], 1)
+
+            p_ver = subprocess.run(
+                ["python3", "-I", "-B", str(rel_script), "verify",
+                 str(releases / ident), "--corpus", str(corpus)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(p_ver.returncode, 0, p_ver.stdout + p_ver.stderr)
+
+            # Minimal fake ont executable for release.py publish --gold.
+            fake_ont = tmp / "fake_ont.py"
+            fake_ont.write_text(
+                "#!/usr/bin/env python3\n"
+                "import json, sys\n"
+                "args = sys.argv[1:]\n"
+                "if 'search' in args:\n"
+                "    req = json.loads(sys.stdin.read())\n"
+                "    if req.get('object_type') == 'publication':\n"
+                "        print(json.dumps({'status':'ok','result':{'objects':[{'id':{'namespace':{'kind':'local','name':'test'}}}]}}))\n"
+                "    else:\n"
+                "        print(json.dumps({'status':'ok','result':{'objects':[]}}))\n"
+                "elif 'fn' in args:\n"
+                "    print(json.dumps({'status':'ok','function':'withdrawn_items','answer':[]}))\n"
+                "else:\n"
+                "    print(json.dumps({'status':'ok','result':{}}))\n",
+                encoding="utf-8",
+            )
+            os.chmod(fake_ont, 0o755)
+            gold = tmp / "gold.jsonl"
+            gold.write_text("", encoding="utf-8")
+            env = dict(os.environ, ONT=str(fake_ont))
+            p_pub = subprocess.run(
+                ["python3", "-I", "-B", str(rel_script), "publish",
+                 str(releases), ident, "--gold", str(gold), "--corpus", str(corpus)],
+                capture_output=True, text=True, env=env,
+            )
+            self.assertEqual(p_pub.returncode, 0, p_pub.stdout + p_pub.stderr)
+            cur = json.loads((releases / "current.json").read_text())
+            self.assertEqual(cur["release_id"], ident)
+
+    def test_chunks_only_then_paid_build_fills_zero_vectors_and_keeps_unchanged(self):
+        import contextlib
+        import struct
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, _, orig_vec = self._make_corpus_and_prev_db(tmp)
+            new_db = tmp / "new.sqlite"
+            self.assertEqual(builder.main([
+                "--chunks-only", "--from", str(prev_db), "--db", str(new_db),
+                "--corpus-root", str(corpus), "--roots", "docs",
+                "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+            ]), 0)
+
+            # Re-running --chunks-only reports remaining zero vectors on the early return.
+            co_out = io.StringIO()
+            with contextlib.redirect_stdout(co_out):
+                rc_co = builder.main([
+                    "--chunks-only", "--db", str(new_db),
+                    "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                ])
+            self.assertEqual(rc_co, 0)
+            self.assertIn("up to date", co_out.getvalue())
+            self.assertIn("2 zero vectors remain", co_out.getvalue())
+
+            # Fake embedder fills every zero vector while unchanged file stays byte for byte identical.
+            filled_vec = struct.pack("4e", 0.0, 1.0, 0.0, 0.0)
+            calls = []
+
+            def fake_embed(texts, _tp, _url, dim=4, task_type="RETRIEVAL_DOCUMENT", dtype="float16"):
+                calls.extend(texts)
+                return [filled_vec] * len(texts), len(texts) * 5
+
+            paid_out, paid_err = io.StringIO(), io.StringIO()
+            with mock.patch.object(builder.TokenProvider, "get", return_value="fake-tok"), \
+                 mock.patch.object(builder, "embed_batch", side_effect=fake_embed), \
+                 contextlib.redirect_stdout(paid_out), contextlib.redirect_stderr(paid_err):
+                rc_paid = builder.main([
+                    "--db", str(new_db), "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                    "--workers", "1",
+                ])
+            self.assertEqual(rc_paid, 0, paid_err.getvalue())
+            self.assertEqual(len(calls), 2)
+            self.assertIn("indexed 2 files (2 chunks", paid_out.getvalue())
+            self.assertIn("skipped 1", paid_out.getvalue())
+
+            conn = sqlite3.connect(str(new_db))
+            rows = dict(conn.execute("SELECT path, embedding FROM chunks").fetchall())
+            conn.close()
+            self.assertEqual(rows["docs/unchanged.md"], orig_vec)
+            self.assertEqual(rows["docs/changed.md"], filled_vec)
+            self.assertEqual(rows["docs/new.md"], filled_vec)
+
+            # Subsequent paid run is up to date with no zero-vector warning and no API calls.
+            up_out = io.StringIO()
+            with mock.patch.object(builder.TokenProvider, "get", side_effect=AssertionError("no token")), \
+                 contextlib.redirect_stdout(up_out):
+                rc_up = builder.main([
+                    "--db", str(new_db), "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                ])
+            self.assertEqual(rc_up, 0)
+            self.assertIn("up to date", up_out.getvalue())
+            self.assertNotIn("zero vectors remain", up_out.getvalue())
+
+    def test_chunks_only_refuses_default_db(self):
+        import contextlib
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            corpus, prev_db, builder, _, _ = self._make_corpus_and_prev_db(tmp)
+            err = io.StringIO()
+            with mock.patch.object(builder, "DEFAULT_DB", prev_db), \
+                 contextlib.redirect_stderr(err):
+                code = builder.main([
+                    "--chunks-only", "--db", str(prev_db),
+                    "--corpus-root", str(corpus), "--roots", "docs",
+                    "--model", "gemini-embedding-001", "--dim", "4", "--dtype", "float16",
+                ])
+            self.assertEqual(code, 2)
+            self.assertIn("source_index", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -251,37 +251,123 @@ class BuildTest(Base):
         self.assertTrue(any("multimodal" in l and "newCxb00001" in l for l in out), out)
         self.assertEqual(self.run_check()[0], 0)
 
-    def test_palantirdev_uses_channel_cutoff_2024_01_01(self):
-        self.video(info("palDev00001", channel="Palantir Developers", date="20250301"), en_orig=rolling(["dev talk"]))
-        self.video(info("cxbOld00001", channel="Cloud X Berry", date="20250301"), en_orig=rolling(["old cxb"]))
-        self.build()
-        self.assertIn("youtube/palantirdev/2025-03-01-palDev00001.md", self.files())
-        self.assertNotIn("youtube/cloudxberry/2025-03-01-cxbOld00001.md", self.files())
-        # Rebuilding without --dl for palDev00001 must keep it too
-        (self.dl / "palDev00001.info.json").unlink()
-        (self.dl / "palDev00001.en-orig.vtt").unlink()
-        self.build()
-        self.assertIn("youtube/palantirdev/2025-03-01-palDev00001.md", self.files())
-        self.assertEqual(self.run_check()[0], 0)
-
     def test_optional_de16_preserves_readme_kept_lines_and_captionless_rows(self):
         self.build()
         readme_before = self.read("youtube/README.md")
+        self.assertIn("3 allowlisted YouTube channels", readme_before)
+        self.assertIn("`palantirdev/` (no transcripts yet)", readme_before)
         self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", readme_before)
-        # New dl dir holding ONLY one brand-new video, run WITHOUT --de16
-        dl2 = self.dl.parent / "dl2"
-        dl2.mkdir()
-        self.video(info("brandNew001", channel="Cloud X Berry", date="20261220"),
-                   en_orig=rolling(["hello world"]), where=dl2)
-        r = subprocess.run([sys.executable, "-I", "-B", "tools/youtube_build.py", str(dl2)],
+        empty = self.root.parent / "empty-dl"
+        empty.mkdir()
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/youtube_build.py", str(empty)],
                            cwd=self.root, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("youtube/cloudxberry/2026-12-20-brandNew001.md", self.files())
-        # Existing kept line with its metadata must NOT degrade to "(no metadata downloaded)"
         self.assertIn("- `oldKept0001` 2026-02-12 Invented video oldKept0001", self.read("youtube/README.md"))
-        # Existing captionless INDEX.md row must NOT be dropped
         self.assertIn("no English captions (noCaps00001)", self.read("youtube/aidotengineer/INDEX.md"))
         self.assertEqual(self.run_check()[0], 0)
+
+    def test_adversary_p5_fixes(self):
+        self.build()
+        # Out-of-scope gemini-vertex transcript (removed from kept) is pruned cleanly so check passes.
+        rel = "youtube/cloudxberry/2026-02-12-oldKept0001.md"
+        multi = self.read(rel).replace('captions: "youtube-automatic"', 'captions: "gemini-vertex"').replace(
+            'text: "original captions, converted from WebVTT; not edited"',
+            'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"',
+        )
+        (self.root / rel).write_text(multi, encoding="utf-8")
+        self.de16.write_text("", encoding="utf-8")
+        out = self.build()
+        self.assertFalse((self.root / rel).exists())
+        self.assertIn(f"removed {rel}", out)
+        self.assertEqual(self.run_check()[0], 0)
+        # Empty reserved palantirdev/ directory does not emit INDEX.md or break '(no transcripts yet)'.
+        (self.root / "youtube/palantirdev").mkdir(exist_ok=True)
+        self.build()
+        self.assertFalse((self.root / "youtube/palantirdev/INDEX.md").exists())
+        self.assertIn("`palantirdev/` (no transcripts yet)", self.read("youtube/README.md"))
+        # Unparseable gemini-vertex transcript fails loudly instead of being deleted silently.
+        bad = self.root / "youtube/cloudxberry/2026-09-02-badMulti001.md"
+        bad.write_text('---\ncaptions: "gemini-vertex"\n---\n# Bad\n', encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", "-B", "tools/youtube_build.py", str(self.dl), "--de16", str(self.de16)],
+                           cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertTrue(bad.exists())
+
+    def test_multimodal_out_of_scope_date_not_preserved_when_upload_date_enters_scope(self):
+        for with_vtt in (True, False):
+            with self.subTest(with_vtt=with_vtt):
+                self.setUp()
+                self.build()
+                old_rel = "youtube/cloudxberry/2026-02-12-oldKept0001.md"
+                multi = self.read(old_rel).replace('captions: "youtube-automatic"', 'captions: "gemini-vertex"').replace(
+                    'text: "original captions, converted from WebVTT; not edited"',
+                    'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"',
+                ).replace(
+                    'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"\n',
+                    'text: "multimodal audio and visual slides transcribed via Vertex AI Gemini"\n'
+                    'prompt_version: "v1"\nfps: "1"\nresolution: "low"\nchunk_seconds: "300"\ncovered_seconds: "95"\n',
+                )
+                (self.root / old_rel).write_text(multi, encoding="utf-8")
+                self.de16.write_text("", encoding="utf-8")
+                info_path = self.dl / "oldKept0001.info.json"
+                data = json.loads(info_path.read_text(encoding="utf-8"))
+                data["upload_date"] = "20260901"
+                info_path.write_text(json.dumps(data), encoding="utf-8")
+                if not with_vtt:
+                    for p in self.dl.glob("oldKept0001.*.vtt"):
+                        p.unlink()
+                out = self.build()
+                self.assertFalse((self.root / old_rel).exists(), out)
+                if with_vtt:
+                    self.assertTrue((self.root / "youtube/cloudxberry/2026-09-01-oldKept0001.md").is_file(), out)
+                code, chk = self.run_check()
+                self.assertEqual(code, 0, chk)
+
+    def test_rejected_channel_metadata_prunes_existing_transcript_while_absent_keeps(self):
+        self.build()
+        rel = "youtube/cloudxberry/2026-09-01-newCxb00001.md"
+        kept_rel = "youtube/cloudxberry/2026-02-12-oldKept0001.md"
+        self.assertTrue((self.root / rel).is_file())
+        self.assertTrue((self.root / kept_rel).is_file())
+        # Reject newCxb00001 by moving its metadata channel outside the allowlist.
+        info_path = self.dl / "newCxb00001.info.json"
+        data = json.loads(info_path.read_text(encoding="utf-8"))
+        data["channel"] = "Unlisted Channel"
+        info_path.write_text(json.dumps(data), encoding="utf-8")
+        # Remove oldKept0001 metadata completely (absent -> must still be kept).
+        (self.dl / "oldKept0001.info.json").unlink()
+        out = self.build()
+        self.assertFalse((self.root / rel).exists(), out)
+        self.assertIn(f"removed {rel}", out)
+        self.assertTrue((self.root / kept_rel).is_file(), out)
+        code, chk = self.run_check()
+        self.assertEqual(code, 0, chk)
+
+    def test_unparseable_gemini_vertex_forms_fail_loudly_and_preserve_file(self):
+        cases = (
+            ("unquoted", "captions: gemini-vertex", True),
+            ("unquoted", "captions: gemini-vertex", False),
+            ("single_quoted", "captions: 'gemini-vertex'", True),
+            ("single_quoted", "captions: 'gemini-vertex'", False),
+        )
+        for label, line, with_vtt in cases:
+            with self.subTest(label=label, with_vtt=with_vtt):
+                self.setUp()
+                self.build()
+                if with_vtt:
+                    rel = "youtube/cloudxberry/2026-09-01-newCxb00001.md"
+                else:
+                    rel = "youtube/cloudxberry/2026-09-02-badMulti001.md"
+                bad_text = f"---\n{line}\n---\n# Bad {label}\n"
+                bad_path = self.root / rel
+                bad_path.write_text(bad_text, encoding="utf-8")
+                r = subprocess.run(
+                    [sys.executable, "-I", "-B", "tools/youtube_build.py", str(self.dl), "--de16", str(self.de16)],
+                    cwd=self.root, capture_output=True, text=True,
+                )
+                self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn("unparseable multimodal transcript", r.stderr)
+                self.assertEqual(bad_path.read_text(encoding="utf-8"), bad_text)
 
 
 class CheckTest(Base):

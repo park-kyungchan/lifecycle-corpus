@@ -191,13 +191,21 @@ def validate_release_for_copy(manifest, index_path):
                 check_copy_text(path, 'files.path')
                 check_copy_text(root, 'files.root')
                 check_copy_text(sha, 'files.sha256')
+            zero_vectors = 0
             cur = db.execute('SELECT path, sha256, source_class, embedding FROM chunks')
             while batch := cur.fetchmany(512):
                 for path, sha, cls, blob in batch:
                     check_copy_text(path, 'chunks.path')
                     check_copy_text(sha, 'chunks.sha256')
                     check_copy_text(cls, 'chunks.source_class')
-                    unpack_vec(blob, fmt, dim, expected_bytes)
+                    if isinstance(blob, (bytes, bytearray, memoryview)) and len(blob) == 0:
+                        zero_vectors += 1
+                        continue
+                    vals = unpack_vec(blob, fmt, dim, expected_bytes)
+                    if not any(vals):
+                        zero_vectors += 1
+            if zero_vectors:
+                refuse('zero_vectors', f'{zero_vectors} empty or all-zero vector{"s" if zero_vectors != 1 else ""}')
     except sqlite3.Error as e:
         refuse('release_invalid', f'cannot scan index: {e}')
 

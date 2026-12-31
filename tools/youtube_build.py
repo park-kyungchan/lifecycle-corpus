@@ -133,25 +133,28 @@ def render_transcript(fm, body):
     return f"---\n{head}---\n# {cy.one_line(fm['title'])}\n\n{body or '(the caption file holds no text)'}\n"
 
 
-def existing_kept(readme_path):
-    """(ids in order, {id: full bullet line}) from an existing youtube/README.md under cy.KEPT_HEADING."""
+def load_existing_kept(readme_path):
     if not readme_path.is_file():
         return [], {}
-    ids, lines, inside = [], {}, False
+    ids, lines = [], {}
+    in_kept = False
     for line in readme_path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("#"):
-            inside = line == cy.KEPT_HEADING
+        if line == cy.KEPT_HEADING:
+            in_kept = True
             continue
-        m = cy.KEPT_LINE.match(line)
-        if inside and m:
-            vid = m.group(1)
-            if vid not in lines:
-                ids.append(vid)
-                lines[vid] = line
+        if in_kept and line.startswith("#"):
+            break
+        if in_kept:
+            m = cy.KEPT_LINE.match(line)
+            if m:
+                vid = m.group(1)
+                if vid not in ids:
+                    ids.append(vid)
+                lines.setdefault(vid, line)
     return ids, lines
 
 
-def render_readme(kept, infos, counts, kept_lines=None):
+def render_readme(kept, infos, counts, kept_lines=None, root=ROOT):
     kept_lines = kept_lines or {}
     chan_summary = ", ".join(f"{name} (from {cy.CHANNEL_CUTOFFS.get(folder, cy.CUTOFF)})"
                              for folder, name in cy.CHANNELS.items())
@@ -175,7 +178,10 @@ def render_readme(kept, infos, counts, kept_lines=None):
     ]
     for folder, name in cy.CHANNELS.items():
         n, w = counts.get(folder, (0, 0))
-        lines.append(f"| \x60{folder}/\x60 ([INDEX.md]({folder}/INDEX.md)) | {name} | {n} | {w} | {n - w} |")
+        idx_cell = (f"([INDEX.md]({folder}/INDEX.md))"
+                    if (root / "youtube" / folder / "INDEX.md").is_file() or n > 0
+                    else "(no transcripts yet)")
+        lines.append(f"| \x60{folder}/\x60 {idx_cell} | {name} | {n} | {w} | {n - w} |")
     lines += [
         "",
         "A transcript is `<channel>/<YYYY-MM-DD>-<video id>.md`: a front matter (title, channel, video_id, url,"
@@ -210,8 +216,8 @@ def render_readme(kept, infos, counts, kept_lines=None):
     ]
     for vid in kept:
         info = infos.get(vid)
-        if info:
-            d = info.get("upload_date") or ""
+        d = (info or {}).get("upload_date") or ""
+        if info and re.fullmatch(r"[0-9]{8}", d):
             lines.append(f"- \x60{vid}\x60 {d[:4]}-{d[4:6]}-{d[6:]} {cy.one_line(info.get('title') or '')}")
         elif vid in kept_lines:
             lines.append(kept_lines[vid])
@@ -272,10 +278,10 @@ def write(root, path, text, stats):
     print(f"wrote {path.relative_to(root).as_posix()}")
 
 
-def build(dirs, de16_text=None, root=ROOT):
-    kept_ids_old, kept_lines = existing_kept(root / "youtube" / "README.md")
+def build(dirs, de16_text, root=ROOT):
+    existing_ids, kept_lines = load_existing_kept(root / "youtube" / "README.md")
     if de16_text is None:
-        kept = list(kept_ids_old)
+        kept = existing_ids
     else:
         kept = []
         for line in de16_text.splitlines():
@@ -283,23 +289,54 @@ def build(dirs, de16_text=None, root=ROOT):
             if m and m.group(1) not in kept:
                 kept.append(m.group(1))
     infos, tracks = load(dirs)
+    multi_by_id = {}
+    for folder in cy.CHANNELS:
+        d = root / "youtube" / folder
+        for p in sorted(d.glob("*.md")) if d.is_dir() else []:
+            m = cy.NAME.match(p.name)
+            if not m:
+                continue
+            raw_text = p.read_text(encoding="utf-8")
+            fm = cy.front_matter(raw_text)
+            if fm and fm.get("captions") == cy.MULTIMODAL:
+                if not cy.fields_valid(fm, folder):
+                    raise SystemExit(f"invalid multimodal transcript: {p.relative_to(root).as_posix()}")
+                key = (folder, fm["video_id"])
+                if key in multi_by_id:
+                    raise SystemExit(f"duplicate multimodal transcript for {fm['video_id']}: {p.relative_to(root).as_posix()}")
+                multi_by_id[key] = (p, fm)
+            elif fm is None:
+                if re.search(r'''^captions:\s*["']?gemini-vertex["']?\s*$''', raw_text, re.M):
+                    raise SystemExit(f"unparseable multimodal transcript: {p.relative_to(root).as_posix()}")
+                raise SystemExit(f"unparseable transcript: {p.relative_to(root).as_posix()}")
     stats = {"written": 0, "unchanged": 0, "removed": 0}
     rows = {folder: {} for folder in cy.CHANNELS}
+    judged = set()
     for vid in sorted(infos):
         info = infos[vid]
         folder = FOLDERS.get(info.get("channel"))
         raw = str(info.get("upload_date") or "")
-        if folder is None or not re.fullmatch(r"[0-9]{8}", raw):
+        if folder is None:
+            if isinstance(info.get("channel"), str) and info.get("channel"):
+                judged.add(vid)
             continue
+        if not re.fullmatch(r"[0-9]{8}", raw):
+            continue
+        judged.add(vid)
         date = f"{raw[:4]}-{raw[4:6]}-{raw[6:]}"
         title = info.get("title") or vid
         if is_live(info) or not cy.in_scope(date, vid, title, kept, channel=folder):
             continue
         row = {"date": date, "id": vid, "title": title, "length": length(info), "file": None}
-        target = root / "youtube" / folder / f"{date}-{vid}.md"
+        target, existing_fm = multi_by_id.get((folder, vid), (root / "youtube" / folder / f"{date}-{vid}.md", None))
         if target.is_file():
-            existing_fm = cy.front_matter(target.read_text(encoding="utf-8"))
-            if existing_fm and existing_fm.get("captions") == cy.MULTIMODAL and cy.fields_valid(existing_fm, folder):
+            existing_fm = existing_fm or cy.front_matter(target.read_text(encoding="utf-8"))
+            if (
+                existing_fm
+                and existing_fm.get("captions") == cy.MULTIMODAL
+                and cy.fields_valid(existing_fm, folder)
+                and cy.in_scope(existing_fm["upload_date"], vid, existing_fm["title"], kept, channel=folder)
+            ):
                 row["file"] = target.name
                 row["date"] = existing_fm["upload_date"]
                 row["title"] = existing_fm["title"]
@@ -308,6 +345,7 @@ def build(dirs, de16_text=None, root=ROOT):
                 print(f"kept {target.relative_to(root).as_posix()} (multimodal gemini-vertex transcript preserved)")
                 rows[folder][vid] = row
                 continue
+        target = root / "youtube" / folder / f"{date}-{vid}.md"
         lang = pick_track(tracks.get(vid, {}))
         if lang:
             vtt = tracks[vid][lang].read_text(encoding="utf-8")
@@ -333,25 +371,27 @@ def build(dirs, de16_text=None, root=ROOT):
             if row and row["file"] == p.name:
                 continue
             fm = cy.front_matter(p.read_text(encoding="utf-8"))
-            known_out = vid in infos and row is None
-            if (row and row["file"] is None and fm and fm["video_id"] == vid) or (
+            known_out = vid in judged and row is None
+            if (row and row["file"] is None and fm and fm["video_id"] == vid
+                    and cy.in_scope(fm["upload_date"], vid, fm["title"], kept, channel=folder)) or (
                     not known_out and row is None and fm and cy.fields_valid(fm, folder)
                     and cy.in_scope(fm["upload_date"], vid, fm["title"], kept, channel=folder)):
                 rows[folder][vid] = {"date": fm["upload_date"], "id": vid, "title": fm["title"],
                                      "length": fm["duration"], "file": p.name}
-                print(f"kept {p.relative_to(root).as_posix()} (no captions in the given dirs)")
+                why = "multimodal gemini-vertex transcript preserved" if fm.get("captions") == cy.MULTIMODAL else "no captions in the given dirs"
+                print(f"kept {p.relative_to(root).as_posix()} ({why})")
                 continue
             p.unlink()
             stats["removed"] += 1
             print(f"removed {p.relative_to(root).as_posix()}")
         for r in old_captionless:
             vid = r["id"]
-            if vid not in infos and vid not in rows[folder] and cy.in_scope(r["date"], vid, r["title"], kept, channel=folder):
+            if vid not in judged and vid not in rows[folder] and cy.in_scope(r["date"], vid, r["title"], kept, channel=folder):
                 rows[folder][vid] = {"date": r["date"], "id": vid, "title": r["title"], "length": r["length"], "file": None}
-        if rows[folder] or d.is_dir():
+        if rows[folder] or idx_path.is_file():
             write(root, idx_path, cy.render_index(folder, list(rows[folder].values())), stats)
     counts = {f: (len(r), sum(1 for x in r.values() if x["file"])) for f, r in rows.items()}
-    write(root, root / "youtube" / "README.md", render_readme(kept, infos, counts, kept_lines=kept_lines), stats)
+    write(root, root / "youtube" / "README.md", render_readme(kept, infos, counts, kept_lines=kept_lines, root=root), stats)
     for folder, (n, w) in counts.items():
         size = sum(p.stat().st_size for p in (root / "youtube" / folder).glob("*.md"))
         print(f"{folder}: {n} in scope, {w} with English captions, {n - w} without, {size} bytes")

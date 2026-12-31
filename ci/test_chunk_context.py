@@ -261,6 +261,47 @@ class ChunkContext(unittest.TestCase):
         other, _ = self.requests("--only-missing", "--model", "m2", out=self.work / "other.jsonl")
         self.assertEqual(len(other), 6)
 
+    def test_chunk_context_only_missing_any_model_and_model_list(self):
+        lines, _ = self.requests()
+        good = {"context": "Existing context from another model.", "questions": ["what does it say"]}
+        pfile = self.work / "p.jsonl"
+        pfile.write_text(
+            "\n".join([self.prediction(lines[0], good), self.prediction(lines[1], good)]) + "\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.run_cc("ingest", "--index", self.index, "--predictions", pfile, "--model", "gemini-3-flash-preview")[0], 0)
+        # Add a third chunk contextualized by a second model
+        pfile2 = self.work / "p2.jsonl"
+        pfile2.write_text(self.prediction(lines[2], good) + "\n", encoding="utf-8")
+        self.assertEqual(self.run_cc("ingest", "--index", self.index, "--predictions", pfile2, "--model", "gemini-helium")[0], 0)
+        # Single-model --only-missing with a new model still selects all 6 (trap reproduced, contract preserved)
+        trap, _ = self.requests("--only-missing", "--model", "other-model", out=self.work / "trap.jsonl")
+        self.assertEqual(len(trap), 6)
+        # --only-missing --any-model skips chunks covered by ANY model at PROMPT_VERSION
+        any_m, _ = self.requests("--only-missing", "--any-model", out=self.work / "any.jsonl")
+        self.assertEqual(len(any_m), 3)
+        self.assertEqual(set(self.keys(any_m)), set(self.keys(lines[3:])))
+        # --only-missing --model m1,m2 skips chunks covered by ANY listed model (matching build_fts.py)
+        listed, _ = self.requests("--only-missing", "--model", "gemini-helium,gemini-3-flash-preview", out=self.work / "listed.jsonl")
+        self.assertEqual(len(listed), 3)
+        self.assertEqual(set(self.keys(listed)), set(self.keys(lines[3:])))
+        # Single-item mismatching list still works
+        single_old, _ = self.requests("--only-missing", "--model", "gemini-3-flash-preview", out=self.work / "old.jsonl")
+        self.assertEqual(len(single_old), 4)
+        # Usage errors: --any-model without --only-missing, --any-model with --model, empty model entries
+        for bad_args in (
+            ("--any-model",),
+            ("--only-missing", "--any-model", "--model", "m1"),
+            ("--only-missing",),
+            ("--only-missing", "--model", "m1,,m2"),
+            ("--only-missing", "--model", ",m1"),
+            ("--only-missing", "--model", ""),
+        ):
+            code, out, err = self.run_cc("requests", "--index", self.index, "--out", self.work / "bad.jsonl",
+                                         "--corpus-root", self.corpus, *bad_args)
+            self.assertEqual((code, out), (2, ""), bad_args)
+            self.assertIn("chunk_context: usage:", err, bad_args)
+
     def test_chunk_context_refuses_sealed_and_source_index(self):
         lines, _ = self.requests()
         pfile = self.work / "p.jsonl"

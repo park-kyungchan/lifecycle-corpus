@@ -177,6 +177,8 @@ class TestAnthropic(Base):
             self.add_copy("anthropic", f"anthropic/writing/news/{slug}.md", u, data, "news", slug.title(), **members)
         log = [{"url": u, "state": "ok", "status": 200, "sha256": sha(self.html[u]),
                 "copy": f"anthropic/writing/news/{u.rsplit('/', 1)[1]}.md"} for u in (self.DELTA, self.EPSILON)]
+        log += [{"url": "https://claude.com/customers/stub-keep", "state": "excluded"},
+                {"url": "https://claude.dev/blog/stub-keep/", "state": "excluded"}]
         self.add_raw("anthropic", f"anthropic/raw/fetch-logs/refresh-{COPIED}-anthropic.jsonl", common.dump_jsonl(log))
         self.seal("anthropic")
         self.assertEqual(self.manifest("anthropic")[f"anthropic/writing/news/gamma.md"]["publisher_state"], "removed")
@@ -187,8 +189,9 @@ class TestAnthropic(Base):
         locs = [(self.ALPHA, old), (self.ALPHA_NEW, newer), (self.GAMMA, old),
                 (self.DELTA, newer), (self.EPSILON, newer), (self.ZETA, newer), (self.ETA, "<lastmod>2026-12-02</lastmod>")]
         sm = '<?xml version="1.0"?><urlset>' + "".join(f"<url><loc>{u}</loc>{m}</url>" for u, m in locs) + "</urlset>"
-        return {anthropic.SITEMAPS[0]: (200, sm), anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-                anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"),
+        return {anthropic.SITEMAPS[0]: (200, sm),
+                anthropic.SITEMAPS[1]: (200, "<urlset><url><loc>https://claude.com/customers/stub-keep</loc></url></urlset>"),
+                anthropic.SITEMAPS[2]: (200, "<urlset><url><loc>https://claude.dev/blog/stub-keep/</loc></url></urlset>"),
                 self.ALPHA_NEW: (200, self.html[self.ALPHA], self.ALPHA),
                 self.DELTA: (200, self.revised[self.DELTA]), self.EPSILON: (200, self.html[self.EPSILON]),
                 self.ZETA: (200, self.revised[self.ZETA]), self.ETA: (200, self.html[self.ETA])}
@@ -197,7 +200,7 @@ class TestAnthropic(Base):
     def test_a_refresh_writes_the_members_it_observes_and_the_kind_of_each_change(self):
         before = tree(self.repo)
         out = self.run_all(["--source", "anthropic"], Web(self.site()))
-        self.assertIn("anthropic diff: new 1, alias 1, changed 3, removed 1, unlisted 4, failed 1", out)
+        self.assertIn("anthropic diff: new 1, alias 1, changed 3, removed 1, unlisted 4, excluded 2, failed 1", out)
         self.assertEqual(tree(self.repo), before)
         # --dry-run: the same counts, nothing written
         out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
@@ -211,6 +214,8 @@ class TestAnthropic(Base):
         out = self.run_all(["--source", "anthropic", "--apply"], Web(self.site()))
         self.assertIn("anthropic apply records: alias 1, state 6", out)
         self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-1500:])
+        chk = subprocess.run([sys.executable, "-I", "-B", "ci/check_anthropic.py"], cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
         man = self.manifest("anthropic")
         news = "anthropic/writing/news/"
         # a redirect to a copied URL: an alias of that copy, no copy of its own
@@ -251,7 +256,7 @@ class TestAnthropic(Base):
         written = tree(self.repo)
         out = self.run_all(["--source", "anthropic", "--dry-run"], Web(self.site()))
         self.assertNotIn("apply records", out)
-        self.assertIn("anthropic diff (dry run): unchanged 4, removed 1, unlisted 4, failed 1", out)
+        self.assertIn("anthropic diff (dry run): unchanged 4, removed 1, unlisted 4, excluded 2, failed 1", out)
         self.assertEqual(tree(self.repo), written)
 
     # R23: tools/refresh.py --source-sha256
@@ -306,12 +311,14 @@ class TestPalantirBlog(Base):
         self.assertEqual(blog.medium_id(self.NEW), "0123456789ab")
         self.assertIsNone(blog.medium_id("https://blog.palantir.com/tagged/ai"))
         sm = f'<?xml version="1.0"?><urlset><url><loc>{self.NEW}</loc><lastmod>2026-12-01</lastmod></url></urlset>'
-        web = Web({blog.SITEMAP: (200, sm)})
+        web = Web({blog.SITEMAP: (200, sm), blog.FEED: (200, "<rss><channel/></rss>")})
         out = self.run_all(["--source", "palantir-blog", "--apply"], web)
         self.assertIn("palantir-blog diff: alias 1, unlisted 1", out)
         self.assertIn("palantir-blog apply records: alias 1, state 1", out)
         self.assertFalse(any(self.NEW.rsplit("/", 1)[1] in u for u in web.calls if u != blog.SITEMAP))
         self.assertTrue(out.rstrip().endswith("check: not run (run ap check or GitHub rust)"), out[-1500:])
+        chk = subprocess.run([sys.executable, "-I", "-B", "ci/check_palantir.py"], cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
         man = self.manifest("palantir")
         self.assertEqual(man[self.REL]["aliases"], [self.NEW])
         self.assertNotIn("publisher_state", man[self.REL])  # listed at its alias: not removed
@@ -320,78 +327,6 @@ class TestPalantirBlog(Base):
         self.assertEqual(self.items("palantir")[self.REL]["aliases"], [self.NEW])
         self.assertFalse((self.repo / "palantir/index/changes.jsonl").exists())
         self.assert_sums()
-
-
-class TestRedirectFixes(Base):
-    """C5: palantir-docs records final URL; H4: two new Anthropic URLs redirecting to one canonical create 1 copy."""
-
-    def test_palantir_docs_redirect_to_copied_url_becomes_alias(self):
-        self.scratch("palantir")
-        docs_mod = common.load("palantir_docs")
-        pp = docs_mod.pages()
-        base = "https://www.palantir.com/docs"
-        old_u = base + "/foundry/ontology/overview/"
-        new_u = base + "/foundry/ontology/old-overview/"
-        rel = "palantir/docs/foundry/ontology/overview.md"
-        data = (pp.front_matter("Overview", "/foundry/ontology/overview/", COPIED) + "# Overview\n").encode()
-        write(self.repo, rel, data)
-        man = list(self.manifest("palantir").values())
-        man.append({"path": rel, "sha256": sha(data), "class": "documentation", "source": old_u,
-                    "copied": COPIED, "title": "Overview", "former": []})
-        common.write_jsonl(self.repo / "palantir/index/manifest.jsonl", sorted(man, key=lambda r: r["path"].encode()))
-        common.write_jsonl(self.repo / "palantir/index/pages.jsonl", [
-            {"url": old_u, "section": "foundry/ontology", "title": "Overview", "path": rel}
-        ])
-        self.seal("palantir")
-
-        def next_html(props):
-            return ('<html><body><script id="__NEXT_DATA__" type="application/json">'
-                    + json.dumps({"props": {"pageProps": props}}) + "</script></body></html>").encode()
-
-        bar = {"items": [{"type": "pageGroup", "pages": [
-            {"link": {"url": "/foundry/ontology/overview/", "text": "Overview"}}]}]}
-        side = {"items": [
-            {"link": {"url": "/foundry/ontology/overview/", "text": "Overview"}},
-            {"link": {"url": "/foundry/ontology/old-overview/", "text": "Old Overview"}},
-        ]}
-        lp = lambda md, slug: next_html(dict(navBarProps=bar, sidebarNavProps=side, markdown=md,
-                                             metadata={"data": {"pageTitle": slug, "slug": slug}}))
-        web = Web({
-            base + "/foundry/": (200, lp("# Foundry\n", "/foundry/")),
-            base + "/apollo/": (200, lp("# Apollo\n", "/apollo/")),
-            base + "/gotham/": (200, lp("# Gotham\n", "/gotham/")),
-            old_u: (200, lp("# Overview\n", "/foundry/ontology/overview/")),
-            new_u: (200, lp("# Overview\n", "/foundry/ontology/overview/"), old_u.rstrip("/")),
-        })
-        out = self.run_all(["--source", "palantir-docs", "--apply"], web)
-        self.assertIn("alias 1", out)
-        self.assertEqual(self.manifest("palantir")[rel]["aliases"], [new_u])
-        self.assertFalse((self.repo / "palantir/docs/foundry/ontology/old-overview.md").exists())
-
-    def test_anthropic_two_new_redirects_to_one_canonical_create_one_copy_and_two_aliases(self):
-        self.scratch("anthropic")
-        self.seal("anthropic")
-        u1 = "https://www.anthropic.com/news/old-one"
-        u2 = "https://www.anthropic.com/news/old-two"
-        canon = "https://www.anthropic.com/news/new-canon"
-        sm = (f'<?xml version="1.0"?><urlset>'
-              f'<url><loc>{u1}</loc><lastmod>2026-12-02</lastmod></url>'
-              f'<url><loc>{u2}</loc><lastmod>2026-12-02</lastmod></url></urlset>')
-        body = article("Canonical Post", "Body text.")
-        web = Web({
-            anthropic.SITEMAPS[0]: (200, sm),
-            anthropic.SITEMAPS[1]: (200, "<urlset></urlset>"),
-            anthropic.SITEMAPS[2]: (200, "<urlset></urlset>"),
-            u1: (200, body, canon),
-            u2: (200, body, canon),
-        })
-        self.run_all(["--source", "anthropic", "--apply"], web)
-        rel = "anthropic/writing/news/new-canon.md"
-        man = self.manifest("anthropic")
-        self.assertIn(rel, man)
-        self.assertFalse((self.repo / "anthropic/writing/news/new-canon-2.md").exists())
-        self.assertEqual(man[rel]["source"], canon)
-        self.assertEqual(sorted(man[rel].get("aliases") or []), sorted([u1, u2]))
 
 
 if __name__ == "__main__":

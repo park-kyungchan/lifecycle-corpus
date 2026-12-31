@@ -61,7 +61,7 @@ def norm(href):
         path = u.path[len("/docs"):]
     path = "/" + path.strip("/") + "/"
     seg = path.strip("/").split("/")
-    if seg[0] not in PRODUCTS or len(seg) < 2:
+    if seg[0] not in PRODUCTS or len(seg) < 2 or any(s in (".", "..") for s in seg):
         return None
     return BASE + path
 
@@ -81,6 +81,8 @@ def links(node, out):
 
 
 def section_of(url):
+    if not url.startswith(BASE + "/"):
+        return ""
     return "/".join(url[len(BASE) + 1:].strip("/").split("/")[:2])
 
 
@@ -93,6 +95,14 @@ def side_links(props):
         if "nav" in k.lower() and k != "navBarProps":
             links(props[k], out)
     return out
+
+
+def _invalidate(ctx, dest):
+    if ctx.http.offline:
+        return
+    dest = pathlib.Path(dest)
+    dest.with_name(dest.name + ".meta.json").unlink(missing_ok=True)
+    dest.unlink(missing_ok=True)
 
 
 def discover(ctx):
@@ -113,15 +123,28 @@ def discover(ctx):
     queue = [f"{BASE}/{product}/" for product in PRODUCTS]
     done = set()
 
-    def visit(url):
+    def visit(url, allow_gone=False):
         done.add(url)
         own = url[len(BASE) + 1:].strip("/")
-        meta = ctx.http.fetch(url, ctx.dir / "discover" / (own + ".html"))
+        dest = ctx.dir / "discover" / (own + ".html")
+        meta = ctx.http.fetch(url, dest)
         if not meta or meta.get("status") != 200:
+            if allow_gone and meta and meta.get("status") in (404, 410):
+                ctx.say(f"  discover: {url} gave {meta['status']}; skipping removed section")
+                return
             why = (meta or {}).get("reason") or f"http {meta and meta.get('status')}"
+            _invalidate(ctx, dest)
             raise SystemExit(f"palantir-docs discover: {url} failed ({why}); the listing would be incomplete")
-        props = pp.read_next_data((ctx.dir / "discover" / (own + ".html")).read_bytes())
+        final = meta.get("final") or url
+        if (norm(final) or final).rstrip("/") != (norm(url) or url).rstrip("/"):
+            if allow_gone:
+                ctx.say(f"  discover: {url} redirected to {final}; skipping")
+                return
+            _invalidate(ctx, dest)
+            raise SystemExit(f"palantir-docs discover: {url} redirected to {final}; the listing would be incomplete")
+        props = pp.read_next_data(dest.read_bytes())
         if props is None:
+            _invalidate(ctx, dest)
             raise SystemExit(f"palantir-docs discover: {url} returned 200 without __NEXT_DATA__; the listing would be incomplete")
         for href, _ in links(props.get("navBarProps"), []):
             u = norm(href)
@@ -141,21 +164,41 @@ def discover(ctx):
         raise SystemExit("palantir-docs discover: navigation yielded no pages; the listing would be incomplete")
     # a section whose known pages the categories did not reach: the sidebar of its first page not
     # reached (at most SECTION_TRIES pages a section, EXTRA_VISITS in all)
-    known_urls = [r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")]
-    tries = {}
+    manifest = {r["path"]: r for r in common.read_jsonl(ctx.repo / "palantir/index/manifest.jsonl")}
+    known_urls = [
+        r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")
+        if in_scope(r["url"]) and (manifest.get(r["path"]) or {}).get("publisher_state") != "removed"
+    ]
+    tries, covered = {}, set()
     while sum(tries.values()) < EXTRA_VISITS:
         todo, unreached = {}, {}
         for u in known_urls:
             s = section_of(u)
-            if u not in found and u not in done and tries.get(s, 0) < SECTION_TRIES:
-                todo.setdefault(s, u)
+            if u not in found:
                 unreached[s] = unreached.get(s, 0) + 1
+                if u not in done and tries.get(s, 0) < SECTION_TRIES:
+                    todo.setdefault(s, u)
         todo = {s: u for s, u in todo.items() if unreached[s] >= MIN_UNREACHED}
         if not todo:
             break
         s = sorted(todo)[0]
         tries[s] = tries.get(s, 0) + 1
-        visit(todo[s])
+        visited = todo[s]
+        before = set(found)
+        visit(visited, allow_gone=True)
+        added_in_s = {u for u in found if u not in before and section_of(u) == s}
+        left = sum(1 for u in known_urls if u not in found and section_of(u) == s)
+        if added_in_s and left < MIN_UNREACHED and not (left > 0 and added_in_s <= {visited}):
+            covered.add(s)
+    still_unreached = {}
+    for u in known_urls:
+        if u not in found:
+            s = section_of(u)
+            still_unreached[s] = still_unreached.get(s, 0) + 1
+    ctx.incomplete_sections = sorted(
+        {s for s in tries if s not in covered}
+        | {s for s, n in still_unreached.items() if n >= MIN_UNREACHED}
+    )
     return list(found.values())
 
 
@@ -198,7 +241,12 @@ def fetch_one(ctx, entry):
            "final": meta.get("final") or url, "bytes": meta.get("bytes"), "sha256": meta.get("sha256"),
            "fetched_at": meta.get("fetched_at"), "file": str(dest)}
     if not ok:
-        rec["reason"] = meta.get("reason") or f"http {meta.get('status')}"
+        if meta.get("status") == 200 and not meta.get("bytes"):
+            rec["reason"] = "empty body (http 200)"
+            rec["retryable"] = True
+            _invalidate(ctx, dest)
+        else:
+            rec["reason"] = meta.get("reason") or f"http {meta.get('status')}"
     return rec
 
 
@@ -229,13 +277,43 @@ def convert_page(raw_bytes, own, date, copy_rel=None):
     return None
 
 
+def _path_owners(ctx):
+    owners = {r["path"]: r["url"] for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl") if r.get("path")}
+    for r in common.read_jsonl(ctx.repo / "palantir/index/manifest.jsonl"):
+        p = r.get("path")
+        if p and p not in owners:
+            owners[p] = r.get("source") or p
+    return owners
+
+
 def convert_one(ctx, fetched, rec, entry):
     url = fetched["url"]
+    final = fetched.get("final") or url
+    url_n = norm(url) or url
+    final_n = norm(final) or final
+    if final_n.rstrip("/") != url_n.rstrip("/"):
+        return {"state": "failed", "reason": f"redirected to {final}", "fail_run": True}
     own = pages().page_path(url)
-    res = convert_page(pathlib.Path(fetched["file"]).read_bytes(), own, ctx.date, (rec or {}).get("path"))
+    if own is None:
+        return {"state": "failed", "reason": f"invalid docs URL: {url}"}
+    f_path = pathlib.Path(fetched["file"])
+    raw = f_path.read_bytes()
+    res = convert_page(raw, own, ctx.date, (rec or {}).get("path"))
     if res is None:
+        if pages().read_next_data(raw) is None:
+            if not ctx.http.offline:
+                f_path.with_name(f_path.name + ".meta.json").unlink(missing_ok=True)
+            return {"state": "failed", "reason": "no_next_data (truncated or non-docs HTML)", "retryable": True}
         return {"state": "failed", "reason": "no_markdown (no Markdown, release notes or API page)"}
     rel, files, title, form = res
+    claimed = getattr(ctx, "_claimed_paths", None)
+    if claimed is None:
+        claimed = _path_owners(ctx)
+        ctx._claimed_paths = claimed
+    owner = claimed.get(rel)
+    if owner and owner != url:
+        return {"state": "failed", "reason": f"path taken by {owner}", "fail_run": True}
+    claimed[rel] = url
     return {"state": "ok", "rel": rel, "files": files, "title": title, "form": form,
             "body_sha256": common.sha256(common.body_of(files[rel]))}
 
@@ -253,21 +331,38 @@ def apply_plan(ctx, todo):
     pp = pages()
     converted = {c["url"]: c for c in common.read_jsonl(ctx.dir / "converted.jsonl")}
     listed = {i["url"]: i for i in common.read_jsonl(ctx.dir / "discovered.jsonl")}
-    adds, changes, extra_raw = [], [], []
+    adds, changes, extra_raw, failed, changed_urls = [], [], [], [], []
+    existing_owners = _path_owners(ctx)
+    seen_add_owners = {}
     for e in todo:
         c = converted[e["url"]]
         files = {rel: (ctx.dir / "out" / rel).read_bytes() for rel in c["written"]}
         if e["state"] == "changed":
+            owner = existing_owners.get(c["rel"])
+            if c["rel"] != e.get("path") or owner not in (None, e["url"]):
+                failed.append((e["url"], owner or e.get("path") or "unknown"))
+                continue
             changes.append((c["rel"], files[c["rel"]]))
             extra_raw += [(rel, data, e["url"], c["title"]) for rel, data in files.items() if rel != c["rel"]]
+            changed_urls.append(e["url"])
         else:
+            owner = existing_owners.get(c["rel"]) or seen_add_owners.get(c["rel"])
+            if owner:
+                failed.append((e["url"], owner))
+                continue
+            seen_add_owners[c["rel"]] = e["url"]
             adds.append({"rel": c["rel"], "data": files[c["rel"]], "class": "documentation", "source": e["url"],
                          "title": c["title"], "extra": {r: d for r, d in files.items() if r != c["rel"]}})
     written = common.add_copies(ctx, ROOT, adds) if adds else []
+    written_set = set(written)
+    for a in adds:
+        if a["rel"] not in written_set:
+            failed.append((a["source"], f"file on disk: {a['rel']}"))
+    applied_urls = list(changed_urls) + [a["source"] for a in adds if a["rel"] in written_set]
     if adds:
         recs = {r["url"]: r for r in common.read_jsonl(ctx.repo / "palantir/index/pages.jsonl")}
         for a in adds:
-            if a["rel"] in written:
+            if a["rel"] in written_set:
                 nav = listed.get(a["source"], {})
                 recs[a["source"]] = {"url": a["source"], "section": nav.get("section") or section_of(a["source"]),
                                      "title": nav.get("title") or a["title"], "path": a["rel"]}
@@ -285,5 +380,11 @@ def apply_plan(ctx, todo):
             written.append(rel)
         rows.sort(key=lambda r: r["path"].encode())
         common.write_jsonl(ctx.repo / "palantir/index/manifest.jsonl", rows)
-    written += common.fetch_log(ctx, ROOT, [e["url"] for e in todo])
+    if applied_urls:
+        written += common.fetch_log(ctx, ROOT, applied_urls)
+    if failed:
+        ctx._apply_failed = failed
+        common.report(ctx, "apply", {
+            "failed": [f"{u} ({o})" if o.startswith("file on disk:") else f"{u} (path taken by {o})" for u, o in failed]
+        })
     return written

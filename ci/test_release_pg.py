@@ -798,6 +798,28 @@ class OfflinePgImportTest(unittest.TestCase):
         self.assertEqual(self.run_tool('rollback').returncode, 0)
         self.assertEqual(self.read_state()['current'], [r2.name, r1.name])
 
+    def test_zero_vector_release_refused(self):
+        rel_dir = fixture(self.tmp_path / 'zero', withdrawn_paths=())
+        os.chmod(rel_dir / 'index.sqlite', 0o644)
+        os.chmod(rel_dir / 'manifest.json', 0o644)
+        with sqlite3.connect(rel_dir / 'index.sqlite') as db:
+            db.execute('UPDATE chunks SET embedding = ? WHERE id = 1', (bytes(8 * 2),))
+            db.commit()
+        rel_mod = _load_mod('rel_rehash_zero', RELEASE_TOOL)
+        m = json.loads((rel_dir / 'manifest.json').read_text(encoding='utf-8'))
+        m['index']['bytes'] = (rel_dir / 'index.sqlite').stat().st_size
+        m['index']['sha256'] = rel_mod.digest(rel_dir / 'index.sqlite')
+        new_id = rel_mod.release_id(m)
+        m['release_id'] = new_id
+        (rel_dir / 'manifest.json').write_bytes(rel_mod.encoded(m))
+        renamed = rel_dir.parent / new_id
+        rel_dir.rename(renamed)
+
+        r = self.run_tool('import', '--dry-run', renamed, use_fake=False)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn('release_pg: zero_vectors: 1 empty or all-zero vector', r.stderr)
+        self.assertEqual(r.stdout, '')
+
     def test_standard_library_only(self):
         source = TOOL.read_text(encoding='utf-8')
         tree = ast.parse(source, filename=str(TOOL))

@@ -112,6 +112,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROOTS = {"palantir": ("docs", "writing", "talks"), "anthropic": ("writing",)}
 LIMIT = 20480
 DEFAULT_MAX = 20
+FULL_HITS = 3
+ROW_HITS = 5
+FULL_LINES = 60
 PER_FILE = 3
 WINDOW = 3
 SPAN = 40
@@ -142,7 +145,8 @@ FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
 CLASS_RANK = {"documentation": 0, "docs": 0, "writing": 1, "community": 1, "synthesis": 1,
               "theory note": 2, "talk transcript": 3, "transcript": 3}
 CLASS_LAST = 4      # a class CLASS_RANK does not know
-HYBRID_ROOTS = ("palantir", "anthropic", "docs", "theory", "youtube")
+HYBRID_ROOTS = ("palantir", "anthropic", "docs", "theory", "youtube", "github", "philschmid")
+PLAIN_SUBDIRS = {"github": ("docs",), "philschmid": ("writing",)}
 NOT_SEARCHED = {"theory": ("README.md",), "youtube": ("README.md", "INDEX.md")}     # catalogs, by root
 HYBRID_ROOT_CHOICES = HYBRID_ROOTS + ("all",)
 HYBRID_EXTRA_LABELS = ("synthesis", "docs", "theory note", "transcript")
@@ -181,7 +185,8 @@ MARK = re.compile(r"^(?: {0,3}(?:\x60{3}|~{3})|#)", re.M)
 ADC_ROOT_PATH = pathlib.Path("/root/.config/gcloud/application_default_credentials.json")
 YT_DATE = re.compile(r"/([0-9]{4}-[0-9]{2}-[0-9]{2})-[^/]+\.md\Z")
 USAGE = ("usage: python3 -I -B tools/find.py <words...> [--max N]"
-         " [--root palantir|anthropic|docs|theory|youtube|all] [--family ID] [--scan] [--hybrid]"
+         " [--root palantir|anthropic|docs|theory|youtube|github|philschmid|all] [--family ID]"
+         " [--rows] [--scan] [--hybrid]"
          " [--vector-db PATH] [--vector-backend sqlite|pg] [--pg-container NAME]"
          " [--pg-db NAME] [--pg-schema auto|1|2] [--release-id ID]"
          " [--project ID] [--releases DIR] [--expired-ok] [--no-cache]\n")
@@ -635,7 +640,7 @@ def rank(h):
     return (-h["title"], -h["head"], -h["density"], CLASS_RANK[h["cls"].split(":")[0]], h["rel"].encode("utf-8"), h["i"])
 
 
-def block(h, notes=()):
+def hit_header(h):
     suffix = ""
     if h.get("rrf") is not None:
         parts = [f"rrf={h['rrf']:.4f}"]
@@ -647,8 +652,31 @@ def block(h, notes=()):
             parts.append(f"cos={h['sem_score']:.3f}")
         suffix = f" [hybrid {' '.join(parts)}]"
     return (f"{h['rel']}:{h['a'] + 1}-{h['b'] + 1} · {h['count']} lines · {h['cls']} · {h['date']}"
-            f" · {h['path']}{suffix}\n"
-            f"  {h['i'] + 1}: {h['line']}\n" + "".join(f"    {n}\n" for n in notes))
+            f" · {h['path']}{suffix}\n")
+
+
+def block(h, notes=()):
+    return hit_header(h) + f"  {h['i'] + 1}: {h['line']}\n" + "".join(f"    {n}\n" for n in notes)
+
+
+def hit_text_lines(root, h):
+    """Exact lines of h's range [a, b] (0-based inclusive), split on LF only (matching sed -n 'a,bp')."""
+    data = (root / h["rel"]).read_bytes()
+    count = data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+    lines = data.decode("utf-8", errors="replace").split("\n")
+    a = max(0, h["a"])
+    b = min(h["b"], count - 1) if count else -1
+    if b < a:
+        return [], 0
+    end = min(b, a + FULL_LINES - 1)
+    return [(j + 1, lines[j].rstrip("\r")) for j in range(a, end + 1)], max(0, b - end)
+
+
+def full_block(h, text_lines, more, notes=()):
+    body = "".join(f"  {ln}: {txt}\n" for ln, txt in text_lines)
+    if more:
+        body += f"  ... {more} more lines ({h['rel']}:{text_lines[-1][0] + 1}-{h['b'] + 1})\n"
+    return hit_header(h) + body + "".join(f"    {n}\n" for n in notes)
 
 
 # ---- notes: the registries and the changes next to each hit ---------------------------------------
@@ -1022,7 +1050,8 @@ def unique(items):
     return out
 
 
-def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=False):
+def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=False,
+              include_qualifiers=True):
     """The "answer checklist:" footer, at most CHECKLIST_LINES lines, from the facts of the registry
     block and of the notes printed and from the classes of the hits printed."""
     by_id = {c["id"]: c for c in confs}
@@ -1050,7 +1079,8 @@ def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=F
 
     all_labels = LABELS + tuple(extra_labels)
     labels = [x for x in all_labels if any(norm_label(h) == x for h in shown_hits)]
-    docs = [x for x in labels if x in DOC_LABELS]
+    doc_set = DOC_LABELS if include_qualifiers else DOC_LABELS + ("docs",)
+    docs = [x for x in labels if x in doc_set]
     if docs and len(docs) < len(labels):
         tail.append(f"classes here: {', '.join(labels)}: say which class each claim comes from; for a"
                     f" talk/writing/community-only claim also state what the docs say on it")
@@ -1067,8 +1097,11 @@ def checklist(facts, shown_hits, confs, al, extra_labels=(), normalize_writing=F
         more = f" · +{len(names) - 2} more above" if len(names) > 2 else ""
         tail.append("give both names: " + " · ".join(f"{n} (formerly {al.olds(groups[n])})" for n in names[:2])
                     + more)
-    tail.append(QUALIFIERS)
+    if include_qualifiers:
+        tail.append(QUALIFIERS)
     ids = [i for i in unique(f[1] for f in facts if f[0] == "conflict") if i in by_id]
+    if not include_qualifiers and not tail and not ids:
+        return ""
     room = CHECKLIST_LINES - 1 - len(tail)
     lines = []
     for i in ids[:room]:
@@ -1305,6 +1338,7 @@ class SqliteNumpyBackend(VectorBackend):
         f32_bytes = dim * 4
         t0 = time.perf_counter()
         chunks_scanned = 0
+        zero_vectors = 0
         seen_dtypes = set()
         conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro" + ("&immutable=1" if self.immutable else ""), uri=True)
         try:
@@ -1333,6 +1367,7 @@ class SqliteNumpyBackend(VectorBackend):
                     for r in rows:
                         blob = r[9]
                         if not blob:
+                            zero_vectors += 1
                             continue
                         blen = len(blob)
                         if blen == f16_bytes:
@@ -1345,12 +1380,19 @@ class SqliteNumpyBackend(VectorBackend):
                     ):
                         if not valid:
                             continue
-                        seen_dtypes.add(dtype_name)
-                        chunks_scanned += len(valid)
                         buf = b"".join(r[9] for r in valid)
                         mat = np.frombuffer(buf, dtype=np_dtype).reshape(len(valid), dim)
                         if np_dtype is np.float16:
                             mat = mat.astype(np.float32)
+                        nonzero = (mat != 0).any(axis=1)
+                        if not nonzero.all():
+                            zero_vectors += int((~nonzero).sum())
+                            valid = [r for r, keep in zip(valid, nonzero.tolist()) if keep]
+                            if not valid:
+                                continue
+                            mat = mat[nonzero]
+                        seen_dtypes.add(dtype_name)
+                        chunks_scanned += len(valid)
                         scores = mat @ q_np
                         for r, sc in zip(valid, scores.tolist()):
                             item = (sc, -r[3], r[1], r)
@@ -1369,16 +1411,23 @@ class SqliteNumpyBackend(VectorBackend):
                     for r in rows:
                         blob = r[9]
                         if not blob:
+                            zero_vectors += 1
                             continue
                         blen = len(blob)
                         if blen == f16_bytes:
+                            vec = memoryview(blob).cast("e") if _HAS_MV_FLOAT16 else unpack_f16(blob)
+                            if not any(vec):
+                                zero_vectors += 1
+                                continue
                             seen_dtypes.add("float16")
                             chunks_scanned += 1
-                            vec = memoryview(blob).cast("e") if _HAS_MV_FLOAT16 else unpack_f16(blob)
                         elif blen == f32_bytes:
+                            vec = memoryview(blob).cast("f")
+                            if not any(vec):
+                                zero_vectors += 1
+                                continue
                             seen_dtypes.add("float32")
                             chunks_scanned += 1
-                            vec = memoryview(blob).cast("f")
                         else:
                             continue
                         sc = (sumprod(q_tuple, vec) if sumprod is not None
@@ -1407,6 +1456,7 @@ class SqliteNumpyBackend(VectorBackend):
         self.last_stats = {
             "backend": self.name,
             "chunks": chunks_scanned,
+            "zero_vectors": zero_vectors,
             "scan_ms": round(scan_ms, 3),
             "dtypes": tuple(sorted(seen_dtypes)),
             "scale_warning": scale_warning,
@@ -1648,7 +1698,23 @@ def semantic_search(vector_db, q_vec, root_name, top_k=120, backend=DEFAULT_VECT
     return vec_backend.search(q_vec, root_name, top_k=top_k)
 
 
+def _plain_rels(corpus_root, name):
+    """Markdown files searched under a plain root, honoring PLAIN_SUBDIRS and NOT_SEARCHED."""
+    subs = PLAIN_SUBDIRS.get(name)
+    bases = [corpus_root / name / s for s in subs] if subs else [corpus_root / name]
+    skip = NOT_SEARCHED.get(name, ())
+    out = [p.relative_to(corpus_root).as_posix() for base in bases if base.is_dir()
+           for p in base.rglob("*.md") if p.is_file() and p.name not in skip]
+    return sorted(out, key=lambda s: s.encode("utf-8"))
+
+
 def _plain_class_and_date(root_name, rel, fm):
+    if root_name == "github":
+        d = fm.get("date_copied")
+        return "docs", f"copied {d}" if d else "undated"
+    if root_name == "philschmid":
+        d, c = fm.get("date_published"), fm.get("date_copied")
+        return "writing", (f"published {d}" if d else "undated") + (f", copied {c}" if c else "")
     if root_name == "docs":
         name = rel.rsplit("/", 1)[-1]
         cls = "synthesis" if name.startswith("00-") else "docs"
@@ -1667,19 +1733,8 @@ def _plain_class_and_date(root_name, rel, fm):
 
 
 def _search_plain_root(corpus_root, root_name, regs, needles):
-    """Lexical search for docs/, theory/ and youtube/ roots (same window/heading rules as search_file)."""
-    base = corpus_root / root_name
-    if not base.is_dir():
-        return [], 0
-    rels = []
-    for p in base.rglob("*.md"):
-        if not p.is_file():
-            continue
-        rel = p.relative_to(corpus_root).as_posix()
-        if rel.rsplit("/", 1)[-1] in NOT_SEARCHED.get(root_name, ()):
-            continue
-        rels.append(rel)
-    rels.sort(key=lambda s: s.encode("utf-8"))
+    """Lexical search for docs/, theory/, youtube/, github/ and philschmid/ roots."""
+    rels = _plain_rels(corpus_root, root_name)
     out = []
     for rel in rels:
         data = (corpus_root / rel).read_bytes()
@@ -1956,12 +2011,7 @@ def _collect_hybrid_lexical(corpus_root, target_roots, ctxs, terms, word_terms, 
             use(rname)
             rels = candidates(corpus_root, ctx["manifest"])
         else:
-            base = corpus_root / rname
-            rels = sorted(
-                (p.relative_to(corpus_root).as_posix() for p in base.rglob("*.md")
-                 if p.is_file() and p.name not in NOT_SEARCHED.get(rname, ())),
-                key=lambda s: s.encode("utf-8"),
-            )
+            rels = _plain_rels(corpus_root, rname)
         searched_files += len(rels)
 
         for rel in rels:
@@ -2168,6 +2218,8 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
         sem_rows = vec_backend.search_v2(q_vec, root_name, query_text=query_text, top_k=top_k, per_doc_cap=PER_FILE)
     else:
         sem_rows = vec_backend.search(q_vec, root_name, top_k=top_k)
+    zero_vectors = (getattr(vec_backend, "last_stats", None) or {}).get("zero_vectors", 0)
+    no_vec = f"; {zero_vectors} chunks without vector" if zero_vectors else ""
 
     # Reciprocal Rank Fusion (k = 60)
     fused = []
@@ -2229,7 +2281,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     words = shown(terms)
     if not fused:
-        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source})\n" + release_line(state) + unindexed_line(state)
+        return 1, f"no hits for {words}; searched {searched_files} files (hybrid, lexical {lex_source}{no_vec})\n" + release_line(state) + unindexed_line(state)
 
     fused.sort(key=lambda h: (
         -h["rrf"],
@@ -2247,7 +2299,7 @@ def find_hybrid(corpus_root, terms, cap, root_name="all", vector_db=DEFAULT_VECT
 
     nfiles = len({h["rel"] for h in fused})
     head = (f"find: {len(fused)} hybrid hits ({len(lex_hits)} lexical, {sem_valid} semantic) for {words}"
-            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; lexical {lex_source}; read only the range a hit"
+            f" in {nfiles} files; RRF(k={RRF_K}), at most {PER_FILE} a file; lexical {lex_source}{no_vec}; read only the range a hit"
             f" names, cite path:a-b within its file's lines, and use the indented notes\n")
 
     head += release_line(state) + unindexed_line(state)
@@ -2339,12 +2391,7 @@ def root_files(corpus_root, name, manifest=None):
     if name in ROOTS:
         use(name)
         return candidates(corpus_root, records(corpus_root)[0] if manifest is None else manifest)
-    base = corpus_root / name
-    if not base.is_dir():
-        return []
-    out = [p.relative_to(corpus_root).as_posix() for p in base.rglob("*.md")
-           if p.is_file() and p.name not in NOT_SEARCHED.get(name, ())]
-    return sorted(out, key=lambda s: s.encode("utf-8"))
+    return _plain_rels(corpus_root, name)
 
 
 def offline_terms(terms):
@@ -2573,8 +2620,10 @@ def fts_rank_class(rel, bound):
             use(name)
             bound[0] = name
         return class_name(rel)
-    if name == "docs":
-        return "synthesis" if rel.rsplit("/", 1)[-1].startswith("00-") else "docs"
+    if name in ("docs", "github"):
+        return "synthesis" if name == "docs" and rel.rsplit("/", 1)[-1].startswith("00-") else "docs"
+    if name == "philschmid":
+        return "writing"
     return "theory note" if name == "theory" else "transcript"
 
 
@@ -2749,7 +2798,8 @@ def fts_fill(root, h, ctxs, regs):
     title = rec.get("title") or fm.get("title") or ""
     h.update(a=a, b=b, i=i, count=data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0),
              date=date, source=rec.get("source"), path=h["heading"] or title or "(no heading)",
-             on_line=sum(1 for r in regs if r.search(lines[i])), line=clip(lines[i], m))
+             on_line=sum(1 for r in regs if r.search(lines[i])), line=clip(lines[i], m),
+             tf={k: 1 for k, r in enumerate(regs) if r.search("\n".join(lines[a:b + 1]))})
     return h
 
 
@@ -2787,12 +2837,24 @@ def unindexed_line(state):
             if state.get("theory_unindexed") else "")
 
 
-def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files=True):
+def short_mark(notes):
+    tags = []
+    for n in notes:
+        if n.startswith("conflict "):
+            tags.append("conflict " + n.split(" ", 2)[1].rstrip(":"))
+            if (m := re.search(r"\(\+(\d+) more conflict", n)):
+                tags.append(f"+{m.group(1)} conflict")
+        elif n.startswith(("announced:", "published:")):
+            tags.append(n.split(":", 1)[0])
+    return f" [{'; '.join(dict.fromkeys(tags))}]" if tags else ""
+
+
+def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files=True, show_rows=True):
     """(exit code, output text) of the offline call: the sections of every root named (all: palantir,
-    anthropic, docs, theory and youtube) that hold at least one term, ranked by bm25(); or, when fts_db names an
-    index holding chunk_fts (the served release whose recipe holds context, specs/corpus.md R41), the rows
-    of that table ranked by FTS5 bm25 (fts_search()). A line `search: fts` or `search: scan` names the path.
-    newer_files also scans the files that the release does not hold (newer_hits())."""
+    anthropic, docs, theory, youtube, github and philschmid) that hold at least one term, ranked by bm25();
+    or, when fts_db names an index holding chunk_fts (the served release whose recipe holds context,
+    specs/corpus.md R41), the rows of that table ranked by FTS5 bm25 (fts_search()). A line `search: fts`
+    or `search: scan` names the path. newer_files also scans files the release does not hold."""
     state = state if state is not None else release_state()
     names = list(OFFLINE_ROOTS) if root_name == "all" else [root_name]
     ctxs = {}
@@ -2805,8 +2867,9 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files
                           "confs": conflict_records(root, manifest), "al": Aliases(alias_recs),
                           "changes": Changes(root, manifest)}
     kept = offline_terms(terms)
-    alts = expand(kept, aliases([r for c in ctxs.values() for r in c["alias_recs"]]))
-    alts = [a for k, a in enumerate(alts) if a not in alts[:k]]
+    groups = aliases([r for c in ctxs.values() for r in c["alias_recs"]])
+    raw_alts = expand(kept, groups)
+    alts = [a for k, a in enumerate(raw_alts) if a not in raw_alts[:k]]
     regs = [pattern(a) for a in alts]
     got = fts_search(root, fts_db, alts, names, ctxs, state, regs=regs) if fts_db is not None else None
     newer = []
@@ -2826,7 +2889,10 @@ def find(root, terms, cap, state=None, root_name="all", fts_db=None, newer_files
         state["withdrawn_count"] += sum(h["rel"] in state["withdrawn"] for h in hits)
         hits = [h for h in hits if h["rel"] not in state["withdrawn"]]
         hits.sort(key=offline_rank)
-    return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill, newer)
+    phrase_idx = ([] if len(kept) > 1 and " ".join(w for t in kept for w in t) in groups else
+                  [(t, alts.index(raw_alts[k])) for k, t in enumerate(kept) if len(t) > 1 and t not in kept[:k]])
+    return offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill, newer,
+                          show_rows=show_rows, root=root, phrase_idx=phrase_idx)
 
 
 def scan_hits(root, names, ctxs, regs, alts, only=None):
@@ -2852,10 +2918,13 @@ def scan_hits(root, names, ctxs, regs, alts, only=None):
     return hits, n_files
 
 
-def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill=None, newer=()):
+def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap, search, fill=None, newer=(),
+                   show_rows=True, root=None, phrase_idx=()):
     """(exit code, output text) of the offline call over its ranked hits, in the form of R38; fill gives
     a hit its shown members before it is shown (the rows of chunk_fts); the first NEWER_SHOWN of newer, hits
-    of files that the release does not hold (newer_hits()), follow the ranked ones, beyond cap."""
+    of files that the release does not hold (newer_hits()), follow the ranked ones, beyond cap. When
+    show_rows is False (the CLI default), the first FULL_HITS hits print their range lines (up to FULL_LINES)
+    and remaining hits print one line each, dropping text after the first hit first to stay inside LIMIT."""
     words = shown(terms)
     newer = list(newer)[:NEWER_SHOWN]
     line = f"search: {search}\n" + (state["newer"] + "\n" if state.get("newer") else "") + unindexed_line(state)
@@ -2871,6 +2940,84 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
             f" ranked, at most {PER_FILE} a file; read only the range a hit names, cite path:a-b within"
             f" its file's lines, and use the indented notes\n")
     head += release_line(state) + line
+    if root_name in ROOTS:
+        primary, extra, normal = root_name, (), False
+    else:
+        primary, extra, normal = next(iter(ctxs), "palantir"), HYBRID_EXTRA_LABELS, True
+    confs = [c for ctx in ctxs.values() for c in ctx["confs"]]
+    al = Aliases([r for ctx in ctxs.values() for r in ctx["alias_recs"]])
+    def hit_notes(h, seen):
+        ctx = ctxs.get(h["rel"].split("/", 1)[0])
+        if ctx is None:
+            return []
+        use(h["rel"].split("/", 1)[0])
+        return notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
+
+    def pnote(shown_here):
+        seen_k = {i for h in shown_here for i in h["tf"]}
+        missed = [t for t, i in phrase_idx if i not in seen_k]
+        return f"no hit shown here holds {shown(missed)} as quoted\n" if missed else ""
+
+    if not show_rows:
+        picked_hits = picked[:cap]
+        if fill is not None:
+            for h in picked_hits:
+                fill(h)
+        full_data = [hit_text_lines(root, h) for h in picked_hits[:FULL_HITS]]
+        said = "; {} of them stand last"
+
+        def one_line(h, seen):
+            nf = len(seen["facts"])
+            notes = hit_notes(h, seen)
+            seen["facts"][nf:] = [f for f in seen["facts"][nf:] if f[0] != "alias"]
+            return hit_header(h)[:-1] + short_mark(notes) + "\n"
+
+        probe = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
+        full_meta = [(sum(len(f"  {ln}: {txt}\n".encode()) for ln, txt in full_data[k][0]),
+                      sum(len(f"    {n}\n".encode()) for n in hit_notes(picked_hits[k], probe)))
+                     for k in range(len(full_data))]
+
+        def render(n_ranked, full_flags, n_newer):
+            seen = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
+            blocks = [full_block(h, full_data[k][0], full_data[k][1], hit_notes(h, seen))
+                      if full_flags[k] else one_line(h, seen) for k, h in enumerate(picked_hits[:n_ranked])]
+            shown_newer = newer[:n_newer]
+            blocks.extend(one_line(h, seen) for h in shown_newer)
+            top = f"\n{state['newer']}{said.format(n_newer)}\n".join(head.rsplit(f"\n{state['newer']}\n", 1)) if newer else head
+            dropped = [k for k in range(min(FULL_HITS, n_ranked)) if not full_flags[k]]
+            unshown = [c for c in confs if c["id"] not in seen["conflicts"] and all(r.search(conflict_text(c)) for r in regs)]
+            tail = "".join(f"conflict {c['id']} (registry): {short(c['fact'], 100)}; current: {short(c['current'], 80)}\n"
+                           for c in unshown[:REGISTRY_EACH])
+            if len(unshown) > REGISTRY_EACH:
+                tail += f"and {len(unshown) - REGISTRY_EACH} more: --rows\n"
+            if dropped:
+                what = "text and notes" if any(full_meta[k][1] for k in dropped) else "text"
+                cut = sum(full_meta[k][0] + full_meta[k][1] for k in dropped)
+                tail += f"... hit{'s' if len(dropped) > 1 else ''} {', '.join(str(k + 1) for k in dropped)}: {what} left out ({cut} bytes): --rows\n"
+            if n_ranked < len(hits):
+                tail += f"... {len(hits) - n_ranked} more hits not shown: add a word, or quote a phrase (--rows for list)\n"
+            use(primary)
+            foot = checklist(seen["facts"], picked_hits[:n_ranked] + shown_newer, confs, al,
+                             extra_labels=extra, normalize_writing=normal, include_qualifiers=False)
+            return pnote(picked_hits[:n_ranked] + shown_newer) + top + "".join(blocks) + tail + foot
+
+        n_ranked, n_newer = len(picked_hits), len(newer)
+        full_flags = [k < FULL_HITS for k in range(n_ranked)]
+        while True:
+            text = render(n_ranked, full_flags, n_newer)
+            if len(text.encode("utf-8")) <= LIMIT:
+                return 0, text
+            after_first = next((k for k in range(min(FULL_HITS, n_ranked) - 1, 0, -1) if full_flags[k]), None)
+            if after_first is not None:
+                full_flags[after_first] = False
+            elif n_ranked > 0 and full_flags[0]:
+                full_flags[0] = False
+            elif n_newer > 0:
+                n_newer -= 1
+            elif n_ranked > 0:
+                n_ranked -= 1
+            else:
+                return 0, text
     seen = {"conflicts": set(), "pages": set(), "names": set(), "facts": []}
     reg = ""
     for name, ctx in ctxs.items():
@@ -2880,12 +3027,6 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         seen["conflicts"] |= ids
         seen["names"] |= shown_names
         seen["facts"] += facts
-    if root_name in ROOTS:
-        primary, extra, normal = root_name, (), False
-    else:
-        primary, extra, normal = next(iter(ctxs), "palantir"), HYBRID_EXTRA_LABELS, True
-    confs = [c for ctx in ctxs.values() for c in ctx["confs"]]
-    al = Aliases([r for ctx in ctxs.values() for r in ctx["alias_recs"]])
 
     def footer(shown_hits):
         use(primary)
@@ -2899,12 +3040,7 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         """Append the block of h with its notes when it, the tail, the checklist and keep bytes fit; else leave all."""
         nonlocal seen, size
         before = {k: list(v) if isinstance(v, list) else set(v) for k, v in seen.items()}
-        ctx = ctxs.get(h["rel"].split("/", 1)[0])
-        if ctx is not None:
-            use(h["rel"].split("/", 1)[0])
-            notes = notes_of(h, ctx["confs"], ctx["changes"], ctx["al"], seen, regs)
-        else:
-            notes = []
+        notes = hit_notes(h, seen)
         b = block(h, notes)
         tail = f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n"
         if size + sum(len(x.encode("utf-8")) for x in (b, tail, footer(shown_hits + [h]))) + keep > LIMIT:
@@ -2915,19 +3051,21 @@ def offline_output(hits, n_files, terms, kept, regs, ctxs, state, root_name, cap
         size += len(b.encode("utf-8"))
         return True
 
+    room = len(pnote([]).encode("utf-8")) if phrase_idx else 0
     for h in picked[:cap]:
         if fill is not None:
             fill(h)
-        if not show(h, NEWER_ROOM if newer else 0):
+        if not show(h, (NEWER_ROOM if newer else 0) + room):
             break
         n += 1
     shown_newer = 0
     for h in newer:
-        if not show(h, 0):
+        if not show(h, room):
             break
         shown_newer += 1
     if newer:
         out[0] = f"\n{state['newer']}{said.format(shown_newer)}\n".join(out[0].rsplit(f"\n{state['newer']}\n", 1))
+    out[0] = pnote(shown_hits) + out[0]
     if n < len(hits):
         out.append(f"... {len(hits) - n} more hits not shown: add a word, or quote a phrase\n")
     out.append(footer(shown_hits))
@@ -3019,20 +3157,28 @@ def release_line(state):
 
 def main(argv, root=ROOT, embed_fn=None, releases=None):
     rows_only = "--rows-only" in argv
+    show_rows = "--rows" in argv
+    clean_argv = [a for a in argv if a not in ("--rows-only", "--rows")]
+    explicit_max = any(a == "--max" or a.startswith("--max=") for a in clean_argv)
     try:
         (terms, cap, name, hybrid, vector_db, project, cli_releases, expired_ok, explicit_db, scan,
-         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse([a for a in argv if a != "--rows-only"], corpus_root=root)
+         vector_backend, pg_container, pg_db, no_cache, pg_schema, release_id_opt) = parse(clean_argv, corpus_root=root)
     except UsageError as e:
         sys.stderr.write(f"find: {e}\n{USAGE}")
         return 2
+    if not show_rows and not explicit_max:
+        cap = FULL_HITS + ROW_HITS
     directory = pathlib.Path(cli_releases or releases or os.environ.get("CORPUS_RELEASES") or "/var/lib/agent-platform/corpus-releases")
     state, expiry = load_release(directory)
+    expired = bool(expiry and datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.strptime(expiry, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc))
     warning = ""
-    if expiry and datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.strptime(expiry, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc):
-        warning = f"find: release {state['id']} expired {expiry}; sync the release or pass --expired-ok\n"
-        if not expired_ok:
-            sys.stderr.write(warning)
-            return 4
+    if expired:
+        if expired_ok:
+            warning = f"find: release {state['id']} expired {expiry}; sync the release or pass --expired-ok\n"
+        else:
+            warning = f"find: ranking by scan because release {state['id']} expired {expiry}; sync the release\n"
+            hybrid = False
+            scan = True
     if state["id"] and hybrid and vector_backend == "sqlite":
         if explicit_db:
             state["index"] = str(vector_db)
@@ -3061,8 +3207,22 @@ def main(argv, root=ROOT, embed_fn=None, releases=None):
         # the served release's index, when its recipe holds context, is read for chunk_fts (R41); else, or
         # with --scan, the file scan of R38
         fts_db = directory / state["id"] / "index.sqlite" if state["id"] and state["context"] and not scan else None
-        code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db,
-                          newer_files=not rows_only)
+        base_state = dict(state, withdrawn=set(state["withdrawn"]))
+        try:
+            code, text = find(root, terms, cap, state=state, root_name=name, fts_db=fts_db,
+                              newer_files=not rows_only, show_rows=show_rows)
+            if code == 1 and (phrases := [t for t in terms if len(t) > 1]):
+                word_terms = [[w] for t in terms for w in t]
+                if offline_terms(word_terms):
+                    note = f"no hit for {shown(phrases)} as quoted; searched its words instead\n"
+                    LIMIT -= len(note.encode("utf-8"))
+                    code, text = find(root, word_terms, cap, state=base_state, root_name=name,
+                                      fts_db=fts_db, newer_files=not rows_only, show_rows=show_rows)
+                    text = note + text
+        except OSError as e:
+            LIMIT = original_limit
+            sys.stderr.write(f"find: {e}\n")
+            return 2
     LIMIT = original_limit
     sys.stdout.buffer.write((warning + text).encode("utf-8"))
     sys.stdout.flush()

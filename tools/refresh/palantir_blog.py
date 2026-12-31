@@ -60,14 +60,45 @@ def file_name(url):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+def _invalidate(ctx, dest):
+    if ctx.http.offline:
+        return
+    dest = pathlib.Path(dest)
+    dest.with_name(dest.name + ".meta.json").unlink(missing_ok=True)
+    dest.unlink(missing_ok=True)
+
+
+def _sitemap_urls(data):
+    """Parse sitemap XML strictly, rejecting truncated XML and non-urlset roots."""
+    try:
+        root = xml.etree.ElementTree.fromstring(data)
+    except xml.etree.ElementTree.ParseError as e:
+        raise ValueError(f"invalid or truncated sitemap XML: {e}") from e
+    if root.tag.rsplit("}", 1)[-1] != "urlset":
+        raise ValueError(f"unexpected sitemap root element: {root.tag.rsplit('}', 1)[-1]}")
+    out = []
+    for elem in root:
+        if elem.tag.rsplit("}", 1)[-1] != "url":
+            continue
+        loc = mod = None
+        for child in elem:
+            ctag = child.tag.rsplit("}", 1)[-1]
+            if ctag == "loc" and child.text and child.text.strip():
+                loc = child.text.strip()
+            elif ctag == "lastmod" and child.text and child.text.strip():
+                mod = child.text.strip()[:10]
+        if loc:
+            out.append((loc, mod))
+    return out
+
+
 def feed_items(data):
     """(post URL without query, title, YYYY-MM-DD) of each item of the feed."""
-    try:
-        channel = xml.etree.ElementTree.fromstring(data)
-    except xml.etree.ElementTree.ParseError:
-        return []
+    root = xml.etree.ElementTree.fromstring(data)
+    if root.tag.rsplit("}", 1)[-1] != "rss" or root.find("channel") is None:
+        raise ValueError(f"unexpected feed root/structure: {root.tag.rsplit('}', 1)[-1]}")
     out = []
-    for item in channel.iter("item"):
+    for item in root.iter("item"):
         link = (item.findtext("link") or "").split("?")[0]
         out.append((link, (item.findtext("title") or "").strip(), pages()._iso_date(item.findtext("pubDate") or "")))
     return out
@@ -79,31 +110,58 @@ def discover(ctx):
     def as_known(u):
         return known_by_key.get(urllib.parse.unquote(u), u)
 
-    items = {}
-    meta = ctx.http.fetch(SITEMAP, ctx.dir / "discover" / "sitemap.xml")
-    sm_file = ctx.dir / "discover" / "sitemap.xml"
-    if not meta or meta.get("status") != 200 or b"<urlset" not in sm_file.read_bytes()[:2000]:
-        ctx.say(f"  discover: {SITEMAP} gave {meta and meta.get('status')}; reading its newest Wayback snapshot")
-        meta = ctx.http.fetch(WAYBACK.format(stamp=ctx.date[:4] + "1231", url=SITEMAP),
-                              ctx.dir / "discover" / "sitemap-wayback.xml")
-        sm_file = ctx.dir / "discover" / "sitemap-wayback.xml"
-        ctx.complete = False
-    if meta and meta.get("status") == 200:
+    if ctx.urls:
+        out = []
+        for u in sorted(ctx.urls):
+            u = u.split("?")[0]
+            if not POST.fullmatch(u):
+                raise SystemExit(f"palantir-blog --url: out of scope: {u}")
+            out.append({"url": as_known(u), "kind": "blog", "date": None, "title": None})
+        return out
+
+    def read_sitemap(sm_path, sm_meta):
+        if not sm_meta or sm_meta.get("status") != 200:
+            return None, f"http {sm_meta and sm_meta.get('status')}"
         try:
-            sm_entries = common.sitemap_urls(sm_file.read_bytes())
-        except ValueError as e:
-            raise SystemExit(f"palantir-blog discover: {sm_file.name} {e}; the listing would be incomplete") from e
-        for loc, lastmod in sm_entries:
-            loc = loc.split("?")[0]
-            if POST.fullmatch(loc):
-                items[as_known(loc)] = {"url": as_known(loc), "kind": "blog", "date": lastmod, "title": None}
-    meta = ctx.http.fetch(FEED, ctx.dir / "discover" / "feed.xml")
-    if meta and meta.get("status") == 200:
-        for link, title, date in feed_items((ctx.dir / "discover" / "feed.xml").read_bytes()):
-            if POST.fullmatch(link):
-                u = as_known(link)
-                items[u] = {"url": u, "kind": "blog", "date": date or (items.get(u) or {}).get("date"),
-                            "title": title or None, "in_feed": True}
+            entries = _sitemap_urls(sm_path.read_bytes())
+        except (OSError, ValueError) as e:
+            return None, str(e)
+        in_sm = [(loc.split("?")[0], lastmod) for loc, lastmod in entries if POST.fullmatch(loc.split("?")[0])]
+        if not in_sm:
+            return None, "no posts in scope"
+        return in_sm, None
+
+    items = {}
+    sm_file = ctx.dir / "discover" / "sitemap.xml"
+    meta = ctx.http.fetch(SITEMAP, sm_file)
+    sm_entries, sm_err = read_sitemap(sm_file, meta)
+    if sm_entries is None:
+        _invalidate(ctx, sm_file)
+        ctx.say(f"  discover: {SITEMAP} failed ({sm_err}); reading its newest Wayback snapshot")
+        sm_file = ctx.dir / "discover" / "sitemap-wayback.xml"
+        meta = ctx.http.fetch(WAYBACK.format(stamp=ctx.date[:4] + "1231", url=SITEMAP), sm_file)
+        ctx.complete = False
+        sm_entries, sm_err = read_sitemap(sm_file, meta)
+        if sm_entries is None:
+            _invalidate(ctx, sm_file)
+            raise SystemExit(f"palantir-blog discover: sitemap unreadable ({sm_err}); the listing would be incomplete")
+    for loc, lastmod in sm_entries:
+        items[as_known(loc)] = {"url": as_known(loc), "kind": "blog", "date": lastmod, "title": None}
+    feed_file = ctx.dir / "discover" / "feed.xml"
+    fmeta = ctx.http.fetch(FEED, feed_file)
+    if not fmeta or fmeta.get("status") != 200:
+        _invalidate(ctx, feed_file)
+        raise SystemExit(f"palantir-blog discover: feed unreadable ({fmeta and fmeta.get('status')}); the listing would be incomplete")
+    try:
+        fitems = feed_items(feed_file.read_bytes())
+    except (OSError, xml.etree.ElementTree.ParseError, ValueError) as e:
+        _invalidate(ctx, feed_file)
+        raise SystemExit(f"palantir-blog discover: feed unreadable ({e}); the listing would be incomplete") from e
+    for link, title, date in fitems:
+        if POST.fullmatch(link):
+            u = as_known(link)
+            items[u] = {"url": u, "kind": "blog", "date": date or (items.get(u) or {}).get("date"),
+                        "title": title or None, "in_feed": True}
     return list(items.values())
 
 
@@ -152,23 +210,57 @@ def raw_file(ctx, url, route):
 def fetch_one(ctx, entry):
     url = entry["url"]
     via = WAYBACK.format(stamp=ctx.date[:4], url=url)
-    meta = ctx.http.fetch(via, raw_file(ctx, url, "wayback"))
-    rec = {"url": url, "state": "failed", "route": "wayback", "raw_url": via}
-    if meta and meta.get("status") == 200:
-        text = raw_file(ctx, url, "wayback").read_text("utf-8", "replace")
-        if pages().read_blog_html(text) is not None:
-            rec.update(state="ok", raw_url=meta.get("final") or via, status=200, bytes=meta.get("bytes"),
-                       sha256=meta.get("sha256"), fetched_at=meta.get("fetched_at"), file=str(raw_file(ctx, url, "wayback")))
-            return rec
-        rec["reason"] = "the snapshot holds no post"
+    dest = raw_file(ctx, url, "wayback")
+    meta = ctx.http.fetch(via, dest)
+    status = meta.get("status") if meta else None
+    rec = {"url": url, "state": "failed", "route": "wayback", "raw_url": via, "status": status}
+    if status == 200:
+        try:
+            text = dest.read_text("utf-8", "replace")
+        except OSError as e:
+            _invalidate(ctx, dest)
+            rec.update(reason=f"wayback cache unreadable: {e}", retryable=True)
+            text = None
+        if text is not None:
+            if not re.search(r"</(?:body|html)\s*>", text, re.I):
+                _invalidate(ctx, dest)
+                rec.update(reason="truncated HTML (missing </body> and </html>)", retryable=True)
+            elif pages().read_blog_html(text) is not None:
+                rec.update(state="ok", raw_url=meta.get("final") or via, bytes=meta.get("bytes"),
+                           sha256=meta.get("sha256"), fetched_at=meta.get("fetched_at"), file=str(dest))
+                return rec
+            else:
+                _invalidate(ctx, dest)
+                rec.update(reason="the snapshot holds no post", retryable=True)
+    elif meta is None:
+        rec.update(reason="not fetched (offline)", retryable=True)
     else:
-        rec["reason"] = (meta or {}).get("reason") or f"wayback http {(meta or {}).get('status')}"
+        reason = meta.get("reason") or f"wayback http {status}"
+        rec["reason"] = reason
+        if status is not None:
+            rec["file"] = str(dest)
+        if (status is None and reason != "robots.txt disallows") or (isinstance(status, int) and (status == 429 or status >= 500)):
+            rec["retryable"] = True
     feed = ctx.dir / "discover" / "feed.xml"
-    if feed.is_file() and any(link == url for link, _, _ in feed_items(feed.read_bytes())):
-        data = feed.read_bytes()
+    feed_ok, fitems, data, fmeta = False, [], None, None
+    if not getattr(ctx, "_feed_failed", False):
+        fmeta = ctx.http.fetch(FEED, feed)
+        if fmeta and fmeta.get("status") == 200:
+            try:
+                data = feed.read_bytes()
+                fitems, feed_ok = feed_items(data), True
+            except (OSError, xml.etree.ElementTree.ParseError, ValueError):
+                pass
+    if feed_ok and any(link == url for link, _, _ in fitems):
         rec.update(state="ok", route="rss", raw_url=FEED, status=200, bytes=len(data), sha256=common.sha256(data),
-                   fetched_at=(ctx.http.fetch(FEED, feed) or {}).get("fetched_at"), file=str(feed))
+                   fetched_at=fmeta.get("fetched_at"), file=str(feed))
         rec.pop("reason", None)
+        rec.pop("retryable", None)
+    elif not feed_ok:
+        if not getattr(ctx, "_feed_failed", False):
+            _invalidate(ctx, feed)
+            ctx._feed_failed = True
+        rec["retryable"] = True
     return rec
 
 

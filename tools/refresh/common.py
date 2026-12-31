@@ -17,13 +17,13 @@ import json
 import os
 import pathlib
 import re
+import stat
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.parse
 import urllib.robotparser
-import xml.etree.ElementTree
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -68,7 +68,49 @@ def read_jsonl(path):
     path = pathlib.Path(path)
     if not path.is_file():
         return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as e:
+        raise ValueError(f"{path}: invalid UTF-8: {e}") from e
+    rows = []
+    for lineno, line in enumerate(text.split("\n"), 1):
+        line = line.rstrip("\r")
+        if not line.strip():
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError as e:
+            raise ValueError(f"{path}:{lineno}: invalid JSON: {e}") from e
+        if not isinstance(obj, dict):
+            raise ValueError(f"{path}:{lineno}: expected JSON object")
+        rows.append(obj)
+    return rows
+
+
+def atomic_write_bytes(path, data):
+    path = pathlib.Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        try:
+            st = os.lstat(path)
+            mode = stat.S_IMODE(st.st_mode) if stat.S_ISREG(st.st_mode) else 0o644
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(path, text):
+    atomic_write_bytes(path, text.encode("utf-8"))
 
 
 def dump_jsonl(rows):
@@ -76,9 +118,7 @@ def dump_jsonl(rows):
 
 
 def write_jsonl(path, rows):
-    path = pathlib.Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(dump_jsonl(rows), encoding="utf-8")
+    atomic_write_text(path, dump_jsonl(rows))
 
 
 def body_of(data):
@@ -109,44 +149,32 @@ def front_matter(data):
 
 
 def sitemap_urls(data):
-    """(loc, lastmod or None) of each <url> of a sitemap, in its order. Raises ValueError on truncated
-    or malformed XML so a partial download never looks like a complete listing."""
-    try:
-        root = xml.etree.ElementTree.fromstring(data)
-    except xml.etree.ElementTree.ParseError as e:
-        raise ValueError(f"invalid or truncated sitemap XML: {e}") from e
-    root_tag = root.tag.rsplit("}", 1)[-1]
-    if root_tag not in ("urlset", "sitemapindex"):
-        raise ValueError(f"unexpected sitemap root element: {root_tag}")
+    """(loc, lastmod or None) of each <url> of a sitemap, in its order."""
+    text = data.decode("utf-8", "replace")
     out = []
-    for elem in root:
-        if elem.tag.rsplit("}", 1)[-1] != "url":
-            continue
-        loc = mod = None
-        for child in elem:
-            ctag = child.tag.rsplit("}", 1)[-1]
-            if ctag == "loc" and child.text and child.text.strip():
-                loc = child.text.strip()
-            elif ctag == "lastmod" and child.text and child.text.strip():
-                mod = child.text.strip()[:10]
+    for block in re.findall(r"<url>(.*?)</url>", text, re.S):
+        loc = re.search(r"<loc>\s*(.*?)\s*</loc>", block, re.S)
+        mod = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", block, re.S)
         if loc:
-            out.append((loc, mod))
+            out.append((loc.group(1).replace("&amp;", "&"), mod.group(1)[:10] if mod else None))
     return out
 
 
 def is_transient_status(status):
     """True for a network failure (None), rate limit (429), or server error (5xx)."""
-    return status is None or status == 429 or (isinstance(status, int) and status >= 500)
+    return status is None or (isinstance(status, int) and not isinstance(status, bool) and (status == 429 or 500 <= status < 600))
 
 
 def is_transient_fetch(rec):
     """True when a fetched.jsonl failure record came from a transient/retryable error."""
     if not isinstance(rec, dict) or rec.get("state") == "ok":
         return False
-    if "status" in rec and is_transient_status(rec.get("status")):
-        return True
     reason = str(rec.get("reason") or "")
-    return reason.startswith(("no answer", "not fetched", "http 429", "http 5"))
+    if reason == "robots.txt disallows":
+        return False
+    if "status" in rec:
+        return is_transient_status(rec.get("status"))
+    return bool(re.match(r"^(?:no answer|not fetched|robots\.txt unavailable|(?:wayback )?http (?:None|429|5\d\d))\b", reason))
 
 
 def item_key(rec):
@@ -171,10 +199,11 @@ def copy_urls(repo, root):
 
 
 class Http:
-    """GET into a file of the cache, politely: robots.txt of the host first (a 4xx robots.txt allows
-    all, an unreachable one allows nothing), PAUSE seconds between two requests to one host, the
-    generic USER_AGENT, no cookie. A file already in the cache is not fetched again. get may be given
-    (tests): a function url -> (status, final url, content type, body bytes)."""
+    """GET into a file of the cache, politely: robots.txt of the host first (a 4xx robots.txt except
+    429 allows all; 429, 5xx or an unreachable one blocks the host), PAUSE seconds between two
+    requests to one host, the generic USER_AGENT, no cookie. A file already in the cache is not
+    fetched again. get may be given (tests): a function url -> (status, final url, content type,
+    body bytes)."""
 
     def __init__(self, cache, get=None, pause=PAUSE, offline=False, log=None):
         self.cache = pathlib.Path(cache)
@@ -192,20 +221,28 @@ class Http:
             time.sleep(gap)
         self.last[host] = time.monotonic()
 
-    def allowed(self, url):
+    def _robots_check(self, url):
         u = urllib.parse.urlsplit(url)
         host = u.netloc
         if host not in self.robots:
             meta = self.fetch(f"{u.scheme}://{host}/robots.txt", self.cache / "robots" / f"{host}.txt", robots=True)
             parser = urllib.robotparser.RobotFileParser()
-            if meta is None or is_transient_status(meta.get("status")):
-                parser.disallow_all = True
-            elif meta["status"] >= 400:
+            transient = meta is None or is_transient_status(meta.get("status"))
+            if transient:
+                why = "no answer" if (meta is None or meta.get("status") is None) else f"http {meta.get('status')}"
+                return False, f"robots.txt unavailable ({why})"
+            if meta["status"] >= 400:
                 parser.allow_all = True
             else:
                 parser.parse((self.cache / "robots" / f"{host}.txt").read_text("utf-8", "replace").splitlines())
             self.robots[host] = parser
-        return self.robots[host].can_fetch(USER_AGENT, url)
+        if self.robots[host].can_fetch(USER_AGENT, url):
+            return True, None
+        return False, "robots.txt disallows"
+
+    def allowed(self, url):
+        ok, _ = self._robots_check(url)
+        return ok
 
     def fetch(self, url, dest, robots=False):
         """The meta record {url, status, final, content_type, bytes, sha256, fetched_at} of dest, fetched
@@ -215,15 +252,37 @@ class Http:
         dest = pathlib.Path(dest)
         meta_path = dest.with_name(dest.name + ".meta.json")
         if meta_path.is_file():
-            cached = json.loads(meta_path.read_text(encoding="utf-8"))
-            if not is_transient_status(cached.get("status")):
-                return cached
-            if self.offline:
-                return cached
+            try:
+                cached = json.loads(meta_path.read_text(encoding="utf-8"))
+                if not isinstance(cached, dict) or "status" not in cached:
+                    raise ValueError("meta record missing status")
+                st = cached["status"]
+                if st is not None and (not isinstance(st, int) or isinstance(st, bool) or not (100 <= st <= 599)):
+                    raise ValueError("meta status is invalid")
+                if st is not None and st < 400:
+                    if not dest.is_file():
+                        raise ValueError("meta body file missing")
+                    if isinstance(cached.get("bytes"), int) and dest.stat().st_size != cached["bytes"]:
+                        raise ValueError("meta body size mismatch")
+            except (OSError, ValueError):
+                if self.offline:
+                    return None
+                try:
+                    meta_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                cached = None
+            if cached is not None:
+                if not is_transient_status(cached.get("status")):
+                    return cached
+                if self.offline:
+                    return cached
         if self.offline:
             return None
-        if not robots and not self.allowed(url):
-            return {"url": url, "status": None, "reason": "robots.txt disallows"}
+        if not robots:
+            ok, reason = self._robots_check(url)
+            if not ok:
+                return {"url": url, "status": None, "reason": reason}
         host = urllib.parse.urlsplit(url).netloc
         self.wait(host)
         self.requests += 1
@@ -237,10 +296,16 @@ class Http:
         if is_transient_status(status):  # transient failure: never cached, retried on rerun
             meta["reason"] = "no answer" if status is None else f"http {status}"
             return meta
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(body)
-        meta_path.write_text(json.dumps(meta, ensure_ascii=False) + "\n", encoding="utf-8")
+        atomic_write_bytes(dest, body)
+        atomic_write_text(meta_path, json.dumps(meta, ensure_ascii=False) + "\n")
         return meta
+
+    def invalidate(self, dest):
+        if self.offline:
+            return
+        dest = pathlib.Path(dest)
+        dest.with_name(dest.name + ".meta.json").unlink(missing_ok=True)
+        dest.unlink(missing_ok=True)
 
 
 def curl_get(url):
@@ -254,7 +319,7 @@ def curl_get(url):
                 ["curl", "-sS", "-L", "--compressed", "--connect-timeout", "15", "--max-time", str(TIMEOUT),
                  "-A", USER_AGENT, "-H", "Accept-Language: en", "-o", tmp,
                  "-w", "%{http_code}\t%{url_effective}\t%{content_type}", url],
-                capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=TIMEOUT + 30)
+                capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, timeout=TIMEOUT + 30)
         except subprocess.TimeoutExpired:
             return None, url, "", b""
         if done.returncode != 0:
@@ -289,6 +354,7 @@ class Ctx:
         self.lines = []
         self.out = out or (lambda line: (self.lines.append(line), print(line, flush=True)))
         self.options = options or {}
+        self.convert_errors = []
 
     def say(self, line):
         self.out(line)
@@ -316,8 +382,10 @@ def discover(ctx):
         seen.setdefault(item["url"], item)
     items = [seen[u] for u in sorted(seen)]
     write_jsonl(ctx.dir / "discovered.jsonl", items)
-    complete = getattr(ctx, "complete", ctx.source.COMPLETE)
-    (ctx.dir / "listing.json").write_text(json.dumps({"complete": complete}) + "\n", encoding="utf-8")
+    complete = False if getattr(ctx, "urls", None) else getattr(ctx, "complete", ctx.source.COMPLETE)
+    incomplete = sorted(getattr(ctx, "incomplete_sections", ()))
+    (ctx.dir / "listing.json").write_text(
+        json.dumps({"complete": complete, "incomplete_sections": incomplete}) + "\n", encoding="utf-8")
     by_kind = {}
     for item in items:
         by_kind.setdefault(item.get("kind") or "page", []).append(item["url"])
@@ -336,7 +404,20 @@ def diff(ctx):
     fetched or converted without a page."""
     listed = {i["url"]: i for i in read_jsonl(ctx.dir / "discovered.jsonl")}
     listing = ctx.dir / "listing.json"
-    complete = json.loads(listing.read_text(encoding="utf-8"))["complete"] if listing.is_file() else ctx.source.COMPLETE
+    if listing.is_file():
+        try:
+            meta = json.loads(listing.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            raise SystemExit(f"{ctx.source.NAME} diff: listing.json unreadable: {e}") from e
+        if not isinstance(meta, dict) or "complete" not in meta or not isinstance(meta["complete"], bool):
+            raise SystemExit(f"{ctx.source.NAME} diff: listing.json must be a JSON object with boolean complete")
+        complete = meta["complete"]
+        raw_inc = meta.get("incomplete_sections", [])
+        if not isinstance(raw_inc, list) or not all(isinstance(s, str) for s in raw_inc):
+            raise SystemExit(f"{ctx.source.NAME} diff: listing.json incomplete_sections must be a list of strings")
+        incomplete_sections = set(raw_inc)
+    else:
+        complete, incomplete_sections = ctx.source.COMPLETE, set()
     known = ctx.source.known(ctx)
     excluded = ctx.source.excluded(ctx) if hasattr(ctx.source, "excluded") else set()
     converted = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
@@ -351,8 +432,7 @@ def diff(ctx):
         item, rec = listed.get(url), known.get(url)
         entry = {"url": url, "state": None, "path": rec.get("path") if rec else None,
                  "kind": (item or {}).get("kind") or (rec or {}).get("kind"), "date": (item or {}).get("date")}
-        conv = converted.get(url)
-        retryable = (url in fetched and conv is None and not ctx.http.offline and is_transient_fetch(fetched[url]))
+        frec, conv = fetched.get(url), converted.get(url)
         if url in excluded and not (rec and rec.get("path")):
             entry["state"] = "excluded"
         elif conv is not None and conv.get("state") == "excluded" and not (rec and rec.get("path")):
@@ -368,9 +448,13 @@ def diff(ctx):
         elif conv is not None and conv.get("state") != "ok":
             entry["state"] = "failed"
             entry["reason"] = conv.get("reason")
-        elif url in fetched and fetched[url].get("state") != "ok" and conv is None and not retryable:
+            if conv.get("retryable"):
+                entry["retryable"] = True
+        elif frec is not None and frec.get("state") != "ok" and conv is None:
             entry["state"] = "failed"
-            entry["reason"] = fetched[url].get("reason")
+            entry["reason"] = frec.get("reason")
+            if frec.get("retryable") or is_transient_fetch(frec):
+                entry["retryable"] = True
         elif rec is None:
             entry["state"] = "new"
         elif not rec.get("path"):
@@ -380,11 +464,9 @@ def diff(ctx):
         elif item is None and rec["path"] in listed_paths:
             continue  # not listed, but the copy is, at an alias of it (a retitled post, a redirect)
         elif item is None:
-            if ctx.urls:
-                entry["state"] = "recheck"
-            else:
-                entry["state"] = "removed" if complete and ctx.source.in_scope(url) else "unlisted"
-        elif ctx.urls or ctx.recheck_all or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
+            sec = ctx.source.section_of(url) if hasattr(ctx.source, "section_of") else None
+            entry["state"] = "removed" if complete and ctx.source.in_scope(url) and sec not in incomplete_sections else "unlisted"
+        elif ctx.urls or (ctx.recheck_all and not getattr(ctx.source, "OWN_STEPS", ())) or (ctx.recheck and ctx.source.wants_recheck(ctx, item, rec)):
             entry["state"] = "recheck"
         else:
             not_compared += 1
@@ -423,18 +505,36 @@ def alias_targets(ctx, listed, known, converted, every, recorded):
 
 
 def fetch(ctx):
-    """Step 3: the page of each URL whose state is new, recheck or uncopied (at most --limit), into the
-    cache; one record a URL into <cache>/<source>/fetched.jsonl. With --dry-run it fetches nothing."""
+    """Step 3: the page of each URL whose state is new, recheck or uncopied (or a retryable failed
+    row when online; at most --limit), into the cache; one record a URL into
+    <cache>/<source>/fetched.jsonl. With --dry-run it fetches nothing."""
     plan = read_jsonl(ctx.dir / "plan.jsonl")
-    todo = sorted((e for e in plan if e["state"] in FETCHED), key=lambda e: (FETCHED.index(e["state"]), e["url"]))
+    def want(e):
+        return e["state"] in FETCHED or (not ctx.http.offline and e["state"] == "failed" and bool(e.get("retryable")))
+    def rank(e):
+        return FETCHED.index(e["state"]) if e["state"] in FETCHED else len(FETCHED)
+    todo = sorted((e for e in plan if want(e)), key=lambda e: (rank(e), e["url"]))
     if ctx.limit is not None:
         todo = todo[:ctx.limit]
     if ctx.dry_run or not todo:
         report(ctx, "fetch", {"to fetch": [e["url"] for e in todo]} if todo else {})
         return []
     old = {f["url"]: f for f in read_jsonl(ctx.dir / "fetched.jsonl")}
+    conv = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
     for e in todo:
-        old[e["url"]] = ctx.source.fetch_one(ctx, e)
+        u = e["url"]
+        rec_f = old.get(u, {})
+        f_path = rec_f.get("file")
+        if (
+            not ctx.http.offline
+            and f_path
+            and rec_f.get("route") != "rss"
+            and (rec_f.get("retryable") or is_transient_fetch(rec_f) or conv.get(u, {}).get("retryable"))
+        ):
+            discover_dir = (ctx.dir / "discover").resolve()
+            if discover_dir not in pathlib.Path(f_path).resolve().parents:
+                ctx.http.invalidate(f_path)
+        old[u] = ctx.source.fetch_one(ctx, e)
     rows = [old[u] for u in sorted(old)]
     write_jsonl(ctx.dir / "fetched.jsonl", rows)
     groups = {}
@@ -443,20 +543,6 @@ def fetch(ctx):
         groups.setdefault("fetched" if r.get("state") == "ok" else "failed", []).append(e["url"])
     report(ctx, "fetch", groups, f" ({ctx.http.requests} requests)")
     return rows
-
-
-def canonical_match(url, table):
-    """The key of table equal to url, or differing only by a trailing slash; else None."""
-    if not url:
-        return None
-    if url in table:
-        return url
-    base = url.rstrip("/")
-    if base + "/" in table:
-        return base + "/"
-    if base in table:
-        return base
-    return None
 
 
 def convert(ctx):
@@ -471,15 +557,24 @@ def convert(ctx):
     known = ctx.source.known(ctx)
     every, _ = copy_urls(ctx.repo, getattr(ctx.source, "ROOT", None))
     rows = {}
+    errors = []
+    refused = []
     for f in fetched:
         rec, final = known.get(f["url"]), f.get("final")
-        match = canonical_match(final, every)
-        if match and final.rstrip("/") != f["url"].rstrip("/") and not (rec and rec.get("path")):
+        if final and final != f["url"] and final in every and not (rec and rec.get("path")):
             # the page ends at a copied URL (a redirect): an alias of that copy, no copy of its own
-            res = {"state": "alias", "alias_of": every[match], "reason": f"redirects to {match}, a copied page"}
+            res = {"state": "alias", "alias_of": every[final], "reason": f"redirects to {final}, a copied page"}
         else:
-            res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
+            try:
+                res = ctx.source.convert_one(ctx, f, rec, plan.get(f["url"]))
+            except Exception as e:
+                reason = f"convert error ({type(e).__name__}: {str(e)[:120]})"
+                res = {"state": "failed", "reason": reason, "retryable": True}
+                errors.append((f["url"], reason))
+        fail_run = bool(res.pop("fail_run", False))
         res["url"] = f["url"]
+        if res.get("state") == "failed" and fail_run:
+            refused.append((f["url"], res.get("reason") or "failed"))
         if res.get("state") == "ok":
             for rel, data in res.pop("files").items():
                 dest = ctx.dir / "out" / rel
@@ -492,6 +587,16 @@ def convert(ctx):
     for u, r in rows.items():
         groups.setdefault("converted" if r.get("state") == "ok" else r.get("state") or "failed", []).append(u)
     report(ctx, "convert", groups)
+    if errors:
+        if not hasattr(ctx, "convert_errors"):
+            ctx.convert_errors = []
+        ctx.convert_errors.extend(errors)
+        for u, reason in errors:
+            ctx.say(f"  convert error: {u}: {reason}")
+    if refused:
+        ctx.failed = True
+        for u, reason in refused:
+            ctx.say(f"  refused: {u}: {reason}")
     return list(rows.values())
 
 
@@ -561,6 +666,16 @@ def apply(ctx):
             report(ctx, "apply records", members)
         return []
     written = ctx.source.apply_plan(ctx, todo) if todo else []
+    failed = getattr(ctx, "_apply_failed", [])
+    if failed:
+        failed_urls = {u for u, _ in failed}
+        for k in ("add", "replace"):
+            if k in groups:
+                kept = [u for u in groups[k] if u not in failed_urls]
+                if kept:
+                    groups[k] = kept
+                else:
+                    del groups[k]
     if members:
         written += write_registry(ctx, ctx.source.ROOT, reg)
     seal_index(ctx.repo, ctx.source.ROOT, written)
@@ -568,6 +683,8 @@ def apply(ctx):
     report(ctx, "apply", groups, f" ({len(set(written))} files written)")
     if members:
         report(ctx, "apply records", members)
+    if failed:
+        ctx.failed = True
     return sorted(set(written))
 
 
@@ -595,6 +712,8 @@ def registry(ctx, plan):
         path = e.get("path")
         if e["state"] in ("removed", "unlisted") and path in rows and path not in seen:
             seen.add(path)
+            if e["state"] == "unlisted" and rows[path].get("publisher_state") == "removed":
+                continue
             if rows[path].get("publisher_state") != e["state"]:
                 out["state"].append((e["url"], path, e["state"]))
     for url, rec in sorted(ctx.source.known(ctx).items()):
@@ -624,6 +743,8 @@ def write_registry(ctx, root, reg):
         taken.add(url)
     for _, path, state in reg["state"]:
         if path in by_path:
+            if state == "unlisted" and by_path[path].get("publisher_state") == "removed":
+                continue
             by_path[path]["publisher_state"] = state
     write_jsonl(ctx.repo / manifest_rel, rows)
     written = [manifest_rel]
@@ -657,11 +778,8 @@ def add_copies(ctx, root, adds, sources=None):
             f.write_bytes(data)
             written.append(rel)
             rows = [r for r in rows if r["path"] != rel]
-            rec = {"path": rel, "sha256": sha256(data), "class": a["class"] if rel == a["rel"] else "raw",
-                   "source": a["source"], "copied": ctx.date, "title": a["title"], "former": []}
-            if rel == a["rel"] and a.get("aliases"):
-                rec["aliases"] = list(dict.fromkeys(a["aliases"]))
-            rows.append(rec)
+            rows.append({"path": rel, "sha256": sha256(data), "class": a["class"] if rel == a["rel"] else "raw",
+                         "source": a["source"], "copied": ctx.date, "title": a["title"], "former": []})
             paths.add(rel)
     if sources is not None:
         src_rel = f"{root}/index/{sources}"
@@ -677,11 +795,10 @@ def add_copies(ctx, root, adds, sources=None):
     return written
 
 
-def fetch_log(ctx, root, urls, copy_paths=None):
+def fetch_log(ctx, root, urls):
     """Write <root>/raw/fetch-logs/refresh-<date>-<source>.jsonl, one record a URL of urls: its fetch
     record (no local file name) with the outcome of its conversion as state (ok, excluded, failed),
-    its reason and its copy (using copy_paths[url] when provided, e.g. after free_path renaming);
-    with its manifest record. The written paths."""
+    its reason and its copy; with its manifest record. The written paths."""
     fetched = {f["url"]: f for f in read_jsonl(ctx.dir / "fetched.jsonl")}
     converted = {c["url"]: c for c in read_jsonl(ctx.dir / "converted.jsonl")}
     recs = []
@@ -694,12 +811,10 @@ def fetch_log(ctx, root, urls, copy_paths=None):
             r["state"] = c.get("state")
             if c.get("reason"):
                 r["reason"] = c["reason"]
-            if copy_paths and u in copy_paths:
-                r["copy"] = copy_paths[u]
-            elif c.get("rel"):
+            if c.get("rel"):
                 r["copy"] = c["rel"]
-        elif copy_paths and u in copy_paths:
-            r["copy"] = copy_paths[u]
+            if c.get("retryable"):
+                r["retryable"] = True
         recs.append(r)
     rel = f"{root}/raw/fetch-logs/refresh-{ctx.date}-{ctx.source.NAME}.jsonl"
     old = read_jsonl(ctx.repo / rel)
