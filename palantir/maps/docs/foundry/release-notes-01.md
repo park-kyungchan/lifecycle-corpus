@@ -1,10 +1,10 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
 
-# Docs map: foundry/release-notes (part 1 of 9)
+# Docs map: foundry/release-notes (part 1 of 10)
 
 One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
 
-Part 1 of 9, listed in palantir/maps/docs/foundry/release-notes.md; next palantir/maps/docs/foundry/release-notes-02.md.
+Part 1 of 10, listed in palantir/maps/docs/foundry/release-notes.md; next palantir/maps/docs/foundry/release-notes-02.md.
 
 - palantir/docs/foundry/release-notes/2022.md · foundry Release Notes (2022) · copied 2026-12-05 · 999 lines
   - 11 Pie Chart widget initial state improvement · 17 Waterfall Chart widget, v1 · 23 Get metadata for a specific Ontology · 29 Keep original columns option on combine boards · 35 Embed links to Foundry resources in Contour dashboard text cells · 41 Enable TPA for Org · 47 Can now delete a property with sidebar open in OMA · 53 Fix styling issue in parameter selecter in OMA

@@ -1,10 +1,10 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
 
-# Docs map: foundry/release-notes (part 2 of 9)
+# Docs map: foundry/release-notes (part 2 of 10)
 
 One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
 
-Part 2 of 9, listed in palantir/maps/docs/foundry/release-notes.md; previous palantir/maps/docs/foundry/release-notes-01.md; next palantir/maps/docs/foundry/release-notes-03.md.
+Part 2 of 10, listed in palantir/maps/docs/foundry/release-notes.md; previous palantir/maps/docs/foundry/release-notes-01.md; next palantir/maps/docs/foundry/release-notes-03.md.
 
 - palantir/docs/foundry/release-notes/2023.md · foundry Release Notes (2023) · copied 2026-12-05 · 4343 lines
   - 11 Marketplace Modeling Integration Now Generally Available · 17 Spark Module Runtimes Upgrade to Spark 3.4 · 23 Improved Compass Project Description · 29 Lockfiles committed from checks no longer require a superseded checks run · 35 Enabled CBAC dataset creation · 41 Introducing AIP Settings Control Panel Extension · 47 Map Configuration Role Update · 53 Vertex Configuration Role Update

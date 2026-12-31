@@ -151,11 +151,11 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 
 ## `agents.multi-agent-research`: How did Anthropic build its multi-agent research system (orchestrator, subagents, prompts, evals)?
 
-- decides: anthropic/writing/engineering/multi-agent-research-system.md:34-42 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-05 · § Architecture overview for Research
-- decides: anthropic/writing/engineering/multi-agent-research-system.md:52-56 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-05 · § Prompt engineering and evaluations for research agents
-- decides: anthropic/writing/engineering/multi-agent-research-system.md:65-71 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-05 · § Effective evaluation of agents
-- also: anthropic/writing/engineering/multi-agent-research-system.md:28-28 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-05 · § Benefits of a multi-agent system
-- also: anthropic/writing/engineering/multi-agent-research-system.md:79-81 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-05 · § Production reliability and engineering challenges
+- decides: anthropic/writing/engineering/multi-agent-research-system.md:34-42 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-27 · § Architecture overview for Research
+- decides: anthropic/writing/engineering/multi-agent-research-system.md:52-56 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-27 · § Prompt engineering and evaluations for research agents
+- decides: anthropic/writing/engineering/multi-agent-research-system.md:65-71 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-27 · § Effective evaluation of agents
+- also: anthropic/writing/engineering/multi-agent-research-system.md:28-28 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-27 · § Benefits of a multi-agent system
+- also: anthropic/writing/engineering/multi-agent-research-system.md:79-81 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-27 · § Production reliability and engineering challenges
 
 ## `agents.multi-agent-when`: When is a multi-agent system worth its cost over a single agent loop with skills and tools?
 
@@ -163,7 +163,7 @@ Each decision: its routes as `role: path:a-b · class · § the heading the line
 - decides: anthropic/writing/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop.md:28-34 · Anthropic writing: resource article, published 2026-10-22, copied 2026-12-05 · § Building agents: When to fold subagents into your main agent loop
 - decides: anthropic/writing/resources/articles/building-multi-agent-systems-when-and-how-to-use-them.md:20-22 · Anthropic writing: resource article, published 2026-01-23, copied 2026-12-05 · § What is a multi-agent system?
 - also: anthropic/writing/resources/articles/building-multi-agent-systems-when-and-how-to-use-them.md:26-32 · Anthropic writing: resource article, published 2026-01-23, copied 2026-12-05 · § The case for starting with a single agent
-- also: anthropic/writing/engineering/multi-agent-research-system.md:32-32 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-05 · § Benefits of a multi-agent system
+- also: anthropic/writing/engineering/multi-agent-research-system.md:32-32 · Anthropic writing: engineering post, published 2025-06-13, copied 2026-12-27 · § Benefits of a multi-agent system
 
 ## `agents.scaling-teams-safely`: How should a large team of parallel agents be coordinated and contained safely?
 

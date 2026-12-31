@@ -1,10 +1,10 @@
 Rendered by `python3 -I -B ci/check_palantir.py --render` from palantir/index/manifest.jsonl and the copies under palantir/docs/foundry/; do not edit it by hand.
 
-# Docs map: foundry/release-notes (part 4 of 9)
+# Docs map: foundry/release-notes (part 4 of 10)
 
 One line a copy: path, title, copy date, length; then its level-2 headings as `line heading` and its level-3 headings as `line › heading`. A section runs from its heading's line to the line before the next heading. Read only those lines (`sed -n 'a,bp' path`) and cite `path:a-b`; a copy marked "same body as" is cited by the copy it names.
 
-Part 4 of 9, listed in palantir/maps/docs/foundry/release-notes.md; previous palantir/maps/docs/foundry/release-notes-03.md; next palantir/maps/docs/foundry/release-notes-05.md.
+Part 4 of 10, listed in palantir/maps/docs/foundry/release-notes.md; previous palantir/maps/docs/foundry/release-notes-03.md; next palantir/maps/docs/foundry/release-notes-05.md.
 
 - palantir/docs/foundry/release-notes/2024.md · foundry Release Notes (2024) · copied 2026-12-05 · 8736 lines (continued)
   - 5451 › Draft Foghorn Here [Docs Team Only] · 5488 Allow users to set subtitles based on derived properties · 5494 New Checkpoint Type for Running Builds · 5500 [Notepad - Widget Time Control V0] Remove FF and polish · 5506 Uninterrupted Ontology Type Action Availability During Deployment · 5512 Spark 3.5.1 Upgrade · 5516 › Spark 3.5.1 Upgrade

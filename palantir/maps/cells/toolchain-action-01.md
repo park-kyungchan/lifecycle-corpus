@@ -104,7 +104,7 @@ Part 1 of 2, listed in palantir/maps/cells/toolchain-action.md; next palantir/ma
 - also: palantir/docs/foundry/ontologies/branching-ontology.md:33-35 · docs copy, copied 2026-11-28 · § Adding and modifying resources
 - also: palantir/docs/foundry/ontologies/ontology-branches-legacy.md:11-13 · docs copy, copied 2026-11-28 · § Ontology proposals \[Legacy]
 - also: palantir/docs/foundry/ontologies/ontology-branches-legacy.md:47-47 · docs copy, copied 2026-11-28 · § 1. Create your branch
-- also: palantir/docs/foundry/release-notes/2026.md:9219-9219 · docs copy, copied 2026-12-05 · § Bulk edits on a global branch
+- also: palantir/docs/foundry/release-notes/2026.md:9911-9911 · docs copy, copied 2026-12-27 · § Bulk edits on a global branch
 - said (latest): palantir/talks/devcon6/devcon6-19-U_KHJ5x5-8M.md:39-39 · talk transcript, devcon6 · § [00:00-00:25] Global branching in Workflow Lineage · confirmed by palantir/docs/foundry/release-notes/2026.md
 
 ## `toolchain-action.deploy-as-code`: How is an Ontology defined as code deployed from its repository to several environments?
