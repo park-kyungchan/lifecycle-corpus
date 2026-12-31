@@ -1741,6 +1741,10 @@ class Render:
         out += wrap_line("Search first, from the corpus root (the directory that holds palantir/), with the"
                          " documented search; never a plain recursive grep, which also reads raw/ (the API"
                          " JSON bodies are under raw/api-json/) and the indexes.")
+        out += [""] + wrap_line("Choose three to seven words that the page itself would print: the exact name of"
+                                " the product or feature, and the terms of its documentation for what you ask."
+                                " Turn the words of your own question into those terms, leave out words that any"
+                                " page holds (how, use, system, data), and quote only a name of two or more words.")
         out += ["", "```", "python3 -I -B tools/find.py <words...> [--max N] [--rows]",
                 "python3 -I -B tools/find.py \"Search Around\" limit",
                 "python3 -I -B tools/find.py --root palantir <words...>   # palantir|anthropic|docs|theory|youtube|github|philschmid|all",
